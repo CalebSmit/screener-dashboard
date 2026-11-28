@@ -1,4 +1,4 @@
-# Morning Brief - Saturday 28 November 2026, 06:56
+# Morning Brief - Saturday 28 November 2026, 14:07
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -24,7 +24,7 @@ terminal on the PC and run:
 | With an analyst target | 497/499 |
 | Top 5 | EXPE, VLO, APA, MPC, HST |
 | Ranking's lean on growth | +0.013 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 22 commit(s) changed what a reader sees, 3 methodology change(s), in the last 7 days |
+| Shipped to readers | 21 commit(s) changed what a reader sees, 3 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 5 of 8 needed at the 1m horizon (59 rows, but overlapping windows are not independent; 147 rows across all horizons), newest 1m run date 2026-10-26 (33 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 452/487 within 5%; 5 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 2 days ago - **see the ATTENTION note below** |
@@ -44,13 +44,15 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 ## Things that needed attention
 
 - ATTENTION - CLI LOGIN EXPIRES 2026-12-03 09:01 (in 5 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
-- BASELINE main was RED on arrival: 1 pre-existing failure(s). The session did not cause these:
-- tests/test_every_panel_reads_clean.py::test_no_panel_prints_a_value_the_page_could_not_format
-- BASELINE fixing a red main outranks the day's focus - gate 1 below will refuse the merge until it is green.
-- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-11-28_060001-weekend.baseline.txt
+- SESSION DID NOT RUN: API error 429 - You've hit your 5-hour limit ┬╖ resets 4:30pm (America/Chicago)
+- Recorded a usage limit in logs/.usage-limited - the extra sessions will stand down for 24h.
+- Treating this as a failure, not as 'nothing to do': no success marker will be written, so the catch-up trigger will retry rather than skipping the day.
 
 ## What changed in the repo
 
+- `9110930 NIGHTLY_LOG 2026-11-28 13:00: bucketing measured`
+- `15b10af universe expansion phase 1: bucketing measured before it is built - key by sector market-cap runs, not ticker hash`
+- `ad6af34 brief: code session 2026-11-28-weekend`
 - `38dca07 NIGHTLY_LOG 2026-11-28: gate results`
 - `a40b635 docs: summary shard - plan progress, inventory, CLAUDE.md, owner item, log`
 - `57dc0e3 wip: summary shard tests - read-site tripwire, held-file browser tests, folds`
@@ -63,57 +65,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `a530971 NIGHTLY_LOG 2026-11-27 (13:00): raw shard`
 - `91134ab docs: raw shard - plan progress, inventory, owner item, CLAUDE.md DETAIL_KEYS`
 - `05e000d wip: raw shard tests - audit tripwire, vol kept equal, holdings risk gap with the file held (mutation-checked), peer table waits then fills`
-- `30d76ac wip: raw shard - the peer table draws waiting; five readers of the published payload fold the shard (one had been half-blind since 11-08)`
-- `3b37869 wip: shard (raw) - each metric's scored value leaves first paint (693 -> 494 KB gzipped); volatility stays as vol for the two readers outside the sheet; payload regenerated from the published run (folded 0 differences)`
-- `40f23fd brief: code session 2026-11-27`
 
 ## The session's own account
 
-> 2026-11-28 - WEEKEND. A red baseline first (JPM's case-against line read "−0.00%"), then universe expansion phase 1: the "Why it ranks here" sentences leave first paint (494,961 -> 426,815 bytes gzipped, -13.8%), the six kinds My Holdings prints stay as `hsum`
+> 2026-11-28 (13:00) - QUEUE. Universe expansion phase 1: the detail shard's bucketing measured before it is built - a ticker-hash key (the plan's) would make one sheet fetch five buckets; sector market-cap runs make it one, a median 69 KB against today's 1,075 KB
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-11-27_130001-midday.log`
-> (completed). Data loop published? yes - `logs/datarun-2026-11-27_180001.log` (the 18:00 retry; completed,
-> HEALTH: PASS, "Data loop complete", brief published). Evidence base at `1m`: **59 rows, newest `run_date`
-> 2026-10-26 (33 days ago, bound 40), 5 effective** of 8 (147 rows across all horizons). Priority 0:
-> `allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab** (opened 2026-10-12, **age 47
-> days**; a standing programme, last advanced **3 days** ago, bound 21); also open 0.14 (45 d). Shipped to
-> readers: 20 commits, 3 methodology changes in the last 7 days.
-> **Tests:** before **4581 passed / 1 failed / 1 skipped** (the runner's baseline agrees: `BASELINE main was RED
-> on arrival: 1 pre-existing failure`); after: under "Gates".
-> **Owner queue / rotation:** WEEKEND - the top open item. No stash, no owner-session marker, no held-back
-> branch, no open proposal (`write_brief.open_proposals()` is `[]`). A red baseline outranks the focus, so
-> it came first. Then the owner item "Beyond the S&P 500" (phase 1, `plan/universe-expansion.md`), carrying
-> on from yesterday 13:00's Next 2. The top owner item (Search Console, a byline, analytics) is the
-> owner's to decide; nothing in it for a session.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-11-28_060001-weekend.log`
+> (completed). Data loop published? yes - `logs/datarun-2026-11-27_180001.log` (completed; HEALTH: PASS).
+> Evidence base at `1m`: **59 rows, newest `run_date` 2026-10-26 (33 days ago, bound 40), 5 effective** of 8
+> (147 rows across all horizons). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13,
+> the Factor Lab** (opened 2026-10-12, **age 47 days**; a standing programme, last advanced **3 days** ago,
+> bound 21); also open 0.14 (45 d). Shipped to readers: 21 commits, 3 methodology changes in the last 7 days.
+> **Tests:** before **4590 passed / 1 skipped** (green); after: under "Gates".
+> **Owner queue / rotation:** QUEUE - carried on from this morning's Next 1 (bucketing the detail shard,
+> owner item "Beyond the S&P 500", `plan/universe-expansion.md` phase 1), which itself said to start by
+> measuring. No stash, no owner-session marker, no held-back branch (`origin/nightly/2026-11-28` is this
+> morning's, already on `main`), no open proposal.
 > 
 > ### Did
-> - **The red baseline, fixed (a data-driven defect, not a code change).**
->   `tests/test_every_panel_reads_clean.py` failed on arrival: the 11-27 18:00 run published JPM closing
->   **0.004%** under its 200-day average, and The case against printed "Its last close is **−0.00%**
->   against its 200-day average of $322.97" - a signed zero, the exact class the 10-28 BXP fix (one decimal
->   -> two) was meant to end. Two decimals were still too few. The gap now keeps decimals until its first
->   significant figure shows (`gap >= 0.1 ? 1 : max(2, -floor(log10(gap)))`): JPM reads −0.004%, UAL's
->   0.0098% −0.010%. The template's key moved in `test_claims_register` (claim `drilldown.case_against`) and
->   in `test_percent_near_zero`'s exemption; `test_case_against`'s near-zero test gained three cases
->   (0.004%, 0.00001%, 0.0098%). Page rebuilt with `scripts/rebuild_page.py` (payload byte-identical).
->   Commit `1cd9a88`.
-> - **`summary` moved to `dashboard_detail.js`; first paint 494,961 -> 426,815 bytes gzipped (-68 KB,
->   -13.8%).** Measured first (`logs/summary_weights.py`): `summary` 69.6 KB gzipped, of which the six
->   `HOLDINGS_FACTS` kinds 16.2 KB. Regenerated from the published run (`logs/regen_summary.py`, copied from
->   11-27's): folded **0 differences** apart from 499 new `hsum` keys, each equal to its stock's summary
->   filtered by `HOLDINGS_FACTS`; the context file came out byte-identical.
-> - **Read-site audit, page.** Three readers: `renderSummary` (the sheet, every kind), `caseItems` (the
->   sheet; flags, confidence, change, input_churn, earnings - five of the six - and `target`), and My
->   Holdings' `holdingCard` (first paint for a reader with saved names; the six kinds). The six stay as
->   `hsum`, copied by `split_detail` in the summary's own order. All three read through `factsOf` (whole
->   list, else `hsum`), so a hand-built payload renders as before. Why it ranks here says "Loading why it
->   ranks here…" until the file lands (or that it could not be loaded); The case against waits only for its
->   target line ("Loading the analyst-target line…", appended to the context wait rather than overwriting
->   it); the loader redraws both. **The page's `HOLDINGS_FACTS` is now written from
->   `generate_dashboard.HOLDINGS_FACTS`**, the tuple the split filters by - two hand-kept lists that had to
->   agree became one.
-> - **Outside the page** (the 11-09 rule): no script or brief reads `summary`; two tests read it off the
->   published page and now fold or wait (`test_case_against`'s `data` fixture folds the shard, its page and
+> - **Measured what bucketing would buy, before building it**
+>   (`research/measurements/2026-11-28-detail-shard-buckets.py`, read-only, on the 11-27 18:00 payload).
+>   Today a sheet open fetches the whole `dashboard_detail.js`, **1,075,090 bytes gzipped**; one stock is a
+>   median 3,793. **The plan's premise was wrong:** it asked for ~32-stock buckets "keyed by a function of
+>   the ticker", but a sheet reads its five default peers' `raw` + `financials` too (`buildPeerRow`), and
+>   the peers are the five nearest by market cap in the sector (`_get_peers`; 2,495/2,495 same-sector).
+>   Under a ticker hash mod 16 a sheet touches a **median 5 files, 390 KB (36% of the whole)**; under
+>   the sector cut into ~32-stock market-cap runs it touches **1 file, 69 KB (6%)**, worst 2 files 168 KB,
+>   flat as the universe grows (the sector alone would be ~3.2 MB at 5,000 stocks). Gzip loses 0.5% by the
+>   cut. The key is not a function of the ticker, so the generator must publish each stock's bucket
+>   (~2.3 KB gzipped as a map at 499 stocks). Two cross-bucket readers remain: reader-chosen custom peers
+>   and the Reporting calendar's `eq4` (20 rows over 5 sectors at 14 days).
+> - **The design written into the plan as four build steps**, one a session: (1) the assignment in the
+>   generator plus a test that every default peer set sits in at most two buckets; (2) the loader per
+>   bucket, with one file still on the wire so it is testable alone; (3) many files, with a fixed naming
+>   scheme, a stale-file sweep and every gate list in the same commit (a data-loop change: a 06:00
+>   session); (4) the calendar's `eq4`. The standing "keyed by a function of the ticker" sentence in the
+>   plan is corrected in place; `OWNER_FOCUS.md`'s item line says what was found (item left open).
+> 
+> ### Evidence / research
+> - None external; the evidence is the measurement above, committed and re-runnable.
+> 
+> ### Methodology changed
+> - none. No payload, page or score touched.
+> 
+> ### Tried and rejected
+> - **Ticker-hash buckets** (the plan's design): rejected on the measurement - every sheet pays for
+>   five buckets because its peers are scattered.
+> - **Building step 1 alone today**: it would publish a `db` field nothing reads until step 2. Steps 1
+>   and 2 belong in one session so the field arrives with its reader.
 > ...
 
 ---
