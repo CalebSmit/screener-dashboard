@@ -11423,3 +11423,65 @@ owner's to decide; nothing in it for a session.
 
 1 **4590 passed / 1 skipped** (baseline 4581 passed + 1 red; the red fixed, +8 `test_summary_in_detail_shard`). 2 dry run passed. 3 `index.html` ~962 KB;
 `test_payload_parse_gate` 20 passed. 5 `rehearse_publish.py --changed-since main` **PASSED** against the 11-27 18:00 run. 4 clean.
+
+## 2026-11-28 (13:00) - QUEUE. Universe expansion phase 1: the detail shard's bucketing measured before it is built - a ticker-hash key (the plan's) would make one sheet fetch five buckets; sector market-cap runs make it one, a median 69 KB against today's 1,075 KB
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-11-28_060001-weekend.log`
+(completed). Data loop published? yes - `logs/datarun-2026-11-27_180001.log` (completed; HEALTH: PASS).
+Evidence base at `1m`: **59 rows, newest `run_date` 2026-10-26 (33 days ago, bound 40), 5 effective** of 8
+(147 rows across all horizons). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13,
+the Factor Lab** (opened 2026-10-12, **age 47 days**; a standing programme, last advanced **3 days** ago,
+bound 21); also open 0.14 (45 d). Shipped to readers: 21 commits, 3 methodology changes in the last 7 days.
+**Tests:** before **4590 passed / 1 skipped** (green); after: under "Gates".
+**Owner queue / rotation:** QUEUE - carried on from this morning's Next 1 (bucketing the detail shard,
+owner item "Beyond the S&P 500", `plan/universe-expansion.md` phase 1), which itself said to start by
+measuring. No stash, no owner-session marker, no held-back branch (`origin/nightly/2026-11-28` is this
+morning's, already on `main`), no open proposal.
+
+### Did
+- **Measured what bucketing would buy, before building it**
+  (`research/measurements/2026-11-28-detail-shard-buckets.py`, read-only, on the 11-27 18:00 payload).
+  Today a sheet open fetches the whole `dashboard_detail.js`, **1,075,090 bytes gzipped**; one stock is a
+  median 3,793. **The plan's premise was wrong:** it asked for ~32-stock buckets "keyed by a function of
+  the ticker", but a sheet reads its five default peers' `raw` + `financials` too (`buildPeerRow`), and
+  the peers are the five nearest by market cap in the sector (`_get_peers`; 2,495/2,495 same-sector).
+  Under a ticker hash mod 16 a sheet touches a **median 5 files, 390 KB (36% of the whole)**; under
+  the sector cut into ~32-stock market-cap runs it touches **1 file, 69 KB (6%)**, worst 2 files 168 KB,
+  flat as the universe grows (the sector alone would be ~3.2 MB at 5,000 stocks). Gzip loses 0.5% by the
+  cut. The key is not a function of the ticker, so the generator must publish each stock's bucket
+  (~2.3 KB gzipped as a map at 499 stocks). Two cross-bucket readers remain: reader-chosen custom peers
+  and the Reporting calendar's `eq4` (20 rows over 5 sectors at 14 days).
+- **The design written into the plan as four build steps**, one a session: (1) the assignment in the
+  generator plus a test that every default peer set sits in at most two buckets; (2) the loader per
+  bucket, with one file still on the wire so it is testable alone; (3) many files, with a fixed naming
+  scheme, a stale-file sweep and every gate list in the same commit (a data-loop change: a 06:00
+  session); (4) the calendar's `eq4`. The standing "keyed by a function of the ticker" sentence in the
+  plan is corrected in place; `OWNER_FOCUS.md`'s item line says what was found (item left open).
+
+### Evidence / research
+- None external; the evidence is the measurement above, committed and re-runnable.
+
+### Methodology changed
+- none. No payload, page or score touched.
+
+### Tried and rejected
+- **Ticker-hash buckets** (the plan's design): rejected on the measurement - every sheet pays for
+  five buckets because its peers are scattered.
+- **Building step 1 alone today**: it would publish a `db` field nothing reads until step 2. Steps 1
+  and 2 belong in one session so the field arrives with its reader.
+- **Building steps 1-3 today**: step 3 changes both PowerShell runners' gate specs and the data
+  loop's artifact list; with ~2 hours left and a 9-minute suite plus gate 5, it would not be done to
+  the 2026-10-16 standard (every gate list in the commit that creates the file).
+
+### Set aside
+- This morning's Next 1 (bucketing): advanced to a measured design; the build is the next sessions'.
+- 11-27 morning Next 3 (12-04 06:00 checks the retro rule): not due.
+- 11-25 13:00 Next (the lab's EarningsSurprise): Friday's work; the lab is not late (3 days, bound 21).
+- 11-20 retro Next 3 (the share-count rebuild, ~2.5 h, a 06:00 session to itself): not started - a
+  13:00 slot is the wrong session for it.
+- The offline re-score for gate 5 (flagged 11-20 and 11-27): still a dedicated session's work.
+
+### Next
+1. Bucketing steps 1 and 2 together (`plan/universe-expansion.md`, 2026-11-28 13:00 Progress): the
+   generator's market-cap-run assignment published per stock, and the loader made per-bucket with a
+   single file still on the wire.

@@ -124,6 +124,57 @@ empty after a rebuild from the same run).
 
 **This is the next stage. It is engineering only; no decision above is re-opened here.**
 
+**Progress, 2026-11-28 (13:00 session): bucketing measured before it is built - and the key this
+plan named is the wrong one.** `research/measurements/2026-11-28-detail-shard-buckets.py`
+(read-only, on the 11-27 18:00 payload, 499 stocks). Today a sheet open costs **the whole
+`dashboard_detail.js`: 1,075,090 bytes gzipped**; one stock alone is a median 3,793. **A sheet does
+not read only its own stock:** the peer table builds a row for each of its five default peers from
+the peer's `raw` + `financials` (`buildPeerRow`), and the peers are the five nearest **by market
+cap inside the sector** (`_get_peers`; 2,495 of 2,495 peer links same-sector). So the cost of an
+open is the buckets of the stock *and* its peers:
+
+| Key | Files | A sheet with its peers, median | Worst | Calendar, 14 days |
+|---|---|---|---|---|
+| one file (today) | 1 | 1,075 KB | 1,075 KB | 1,075 KB |
+| ticker hash, mod 16 (~32 stocks) | 16 | **5 files, 390 KB (36%)** | 6 files, 501 KB | 13 files, 969 KB |
+| ticker hash, mod 32 | 32 | 6 files, 222 KB (21%) | 6 files, 312 KB | 15 files, 604 KB |
+| sector | 11 | 1 file, 135 KB (13%) | 183 KB | 5 files, 650 KB |
+| **sector, cut into ~32-stock market-cap runs** | 16 | **1 file, 69 KB (6%)** | 2 files, 168 KB | 6 files, 463 KB |
+| sector, ~16-stock market-cap runs | 32 | 1 file, 36 KB (3%) | 2 files, 78 KB | 11 files, 390 KB |
+
+A ticker hash scatters every peer set: a 32-stock bucket costs about what five of them do, because
+five are fetched. The sector alone keeps peers together but does not scale (its largest file is ~946
+KB at 1,500 stocks, ~3.2 MB at 5,000). **Contiguous market-cap runs within a sector** are the peer
+rule's own order, so a sheet reads one file (two at a run boundary) and the cost is flat in the
+universe. Gzip loses little by the cut (-0.5% summed against one file at ~32 stocks, +2.9% at ~16).
+**The key is therefore not a function of the ticker,** which is what the plan assumed: the generator
+must publish each stock's bucket in first paint (a ticker -> bucket map is ~2.3 KB gzipped at 499
+stocks; as a field on each row, less), and the page never re-derives a run boundary (row 0.8's rule,
+one computation, published). **Two readers outside one bucket remain:** a reader-chosen custom peer
+(any stock, any bucket - the loader must fetch several and redraw when each lands) and the Reporting
+calendar's "Last quarter" column (`eq4` for every row reporting in the window: 20 rows over 5
+sectors at 14 days). The calendar is the one first-paint-adjacent reader; the `vol`/`hsum` precedent
+fits it - a small `eq4` copy for rows inside the 14-day window, bounded by the calendar, not by N -
+but measure that before choosing it over "fetch the rows' buckets".
+**The design, as build steps (one a session; none started):**
+1. **Generator only, one file still published:** `split_detail` assigns each stock a bucket
+   (sector, then market-cap order, `round(n / 32)` runs, ties by ticker) and writes it to first paint
+   (`db` per stock); a test that the assignment is the peer rule's order and that a stock's default
+   peers sit in at most two buckets for every stock. No page change; payload gains only `db`.
+2. **The loader per bucket:** `DETAIL_LOADED` becomes per-bucket state; `detailPending(s, key)` asks
+   whether *that stock's* bucket has landed; `ensureDetail(tickers)` resolves when every named bucket
+   has; the sheet requests its stock's and its peers' buckets; custom peers request theirs. Every
+   reader of `DETAIL_LOADED` / `DETAIL_FAILED` (~15 sites) audited; `tests/sheet_warm.detail_loaded`
+   learns which bucket it waits on. Still one file on the wire (every bucket maps to it) so the
+   step is testable alone.
+3. **Many files:** `dashboard_detail_<bucket>.js`, a **fixed naming scheme and a stale-file sweep**
+   (a run with fewer buckets must delete the extras, or Pages serves last month's figures for a
+   bucket no stock names). Both runners' gate specs, `$DataArtifacts` (a glob, since the count
+   follows the universe), `rehearse_publish.PUBLISHED`, `rebuild_page.PAYLOADS`,
+   `check_published_claims.PUBLISHED_ARTIFACTS` and `check_run_health.fold_shards` in the same commit
+   - the 2026-10-16 lesson. This is the step that changes the data loop; give it a 06:00 session.
+4. The calendar's `eq4`: measured, then a bounded copy or a multi-bucket fetch.
+
 **Progress, 2026-11-28 (06:00 weekend session): `summary` leaves first paint, the holdings' six
 kinds stay as `hsum` - 494,961 -> 426,815 bytes gzipped, -68 KB, -13.8%.** Re-measured first
 (`logs/summary_weights.py` on the 11-27 payload): `summary` 69.6 KB gzipped, of which the six
@@ -333,7 +384,9 @@ left alone the premise would have gone false for every stock at once and discard
 (42.6% of what is left) behind the calculation traces - each needs its own read-site audit,
 because the movers strip, the compare drawer and the traces are not the sheet and are live at
 first paint - and only then **bucketing**: one file for the whole universe is right at 500 stocks
-and wrong at 5,000, so the parts become ~32-stock buckets keyed by a function of the ticker, which
+and wrong at 5,000, so the parts become ~32-stock buckets keyed by a function of the ticker (**corrected
+2026-11-28, 13:00: measured, a ticker hash scatters every peer set across five buckets; the key is
+the sector cut into market-cap runs, published per stock - see that day's Progress entry**), which
 is a localized change once every read site goes through the loader. Until then the shard is
 "off first paint", not yet "flat in the universe".
 
