@@ -60,8 +60,12 @@ followed (908 -> 801 KB). **2026-11-26:** each metric's sector percentile follow
 KB, -15%); a stock's workings say "Loading…" for the moment before they arrive. **2026-11-27:** each
 metric's value as scored followed (693 -> 494 KB, -29%); the peer table shows "…" until it lands, and
 My Holdings' risk-gap line keeps the one figure it needs at first paint. **2026-11-28:** the "Why it
-ranks here" sentences followed (494 -> 427 KB, -14%); My Holdings keeps the notes it prints. **Next in
-phase 1:** splitting the detail file into small per-stock bundles (`plan/universe-expansion.md`).
+ranks here" sentences followed (494 -> 427 KB, -14%); My Holdings keeps the notes it prints. That
+afternoon the split into small bundles was measured before building: bundling by ticker would have
+made opening one stock fetch five bundles (its peers live elsewhere), while bundling each sector by
+company size keeps a stock and its peers together - one stock's opening drops from 1,075 KB to a
+median 69 KB, and stays there however large the universe grows. **Next in phase 1:** building that,
+in four steps (`plan/universe-expansion.md`).
   History to 2026-11-19: `log-archive/OWNER_FOCUS-item-histories-2026-11-19.md`.
 
 - **2026-10-15 - A research engine: test the methodology the way automated research loops do, so it
