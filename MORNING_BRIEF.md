@@ -1,9 +1,9 @@
-# Morning Brief - Saturday 28 November 2026, 14:07
+# Morning Brief - Monday 30 November 2026, 02:24
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
 
-## Coming up, only you can do it: the Claude CLI login runs out 2026-12-03 09:01 (in 5 days)
+## Coming up, only you can do it: the Claude CLI login runs out 2026-12-03 09:01 (in 3 days)
 
 The code sessions run through the Claude Code CLI on this PC, and its login
 lasts about 30 days. When it runs out, every scheduled session fails within
@@ -17,54 +17,40 @@ terminal on the PC and run:
 | | |
 |---|---|
 | Data run (2 AM) | **completed** - last ran today |
-| Code session (latest) | **completed** - last ran today |
-| Dashboard data from | 2026-11-27 18:00 |
+| Code session (latest) | **completed** - last ran yesterday |
+| Dashboard data from | 2026-11-30 02:00 |
 | Stocks scored | 499 |
 | With a price | 499/499 |
 | With an analyst target | 497/499 |
 | Top 5 | EXPE, VLO, APA, MPC, HST |
-| Ranking's lean on growth | +0.013 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 21 commit(s) changed what a reader sees, 3 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 5 of 8 needed at the 1m horizon (59 rows, but overlapping windows are not independent; 147 rows across all horizons), newest 1m run date 2026-10-26 (33 days ago, bound 40) |
+| Ranking's lean on growth | +0.012 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
+| Shipped to readers | 17 commit(s) changed what a reader sees, 3 methodology change(s), in the last 7 days |
+| Evidence for weight changes | 5 of 8 needed at the 1m horizon (60 rows, but overlapping windows are not independent; 151 rows across all horizons), newest 1m run date 2026-10-27 (34 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 452/487 within 5%; 5 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 2 days ago - **see the ATTENTION note below** |
-| Top 25, worth a look | EXPE (#1: equity 6.2% of assets); HST (#4: net income 1.29x after-tax operating income); PSX (#10: net income 1.28x after-tax operating income); CF (#14: net income 15% off the filing); DXCM (#16: operating cash flow 36% off the filing); TPR (#18: equity 5.2% of assets); ES (#22: a period behind its filings) |
-| Data run timing | **21 min** total; slowest `fetch.tickers` 608 s, `context.options_pass` 190 s, `snapshot` 172 s; 0 tickers rate-limited |
-| Code-session login | **runs out 2026-12-03 09:01 (in 5 days)** |
-| Context coverage | options usable 447/499 - insider from SEC 499/499 - earnings variability 440 |
+| Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 452/487 within 5%; 22 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 4 days ago - **see the ATTENTION note below** |
+| Top 25, worth a look | EXPE (#1: equity 6.2% of assets); HST (#4: net income 1.29x after-tax operating income); PSX (#10: net income 1.28x after-tax operating income); CF (#14: net income 15% off the filing); DXCM (#15: operating cash flow 36% off the filing); TPR (#18: equity 5.2% of assets); ES (#22: a period behind its filings) |
+| Data run timing | **19 min** total; slowest `fetch.tickers` 575 s, `snapshot` 162 s, `fetch.retry` 147 s; **42 tickers rate-limited** |
+| Code-session login | **runs out 2026-12-03 09:01 (in 3 days)** |
+| Context coverage | options usable 107/499 (392 quotes-closed) - insider from SEC 499/499 - earnings variability 440 |
 
 ## Coming up
 
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-04 (in 6 days) - The expected move's first one-month reading: readings before 2026-11-04 recorded no price and are excluded, not spliced. (The ATM volatility and the skew restart under our own construction from the 2026-11-27 log - see 2026-12-28.) `METHODOLOGY_CHANGELOG.md`
-- 2026-12-07 (in 9 days) - The last Monday before the year-to-date-column decision of 2026-12-15: research what vendors and index providers do with a hole in a company's quarterly series. 26 stocks were scored on last fiscal year's flows for that reason on 2026-11-18, and it is the same question as DexCom's (may a filing do more than sit beside a scored input) at 26 times the size. Section 4; no design is proposed there. `research/2026-11-18-synthesis-what-the-screener-knows-about-its-inputs.md`
+- 2026-12-04 (in 4 days) - The expected move's first one-month reading: readings before 2026-11-04 recorded no price and are excluded, not spliced. (The ATM volatility and the skew restart under our own construction from the 2026-11-27 log - see 2026-12-28.) `METHODOLOGY_CHANGELOG.md`
+- 2026-12-07 (in 7 days) - The last Monday before the year-to-date-column decision of 2026-12-15: research what vendors and index providers do with a hole in a company's quarterly series. 26 stocks were scored on last fiscal year's flows for that reason on 2026-11-18, and it is the same question as DexCom's (may a filing do more than sit beside a scored input) at 26 times the size. Section 4; no design is proposed there. `research/2026-11-18-synthesis-what-the-screener-knows-about-its-inputs.md`
 
 ## Things that needed attention
 
-- ATTENTION - CLI LOGIN EXPIRES 2026-12-03 09:01 (in 5 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
+- ATTENTION - CLI LOGIN EXPIRES 2026-12-03 09:01 (in 3 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
 - SESSION DID NOT RUN: API error 429 - You've hit your 5-hour limit ┬╖ resets 4:30pm (America/Chicago)
 - Recorded a usage limit in logs/.usage-limited - the extra sessions will stand down for 24h.
 - Treating this as a failure, not as 'nothing to do': no success marker will be written, so the catch-up trigger will retry rather than skipping the day.
 
 ## What changed in the repo
 
-- `9110930 NIGHTLY_LOG 2026-11-28 13:00: bucketing measured`
-- `15b10af universe expansion phase 1: bucketing measured before it is built - key by sector market-cap runs, not ticker hash`
-- `ad6af34 brief: code session 2026-11-28-weekend`
-- `38dca07 NIGHTLY_LOG 2026-11-28: gate results`
-- `a40b635 docs: summary shard - plan progress, inventory, CLAUDE.md, owner item, log`
-- `57dc0e3 wip: summary shard tests - read-site tripwire, held-file browser tests, folds`
-- `2147355 wip: summary leaves first paint (hsum keeps the holdings' six kinds)`
-- `1cd9a88 fix: case-against trend gap keeps decimals to its first significant figure`
-- `a757fd5 brief: data run 2026-11-27`
-- `ad76458 data: screener run 2026-11-27 - 499 scored, top: EXPE VLO APA MPC HST`
-- `a6665cf brief: code session 2026-11-27-midday`
-- `150020b NIGHTLY_LOG 2026-11-27 (13:00): gate results`
-- `a530971 NIGHTLY_LOG 2026-11-27 (13:00): raw shard`
-- `91134ab docs: raw shard - plan progress, inventory, owner item, CLAUDE.md DETAIL_KEYS`
-- `05e000d wip: raw shard tests - audit tripwire, vol kept equal, holdings risk gap with the file held (mutation-checked), peer table waits then fills`
+- `7c8431b data: screener run 2026-11-30 - 499 scored, top: EXPE VLO APA MPC HST`
 
 ## The session's own account
 
