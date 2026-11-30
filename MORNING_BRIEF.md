@@ -1,4 +1,4 @@
-# Morning Brief - Monday 30 November 2026, 02:24
+# Morning Brief - Monday 30 November 2026, 06:37
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -17,7 +17,7 @@ terminal on the PC and run:
 | | |
 |---|---|
 | Data run (2 AM) | **completed** - last ran today |
-| Code session (latest) | **completed** - last ran yesterday |
+| Code session (latest) | **completed** - last ran today |
 | Dashboard data from | 2026-11-30 02:00 |
 | Stocks scored | 499 |
 | With a price | 499/499 |
@@ -33,72 +33,84 @@ terminal on the PC and run:
 | Code-session login | **runs out 2026-12-03 09:01 (in 3 days)** |
 | Context coverage | options usable 107/499 (392 quotes-closed) - insider from SEC 499/499 - earnings variability 440 |
 
+## Waiting for a decision
+
+A session researched these, proposed a change and left it for review. The next
+session decides and records why; you can also answer in `OWNER_FOCUS.md`.
+
+- **where a stock's quarterly statement has a hole, read its income and cash-flow figures from the data source's own trailing-twelve-month statement instead of the last fiscal year, when that statement...** - open today - `research/2026-11-30-a-hole-in-the-quarterly-series.md`
+
 ## Coming up
 
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 - 2026-12-04 (in 4 days) - The expected move's first one-month reading: readings before 2026-11-04 recorded no price and are excluded, not spliced. (The ATM volatility and the skew restart under our own construction from the 2026-11-27 log - see 2026-12-28.) `METHODOLOGY_CHANGELOG.md`
-- 2026-12-07 (in 7 days) - The last Monday before the year-to-date-column decision of 2026-12-15: research what vendors and index providers do with a hole in a company's quarterly series. 26 stocks were scored on last fiscal year's flows for that reason on 2026-11-18, and it is the same question as DexCom's (may a filing do more than sit beside a scored input) at 26 times the size. Section 4; no design is proposed there. `research/2026-11-18-synthesis-what-the-screener-knows-about-its-inputs.md`
 
 ## Things that needed attention
 
 - ATTENTION - CLI LOGIN EXPIRES 2026-12-03 09:01 (in 3 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
-- SESSION DID NOT RUN: API error 429 - You've hit your 5-hour limit ┬╖ resets 4:30pm (America/Chicago)
-- Recorded a usage limit in logs/.usage-limited - the extra sessions will stand down for 24h.
-- Treating this as a failure, not as 'nothing to do': no success marker will be written, so the catch-up trigger will retry rather than skipping the day.
+- BASELINE main was RED on arrival: 2 pre-existing failure(s). The session did not cause these:
+- tests/test_health_numbers.py::test_the_real_logs_do_not_report_a_shipped_session_as_dead
+- tests/test_health_numbers.py::test_the_script_prints_one_line_and_never_fails_its_caller
+- BASELINE fixing a red main outranks the day's focus - gate 1 below will refuse the merge until it is green.
+- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-11-30_060002.baseline.txt
 
 ## What changed in the repo
 
+- `8bdf460 NIGHTLY_LOG 2026-11-30: gates`
+- `a9c9e1c research 2026-11-30: a hole in the quarterly series - practice, literature, and what each treatment does (proposal OPEN)`
+- `7945c91 health line: survives an unprintable character, and a session cut short whose work shipped is not 'did not run'`
+- `87ec5f7 brief: data run 2026-11-30`
 - `7c8431b data: screener run 2026-11-30 - 499 scored, top: EXPE VLO APA MPC HST`
 
 ## The session's own account
 
-> 2026-11-28 (13:00) - QUEUE. Universe expansion phase 1: the detail shard's bucketing measured before it is built - a ticker-hash key (the plan's) would make one sheet fetch five buckets; sector market-cap runs make it one, a median 69 KB against today's 1,075 KB
+> 2026-11-30 - RESEARCH. A hole in a company's quarterly series: 23 stocks are scored on last fiscal year's figures while the source's own trailing statement, equal to the filings for 19 of 20, sits unread (proposal OPEN). A red baseline first
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-11-28_060001-weekend.log`
-> (completed). Data loop published? yes - `logs/datarun-2026-11-27_180001.log` (completed; HEALTH: PASS).
-> Evidence base at `1m`: **59 rows, newest `run_date` 2026-10-26 (33 days ago, bound 40), 5 effective** of 8
-> (147 rows across all horizons). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13,
-> the Factor Lab** (opened 2026-10-12, **age 47 days**; a standing programme, last advanced **3 days** ago,
-> bound 21); also open 0.14 (45 d). Shipped to readers: 21 commits, 3 methodology changes in the last 7 days.
-> **Tests:** before **4590 passed / 1 skipped** (green); after: under "Gates".
-> **Owner queue / rotation:** QUEUE - carried on from this morning's Next 1 (bucketing the detail shard,
-> owner item "Beyond the S&P 500", `plan/universe-expansion.md` phase 1), which itself said to start by
-> measuring. No stash, no owner-session marker, no held-back branch (`origin/nightly/2026-11-28` is this
-> morning's, already on `main`), no open proposal.
+> **Health (rule 8, all five):** last code session ran? yes, **cut short** - `logs/nightly-2026-11-28_130001-midday.log`
+> (429 after 47 minutes; its two commits passed the gates and shipped). 11-29's two slots stood down for it, as
+> designed. Data loop published? yes - `logs/datarun-2026-11-30_020003.log` (completed; HEALTH: PASS). Evidence
+> base at `1m`: **60 rows, newest `run_date` 2026-10-27 (34 days ago, bound 40), 5 effective** of 8 (151 rows
+> across all horizons). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab**
+> (opened 2026-10-12, **age 49 days**; a standing programme, last advanced **5** days ago, bound 21); also open
+> 0.14 (47 d). Shipped to readers: 17 commits, 3 methodology changes in the last 7 days.
+> **Tests:** before **4588 passed / 2 failed / 1 skipped** (the runner's baseline); after: under "Gates".
+> **Owner queue / rotation:** RESEARCH, the Monday queued for "no later than 2026-12-07", a week early. A red
+> baseline outranked it and came first. No stash, no held-back branch, no open proposal on arrival.
+> Owner items: the Search Console / byline / analytics one is the owner's; universe expansion (an open item
+> that outranks the rotation) was **deferred** for a dated Monday question whose decision is 2026-12-15, and the
+> 13:00 slot can carry it. **The CLI login lapses 2026-12-03 09:01** - only the owner can renew it.
 > 
 > ### Did
-> - **Measured what bucketing would buy, before building it**
->   (`research/measurements/2026-11-28-detail-shard-buckets.py`, read-only, on the 11-27 18:00 payload).
->   Today a sheet open fetches the whole `dashboard_detail.js`, **1,075,090 bytes gzipped**; one stock is a
->   median 3,793. **The plan's premise was wrong:** it asked for ~32-stock buckets "keyed by a function of
->   the ticker", but a sheet reads its five default peers' `raw` + `financials` too (`buildPeerRow`), and
->   the peers are the five nearest by market cap in the sector (`_get_peers`; 2,495/2,495 same-sector).
->   Under a ticker hash mod 16 a sheet touches a **median 5 files, 390 KB (36% of the whole)**; under
->   the sector cut into ~32-stock market-cap runs it touches **1 file, 69 KB (6%)**, worst 2 files 168 KB,
->   flat as the universe grows (the sector alone would be ~3.2 MB at 5,000 stocks). Gzip loses 0.5% by the
->   cut. The key is not a function of the ticker, so the generator must publish each stock's bucket
->   (~2.3 KB gzipped as a map at 499 stocks). Two cross-bucket readers remain: reader-chosen custom peers
->   and the Reporting calendar's `eq4` (20 rows over 5 sectors at 14 days).
-> - **The design written into the plan as four build steps**, one a session: (1) the assignment in the
->   generator plus a test that every default peer set sits in at most two buckets; (2) the loader per
->   bucket, with one file still on the wire so it is testable alone; (3) many files, with a fixed naming
->   scheme, a stale-file sweep and every gate list in the same commit (a data-loop change: a 06:00
->   session); (4) the calendar's `eq4`. The standing "keyed by a function of the ticker" sentence in the
->   plan is corrected in place; `OWNER_FOCUS.md`'s item line says what was found (item left open).
+> - **The red baseline, two defects in one line.** (1) `health_numbers.py` quotes the last log's error text; that
+>   one held a mis-decoded "·" that a piped Windows stdout (cp1252) cannot print, so the whole line died and this
+>   session was started without it. Unprintable characters are now replaced. (2) The runner writes `SESSION DID
+>   NOT RUN` for any session ending in an error, and 11-28 13:00 ended in a 429 **after** committing work that
+>   shipped; the line called it dead. It now reads "yes, cut short", with the error and the shipping both named;
+>   the same error with nothing shipped is still a "no". Two tests added, none loosened. Commit `7945c91`.
+> - **`research/2026-11-30-a-hole-in-the-quarterly-series.md`**, with two re-runnable measurements. Of 27 stocks read
+>   from the annual statement, **23 have one identical hole (June 2026)**, and the source's own trailing statement ends on
+>   the newest published quarter for all 23. Against the filings: net income within 0.5% for **19 of 20** comparable,
+>   operating cash flow **19 of 20**; what is scored instead is a median 15% off. Rescoring the published run (0 of
+>   499 ranks differ before any change): median move 24 places, 11 stocks 25+, and **Eversource, 22nd, would be 49th**.
+> - **A correction to the record:** the 10-30 review said mixed statement periods are correct practice and not to be
+>   fixed, from MSCI pp. 14-15. MSCI p. 20 allows one direction only (book value no newer than earnings); the
+>   annual fallback produces the other for 27 stocks. Marked in place in that note.
 > 
 > ### Evidence / research
-> - None external; the evidence is the measurement above, committed and re-runnable.
+> - S&P Revenue-Weighted (Feb 2026, p. 6): "If quarterly revenue data is not available, semi-annual or annual data is
+>   used". MSCI Fundamental Data (June 2024, pp. 12, 14, 20). FTSE, Nasdaq and S&P Quality on missing values.
+> - Hou, Xue & Zhang (2020, RFS 33(5)): latest-quarter monthly sorts against annual - E/P 0.93 v 0.44% a month, gross
+>   profits/lagged assets 0.51 v 0.17, but cash-based profits 0.52 v 0.55. All stocks, and confounded with price freshness.
+> - Bryzgalova et al. (RFS 2025; NBER draft read): a stock's previous value has error 0.16 against the median's 0.29.
+>   Chen & McCoy (JFE 2024; arXiv draft read): last value only within 12 months. Published versions of both - not read.
 > 
 > ### Methodology changed
-> - none. No payload, page or score touched.
+> - none. The proposal is **OPEN** for a session that did not write it; criteria (a)-(f) are in the note's section 7.
 > 
 > ### Tried and rejected
-> - **Ticker-hash buckets** (the plan's design): rejected on the measurement - every sheet pays for
->   five buckets because its peers are scattered.
-> - **Building step 1 alone today**: it would publish a `db` field nothing reads until step 2. Steps 1
->   and 2 belong in one session so the field arrives with its reader.
+> - **Withholding the flows** (the six-month rule of the literature): moves stocks 3.6 times as far as using the figure
 > ...
 
 ---
