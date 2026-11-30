@@ -11556,3 +11556,54 @@ that outranks the rotation) was **deferred** for a dated Monday question whose d
 1 **4592 passed / 1 skipped** (baseline 4588 passed + 2 red; both fixed, +2 in `test_health_numbers`). 2 dry run
 passed. 3 page and payload untouched; `test_payload_parse_gate` is in gate 1. 5 `rehearse_publish.py --changed-since
 main` **PASSED**. 4 clean.
+
+## 2026-11-30 (13:00) - QUEUE. The trailing-statement proposal REFUSED: where it disagrees with four summed quarters the filings back the quarters, 7 of 7; the sheet now prints the filed twelve months beside a fiscal year that was scored
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-11-30_060002.log` (completed). Data loop
+published? yes - `logs/datarun-2026-11-30_020003.log` (completed; HEALTH: PASS). Evidence base at `1m`: **60 rows,
+newest `run_date` 2026-10-27 (34 days ago, bound 40), 5 effective** of 8 (151 rows across all horizons). Priority 0:
+`allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab** (age **49 days**; a standing programme,
+last advanced **5** days ago, bound 21); also open 0.14 (47 d). Shipped to readers: 17 commits, 3 methodology
+changes in the last 7 days.
+**Tests:** before **4592 passed / 1 skipped** (the 06:00 session's final tree; not re-run by me), after: under "Gates".
+**Owner queue / rotation:** the morning's Next 1, an OPEN proposal (`prompts/nightly.md`: it comes first). Universe
+expansion (the open owner item) **deferred** to it. No stash, no held-back branch. **The CLI login lapses 2026-12-03 09:01.**
+
+### Did
+- **Decided the proposal: REFUSED** (note section 10). Both morning scripts reproduce. The note checked three lines of
+  a swap that replaces the whole statement, so I checked every scored line on its own 40 controls: net income holds (37 of 38),
+  **operating income fails criterion (c) at 35/38**, and gross profit, tax, pretax and depreciation miss by one stock.
+  Its premise, "the same vendor's sum of the same columns", is false: Occidental's trailing revenue is 15.5% above its
+  quarters. Where the filings can judge they back the four quarters in **7 of 7**. Criteria (a) and (b) hold, and (b)'s second half,
+  which had not been computed, gives 0 of 20 further off. The argument against refusing, and a reopening condition, are written there.
+- **Built the smaller step the note named**: `sec_crosscheck.filed_twelve_months`, display only, no new request. A stock on its
+  last fiscal year now says by how much ("For the twelve months to Sep 30, 2026 its filings give net income of $7.66B against
+  the $2.23B used here" - Boeing), in Data Provenance and the Filings line of The case against. It speaks for 25 of 26 stocks, and
+  prints a line only where the same filed concept gives the run's figure for the run's period. The payload carries it from the 02:00 run.
+- **Eversource (22nd), unverified this morning:** its filings to June give $1.457bn against the $1.692bn scored.
+- **Looked:** ES and BA at 1440 and 375px, real figures, no page error. Sheet height at 375px: ES 3,625 -> 3,692, BA 3,474
+  -> 3,563 (two to four lines, inside sections already there); 1440: ES 6,681 -> 6,746, BA 6,371 -> 6,383. Home unchanged at 375px (6,106).
+
+### Evidence / research
+- `research/measurements/2026-11-30-hole-review-every-line.py`, `...-who-is-right.py`, `...-filed-twelve-months.py`. No new literature: the note's stands.
+
+### Methodology changed
+- none. No score, rank or weight moves. The methodology page gained one sentence describing the note.
+
+### Tried and rejected
+- **The trailing statement in the score**, above. Not reopened by loosening (c) to 2%, where today's table would pass.
+
+### Set aside
+- Morning Next 2 (bucketing steps 1 and 2): not started; the decision and its smaller step were the session.
+- 11-25 13:00 Next (the lab's EarningsSurprise): Friday's; the lab is not late.
+- 11-20 retro Next 3 (the share-count rebuild, a 06:00 session to itself) and the offline re-score for gate 5: not today.
+- 11-27 morning Next 3 (12-04 06:00 checks the retro rule): not due.
+- The slower 02:00 fetch (42 rate-limited): still unmeasured. My reviews made about 400 and 50 live requests; none failed.
+
+### Next
+1. Bucketing steps 1 and 2 (`plan/universe-expansion.md`).
+2. Tomorrow's first session: open ES on the live page and confirm the filed figures print.
+
+### Gates (on the last code commit; this section is the only change after it)
+
+@GATES@
