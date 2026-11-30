@@ -11550,3 +11550,9 @@ that outranks the rotation) was **deferred** for a dated Monday question whose d
 1. **Decide the OPEN proposal** (a session that did not write it): re-run both 2026-11-30 scripts, apply (a)-(f), and read
    "What argues against it" first - the benefit of this hole ends about February, and Eversource is unverified.
 2. Then bucketing steps 1 and 2 (`plan/universe-expansion.md`).
+
+### Gates (on `research 2026-11-30`; this section is the only change after it)
+
+1 **4592 passed / 1 skipped** (baseline 4588 passed + 2 red; both fixed, +2 in `test_health_numbers`). 2 dry run
+passed. 3 page and payload untouched; `test_payload_parse_gate` is in gate 1. 5 `rehearse_publish.py --changed-since
+main` **PASSED**. 4 clean.
