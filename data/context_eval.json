@@ -1,7 +1,7 @@
 {
- "as_of": "2026-11-27",
+ "as_of": "2026-11-30",
  "horizon": "1m",
- "log_dates": 32,
+ "log_dates": 33,
  "first_log": "2026-10-08",
  "gate_effective_observations": 8,
  "method": "Spearman IC between each context signal and the price return to the first log 30-40 days later; effective observations are non-overlapping one-month windows. Reporting only - nothing here moves a score.",
@@ -9,73 +9,73 @@
   "distance_from_200d": {
    "definition": "close / 200-day average - 1",
    "positive_ic_means": "stocks further above their 200-day average did better",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": -0.2023,
+   "mean_ic_all_days": -0.1989,
    "meets_gate": false
   },
   "distance_from_50d": {
    "definition": "close / 50-day average - 1",
    "positive_ic_means": "stocks further above their 50-day average did better",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": -0.0653,
+   "mean_ic_all_days": -0.0562,
    "meets_gate": false
   },
   "ma_distance_21_200": {
    "definition": "21-day average / 200-day average - 1 (Avramov, Kaplanski & Subrahmanyam 2021)",
    "positive_ic_means": "stocks whose short average sat further above the long one did better",
-   "daily_observations": 13,
+   "daily_observations": 15,
    "effective_observations": 1,
-   "mean_ic_all_days": -0.3057,
+   "mean_ic_all_days": -0.3008,
    "meets_gate": false
   },
   "return_1m": {
    "definition": "last month's price return",
    "positive_ic_means": "last month's winners kept winning (negative = reversal)",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": -0.007,
+   "mean_ic_all_days": 0.0122,
    "meets_gate": false
   },
   "return_5d": {
    "definition": "last week's price return",
    "positive_ic_means": "last week's winners kept winning (negative = reversal)",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": 0.1826,
+   "mean_ic_all_days": 0.1313,
    "meets_gate": false
   },
   "return_1m_vs_sector": {
    "definition": "last month's return minus its sector's median (Da, Liu & Schaumburg 2014)",
    "positive_ic_means": "sector-relative winners kept winning (negative = industry-relative reversal)",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": 0.0072,
+   "mean_ic_all_days": 0.0254,
    "meets_gate": false
   },
   "return_3m": {
    "definition": "last three months' price return",
    "positive_ic_means": "three-month winners kept winning",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": -0.0934,
+   "mean_ic_all_days": -0.1143,
    "meets_gate": false
   },
   "position_in_52w_range": {
    "definition": "(close - 52-week low) / (52-week high - low)",
    "positive_ic_means": "stocks nearer their 52-week high did better",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": -0.17,
+   "mean_ic_all_days": -0.1671,
    "meets_gate": false
   },
   "volume_ratio": {
    "definition": "20-day / 3-month average volume",
    "positive_ic_means": "heavier recent volume preceded better returns",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": 0.1393,
+   "mean_ic_all_days": 0.1273,
    "meets_gate": false
   },
   "options_expected_move": {
@@ -97,9 +97,9 @@
   "options_put_call_oi": {
    "definition": "put / call open interest",
    "positive_ic_means": "more put open interest preceded better returns",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": -0.1175,
+   "mean_ic_all_days": -0.1096,
    "meets_gate": false
   },
   "options_atm_iv": {
@@ -113,41 +113,41 @@
   "insider_buyers": {
    "definition": "officers and directors buying in 90 days",
    "positive_ic_means": "more insider buyers preceded better returns",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": 0.0009,
+   "mean_ic_all_days": 0.0023,
    "meets_gate": false
   },
   "insider_buy_value": {
    "definition": "dollar value of insider purchases, 90 days",
    "positive_ic_means": "larger insider purchases preceded better returns",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": -0.0014,
+   "mean_ic_all_days": 0.0006,
    "meets_gate": false
   },
   "rate_sensitivity": {
    "definition": "return per +1pp in the 10-year yield",
    "positive_ic_means": "rate-sensitive stocks did better",
-   "daily_observations": 14,
+   "daily_observations": 16,
    "effective_observations": 1,
-   "mean_ic_all_days": -0.0465,
+   "mean_ic_all_days": -0.0672,
    "meets_gate": false
   },
   "earnings_yield_vs_own_history": {
    "definition": "today's earnings yield as a percentile of its own past 60 month-ends",
    "positive_ic_means": "stocks whose earnings yield sat higher in their own range did better",
-   "daily_observations": 13,
+   "daily_observations": 15,
    "effective_observations": 1,
-   "mean_ic_all_days": 0.211,
+   "mean_ic_all_days": 0.2094,
    "meets_gate": false
   },
   "fcf_yield_vs_own_history": {
    "definition": "today's free-cash-flow yield as a percentile of its own past 60 month-ends",
    "positive_ic_means": "stocks whose FCF yield sat higher in their own range did better",
-   "daily_observations": 13,
+   "daily_observations": 15,
    "effective_observations": 1,
-   "mean_ic_all_days": 0.2802,
+   "mean_ic_all_days": 0.2838,
    "meets_gate": false
   }
  },
