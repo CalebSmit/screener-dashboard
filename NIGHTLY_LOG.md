@@ -11485,3 +11485,74 @@ morning's, already on `main`), no open proposal.
 1. Bucketing steps 1 and 2 together (`plan/universe-expansion.md`, 2026-11-28 13:00 Progress): the
    generator's market-cap-run assignment published per stock, and the loader made per-bucket with a
    single file still on the wire.
+
+## 2026-11-30 - RESEARCH. A hole in a company's quarterly series: 23 stocks are scored on last fiscal year's figures while the source's own trailing statement, equal to the filings for 19 of 20, sits unread (proposal OPEN). A red baseline first
+
+**Health (rule 8, all five):** last code session ran? yes, **cut short** - `logs/nightly-2026-11-28_130001-midday.log`
+(429 after 47 minutes; its two commits passed the gates and shipped). 11-29's two slots stood down for it, as
+designed. Data loop published? yes - `logs/datarun-2026-11-30_020003.log` (completed; HEALTH: PASS). Evidence
+base at `1m`: **60 rows, newest `run_date` 2026-10-27 (34 days ago, bound 40), 5 effective** of 8 (151 rows
+across all horizons). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab**
+(opened 2026-10-12, **age 49 days**; a standing programme, last advanced **5** days ago, bound 21); also open
+0.14 (47 d). Shipped to readers: 17 commits, 3 methodology changes in the last 7 days.
+**Tests:** before **4588 passed / 2 failed / 1 skipped** (the runner's baseline); after: under "Gates".
+**Owner queue / rotation:** RESEARCH, the Monday queued for "no later than 2026-12-07", a week early. A red
+baseline outranked it and came first. No stash, no held-back branch, no open proposal on arrival.
+Owner items: the Search Console / byline / analytics one is the owner's; universe expansion (an open item
+that outranks the rotation) was **deferred** for a dated Monday question whose decision is 2026-12-15, and the
+13:00 slot can carry it. **The CLI login lapses 2026-12-03 09:01** - only the owner can renew it.
+
+### Did
+- **The red baseline, two defects in one line.** (1) `health_numbers.py` quotes the last log's error text; that
+  one held a mis-decoded "·" that a piped Windows stdout (cp1252) cannot print, so the whole line died and this
+  session was started without it. Unprintable characters are now replaced. (2) The runner writes `SESSION DID
+  NOT RUN` for any session ending in an error, and 11-28 13:00 ended in a 429 **after** committing work that
+  shipped; the line called it dead. It now reads "yes, cut short", with the error and the shipping both named;
+  the same error with nothing shipped is still a "no". Two tests added, none loosened. Commit `7945c91`.
+- **`research/2026-11-30-a-hole-in-the-quarterly-series.md`**, with two re-runnable measurements. Of 27 stocks read
+  from the annual statement, **23 have one identical hole (June 2026)**, and the source's own trailing statement ends on
+  the newest published quarter for all 23. Against the filings: net income within 0.5% for **19 of 20** comparable,
+  operating cash flow **19 of 20**; what is scored instead is a median 15% off. Rescoring the published run (0 of
+  499 ranks differ before any change): median move 24 places, 11 stocks 25+, and **Eversource, 22nd, would be 49th**.
+- **A correction to the record:** the 10-30 review said mixed statement periods are correct practice and not to be
+  fixed, from MSCI pp. 14-15. MSCI p. 20 allows one direction only (book value no newer than earnings); the
+  annual fallback produces the other for 27 stocks. Marked in place in that note.
+
+### Evidence / research
+- S&P Revenue-Weighted (Feb 2026, p. 6): "If quarterly revenue data is not available, semi-annual or annual data is
+  used". MSCI Fundamental Data (June 2024, pp. 12, 14, 20). FTSE, Nasdaq and S&P Quality on missing values.
+- Hou, Xue & Zhang (2020, RFS 33(5)): latest-quarter monthly sorts against annual - E/P 0.93 v 0.44% a month, gross
+  profits/lagged assets 0.51 v 0.17, but cash-based profits 0.52 v 0.55. All stocks, and confounded with price freshness.
+- Bryzgalova et al. (RFS 2025; NBER draft read): a stock's previous value has error 0.16 against the median's 0.29.
+  Chen & McCoy (JFE 2024; arXiv draft read): last value only within 12 months. Published versions of both - not read.
+
+### Methodology changed
+- none. The proposal is **OPEN** for a session that did not write it; criteria (a)-(f) are in the note's section 7.
+
+### Tried and rejected
+- **Withholding the flows** (the six-month rule of the literature): moves stocks 3.6 times as far as using the figure
+  that exists, and Bryzgalova et al. measure it as the worst of the three stand-ins.
+- **MSCI's blank-ROE condition on its own:** touches four stocks, and the trailing statement satisfies it by construction.
+- **Treating this and DexCom as one question** (the 11-18 note): no filing needs to enter a score for this one.
+- **Infront's "not calculated" rule**, reported by a search summary: not on either page it cited, so not in the note.
+
+### Set aside
+- 11-28 13:00 Next 1 (bucketing steps 1 and 2): not done - the dated research Monday; it stays next for a build slot.
+- 11-27 morning Next 3 (12-04 06:00 checks the retro rule): not due.
+- 11-25 13:00 Next (the lab's EarningsSurprise): Friday's; the lab is not late.
+- 11-20 retro Next 3 (the share-count rebuild, a 06:00 session to itself): not today.
+- The offline re-score for gate 5: a dedicated session's work. Today's `...treatments-rescored.py` reproduces the
+  published ranks from a run folder in seconds and is a working starting point for it.
+- Seen, not worked: this morning's fetch was slower (575 s, 42 rate-limited, retry 147 s). `CLAUDE.md`'s "no 02:00 run
+  has been throttled" should be re-measured by whoever next touches the fetch.
+
+### Next
+1. **Decide the OPEN proposal** (a session that did not write it): re-run both 2026-11-30 scripts, apply (a)-(f), and read
+   "What argues against it" first - the benefit of this hole ends about February, and Eversource is unverified.
+2. Then bucketing steps 1 and 2 (`plan/universe-expansion.md`).
+
+### Gates (on `research 2026-11-30`; this section is the only change after it)
+
+1 **4592 passed / 1 skipped** (baseline 4588 passed + 2 red; both fixed, +2 in `test_health_numbers`). 2 dry run
+passed. 3 page and payload untouched; `test_payload_parse_gate` is in gate 1. 5 `rehearse_publish.py --changed-since
+main` **PASSED**. 4 clean.
