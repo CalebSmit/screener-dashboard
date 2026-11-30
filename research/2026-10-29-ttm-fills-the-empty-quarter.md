@@ -308,3 +308,7 @@ the change small.
   `cf 2026-05-31` against `is 2025-11-30`; DuPont `bs 2026-06-30` against `is 2025-12-31`. §5.2's
   two sources say to pair the latest of each. Do not "fix" this by holding a company to one
   period.
+  **Corrected 2026-11-30:** too strong. MSCI's own page 20 (2.2.2, five pages after the ones quoted in
+  5.2) calculates ROE only where the book value is dated *no later than* the earnings, and leaves
+  it blank otherwise. Earnings newer than equity is the norm; the reverse - what the annual fallback
+  produces - is not. `research/2026-11-30-a-hole-in-the-quarterly-series.md` section 4.

@@ -230,7 +230,9 @@ and a filing **corroborating** a figure the source itself supplies by another ro
 providers treat a company whose quarterly series has a hole - hold the last complete twelve
 months, carry the fiscal year, or admit a trailing figure once a second source agrees - and what
 does each do to the 26? From the literature and from documented practice, with the 10-29 and
-11-17 notes as its starting material. No design is proposed here.
+11-17 notes as its starting material. No design is proposed here. **Researched 2026-11-30:**
+`research/2026-11-30-a-hole-in-the-quarterly-series.md` - and measured, the two are *not* one question:
+the hole needs no filing in a score, because the source's own trailing statement carries the figure.
 
 ## 5. Finding: the check that feeds this layer cannot see twenty stocks, and said "0 days old"
 

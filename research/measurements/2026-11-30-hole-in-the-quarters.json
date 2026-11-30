@@ -1,0 +1,3503 @@
+{
+ "run": "2026-11-30T02:00:07.934232",
+ "flagged": [
+  {
+   "ticker": "ES",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1427842000.0,
+    "filed_ttm": null
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 13756644000.0,
+    "filed_ttm": null
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30",
+     "2025-03-31"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 183,
+    "hole_at": [
+     0,
+     1
+    ],
+    "ttm": 3984364000.0,
+    "filed_ttm": null
+   }
+  },
+  {
+   "ticker": "FDX",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-05-31",
+     "2026-02-28",
+     "2025-11-30",
+     "2025-08-31"
+    ],
+    "trailing_end": "2026-05-31",
+    "trailing_periods": 1,
+    "gap_days": -122,
+    "hole_at": [],
+    "ttm": 4433000000.0,
+    "filed_ttm": 4433000000.0,
+    "sum4": 4433000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-05-31",
+     "2026-02-28",
+     "2025-11-30",
+     "2025-08-31"
+    ],
+    "trailing_end": "2026-05-31",
+    "trailing_periods": 1,
+    "gap_days": -122,
+    "hole_at": [],
+    "ttm": 94720000000.0,
+    "filed_ttm": 94720000000.0,
+    "sum4": 94720000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-05-31",
+     "2026-02-28",
+     "2025-11-30",
+     "2025-08-31",
+     "2025-05-31"
+    ],
+    "trailing_end": "2026-05-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 8925000000.0,
+    "filed_ttm": 8925000000.0,
+    "sum4": 8925000000.0
+   }
+  },
+  {
+   "ticker": "CINF",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 2664000000.0,
+    "filed_ttm": 2664000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 13275000000.0,
+    "filed_ttm": 13275000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 3094000000.0,
+    "filed_ttm": 3094000000.0
+   }
+  },
+  {
+   "ticker": "REG",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 525330000.0,
+    "filed_ttm": 525330000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1649215000.0,
+    "filed_ttm": 1649215000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30",
+     "2025-03-31"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 183,
+    "hole_at": [
+     0,
+     1
+    ],
+    "ttm": 858144000.0,
+    "filed_ttm": 858144000.0
+   }
+  },
+  {
+   "ticker": "CHD",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 774800000.0,
+    "filed_ttm": 774800000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 6245600000.0,
+    "filed_ttm": 6245600000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1204600000.0,
+    "filed_ttm": 1204600000.0
+   }
+  },
+  {
+   "ticker": "EXR",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1039602000.0,
+    "filed_ttm": 1039602000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 3477438000.0,
+    "filed_ttm": 137348000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1911190000.0,
+    "filed_ttm": 1911190000.0
+   }
+  },
+  {
+   "ticker": "ILMN",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 895000000.0,
+    "filed_ttm": 895000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 4539000000.0,
+    "filed_ttm": 4539000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1230000000.0,
+    "filed_ttm": 1230000000.0
+   }
+  },
+  {
+   "ticker": "CPT",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1117666000.0,
+    "filed_ttm": 1117666000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1553572000.0,
+    "filed_ttm": 14933000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 712828000.0,
+    "filed_ttm": 712828000.0
+   }
+  },
+  {
+   "ticker": "BNY",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 6544000000.0,
+    "filed_ttm": 6544000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 21662000000.0,
+    "filed_ttm": null
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 9367000000.0,
+    "filed_ttm": 9367000000.0
+   }
+  },
+  {
+   "ticker": "FLEX",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1037000000.0,
+    "filed_ttm": null
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 30954000000.0,
+    "filed_ttm": null
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1610000000.0,
+    "filed_ttm": null
+   }
+  },
+  {
+   "ticker": "CHRW",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 668809000.0,
+    "filed_ttm": 668809000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 18217726000.0,
+    "filed_ttm": 18217726000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 534008000.0,
+    "filed_ttm": 534008000.0
+   }
+  },
+  {
+   "ticker": "TFC",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 5187000000.0,
+    "filed_ttm": 5187000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 19410000000.0,
+    "filed_ttm": null
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 6063000000.0,
+    "filed_ttm": 6063000000.0
+   }
+  },
+  {
+   "ticker": "AEE",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1599000000.0,
+    "filed_ttm": null
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 8932000000.0,
+    "filed_ttm": null
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 3149000000.0,
+    "filed_ttm": null
+   }
+  },
+  {
+   "ticker": "DTE",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1368000000.0,
+    "filed_ttm": 1368000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 16665000000.0,
+    "filed_ttm": null
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 3575000000.0,
+    "filed_ttm": 3495000000.0
+   }
+  },
+  {
+   "ticker": "BAC",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 32238000000.0,
+    "filed_ttm": 32119000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 120155000000.0,
+    "filed_ttm": 122968000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 41369000000.0,
+    "filed_ttm": 41369000000.0
+   }
+  },
+  {
+   "ticker": "MDLZ",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 4078000000.0,
+    "filed_ttm": 4078000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 39898000000.0,
+    "filed_ttm": 39898000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 5003000000.0,
+    "filed_ttm": 5003000000.0
+   }
+  },
+  {
+   "ticker": "FERG",
+   "net income": {
+    "quarters": [
+     "2026-06-30",
+     "2026-03-31",
+     "2025-10-31",
+     "2025-07-31",
+     "2025-04-30"
+    ],
+    "trailing_end": "2025-12-31",
+    "trailing_periods": 1,
+    "gap_days": -181,
+    "hole_at": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "ttm": 2006000000.0,
+    "filed_ttm": null
+   },
+   "revenue": {
+    "quarters": [
+     "2026-06-30",
+     "2026-03-31",
+     "2025-10-31",
+     "2025-07-31",
+     "2025-04-30"
+    ],
+    "trailing_end": "2025-12-31",
+    "trailing_periods": 1,
+    "gap_days": -181,
+    "hole_at": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "ttm": 31316000000.0,
+    "filed_ttm": null
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-06-30",
+     "2026-03-31",
+     "2025-10-31",
+     "2025-07-31",
+     "2025-04-30"
+    ],
+    "trailing_end": "2025-12-31",
+    "trailing_periods": 1,
+    "gap_days": -181,
+    "hole_at": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "ttm": 2181000000.0,
+    "filed_ttm": null
+   }
+  },
+  {
+   "ticker": "DD",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 301000000.0,
+    "filed_ttm": 301000000.0,
+    "sum4": 301000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 7061000000.0,
+    "filed_ttm": 3497000000.0,
+    "sum4": 3497000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2646000000.0,
+    "filed_ttm": null,
+    "sum4": 204000000.0
+   }
+  },
+  {
+   "ticker": "ETR",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 2064722000.0,
+    "filed_ttm": 2064722000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 14035376000.0,
+    "filed_ttm": 14035376000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 6174753000.0,
+    "filed_ttm": 6174753000.0
+   }
+  },
+  {
+   "ticker": "FDXF",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2025-11-30",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1,
+     2,
+     3
+    ],
+    "ttm": 481000000.0,
+    "filed_ttm": 481000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2025-11-30",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1,
+     2,
+     3
+    ],
+    "ttm": 9072000000.0,
+    "filed_ttm": 9072000000.0
+   },
+   "operating cash flow": {
+    "quarters": [],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1
+   }
+  },
+  {
+   "ticker": "APH",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 5932000000.0,
+    "filed_ttm": 5932000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 33046900000.0,
+    "filed_ttm": 33046900000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 6479400000.0,
+    "filed_ttm": 6479400000.0
+   }
+  },
+  {
+   "ticker": "DLR",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 926556000.0,
+    "filed_ttm": 926556000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 7096302000.0,
+    "filed_ttm": 7096302000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 2696439000.0,
+    "filed_ttm": 2696439000.0
+   }
+  },
+  {
+   "ticker": "LNT",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 934000000.0,
+    "filed_ttm": 934000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 4504000000.0,
+    "filed_ttm": 4504000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1178000000.0,
+    "filed_ttm": 1178000000.0
+   }
+  },
+  {
+   "ticker": "ABT",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 4701000000.0,
+    "filed_ttm": 4701000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 48229000000.0,
+    "filed_ttm": 48229000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 8855000000.0,
+    "filed_ttm": 8855000000.0
+   }
+  },
+  {
+   "ticker": "WELL",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 1666702000.0,
+    "filed_ttm": 1747889000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 13655082000.0,
+    "filed_ttm": 11443015000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 3331017000.0,
+    "filed_ttm": 3331017000.0
+   }
+  },
+  {
+   "ticker": "AMZN",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 134779000000.0,
+    "filed_ttm": 134779000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 797455000000.0,
+    "filed_ttm": 797455000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 168300000000.0,
+    "filed_ttm": 168300000000.0
+   }
+  },
+  {
+   "ticker": "BA",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 7656000000.0,
+    "filed_ttm": 7656000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 94913000000.0,
+    "filed_ttm": 94913000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30",
+     "2025-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     1
+    ],
+    "ttm": 4012000000.0,
+    "filed_ttm": 4012000000.0
+   }
+  }
+ ],
+ "control": [
+  {
+   "ticker": "EXPE",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2107000000.0,
+    "filed_ttm": 2107000000.0,
+    "sum4": 2107000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 16226000000.0,
+    "filed_ttm": 16226000000.0,
+    "sum4": 16226000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4556000000.0,
+    "filed_ttm": 4556000000.0,
+    "sum4": 4556000000.0
+   }
+  },
+  {
+   "ticker": "DECK",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1059823000.0,
+    "filed_ttm": 1059823000.0,
+    "sum4": 1059823000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 5577003000.0,
+    "filed_ttm": 5577003000.0,
+    "sum4": 5577003000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1128460000.0,
+    "filed_ttm": 1128460000.0,
+    "sum4": 1128460000.0
+   }
+  },
+  {
+   "ticker": "ACGL",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4377000000.0,
+    "filed_ttm": 4377000000.0,
+    "sum4": 4377000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 18071000000.0,
+    "filed_ttm": 18778000000.0,
+    "sum4": 18071000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 5673000000.0,
+    "filed_ttm": 5673000000.0,
+    "sum4": 5673000000.0
+   }
+  },
+  {
+   "ticker": "CNC",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1460000000.0,
+    "filed_ttm": 1460000000.0,
+    "sum4": 1460000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 203895000000.0,
+    "filed_ttm": 178862000000.0,
+    "sum4": 203895000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4724000000.0,
+    "filed_ttm": 4724000000.0,
+    "sum4": 4724000000.0
+   }
+  },
+  {
+   "ticker": "RL",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1072000000.0,
+    "filed_ttm": null,
+    "sum4": 1072000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 8537800000.0,
+    "filed_ttm": null,
+    "sum4": 8537800000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1543100000.0,
+    "filed_ttm": null,
+    "sum4": 1543100000.0
+   }
+  },
+  {
+   "ticker": "DLTR",
+   "net income": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1612500000.0,
+    "filed_ttm": 1612500000.0,
+    "sum4": 1612500000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 20068700000.0,
+    "filed_ttm": 20049400000.0,
+    "sum4": 20068700000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 3117000000.0,
+    "filed_ttm": null,
+    "sum4": 3117000000.0
+   }
+  },
+  {
+   "ticker": "STLD",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1959556000.0,
+    "filed_ttm": 1959556000.0,
+    "sum4": 1959556000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 22219882000.0,
+    "filed_ttm": 22219882000.0,
+    "sum4": 22219882000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1694758000.0,
+    "filed_ttm": 1694758000.0,
+    "sum4": 1694758000.0
+   }
+  },
+  {
+   "ticker": "EIX",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 3805000000.0,
+    "filed_ttm": 3637000000.0,
+    "sum4": 3805000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 18559000000.0,
+    "filed_ttm": 18559000000.0,
+    "sum4": 18559000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 6965000000.0,
+    "filed_ttm": 6965000000.0,
+    "sum4": 6965000000.0
+   }
+  },
+  {
+   "ticker": "V",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 23504000000.0,
+    "filed_ttm": 23504000000.0,
+    "sum4": 23504000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 45903000000.0,
+    "filed_ttm": 45903000000.0,
+    "sum4": 45903000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 23728000000.0,
+    "filed_ttm": 23728000000.0,
+    "sum4": 23728000000.0
+   }
+  },
+  {
+   "ticker": "OXY",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 8230000000.0,
+    "filed_ttm": 8290000000.0,
+    "sum4": 8230000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 24974000000.0,
+    "filed_ttm": 21359000000.0,
+    "sum4": 21614000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 11858000000.0,
+    "filed_ttm": 11858000000.0,
+    "sum4": 11858000000.0
+   }
+  },
+  {
+   "ticker": "SPG",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4513274000.0,
+    "filed_ttm": 5247842000.0,
+    "sum4": 4513272000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 7153709000.0,
+    "filed_ttm": 7153709000.0,
+    "sum4": 7153709000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4304359000.0,
+    "filed_ttm": 4304359000.0,
+    "sum4": 4304359000.0
+   }
+  },
+  {
+   "ticker": "BF-B",
+   "net income": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 721000000.0,
+    "filed_ttm": 721000000.0,
+    "sum4": 721000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 3915000000.0,
+    "filed_ttm": 3915000000.0,
+    "sum4": 3915000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1013000000.0,
+    "filed_ttm": 1013000000.0,
+    "sum4": 1013000000.0
+   }
+  },
+  {
+   "ticker": "PAYX",
+   "net income": {
+    "quarters": [
+     "2026-08-31",
+     "2026-05-31",
+     "2026-02-28",
+     "2025-11-30",
+     "2025-08-31"
+    ],
+    "trailing_end": "2026-08-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1806000000.0,
+    "filed_ttm": 1806000000.0,
+    "sum4": 1806000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-08-31",
+     "2026-05-31",
+     "2026-02-28",
+     "2025-11-30",
+     "2025-08-31"
+    ],
+    "trailing_end": "2026-08-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 6602500000.0,
+    "filed_ttm": 6389400000.0,
+    "sum4": 6602500000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-08-31",
+     "2026-05-31",
+     "2026-02-28",
+     "2025-11-30",
+     "2025-08-31"
+    ],
+    "trailing_end": "2026-08-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2251800000.0,
+    "filed_ttm": 2251800000.0,
+    "sum4": 2251800000.0
+   }
+  },
+  {
+   "ticker": "INTU",
+   "net income": {
+    "quarters": [
+     "2026-10-31",
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31"
+    ],
+    "trailing_end": "2026-10-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4815000000.0,
+    "filed_ttm": 4815000000.0,
+    "sum4": 4815000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-10-31",
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31"
+    ],
+    "trailing_end": "2026-10-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 21917000000.0,
+    "filed_ttm": 21917000000.0,
+    "sum4": 21917000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-10-31",
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31"
+    ],
+    "trailing_end": "2026-10-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 9263000000.0,
+    "filed_ttm": 9263000000.0,
+    "sum4": 9263000000.0
+   }
+  },
+  {
+   "ticker": "VLTO",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1002000000.0,
+    "filed_ttm": 1002000000.0,
+    "sum4": 1002000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 5801000000.0,
+    "filed_ttm": 5801000000.0,
+    "sum4": 5801000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1156000000.0,
+    "filed_ttm": 1156000000.0,
+    "sum4": 1156000000.0
+   }
+  },
+  {
+   "ticker": "FCX",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 3445000000.0,
+    "filed_ttm": 5031000000.0,
+    "sum4": 3445000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 26442000000.0,
+    "filed_ttm": 25863000000.0,
+    "sum4": 26442000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 6217000000.0,
+    "filed_ttm": 6217000000.0,
+    "sum4": 6217000000.0
+   }
+  },
+  {
+   "ticker": "CSX",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 3581000000.0,
+    "filed_ttm": 3581000000.0,
+    "sum4": 3581000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 14942000000.0,
+    "filed_ttm": 14942000000.0,
+    "sum4": 14942000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 5602000000.0,
+    "filed_ttm": 5602000000.0,
+    "sum4": 5602000000.0
+   }
+  },
+  {
+   "ticker": "UHS",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1461754000.0,
+    "filed_ttm": 1461754000.0,
+    "sum4": 1461754000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 18352594000.0,
+    "filed_ttm": 18352594000.0,
+    "sum4": 18352594000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2056180000.0,
+    "filed_ttm": 2056180000.0,
+    "sum4": 2056180000.0
+   }
+  },
+  {
+   "ticker": "MDT",
+   "net income": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 5231000000.0,
+    "filed_ttm": 5231000000.0,
+    "sum4": 5231000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 37542000000.0,
+    "filed_ttm": 37542000000.0,
+    "sum4": 37541000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 8035000000.0,
+    "filed_ttm": 8035000000.0,
+    "sum4": 8035000000.0
+   }
+  },
+  {
+   "ticker": "TKO",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 287243000.0,
+    "filed_ttm": 287243000.0,
+    "sum4": 287243000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 5542104000.0,
+    "filed_ttm": 5542104000.0,
+    "sum4": 5542104000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1850560000.0,
+    "filed_ttm": 1850560000.0,
+    "sum4": 1850560000.0
+   }
+  },
+  {
+   "ticker": "ZTS",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2507000000.0,
+    "filed_ttm": 2486000000.0,
+    "sum4": 2486000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 9494000000.0,
+    "filed_ttm": 9508000000.0,
+    "sum4": 9508000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2728000000.0,
+    "filed_ttm": 2773000000.0,
+    "sum4": 2773000000.0
+   }
+  },
+  {
+   "ticker": "PTC",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1033284000.0,
+    "filed_ttm": 1033284000.0,
+    "sum4": 1033284000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2733431000.0,
+    "filed_ttm": 2733431000.0,
+    "sum4": 2733431000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 898609000.0,
+    "filed_ttm": 898609000.0,
+    "sum4": 898609000.0
+   }
+  },
+  {
+   "ticker": "SBAC",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 985206000.0,
+    "filed_ttm": 985206000.0,
+    "sum4": 985203000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2852218000.0,
+    "filed_ttm": 200613000.0,
+    "sum4": 2852219000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1298132000.0,
+    "filed_ttm": 1298132000.0,
+    "sum4": 1298132000.0
+   }
+  },
+  {
+   "ticker": "LULU",
+   "net income": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1417977000.0,
+    "filed_ttm": 1417977000.0,
+    "sum4": 1417977000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 11093955000.0,
+    "filed_ttm": 11093955000.0,
+    "sum4": 11093955000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1982033000.0,
+    "filed_ttm": 1982033000.0,
+    "sum4": 1982033000.0
+   }
+  },
+  {
+   "ticker": "INCY",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 403411000.0,
+    "filed_ttm": 403411000.0,
+    "sum4": 403411000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 6010754000.0,
+    "filed_ttm": 6010754000.0,
+    "sum4": 6010754000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 744992000.0,
+    "filed_ttm": 744992000.0,
+    "sum4": 744992000.0
+   }
+  },
+  {
+   "ticker": "MSFT",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 142631000000.0,
+    "filed_ttm": 142631000000.0,
+    "sum4": 142631000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 346445000000.0,
+    "filed_ttm": 346445000000.0,
+    "sum4": 346445000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 195878000000.0,
+    "filed_ttm": 195878000000.0,
+    "sum4": 195878000000.0
+   }
+  },
+  {
+   "ticker": "MCO",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2883000000.0,
+    "filed_ttm": 2883000000.0,
+    "sum4": 2883000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 8176000000.0,
+    "filed_ttm": 8176000000.0,
+    "sum4": 8176000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 3329000000.0,
+    "filed_ttm": 3329000000.0,
+    "sum4": 3329000000.0
+   }
+  },
+  {
+   "ticker": "MSI",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2084000000.0,
+    "filed_ttm": 2084000000.0,
+    "sum4": 2084000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 12603000000.0,
+    "filed_ttm": 12603000000.0,
+    "sum4": 12603000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2838000000.0,
+    "filed_ttm": 2838000000.0,
+    "sum4": 2838000000.0
+   }
+  },
+  {
+   "ticker": "LLY",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 27580000000.0,
+    "filed_ttm": 27579700000.0,
+    "sum4": 27579700000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 86462000000.0,
+    "filed_ttm": 86462000000.0,
+    "sum4": 86462000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 30645000000.0,
+    "filed_ttm": 30644600000.0,
+    "sum4": 30644600000.0
+   }
+  },
+  {
+   "ticker": "WMT",
+   "net income": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-10-31",
+    "trailing_periods": 1,
+    "gap_days": 92,
+    "hole_at": [
+     0
+    ],
+    "ttm": 20878000000.0,
+    "filed_ttm": null
+   },
+   "revenue": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-10-31",
+    "trailing_periods": 1,
+    "gap_days": 92,
+    "hole_at": [
+     0
+    ],
+    "ttm": 745179000000.0,
+    "filed_ttm": null
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-10-31",
+    "trailing_periods": 1,
+    "gap_days": 92,
+    "hole_at": [
+     0
+    ],
+    "ttm": 43549000000.0,
+    "filed_ttm": null
+   }
+  },
+  {
+   "ticker": "GNRC",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 301258000.0,
+    "filed_ttm": 301258000.0,
+    "sum4": 301258000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4619158000.0,
+    "filed_ttm": 4619158000.0,
+    "sum4": 4619158000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 600744000.0,
+    "filed_ttm": 600744000.0,
+    "sum4": 600744000.0
+   }
+  },
+  {
+   "ticker": "ECL",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2082700000.0,
+    "filed_ttm": 2082700000.0,
+    "sum4": 2082700000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 17372300000.0,
+    "filed_ttm": 17372300000.0,
+    "sum4": 17372300000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 3029200000.0,
+    "filed_ttm": 3029200000.0,
+    "sum4": 3029200000.0
+   }
+  },
+  {
+   "ticker": "CRL",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 40187000.0,
+    "filed_ttm": null,
+    "sum4": 40187000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 3976867000.0,
+    "filed_ttm": null,
+    "sum4": 3976867000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [
+     2,
+     3
+    ],
+    "ttm": 622407000.0,
+    "filed_ttm": null
+   }
+  },
+  {
+   "ticker": "MKC",
+   "net income": {
+    "quarters": [
+     "2026-08-31",
+     "2026-05-31",
+     "2026-02-28",
+     "2025-11-30",
+     "2025-08-31"
+    ],
+    "trailing_end": "2026-08-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1490500000.0,
+    "filed_ttm": 1490500000.0,
+    "sum4": 1496600000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-08-31",
+     "2026-05-31",
+     "2026-02-28",
+     "2025-11-30",
+     "2025-08-31"
+    ],
+    "trailing_end": "2026-08-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 7685700000.0,
+    "filed_ttm": 7685700000.0,
+    "sum4": 7685700000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-08-31",
+     "2026-05-31",
+     "2026-02-28",
+     "2025-11-30",
+     "2025-08-31"
+    ],
+    "trailing_end": "2026-08-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1140800000.0,
+    "filed_ttm": 1140800000.0,
+    "sum4": 1140800000.0
+   }
+  },
+  {
+   "ticker": "CME",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4415900000.0,
+    "filed_ttm": 4415900000.0,
+    "sum4": 4415900000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 6972300000.0,
+    "filed_ttm": 6972300000.0,
+    "sum4": 6972300000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4426800000.0,
+    "filed_ttm": 4426800000.0,
+    "sum4": 4426800000.0
+   }
+  },
+  {
+   "ticker": "DDOG",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 262015000.0,
+    "filed_ttm": 262015000.0,
+    "sum4": 262015000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4278164000.0,
+    "filed_ttm": 4278164000.0,
+    "sum4": 4278164000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1267515000.0,
+    "filed_ttm": 1267515000.0,
+    "sum4": 1267515000.0
+   }
+  },
+  {
+   "ticker": "PH",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 3724000000.0,
+    "filed_ttm": 3725000000.0,
+    "sum4": 3724000000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 22407000000.0,
+    "filed_ttm": 22407000000.0,
+    "sum4": 22407000000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4334000000.0,
+    "filed_ttm": 4334000000.0,
+    "sum4": 4334000000.0
+   }
+  },
+  {
+   "ticker": "RVTY",
+   "net income": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 253201000.0,
+    "filed_ttm": null,
+    "sum4": 253201000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 2941761000.0,
+    "filed_ttm": null,
+    "sum4": 2941761000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-09-30",
+     "2026-06-30",
+     "2026-03-31",
+     "2025-12-31",
+     "2025-09-30"
+    ],
+    "trailing_end": "2026-09-30",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 655837000.0,
+    "filed_ttm": null,
+    "sum4": 655837000.0
+   }
+  },
+  {
+   "ticker": "CRWD",
+   "net income": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-10-31",
+    "trailing_periods": 1,
+    "gap_days": 92,
+    "hole_at": [
+     0
+    ],
+    "ttm": 117313000.0,
+    "filed_ttm": 117313000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-10-31",
+    "trailing_periods": 1,
+    "gap_days": 92,
+    "hole_at": [
+     0
+    ],
+    "ttm": 5745320000.0,
+    "filed_ttm": null
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-10-31",
+    "trailing_periods": 1,
+    "gap_days": 92,
+    "hole_at": [
+     0
+    ],
+    "ttm": 2284250000.0,
+    "filed_ttm": 2284250000.0
+   }
+  },
+  {
+   "ticker": "COO",
+   "net income": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 570300000.0,
+    "filed_ttm": 570300000.0,
+    "sum4": 570300000.0
+   },
+   "revenue": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 4236900000.0,
+    "filed_ttm": 4236900000.0,
+    "sum4": 4236900000.0
+   },
+   "operating cash flow": {
+    "quarters": [
+     "2026-07-31",
+     "2026-04-30",
+     "2026-01-31",
+     "2025-10-31",
+     "2025-07-31"
+    ],
+    "trailing_end": "2026-07-31",
+    "trailing_periods": 1,
+    "gap_days": 0,
+    "hole_at": [],
+    "ttm": 1033300000.0,
+    "filed_ttm": 1033300000.0,
+    "sum4": 1033300000.0
+   }
+  }
+ ]
+}
