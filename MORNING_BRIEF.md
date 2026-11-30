@@ -1,4 +1,4 @@
-# Morning Brief - Monday 30 November 2026, 06:37
+# Morning Brief - Monday 30 November 2026, 13:50
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -17,7 +17,7 @@ terminal on the PC and run:
 | | |
 |---|---|
 | Data run (2 AM) | **completed** - last ran today |
-| Code session (latest) | **completed** - last ran today |
+| Code session (latest) | **held back by its gates (work kept on its branch, not on main)** - last ran today |
 | Dashboard data from | 2026-11-30 02:00 |
 | Stocks scored | 499 |
 | With a price | 499/499 |
@@ -50,14 +50,22 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 ## Things that needed attention
 
 - ATTENTION - CLI LOGIN EXPIRES 2026-12-03 09:01 (in 3 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
-- BASELINE main was RED on arrival: 2 pre-existing failure(s). The session did not cause these:
-- tests/test_health_numbers.py::test_the_real_logs_do_not_report_a_shipped_session_as_dead
-- tests/test_health_numbers.py::test_the_script_prints_one_line_and_never_fails_its_caller
+- BASELINE main was RED on arrival: 1 pre-existing failure(s). The session did not cause these:
+- tests/test_peer_row_one_path.py::test_a_company_prints_the_same_row_on_its_own_sheet_and_as_a_peer
 - BASELINE fixing a red main outranks the day's focus - gate 1 below will refuse the merge until it is green.
-- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-11-30_060002.baseline.txt
+- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-11-30_130002-midday.baseline.txt
+- GATE 1 tests: FAIL (=========================== short test summary info =========================== FAILED tests/test_peer_row_one_path.py::test_a_company_prints_the_same_row_on_its_own_sheet_and_as_a_peer 1 failed, 4597 passed, 1 skipped, 393 warnings in 255.69s (0:04:15))
+- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-11-30_130002-midday.gate1.txt
+- GATE 1 attribution: 0 new, 1 inherited from a main that was already red.
+- inherited: tests/test_peer_row_one_path.py::test_a_company_prints_the_same_row_on_its_own_sheet_and_as_a_peer
+- GATE 5 note: ENGINE CHANGED since run bc44a3e11604 was scored (run_screener.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
+- SHIP GATES FAILED: tests. Not merging.
+- Work pushed to nightly/2026-11-30 for inspection. origin/main verified clean (reverted if the earlier push had reached it).
+- Run finished with failing gates - see above.
 
 ## What changed in the repo
 
+- `305ebcc brief: code session 2026-11-30`
 - `8bdf460 NIGHTLY_LOG 2026-11-30: gates`
 - `a9c9e1c research 2026-11-30: a hole in the quarterly series - practice, literature, and what each treatment does (proposal OPEN)`
 - `7945c91 health line: survives an unprintable character, and a session cut short whose work shipped is not 'did not run'`
