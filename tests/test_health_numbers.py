@@ -102,6 +102,32 @@ def test_a_session_that_did_not_run_says_so_and_why(tmp_path, monkeypatch):
     assert got.startswith("**no**") and "Failed to authenticate" in got
 
 
+def test_a_session_cut_short_whose_commits_shipped_says_both(tmp_path, monkeypatch):
+    """2026-11-28 13:00: a 429 after 47 minutes, two commits already made, gates passed, merged."""
+    monkeypatch.setattr(hn.wb, "LOGS", tmp_path)
+    head = "[13:54:39] [ERROR] SESSION DID NOT RUN: API error 429 - You've hit your 5-hour limit\n"
+    tail = "[14:07:06] [INFO] Writing morning brief...\n"
+    _log(tmp_path, "nightly-a.log",
+         head + "[14:07:06] [INFO] === Run complete: shipped to main ===\n" + tail, 1000)
+    got = hn.last_code_session()
+    assert got.startswith("yes, cut short") and "429" in got and "shipped to main" in got
+    # the same error with nothing committed is still a session that did not run
+    _log(tmp_path, "nightly-b.log",
+         head + "[14:07:06] [INFO] === Run complete (no changes) ===\n" + tail, 2000)
+    assert hn.last_code_session().startswith("**no** - `logs/nightly-b.log`")
+
+
+def test_a_character_the_console_cannot_print_does_not_cost_the_line(monkeypatch):
+    """A piped Windows stdout is cp1252; a quoted log line is not. Main was red on 2026-11-30."""
+    import io
+    buf = io.BytesIO()
+    monkeypatch.setattr(hn, "line", lambda today=None: "**Health** limit " + chr(0x252C) + chr(0x2556) + " resets")
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(buf, encoding="cp1252"))
+    assert hn.main() == 0
+    sys.stdout.flush()
+    assert buf.getvalue().decode("cp1252").strip() == "**Health** limit ?? resets"
+
+
 # The health line the runner prints into every log, verbatim in shape: it quotes a *previous*
 # session's verdict, so it carries the phrase "SESSION DID NOT RUN" into the log of a session
 # that ran perfectly. Note "RUN (" rather than the runner's "RUN:".

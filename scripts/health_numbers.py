@@ -67,6 +67,13 @@ def last_code_session() -> str:
         marker = next((m for m in (DID_NOT_RUN.search(ln) for ln in lines) if m), None)
         if marker:
             why = marker.group(1).strip()
+            # 2026-11-30: the runner writes this marker for any session that ends in an error, and
+            # one cut off by a usage limit 47 minutes in (2026-11-28 13:00) had already committed
+            # work that the gates passed and merged. It ran, and its work is live: say both. A
+            # session that failed with nothing committed never prints "shipped" and stays a "no".
+            if wb.said(lines, wb.COMPLETED[1]):
+                return (f"yes, cut short - `logs/{path.name}` (ended on an error: {why[:140]}; "
+                        "what it had committed passed the gates and shipped to main)")
             return f"**no** - `logs/{path.name}`: SESSION DID NOT RUN ({why[:140]})"
         state, _ = wb.outcome(lines)
         # A refused session whose work has since reached main ran and its work landed: not an alarm.
@@ -256,6 +263,12 @@ def line(today: datetime | None = None) -> str:
 
 
 def main() -> int:
+    # The line quotes log text, and a piped Windows stdout is cp1252: one character it cannot
+    # write cost the 2026-11-30 session its whole health line and turned main red.
+    try:
+        sys.stdout.reconfigure(errors="replace")
+    except (AttributeError, ValueError, OSError):
+        pass
     try:
         print(line())
     except Exception as e:  # noqa: BLE001 - a helper that prints a status must not be the failure
