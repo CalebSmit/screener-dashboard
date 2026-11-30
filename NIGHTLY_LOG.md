@@ -11598,12 +11598,16 @@ expansion (the open owner item) **deferred** to it. No stash, no held-back branc
 - 11-25 13:00 Next (the lab's EarningsSurprise): Friday's; the lab is not late.
 - 11-20 retro Next 3 (the share-count rebuild, a 06:00 session to itself) and the offline re-score for gate 5: not today.
 - 11-27 morning Next 3 (12-04 06:00 checks the retro rule): not due.
-- The slower 02:00 fetch (42 rate-limited): still unmeasured. My reviews made about 400 and 50 live requests; none failed.
+- The slower 02:00 fetch (42 rate-limited): still unmeasured. This session made about 690 live
+  requests between 13:05 and 13:20 (three scripts); none failed.
 
 ### Next
 1. Bucketing steps 1 and 2 (`plan/universe-expansion.md`).
 2. Tomorrow's first session: open ES on the live page and confirm the filed figures print.
 
-### Gates (on the last code commit; this section is the only change after it)
+### Gates (on `overview regenerated`; this section, the request count and one word in the note changed after it)
 
-@GATES@
+1 **4598 passed / 1 skipped** (4592 + 5 in `test_filed_twelve_months` + 1 in `test_dead_badges`). 2 dry run passed. 3 payload
+byte-identical, page rebuilt from the generator. 5 rehearsal **PASSED** - its first run failed on the un-regenerated
+`SCREENER_OVERVIEW.md`, which is what gate 5 is for; it prints `ENGINE CHANGED` because `run_screener.py` carries the methodology sentence (no
+scoring code changed), and the new payload field's branch has its browser test. 4 clean.

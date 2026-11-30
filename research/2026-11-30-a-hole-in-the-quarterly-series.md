@@ -324,7 +324,7 @@ after seeing the others, would be choosing the answer.
 
 **The premise is what failed.** Section 7 rests on "the trailing series is the same vendor's sum of the
 same columns". It is not: Occidental's trailing revenue is 15.5% above its four quarters, its capex
-14.9% below, and eight lines disagree; Zoetis differs on most lines by 0.5-1.6%. Where the filings can
+14.9% below, and ten of 13 lines disagree; Zoetis differs on most lines by 0.5-1.6%. Where the filings can
 say which is right, **they back the four quarters in 7 of 7 cases and the trailing statement in none**
 (Occidental's tax and capex and three Zoetis lines match the filing to 0.00% on the quarters). A plausible reading
 for Occidental is a trailing statement still holding the figures from before a restatement; *why* was
