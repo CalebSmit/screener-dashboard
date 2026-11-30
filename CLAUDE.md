@@ -783,10 +783,12 @@ The narrative to 2026-11-19 is in `DECISIONS.md` "0.14, the filings cross-check 
 - **Co-registrant filings**: `sec_fundamentals.refresh_companyfacts` follows a >150-day gap to the
   co-registrants' records only for a filing the listed company leads. Read the refresh's "still
   gapped" line in February 2027, when the first combined 10-Ks arrive.
-- **Do not patch a hole in the quarterly series with a filings fallback** (refused 2026-10-15,
-  section 3c); the question was researched 2026-11-30
-  (`research/2026-11-30-a-hole-in-the-quarterly-series.md`: proposal OPEN, on the source's own
-  trailing statement - no filing enters a score, and DexCom's 2026-12-15 decision is untouched).
+- **Do not patch a hole in the quarterly series** with a filings fallback (refused 2026-10-15,
+  section 3c) **or with the source's trailing statement** (refused 2026-11-30,
+  `research/2026-11-30-a-hole-in-the-quarterly-series.md` section 10: it is *not* the sum of the same
+  quarters - where they differ the filings back the quarters, 7 of 7; the reopening condition is there).
+  The stock's page prints the filed twelve months beside the fiscal year scored
+  (`sec_crosscheck.filed_twelve_months`, display only).
 
 **3. Backtest v2 - step 1 DONE on both halves, step 3's record layer BUILT, step 4's harness
 BUILT (2026-10-15).** `plan/backtest-v2.md` governs; **the measurement record is `DECISIONS.md`

@@ -1168,6 +1168,14 @@ def _attach_filing_check(stock_detail: dict, facts=None, run_date=None) -> int:
             stock_detail[ticker]["newer_filing"] = nf
     except Exception as exc:  # noqa: BLE001 - provenance must never stop a build
         print(f"WARNING: newer-filing check skipped ({type(exc).__name__}: {exc})")
+    # how far that period is from the fiscal year scored, where the filings say (2026-11-30)
+    try:
+        for ticker, ft in X.filed_twelve_months({"stock_detail": stock_detail,
+                                                 "kpis": {"run_timestamp": run_date}},
+                                                facts).items():
+            stock_detail[ticker]["filed12"] = ft
+    except Exception as exc:  # noqa: BLE001 - provenance must never stop a build
+        print(f"WARNING: filed-twelve-months note skipped ({type(exc).__name__}: {exc})")
     checked = 0
     if df.empty or "rel_diff" not in df:
         return 0
@@ -5020,6 +5028,19 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
     }}
 
     // Shared formatters for snapshot + peers
+    // The filed twelve months beside the fiscal year scored (sec_crosscheck.filed_twelve_months,
+    // 2026-11-30). One sentence for both places that say a stock is a period behind its filings.
+    function filedTwelve(s) {{
+        const f = s.filed12;
+        if (!f || !f.end) return '';
+        const t = new Date(f.end + 'T00:00:00');
+        const day = isNaN(t) ? f.end : t.toLocaleDateString('en-US', {{ month: 'short', day: 'numeric', year: 'numeric' }});
+        // two decimals, so two different figures do not print as the same one ($1.04B, $0.88B)
+        const usd = v => (v < 0 ? '−' : '') + '$' + (Math.abs(v) >= 1e9 ? (Math.abs(v) / 1e9).toFixed(2) + 'B' : (Math.abs(v) / 1e6).toFixed(0) + 'M');
+        const part = [['ni', 'net income'], ['ocf', 'operating cash flow']].filter(p => Array.isArray(f[p[0]]))
+            .map(p => p[1] + ' of ' + usd(f[p[0]][1]) + ' against the ' + usd(f[p[0]][0]) + ' used here');
+        return part.length ? 'For the twelve months to ' + day + ' its filings give ' + part.join(', and ') + '.' : '';
+    }}
     const fmtBig = (v) => {{
         if (v === null || v === undefined) return '\u2014';
         const abs = Math.abs(v);
@@ -5989,7 +6010,8 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
             html += '<p class="provenance-line provenance-limit" id="provenance-newer-filing"><strong>A period behind the filings.</strong> The company filed its ' +
                 escapeHtml(nf.form) + ' for the period to ' + fmtD(nf.end) + ' on ' + fmtD(nf.filed) +
                 (fl.annual_instead && !fl.q_rejected
-                    ? '. The figures here are the last fiscal year&rsquo;s instead, for the reason given above.</p>'
+                    ? '. The figures here are the last fiscal year&rsquo;s instead, for the reason given above.' +
+                        (filedTwelve(s) ? ' ' + escapeHtml(filedTwelve(s)) + ' The filed figures are shown for comparison; no score reads them.' : '') + '</p>'
                     : '. The data source had not published that period when this run fetched, so the figures here are the period before.</p>');
         }}
         const xk = s.xchk || {{}};
@@ -14440,7 +14462,7 @@ def _js_drilldown() -> str:
         if (nf && nf.end) items.push({ k: 'behind', label: 'Filings', go: 'section-provenance',
             text: 'The company filed its ' + nf.form + ' for the period to ' + caseDay(nf.end) + ' on ' + caseDay(nf.filed) +
                   (fl.annual_instead && !fl.q_rejected
-                      ? '. The source’s quarterly ' + fl.annual_instead + ' could not be summed to twelve months, so the figures here are the last fiscal year’s instead.'
+                      ? '. The source’s quarterly ' + fl.annual_instead + ' could not be summed to twelve months, so the figures here are the last fiscal year’s instead.' + (filedTwelve(s) ? ' ' + filedTwelve(s) : '')
                       : '. The data source had not published that period when this run fetched, so the figures here are the period before.') });
         return { items: items, clear: clear, na: na, wait: wait };
     }

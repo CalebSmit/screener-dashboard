@@ -656,6 +656,26 @@ CLAIMS: tuple[Claim, ...] = (
         ),
     ),
     Claim(
+        id="drilldown.filed_twelve_months",
+        surface=DRILLDOWN,
+        asserts=(
+            "For a stock scored on its last fiscal year because its quarters could not be summed, "
+            "the panel and the case summary print the net income and operating cash flow its own "
+            "filings give for the twelve months to the newest period filed by the run date, beside "
+            "the figures used, and only from a filed line that matches the figure used for the "
+            "period used. No score reads the filed figures."
+        ),
+        made_true_by="sec_crosscheck:filed_twelve_months",
+        checked_by=(
+            "tests/test_filed_twelve_months.py::test_the_filed_twelve_months_is_the_filers_own_identity",
+            "tests/test_filed_twelve_months.py::test_a_line_that_is_not_the_one_used_is_left_out",
+            "tests/test_filed_twelve_months.py::test_only_a_replaced_statement_and_only_filings_made_by_the_run_date",
+            "tests/test_filed_twelve_months.py::test_it_reaches_no_score",
+            "tests/test_filed_twelve_months.py::test_the_methodology_page_says_so",
+            "tests/test_dead_badges.py::test_the_filed_twelve_months_is_printed_in_both_places",
+        ),
+    ),
+    Claim(
         id="drilldown.ltm_rolled",
         surface=DRILLDOWN,
         asserts=(
