@@ -11669,3 +11669,10 @@ proposal (yesterday's refusal is on the merged branch). **The CLI login lapses 2
 2. **A price history that stops before the price date.** Yahoo serves no SNDK close from Nov 20 to Nov 27: its volatility, drawdown and
    trend end Nov 19 beside a Nov 30 price, and nothing says so for the stock ranked 4th. Count how many stocks, then a caveat on the affected metrics.
 3. Bucketing steps 1 and 2; and confirm ES's filed figures on the live page after the next 02:00 run.
+
+### Gates (this section is the only change after them)
+
+1 **4608 passed / 1 skipped** (its first run failed on one unregistered sentence: the correction had been spliced into a
+registered one; it stands on its own now). 2 dry run passed. 3 all three payload files parse; only `track` changed. 5 `rehearse_publish.py
+--changed-since main` **PASSED**; an engine file is in the diff (`track_record.py`), and the new `pending` field's branch has
+its browser test, both values set in the test. The new build path was also run twice for real (`build_from_disk`). 4 clean.
