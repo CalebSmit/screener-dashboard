@@ -409,5 +409,6 @@ left (the largest is Moderna's +177% on 2026-08-19, named as genuine in `tests/t
 **Not affected:** scores, ranks, `signals.json` (the published SNDK figures are on one basis: $102.25B over 1.138B
 shares is its $89.83 price), and the improvement engine's forward returns (both ends from one download).
 **Affected and not fixed here:** `context_eval.daily_ics` divides closes recorded in two different logs, so a split
-between them is a false loss for that one stock in about 450; and Yahoo serves no SNDK close from Nov 20, so its
+between them is a false loss for that one stock in about 450 (fixed the same afternoon:
+`research/2026-12-01-context-record-returns.md`); and Yahoo serves no SNDK close from Nov 20, so its
 volatility, drawdown and trend end on Nov 19 while its price is Nov 30's, with nothing on the sheet to say so.
