@@ -366,6 +366,8 @@ def test_entry_sentence_names_the_late_and_the_untimed_runs():
     js = _render_js()
     assert "first trading day on or after its run&rsquo;s date" in js
     assert "held to the close at which the next one enters" in js
+    # GIPS error correction: a published return that moved says so, with both figures
+    assert "Corrected on 1 December 2026" in js and "+8.9% to +10.7%" in js and "+8.7% to +7.9%" in js
     assert "T.after_close" in js and "T.untimed" in js
     # 2026-10-19: the start time decides where a snapshot records one; prices only for older runs
     assert "read from the start time the run recorded" in js

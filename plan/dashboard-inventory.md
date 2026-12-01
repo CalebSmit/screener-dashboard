@@ -1,5 +1,10 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-12-01 (06:00, the Track record's figures were wrong):** each list is now held to the close the next one
+enters at; prices are downloaded whole every run; a list with no day held is `track.pending`
+(`{date, entry}`), named in the "Period by period" caption and never a row, a bar or a count. The panel's
+method text states the correction with both figures. `research/2026-10-19-track-record.md` section 11.
+
 **2026-11-30 (13:00, a figure the page lacked):** a stock scored on its last fiscal year (`flags.annual_instead`)
 now says by how much that differs: "For the twelve months to Sep 30, 2026 its filings give net income of
 $134.78B against the $77.67B used here, ..." - appended to "A period behind the filings." in Data
