@@ -838,9 +838,9 @@ def test_context_pass_stops_when_rate_limited(monkeypatch):
     assert st["stopped"] == "rate limited" and st["done"] == 0
 
 
-def test_a_thin_cached_price_column_is_downloaded_again(tmp_path, monkeypatch):
-    """A column that exists is not a column that is complete: a ticker with closes for under
-    80% of the window's trading days is fetched again from the start (2026-10-09, PSKY)."""
+def test_every_price_is_downloaded_whole_and_the_cache_is_never_spliced_on(tmp_path, monkeypatch):
+    """A thin cached column (2026-10-09, PSKY) and a cached column on an old price basis
+    (2026-12-01, SNDK) have one answer: the whole window is asked for, for every ticker."""
     monkeypatch.setattr(tr, "PRICE_CACHE", tmp_path / "prices.parquet")
     idx = pd.bdate_range("2026-02-02", "2026-04-30")
     cached = pd.DataFrame({"AAA": 1.0, "BBB": np.nan}, index=idx)
@@ -850,13 +850,48 @@ def test_a_thin_cached_price_column_is_downloaded_again(tmp_path, monkeypatch):
 
     def fake(tks, s, e):
         calls.append((tuple(tks), s))
-        rng = pd.bdate_range(s, e)
-        return pd.DataFrame({t: 3.0 for t in tks}, index=rng)
+        return pd.DataFrame({t: 3.0 for t in tks}, index=pd.bdate_range(s, e))
 
     out = tr.load_prices(["AAA", "BBB"], date(2026, 2, 2), date(2026, 4, 30), download=fake)
-    assert any(t == ("BBB",) and s == date(2026, 2, 2) for t, s in calls)   # repaired from the start
-    assert out.loc[out.index >= "2026-02-02", "BBB"].notna().mean() > 0.95
-    assert not any(t == ("AAA",) for t, _ in calls[1:])                    # complete columns left alone
+    assert calls == [(("AAA", "BBB"), date(2026, 2, 2))]
+    assert (out[["AAA", "BBB"]] == 3.0).all().all()
+
+
+def test_a_split_between_two_runs_is_not_a_loss(tmp_path, monkeypatch):
+    """The Sandisk case. Run 1 caches pre-split closes; an 8-for-1 split follows; the source then
+    serves the whole series restated. No day in the record's series may fall by 8."""
+    monkeypatch.setattr(tr, "PRICE_CACHE", tmp_path / "prices.parquet")
+    idx = pd.bdate_range("2026-02-02", "2026-04-30")
+    pd.DataFrame({"AAA": 800.0}, index=idx[:40]).to_parquet(tr.PRICE_CACHE)
+    out = tr.load_prices(["AAA"], date(2026, 2, 2), date(2026, 4, 30),
+                         download=lambda tks, s, e: pd.DataFrame({"AAA": 100.0}, index=idx[idx >= pd.Timestamp(s)]))
+    assert len(out) == len(idx) and out["AAA"].pct_change().abs().max() == 0
+
+
+def test_a_hole_in_the_download_is_filled_only_from_a_cache_on_the_same_basis(tmp_path, monkeypatch):
+    monkeypatch.setattr(tr, "PRICE_CACHE", tmp_path / "prices.parquet")
+    idx = pd.bdate_range("2026-02-02", "2026-02-27")
+    pd.DataFrame({"SAME": 50.0, "OLD": 400.0, "GONE": 7.0}, index=idx).to_parquet(tr.PRICE_CACHE)
+
+    def fake(tks, s, e):
+        df = pd.DataFrame({t: 50.0 for t in tks if t != "GONE"}, index=idx)
+        if "SAME" in df:
+            df.loc[idx[10:], ["SAME", "OLD"]] = np.nan
+        return df
+
+    out = tr.load_prices(["SAME", "OLD", "GONE"], date(2026, 2, 2), date(2026, 2, 27), download=fake)
+    assert (out["SAME"] == 50.0).all()                        # one basis: the cached closes complete it
+    assert out["OLD"].iloc[10:].isna().all()                  # two bases: left missing, never mixed
+    assert (out["OLD"].iloc[:10] == 50.0).all()
+    assert (out["GONE"] == 7.0).all()                         # not served at all: the cached column, whole
+
+
+def test_a_failed_download_keeps_the_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(tr, "PRICE_CACHE", tmp_path / "prices.parquet")
+    idx = pd.bdate_range("2026-02-02", "2026-02-27")
+    pd.DataFrame({"AAA": 5.0}, index=idx).to_parquet(tr.PRICE_CACHE)
+    out = tr.load_prices(["AAA"], date(2026, 2, 2), date(2026, 2, 27), download=lambda *a: pd.DataFrame())
+    assert (out["AAA"] == 5.0).all() and len(out) == len(idx)
 
 
 def test_sahm_prefers_the_real_time_series_and_says_which(monkeypatch, tmp_path):

@@ -60,9 +60,11 @@ def page(request, tmp_path_factory):
 
 
 # Render with the last period's exit set to `exit` (None keeps it), then read what the panel says.
-_JS = """(exit) => {
-    const T = D.track, last = T.periods[T.periods.length - 1], keep = last.exit;
+_JS = """([exit, pending]) => {
+    const T = D.track, last = T.periods[T.periods.length - 1], keep = last.exit, pend = T.pending;
     try {
+        // a list waiting for its first day changes what the last period says: stated, never inherited
+        T.pending = pending;
         if (exit) last.exit = exit;
         renderTrack();
         const bars = [...document.querySelectorAll('#track-body .tr-lb')];
@@ -78,12 +80,12 @@ _JS = """(exit) => {
             held: rows.map(r => r.children[1].textContent.trim()),
             end: T.end, lastDate: last.date,
         };
-    } finally { last.exit = keep; renderTrack(); } }"""
+    } finally { last.exit = keep; T.pending = pend; renderTrack(); } }"""
 
 
 def test_the_last_period_is_marked_when_it_ends_on_the_records_last_day(page):
     end = page.evaluate("D.track.end")
-    got = page.evaluate(_JS, end)
+    got = page.evaluate(_JS, [end, None])
     assert got["open"][-1] is True and not any(got["open"][:-1]), got["open"]
     assert got["labels"][-1].endswith("so far") and not any(l.endswith("so far") for l in got["labels"][:-1])
     assert "which is still running" in got["caption"], got["caption"]
@@ -91,12 +93,24 @@ def test_the_last_period_is_marked_when_it_ends_on_the_records_last_day(page):
 
 
 def test_a_last_period_that_has_ended_is_not_marked(page):
-    got = page.evaluate(_JS, "1999-01-01")          # an exit before the record's end: a closed period
+    got = page.evaluate(_JS, ["1999-01-01", None])          # an exit before the record's end: a closed period
     assert not any(got["open"]), got["open"]
     assert "still running" not in got["caption"]
     assert not any(h.endswith("so far") for h in got["held"])
 
 
+def test_a_list_waiting_for_its_first_day_is_named_and_not_counted(page):
+    """Before its entry close the old list is still held; at that close it has been sold."""
+    end = page.evaluate("D.track.end")
+    got = page.evaluate(_JS, [end, {"date": "2026-12-01", "entry": None}])
+    assert got["open"][-1] is True and "which is still running" in got["caption"]
+    assert "The list ranked Dec 1 is not counted: it has no return yet." in got["caption"]
+    got = page.evaluate(_JS, [end, {"date": "2026-12-01", "entry": end}])
+    assert not any(got["open"]) and "still running" not in got["caption"]
+    assert "The list ranked Dec 1 is not counted" in got["caption"]
+    assert "is not counted" not in page.evaluate(_JS, [end, None])["caption"]
+
+
 def test_no_period_label_is_cut_off(page):
-    got = page.evaluate(_JS, None)
+    got = page.evaluate(_JS, [None, None])
     assert not any(got["clipped"]), list(zip(got["labels"], got["clipped"]))

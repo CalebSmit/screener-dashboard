@@ -363,3 +363,51 @@ the run's timestamp in each snapshot would make section 6's inference unnecessar
 and `runs_after_the_close` reads it first - after the close means a later New York date, or 16:00 New
 York time or later on the run's date - keeping the price inference for snapshots without it.
 `tests/test_snapshot_run_time.py`, `tests/test_track_record_claims.py`.)*
+
+---
+
+## 11. Correction, 2026-12-01: three defects in the arithmetic, found on one morning
+
+Scripts: `research/measurements/2026-12-01-track-missing-days.py`, `...-track-cache-vs-fresh.py`,
+`...-track-independent-check.py` (the last recomputes the record without `track_record.build`). The first
+two compare against whatever is in `data/track/prices.parquet`, which this correction rebuilt: to repeat
+the cache comparison, point it at a copy of a cache written by the old `load_prices`.
+
+1. **A day per rebalance was in no period.** A list ended the day before the next one entered, and its
+   value was carried to that entry close unchanged. Seven days from February to November, for baskets and
+   benchmarks alike. The check that shows it needs no model: RSP is never traded, so its total must be its
+   price ratio. It printed +8.675%; the ratio is +7.944%. (SPY agreed to five decimals by coincidence: its
+   seven missing days compound to +0.00006%, and were +2.1% after the second rebalance.)
+2. **The price cache joined two bases.** `load_prices` downloaded the last week of *adjusted* closes and
+   spliced it on. Every later dividend and split restates the older rows. 144 stock-days in 119 stocks were wrong by
+   more than 0.05pp, all since the cache was last rebuilt in early November; the large one was Sandisk's
+   8-for-1 split of 2026-11-20, $886.51 on Nov 9 to $122.21 on Nov 11, an 86% loss that did not happen, in
+   the top 25 and the top fifth. The whole window is now downloaded on every run: one request per ticker
+   either way, 39-41 seconds for 536 tickers.
+3. **A list with no return yet was a period.** On the first run of a month the newest list printed "held
+   - to -" and took the "still running" mark off the list that was; the morning after (as on 2026-11-04) it counted as
+   a period behind RSP on a return of exactly zero. It is `pending` now.
+
+A fourth would have followed: section 6's inference compares recorded prices with *adjusted* closes, and
+dividends erode the match - 47% on 2026-10-19, 30% on 2026-12-01, floor 25%. `SETTLED_LATE` keeps its verdict.
+
+| | Published 2026-12-01 | Corrected | Days only (old cache) |
+|---|---|---|---|
+| Top 25 | +8.92% | **+10.70%** | +8.02% |
+| RSP | +8.68% | **+7.94%** | +7.94% |
+| SPY | +7.14% | **+7.14%** | +7.14% |
+| Top fifth | +12.34% | **+12.07%** | +11.35% |
+| Bottom fifth | +2.86% | **+2.72%** | +2.35% |
+| Lead over RSP, standard errors | 0.04 | **0.32** | 0.02 |
+
+The correction moves the record in the ranking's favour and **changes no conclusion**: 0.32 standard errors
+where two is the usual minimum, 5 of 8 periods ahead. It is recorded on the page with both figures, because a
+published return that changes should say so. The independent recomputation gives +10.703% for the top 25,
+equal to the record to every published digit. No stock a basket held has a one-day move near a split ratio
+left (the largest is Moderna's +177% on 2026-08-19, named as genuine in `tests/test_price_series_integrity.py`).
+
+**Not affected:** scores, ranks, `signals.json` (the published SNDK figures are on one basis: $102.25B over 1.138B
+shares is its $89.83 price), and the improvement engine's forward returns (both ends from one download).
+**Affected and not fixed here:** `context_eval.daily_ics` divides closes recorded in two different logs, so a split
+between them is a false loss for that one stock in about 450; and Yahoo serves no SNDK close from Nov 20, so its
+volatility, drawdown and trend end on Nov 19 while its price is Nov 30's, with nothing on the sheet to say so.

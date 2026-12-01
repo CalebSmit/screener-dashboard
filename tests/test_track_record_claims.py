@@ -111,8 +111,58 @@ def test_the_previous_list_is_held_until_the_late_runs_entry(tmp_path):
     ranks = {t: i + 1 for i, t in enumerate(names)}
     out = tr.build([_Snap("2026-01-05", ranks), _Snap("2026-02-02", ranks)], prices, date(2026, 3, 31),
                    changelog=[], after_close=["2026-02-02"])
-    assert out["periods"][0]["exit"] == "2026-02-02"       # held through the late run's own date
+    assert out["periods"][0]["exit"] == "2026-02-03"       # held to the close the late run's list enters at
     assert out["periods"][1]["entry"] == "2026-02-03"
+
+
+# ---- every day is held by exactly one list (2026-12-01)
+@pytest.mark.parametrize("late", [[], ["2026-02-02"], ["2026-02-02", "2026-03-02"]])
+def test_no_day_is_dropped_between_two_lists(late):
+    """Until 2026-12-01 each list ended the day before the next entered, so the move between those
+    two closes was in no period and every compounded total lost a day per rebalance. A benchmark is
+    never traded, so its total must be its own price ratio; and each exit is the next entry."""
+    prices = _prices(n_names=80)
+    prices["RSP"] = 100 * np.cumprod(1 + np.random.default_rng(1).normal(0.0005, 0.01, len(prices)))
+    ranks = {f"T{i}": i + 1 for i in range(80)}
+    out = tr.build([_Snap(d, ranks) for d in ("2026-01-05", "2026-02-02", "2026-03-02")], prices,
+                   date(2026, 3, 31), changelog=[], after_close=late)
+    for b in ("RSP", "SPY"):
+        want = prices.loc[out["end"], b] / prices.loc[out["start"], b] - 1
+        assert out["total"][b] == pytest.approx(want, abs=1e-5), b
+    ps = out["periods"]
+    assert [p["exit"] for p in ps[:-1]] == [p["entry"] for p in ps[1:]]
+    # and the periods compound to the total, for the traded basket as well
+    assert np.prod([1 + p["top"] for p in ps]) - 1 == pytest.approx(out["total"]["top"], abs=1e-4)
+
+
+def _cut(prices, last):
+    return prices.loc[:last]
+
+
+def test_a_list_with_no_day_held_yet_is_pending_and_not_a_period():
+    """2026-12-01: the first run of the month, made at 02:00 before any December close, was
+    published as a period "held - to -"; the morning after, as a period behind RSP on a zero."""
+    ranks = {f"T{i}": i + 1 for i in range(10)}
+    snaps = [_Snap("2026-01-05", ranks), _Snap("2026-02-02", ranks)]
+    before = tr.build(snaps, _cut(_prices(), "2026-01-30"), date(2026, 2, 2), changelog=[])
+    assert before["pending"] == {"date": "2026-02-02", "entry": None}
+    entered = tr.build(snaps, _cut(_prices(), "2026-02-02"), date(2026, 2, 3), changelog=[])
+    assert entered["pending"] == {"date": "2026-02-02", "entry": "2026-02-02"}
+    for out, end in ((before, "2026-01-30"), (entered, "2026-02-02")):
+        assert len(out["periods"]) == out["periods_compared"] == 1
+        assert out["end"] == out["periods"][-1]["exit"] == end
+        assert out["picks"]["top"] == 10
+    held = tr.build(snaps, _cut(_prices(), "2026-02-03"), date(2026, 2, 4), changelog=[])
+    assert held["pending"] is None and len(held["periods"]) == 2
+
+
+def test_a_settled_late_run_does_not_depend_on_restated_prices(tmp_path):
+    """Dividends since have moved 2026-08-10's adjusted closes away from what its run recorded;
+    the share that decided it fell from 47% to 30% in six weeks, towards a 25% floor."""
+    idx = pd.bdate_range("2026-08-03", "2026-08-31")
+    prices = pd.DataFrame({f"T{i}": 90.0 for i in range(80)}, index=idx)       # nothing matches
+    _snapshot(tmp_path, "2026-08-10", pd.Series({f"T{i}": 100.0 for i in range(80)}))
+    assert tr.runs_after_the_close(["2026-08-10"], prices, snap_dir=tmp_path) == ["2026-08-10"]
 
 
 def test_a_snapshot_with_no_recorded_prices_is_named_as_untimed(tmp_path):
@@ -315,6 +365,9 @@ def test_left_out_picks_are_sized_and_no_takeover_premium_is_asserted():
 def test_entry_sentence_names_the_late_and_the_untimed_runs():
     js = _render_js()
     assert "first trading day on or after its run&rsquo;s date" in js
+    assert "held to the close at which the next one enters" in js
+    # GIPS error correction: a published return that moved says so, with both figures
+    assert "Corrected on 1 December 2026" in js and "+8.9% to +10.7%" in js and "+8.7% to +7.9%" in js
     assert "T.after_close" in js and "T.untimed" in js
     # 2026-10-19: the start time decides where a snapshot records one; prices only for older runs
     assert "read from the start time the run recorded" in js

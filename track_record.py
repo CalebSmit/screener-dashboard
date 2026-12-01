@@ -72,8 +72,32 @@ def portfolio_from_snapshot(ranks: dict[str, int]) -> dict[str, list[str]]:
 
 
 # --------------------------------------------------------------------------- prices
+SAME_BASIS = 1e-3               # two adjusted closes for one day closer than this are on one basis
+
+
+def _fill_from_cache(fresh, cached: pd.Series) -> pd.Series:
+    """``fresh`` with its holes filled from ``cached`` where the two are on one price basis: they
+    agree on the last day both have before the hole. No fresh close at all: the cached column."""
+    if fresh is None or not fresh.notna().any():
+        return cached
+    both = (fresh.notna() & cached.notna())
+    same = ((fresh / cached - 1).abs() < SAME_BASIS).astype(float).where(both)   # NaN: not comparable
+    ok = same.ffill().eq(1.0)                                          # the verdict of the last such day
+    return fresh.where(fresh.notna() | ~ok, cached)
+
+
 def load_prices(tickers: list[str], start: date, end: date | None = None, download=None) -> pd.DataFrame:
-    """Dividend-adjusted daily closes, cached; only the missing tail is downloaded."""
+    """Dividend- and split-adjusted daily closes, **downloaded whole on every run**.
+
+    2026-12-01. Until then only the last week was downloaded and spliced onto a cache. An adjusted
+    close is restated all the way back by every later dividend and split, so the splice joined two
+    price bases: 119 stocks lost a dividend in the weeks since the cache was last rebuilt, and
+    Sandisk's 8-for-1 split (2026-11-20) was booked as an 86% one-day loss in two baskets. The source
+    takes one request per ticker whatever the length, so the whole window costs no more requests.
+
+    The cache is now only a fallback, under one rule: a close the download lacks is taken from the
+    cache only where the two agree on the last day both have - the same basis. A ticker the
+    download does not serve at all keeps its cached column whole, never a mixture."""
     end = end or date.today()
     cached = None
     if PRICE_CACHE.exists():
@@ -81,8 +105,6 @@ def load_prices(tickers: list[str], start: date, end: date | None = None, downlo
             cached = pd.read_parquet(PRICE_CACHE)
         except (OSError, ValueError):
             cached = None
-    need_all = cached is None or not set(tickers).issubset(cached.columns) or cached.index.min().date() > start
-    dl_start = start if need_all else (cached.index.max().date() - timedelta(days=7))
     if download is None:
         import yfinance as yf
 
@@ -90,31 +112,25 @@ def load_prices(tickers: list[str], start: date, end: date | None = None, downlo
             df = yf.download(tks, start=s.isoformat(), end=(e + timedelta(days=1)).isoformat(),
                              auto_adjust=True, progress=False, threads=True)
             return df["Close"] if isinstance(df.columns, pd.MultiIndex) else df[["Close"]].rename(columns={"Close": tks[0]})
-    fresh = download(sorted(set(tickers)), dl_start, end)
+    fresh = download(sorted(set(tickers)), start, end)
     fresh.index = pd.to_datetime(fresh.index).tz_localize(None)
-    if cached is not None and not need_all:
-        prices = pd.concat([cached.loc[cached.index < fresh.index.min()], fresh]).sort_index()
-        prices = prices[~prices.index.duplicated(keep="last")]
-        # A column that exists is not a column that is complete (2026-10-09: PSKY had 9
-        # closes in the cache over a 160-day window while trading every day, so it dropped
-        # out of three bottom-fifth baskets). Availability is tested by coverage of the
-        # window the record reads, never by the column's presence: any ticker missing more
-        # than a fifth of the window's trading days is downloaded again from the start.
-        win = prices.loc[prices.index >= pd.Timestamp(start)]
-        if len(win) >= 20:
-            frac = win.reindex(columns=sorted(set(tickers))).notna().mean()
-            thin = sorted(t for t, f in frac.items() if f < 0.8)
-            if thin:
-                try:
-                    redo = download(thin, start, end)
-                    redo.index = pd.to_datetime(redo.index).tz_localize(None)
-                    for t in thin:
-                        if t in redo.columns and (redo[t].notna().sum() > (win[t].notna().sum() if t in win.columns else 0)):
-                            prices[t] = redo[t].reindex(prices.index).combine_first(prices[t]) if t in prices.columns else redo[t].reindex(prices.index)
-                except Exception:  # noqa: BLE001 - a failed repair keeps what we had
-                    pass
-    else:
-        prices = fresh.sort_index()
+    prices = fresh[~fresh.index.duplicated(keep="last")].sort_index()
+    if cached is not None and len(cached):
+        prices = prices.reindex(prices.index.union(cached.index[cached.index >= pd.Timestamp(start)]))
+        # A retry for names one bad batch dropped: a column with no closes is asked for once more.
+        lost = sorted(t for t in set(tickers) if t in cached.columns and cached[t].notna().any()
+                      and (t not in prices.columns or not prices[t].notna().any()))
+        if lost:
+            try:
+                redo = download(lost, start, end)
+                redo.index = pd.to_datetime(redo.index).tz_localize(None)
+                for t in lost:
+                    if t in redo.columns:
+                        prices[t] = redo[t].reindex(prices.index)
+            except Exception:  # noqa: BLE001 - a failed retry keeps what we had
+                pass
+        for t in sorted(set(tickers) & set(cached.columns)):
+            prices[t] = _fill_from_cache(prices[t] if t in prices.columns else None, cached[t].reindex(prices.index))
     PRICE_CACHE.parent.mkdir(parents=True, exist_ok=True)
     prices.to_parquet(PRICE_CACHE)
     return prices
@@ -205,7 +221,7 @@ def fill_unpriced(prices: pd.DataFrame, tickers, start, renames: dict, recorded:
 def run_basket(prices: pd.DataFrame, names: list[str], start: pd.Timestamp, end: pd.Timestamp | None,
                start_value: float) -> tuple[pd.Series, dict]:
     """Equal-weight buy-and-hold of ``names`` from the first close on/after ``start`` through
-    ``end`` (exclusive of the next period's entry day). A name whose prices stop (acquired,
+    ``end`` - the next period's entry close, at which this list is sold and the next one bought. A name whose prices stop (acquired,
     removed) is held at its last price - cash, in effect - and reported."""
     window = prices.loc[(prices.index >= start) & ((prices.index <= end) if end is not None else True)]
     if window.empty:
@@ -232,6 +248,12 @@ def entry_day(index: pd.DatetimeIndex, run_date: str, after_close: bool = False)
     after = index[index >= lo]
     return after[0] if len(after) else None
 
+
+# Runs the price inference in ``runs_after_the_close`` settled before their prices could be
+# restated. It compares a recorded (unadjusted) price with an adjusted close, and every later
+# dividend moves the close away: the share that decides 2026-08-10 read 47% when it was measured
+# (2026-10-19) and 30% on 2026-12-01, against the 25% floor. The evidence decays; the fact does not.
+SETTLED_LATE = frozenset({"2026-08-10"})
 
 MARKET_TZ = "America/New_York"
 CLOSE_HOUR = 16                     # the regular session's close, 16:00 New York time
@@ -300,6 +322,9 @@ def runs_after_the_close(run_dates, prices: pd.DataFrame, snap_dir: Path = SNAPS
                 if late:
                     out.append(d)
                 continue
+        if d in SETTLED_LATE:
+            out.append(d)
+            continue
         prev = prices.index[prices.index < day]
         if not len(prev):
             continue
@@ -459,15 +484,25 @@ def build(snapshots: list, prices: pd.DataFrame, today: date | None = None, chan
     late = set(after_close or [])              # runs made after their date's close enter a day later
     unpriced = {k: set() for k in baskets}     # picks with no price at entry, per basket
     picks = {k: 0 for k in baskets}
+    pending = None                             # the newest list, while it has no return yet
     for i, d in enumerate(rebal):
         start = entry_day(prices.index, d, d in late)
         if start is None:                      # no close after this run yet: nothing to measure
             start = pd.Timestamp(d) + pd.Timedelta(days=1)
-        # hold until the day before the next entry day
+        # A list no full day has been held from has no return to report: it is not a period yet.
+        # Until 2026-12-01 it was one - "Dec 1, held from - to -" - and once entered it counted as
+        # a period behind RSP on a return of zero.
+        if not (prices.index > start).any():
+            pending = {"date": d, "entry": (start.strftime("%Y-%m-%d") if start in prices.index else None)}
+            break
+        # Hold until the next list's entry close, and through it: sold and bought at one price.
+        # Until 2026-12-01 this ended the day before, so no list was held from that close to the
+        # next and every rebalance dropped one day from each compounded total, benchmarks included
+        # (RSP printed +8.7% over a window in which its own price rose 7.9%).
         end = None
         if i + 1 < len(rebal):
             nxt = entry_day(prices.index, rebal[i + 1], rebal[i + 1] in late)
-            end = nxt - pd.Timedelta(days=1) if nxt is not None else None
+            end = nxt
         port = portfolio_from_snapshot(by_date[d].ranks)
         row = {"date": d, "entry": None}
         for k in baskets:
@@ -536,6 +571,7 @@ def build(snapshots: list, prices: pd.DataFrame, today: date | None = None, chan
         "spread": (round(total["q1"] - total["q5"], 5) if total.get("q1") is not None and total.get("q5") is not None else None),
         "max_dd": {k: (round(max_drawdown(curves[k]), 5) if not curves[k].empty else None) for k in curves},
         "periods": periods,
+        "pending": pending,
         "beat_rsp": sum(1 for p in beat if p["top"] > p["RSP"]),
         "periods_compared": len(beat),
         # How often a fair coin would do at least as well, and how far the lead is from zero day

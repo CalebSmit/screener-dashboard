@@ -11556,3 +11556,123 @@ that outranks the rotation) was **deferred** for a dated Monday question whose d
 1 **4592 passed / 1 skipped** (baseline 4588 passed + 2 red; both fixed, +2 in `test_health_numbers`). 2 dry run
 passed. 3 page and payload untouched; `test_payload_parse_gate` is in gate 1. 5 `rehearse_publish.py --changed-since
 main` **PASSED**. 4 clean.
+
+## 2026-11-30 (13:00) - QUEUE. The trailing-statement proposal REFUSED: where it disagrees with four summed quarters the filings back the quarters, 7 of 7; the sheet now prints the filed twelve months beside a fiscal year that was scored
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-11-30_060002.log` (completed). Data loop
+published? yes - `logs/datarun-2026-11-30_020003.log` (completed; HEALTH: PASS). Evidence base at `1m`: **60 rows,
+newest `run_date` 2026-10-27 (34 days ago, bound 40), 5 effective** of 8 (151 rows across all horizons). Priority 0:
+`allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab** (age **49 days**; a standing programme,
+last advanced **5** days ago, bound 21); also open 0.14 (47 d). Shipped to readers: 17 commits, 3 methodology
+changes in the last 7 days.
+**Tests:** before **4592 passed / 1 skipped** (the 06:00 session's final tree; not re-run by me), after: under "Gates".
+**Owner queue / rotation:** the morning's Next 1, an OPEN proposal (`prompts/nightly.md`: it comes first). Universe
+expansion (the open owner item) **deferred** to it. No stash, no held-back branch. **The CLI login lapses 2026-12-03 09:01.**
+
+### Did
+- **Decided the proposal: REFUSED** (note section 10). Both morning scripts reproduce. The note checked three lines of
+  a swap that replaces the whole statement, so I checked every scored line on its own 40 controls: net income holds (37 of 38),
+  **operating income fails criterion (c) at 35/38**, and gross profit, tax, pretax and depreciation miss by one stock.
+  Its premise, "the same vendor's sum of the same columns", is false: Occidental's trailing revenue is 15.5% above its
+  quarters. Where the filings can judge they back the four quarters in **7 of 7**. Criteria (a) and (b) hold, and (b)'s second half,
+  which had not been computed, gives 0 of 20 further off. The argument against refusing, and a reopening condition, are written there.
+- **Built the smaller step the note named**: `sec_crosscheck.filed_twelve_months`, display only, no new request. A stock on its
+  last fiscal year now says by how much ("For the twelve months to Sep 30, 2026 its filings give net income of $7.66B against
+  the $2.23B used here" - Boeing), in Data Provenance and the Filings line of The case against. It speaks for 25 of 26 stocks, and
+  prints a line only where the same filed concept gives the run's figure for the run's period. The payload carries it from the 02:00 run.
+- **Eversource (22nd), unverified this morning:** its filings to June give $1.457bn against the $1.692bn scored.
+- **Looked:** ES and BA at 1440 and 375px, real figures, no page error. Sheet height at 375px: ES 3,625 -> 3,692, BA 3,474
+  -> 3,563 (two to four lines, inside sections already there); 1440: ES 6,681 -> 6,746, BA 6,371 -> 6,383. Home unchanged at 375px (6,106).
+
+### Evidence / research
+- `research/measurements/2026-11-30-hole-review-every-line.py`, `...-who-is-right.py`, `...-filed-twelve-months.py`. No new literature: the note's stands.
+
+### Methodology changed
+- none. No score, rank or weight moves. The methodology page gained one sentence describing the note.
+
+### Tried and rejected
+- **The trailing statement in the score**, above. Not reopened by loosening (c) to 2%, where today's table would pass.
+
+### Set aside
+- Morning Next 2 (bucketing steps 1 and 2): not started; the decision and its smaller step were the session.
+- 11-25 13:00 Next (the lab's EarningsSurprise): Friday's; the lab is not late.
+- 11-20 retro Next 3 (the share-count rebuild, a 06:00 session to itself) and the offline re-score for gate 5: not today.
+- 11-27 morning Next 3 (12-04 06:00 checks the retro rule): not due.
+- The slower 02:00 fetch (42 rate-limited): still unmeasured. This session made about 690 live
+  requests between 13:05 and 13:20 (three scripts); none failed.
+
+### Next
+1. Bucketing steps 1 and 2 (`plan/universe-expansion.md`).
+2. Tomorrow's first session: open ES on the live page and confirm the filed figures print.
+
+### Gates (on `overview regenerated`; this section, the request count and one word in the note changed after it)
+
+1 **4598 passed / 1 skipped** (4592 + 5 in `test_filed_twelve_months` + 1 in `test_dead_badges`). 2 dry run passed. 3 payload
+byte-identical, page rebuilt from the generator. 5 rehearsal **PASSED** - its first run failed on the un-regenerated
+`SCREENER_OVERVIEW.md`, which is what gate 5 is for; it prints `ENGINE CHANGED` because `run_screener.py` carries the methodology sentence (no
+scoring code changed), and the new payload field's branch has its browser test. 4 clean.
+
+## 2026-12-01 - PRODUCT, THROUGH THE NUMBERS. The Track record was wrong three ways (a split booked as an 86% loss, a day per rebalance in no period, a list with no return counted as one): top 25 +8.9% -> +10.7%, RSP +8.7% -> +7.9%. Yesterday's held-back branch and a red baseline first
+
+**Health (rule 8, all five):** last code session ran? **held back by its gates** - `logs/nightly-2026-11-30_130002-midday.log`;
+its branch is merged into this one. Data loop published? yes - `logs/datarun-2026-12-01_020002.log` (completed;
+HEALTH: PASS). Evidence base at `1m`: **62 rows, newest `run_date` 2026-10-30 (32 days ago, bound 40), 6 effective**
+of 8 (156 rows across all horizons). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, the
+Factor Lab** (age **50 days**; a standing programme, last advanced **6** days ago, bound 21); also open 0.14 (48 d).
+Shipped to readers: 16 commits, 1 methodology change in the last 7 days.
+**Tests:** before **4589 passed / 3 failed / 1 skipped** (the runner's baseline); after: under "Gates".
+**Owner queue / rotation:** held-back work and the red baseline first, as required; the second turned out to be the
+day's product question. Universe expansion (open owner item) **deferred** to a false public figure. No stash, no OPEN
+proposal (yesterday's refusal is on the merged branch). **The CLI login lapses 2026-12-03 09:01** - only the owner can renew it.
+
+### Did
+- **Merged `origin/nightly/2026-11-30`** (the trailing-statement refusal and the filed-twelve-months line). What held it
+  back was inherited: `test_peer_row_one_path` read the peer table before the detail file landed and compared the
+  "..." placeholders. The same race was today's first red test. It waits for the file and for figures now; the assertions are unchanged.
+- **The other two red tests were true.** December's first list, made at 02:00 with no December close, was a period "held -
+  to -" and had taken the "still running" mark from November's. It is `pending` now. On 11-04 the same gap counted as a period lost on a return of 0.
+- **Reading how periods join found a larger one.** No list was held from one period's exit to the next one's entry, so each
+  compounded total lost a day per rebalance, seven in all. RSP printed +8.675% against its own price ratio of +7.944%.
+  SPY agreed to five decimals, which nearly argued the finding away: its seven days compound to +0.00006% by
+  coincidence, and were +2.1% off after the second rebalance.
+- **Checking the cache found the largest.** Adjusted closes were spliced a week at a time: 119 stocks had lost a dividend or
+  worse, and Sandisk's 8-for-1 split (11-20) was an 86% loss in the top 25 and top fifth. Each run now downloads the whole window (same
+  number of requests, 39-41 s). A fourth, the 2026-08-10 timing inference decaying with each dividend, is pinned before it flipped.
+- **Corrected figures are on the live page's context file with this merge**, not at 02:00: only the `track` block of
+  `dashboard_context.js` changed (asserted), and the panel states the correction with both figures. Read at 1440 and 375px:
+  no page error; home 6,106px at 375 (unchanged), 23,245 at 1440. ES, SNDK, EXPE and JPM open and their contributions add to the published composite within rounding.
+
+### Evidence / research
+- `research/2026-10-19-track-record.md` section 11 and three scripts in `research/measurements/2026-12-01-track-*.py`. The third recomputes the
+  record without its own code: top 25 +10.703%, equal to every digit. Six mutations of the fixes, all caught. No literature: arithmetic.
+
+### Methodology changed
+- none. No score, rank or weight moves; no changelog heading, because one would become a tick on this chart. The
+  correction favours the ranking and **changes no conclusion**: 0.32 standard errors, where two is the usual bar.
+
+### Tried and rejected
+- **Rescaling the cache where the overlap disagrees** (no download): one wrong print at the overlap would rescale a whole history.
+- **Scoring SNDK differently.** Its published figures are on one basis ($102.25B / 1.138B shares = $89.83). What is impaired is under Next.
+- **Reading +2.8pp over RSP as better news than +0.2pp.** It is noise either way; rule 4 and 0.15 stand.
+
+### Set aside
+- 11-30 13:00 Next 1 (bucketing steps 1 and 2): not started; a false public figure outranked it.
+- 11-30 13:00 Next 2 (open ES live and read the filed figures): **cannot be seen yet** - that work never reached `main`, so
+  this morning's payload has no `filed12`. It is the first session after the next 02:00 run's.
+- 11-25 13:00 Next (the lab's EarningsSurprise): Friday's. 11-20 retro Next 3 (share-count rebuild) and the offline
+  re-score for gate 5: not today. 11-27 morning Next 3 (12-04 checks the retro rule): not due.
+- The slower fetch: 661 s and 36 rate-limited this morning (575 s and 42 yesterday). Two in a row; still unmeasured.
+
+### Next
+1. **Before 12-04:** `context_eval.daily_ics` divides closes from two logs, so SNDK's split is a false -86% in the first
+   one-month expected-move reading (one stock of about 450). Use one adjusted download or drop a stock that split between them.
+2. **A price history that stops before the price date.** Yahoo serves no SNDK close from Nov 20 to Nov 27: its volatility, drawdown and
+   trend end Nov 19 beside a Nov 30 price, and nothing says so for the stock ranked 4th. Count how many stocks, then a caveat on the affected metrics.
+3. Bucketing steps 1 and 2; and confirm ES's filed figures on the live page after the next 02:00 run.
+
+### Gates (this section is the only change after them)
+
+1 **4608 passed / 1 skipped** (its first run failed on one unregistered sentence: the correction had been spliced into a
+registered one; it stands on its own now). 2 dry run passed. 3 all three payload files parse; only `track` changed. 5 `rehearse_publish.py
+--changed-since main` **PASSED**; an engine file is in the diff (`track_record.py`), and the new `pending` field's branch has
+its browser test, both values set in the test. The new build path was also run twice for real (`build_from_disk`). 4 clean.

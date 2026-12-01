@@ -6,10 +6,11 @@ later than 2026-12-07": how do data vendors and index providers treat a company 
 series has a hole, and what does each treatment do to the stocks that have one here? No production
 code, no score and no published sentence changed today.
 
-**Proposal status: OPEN** - where a stock's quarterly statement has a hole, read its income and
-cash-flow figures from the data source's own trailing-twelve-month statement instead of the last
-fiscal year, when that statement ends on the newest quarter the source publishes (section 7; the
-criteria are written there, and a session that did not write this decides).
+**Proposal status: REFUSED 2026-11-30 (13:00 session, section 10)** - the proposal was: where a
+stock's quarterly statement has a hole, read its income and cash-flow figures from the data source's
+own trailing-twelve-month statement instead of the last fiscal year, when that statement ends on the
+newest quarter the source publishes (section 7). Criterion (c) holds on net income and fails on
+operating income, EBITDA and others; the smaller step of section 7 was built instead.
 
 **Short version.**
 
@@ -296,6 +297,64 @@ newly overlapping: no weight, metric or definition changes. The five price- and 
 - DexCom. 2026-12-15 stands as written.
 - The other four flagged stocks. FedEx now shows four quarters ending one month after its fiscal quarter end (September
   for an August quarter), which looks like a calendar relabelling beside its spin-off and should not be trusted.
+
+## 10. The decision, 2026-11-30 13:00 (a session that did not write this)
+
+**Refused as a scoring change; the smaller step named at the end of section 7 was built.**
+
+Both scripts were re-run and reproduce every figure above. Two more were written:
+`2026-11-30-hole-review-every-line.py` and `2026-11-30-hole-review-who-is-right.py`. What they add is
+that section 7 swaps a *whole statement* while sections 3 and 6 checked three of its lines, one of them
+(revenue) set aside as unreliable.
+
+| Criterion | Result |
+|---|---|
+| (a) at least 10 admitted | **holds**: 23 |
+| (b) 90% within 0.5% of the filings, none further off than the figure replaced | **holds**: 19 of 20 and 19 of 20; 0 further off (the second half had not been computed). ES, FLEX and AEE not judged |
+| (c) trailing equals the four-quarter sum for 95% of controls | **holds on net income (37 of 38), fails across the statement**, below |
+| (d) under 60 s in the retry pass | not measured: (c) had decided |
+
+(c) on the 38 controls with four published quarters, for each line a score reads, within 0.5%:
+revenue 37 of 38, net income 37/38, capex 37/38 and operating cash flow 36/37 pass. **Operating income
+35/38 (92.1%)** fails, and gross profit 35/37, tax 36/38, pretax income 36/38 and depreciation 36/38
+miss by one stock (94.6-94.7%). Read per stock, 34 of 38. Outside the lines scored directly, the
+source's EBITDA is 32/37 and interest expense 32/36. The criterion did not say which line. A change that
+replaces the whole statement has to hold on the whole statement, and choosing the one line that passes,
+after seeing the others, would be choosing the answer.
+
+**The premise is what failed.** Section 7 rests on "the trailing series is the same vendor's sum of the
+same columns". It is not: Occidental's trailing revenue is 15.5% above its four quarters, its capex
+14.9% below, and ten of 13 lines disagree; Zoetis differs on most lines by 0.5-1.6%. Where the filings can
+say which is right, **they back the four quarters in 7 of 7 cases and the trailing statement in none**
+(Occidental's tax and capex and three Zoetis lines match the filing to 0.00% on the quarters). A plausible reading
+for Occidental is a trailing statement still holding the figures from before a restatement; *why* was
+not established. The consequence does not depend on it: for the 23, the check that catches this - comparing
+the two - is exactly the check the missing quarter makes impossible.
+
+**What can be said against this refusal.** The trailing figure is nearer the filings than the fiscal
+year for the 23, usually by far (0 of 20 worse; the fiscal year is a median 5-30% away by line, and at a
+2% tolerance (c) fails only for Occidental). Four of 38 wrong by a little is better than 23 of 23 wrong by 15%, and a
+reviewer weighing expected error alone would build it. It was refused because the criteria were written
+first and one does not hold, because the benefit ends by itself around February, and because it is a
+fifth route to a twelve-month figure. That is a judgement and it is stated as one.
+
+**Reopen only if** a new hole covers 10 or more stocks, and then with (c) stated per scored line at the
+same 95% and 0.5%, on a fresh sample of at least 100 controls drawn before looking (38 cannot
+distinguish 92% from 95%). Do not loosen the tolerance to 2% because today's table passes there.
+
+**Eversource.** Section 3 left it unverified. Its filings reach June, one quarter short of the trailing
+statement: fiscal 2025 + six months 2026 - six months 2025 = 1,699.9 + 664.3 - 907.3 = **$1.457bn** against the
+$1.692bn scored, 16% high. So the direction of its published error is confirmed by the filings
+(profit including minority interest, 0.4% above the scored definition at the fiscal year end).
+
+**Built instead** (`sec_crosscheck.filed_twelve_months`, claim `drilldown.filed_twelve_months`): the
+stock's Data Provenance panel and its "Read with care" line print the net income and operating cash flow
+its own filings give for the twelve months to the newest filed period, beside the figures used. It comes
+from the SEC cache the run already keeps, so it adds no request; a line is printed only where the same
+filed concept gives the run's own figure, within 2%, for the period the run read. On the published run
+it speaks for **25 of 26** flagged stocks (net income 24, operating cash flow 21); Ferguson, which
+changed its fiscal year, gets nothing. Boeing is scored on $2.24bn against $7.66bn filed, Amazon on $77.7bn
+against $134.8bn. **No score reads it** (CLAUDE.md 0.14). `2026-11-30-filed-twelve-months.py`.
 
 ## Sources
 

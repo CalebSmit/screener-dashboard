@@ -1168,6 +1168,14 @@ def _attach_filing_check(stock_detail: dict, facts=None, run_date=None) -> int:
             stock_detail[ticker]["newer_filing"] = nf
     except Exception as exc:  # noqa: BLE001 - provenance must never stop a build
         print(f"WARNING: newer-filing check skipped ({type(exc).__name__}: {exc})")
+    # how far that period is from the fiscal year scored, where the filings say (2026-11-30)
+    try:
+        for ticker, ft in X.filed_twelve_months({"stock_detail": stock_detail,
+                                                 "kpis": {"run_timestamp": run_date}},
+                                                facts).items():
+            stock_detail[ticker]["filed12"] = ft
+    except Exception as exc:  # noqa: BLE001 - provenance must never stop a build
+        print(f"WARNING: filed-twelve-months note skipped ({type(exc).__name__}: {exc})")
     checked = 0
     if df.empty or "rel_diff" not in df:
         return 0
@@ -5020,6 +5028,19 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
     }}
 
     // Shared formatters for snapshot + peers
+    // The filed twelve months beside the fiscal year scored (sec_crosscheck.filed_twelve_months,
+    // 2026-11-30). One sentence for both places that say a stock is a period behind its filings.
+    function filedTwelve(s) {{
+        const f = s.filed12;
+        if (!f || !f.end) return '';
+        const t = new Date(f.end + 'T00:00:00');
+        const day = isNaN(t) ? f.end : t.toLocaleDateString('en-US', {{ month: 'short', day: 'numeric', year: 'numeric' }});
+        // two decimals, so two different figures do not print as the same one ($1.04B, $0.88B)
+        const usd = v => (v < 0 ? '−' : '') + '$' + (Math.abs(v) >= 1e9 ? (Math.abs(v) / 1e9).toFixed(2) + 'B' : (Math.abs(v) / 1e6).toFixed(0) + 'M');
+        const part = [['ni', 'net income'], ['ocf', 'operating cash flow']].filter(p => Array.isArray(f[p[0]]))
+            .map(p => p[1] + ' of ' + usd(f[p[0]][1]) + ' against the ' + usd(f[p[0]][0]) + ' used here');
+        return part.length ? 'For the twelve months to ' + day + ' its filings give ' + part.join(', and ') + '.' : '';
+    }}
     const fmtBig = (v) => {{
         if (v === null || v === undefined) return '\u2014';
         const abs = Math.abs(v);
@@ -5989,7 +6010,8 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
             html += '<p class="provenance-line provenance-limit" id="provenance-newer-filing"><strong>A period behind the filings.</strong> The company filed its ' +
                 escapeHtml(nf.form) + ' for the period to ' + fmtD(nf.end) + ' on ' + fmtD(nf.filed) +
                 (fl.annual_instead && !fl.q_rejected
-                    ? '. The figures here are the last fiscal year&rsquo;s instead, for the reason given above.</p>'
+                    ? '. The figures here are the last fiscal year&rsquo;s instead, for the reason given above.' +
+                        (filedTwelve(s) ? ' ' + escapeHtml(filedTwelve(s)) + ' The filed figures are shown for comparison; no score reads them.' : '') + '</p>'
                     : '. The data source had not published that period when this run fetched, so the figures here are the period before.</p>');
         }}
         const xk = s.xchk || {{}};
@@ -11916,12 +11938,13 @@ def _js_context() -> str:
                 '<div class="tr-lb-d">' + escapeHtml(cDate(p.date)) + (so ? '<span class="tr-lb-so">so far</span>' : '') + '</div></div>';
         }).join('');
         return '<div class="tr-lead"><div class="tr-lead-h"><b>Period by period</b><span>The top 25&rsquo;s return minus RSP&rsquo;s in each holding period, by the date the ranking was made. Ahead in <b>' +
-            T.beat_rsp + ' of ' + T.periods_compared + '</b>' + (open ? ', counting the last, ranked ' + escapeHtml(cDate(last.date)) + ', which is still running (hatched)' : '') + '.</span></div><div class="tr-lead-bars">' + bars + '</div></div>';
+            T.beat_rsp + ' of ' + T.periods_compared + '</b>' + (open ? ', counting the last, ranked ' + escapeHtml(cDate(last.date)) + ', which is still running (hatched)' : '') + '.' + (T.pending ? ' The list ranked ' + escapeHtml(cDate(T.pending.date)) + ' is not counted: it has no return yet.' : '') + '</span></div><div class="tr-lead-bars">' + bars + '</div></div>';
     }
     // A record's last period has no successor yet: it ends on the record's own last day and is still
     // being held. 2026-11-06: the Nov 3 period, three trading days old, was drawn and counted like the
     // month-long ones with nothing to say so.
-    function trPeriodOpen(T, p) { return !!(p && T && T.periods && p === T.periods[T.periods.length - 1] && p.exit && p.exit === T.end); }
+    // Not where the next list has already entered at that close (T.pending.entry, 2026-12-01).
+    function trPeriodOpen(T, p) { return !!(p && T && T.periods && p === T.periods[T.periods.length - 1] && p.exit && p.exit === T.end && !(T.pending && T.pending.entry)); }
     const trG = x => (+x).toFixed(1);   // geometry: a bar's height or offset, never a printed figure
     let TR_SHOW_Q = false;
     function setTrackView(q) { TR_SHOW_Q = q; renderTrack(); }
@@ -11990,7 +12013,7 @@ def _js_context() -> str:
                   ((T.filled.from_records || []).length ? (Object.keys(T.filled.renamed || {}).length ? '; ' : '') +
                       'companies that stopped trading are priced from the screener&rsquo;s own record of their price at each run, carried from one run to the next and ending at the last run that recorded them (' +
                       escapeHtml(T.filled.from_records.join(', ')) + '), on price alone without dividends' : '') + '. ' : '') +
-            'Equal weights; each list enters at the close of the first trading day on or after its run&rsquo;s date' +
+            'Equal weights; each list is held to the close at which the next one enters, and enters at the close of the first trading day on or after its run&rsquo;s date' +
             ((T.after_close || []).length ? ', or the next one where the run was made after that close, read from the start time the run recorded or, for runs before 19 October 2026, from its own recorded prices (' + T.after_close.map(cDate).join(', ') + ')' : '') + '. ' +
             ((T.untimed || []).length ? 'The runs of ' + T.untimed.map(cDate).join(' and ') + ' recorded neither a start time nor any prices, so when in the day they ran cannot be checked; they enter at their own date&rsquo;s close. ' : '') +
             'Dividends are included' + (T.filled && (T.filled.from_records || []).length ? ' except where said' : '') + '. ' +
@@ -11998,7 +12021,8 @@ def _js_context() -> str:
             (TO ? 'No trading costs or taxes are deducted. At each rebalance the top 25 traded ' + cPlain(TO.mean, 0) + ' of its value on average, one way' +
                   (TO.break_even_cost !== null && TO.break_even_cost !== undefined ? '; a cost of ' + cPlain(TO.break_even_cost, 2) + ' on every dollar traded would have erased its lead over RSP' : '') + '. '
                 : 'No trading costs or taxes are deducted. ') +
-            'The record shows what the ranking did, not what a reader should do.</div>' +
+            'The record shows what the ranking did, not what a reader should do. ' +
+            'Corrected on 1 December 2026: a stock split had been counted as a loss, some dividends were missing, and the day between one list and the next was in no period. With the same runs, the top 25 went from +8.9% to +10.7% and RSP from +8.7% to +7.9%.</div>' +
             // The chart's changelog ticks carry their titles on hover only - 2px lines, 37 of them in 315px
             // on a phone, where nothing hovers. The same entries, readable anywhere (2026-11-06).
             ((T.methodology_changes || []).length
@@ -14440,7 +14464,7 @@ def _js_drilldown() -> str:
         if (nf && nf.end) items.push({ k: 'behind', label: 'Filings', go: 'section-provenance',
             text: 'The company filed its ' + nf.form + ' for the period to ' + caseDay(nf.end) + ' on ' + caseDay(nf.filed) +
                   (fl.annual_instead && !fl.q_rejected
-                      ? '. The source’s quarterly ' + fl.annual_instead + ' could not be summed to twelve months, so the figures here are the last fiscal year’s instead.'
+                      ? '. The source’s quarterly ' + fl.annual_instead + ' could not be summed to twelve months, so the figures here are the last fiscal year’s instead.' + (filedTwelve(s) ? ' ' + filedTwelve(s) : '')
                       : '. The data source had not published that period when this run fetched, so the figures here are the period before.') });
         return { items: items, clear: clear, na: na, wait: wait };
     }
