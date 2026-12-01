@@ -1209,6 +1209,37 @@ def _attach_capex_lease_note(stock_detail: dict, facts=None) -> int:
         return 0
 
 
+# The metrics measured over a stock's daily price history, and so over a history that ends where
+# the source's does. Price-target upside, the valuation ratios and Size read the quote instead.
+HISTORY_METRICS = ("return_12_1", "return_6m", "residual_momentum", "volatility", "beta",
+                   "max_drawdown_1y", "sharpe_ratio", "sortino_ratio")
+
+
+def _attach_history_end(stock_detail: dict) -> int:
+    """Add ``hend`` to the stocks whose daily price history ends before most stocks' does: the day it
+    ends, the day most end, and the metrics measured over it.
+
+    2026-12-01: the source served no SanDisk close from its split (Nov 20) to Nov 27, so on eight runs
+    the stock (4th on 2026-12-01) was scored on a volatility, drawdown and momentum ending Nov 19 beside
+    a price dated Nov 30, and nothing on its page said so. The comparison is with the other stocks,
+    not with the quote's date: a run made while the market is open has a quote newer than every
+    history. Display only; needs each stock's ``ctx``, so it runs before ``split_context``."""
+    ends = {t: s["ctx"]["pd"] for t, s in stock_detail.items()
+            if isinstance((s.get("ctx") or {}).get("pd"), str)}
+    if not ends:
+        return 0
+    counts: dict = {}
+    for d in ends.values():
+        counts[d] = counts.get(d, 0) + 1
+    market = max(counts, key=lambda d: (counts[d], d))
+    if counts[market] * 2 <= len(ends):        # no day most stocks share: nothing to be behind
+        return 0
+    late = {t: d for t, d in ends.items() if d < market}
+    for t, d in late.items():
+        stock_detail[t]["hend"] = {"end": d, "mkt": market, "m": list(HISTORY_METRICS)}
+    return len(late)
+
+
 def _attach_special_item_note(stock_detail: dict, facts=None) -> int:
     """Add ``cavs['earnings_yield']`` - the one-off charge inside the earnings the run scored - to
     the stocks whose own filings report one worth 10% or more of it (``sec_crosscheck.special_items``).
@@ -1990,6 +2021,9 @@ def prepare_dashboard_data(run_data: dict) -> str:
     _n_checked = _attach_filing_check(stock_detail, run_date=meta.get("start_time"))
     if _n_checked:
         print(f"Filing check: inputs compared with SEC filings for {_n_checked} stocks")
+    _n_hend = _attach_history_end(stock_detail)
+    if _n_hend:
+        print(f"Price history: {_n_hend} stocks' daily history ends before most stocks' does")
     _n_lease = _attach_capex_lease_note(stock_detail)
     _n_special = _attach_special_item_note(stock_detail)
     if _n_special:
@@ -2021,6 +2055,8 @@ def prepare_dashboard_data(run_data: dict) -> str:
         # how many stocks carry a source-against-filings note (``srcn``). Published even at 0, so
         # a test can tell "no stock qualified" from "built before the note existed" (2026-11-17).
         "src_notes": _n_ytd,
+        # how many stocks' price history ends early (``hend``); published at 0 for the same reason
+        "late_histories": _n_hend,
         "weights": weights,
         "ctx_weeks": _shared_weeks(stock_detail),
         "market": _market_block(stock_detail),
@@ -5938,6 +5974,11 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
             ? 'Income and cash-flow figures cover the last twelve months, built for this company as described below.'
             : 'Income and cash-flow figures are the sum of the last four reported quarters when the quarterly source is used, and the latest annual statement otherwise.';
         html += '<p class="provenance-line">' + ltmLead + ' Prices are the last close at the time of the run' + (D.kpis && D.kpis.run_timestamp ? ' (' + fmtD(String(D.kpis.run_timestamp).slice(0, 10)) + ')' : '') + '.</p>';
+        if (s.hend) {{
+            html += '<p class="provenance-line provenance-limit" id="provenance-hend"><strong>Price history stops early.</strong> ' + escapeHtml(histEnd(s)) +
+                ' Its momentum returns, volatility, beta and drawdown are measured to that earlier day' +
+                (s.price_date && s.price_date > s.hend.end ? ', while the price on this page is from ' + fmtD(s.price_date) : '') + '.</p>';
+        }}
         const listed = function(a) {{ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }};
         if (fl.q_rejected) {{
             html += '<p class="provenance-line provenance-limit" id="provenance-q-rejected"><strong>Annual figures used.</strong> The income and cash-flow figures here are this company&rsquo;s latest annual statement, because its quarterly statement could not be summed: the source served ' +
@@ -6535,6 +6576,8 @@ def _js_workings() -> str:
         // research/2026-11-17-ytd-in-a-quarterly-column.md). Built at run time from filed figures.
         const srcNote = (s.srcn || {})[m];
         if (srcNote) h += `<div class="wk-caveat wk-caveat-stock wk-caveat-source"><strong>Against this company&rsquo;s filings.</strong> ${escapeHtml(srcNote)}</div>`;
+        // A daily history that ends before the other stocks' (2026-12-01; _attach_history_end).
+        if (s.hend && s.hend.m.indexOf(m) >= 0) h += `<div class="wk-caveat wk-caveat-stock wk-caveat-history"><strong>This stock&rsquo;s price history stops early.</strong> ${escapeHtml(histEnd(s))} This figure is measured over that history, so it leaves out every move since.</div>`;
         // What this stock's reported figures make worth a second look (ranking_audit.py,
         // 2026-10-15): income from outside operations, an equity base hollowed out by buybacks.
         const figNote = (s.fign || {})[m];
@@ -11571,6 +11614,7 @@ def _js_context() -> str:
         // 1. Trend
         const tr = trendOf(c);
         let t = '<div class="ctx-card ctx-wide"><div class="ctx-h"><span>Trend</span>' + (tr ? '<span class="ctx-chip ctx-' + tr + '">' + TREND_WORD[tr] + '</span>' : '') + '</div>';
+        if (s.hend) t += '<p class="ctx-why ctx-hend"><strong>Not up to date.</strong> ' + escapeHtml(histEnd(s)) + ' The trend, the averages and the recent moves below are as of that earlier day.</p>';
         t += '<div class="ctx-split"><div class="ctx-chart">' + priceChartSvg(c.wk) + '</div><div class="ctx-facts">';
         if (c.s200) {
             const rising = c.s200p ? c.s200 >= c.s200p : null;
@@ -14360,6 +14404,10 @@ def _js_drilldown() -> str:
         const t = new Date(d + 'T00:00:00');
         return isNaN(t) ? d : t.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
+    // The sentence every panel prints about a history that ends early; plain text, '' when it does not.
+    function histEnd(s) {
+        return s && s.hend ? 'The source’s daily prices for this stock stop at ' + caseDay(s.hend.end) + '; most stocks’ run to ' + caseDay(s.hend.mkt) + '.' : '';
+    }
     function caseNum(v) { return typeof v === 'number' && isFinite(v); }
 
     // { items: [{k, label, text, go}], clear: [...], na: [...], wait: '' } - text is plain, never HTML.
@@ -14418,7 +14466,7 @@ def _js_drilldown() -> str:
                     const gap = (1 - c.px / c.s200) * 100;
                     const gapDp = gap >= 0.1 ? 1 : Math.max(2, -Math.floor(Math.log10(gap)));
                     items.push({ k: 'trend', label: 'Trend', go: 'section-context',
-                        text: 'Its last close is −' + gap.toFixed(gapDp) + '% against its 200-day average of ' + cPrice(c.s200) + (tr ? ' (' + TREND_WORD[tr] + ')' : '') + '.' });
+                        text: 'Its last close is −' + gap.toFixed(gapDp) + '% against its 200-day average of ' + cPrice(c.s200) + (tr ? ' (' + TREND_WORD[tr] + ')' : '') + '.' + (s.hend ? ' ' + histEnd(s) : '') });
                 } else clear.push('last close at or above its 200-day average');
             } else na.push('the 200-day average');
             const ins = c.ins;

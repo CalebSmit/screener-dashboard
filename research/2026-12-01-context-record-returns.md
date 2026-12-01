@@ -34,5 +34,5 @@ reading uses about 379 stocks, Sandisk is 7th of them, and a record kept for yea
 
 ## Not fixed here
 
-The signals themselves are read from the logs. On the five runs where Sandisk's history ended early its
+The signals themselves are read from the logs. On the six logs where Sandisk's history ended early its
 trend readings describe Nov 19; they are excluded as start dates, but the page showed them. See the log's Next.

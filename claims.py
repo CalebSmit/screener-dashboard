@@ -656,6 +656,28 @@ CLAIMS: tuple[Claim, ...] = (
         ),
     ),
     Claim(
+        id="drilldown.history_end",
+        surface=DRILLDOWN,
+        asserts=(
+            "A stock whose daily price history ends before the day most stocks' does says so, with "
+            "both days, on each metric row measured over that history (momentum returns, residual "
+            "momentum, volatility, beta, drawdown, Sharpe and Sortino) and no other, on the Trend "
+            "card, in the case against's trend line and in Data provenance, which also gives the "
+            "day of the price shown when that is later. No score reads it."
+        ),
+        made_true_by="generate_dashboard:_attach_history_end",
+        checked_by=(
+            "tests/test_history_end.py::test_only_a_history_that_ends_before_the_others_is_marked",
+            "tests/test_history_end.py::test_a_run_with_no_shared_day_marks_nobody",
+            "tests/test_history_end.py::test_the_metrics_marked_are_the_ones_the_engine_takes_from_the_history",
+            "tests/test_history_end.py::test_each_history_metrics_row_says_so_and_no_other_does",
+            "tests/test_history_end.py::test_the_trend_card_the_case_and_provenance_say_so",
+            "tests/test_history_end.py::test_a_stock_level_with_the_others_says_nothing",
+            "tests/test_history_end.py::test_it_never_reaches_a_score",
+            "tests/test_history_end.py::test_the_published_marks_are_the_payloads_own_dates",
+        ),
+    ),
+    Claim(
         id="drilldown.filed_twelve_months",
         surface=DRILLDOWN,
         asserts=(
@@ -1289,7 +1311,8 @@ CLAIMS: tuple[Claim, ...] = (
             "summary's own flags sentence when it carries a value-trap, growth-trap, Beneish or "
             "channel-stuffing flag; the summary's own target sentence when the mean analyst target "
             "is below the last price; the last close against the 200-day average when it is below "
-            "it (the Trend card's figure and trend word); officers' and directors' open-market sales "
+            "it (the Trend card's figure and trend word), with the day the stock's price history ends when "
+            "that is before most stocks'; officers' and directors' open-market sales "
             "over 90 days when there were no open-market purchases or the sales were larger, with "
             "the people count and pre-set-plan share the Insider card shows; the summary's own "
             "earnings sentence when the report is 0-14 days after the run (Reporting soon's longer "

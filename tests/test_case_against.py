@@ -198,11 +198,14 @@ def test_every_line_is_the_payloads_own_fact_for_every_stock(data, ctx, cases):
         under = _num(c.get("px")) and _num(c.get("s200")) and c["s200"] > 0 and c["px"] < c["s200"]
         assert ("trend" in got) == bool(under), t
         if under:
-            m = re.fullmatch(r"Its last close is −([\d.]+)% against its 200-day average of \$([\d.]+)"
-                             r"( \((Uptrend|Downtrend|Mixed trend)\))?\.", got["trend"]["text"])
+            m = re.fullmatch(r"Its last close is −(?P<gap>[\d.]+)% against its 200-day average of \$(?P<sma>[\d.]+)"
+                             r"( \((Uptrend|Downtrend|Mixed trend)\))?\."
+                             r"(?P<hist> The source’s daily prices for this stock stop at .*\.)?", got["trend"]["text"])
             assert m, (t, got["trend"]["text"])
-            assert abs(float(m.group(1)) - abs(c["px"] / c["s200"] - 1) * 100) <= 0.05 + 1e-9, t
-            assert abs(float(m.group(2)) - c["s200"]) <= 0.005 + 1e-9, t
+            # a history that ends before the other stocks' is named by its day (2026-12-01)
+            assert bool(m.group("hist")) == bool(s.get("hend")), (t, got["trend"]["text"])
+            assert abs(float(m.group("gap")) - abs(c["px"] / c["s200"] - 1) * 100) <= 0.05 + 1e-9, t
+            assert abs(float(m.group("sma")) - c["s200"]) <= 0.005 + 1e-9, t
 
         # 5. insider net selling: the Insider card's figures
         ins = c.get("ins")
@@ -371,7 +374,7 @@ def test_a_close_just_below_its_200_day_average_still_reads_as_below(page, data)
                            (99.996, 100.0, "−0.004%"), (99.99999, 100.0, "−0.00001%"),
                            (99.9902, 100.0, "−0.010%")):
         r = page.evaluate("([t, px, s200]) => caseItems(Object.assign({}, D.stock_detail[t], "
-                          "{ctx: {px: px, s200: s200}}))", [t, px, s200])
+                          "{hend: undefined, ctx: {px: px, s200: s200}}))", [t, px, s200])
         line = next(x["text"] for x in r["items"] if x["k"] == "trend")
         assert line.startswith(f"Its last close is {want} against"), (px, s200, line)
 
