@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import generate_dashboard as gd  # noqa: E402
-from tests import examples  # noqa: E402
+from tests import examples, sheet_warm  # noqa: E402
 
 PAGE = ROOT / "index.html"
 PAYLOAD = ROOT / "dashboard_data.js"
@@ -224,7 +224,12 @@ def _sheet(page, t):
     page.evaluate(f"openStockDetail({json.dumps(t)})")
     page.wait_for_function("document.getElementById('stock-modal').style.display === 'flex'",
                            timeout=WAIT)
+    # The figures are in the detail shard: before it lands every cell reads "…", and which of the
+    # two a test saw was a race it lost on 2026-11-30 (13:00) and 2026-12-01 (2026-12-01 fix).
+    sheet_warm.detail_loaded(page)
     page.wait_for_selector("#modal-peers .peer-table", state="attached", timeout=WAIT)
+    page.wait_for_function("""() => { const tds = [...document.querySelectorAll('#modal-peers tr.peer-row-self td')]
+        .slice(2, 10); return tds.length === 8 && !tds.some(e => e.textContent.trim() === '\u2026'); }""", timeout=WAIT)
 
 
 def _row_cells(page, selector):

@@ -1675,7 +1675,9 @@ CLAIMS: tuple[Claim, ...] = (
         asserts=(
             "The track record is a model record, with no money invested: the ranking's top 25 in "
             "equal weights, rebalanced at the first comparable run of each month, measured from the "
-            "list each run recorded on its date. Each list enters at the close of the first trading "
+            "list each run recorded on its date. Each list is held to the close at which the next "
+            "enters, so every trading day is in exactly one period, and a list with no day held is "
+            "not a period; each enters at the close of the first trading "
             "day on or after its run's date, or the next one where the run was made after that "
             "close, read from the start time the run recorded or, for runs before 2026-10-19, from "
             "its own recorded prices; runs that recorded neither are named. Dividends "
@@ -1703,6 +1705,12 @@ CLAIMS: tuple[Claim, ...] = (
             "tests/test_track_record_claims.py::test_a_run_that_saw_its_own_close_enters_at_the_next_close",
             "tests/test_track_record_claims.py::test_a_run_made_before_the_close_enters_at_that_close",
             "tests/test_track_record_claims.py::test_the_previous_list_is_held_until_the_late_runs_entry",
+            "tests/test_track_record_claims.py::test_no_day_is_dropped_between_two_lists",
+            "tests/test_track_record_claims.py::test_a_list_with_no_day_held_yet_is_pending_and_not_a_period",
+            "tests/test_track_record_claims.py::test_a_settled_late_run_does_not_depend_on_restated_prices",
+            "tests/test_track_open_period.py::test_a_list_waiting_for_its_first_day_is_named_and_not_counted",
+            "tests/test_context_layer.py::test_a_split_between_two_runs_is_not_a_loss",
+            "tests/test_context_layer.py::test_a_hole_in_the_download_is_filled_only_from_a_cache_on_the_same_basis",
             "tests/test_track_record_claims.py::test_a_snapshot_with_no_recorded_prices_is_named_as_untimed",
             "tests/test_track_record_claims.py::test_a_recorded_start_time_after_the_close_enters_at_the_next_close",
             "tests/test_track_record_claims.py::test_a_recorded_start_time_before_the_close_overrides_the_prices",
