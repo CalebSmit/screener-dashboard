@@ -332,8 +332,9 @@ run never writes the log; every computational sentence on a context panel has a 
    lines because the label is long. The label stays long because "out-of-the-money put vs
    at-the-money call" teaches and "OTM vs ATM" does not, and the redesign is closed.
 5. **The evaluation harness - BUILT 2026-10-09 (owner-run).** `context_eval.py`: for every log date,
-   the forward price return to the first log 30-40 days later (from the logs' own closes - no extra
-   download), and per signal the Spearman IC across stocks; effective observations are the
+   the forward return to the session of the first log 30-40 days later (both closes from the track
+   record's one adjusted download since 2026-12-01 - two logs' closes are on two price bases,
+   `research/2026-12-01-context-record-returns.md`), and per signal the Spearman IC across stocks; effective observations are the
    improvement engine's own non-overlapping count, and a t-statistic appears only from 3 effective
    observations, computed on those alone. 13 signals (trend distances, recent returns, 52-week
    position, volume, three option readings, insider buyers and value, rate sensitivity). Runs at the

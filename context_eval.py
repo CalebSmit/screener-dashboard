@@ -6,13 +6,20 @@ for ever moving a signal into the score is a research note **and** a measured re
 ``1m`` horizon meeting the improvement engine's own observation gate (CLAUDE.md settled row
 "ctx"). This module keeps that record.
 
-**How.** Every run writes ``data/context_log/YYYY-MM-DD.parquet``: each stock's signals and its
-last close on that date. A later log carries the later close, so the forward return needs no
-extra download: for a log dated d, the forward return is the close in the first log dated 30-40
-days later over the close at d (price return - dividends excluded, which shifts every stock's
-return by roughly its yield and barely moves a rank). For each signal and each start date, the
-**information coefficient** is the Spearman rank correlation between the signal and that forward
-return across stocks (at least ``MIN_STOCKS``).
+**How.** Every run writes ``data/context_log/YYYY-MM-DD.parquet``: each stock's signals and the
+session its last close is dated. For a log dated d the forward return runs from that log's session
+to the session of the first log dated 30-40 days later, and **both closes come from one adjusted
+download** - the panel the track record downloads whole on every run (``track_record.PRICE_CACHE``),
+so it costs no request and is a total return. For each signal and each start date, the **information
+coefficient** is the Spearman rank correlation between the signal and that forward return across
+stocks (at least ``MIN_STOCKS``).
+
+**Why not the logs' own closes** (2026-12-01; ``research/2026-12-01-context-record-returns.md``).
+Until then the return was one log's close over an earlier log's. Each log is adjusted to its own
+day, so a split between the two is a false loss (Sandisk's 8-for-1 of 2026-11-20 read -92% to -94%),
+a special dividend a false one of its size, and a stock whose history stopped early lent the later
+log a close days older than everyone else's. A reading dated before its log's session is not
+counted either: it describes a different day from the return it would be ranked against.
 
 **Counting what matters.** Daily logs give daily ICs whose one-month windows overlap almost
 entirely. The count reported against the gate is the improvement engine's own effective
@@ -141,7 +148,8 @@ def signals_frame(log: pd.DataFrame) -> pd.DataFrame:
     """One row per stock, one column per signal, from a context log."""
     px = _num(log.get("_ctx_last_close"))
     out = pd.DataFrame({"Ticker": log["Ticker"].values})
-    out["close"] = px.values
+    out["asof"] = (log["_ctx_last_date"].astype("object").where(log["_ctx_last_date"].notna(), None)
+                   if "_ctx_last_date" in log.columns else pd.Series(None, index=log.index, dtype="object")).values
     out["distance_from_200d"] = (px / _num(log.get("_ctx_sma200")) - 1).values
     out["distance_from_50d"] = (px / _num(log.get("_ctx_sma50")) - 1).values
     s21 = _num(log["_ctx_sma21"]) if "_ctx_sma21" in log.columns else pd.Series(np.nan, index=log.index)
@@ -206,7 +214,44 @@ def _forward_date(dates: list[str], d: str) -> str | None:
     return None
 
 
-def daily_ics(logs: dict[str, pd.DataFrame]) -> pd.DataFrame:
+def log_session(log: pd.DataFrame) -> pd.Timestamp | None:
+    """The session a log describes: the date most of its closes carry."""
+    s = log["asof"].dropna().astype(str)
+    return pd.Timestamp(s.mode().iloc[0]) if len(s) else None
+
+
+class PanelUnusable(RuntimeError):
+    """No price panel, or one that ends before the newest log - a failed download. The caller
+    leaves the previous evaluation in place rather than writing one that has lost observations."""
+
+
+def load_panel(logs: dict[str, pd.DataFrame], path: Path | None = None) -> pd.DataFrame:
+    if path is None:
+        from track_record import PRICE_CACHE
+        path = PRICE_CACHE
+    try:
+        panel = pd.read_parquet(path)
+    except (OSError, ValueError) as e:
+        raise PanelUnusable(f"no price panel at {path}: {e}") from e
+    newest = log_session(logs[max(logs)]) if logs else None
+    if newest is not None and (panel.empty or panel.index.max() < newest):
+        raise PanelUnusable(f"the price panel ends {panel.index.max() if len(panel) else 'nowhere'}, "
+                            f"before the newest log's session {newest.date()}")
+    return panel
+
+
+def forward_returns(start: pd.DataFrame, end: pd.DataFrame, panel: pd.DataFrame) -> pd.Series:
+    """Ticker -> return from ``start``'s session to ``end``'s, both closes from one download. A stock
+    with no close on either session, or whose own reading is dated another day, has no return."""
+    s0, s1 = log_session(start), log_session(end)
+    if s0 is None or s1 is None or s0 not in panel.index or s1 not in panel.index:
+        return pd.Series(dtype=float)
+    on_session = start.loc[(start["asof"].astype(str) == s0.date().isoformat()).values, "Ticker"]
+    ret = (panel.loc[s1] / panel.loc[s0] - 1).replace([np.inf, -np.inf], np.nan)
+    return ret.reindex(on_session.values).dropna()
+
+
+def daily_ics(logs: dict[str, pd.DataFrame], panel: pd.DataFrame) -> pd.DataFrame:
     """One row per (start date, signal): the IC and how many stocks it used."""
     dates = sorted(logs)
     rows = []
@@ -215,8 +260,7 @@ def daily_ics(logs: dict[str, pd.DataFrame]) -> pd.DataFrame:
         if f is None:
             continue
         a = logs[d].set_index("Ticker")
-        b = logs[f].set_index("Ticker")["close"]
-        fwd = (b / a["close"] - 1).replace([np.inf, -np.inf], np.nan)
+        fwd = forward_returns(logs[d], logs[f], panel)
         for s in SIGNALS:
             pair = pd.DataFrame({"x": a[s], "y": fwd}).dropna()
             if len(pair) < MIN_STOCKS or pair["x"].nunique() < 3:
@@ -237,7 +281,8 @@ def _non_overlapping(dates: list[str], span: int = 30) -> list[str]:
     return keep
 
 
-def evaluate(log_dir: Path | None = None, today: date | None = None, write: bool = True) -> dict:
+def evaluate(log_dir: Path | None = None, today: date | None = None, write: bool = True,
+             panel: pd.DataFrame | None = None) -> dict:
     """The record for every signal; written to ``data/context_eval.json``."""
     from improvement_engine import _effective_observations
     try:
@@ -246,12 +291,13 @@ def evaluate(log_dir: Path | None = None, today: date | None = None, write: bool
     except Exception:  # noqa: BLE001
         gate = 8
     logs = load_logs(log_dir)
-    ics = daily_ics(logs)
+    ics = daily_ics(logs, load_panel(logs) if panel is None else panel)
     out = {"as_of": (today or date.today()).isoformat(), "horizon": "1m",
            "log_dates": len(logs), "first_log": min(logs) if logs else None,
            "gate_effective_observations": gate,
-           "method": ("Spearman IC between each context signal and the price return to the first log "
-                      f"{HORIZON_MIN_DAYS}-{HORIZON_MAX_DAYS} days later; effective observations are "
+           "method": ("Spearman IC between each context signal and the total return to the session of the "
+                      f"first log {HORIZON_MIN_DAYS}-{HORIZON_MAX_DAYS} days later, both closes from one "
+                      "adjusted download; effective observations are "
                       "non-overlapping one-month windows. Reporting only - nothing here moves a score."),
            "signals": {}}
     for s, (definition, meaning) in SIGNALS.items():

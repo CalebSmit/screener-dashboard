@@ -1,5 +1,11 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-12-01 (13:00, a price history that stops early):** a stock whose daily history ends before the day most
+stocks' does carries `stock_detail[t].hend` = `{end, mkt, m}` (first paint; 1 stock that day, SNDK; usually none) and
+says so, with both days, through one function (`histEnd(s)`): on the eight metric rows measured over the history
+(`generate_dashboard.HISTORY_METRICS`), the Trend card, the case against's trend line and Data provenance. Never
+scored. `late_histories` is the count, published at 0. `tests/test_history_end.py`.
+
 **2026-12-01 (06:00, the Track record's figures were wrong):** each list is now held to the close the next one
 enters at; prices are downloaded whole every run; a list with no day held is `track.pending`
 (`{date, entry}`), named in the "Period by period" caption and never a row, a bar or a count. The panel's

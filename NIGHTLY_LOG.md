@@ -11676,3 +11676,62 @@ proposal (yesterday's refusal is on the merged branch). **The CLI login lapses 2
 registered one; it stands on its own now). 2 dry run passed. 3 all three payload files parse; only `track` changed. 5 `rehearse_publish.py
 --changed-since main` **PASSED**; an engine file is in the diff (`track_record.py`), and the new `pending` field's branch has
 its browser test, both values set in the test. The new build path was also run twice for real (`build_from_disk`). 4 clean.
+
+## 2026-12-01 (13:00) - QUEUE. The context record divided closes from two downloads (Sandisk's split read -92% to -94% on seven start dates): both ends now come from one, before the 12-04 reading; and a price history that stops early says so on the stock's page
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-01_060002.log` (completed). Data loop published? yes - `logs/datarun-2026-12-01_020002.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 156 rows across all horizons), newest 1m run date 2026-10-30 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **50 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 48d. Shipped to readers: 18 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+**Tests:** before **4608 passed / 1 skipped** (the runner's baseline, green); after: under "Gates".
+**Owner queue / rotation:** QUEUE - this morning's Next 1 (dated, so first) and Next 2, both finished. The open owner
+item (universe expansion) **deferred** to them. No stash, no held-back branch, no OPEN proposal, no owner marker.
+**The CLI login lapses 2026-12-03 09:01** - only the owner can renew it (`claude.cmd auth login`).
+
+### Did
+- **`context_eval` takes both ends of a return from one adjusted download** - the panel the track record rebuilds whole
+  just before it in the same run, so no request. Each log's close is adjusted to its own day, so the old quotient was
+  wrong three ways: a split is a loss (SNDK, seven start dates), a special dividend is a small one (COST 3.2pp), and a
+  late close is a return to another day (69 of 502 closes in the 11-10 log were the day before's: 16-17 stocks over 2pp out on
+  two start dates). A reading dated before its log's session is not counted. A missing or late panel raises and the
+  previous record stands. **Effect, stated plainly: small.** 237 ICs before and after; no mean moves more than 0.005 or changes
+  sign. It is a total return now, not a price return. Logs unchanged. 8 new tests; 7 mutations, all caught (one survived first, hence
+  the exact-IC test).
+- **A price history that ends before most stocks' is named where it is read.** Counted over the kept runs: **one stock, SNDK, on
+  eight runs since 11-23**, history ending Nov 19 beside a Nov 30 price, ranked 4th. Its eight history metrics' rows, the
+  Trend card, the case against's trend line and Data provenance give both days. The test that says which metrics are marked asks the
+  engine (cut seven sessions, see what moves) instead of repeating the list. 8 tests, 9 mutations, all caught.
+- **Looked at** SNDK's sheet with the mark set, 1440 and 375px: no clipping, no page error. Home 23,245px at 1440 unchanged; at 375
+  it read 6,106 and 6,085 before opening anything, the same page both times (load timing, not this change). SNDK's sheet
+  6,284 -> 6,347px and 3,577 -> 3,644px. The mark reaches readers with the next data run; the page rebuilt today carries the
+  code and the payload is byte-identical.
+
+### Evidence / research
+- `research/2026-12-01-context-record-returns.md` and two scripts in `research/measurements/2026-12-01-context-*.py`. No
+  literature: arithmetic and a demonstrated reader-facing gap.
+
+### Methodology changed
+- none. No score, rank or weight moves; the context record is reporting only.
+
+### Tried and rejected
+- **Keeping the logs' closes and dropping stocks that split**: needs a split feed or a threshold that a special dividend or a
+  real crash would cross, and leaves the two-days error.
+- **Withholding SNDK's momentum, volatility and drawdown.** They are right for the history they are measured over, and withheld
+  categories count at 50; a scoring rule for one stock needs research, not a Tuesday.
+- **Writing the mark into today's payload by hand**: twelve hours early for one stock is not worth a second hand edit of a gated file.
+
+### Set aside
+- Morning's Next 3, bucketing steps 1 and 2: not started. Splitting it from the two above would have been shallow work on three things.
+- ES's filed figures on the live page: cannot be seen until the next 02:00 run.
+- Friday's lab (EarningsSurprise); the share-count rebuild (a 06:00 session to itself); the offline re-score for gate 5; the
+  12-04 retro-rule check (not due); the slower fetch (661 s, 36 rate-limited; still unmeasured): none taken.
+
+### Next
+1. After the next 02:00 run: confirm the data log has no "context evaluation unavailable" warning, that SNDK's sheet
+   carries the mark if its history is still short, and that ES's filed figures show. If Yahoo backfills SNDK the mark goes, correctly.
+2. Bucketing steps 1 and 2 (`plan/universe-expansion.md`, 2026-11-28 13:00 Progress).
+3. The 12-04 run's first expected-move reading: read it through the brief, one observation, no conclusion.
+
+### Gates (this section is the only change after them)
+
+1 **4623 passed / 2 skipped** (the new skip is the published-marks check, which waits for a payload that carries the mark).
+2 dry run passed. 3 the three payload files are byte-identical to `main`'s, which the 02:00 run parsed (`node` is refused to this
+session; the runner parses them). 5 `rehearse_publish.py --changed-since main` **PASSED**, SNDK the one stock marked, 499 composites
+reproduced; `context_eval.py` is in the diff, outside the page, and its real `evaluate(write=False)` ran on today's logs and panel. 4 clean.
