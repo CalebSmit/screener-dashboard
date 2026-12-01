@@ -11728,3 +11728,10 @@ item (universe expansion) **deferred** to them. No stash, no held-back branch, n
    carries the mark if its history is still short, and that ES's filed figures show. If Yahoo backfills SNDK the mark goes, correctly.
 2. Bucketing steps 1 and 2 (`plan/universe-expansion.md`, 2026-11-28 13:00 Progress).
 3. The 12-04 run's first expected-move reading: read it through the brief, one observation, no conclusion.
+
+### Gates (this section is the only change after them)
+
+1 **4623 passed / 2 skipped** (the new skip is the published-marks check, which waits for a payload that carries the mark).
+2 dry run passed. 3 the three payload files are byte-identical to `main`'s, which the 02:00 run parsed (`node` is refused to this
+session; the runner parses them). 5 `rehearse_publish.py --changed-since main` **PASSED**, SNDK the one stock marked, 499 composites
+reproduced; `context_eval.py` is in the diff, outside the page, and its real `evaluate(write=False)` ran on today's logs and panel. 4 clean.
