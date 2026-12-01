@@ -214,6 +214,28 @@ def test_the_period_behind_note_is_worded_for_a_stock_on_its_annual_statement(pa
     assert "last fiscal year" not in lag
 
 
+def test_the_filed_twelve_months_is_printed_in_both_places(page):
+    """claims.py drilldown.filed_twelve_months, 2026-11-30 - the panel and Read with care."""
+    nf = {"end": "2026-09-30", "filed": "2026-10-30", "form": "10-Q"}
+    f12 = {"end": "2026-09-30", "ni": [-77.7e9, 134.8e9], "ocf": [880e6, 1.04e9]}
+    want = ("For the twelve months to Sep 30, 2026 its filings give net income of $134.80B against "
+            "the −$77.70B used here, and operating cash flow of $1.04B against the $880M used here.")
+    st = {"newer_filing": nf, "filed12": f12, "flags": {"annual_instead": "income statement and cash-flow statement"}}
+    txt = _prov(page, st)
+    assert want in txt and "no score reads them" in txt, txt
+    case = """s => (caseItems(Object.assign({raw: {}, pct: {}, inp: {}, asof: {}}, s)).items
+                    .find(x => x.k === 'behind') || {}).text"""
+    assert want in page.evaluate(case, st)
+    # one line only, and none
+    one = _prov(page, {**st, "filed12": {"end": "2026-09-30", "ocf": [1e9, 2e9]}})
+    assert "its filings give operating cash flow of $2.00B against the $1.00B used here." in one
+    bare = {k: v for k, v in st.items() if k != "filed12"}
+    assert "its filings give" not in _prov(page, bare) and "no score reads them" not in _prov(page, bare)
+    assert "its filings give" not in page.evaluate(case, bare)
+    # a stock that is merely a quarter behind has other wording and never this one
+    assert "its filings give" not in _prov(page, {**st, "flags": {}})
+
+
 # --------------------------------------------------------------- 1c. a year-to-date column
 def test_a_year_to_date_column_is_named_in_the_provenance_panel(page):
     """claims.py drilldown.ytd_column_note, 2026-11-17 - rendered, not grepped.

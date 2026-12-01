@@ -1,5 +1,12 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-11-30 (13:00, a figure the page lacked):** a stock scored on its last fiscal year (`flags.annual_instead`)
+now says by how much that differs: "For the twelve months to Sep 30, 2026 its filings give net income of
+$134.78B against the $77.67B used here, ..." - appended to "A period behind the filings." in Data
+Provenance and to the "Filings" line of Read with care (`filedTwelve(s)`, one function for both). Payload:
+`stock_detail[t].filed12` = `{end, ni: [used, filed], ocf: [used, filed]}`, first paint, about 25 stocks, built
+by `sec_crosscheck.filed_twelve_months`, never scored. `tests/test_filed_twelve_months.py`.
+
 **2026-11-24 (06:00, a scoring change with its frontend):** the Momentum row "Jensen's Alpha" is now
 **"Residual Momentum"** (`residual_momentum`, ratio format, weight 25 unchanged). Its workings line is
 the engine's own division, `{rm_sum} ÷ {rm_sd}` (sum of the 11 monthly residuals from 12 months ago to

@@ -1,0 +1,6874 @@
+{
+ "run": "2026-11-30T02:00:07.934232",
+ "admitted": [
+  {
+   "ticker": "ES",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 13756644000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 13547244000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 7102148000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 7264294000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3068588000.0,
+     "trailing_label": "Operating Income",
+     "annual": 2988589000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 5267088000.0,
+     "trailing_label": "EBITDA",
+     "annual": 5487930000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1427842000.0,
+     "trailing_label": "Net Income",
+     "annual": 1692372000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 395024000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 140286000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1830385000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1840177000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 6654496000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 6282950000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1400602000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 1243266000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 4397303000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 3984364000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 4113572000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -4160596000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -4035930000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -4158669000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -1112865000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -1147912000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -1093074000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 2392704000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 2036101000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 2404487000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "CINF",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 13275000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 12631000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3347000000.0,
+     "trailing_label": "EBIT",
+     "annual": 3033000000.0,
+     "annual_label": "EBIT"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2664000000.0,
+     "trailing_label": "Net Income",
+     "annual": 2393000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 631000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 587000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3295000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 2980000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 52000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 53000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3094000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 3112000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -16000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -20000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -551000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -525000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 161000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 168000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "REG",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1649215000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 1553524000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1160143000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 1096365000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 619050000.0,
+     "trailing_label": "Operating Income",
+     "annual": 583065000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1188250000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1152451000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 525330000.0,
+     "trailing_label": "Net Income",
+     "annual": 527460000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 542583000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 540951000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 489072000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 457159000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 216798000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 206456000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 819390000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 858144000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 827692000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "dividendsPaid": {
+     "sum4": -659795000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -542298000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -511564000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 393566000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 408241000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 382754000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "CHD",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 6245600000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 6203200000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2878500000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2774800000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1124800000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1077600000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1344000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1299500000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 774800000.0,
+     "trailing_label": "Net Income",
+     "annual": 736800000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 213700000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 220100000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 988500000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 956900000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3367100000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 3428400000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 96900000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 95200000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1204600000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1215400000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -146800000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -122400000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -290400000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -287200000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 258600000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 247400000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "EXR",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3477438000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 3377542000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2466971000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2390521000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1534377000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1489001000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2515572000.0,
+     "trailing_label": "EBITDA",
+     "annual": 2414406000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1039602000.0,
+     "trailing_label": "Net Income",
+     "annual": 973999000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 43896000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 41559000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1132504000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1064097000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1010467000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 987021000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 641976000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 635132000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1911190000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1850193000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -17799000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -21139000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -1367712000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -1374298000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 741092000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 715177000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "ILMN",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4539000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 4343000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3080000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2870000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 970000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 817000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1432000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1457000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 895000000.0,
+     "trailing_label": "Net Income",
+     "annual": 850000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 163000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 236000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1058000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1086000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1459000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 1473000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 97000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 101000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1230000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1079000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -173000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -148000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 277000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 270000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "CPT",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1553572000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 1573544000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 951763000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 966308000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 268528000.0,
+     "trailing_label": "Operating Income",
+     "annual": 288906000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1905755000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1148181000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1117666000.0,
+     "trailing_label": "Net Income",
+     "annual": 384462000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4695000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 4019000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1134504000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 398917000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 601809000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 607236000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 153894000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 138239000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 712828000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 826621000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -492064000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -440402000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -452924000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -460950000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 617357000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 611025000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "BNY",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 21662000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 19759000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 6544000000.0,
+     "trailing_label": "Net Income",
+     "annual": 5549000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1736000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 1475000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 8314000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 7058000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 18184000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 20682000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 9367000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 6730000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -2223000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -1553000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -1802000000.0,
+     "trailing_label": "Dividends Paid",
+     "annual": -1447000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1752000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 1852000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "FLEX",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 30954000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 27914000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2940000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2567000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1595000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1447000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2189000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1921000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1037000000.0,
+     "trailing_label": "Net Income",
+     "annual": 880000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 345000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 263000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1382000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1143000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 28014000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 25347000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 246000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 215000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1610000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1685000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -827000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -633000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 561000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 563000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "CHRW",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 18217726000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 16232763000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1475430000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 1359252000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 884589000.0,
+     "trailing_label": "Operating Income",
+     "annual": 794961000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 982264000.0,
+     "trailing_label": "EBITDA",
+     "annual": 897779000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 668809000.0,
+     "trailing_label": "Net Income",
+     "annual": 587081000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 152345000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 135376000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 821154000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 722457000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 16742296000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 14873511000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 63435000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 72504000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 534008000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 914519000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -66451000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -70543000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -303455000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -301376000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 97675000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 102818000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "TFC",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 19410000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 20319000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 5187000000.0,
+     "trailing_label": "Net Income",
+     "annual": 5307000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 777000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 1042000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 5964000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 6349000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 9383000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 10119000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 6063000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 5739000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -2568000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -2672000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 768000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 837000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "AEE",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 8932000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 8799000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4514000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 4171000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2251000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 2026000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4431000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 3945000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1599000000.0,
+     "trailing_label": "Net Income",
+     "annual": 1456000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 222000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 136000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1826000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1597000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4418000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 4628000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 835000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 776000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3149000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 3353000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -5151000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -4174000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -814000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -768000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1770000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 1668000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "DTE",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 16665000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 15814000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4702000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 4793000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2287000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 2528000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4424000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 4447000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1368000000.0,
+     "trailing_label": "Net Income",
+     "annual": 1462000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -95000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 88000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1273000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1550000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 11963000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 11021000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1190000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 1056000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3575000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 3409000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -5356000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -4429000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -939000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -871000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1382000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 1283000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "BAC",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 120155000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 113097000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 32238000000.0,
+     "trailing_label": "Net Income",
+     "annual": 30509000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 8320000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 7186000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 40558000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 37695000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 71768000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 78470000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 41369000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 12613000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -9933000000.0,
+     "trailing_label": "Dividends Paid",
+     "annual": -9563000000.0,
+     "annual_label": "Dividends Paid"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2441000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 2314000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "MDLZ",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 39898000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 38537000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 13669000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 10935000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 5684000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 3620000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 7299000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 4971000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4078000000.0,
+     "trailing_label": "Net Income",
+     "annual": 2451000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1277000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 782000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 5314000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 3014000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 26229000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 27602000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 593000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 599000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 5003000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 4514000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -1345000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -1279000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -2572000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -2487000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1392000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 1358000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "ETR",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 14035376000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 12946686000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 6726546000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 6177759000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3467231000.0,
+     "trailing_label": "Operating Income",
+     "annual": 3215073000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 6845370000.0,
+     "trailing_label": "EBITDA",
+     "annual": 6145069000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2064722000.0,
+     "trailing_label": "Net Income",
+     "annual": 1773328000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 552332000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 497952000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2617054000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 2271280000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 7308830000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 6768927000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1585456000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 1336651000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 6174753000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 5150651000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -10225069000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -7941351000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -1174048000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -1074151000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2642860000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 2537138000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "APH",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 33046900000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 23094700000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 12825500000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 8517700000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 9363200000.0,
+     "trailing_label": "Operating Income",
+     "annual": 5972000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 10699600000.0,
+     "trailing_label": "EBITDA",
+     "annual": 6890900000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 5932000000.0,
+     "trailing_label": "Net Income",
+     "annual": 4270300000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2524600000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 1295400000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 8512000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 5600700000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 20221400000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 14577000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 763600000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 367800000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 6479400000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 5374700000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -1358000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -996600000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -1123900000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -802200000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1424000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 922400000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "DLR",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 7096302000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 6112692000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4053846000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 3385955000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1350527000.0,
+     "trailing_label": "Operating Income",
+     "annual": 922135000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3450556000.0,
+     "trailing_label": "EBITDA",
+     "annual": 3677788000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 926556000.0,
+     "trailing_label": "Net Income",
+     "annual": 1308589000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 48761000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 32040000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 970894000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1345205000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3042456000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 2726737000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 440116000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 437947000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2696439000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 2412136000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -1812355000.0,
+     "trailing_label": "Dividends Paid",
+     "annual": -1728466000.0,
+     "annual_label": "Dividends Paid"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2039546000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 1894636000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "LNT",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4504000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 4362000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2029000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 1992000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1020000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1025000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2103000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1993000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 934000000.0,
+     "trailing_label": "Net Income",
+     "annual": 810000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -221000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": -149000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 713000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 661000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2475000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 2370000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 510000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 486000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1178000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1169000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -543000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -521000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 880000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 846000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "ABT",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 48229000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 44328000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 27464000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 25009000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 6647000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 8053000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 11468000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 12075000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4701000000.0,
+     "trailing_label": "Net Income",
+     "annual": 6524000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1861000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 1942000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 6562000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 8466000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 20765000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 19319000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 995000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 493000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 8855000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 9566000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -2098000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -2171000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -4324000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -4116000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3911000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 3116000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "WELL",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 13655082000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 10667136000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 5269581000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 4179055000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 851960000.0,
+     "trailing_label": "Operating Income",
+     "annual": 355168000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3209054000.0,
+     "trailing_label": "EBITDA",
+     "annual": 2310458000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 1666702000.0,
+     "trailing_label": "Net Income",
+     "annual": 936845000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -48215000.0,
+     "trailing_label": "Tax Provision",
+     "annual": -7116000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -266430000.0,
+     "trailing_label": "Pretax Income",
+     "annual": -480025000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 8385501000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 6488081000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 771068000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 651955000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 3331017000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 2881677000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -37500000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -33799000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -2169010000.0,
+     "trailing_label": "Dividends Paid",
+     "annual": -1877959000.0,
+     "annual_label": "Dividends Paid"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2704416000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 2138528000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "AMZN",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 797455000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 716924000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 409682000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 360510000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 104366000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 79975000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 258002000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 165341000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 134779000000.0,
+     "trailing_label": "Net Income",
+     "annual": 77670000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 38885000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": null,
+     "annual_label": null
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 174165000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 97311000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 387773000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 356414000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4484000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 2274000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 168300000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 139514000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -215192000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -131819000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 79353000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 65756000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "BA",
+   "lines": {
+    "totalRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 94913000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 89463000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 8939000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 4289000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -165000000.0,
+     "trailing_label": "Operating Income",
+     "annual": -5416000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 12594000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 7359000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 7656000000.0,
+     "trailing_label": "Net Income",
+     "annual": 2235000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 188000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 397000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 7857000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 2635000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 85974000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 85174000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2448000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 2771000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 4012000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1065000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -4005000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -2951000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": -346000000.0,
+     "trailing_label": "Dividends Paid",
+     "annual": -331000000.0,
+     "annual_label": "Dividends Paid"
+    },
+    "da_cf": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 2289000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 1953000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  }
+ ],
+ "control": [
+  {
+   "ticker": "EXPE",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 16226000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 16226000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 14733000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 14681000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 14681000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 13277000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 2984000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 2984000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 2163000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 3865000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 3865000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 2777000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 2107000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 2107000000.0,
+     "trailing_label": "Net Income",
+     "annual": 1294000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 495000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 495000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 290000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 2609000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 2609000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1591000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 1545000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 1545000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 1456000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 356000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 356000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 299000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 4556000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 4556000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 3880000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -810000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -810000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -770000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -222000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -222000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -200000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 900000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 900000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 887000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "DECK",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 5577003000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 5577003000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 5472296000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 3286273000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 3286273000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 3157726000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 1315852000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 1315852000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1262903000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 1450777000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 1450777000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1404659000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 1059823000.0,
+     "sum4_label": "Net Income",
+     "trailing": 1059823000.0,
+     "trailing_label": "Net Income",
+     "annual": 1024071000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 313612000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 313612000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 302285000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 1373435000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 1373435000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1326356000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 2290730000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 2290730000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 2314570000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 4704000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 4704000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 2530000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 1128460000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 1128460000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1181955000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -75867000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -75867000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -84623000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": 72638000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 72638000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 75773000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "ACGL",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 18071000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 18071000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 19294000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "ebit": {
+     "sum4": 5038000000.0,
+     "sum4_label": "EBIT",
+     "trailing": 5038000000.0,
+     "trailing_label": "EBIT",
+     "annual": 5127000000.0,
+     "annual_label": "EBIT"
+    },
+    "ebitda": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "netIncome": {
+     "sum4": 4377000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 4377000000.0,
+     "trailing_label": "Net Income",
+     "annual": 4399000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 656000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 656000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 760000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 4857000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 4857000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 4979000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "interestExpense": {
+     "sum4": 181000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 181000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 148000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 5673000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 5673000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 6172000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -44000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -44000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -44000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -5000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -5000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -7000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 137000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 137000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 193000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "CNC",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 203895000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 203895000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 194777000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 15853000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 15853000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 13867000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 1520000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 1520000000.0,
+     "trailing_label": "Operating Income",
+     "annual": -312000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 3782000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 3782000000.0,
+     "trailing_label": "EBITDA",
+     "annual": -4775000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 1460000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 1460000000.0,
+     "trailing_label": "Net Income",
+     "annual": -6674000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 459000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 459000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": -51000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 1920000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 1920000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": -6728000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 188042000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 188042000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 180910000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 634000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 634000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 678000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 4724000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 4724000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 5088000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -781000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -781000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -767000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": 1228000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 1228000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 1275000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "RL",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 8537800000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 8537800000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 8114500000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 6132600000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 6132600000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 5669200000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 1515500000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 1515500000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1297300000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 1660700000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 1660700000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1464900000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 1072000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 1072000000.0,
+     "trailing_label": "Net Income",
+     "annual": 941100000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 296300000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 296300000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 236600000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 1368300000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 1368300000.0,
+     "trailing_label": "Pretax Income",
+     "annual": null,
+     "annual_label": null
+    },
+    "costOfRevenue": {
+     "sum4": 2405200000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 2405200000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 2445300000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 52600000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 52600000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 54200000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 1543100000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 1543100000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1154200000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -282400000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -282400000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -449300000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -224900000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -224900000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -216500000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 239800000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 239800000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 233000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "DLTR",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 20068700000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 20068700000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 19411800000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 7774200000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 7774200000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 7066800000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 2201400000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 2201400000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1653100000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 2912500000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 2912500000.0,
+     "trailing_label": "EBITDA",
+     "annual": 2363100000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 1612500000.0,
+     "sum4_label": "Net Income",
+     "trailing": 1612500000.0,
+     "trailing_label": "Net Income",
+     "annual": 1282500000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 528500000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 528500000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 404200000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 2146600000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 2146600000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1629500000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 12294500000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 12294500000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 12345000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 74100000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 74100000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 85500000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 3117000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 3117000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 2534000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -1139900000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -1139900000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -1134000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": 691800000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 691800000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 648100000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "STLD",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 22219882000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 22219882000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 18176581000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 3533775000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 3533775000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2392183000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 2763038000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 2763038000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1598972000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 3278845000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 3278845000.0,
+     "trailing_label": "EBITDA",
+     "annual": 2114404000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 1959556000.0,
+     "sum4_label": "Net Income",
+     "trailing": 1959556000.0,
+     "trailing_label": "Net Income",
+     "annual": 1185595000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 534773000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 534773000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 305660000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 2485866000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 2485866000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1492971000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 18686107000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 18686107000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 15784398000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 138650000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 138650000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 70043000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 1694758000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 1694758000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1449534000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -599925000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -599925000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -948025000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -298216000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -298216000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -291176000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 654329000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 654329000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 551390000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "EIX",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 18559000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 18559000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 19317000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 9147000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 9147000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 9286000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 4954000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 4957000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 5240000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 9656000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 9656000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 10768000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 3805000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 3805000000.0,
+     "trailing_label": "Net Income",
+     "annual": 4701000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 694000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 694000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 1291000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 4499000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 4499000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 5992000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 9412000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 9412000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 10031000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 1829000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 1829000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 1539000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 6965000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 6965000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 5800000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -7097000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -7097000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -6515000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -1332000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -1332000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -1274000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 3328000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 3328000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 3237000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "V",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 45903000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 45903000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 45903000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 36903000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 36903000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 36903000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 29874000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 29874000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 29874000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 30254000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 30254000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 30254000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 23504000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 23504000000.0,
+     "trailing_label": "Net Income",
+     "annual": 23504000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 4589000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 4589000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 4589000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 28093000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 28093000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 28093000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 9000000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 9000000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 9000000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 758000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 758000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 758000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 23728000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 23728000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 23728000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -1671000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -1671000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -1671000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -5112000000.0,
+     "sum4_label": "Dividends Paid",
+     "trailing": -5112000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -5112000000.0,
+     "annual_label": "Dividends Paid"
+    },
+    "da_cf": {
+     "sum4": 1403000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 1403000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 1403000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "OXY",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 21614000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 24974000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 21593000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 10522000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 11220000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 7543000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 6872000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 7321000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 3722000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 14392000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 15263000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 11664000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 8230000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 8230000000.0,
+     "trailing_label": "Net Income",
+     "annual": 2326000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 1663000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 1796000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 1021000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 6516000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 7030000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 3052000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 11092000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 13754000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 14050000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 833000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 850000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 1079000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 11858000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 11858000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 10532000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -5218000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -5993000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -6427000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -1679000000.0,
+     "sum4_label": "Dividends Paid",
+     "trailing": -1679000000.0,
+     "trailing_label": "Dividends Paid",
+     "annual": -1594000000.0,
+     "annual_label": "Dividends Paid"
+    },
+    "da_cf": {
+     "sum4": 7043000000.0,
+     "sum4_label": "Depreciation Amortization Depletion",
+     "trailing": 7383000000.0,
+     "trailing_label": "Depreciation Amortization Depletion",
+     "annual": 7533000000.0,
+     "annual_label": "Depreciation Amortization Depletion"
+    }
+   }
+  },
+  {
+   "ticker": "SPG",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 7153709000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 7153709000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 6364505000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 5849254000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 5816568000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 5212487000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 3281380000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 3281379000.0,
+     "trailing_label": "Operating Income",
+     "annual": 3175396000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 8358221000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 8358221000.0,
+     "trailing_label": "EBITDA",
+     "annual": 7929089000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 4513272000.0,
+     "sum4_label": "Net Income",
+     "trailing": 4513274000.0,
+     "trailing_label": "Net Income",
+     "annual": 4627612000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": -38486000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": -38487000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 35788000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 5209356000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 5209355000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 5399908000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 1304455000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 1337141000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 1152018000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 1116742000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 1116743000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 974835000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 4304359000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 4304359000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 4136551000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -949862000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -949862000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -934346000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -491712000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -491712000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -439384000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 2032123000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 2032123000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 1554346000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "BF-B",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 3915000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 3915000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 3928000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 2375000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 2375000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2378000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 1132000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 1132000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1152000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 1090000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 1090000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1080000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 721000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 721000000.0,
+     "trailing_label": "Net Income",
+     "annual": 715000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 173000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 173000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 170000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 894000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 894000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 885000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 1540000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 1540000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 1550000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 103000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 103000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 103000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 1013000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 1013000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1000000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -88000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -88000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -107000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -426000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -426000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -427000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 93000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 93000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 92000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "PAYX",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 6602500000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 6602500000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 6512000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 4911700000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 4911700000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 4837500000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 2587800000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 2587800000.0,
+     "trailing_label": "Operating Income",
+     "annual": 2510500000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 3087900000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 3087900000.0,
+     "trailing_label": "EBITDA",
+     "annual": 3023000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 1806000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 1806000000.0,
+     "trailing_label": "Net Income",
+     "annual": 1760100000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 572400000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 572400000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 550800000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 2378400000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 2378400000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 2310900000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 1690800000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 1690800000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 1674500000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 266400000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 266400000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 269500000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 2251800000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 2251800000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 2556700000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -235100000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -235100000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -234900000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -1624600000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -1624600000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -1589600000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 443100000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 443100000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 442600000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "INTU",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 21917000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 21917000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 21448000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 17497000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 17497000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 17195000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 6522000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 6522000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 6177000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 7541000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 7541000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 7119000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 4815000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 4815000000.0,
+     "trailing_label": "Net Income",
+     "annual": 4566000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 1607000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 1607000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 1451000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 6422000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 6422000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 6017000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 4420000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 4420000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 4253000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 270000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 270000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 256000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 9263000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 9263000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 8838000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -258000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -258000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -221000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -1384000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -1384000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -1347000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 849000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 849000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 846000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "VLTO",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 5801000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 5801000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 5503000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 3492000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 3492000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 3299000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 1267000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 1267000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1277000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 1373000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 1373000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1347000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 1002000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 1002000000.0,
+     "trailing_label": "Net Income",
+     "annual": 940000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 174000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 174000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 233000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 1176000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 1176000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1173000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 2309000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 2309000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 2204000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 96000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 96000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 96000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 1156000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 1156000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1077000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -63000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -63000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -63000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -123000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -123000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -109000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 101000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 101000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 78000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "FCX",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 26442000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 26442000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 25915000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 7405000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 7405000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 7297000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 6587000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 6587000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 6502000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 9469000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 9469000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 8985000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 3445000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 3445000000.0,
+     "trailing_label": "Net Income",
+     "annual": 2204000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 2009000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 2009000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 2221000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 7022000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 7022000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 6372000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 19037000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 19037000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 18618000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 405000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 405000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 369000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 6217000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 6217000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 5610000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -4241000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -4241000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -4494000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -866000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -866000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -865000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 2042000000.0,
+     "sum4_label": "Depreciation Amortization Depletion",
+     "trailing": 2042000000.0,
+     "trailing_label": "Depreciation Amortization Depletion",
+     "annual": 2244000000.0,
+     "annual_label": "Depreciation Amortization Depletion"
+    }
+   }
+  },
+  {
+   "ticker": "CSX",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 14942000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 14942000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 14092000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 5439000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 5439000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 4685000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 5472000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 5472000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 4718000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 7174000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 7174000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 6293000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 3581000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 3581000000.0,
+     "trailing_label": "Net Income",
+     "annual": 2889000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 1106000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 1106000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 880000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 4687000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 4687000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 3769000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 9503000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 9503000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 9407000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 844000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 844000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 844000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 5602000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 5602000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 4613000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -2389000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -2389000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -2902000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -1021000000.0,
+     "sum4_label": "Dividends Paid",
+     "trailing": -1021000000.0,
+     "trailing_label": "Dividends Paid",
+     "annual": -972000000.0,
+     "annual_label": "Dividends Paid"
+    },
+    "da_cf": {
+     "sum4": 1643000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 1643000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 1680000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "UHS",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 18352594000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 18352594000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 17364829000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 16653534000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 16653534000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 15705820000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 1991216000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 1991216000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1994015000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 2775954000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 2775954000.0,
+     "trailing_label": "EBITDA",
+     "annual": 2743141000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 1461754000.0,
+     "sum4_label": "Net Income",
+     "trailing": 1461754000.0,
+     "trailing_label": "Net Income",
+     "annual": 1488796000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 459156000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 459156000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 460959000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 1943594000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 1943594000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1972141000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 1699060000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 1699060000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 1659009000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 171417000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 171417000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 152257000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 2056180000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 2056180000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1864397000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -962506000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -962506000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -1039847000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -48917000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -48917000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -51267000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 660943000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 660943000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 618743000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "MDT",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 37541000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 37542000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 36364000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 24405000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 24406000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 23643000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 7147000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 7148000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 6828000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 10267000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 10267000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 9809000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 5231000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 5231000000.0,
+     "trailing_label": "Net Income",
+     "annual": 4801000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 1333000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 1333000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 1299000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 6604000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 6603000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 6136000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 13136000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 13136000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 12721000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 724000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 725000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 715000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 8035000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 8035000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 7330000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -1903000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -1903000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -1904000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -3650000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -3650000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -3639000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 2939000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 2939000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 2958000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "TKO",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 5542104000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 5542104000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 4735151000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 3343098000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 3343098000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2831998000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 1203244000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 1203244000.0,
+     "trailing_label": "Operating Income",
+     "annual": 835015000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 1727262000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 1727262000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1320595000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 287243000.0,
+     "sum4_label": "Net Income",
+     "trailing": 287243000.0,
+     "trailing_label": "Net Income",
+     "annual": 195403000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 117200000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 117200000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 73771000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 953100000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 953100000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 606624000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 2199006000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 2199006000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 1903153000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 260039000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 260039000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 202724000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 1850560000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 1850560000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1285725000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -127029000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -127029000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -126953000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -958324000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -958324000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -640735000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 514123000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 514123000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 511247000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "ZTS",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 9508000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 9494000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 9467000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 6784000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 6795000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 6801000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 3553000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 3579000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 3597000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 3847000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 3868000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 4069000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 2486000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 2507000000.0,
+     "trailing_label": "Net Income",
+     "annual": 2673000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 628000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 635000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 687000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 3114000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 3142000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 3360000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 2724000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 2699000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 2666000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 242000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 242000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 222000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 2773000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 2728000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 2904000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -495000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -493000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -621000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -886000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -886000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -889000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 491000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 484000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 487000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "PTC",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 2733431000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 2733431000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 2733431000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 2276623000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 2276623000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2276623000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 902223000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 902223000.0,
+     "trailing_label": "Operating Income",
+     "annual": 902223000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 1499836000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 1499836000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1499836000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 1033284000.0,
+     "sum4_label": "Net Income",
+     "trailing": 1033284000.0,
+     "trailing_label": "Net Income",
+     "annual": 1033284000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 263959000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 263959000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 263959000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 1297243000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 1297243000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1297243000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 456808000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 456808000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 456808000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 70005000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 70005000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 70005000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 898609000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 898609000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 898609000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -25948000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -25948000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -25948000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": 132588000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 132588000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 132588000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "SBAC",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 2852219000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 2852218000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 2815139000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 2157940000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 2157940000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2124167000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 1539961000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 1539963000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1554271000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 1991893000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 1988637000.0,
+     "trailing_label": "EBITDA",
+     "annual": 2011090000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 985203000.0,
+     "sum4_label": "Net Income",
+     "trailing": 985206000.0,
+     "trailing_label": "Net Income",
+     "annual": 1053632000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 171187000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 171188000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 187582000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 1155342000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 1155346000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1242038000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 694279000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 694278000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 690972000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 509041000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 505782000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 476767000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 1298132000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 1298132000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1291328000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -246325000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -246325000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -224819000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -517343000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -517343000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -479012000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 327509000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 327509000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 292285000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "LULU",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 11093955000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 11093955000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 11102600000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 6224500000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 6224500000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 6284132000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 1978775000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 1978775000.0,
+     "trailing_label": "Operating Income",
+     "annual": 2210615000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 2518426000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 2518426000.0,
+     "trailing_label": "EBITDA",
+     "annual": 2706843000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 1417977000.0,
+     "sum4_label": "Net Income",
+     "trailing": 1417977000.0,
+     "trailing_label": "Net Income",
+     "annual": 1579183000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 590456000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 590456000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 659784000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 2008433000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 2008433000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 2238967000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 4869455000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 4869455000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 4818468000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "operatingCashFlow": {
+     "sum4": 1982033000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 1982033000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1602477000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -627697000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -627697000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -680802000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": 539651000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 539651000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 496228000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "INCY",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 6010754000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 6010754000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 5141242000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 5571454000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 5571454000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 4769142000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 701073000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 701073000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1342790000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 896980000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 896980000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1760165000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 403411000.0,
+     "sum4_label": "Net Income",
+     "trailing": 403411000.0,
+     "trailing_label": "Net Income",
+     "annual": 1286650000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 392796000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 392796000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 377801000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 796207000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 796207000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 1664451000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 439300000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 439300000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 372100000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 2338000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 2338000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 2428000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 744992000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 744992000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1413498000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -65121000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -65121000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -83867000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": 98435000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 98435000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 93286000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "MSFT",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 346445000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 346445000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 331839000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 234394000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 234394000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 225465000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 163191000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 163191000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 155237000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 222940000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 222940000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 207519000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 142631000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 142631000000.0,
+     "trailing_label": "Net Income",
+     "annual": 133749000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 34955000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 34955000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 32185000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 177586000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 177586000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 165934000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 112051000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 112051000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 106374000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 3223000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 3223000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 3051000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 195878000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 195878000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 182935000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -135921000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -135921000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -115948000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -27033000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -27033000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -26445000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 42131000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 42131000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 38534000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "MCO",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 8176000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 8176000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 7718000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 6102000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 6102000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 5745000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 3756000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 3756000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 3462000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 4450000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 4450000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 3891000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 2883000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 2883000000.0,
+     "trailing_label": "Net Income",
+     "annual": 2459000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 809000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 809000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 668000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 3696000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 3696000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 3130000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 2074000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 2074000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 1973000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 258000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 258000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 281000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 3329000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 3329000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 2901000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -352000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -352000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -326000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -710000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -710000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -701000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 496000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 496000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 480000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "MSI",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 12603000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 12603000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 11682000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 6576000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 6576000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 6035000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 3204000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 3204000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 2959000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 3758000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 3759000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 3597000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 2084000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 2084000000.0,
+     "trailing_label": "Net Income",
+     "annual": 2154000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 631000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 630000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 652000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 2721000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 2720000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 2812000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 6027000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 6027000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 5647000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 453000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 455000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 360000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 2838000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 2838000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 2837000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -304000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -304000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -265000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -784000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -784000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -728000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 584000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 584000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 425000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "LLY",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 86462000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 86462000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 65179000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 72312300000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 72312000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 54127000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 44314400000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 44315000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 29696000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 49059500000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 46489000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 31693000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 27579700000.0,
+     "sum4_label": "Net Income",
+     "trailing": 27580000000.0,
+     "trailing_label": "Net Income",
+     "annual": 20640000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 7189500000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 7189000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 5091000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 34769200000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 34769000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 25731000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 14149700000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 14150000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 11052000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "operatingCashFlow": {
+     "sum4": 30644600000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 30645000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 16813000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -18955400000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -18956000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -10849000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -5980500000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -5980000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -5384000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 2173700000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 2174000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 1997000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "WMT",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 735840000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 745179000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 713163000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 185657000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 188699000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 177768000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 32280000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 33354000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 29825000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 46764000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 45823000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 46471000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 22076000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 20878000000.0,
+     "trailing_label": "Net Income",
+     "annual": 21893000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 6817000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 6368000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 7199000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 29316000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 27874000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 29469000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 550183000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 556480000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 535395000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 2355000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 2445000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 2799000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 42923000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 43549000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 41565000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -29414000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -30636000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -26642000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -7697000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -7790000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -7507000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 15093000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 15504000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 14203000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "GNRC",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 4619158000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 4619158000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 4209147000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 1844168000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 1844168000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 1611737000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 478992000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 478992000.0,
+     "trailing_label": "Operating Income",
+     "annual": 289191000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 690226000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 690226000.0,
+     "trailing_label": "EBITDA",
+     "annual": 464592000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 301258000.0,
+     "sum4_label": "Net Income",
+     "trailing": 301258000.0,
+     "trailing_label": "Net Income",
+     "annual": 159554000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 100831000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 100831000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 37706000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 401968000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 401968000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 199060000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 2774990000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 2774990000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 2597410000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 65425000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 65425000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 70697000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 600744000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 600744000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 437978000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -186253000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -186253000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -169850000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": 222833000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 222833000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 194835000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "ECL",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 17372300000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 17372300000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 16081200000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 7633600000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 7633600000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 7150400000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 3151200000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 3151200000.0,
+     "trailing_label": "Operating Income",
+     "annual": 2892500000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 4066300000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 4066300000.0,
+     "trailing_label": "EBITDA",
+     "annual": 3830500000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 2082700000.0,
+     "sum4_label": "Net Income",
+     "trailing": 2082700000.0,
+     "trailing_label": "Net Income",
+     "annual": 2075600000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 508200000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 508200000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 454600000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 2606500000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 2606500000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 2547900000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 9738700000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 9738700000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 8930800000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 384400000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 384400000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 306200000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 3029200000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 3029200000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 2952600000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -1234100000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -1234100000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -1048300000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -817900000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -817900000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -753600000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 1075400000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 1075400000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 976400000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "CRL",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 3976867000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 3976867000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 4015382000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 1325592000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 1325592000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 1323275000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 534957000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 534957000.0,
+     "trailing_label": "Operating Income",
+     "annual": 401136000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 294146000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 294146000.0,
+     "trailing_label": "EBITDA",
+     "annual": 410838000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 40187000.0,
+     "sum4_label": "Net Income",
+     "trailing": 40187000.0,
+     "trailing_label": "Net Income",
+     "annual": -144338000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": -142806000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": -142806000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 42660000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": -100214000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": -100214000.0,
+     "trailing_label": "Pretax Income",
+     "annual": -99503000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 2651275000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 2651275000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 2692107000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 109382000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 109382000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 107029000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": 622407000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 737646000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -222773000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -222773000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -219152000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": 284978000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 284978000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 403312000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "MKC",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 7685700000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 7685700000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 6840300000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 3002300000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 3002300000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2592200000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 1263000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 1263000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 1091900000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 1318500000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 1311700000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1340500000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 1496600000.0,
+     "sum4_label": "Net Income",
+     "trailing": 1490500000.0,
+     "trailing_label": "Net Income",
+     "annual": 789400000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 227700000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 227700000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 195800000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 833700000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 833700000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 913000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 4683400000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 4683400000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 4248100000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 212500000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 205700000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 196200000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 1140800000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 1140800000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 962200000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -214900000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -214900000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -221800000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -528600000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -528600000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -483000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 272300000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 272300000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 231300000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "CME",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 6972300000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 6972300000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 6520600000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 6040400000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 6040400000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 5613600000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 4577800000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 4577800000.0,
+     "trailing_label": "Operating Income",
+     "annual": 4229500000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 6279500000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 6279500000.0,
+     "trailing_label": "EBITDA",
+     "annual": 5834800000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 4415900000.0,
+     "sum4_label": "Net Income",
+     "trailing": 4415900000.0,
+     "trailing_label": "Net Income",
+     "annual": 4072200000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 1355900000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 1355900000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 1258300000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 5771800000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 5771800000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 5330500000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 931900000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 931900000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 907000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 174400000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 174400000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 173400000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 4426800000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 4426800000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 4277100000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -93700000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -93700000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -83500000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -4085500000.0,
+     "sum4_label": "Dividends Paid",
+     "trailing": -4085500000.0,
+     "trailing_label": "Dividends Paid",
+     "annual": -3933000000.0,
+     "annual_label": "Dividends Paid"
+    },
+    "da_cf": {
+     "sum4": 333300000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 333300000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 330900000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "DDOG",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 4278164000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 4278164000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 3427158000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 3404762000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 3404762000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2740201000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 98600000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 99294000.0,
+     "trailing_label": "Operating Income",
+     "annual": -44373000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 377164000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 377164000.0,
+     "trailing_label": "EBITDA",
+     "annual": 193836000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 262015000.0,
+     "sum4_label": "Net Income",
+     "trailing": 262015000.0,
+     "trailing_label": "Net Income",
+     "annual": 107741000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 26697000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 26697000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 19280000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 288712000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 288712000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 127021000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 873402000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 873402000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 686957000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 13619000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 13619000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 11059000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 1267515000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 1267515000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1050135000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -158064000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -158064000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -135418000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": 74833000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 74833000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 55756000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "PH",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 22407000000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 22407000000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 21499000000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 8456000000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 8456000000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 8102000000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 4796000000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 4796000000.0,
+     "trailing_label": "Operating Income",
+     "annual": 4634000000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 6097000000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 6097000000.0,
+     "trailing_label": "EBITDA",
+     "annual": 5901000000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 3724000000.0,
+     "sum4_label": "Net Income",
+     "trailing": 3724000000.0,
+     "trailing_label": "Net Income",
+     "annual": 3648000000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 935000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 935000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 914000000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 4660000000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 4660000000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 4563000000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 13951000000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 13951000000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 13397000000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 446000000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 446000000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 401000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 4334000000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 4334000000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 4364000000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -479000000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -479000000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -459000000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -960000000.0,
+     "sum4_label": "Common Stock Dividend",
+     "trailing": -960000000.0,
+     "trailing_label": "Common Stock Dividend",
+     "annual": -936000000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 991000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 991000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 937000000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "RVTY",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 2941761000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 2941761000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 2856051000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 1644759000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 1644759000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 1564365000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 370630000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 372092000.0,
+     "trailing_label": "Operating Income",
+     "annual": 356635000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 759643000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 787892000.0,
+     "trailing_label": "EBITDA",
+     "annual": 765802000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 253201000.0,
+     "sum4_label": "Net Income",
+     "trailing": 253201000.0,
+     "trailing_label": "Net Income",
+     "annual": 241201000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": 30000000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 30000000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 28394000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 282766000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 282766000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 268277000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 1297002000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 1297002000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 1291686000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 63785000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 92034000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 92185000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 655837000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 655837000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 582933000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -65365000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -65365000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -73522000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": -31420000.0,
+     "sum4_label": "Dividends Paid",
+     "trailing": -31420000.0,
+     "trailing_label": "Dividends Paid",
+     "annual": -32800000.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 413092000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 413092000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 405340000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "CRWD",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 5396145000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 5745320000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 4812005000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 4060363000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 4336078000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 3593076000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": -119489000.0,
+     "sum4_label": "Operating Income",
+     "trailing": -20814000.0,
+     "trailing_label": "Operating Income",
+     "annual": -293292000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 436857000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 530308000.0,
+     "trailing_label": "EBITDA",
+     "annual": 182483000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 58460000.0,
+     "sum4_label": "Net Income",
+     "trailing": 117313000.0,
+     "trailing_label": "Net Income",
+     "annual": -162502000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": -1177000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": 5398000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 34176000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 77568000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 142564000.0,
+     "trailing_label": "Pretax Income",
+     "annual": -126989000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 1335782000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 1409242000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 1218929000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 26646000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 24607000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 28021000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 2016615000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 2284250000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 1612349000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -494012000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -705464000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -370859000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": null,
+     "annual_label": null
+    },
+    "da_cf": {
+     "sum4": 332643000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 363137000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 281451000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  },
+  {
+   "ticker": "COO",
+   "lines": {
+    "totalRevenue": {
+     "sum4": 4236900000.0,
+     "sum4_label": "Total Revenue",
+     "trailing": 4236900000.0,
+     "trailing_label": "Total Revenue",
+     "annual": 4092400000.0,
+     "annual_label": "Total Revenue"
+    },
+    "grossProfit": {
+     "sum4": 2793300000.0,
+     "sum4_label": "Gross Profit",
+     "trailing": 2793300000.0,
+     "trailing_label": "Gross Profit",
+     "annual": 2682100000.0,
+     "annual_label": "Gross Profit"
+    },
+    "ebit": {
+     "sum4": 544200000.0,
+     "sum4_label": "Operating Income",
+     "trailing": 544200000.0,
+     "trailing_label": "Operating Income",
+     "annual": 682900000.0,
+     "annual_label": "Operating Income"
+    },
+    "ebitda": {
+     "sum4": 935600000.0,
+     "sum4_label": "EBITDA",
+     "trailing": 935600000.0,
+     "trailing_label": "EBITDA",
+     "annual": 1043900000.0,
+     "annual_label": "EBITDA"
+    },
+    "netIncome": {
+     "sum4": 570300000.0,
+     "sum4_label": "Net Income",
+     "trailing": 570300000.0,
+     "trailing_label": "Net Income",
+     "annual": 374900000.0,
+     "annual_label": "Net Income"
+    },
+    "incomeTaxExpense": {
+     "sum4": -107900000.0,
+     "sum4_label": "Tax Provision",
+     "trailing": -107900000.0,
+     "trailing_label": "Tax Provision",
+     "annual": 191600000.0,
+     "annual_label": "Tax Provision"
+    },
+    "pretaxIncome": {
+     "sum4": 462400000.0,
+     "sum4_label": "Pretax Income",
+     "trailing": 462400000.0,
+     "trailing_label": "Pretax Income",
+     "annual": 566500000.0,
+     "annual_label": "Pretax Income"
+    },
+    "costOfRevenue": {
+     "sum4": 1443600000.0,
+     "sum4_label": "Cost Of Revenue",
+     "trailing": 1443600000.0,
+     "trailing_label": "Cost Of Revenue",
+     "annual": 1410300000.0,
+     "annual_label": "Cost Of Revenue"
+    },
+    "interestExpense": {
+     "sum4": 89200000.0,
+     "sum4_label": "Interest Expense",
+     "trailing": 89200000.0,
+     "trailing_label": "Interest Expense",
+     "annual": 100000000.0,
+     "annual_label": "Interest Expense"
+    },
+    "operatingCashFlow": {
+     "sum4": 1033300000.0,
+     "sum4_label": "Operating Cash Flow",
+     "trailing": 1033300000.0,
+     "trailing_label": "Operating Cash Flow",
+     "annual": 796100000.0,
+     "annual_label": "Operating Cash Flow"
+    },
+    "capex": {
+     "sum4": -355300000.0,
+     "sum4_label": "Capital Expenditure",
+     "trailing": -355300000.0,
+     "trailing_label": "Capital Expenditure",
+     "annual": -362400000.0,
+     "annual_label": "Capital Expenditure"
+    },
+    "dividendsPaid": {
+     "sum4": null,
+     "sum4_label": null,
+     "trailing": null,
+     "trailing_label": null,
+     "annual": 0.0,
+     "annual_label": "Common Stock Dividend"
+    },
+    "da_cf": {
+     "sum4": 384000000.0,
+     "sum4_label": "Depreciation And Amortization",
+     "trailing": 384000000.0,
+     "trailing_label": "Depreciation And Amortization",
+     "annual": 377400000.0,
+     "annual_label": "Depreciation And Amortization"
+    }
+   }
+  }
+ ]
+}

@@ -171,6 +171,56 @@ def newer_filings(payload: dict, facts, today=None) -> dict:
     return out
 
 
+# `research/2026-11-30-a-hole-in-the-quarterly-series.md` section 10: the score keeps the fiscal
+# year, and the page says what the company's own filings give for the later twelve months. The
+# concept must be the line the run used: it has to give the run's figure, within the page's own
+# 2%, for the period the run read - otherwise the two would differ by definition as well as date.
+FILED_TWELVE_TOL = 0.02
+FILED_TWELVE = (("ni", "netIncome", "is", "income statement"),
+                ("ocf", "operatingCashFlow", "cf", "cash-flow statement"))
+
+
+def filed_twelve_months(payload: dict, facts, today=None) -> dict:
+    """``{ticker: {"end", "ni": [used, filed], "ocf": [used, filed]}}`` for every stock scored on
+    its last fiscal year because the source's quarters could not be summed, where the company's
+    filings give the twelve months to the newest period filed by the run date. A line is left out
+    where the statement was not replaced, the filings have no twelve months, or no filed concept
+    matches the figure used for the period used. Display only; no filing enters a score."""
+    import pandas as pd
+    run = pd.Timestamp(today) if today is not None else pd.Timestamp(
+        str((payload.get("kpis") or {}).get("run_timestamp") or pd.Timestamp.today())[:10])
+    concepts = dict((key, c) for _, key, c, _, _ in FIELDS)
+    f = facts[facts["form"].isin(FORMS) & (facts["filed"] <= run)]
+    newer = newer_filings(payload, facts, today=run)
+    by_ticker = dict(tuple(f[f["ticker"].isin(list(newer))].groupby("ticker")))
+    out = {}
+    for t, nf in newer.items():
+        det = payload["stock_detail"][t]
+        flags, inp, asof = det.get("flags") or {}, det.get("inp") or {}, det.get("asof") or {}
+        replaced, f_t, end = flags.get("annual_instead"), by_ticker.get(t), pd.Timestamp(nf["end"])
+        if not replaced or flags.get("q_rejected") or f_t is None:
+            continue
+        rec = {}
+        for short, key, stmt, name in FILED_TWELVE:
+            used, when = inp.get(key), asof.get(stmt)
+            if name not in replaced or not used or not when or pd.Timestamp(when) >= end:
+                continue
+            for c in concepts[key]:
+                g = f_t[f_t["concept"] == c]
+                if g.empty:
+                    continue
+                same, _ = flow_ttm(g, pd.Timestamp(when))
+                if same is None or abs(same - used) > FILED_TWELVE_TOL * abs(used):
+                    continue
+                later, _ = flow_ttm(g, end)
+                if later is not None:
+                    rec[short] = [float(used), float(later)]
+                    break
+        if rec:
+            out[t] = {"end": nf["end"], **rec}
+    return out
+
+
 # Two periodic filings of a large accelerated filer are never further apart than a third-quarter
 # 10-Q filed in mid-October and a 10-K due 60 days after the year end - about 142 days. 165 is
 # that plus the same two weeks `data_quality.stale_data_threshold_days` allows, so a company past
