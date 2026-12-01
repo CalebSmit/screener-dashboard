@@ -1,9 +1,9 @@
-# Morning Brief - Monday 30 November 2026, 13:50
+# Morning Brief - Tuesday 01 December 2026, 02:26
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
 
-## Coming up, only you can do it: the Claude CLI login runs out 2026-12-03 09:01 (in 3 days)
+## Coming up, only you can do it: the Claude CLI login runs out 2026-12-03 09:01 (in 2 days)
 
 The code sessions run through the Claude Code CLI on this PC, and its login
 lasts about 30 days. When it runs out, every scheduled session fails within
@@ -18,38 +18,40 @@ terminal on the PC and run:
 |---|---|
 | Data run (2 AM) | **completed** - last ran today |
 | Code session (latest) | **held back by its gates (work kept on its branch, not on main)** - last ran today |
-| Dashboard data from | 2026-11-30 02:00 |
+| Dashboard data from | 2026-12-01 02:00 |
 | Stocks scored | 499 |
 | With a price | 499/499 |
 | With an analyst target | 497/499 |
-| Top 5 | EXPE, VLO, APA, MPC, HST |
-| Ranking's lean on growth | +0.012 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 17 commit(s) changed what a reader sees, 3 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 5 of 8 needed at the 1m horizon (60 rows, but overlapping windows are not independent; 151 rows across all horizons), newest 1m run date 2026-10-27 (34 days ago, bound 40) |
+| Top 5 | EXPE, APA, VLO, SNDK, EG |
+| Ranking's lean on growth | -0.005 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
+| Shipped to readers | 16 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
+| Evidence for weight changes | 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 156 rows across all horizons), newest 1m run date 2026-10-30 (32 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 452/487 within 5%; 22 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 4 days ago - **see the ATTENTION note below** |
-| Top 25, worth a look | EXPE (#1: equity 6.2% of assets); HST (#4: net income 1.29x after-tax operating income); PSX (#10: net income 1.28x after-tax operating income); CF (#14: net income 15% off the filing); DXCM (#15: operating cash flow 36% off the filing); TPR (#18: equity 5.2% of assets); ES (#22: a period behind its filings) |
-| Data run timing | **19 min** total; slowest `fetch.tickers` 575 s, `snapshot` 162 s, `fetch.retry` 147 s; **42 tickers rate-limited** |
-| Code-session login | **runs out 2026-12-03 09:01 (in 3 days)** |
-| Context coverage | options usable 107/499 (392 quotes-closed) - insider from SEC 499/499 - earnings variability 440 |
+| Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 452/487 within 5%; 22 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 5 days ago - **see the ATTENTION note below** |
+| Top 25, worth a look | EXPE (#1: equity 6.2% of assets); HST (#6: net income 1.29x after-tax operating income); PSX (#9: net income 1.28x after-tax operating income); DXCM (#11: operating cash flow 36% off the filing); CF (#17: net income 15% off the filing); TPR (#23: equity 5.2% of assets); ES (#24: a period behind its filings) |
+| Data run timing | **22 min** total; slowest `fetch.tickers` 661 s, `snapshot` 169 s, `fetch.retry` 126 s; **36 tickers rate-limited** |
+| Code-session login | **runs out 2026-12-03 09:01 (in 2 days)** |
+| Context coverage | options usable 451/499 (48 quotes-closed) - insider from SEC 499/499 - earnings variability 440 |
 
 ## Waiting for a decision
 
 A session researched these, proposed a change and left it for review. The next
 session decides and records why; you can also answer in `OWNER_FOCUS.md`.
 
-- **where a stock's quarterly statement has a hole, read its income and cash-flow figures from the data source's own trailing-twelve-month statement instead of the last fiscal year, when that statement...** - open today - `research/2026-11-30-a-hole-in-the-quarterly-series.md`
+- **where a stock's quarterly statement has a hole, read its income and cash-flow figures from the data source's own trailing-twelve-month statement instead of the last fiscal year, when that statement...** - open 1 day - `research/2026-11-30-a-hole-in-the-quarterly-series.md`
 
 ## Coming up
 
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-04 (in 4 days) - The expected move's first one-month reading: readings before 2026-11-04 recorded no price and are excluded, not spliced. (The ATM volatility and the skew restart under our own construction from the 2026-11-27 log - see 2026-12-28.) `METHODOLOGY_CHANGELOG.md`
+- 2026-12-04 (in 3 days) - The expected move's first one-month reading: readings before 2026-11-04 recorded no price and are excluded, not spliced. (The ATM volatility and the skew restart under our own construction from the 2026-11-27 log - see 2026-12-28.) `METHODOLOGY_CHANGELOG.md`
+- 2026-12-15 (in 14 days) - Decide the year-to-date-column proposal (score a stock on the filed twelve months when its operating cash flow provably counts part of a year twice): re-run `research/measurements/2026-11-17-ytd-signature-history.py`; section 7's four conditions were written before any further page was read. Its status line reads WAITING, not OPEN, until then. `research/2026-11-17-ytd-in-a-quarterly-column.md`
+- 2026-12-15 (in 14 days) - Re-run the filing cross-check's range table over the runs from 2026-11-18 (`research/measurements/2026-11-17-filing-crosscheck-range.py`); promote total assets, equity and operating cash flow to a gate at 25 only if each stayed <= 5 on every one. The 2026-11-16 re-run was NOT met (operating cash flow 10; section 6). Read section 7 first: the check cannot see 20 companies whose filings the SEC's record stopped carrying, and the rule is unchanged by that. `research/2026-10-14-yahoo-vs-sec.md`
 
 ## Things that needed attention
 
-- ATTENTION - CLI LOGIN EXPIRES 2026-12-03 09:01 (in 3 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
+- ATTENTION - CLI LOGIN EXPIRES 2026-12-03 09:01 (in 2 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
 - BASELINE main was RED on arrival: 1 pre-existing failure(s). The session did not cause these:
 - tests/test_peer_row_one_path.py::test_a_company_prints_the_same_row_on_its_own_sheet_and_as_a_peer
 - BASELINE fixing a red main outranks the day's focus - gate 1 below will refuse the merge until it is green.
@@ -65,6 +67,8 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `5e85880 data: screener run 2026-12-01 - 499 scored, top: EXPE APA VLO SNDK EG`
+- `f0ed888 brief: code session 2026-11-30-midday`
 - `305ebcc brief: code session 2026-11-30`
 - `8bdf460 NIGHTLY_LOG 2026-11-30: gates`
 - `a9c9e1c research 2026-11-30: a hole in the quarterly series - practice, literature, and what each treatment does (proposal OPEN)`
