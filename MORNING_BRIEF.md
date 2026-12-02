@@ -1,4 +1,4 @@
-# Morning Brief - Wednesday 02 December 2026, 06:24
+# Morning Brief - Wednesday 02 December 2026, 13:16
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 497/499 |
 | Top 5 | EXPE, APA, VLO, SNDK, EG |
 | Ranking's lean on growth | -0.021 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 18 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
+| Shipped to readers | 16 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (33 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 452/487 within 5%; 22 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 6 days ago |
@@ -73,13 +73,13 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - tests/test_backtest_v2.py::test_the_cached_history_reproduces_the_live_fetch_exactly
 - tests/test_backtest_v2.py::test_a_month_without_a_cached_universe_is_skipped_and_said
 - tests/test_integration.py::TestRunContext::test_save_artifact
-- tests/test_investor_profiles.py::test_each_profile_is_what_the_preset_would_publish
 - tests/test_improvement_engine.py::TestRecordSnapshot::test_creates_parquet
 - tests/test_improvement_engine.py::TestRecordSnapshot::test_portfolio_membership_marked
 - tests/test_improvement_engine.py::TestRecordSnapshot::test_no_portfolio
 - tests/test_improvement_engine.py::TestRecordSnapshot::test_records_dispersion
-- tests/test_input_churn.py::test_build_history_carries_ch_into_the_payload
+- tests/test_investor_profiles.py::test_each_profile_is_what_the_preset_would_publish
 - tests/test_metric_lineage.py::test_a_regenerated_page_attaches_the_uncapped_figure_to_the_stock
+- tests/test_input_churn.py::test_build_history_carries_ch_into_the_payload
 - tests/test_one_observation_per_run_date.py::test_a_second_snapshot_for_a_date_supersedes_the_first
 - tests/test_one_observation_per_run_date.py::test_snapshots_for_other_dates_survive
 - tests/test_one_observation_per_run_date.py::test_the_file_count_equals_the_number_of_distinct_dates
@@ -99,24 +99,15 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - tests/test_forward_returns_lost_tickers.py::test_a_stock_still_in_the_universe_is_never_filled
 - tests/test_forward_returns_lost_tickers.py::test_a_renamed_stock_whose_new_symbol_is_missing_is_not_held_as_cash
 - tests/test_forward_returns_lost_tickers.py::test_the_stayers_are_unchanged
-- tests/test_golden.py::test_golden_file
-- tests/test_positive_control.py::test_the_arm_is_named_by_content_because_content_hash_cannot_see_it
-- tests/test_positive_control.py::test_months_outside_the_registered_window_are_dropped
 - tests/test_per_band_gates.py::TestRunSizeBands::test_a_run_without_the_column_reads_as_unknown
 - tests/test_per_band_gates.py::TestRunSizeBands::test_an_all_blank_column_reads_as_unknown
 - tests/test_per_band_gates.py::TestRunSizeBands::test_the_bands_are_returned_per_ticker
 - tests/test_per_band_gates.py::TestRunSizeBands::test_a_partly_blank_column_keeps_the_rows_that_have_one
+- tests/test_golden.py::test_golden_file
+- tests/test_metric_evolution.py::TestSnapshotExtension::test_snapshot_includes_pct_cols
 - tests/test_rehearse_publish.py::test_a_ticker_trial_is_never_mistaken_for_the_universe
-- tests/test_run_fingerprint.py::test_the_generator_publishes_the_fingerprint_it_reads
-- tests/test_sec_crosscheck.py::test_the_note_says_how_old_the_sec_cache_is
-- tests/test_sec_crosscheck.py::test_a_cache_that_stopped_refreshing_calls_attention_but_does_not_fail
-- tests/test_sec_fundamentals.py::test_a_partial_refresh_never_replaces_a_complete_cache
-- tests/test_sec_fundamentals.py::test_a_subset_run_never_rewrites_the_cache
-- tests/test_sec_fundamentals.py::test_a_combined_filing_is_read_from_the_co_registrant_that_holds_it
-- tests/test_sec_fundamentals.py::test_a_filing_the_listed_company_does_not_lead_is_not_followed
-- tests/test_sec_fundamentals.py::test_a_company_filing_alone_is_left_as_it_is_and_named
-- tests/test_sec_fundamentals.py::test_a_company_with_no_gap_costs_one_request
-- tests/test_sec_fundamentals.py::test_a_failed_follow_up_keeps_the_companys_own_facts
+- tests/test_positive_control.py::test_the_arm_is_named_by_content_because_content_hash_cannot_see_it
+- tests/test_positive_control.py::test_months_outside_the_registered_window_are_dropped
 - tests/test_history.py::test_snapshot_index_keeps_one_file_per_date
 - tests/test_history.py::test_degraded_run_is_excluded
 - tests/test_history.py::test_run_after_a_degraded_run_is_compared_to_the_last_good_one
@@ -129,39 +120,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - tests/test_history.py::test_build_history_shape
 - tests/test_history.py::test_series_is_restricted_to_the_current_universe
 - tests/test_history.py::test_a_name_that_left_keeps_only_its_last_rank_and_date
+- tests/test_published_claims_gate.py::test_the_listed_modules_collect
 - tests/test_history.py::test_new_ticker_is_marked_rather_than_shown_as_a_mover
 - tests/test_history.py::test_rank_delta_sign_means_moved_up_the_table
 - tests/test_history.py::test_live_run_is_appended_when_not_yet_in_the_snapshot_dir
-- tests/test_share_classes_page.py::test_the_price_gap_is_the_only_valuation_difference
 - tests/test_history.py::test_live_run_is_not_duplicated_when_already_on_disk
 - tests/test_history.py::test_the_published_run_defines_its_own_dates_point
 - tests/test_history.py::test_movers_report_the_full_count_even_when_the_list_is_capped
 - tests/test_history.py::test_movers_exclude_moves_below_the_material_threshold
+- tests/test_run_fingerprint.py::test_the_generator_publishes_the_fingerprint_it_reads
 - tests/test_history.py::test_lookback_is_skipped_when_no_run_is_old_enough
 - tests/test_history.py::test_lookback_picks_the_run_nearest_a_month_back
 - tests/test_history.py::test_category_deltas_answer_what_changed
-- tests/test_published_claims_gate.py::test_the_listed_modules_collect
-- tests/test_snapshot_run_time.py::test_the_snapshot_records_the_run_start_with_its_offset
-- tests/test_snapshot_run_time.py::test_a_naive_start_is_stamped_with_this_machines_offset
-- tests/test_snapshot_run_time.py::test_without_a_start_time_the_snapshot_is_as_before
-- tests/test_snapshot_run_time.py::test_a_recorded_evening_run_is_read_as_after_the_close
-- tests/test_snapshot_run_time.py::test_the_backfill_records_each_runs_own_start
-- tests/test_special_item_note.py::test_the_published_payload_agrees_with_the_filings
+- tests/test_same_day_rerun.py::test_the_premise_the_cache_cannot_carry_the_bank_flag
+- tests/test_same_day_rerun.py::test_the_rehearsal_skips_a_run_that_fetched_nothing
+- tests/test_same_day_rerun.py::test_a_newer_run_that_fetched_is_still_chosen
 - tests/test_run_health.py::TestMetricAvailability::test_a_weighted_metric_lost_by_the_universe_discards_the_run
 - tests/test_run_health.py::TestMetricAvailability::test_an_unweighted_metric_is_reported_and_published
 - tests/test_run_health.py::TestMetricAvailability::test_one_stock_losing_a_metric_is_not_a_source_event
 - tests/test_run_health.py::TestMetricAvailability::test_a_metric_regained_by_the_universe_does_not_discard_the_run
+- tests/test_history.py::test_real_snapshots_exclude_the_known_degraded_run
 - tests/test_run_health.py::TestMetricAvailability::test_cannot_read_the_weights_is_a_note_not_a_failure
 - tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_this_runs_snapshot_is_compared
 - tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_newest_snapshot_from_an_earlier_day_cannot_be_evaluated
 - tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_same_day_snapshot_from_another_run_cannot_be_evaluated
 - tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_the_first_ever_snapshot_is_this_runs_and_passes
+- tests/test_sec_crosscheck.py::test_the_note_says_how_old_the_sec_cache_is
+- tests/test_sec_crosscheck.py::test_a_cache_that_stopped_refreshing_calls_attention_but_does_not_fail
 - tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_run_that_records_no_snapshot_by_design_is_a_note
 - tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_main_exits_2_when_the_snapshot_is_missing
 - tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_main_passes_on_a_complete_run
+- tests/test_sec_fundamentals.py::test_a_partial_refresh_never_replaces_a_complete_cache
 - tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_real_failure_still_exits_1
+- tests/test_sec_fundamentals.py::test_a_subset_run_never_rewrites_the_cache
+- tests/test_share_classes_page.py::test_the_price_gap_is_the_only_valuation_difference
+- tests/test_sec_fundamentals.py::test_a_combined_filing_is_read_from_the_co_registrant_that_holds_it
+- tests/test_sec_fundamentals.py::test_a_filing_the_listed_company_does_not_lead_is_not_followed
+- tests/test_sec_fundamentals.py::test_a_company_filing_alone_is_left_as_it_is_and_named
+- tests/test_sec_fundamentals.py::test_a_company_with_no_gap_costs_one_request
+- tests/test_sec_fundamentals.py::test_a_failed_follow_up_keeps_the_companys_own_facts
+- tests/test_special_item_note.py::test_the_published_payload_agrees_with_the_filings
+- tests/test_snapshot_run_time.py::test_the_snapshot_records_the_run_start_with_its_offset
+- tests/test_snapshot_run_time.py::test_a_naive_start_is_stamped_with_this_machines_offset
+- tests/test_snapshot_run_time.py::test_without_a_start_time_the_snapshot_is_as_before
+- tests/test_snapshot_run_time.py::test_a_recorded_evening_run_is_read_as_after_the_close
+- tests/test_snapshot_run_time.py::test_the_backfill_records_each_runs_own_start
+- tests/test_review_cadence.py::test_the_published_turnover_is_the_snapshots_own
+- tests/test_history.py::test_real_snapshots_produce_a_usable_history
 - tests/test_track_record_claims.py::test_a_run_that_saw_its_own_close_enters_at_the_next_close
-- tests/test_history.py::test_real_snapshots_exclude_the_known_degraded_run
 - tests/test_track_record_claims.py::test_a_run_made_before_the_close_enters_at_that_close
 - tests/test_track_record_claims.py::test_a_settled_late_run_does_not_depend_on_restated_prices
 - tests/test_track_record_claims.py::test_a_snapshot_with_no_recorded_prices_is_named_as_untimed
@@ -177,19 +183,13 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - tests/test_v2_data_fixes.py::test_each_admitted_rename_names_a_company_in_todays_universe[MHP-SPGI]
 - tests/test_v2_data_fixes.py::test_each_admitted_rename_names_a_company_in_todays_universe[SAI-LDOS]
 - tests/test_v2_experiments.py::test_the_fingerprint_covers_the_records_contents_not_only_their_members
-- tests/test_history.py::test_real_snapshots_produce_a_usable_history
-- tests/test_review_cadence.py::test_the_published_turnover_is_the_snapshots_own
-- tests/test_same_day_rerun.py::test_the_premise_the_cache_cannot_carry_the_bank_flag
-- tests/test_same_day_rerun.py::test_the_rehearsal_skips_a_run_that_fetched_nothing
 - tests/test_ytd_column_note.py::test_the_published_payload_agrees_with_the_filings
-- tests/test_same_day_rerun.py::test_a_newer_run_that_fetched_is_still_chosen
 - test_screener.py::TestCacheRoundTrip::test_parquet_roundtrip
-- tests/test_metric_evolution.py::TestSnapshotExtension::test_snapshot_includes_pct_cols
 - test_screener.py::TestFullPipeline::test_end_to_end
 - BASELINE fixing a red main outranks the day's focus - gate 1 below will refuse the merge until it is green.
-- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-12-02_060003.baseline.txt
-- GATE 1 tests: FAIL (ERROR tests/test_size_bands.py::test_grouping_the_composite_by_one_band_is_the_ungrouped_rank ERROR tests/test_size_bands.py::test_the_composite_percentile_would_move_on_a_two_band_split 150 failed, 4450 passed, 1 skipped, 370 warnings, 5 errors in 242.13s (0:04:02))
-- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-12-02_060003.gate1.txt
+- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-12-02_130001-midday.baseline.txt
+- GATE 1 tests: FAIL (ERROR tests/test_size_bands.py::test_grouping_the_composite_by_one_band_is_the_ungrouped_rank ERROR tests/test_size_bands.py::test_the_composite_percentile_would_move_on_a_two_band_split 150 failed, 4450 passed, 1 skipped, 370 warnings, 5 errors in 244.42s (0:04:04))
+- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-12-02_130001-midday.gate1.txt
 - GATE 1 attribution: 0 new, 150 inherited from a main that was already red.
 - inherited: tests/test_context_layer.py::test_context_log_writes_one_file_per_date
 - inherited: tests/test_context_layer.py::test_context_log_takes_the_gics_sector_from_the_scored_table
@@ -231,20 +231,16 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - inherited: tests/test_improvement_engine.py::TestRecordSnapshot::test_creates_parquet
 - inherited: tests/test_improvement_engine.py::TestRecordSnapshot::test_portfolio_membership_marked
 - inherited: tests/test_improvement_engine.py::TestRecordSnapshot::test_no_portfolio
-- inherited: tests/test_investor_profiles.py::test_each_profile_is_what_the_preset_would_publish
 - inherited: tests/test_improvement_engine.py::TestRecordSnapshot::test_records_dispersion
-- inherited: tests/test_metric_evolution.py::TestSnapshotExtension::test_snapshot_includes_pct_cols
-- inherited: tests/test_input_churn.py::test_build_history_carries_ch_into_the_payload
+- inherited: tests/test_investor_profiles.py::test_each_profile_is_what_the_preset_would_publish
+- inherited: tests/test_metric_lineage.py::test_a_regenerated_page_attaches_the_uncapped_figure_to_the_stock
 - inherited: tests/test_one_observation_per_run_date.py::test_a_second_snapshot_for_a_date_supersedes_the_first
 - inherited: tests/test_one_observation_per_run_date.py::test_snapshots_for_other_dates_survive
 - inherited: tests/test_one_observation_per_run_date.py::test_the_file_count_equals_the_number_of_distinct_dates
 - inherited: tests/test_one_observation_per_run_date.py::test_the_surviving_snapshot_is_the_one_that_was_written_last
-- inherited: tests/test_per_band_gates.py::TestRunSizeBands::test_a_run_without_the_column_reads_as_unknown
-- inherited: tests/test_per_band_gates.py::TestRunSizeBands::test_an_all_blank_column_reads_as_unknown
+- inherited: tests/test_input_churn.py::test_build_history_carries_ch_into_the_payload
 - inherited: tests/test_forward_return_download_skip.py::test_skipping_changes_no_output_only_the_downloads[2026-10-26-Mon]
-- inherited: tests/test_per_band_gates.py::TestRunSizeBands::test_the_bands_are_returned_per_ticker
 - inherited: tests/test_forward_return_download_skip.py::test_skipping_changes_no_output_only_the_downloads[2026-10-27-Tue]
-- inherited: tests/test_per_band_gates.py::TestRunSizeBands::test_a_partly_blank_column_keeps_the_rows_that_have_one
 - inherited: tests/test_forward_return_download_skip.py::test_skipping_changes_no_output_only_the_downloads[2026-10-28-Wed]
 - inherited: tests/test_forward_return_download_skip.py::test_skipping_changes_no_output_only_the_downloads[2026-10-29-Thu]
 - inherited: tests/test_forward_return_download_skip.py::test_skipping_changes_no_output_only_the_downloads[2026-10-30-Fri]
@@ -261,61 +257,64 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - inherited: tests/test_golden.py::test_golden_file
 - inherited: tests/test_positive_control.py::test_the_arm_is_named_by_content_because_content_hash_cannot_see_it
 - inherited: tests/test_positive_control.py::test_months_outside_the_registered_window_are_dropped
-- inherited: tests/test_rehearse_publish.py::test_a_ticker_trial_is_never_mistaken_for_the_universe
-- inherited: tests/test_published_claims_gate.py::test_the_listed_modules_collect
-- inherited: tests/test_run_health.py::TestMetricAvailability::test_an_unweighted_metric_is_reported_and_published
-- inherited: tests/test_run_health.py::TestMetricAvailability::test_one_stock_losing_a_metric_is_not_a_source_event
-- inherited: tests/test_run_health.py::TestMetricAvailability::test_a_metric_regained_by_the_universe_does_not_discard_the_run
-- inherited: tests/test_run_health.py::TestMetricAvailability::test_cannot_read_the_weights_is_a_note_not_a_failure
-- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_this_runs_snapshot_is_compared
-- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_newest_snapshot_from_an_earlier_day_cannot_be_evaluated
-- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_same_day_snapshot_from_another_run_cannot_be_evaluated
-- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_the_first_ever_snapshot_is_this_runs_and_passes
-- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_run_that_records_no_snapshot_by_design_is_a_note
-- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_main_exits_2_when_the_snapshot_is_missing
 - inherited: tests/test_history.py::test_snapshot_index_keeps_one_file_per_date
-- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_main_passes_on_a_complete_run
 - inherited: tests/test_history.py::test_degraded_run_is_excluded
-- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_real_failure_still_exits_1
 - inherited: tests/test_history.py::test_run_after_a_degraded_run_is_compared_to_the_last_good_one
+- inherited: tests/test_per_band_gates.py::TestRunSizeBands::test_a_run_without_the_column_reads_as_unknown
 - inherited: tests/test_history.py::test_duplicate_run_is_excluded
+- inherited: tests/test_per_band_gates.py::TestRunSizeBands::test_an_all_blank_column_reads_as_unknown
 - inherited: tests/test_history.py::test_degraded_first_run_does_not_reject_the_whole_series
+- inherited: tests/test_per_band_gates.py::TestRunSizeBands::test_the_bands_are_returned_per_ticker
 - inherited: tests/test_history.py::test_every_exclusion_is_reported_with_a_reason
+- inherited: tests/test_per_band_gates.py::TestRunSizeBands::test_a_partly_blank_column_keeps_the_rows_that_have_one
 - inherited: tests/test_history.py::test_frame_without_required_columns_is_excluded
 - inherited: tests/test_history.py::test_up_to_date_truncates_rather_than_mixing_eras
+- inherited: tests/test_run_fingerprint.py::test_the_generator_publishes_the_fingerprint_it_reads
 - inherited: tests/test_history.py::test_build_history_is_unavailable_with_fewer_than_two_runs
 - inherited: tests/test_history.py::test_build_history_shape
+- inherited: tests/test_run_health.py::TestMetricAvailability::test_a_weighted_metric_lost_by_the_universe_discards_the_run
 - inherited: tests/test_history.py::test_series_is_restricted_to_the_current_universe
+- inherited: tests/test_run_health.py::TestMetricAvailability::test_an_unweighted_metric_is_reported_and_published
 - inherited: tests/test_history.py::test_a_name_that_left_keeps_only_its_last_rank_and_date
+- inherited: tests/test_run_health.py::TestMetricAvailability::test_one_stock_losing_a_metric_is_not_a_source_event
 - inherited: tests/test_history.py::test_new_ticker_is_marked_rather_than_shown_as_a_mover
+- inherited: tests/test_run_health.py::TestMetricAvailability::test_a_metric_regained_by_the_universe_does_not_discard_the_run
 - inherited: tests/test_history.py::test_rank_delta_sign_means_moved_up_the_table
+- inherited: tests/test_run_health.py::TestMetricAvailability::test_cannot_read_the_weights_is_a_note_not_a_failure
 - inherited: tests/test_history.py::test_live_run_is_appended_when_not_yet_in_the_snapshot_dir
 - inherited: tests/test_history.py::test_live_run_is_not_duplicated_when_already_on_disk
-- inherited: tests/test_review_cadence.py::test_the_published_turnover_is_the_snapshots_own
+- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_this_runs_snapshot_is_compared
 - inherited: tests/test_history.py::test_the_published_run_defines_its_own_dates_point
+- inherited: tests/test_published_claims_gate.py::test_the_listed_modules_collect
+- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_newest_snapshot_from_an_earlier_day_cannot_be_evaluated
 - inherited: tests/test_history.py::test_movers_report_the_full_count_even_when_the_list_is_capped
+- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_same_day_snapshot_from_another_run_cannot_be_evaluated
+- inherited: tests/test_rehearse_publish.py::test_a_ticker_trial_is_never_mistaken_for_the_universe
 - inherited: tests/test_history.py::test_movers_exclude_moves_below_the_material_threshold
+- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_the_first_ever_snapshot_is_this_runs_and_passes
 - inherited: tests/test_history.py::test_lookback_is_skipped_when_no_run_is_old_enough
-- inherited: tests/test_run_fingerprint.py::test_the_generator_publishes_the_fingerprint_it_reads
+- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_run_that_records_no_snapshot_by_design_is_a_note
 - inherited: tests/test_history.py::test_lookback_picks_the_run_nearest_a_month_back
+- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_main_exits_2_when_the_snapshot_is_missing
 - inherited: tests/test_history.py::test_category_deltas_answer_what_changed
-- inherited: tests/test_run_health.py::TestMetricAvailability::test_a_weighted_metric_lost_by_the_universe_discards_the_run
+- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_main_passes_on_a_complete_run
+- inherited: tests/test_run_health.py::TestTheSnapshotIsThisRuns::test_a_real_failure_still_exits_1
 - inherited: tests/test_sec_crosscheck.py::test_the_note_says_how_old_the_sec_cache_is
 - inherited: tests/test_sec_crosscheck.py::test_a_cache_that_stopped_refreshing_calls_attention_but_does_not_fail
 - inherited: tests/test_sec_fundamentals.py::test_a_partial_refresh_never_replaces_a_complete_cache
-- inherited: tests/test_share_classes_page.py::test_the_price_gap_is_the_only_valuation_difference
 - inherited: tests/test_sec_fundamentals.py::test_a_subset_run_never_rewrites_the_cache
 - inherited: tests/test_sec_fundamentals.py::test_a_combined_filing_is_read_from_the_co_registrant_that_holds_it
 - inherited: tests/test_sec_fundamentals.py::test_a_filing_the_listed_company_does_not_lead_is_not_followed
 - inherited: tests/test_sec_fundamentals.py::test_a_company_filing_alone_is_left_as_it_is_and_named
 - inherited: tests/test_sec_fundamentals.py::test_a_company_with_no_gap_costs_one_request
 - inherited: tests/test_sec_fundamentals.py::test_a_failed_follow_up_keeps_the_companys_own_facts
-- inherited: tests/test_special_item_note.py::test_the_published_payload_agrees_with_the_filings
+- inherited: tests/test_share_classes_page.py::test_the_price_gap_is_the_only_valuation_difference
 - inherited: tests/test_history.py::test_real_snapshots_exclude_the_known_degraded_run
-- inherited: tests/test_track_record_claims.py::test_a_run_that_saw_its_own_close_enters_at_the_next_close
-- inherited: tests/test_track_record_claims.py::test_a_run_made_before_the_close_enters_at_that_close
-- inherited: tests/test_track_record_claims.py::test_a_settled_late_run_does_not_depend_on_restated_prices
-- inherited: tests/test_track_record_claims.py::test_a_snapshot_with_no_recorded_prices_is_named_as_untimed
+- inherited: tests/test_same_day_rerun.py::test_the_premise_the_cache_cannot_carry_the_bank_flag
+- inherited: tests/test_same_day_rerun.py::test_the_rehearsal_skips_a_run_that_fetched_nothing
+- inherited: tests/test_same_day_rerun.py::test_a_newer_run_that_fetched_is_still_chosen
+- inherited: tests/test_review_cadence.py::test_the_published_turnover_is_the_snapshots_own
+- inherited: tests/test_history.py::test_real_snapshots_produce_a_usable_history
 - inherited: tests/test_track_record_claims.py::test_a_recorded_start_time_after_the_close_enters_at_the_next_close
 - inherited: tests/test_track_record_claims.py::test_a_recorded_start_time_before_the_close_overrides_the_prices
 - inherited: tests/test_track_record_claims.py::test_a_snapshot_without_a_start_time_keeps_the_price_inference
@@ -323,13 +322,16 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - inherited: tests/test_unscored_members.py::test_the_run_s_own_failed_list_is_published_with_names
 - inherited: tests/test_unscored_members.py::test_a_ticker_the_table_carries_is_never_listed
 - inherited: tests/test_v2_data_fixes.py::test_load_facts_without_the_side_file_is_not_an_error
-- inherited: tests/test_history.py::test_real_snapshots_produce_a_usable_history
 - inherited: tests/test_v2_data_fixes.py::test_load_facts_concatenates_the_side_file
 - inherited: tests/test_v2_data_fixes.py::test_each_admitted_rename_names_a_company_in_todays_universe[BFB-BF-B]
 - inherited: tests/test_v2_data_fixes.py::test_each_admitted_rename_names_a_company_in_todays_universe[MHP-SPGI]
 - inherited: tests/test_v2_data_fixes.py::test_each_admitted_rename_names_a_company_in_todays_universe[SAI-LDOS]
+- inherited: tests/test_track_record_claims.py::test_a_run_that_saw_its_own_close_enters_at_the_next_close
+- inherited: tests/test_track_record_claims.py::test_a_run_made_before_the_close_enters_at_that_close
+- inherited: tests/test_track_record_claims.py::test_a_settled_late_run_does_not_depend_on_restated_prices
+- inherited: tests/test_track_record_claims.py::test_a_snapshot_with_no_recorded_prices_is_named_as_untimed
+- inherited: tests/test_metric_evolution.py::TestSnapshotExtension::test_snapshot_includes_pct_cols
 - inherited: tests/test_v2_experiments.py::test_the_fingerprint_covers_the_records_contents_not_only_their_members
-- inherited: tests/test_metric_lineage.py::test_a_regenerated_page_attaches_the_uncapped_figure_to_the_stock
 - inherited: tests/test_ytd_column_note.py::test_the_published_payload_agrees_with_the_filings
 - inherited: test_screener.py::TestCacheRoundTrip::test_parquet_roundtrip
 - inherited: test_screener.py::TestFullPipeline::test_end_to_end
@@ -338,17 +340,16 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - inherited: tests/test_snapshot_run_time.py::test_without_a_start_time_the_snapshot_is_as_before
 - inherited: tests/test_snapshot_run_time.py::test_a_recorded_evening_run_is_read_as_after_the_close
 - inherited: tests/test_snapshot_run_time.py::test_the_backfill_records_each_runs_own_start
-- inherited: tests/test_same_day_rerun.py::test_the_premise_the_cache_cannot_carry_the_bank_flag
-- inherited: tests/test_same_day_rerun.py::test_the_rehearsal_skips_a_run_that_fetched_nothing
-- inherited: tests/test_same_day_rerun.py::test_a_newer_run_that_fetched_is_still_chosen
+- inherited: tests/test_special_item_note.py::test_the_published_payload_agrees_with_the_filings
 - GATE 5 publish rehearsal: FAIL ( - Missing optional dependency 'fastparquet'. fastparquet is required for parquet support. Use pip or conda to install fastparquet.)
-- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-12-02_060003.gate5.txt
+- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-12-02_130001-midday.gate5.txt
 - SHIP GATES FAILED: tests, publish-rehearsal. Not merging.
-- Work pushed to nightly/2026-12-02 for inspection. origin/main verified clean (reverted if the earlier push had reached it).
+- Work pushed to nightly/2026-12-02-2 for inspection. origin/main verified clean (reverted if the earlier push had reached it).
 - Run finished with failing gates - see above.
 
 ## What changed in the repo
 
+- `b67543b brief: code session 2026-12-02`
 - `63401a2 NIGHTLY_LOG 2026-12-02 (owner-run, overnight): the engine's share counts built, months rebuilt, ledger rerun`
 - `9b7a35f Research engine rerun on the rebuilt share counts: 32 rows, the answer did not move`
 - `74f7e48 brief: data run 2026-12-02`
@@ -363,7 +364,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `d8583a3 context record: both ends of a return come from one adjusted download`
 - `dd0fcca brief: code session 2026-12-01`
 - `87c5616 NIGHTLY_LOG 2026-12-01: gates`
-- `53429ea correction sentence placed after the panel's closing line`
 
 ## The session's own account
 
