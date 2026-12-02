@@ -11789,3 +11789,115 @@ tell."* `logs/.owner-session` held from 23:15; removed at the end.
 2. **The CLI login ends 2026-12-03 09:01.** The owner was told on 2026-12-01; until he runs
    `claude.cmd auth login`, every session from 12-03 13:00 fails. If the build is not finished by
    then it waits on him, not on the rotation.
+
+
+## 2026-12-02 (owner-run, overnight) - The research engine's share counts BUILT: 176 months rebuilt, 32 rows rerun, and the answer did not move. Two of the rule's four pre-written criteria met, two not, neither adjusted
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-01_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-02_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **51 days**; a standing programme, last advanced **7 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 49d. Shipped to readers: 18 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+**Owner, in chat, 2026-12-01 ~23:25:** *"ok it should have worked, do as much work as you can tonight
+please to get a headstart before the sessions pick it up"* - "it" being the CLI login, which
+`scripts/check_cli_login.py` confirms: **valid until 2026-12-30 20:32**. The work is the item he put
+at the top of `OWNER_FOCUS.md` an hour earlier. `logs/.owner-session` held from 23:26; removed at the
+end. The tree was on `main` and clean from 01:47 to 02:22 for the 02:00 data run, which published.
+
+### Did
+
+- **Criterion b decided in writing before the rule met a real filing** (note section 8a): version 3
+  is built exactly as `research/2026-11-19-engine-share-counts.md` section 4 states it, and b stays
+  at 150 and is recorded as not met.
+- **The rule** (`pit_record.py`, commit `0c59bc8`): `share_count()` - three sources (balance-sheet
+  count, cover-page count, weighted average), a 460-day staleness bound, a vote, net income / EPS
+  as referee where the vote gives nothing or a value under $50M, the $50M backstop, Berkshire's
+  1,500-to-1. And `Filed`, given the company's splits, puts **every** share-count and per-share
+  fact on the day's basis by the splits dated after that fact's own filing - so the trailing EPS
+  and the two balance-sheet counts behind the share-issuance signal are repaired by the same line
+  (section 8b says why that is one change and what it does not claim). `backtest_v2.record_at`
+  passes the splits.
+- **Checked against the design before the long run:** on 5,415 real name-months (five whole months
+  and 23 named tickers in every month) the built rule equals the measurement script's version 3 in
+  5,367; the 48 that differ are explained (section 8c).
+- **Rebuilt** all 176 months and the look-ahead control's arm; **reran** all 32 ledger rows;
+  `report`. `research.html`, `RESULTS.md`, `summary.json`, `ledger.jsonl` committed together.
+- **The four criteria on the rebuilt months** (`research/measurements/2026-12-02-engine-share-counts-built.py`):
+
+  | | Bar | Result |
+  |---|---|---|
+  | a | none under $100M; none over $4T but the four real ones | **not met, by one name-month**: 0 under $100M (494 before); Simon Property, January 2012, at $39.9T |
+  | b | at most 150 go from a value to unknown | **not met: 436**, as predicted to the unit (Visa 176, Berkshire 123, Simon 69) |
+  | c | at most 3 jumps over 5x | **met: 2** (97 before) |
+  | d | newest month: >= 474 within 10%, <= 5 off by 2x | **met: 475 and 5** of 491 (453 and 12 before) |
+
+  The note had said three of four. The fourth miss is one name-month the design's measurement
+  could not see: it had no price wherever the old rule had no count, and the built rule gives
+  1,635 such name-months a value for the first time - one of them wrong. **Not patched**: a ceiling
+  is a fourth version written after a result. Recorded as standing in `plan/backtest-v2.md`.
+- Docs: `CLAUDE.md` (the "open data defect" paragraph is now what binds), `plan/backtest-v2.md`
+  (built; two residues; how to rebuild), `OWNER_FOCUS.md` (the 2026-12-01 item says what happened
+  and what is next on the instrument), the note's sections 8a-8e.
+
+### Evidence / research
+
+- Measured, as a data defect and not about returns: market value moved by more than 10% in 1,993
+  name-months (135 tickers), by more than 10x in 481; `size_log_mcap` changed in 4,825,
+  earnings yield 4,753, EV/sales 4,428, FCF yield 3,758, EV/EBITDA 3,652, price-to-book 278,
+  **`piotroski_f_score` 649** (the share-basis fix alone).
+- **Backtest observation (not decision-grade, rule 5):** current weighting pooled IC **-0.0021**
+  over 176 months (was -0.0023), interval -0.0179 to +0.0136, detectable 0.0307; **0 of 27
+  alternatives better or worse**, as before; control t 5.68 (5.74). The answer did not move.
+
+### Methodology changed
+
+- None. The research engine is a diagnostic; nothing the live screener reads was touched, and
+  `factor_engine.py` and `config.yaml` are unchanged.
+
+### Tests
+
+- New: `tests/test_share_count_rule.py` (19): one fixture per cause from the note's own examples,
+  the constants pinned to the note, the split basis through the record, the trailing EPS across a
+  split, the wiring in `backtest_v2`. Two toy fixtures in `tests/test_pit_record.py` were worth
+  $2,500 and are now in millions (a market value under $50M is unknown by rule).
+
+### Ship gates
+
+- Gate 1: **4,643 passed, 1 skipped** (parallel, 4 min 22 s) on the tree with the rebuilt ledger. Gate 2: dry
+  run OK. Gate 3: `node --check` on all three payload files OK. Gate 5: `rehearse_publish.py
+  --changed-since origin/main` - **REHEARSAL PASSED** (page tests, claims gate, files restored byte for
+  byte). Gate 4: clean. The published methodology sentence is unchanged at the three decimals it prints
+  (-0.003 / -0.001); `research.html` is regenerated and committed with the ledger.
+
+### Tried and rejected
+
+- **Running the rebuild as one long background job.** Twice a job was stopped with no error: a
+  six-shard driver at 15 minutes (30 months built, the shards' scores lost with it) and a detached
+  controller inside a minute. Cause not found - both times every Python process this session
+  owned went at once, a foreground wait included. What worked: **two-month shards, six at a time,
+  with a controller that skips any shard whose part file exists**, so a stop costs minutes. 176
+  months in 68 minutes that way, against ~70 in six big shards on 2026-11-24. The controller is a
+  scratch script; if this is needed a third time it belongs in `scripts/` beside
+  `rerun_experiments.py`.
+- **A ceiling on market value, or "a lone source needs a referee".** Would remove January 2012.
+  Section 8c says why not tonight.
+- **Leaving the look-ahead control's arm as built on 2026-10-25.** The 11-24 rebuild did; the
+  10-25 note says a current baseline against a stale arm is two data vintages in one comparison.
+  Rebuilt (40 minutes).
+
+### Set aside
+
+- 2026-12-01 13:00's Next and Wednesday's synthesis: not touched - the owner's item outranks the
+  rotation, and this was it.
+- **The class-level share count for Visa and Berkshire** (the honest way to pass criterion b):
+  open in `plan/backtest-v2.md`, no design yet.
+- `_stmt_age_days` in the monthly records differs in every name-month between two builds (it looks
+  measured from the build day). Seen in passing in the before/after table; not examined; nothing
+  scored reads an underscore column as far as I checked, which is not far.
+
+### Next
+
+1. **The 06:00 session on 2026-12-02 has its day back.** The share-count item is done; read
+   `OWNER_FOCUS.md`'s 2026-12-01 item for what the owner wants next on the instrument: the
+   class-level count for Visa and Berkshire (criteria first), then `plan/backtest-v2.md`'s "Next".
+2. A second reader for the rule: it was built, validated and judged by one session in one night.
+   `tests/test_share_count_rule.py` and note section 8 are the place to start; the 48 differences
+   in the validation sample and the 35 in the full comparison are the place to push.
+3. If a rebuild is needed again, move the resumable controller into `scripts/` first.
