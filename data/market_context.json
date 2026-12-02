@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-01",
+ "as_of": "2026-12-02",
  "source": "FRED, Federal Reserve Bank of St. Louis (fred.stlouisfed.org)",
  "series": {
   "DGS10": {
@@ -7,11 +7,11 @@
    "label": "10-year Treasury yield",
    "unit": "%",
    "freq": "daily",
-   "last": 4.94,
-   "date": "2026-11-27",
-   "chg_1m": -0.11,
-   "chg_1y": 0.94,
-   "pct_10y": 98.2,
+   "last": 4.93,
+   "date": "2026-11-30",
+   "chg_1m": -0.01,
+   "chg_1y": 0.91,
+   "pct_10y": 98.1,
    "min_10y": 0.52,
    "max_10y": 5.31,
    "median_10y": 2.89,
@@ -172,7 +172,8 @@
     4.86,
     5.15,
     4.92,
-    4.94
+    4.94,
+    4.93
    ],
    "spark_d": [
     "2023-12-01",
@@ -331,7 +332,8 @@
     "2026-11-06",
     "2026-11-13",
     "2026-11-20",
-    "2026-11-27"
+    "2026-11-27",
+    "2026-11-30"
    ]
   },
   "DGS2": {
@@ -339,11 +341,11 @@
    "label": "2-year Treasury yield",
    "unit": "%",
    "freq": "daily",
-   "last": 4.69,
-   "date": "2026-11-27",
-   "chg_1m": 0.02,
-   "chg_1y": 1.24,
-   "pct_10y": 91.1,
+   "last": 4.74,
+   "date": "2026-11-30",
+   "chg_1m": 0.18,
+   "chg_1y": 1.27,
+   "pct_10y": 92.6,
    "min_10y": 0.09,
    "max_10y": 5.19,
    "median_10y": 2.6,
@@ -504,7 +506,8 @@
     4.51,
     4.88,
     4.63,
-    4.69
+    4.69,
+    4.74
    ],
    "spark_d": [
     "2023-12-01",
@@ -663,7 +666,8 @@
     "2026-11-06",
     "2026-11-13",
     "2026-11-20",
-    "2026-11-27"
+    "2026-11-27",
+    "2026-11-30"
    ]
   },
   "T10Y3M": {
@@ -1671,14 +1675,14 @@
    "label": "VIX (expected S&P 500 volatility)",
    "unit": "",
    "freq": "daily",
-   "last": 23.81,
-   "date": "2026-11-27",
-   "chg_1m": 6.9,
-   "chg_1y": 6.6,
-   "pct_10y": 82.2,
+   "last": 21.96,
+   "date": "2026-11-30",
+   "chg_1m": 2.54,
+   "chg_1y": 5.61,
+   "pct_10y": 76.6,
    "min_10y": 9.14,
    "max_10y": 82.69,
-   "median_10y": 17.03,
+   "median_10y": 17.035,
    "spark": [
     12.63,
     12.35,
@@ -1836,7 +1840,8 @@
     25.64,
     19.3,
     35.89,
-    23.81
+    23.81,
+    21.96
    ],
    "spark_d": [
     "2023-12-01",
@@ -1995,7 +2000,8 @@
     "2026-11-06",
     "2026-11-13",
     "2026-11-20",
-    "2026-11-27"
+    "2026-11-27",
+    "2026-11-30"
    ]
   },
   "DFF": {
@@ -2003,11 +2009,11 @@
    "label": "Federal funds rate",
    "unit": "%",
    "freq": "daily",
-   "last": 3.88,
-   "date": "2026-11-27",
-   "chg_1m": 0.0,
+   "last": 3.89,
+   "date": "2026-11-30",
+   "chg_1m": 0.01,
    "chg_1y": 0.0,
-   "pct_10y": 69.7,
+   "pct_10y": 71.1,
    "min_10y": 0.04,
    "max_10y": 5.33,
    "median_10y": 2.2,
@@ -2168,7 +2174,8 @@
     3.88,
     3.88,
     3.88,
-    3.88
+    3.88,
+    3.89
    ],
    "spark_d": [
     "2023-12-01",
@@ -2327,7 +2334,8 @@
     "2026-11-06",
     "2026-11-13",
     "2026-11-20",
-    "2026-11-27"
+    "2026-11-27",
+    "2026-11-30"
    ]
   },
   "UNRATE": {
@@ -2858,7 +2866,7 @@
    "k": "vol",
    "state": "normal",
    "title": "Volatility",
-   "text": "The VIX is 23.8, against a ten-year median of 17.0. It is the S&P 500 options market's price for the next 30 days' swings. Momentum strategies have historically suffered their sharpest losses in rebounds after high-volatility declines (Daniel & Moskowitz 2016). This screener cuts momentum's weight in their panic state, when the index is down over two years and volatile, and never raises it."
+   "text": "The VIX is 22.0, against a ten-year median of 17.0. It is the S&P 500 options market's price for the next 30 days' swings. Momentum strategies have historically suffered their sharpest losses in rebounds after high-volatility declines (Daniel & Moskowitz 2016). This screener cuts momentum's weight in their panic state, when the index is down over two years and volatile, and never raises it."
   },
   {
    "k": "inflation",
