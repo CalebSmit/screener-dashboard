@@ -532,6 +532,11 @@ the `config.yaml` block (the definition lives in Python until a second universe 
 
 ### Phase 2 - A shadow run of the S&P 400 + 600 (scored, not published)
 
+**WAITS FOR THE OWNER (2026-12-01):** *"i plan to widen the universe in a few months i think. once i am
+fully happy with how this is going."* Do not start this phase, or any after it, until he says so
+(`OWNER_FOCUS.md`, the 2026-12-01 and 2026-10-28 items). Phase 1 may continue behind the back-test fix.
+
+
 - Universe source: the free S&P 400/600 constituent lists (same pattern as
   `factor_engine.get_sp500_tickers`, with a committed fallback file).
 - Run at a time that cannot collide with the 02:00 loop or the repo lock (or a weekend), into its

@@ -24,6 +24,39 @@ Two things still outrank this file, and neither is negotiable:
 
 ## Open
 
+- **2026-12-01 - Fix the measuring instrument first: the back-test's share counts.** Owner, in chat,
+  after asking what would make the tool better at picking stocks and being given four things in
+  order (fix the back-test, widen the universe, judge over 6-12 months, fewer inputs): *"the fixing
+  of the measuring instrument is what i like for now."* About 3% of the research engine's
+  stock-months carry a wrong market value (1,992 off by more than 10%, 473 by more than 10x), which
+  reaches the Size score and every ratio with market value in it - so today nobody can tell a real
+  improvement in the ranking from noise in the test. The diagnosis, the rule and the build order are
+  written: `research/2026-11-19-engine-share-counts.md` section 7, `plan/backtest-v2.md`. It has been
+  set aside in every log entry since 2026-11-20 because it needs about two and a half hours. **So:
+  the next 06:00 session gives itself to it, whatever the rotation says** (the 13:00 slot is too
+  short; budget the rebuild and the 32-row rerun before starting, and use the continuation rules if
+  it runs long). In that note's own order: decide criterion b in writing before touching code and do
+  not lower it; build in `pit_record.market_fields` with the EPS basis moved together; rebuild the
+  months, rerun every ledger row, `report`; and say how far the ledger moved as a *Backtest
+  observation*, never as evidence (rule 5). **Done looks like:** the shipped market value equals the
+  rule's value on the rebuilt months, the criteria are reported as written (pass or fail), and the
+  methodology page's research-engine sentence is regenerated from the new summary. **Then** carry on
+  down `plan/backtest-v2.md`'s "Next" (the 34.1 free points; the fundamentals half from EDGAR's
+  filed dates) - the instrument is the owner's priority until he says otherwise. What stays
+  unmeasurable for free (the analyst-estimate inputs, 9.0 points; survivorship) is stated, not
+  bought.
+  **Also decided in the same message, recorded so no session guesses:**
+  **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
+  fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not
+  start until he says so - see the 2026-10-28 item. **(2) Judging over 6 to 12 months: agreed**
+  (*"i agree about the waiting 6-12 months to really tell"*) - nothing to build; do not read a
+  one-month or a few-month record as a verdict in either direction. **(3) Fewer inputs: not queued.**
+  He was not persuaded (*"with the weightings always getting updated, that should not be the
+  case"*); the session's reply was that the weights are in fact not being updated (`allow_auto_apply`
+  is false by his 2026-08-20 direction, and the engine has 6 of the 8 observations it needs even to
+  propose). Do not prune metrics on the strength of that exchange; it would need its own research
+  note first.
+
 - **2026-11-17 - Three decisions only you can make, from the SEO article.** You asked a session to
   take what it could from a search-and-discovery playbook. What fit shipped that night (the live-site
   check after every publish, canonical URLs, a sitemap, `llms.txt`, honest structured data); the full
@@ -66,6 +99,11 @@ made opening one stock fetch five bundles (its peers live elsewhere), while bund
 company size keeps a stock and its peers together - one stock's opening drops from 1,075 KB to a
 median 69 KB, and stays there however large the universe grows. **Next in phase 1:** building that,
 in four steps (`plan/universe-expansion.md`).
+  **2026-12-01, owner: phase 2 onward waits for his word** - *"i plan to widen the universe in a few
+  months i think. once i am fully happy with how this is going."* The 2026-11-21 "pause is lifted"
+  above no longer stands: no shadow run of the S&P 400 + 600 and nothing published beyond the
+  S&P 500 until he says so. (A session's reading, his to correct: phase-1 plumbing that leaves the
+  S&P 500 page unchanged may continue, but behind the 2026-12-01 item at the top of this list.)
   History to 2026-11-19: `log-archive/OWNER_FOCUS-item-histories-2026-11-19.md`.
 
 - **2026-10-15 - A research engine: test the methodology the way automated research loops do, so it

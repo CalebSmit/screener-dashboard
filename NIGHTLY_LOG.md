@@ -11735,3 +11735,57 @@ item (universe expansion) **deferred** to them. No stash, no held-back branch, n
 2 dry run passed. 3 the three payload files are byte-identical to `main`'s, which the 02:00 run parsed (`node` is refused to this
 session; the runner parses them). 5 `rehearse_publish.py --changed-since main` **PASSED**, SNDK the one stock marked, 499 composites
 reproduced; `context_eval.py` is in the diff, outside the page, and its real `evaluate(write=False)` ran on today's logs and panel. 4 clean.
+
+
+## 2026-12-01 (owner-run, late evening) - A conversation, three decisions recorded: the back-test's share counts go to the top of the owner queue; the wider universe waits for the owner's word
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-01_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-01_020002.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 156 rows across all horizons), newest 1m run date 2026-10-30 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **50 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 48d. Shipped to readers: 18 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+**Owner, in chat** (after asking how the week's runs went, whether the tool is improving, and what
+would make it better at picking stocks): *"the fixing of the measuring instrument is what i like for
+now. i plan to widen the universe in a few months i think. once i am fully happy with how this is
+going. and for the fewer inputs, you say too many can mask a good one. but with the weightings always
+getting updated, that should not be the case. and i agree about the waiting 6-12 months to really
+tell."* `logs/.owner-session` held from 23:15; removed at the end.
+
+### Did
+
+- **`OWNER_FOCUS.md`, new top Open item (2026-12-01):** the share-count rebuild
+  (`research/2026-11-19-engine-share-counts.md` section 7) is the owner's priority and **the next
+  06:00 session gives itself to it, whatever the rotation says.** It has been in every Set aside since
+  2026-11-20 for the same reason - it needs a session to itself - so it needed an owner to say so.
+- **The universe waits:** the 2026-10-28 item and `plan/universe-expansion.md` phase 2 now say phase 2
+  onward does not start until the owner says so. This reverses "the pause is lifted" (2026-11-21).
+  Phase-1 plumbing may continue, behind the item above - my reading, flagged as mine in the file.
+- **Not queued:** fewer inputs. The owner's objection rests on the weights being updated; they are not
+  (`allow_auto_apply` false since 2026-08-20; 6 of 8 effective observations). Said so in chat. No
+  session should prune metrics on the strength of that exchange.
+- No code, no page, no methodology change.
+
+### Evidence / research
+
+- None gathered. The figures quoted to the owner were read from `research/experiments/summary.json`
+  (pooled IC -0.002 over 176 months, 95% interval -0.018 to +0.014, detectable 0.031; 27 alternatives,
+  0 better) and from the logs.
+
+### Methodology changed
+
+- None.
+
+### Ship gates
+
+- Gate 1: **4,623 passed, 2 skipped** (parallel, 5 min 1 s), on the tree with both prose edits. Gate 2: dry run OK.
+  Gate 3: `node --check` on all three payload files OK. Gate 4: clean after the commit. Gate 5: not run -
+  the change is prose only (`OWNER_FOCUS.md`, `plan/universe-expansion.md`, this log).
+
+### Set aside
+
+- Today's 13:00 Next: untouched - this session only recorded decisions.
+
+### Next
+
+1. **The 06:00 session on 2026-12-02 is the share-count build** (Wednesday's synthesis gives way; say
+   so in the entry). Read section 7 of the note and decide criterion b in writing first.
+2. **The CLI login ends 2026-12-03 09:01.** The owner was told on 2026-12-01; until he runs
+   `claude.cmd auth login`, every session from 12-03 13:00 fails. If the build is not finished by
+   then it waits on him, not on the rotation.
