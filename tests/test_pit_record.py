@@ -152,13 +152,16 @@ def test_the_record_keeps_no_value_the_filings_cannot_supply():
 
 
 def test_market_fields_divide_the_filed_figures_by_the_given_price():
-    rows = ROWS + [("CommonStockSharesOutstanding", None, "2025-09-30", "2025-11-03", "10-Q", 100.0),
-                   ("StockholdersEquity", None, "2025-09-30", "2025-11-03", "10-Q", 2000.0),
-                   ("LongTermDebtNoncurrent", None, "2025-09-30", "2025-11-03", "10-Q", 300.0),
-                   ("CashAndCashEquivalentsAtCarryingValue", None, "2025-09-30", "2025-11-03", "10-Q", 50.0)]
+    # In millions of shares and dollars since 2026-12-02: a market value under $50M is unknown by
+    # rule (tests/test_share_count_rule.py), and the toy company was worth $2,500.
+    M = 1e6
+    rows = ROWS + [("CommonStockSharesOutstanding", None, "2025-09-30", "2025-11-03", "10-Q", 100.0 * M),
+                   ("StockholdersEquity", None, "2025-09-30", "2025-11-03", "10-Q", 2000.0 * M),
+                   ("LongTermDebtNoncurrent", None, "2025-09-30", "2025-11-03", "10-Q", 300.0 * M),
+                   ("CashAndCashEquivalentsAtCarryingValue", None, "2025-09-30", "2025-11-03", "10-Q", 50.0 * M)]
     rec = pr.record_as_of({"Ticker": "AAA"}, _f(rows), "2025-11-10", price=25.0)
-    assert rec["marketCap"] == 2500.0
-    assert rec["enterpriseValue"] == 2500.0 + 300.0 - 50.0
+    assert rec["marketCap"] == 2500.0 * M
+    assert rec["enterpriseValue"] == (2500.0 + 300.0 - 50.0) * M
     assert rec["bookValue"] == 20.0 and rec["priceToBook"] == pytest.approx(1.25)
     # No returnOnEquity / returnOnAssets since 2026-10-20: compute_metrics stopped reading the
     # source's ratios, so market_fields no longer builds a third construction of them on ENDING
@@ -258,7 +261,7 @@ def test_no_production_module_and_not_backtest_v1_imports_it():
 
 def test_a_split_after_the_date_puts_the_filings_on_the_prices_basis():
     """A split-adjusted price is in today's shares; the filing is in its own day's."""
-    rows = ROWS + [("CommonStockSharesOutstanding", None, "2025-09-30", "2025-11-03", "10-Q", 100.0)]
+    rows = ROWS + [("CommonStockSharesOutstanding", None, "2025-09-30", "2025-11-03", "10-Q", 100.0e6)]
     splits = pd.DataFrame({"ticker": ["AAA", "AAA", "BBB"],
                            "date": pd.to_datetime(["2025-06-01", "2026-03-01", "2026-03-01"]),
                            "ratio": [2.0, 10.0, 4.0]})
@@ -267,7 +270,7 @@ def test_a_split_after_the_date_puts_the_filings_on_the_prices_basis():
     assert pr.split_after(None, "AAA", "2025-01-01") == 1.0
     # adjusted price 2.5 = 25 / 10: the company is worth what it was worth
     rec = pr.record_as_of({"Ticker": "AAA"}, _f(rows), "2025-11-10", price=2.5, split=10.0)
-    assert rec["marketCap"] == pytest.approx(2500.0)
+    assert rec["marketCap"] == pytest.approx(2500.0e6)
 
 
 

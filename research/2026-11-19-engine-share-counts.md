@@ -1,4 +1,4 @@
-# The research engine's share counts: four causes, three candidate rules, none accepted yet
+# The research engine's share counts: four causes, three candidate rules - version 3 built 2026-12-02, two of its four criteria met on the rebuilt months
 
 **Date:** 2026-11-19 (13:00 session). **Scope:** `pit_record.market_fields`, which only backtest v2
 and the research engine read. Nothing here touches the live screener, whose market value comes
@@ -6,9 +6,10 @@ from the data source and is cross-checked against filings every morning (`sec_cr
 **No code changed.** Nothing below is evidence about returns (CLAUDE.md rule 5); it is a
 measurement of a data defect.
 
-**Status: DESIGNED, NOT BUILT.** A build needs the 176 monthly records rebuilt (about 95 minutes
-at the measured 81 months in 44) and all 32 ledger rows rerun, which did not fit after the
-diagnosis. `plan/backtest-v2.md` carries the build order.
+**Status: BUILT 2026-12-02 (section 8), exactly as version 3 states it.** On the rebuilt months it
+meets criteria c and d and fails a (by one name-month the design's measurement could not see) and
+b (436 against 150, as predicted). Nothing was tuned to change either result. Sections 1-7 are the
+record as written on 2026-11-19 and are not edited.
 
 Scripts: `research/measurements/2026-11-19-engine-share-counts.py` (`--trace`, `--sweep`,
 `--evaluate --version 1|2|3`) and `...-readout.py`. The per-name-month tables are written to the
@@ -184,3 +185,128 @@ value in it - earnings yield, FCF yield, price-to-book, the enterprise-value mul
 4. Re-run `--evaluate --version 3` logic against the rebuilt cache: the shipped column should now
    equal the candidate column.
 5. Report how far the ledger moved as a *Backtest observation*, never as evidence.
+
+
+## 8. The build (2026-12-02, owner-run)
+
+Owner, 2026-12-01, asked what would make the tool better at picking stocks: *"the fixing of the
+measuring instrument is what i like for now"*, then *"do as much work as you can tonight"*.
+
+### 8a. Criterion b, decided before the rule was run on a single real filing
+
+Written after the rule was coded and passing its fixtures (`tests/test_share_count_rule.py`), and
+before it was run on real data or a month was rebuilt. Section 7 gives two choices.
+
+**Decision: build version 3 exactly as section 4 states it. Criterion b stays at 150 and is
+recorded as NOT MET.** The rule goes in as a repair of a measured data defect that met three of its
+four pre-written criteria, and every place that describes it says three of four.
+
+Why not wait for the class-level counts that would let it pass: that is a fetch change (the SEC's
+`companyfacts` carries no per-class facts, so Visa's and Berkshire's counts have to come from the
+filings' own XBRL instances), it has no design yet, and until it exists every number the engine
+prints rests on 1,992 name-months with a market value more than 10% wrong. Of the 436 name-months
+that go from a value to "unknown", 368 are Visa, Berkshire and Simon Property, where the value
+lost was wrong by 4x, 2,500x and without bound. Replacing a wrong number with an honest blank is
+the better record; it is still not what criterion b asked for, and b is not rewritten to say so.
+
+What follows from recording it as failed, so that it is not forgotten: **the class-level share
+count for Visa and Berkshire is an open item** (`plan/backtest-v2.md`), and until it is built
+those two companies have no market value, no Size score and no valuation ratios in the engine for
+most of 2012-2026. That is a stated hole, the same kind as the analyst inputs with no free history.
+
+**Nothing in the rule was tuned in the build.** The five numbers (460 days, 1.5x, 3x, 0.10, $50M)
+and the one exception (Berkshire, 1,500 to 1) are pinned by a test to this note.
+
+### 8b. What was built beyond the count, and why it is one change
+
+Section 6 said EPS has the same split-basis error and "the build should move both together", and
+that `sharesBS` / `sharesBS_prior` read the same balance-sheet concept and were not examined.
+The filed-date basis is one fact about a filing, so it is applied in one place: `pit_record.Filed`,
+given the company's splits, puts **every share-count fact** (balance-sheet count, cover-page
+count, the weighted averages) **and every per-share fact** (the two EPS concepts) on the share
+basis of the day being scored by the splits dated after that fact's own filing. So a trailing EPS
+is no longer the sum of a pre-split fiscal year and post-split year-to-dates, and the two
+balance-sheet counts a year apart that the share-issuance signal compares are on one basis. The
+vote, the referee, the staleness bound and the backstop apply to the market value's count only -
+`sharesBS` is still a single filed figure and can still carry a units slip; that was not examined
+here either and is not claimed fixed.
+
+### 8c. The four criteria on the rebuilt months
+
+All 176 months rebuilt on 2026-12-02 from commit `0c59bc8` (68 minutes: 96 months in 32, 81 in 37,
+two-month shards six at a time) and read by
+`research/measurements/2026-12-02-engine-share-counts-built.py --before <the months as they were>`.
+68,160 name-months; **66,657 have a market value, against 65,458 before.**
+
+| | Criterion (committed 2026-11-19, before version 3 was run) | On the rebuilt months |
+|---|---|---|
+| a | None under $100M; none over $4T but Apple, Alphabet, NVIDIA | **NOT MET, by one name-month.** Under $100M: **0** (494 before). Over $4T: 33 - the 32 real ones and **Simon Property, January 2012, at $39.9 trillion** |
+| b | "Had a value, now unknown" at most 150 name-months | **NOT MET - 436**, the number section 4 predicted to the unit: Visa 176, Berkshire 123, Simon 69, Fox's two lines 15 each, Everest 11, Viatris 6, Ares 5, Smurfit Westrock 4, and 3 each for Baker Hughes, Amcor, ICE and Eaton |
+| c | At most 3 jumps over 5x | **met - 2** (Keurig Dr Pepper June 2022; Simon February 2012, the other side of the month above). 97 before |
+| d | Newest month: at least 474 within 10%, at most 5 off by 2x | **met - 475 and 5**, of 491 compared, against the live fetch of 2026-12-01 (the reference moves; it was 476 on 2026-11-19). 453 and 12 before |
+
+**So two of four, not the three section 4 reported, and the difference is one name-month.** It is
+worth being exact about why, because it is a limit of how the rule was measured rather than a
+change in the rule:
+
+- The design's measurement had no price of its own. It took each month's price as *the engine's
+  cached market value / the shipped rule's count*, so where the shipped rule had **no** count it had
+  no price, and so no market value to test against criterion a or the $50M backstop. That is 2,674
+  name-months, and the built rule gives 1,635 of them a value for the first time (Estee Lauder,
+  Ralph Lauren, McCormick, Lennar, Tyson and Hormel in all 176 months; Meta in 153; Universal
+  Health 144; Expedia 94 - companies with more than one share class, whose only untagged count is
+  the weighted average).
+- One of those 1,635 is wrong and stands: in January 2012 the only share fact Simon Property had
+  filed within 460 days was its Q3 2011 weighted average, **293,735,663,000** - a thousand times
+  the 293,504,064 its 10-K gave a month later. One source alone stands (step 3), there was no net
+  income / EPS pair to referee it, and the backstop is a floor. From February 2012 the 10-K's
+  figure is the latest and the value is right.
+- The same real price also *corrected* three name-months the measurement had passed: Lennar,
+  January to March 2012, where a count of 205,054 standing alone is now under the backstop and the
+  referee's 201.8 million replaces it. That is why c counts 2 jumps where section 4 counted 3.
+
+The built rule is otherwise the measured one: over the 66,497 name-months where both have a value
+or both have none, **66,418 agree within 0.1%**; 35 differ by more than 1%, from `Filed` preferring
+the annual report's version of a fiscal-year fact where the measurement took the latest filed, and
+from a different choice among same-day EPS facts for the referee (Baker Hughes, 7%).
+
+Everything else implausible was looked for and not found: nothing under $1.09bn in any month (the
+smallest are First Solar in mid-2012 and AMD in October 2012, both real), and every market value
+over $1 trillion but that one is a company that was worth it.
+
+**What is not done about January 2012, and why.** A ceiling, or "a source standing alone needs a
+second opinion", would remove it. Either is a fourth version written after reading a result, on a
+rule whose instructions were "run the committed criteria on the rebuilt months and not tune
+further" (section 6), and either needs its own criteria written first and another rebuild. One
+name-month in 66,657 does not justify skipping that. It is recorded here and in
+`plan/backtest-v2.md` as known and standing.
+
+### 8d. How far it reaches (not a criterion)
+
+Market value moved by more than 10% in **1,993 name-months across 135 tickers** (section 5 said
+1,992), by more than 2x in 1,106 and by more than 10x in 481; 1,635 gained one and 436 lost one.
+Through it: `size_log_mcap` changed in 4,825 name-months (7.1%), earnings yield in 4,753,
+EV/sales 4,428, FCF yield 3,758, EV/EBITDA 3,652, price-to-book 278 (the banks, where it is
+scored). **And `piotroski_f_score` changed in 649**, with none lost or gained: that is 8b's wider
+change - the share-issuance signal compares two balance-sheet counts a year apart, and where a
+split fell between their filings it had been comparing two share bases.
+
+### 8e. The rerun (a *Backtest observation* - not evidence, CLAUDE.md rule 5)
+
+All 32 ledger rows rerun on the rebuilt months (`scripts/rerun_experiments.py --jobs 4`, 16
+minutes), and the look-ahead control's arm rebuilt first so the control does not set a new
+baseline against an old arm (`--diagnostic-filings-as-of 2026-10-25`, as registered).
+
+| | Before | After |
+|---|---|---|
+| Current weighting, pooled IC over 176 months | -0.0023 | **-0.0021** |
+| 95% interval | -0.0182 to +0.0137 | -0.0179 to +0.0136 |
+| 2012-2019 / 2020-2026 | -0.0031 / -0.0013 | -0.0031 / -0.0011 |
+| Smallest IC the test could detect | 0.0311 | 0.0307 |
+| Alternatives better / worse, of 27 | 0 / 0 | 0 / 0 |
+| Look-ahead control (must be seen) | t 5.74, IC +0.0523 over baseline | t 5.68, +0.0533 |
+
+**The answer did not move.** A market value wrong in 3% of name-months, some by a million times,
+was not what stood between this ranking and a measurable one-month edge, and it was not what made
+the control visible. What the fix buys is that the next number the engine prints is not resting
+on Garmin at $9.6 quadrillion - not a different number today.

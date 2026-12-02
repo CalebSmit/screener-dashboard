@@ -35,7 +35,7 @@ Two things still outrank this file, and neither is negotiable:
   set aside in every log entry since 2026-11-20 because it needs about two and a half hours. **So:
   the next 06:00 session gives itself to it, whatever the rotation says** (the 13:00 slot is too
   short; budget the rebuild and the 32-row rerun before starting, and use the continuation rules if
-  it runs long). In that note's own order: decide criterion b in writing before touching code and do
+  it runs long). *[Done overnight 2026-12-02 - see the paragraph dated that day below.]* In that note's own order: decide criterion b in writing before touching code and do
   not lower it; build in `pit_record.market_fields` with the EPS basis moved together; rebuild the
   months, rerun every ledger row, `report`; and say how far the ledger moved as a *Backtest
   observation*, never as evidence (rule 5). **Done looks like:** the shipped market value equals the
@@ -45,6 +45,17 @@ Two things still outrank this file, and neither is negotiable:
   filed dates) - the instrument is the owner's priority until he says otherwise. What stays
   unmeasurable for free (the analyst-estimate inputs, 9.0 points; survivorship) is stated, not
   bought.
+  **2026-12-02, owner-run overnight ("do as much work as you can tonight"): the share counts are
+  BUILT, the months rebuilt and every experiment rerun.** No market value under $100 million is
+  left (494 company-months before), the NVIDIA-style collapse between a split and the next filing
+  is gone, and 1,635 company-months have a market value for the first time. **The engine's answer did not move** (a *Backtest observation*, never evidence - rule 5): the current weighting's pooled IC is -0.0021 over 176 months against -0.0023 before, 0 of 27 alternatives better or worse as before, and the look-ahead control is still seen (t 5.68, was 5.74; its arm was rebuilt the same night). Two of the
+  rule's four pre-written criteria are met and two are not, and neither was adjusted: Visa and
+  Berkshire now have **no** market value in the test (their old ones were wrong by 4x and 2,500x;
+  getting right ones needs a new download from the filings), and one month of one company (Simon
+  Property, January 2012) still reads absurdly high. Both are written down as open in
+  `plan/backtest-v2.md`. **What is next on the instrument, in order:** (1) the class-level share
+  count for Visa and Berkshire - criteria first; (2) the plan's "Next": the 34.1 free points, then
+  the fundamentals half from EDGAR's filed dates. The 06:00 sessions carry on from there.
   **Also decided in the same message, recorded so no session guesses:**
   **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
   fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not
@@ -127,8 +138,8 @@ in four steps (`plan/universe-expansion.md`).
   weak in growth-led years. Expect the paper bot to match or lag RSP, not beat it, and always show
   its record next to RSP. Nothing in the bot was changed (its rules forbid tuning to a backtest).
   **Since:** 32 pre-registered experiments; none beats the current weighting. The queue is
-  `plan/research-engine.md`; the open data defect (wrong share counts in ~3% of name-months) is
-  `plan/backtest-v2.md`.
+  `plan/research-engine.md`; the wrong share counts in ~3% of name-months were fixed 2026-12-02
+  (`plan/backtest-v2.md`).
   History to 2026-11-19: `log-archive/OWNER_FOCUS-item-histories-2026-11-19.md`.
 
 - **2026-10-14 - More sessions, faster development.** Owner: *"i want you to be doing more,

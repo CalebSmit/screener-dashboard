@@ -102,6 +102,24 @@ C = {
                        "WeightedAverageNumberOfSharesOutstandingBasic"),
 }
 
+# --------------------------------------------------------------------------- share counts
+# The rule for how many shares a company had (2026-12-02; research/2026-11-19-engine-share-
+# counts.md, "version 3"; every number below was fixed in that note before this was built and
+# none was tuned here). No single share concept in the filings is reliable: the balance-sheet
+# count, the cover-page count and the weighted average are each filed in thousands or millions
+# by somebody for years, and a tag a filer stopped using stays "the latest" for ever.
+STALE_DAYS = 460            # a count dated longer ago than this is a tag the filer stopped using
+AGREE = 1.5                 # two sources within this factor of each other agree
+REFEREE = 3.0               # a source within this factor of net income / EPS is on the right scale
+MIN_REFEREE_EPS = 0.10      # below this, EPS's rounding to the cent moves the referee too far
+MIN_MARKET_VALUE = 50e6     # under this a market value is unknown, never a small company
+# A declared exception, not a rule: Berkshire Hathaway files its count and its EPS in Class A
+# equivalents and the line scored is Class B; one Class A share converts into 1,500 Class B.
+EQUIVALENT_UNITS = {"BRK-B": 1500.0}
+# The weighted average used as the third source: basic first, diluted where basic is absent.
+WAVG_FOR_COUNT = ("WeightedAverageNumberOfSharesOutstandingBasic",
+                  "WeightedAverageNumberOfDilutedSharesOutstanding")
+
 BENEISH = ("net_receivables", "revenue", "cogs", "current_assets", "ppe", "total_assets",
            "depreciation", "sga", "lt_debt", "current_liab")
 
@@ -151,12 +169,33 @@ FIELD_CLASSES = {
 }
 
 
+# Facts that count shares, and facts that are per share. A filing is on the share basis of the
+# day it was FILED: it gives retroactive effect to every split up to then (SEC Staff Accounting
+# Bulletin Topic 4.C) and knows nothing of one after. So when ``Filed`` is given the splits,
+# each of these is put on the basis of ``as_of`` by the splits dated after its own filing - not,
+# as before 2026-12-02, treated as if every fact were on the basis of ``as_of`` already. That
+# read NVIDIA at $304bn in June 2024 between $2,697bn and $2,928bn: its count was filed in May,
+# the 10-for-1 split was 7 June, and the next 10-Q arrived in late August (194 name-months, 77
+# tickers, at exact split ratios). A trailing EPS built from a pre-split fiscal year and
+# post-split year-to-dates had the same fault inside one number.
+SHARE_COUNT_CONCEPTS = frozenset(C["shares_out"] + C["cover_shares"] + C["diluted_shares"])
+PER_SHARE_CONCEPTS = frozenset(C["eps"])
+
+
 class Filed:
     """One company's facts as they stood on ``as_of``: of each (concept, start, end), the version
-    filed last on or before that day. Nothing filed later is visible."""
+    filed last on or before that day. Nothing filed later is visible.
 
-    def __init__(self, facts: pd.DataFrame, ticker: str, as_of):
+    ``splits`` (the company's split dates and ratios) puts share counts and per-share figures on
+    the share basis of ``as_of``; without it they are left as filed."""
+
+    def __init__(self, facts: pd.DataFrame, ticker: str, as_of, splits: pd.DataFrame | None = None):
         self.as_of = pd.Timestamp(as_of)
+        self._splits: list = []
+        if splits is not None and len(splits):
+            s = splits[splits["ticker"] == ticker] if "ticker" in splits.columns else splits
+            self._splits = sorted((d, float(r)) for d, r in zip(pd.to_datetime(s["date"]), s["ratio"])
+                                  if d <= self.as_of)
         f = facts[(facts["ticker"] == ticker)]
         f = f[f["form"].isin(FORMS) & (pd.to_datetime(f["filed"]) <= self.as_of)].copy()
         for c in ("start", "end", "filed"):
@@ -179,8 +218,57 @@ class Filed:
         f["_amendment"] = f["form"].str.endswith("/A").astype(int)
         f = f.sort_values(["_annual_report", "filed", "_amendment"], kind="mergesort")
         f = f.drop_duplicates(["concept", "start", "end"], keep="last").sort_values("filed", kind="mergesort")
+        f["raw"] = f["val"]                       # as filed, before any share-basis conversion
+        if self._splits:
+            cnt, per = f["concept"].isin(SHARE_COUNT_CONCEPTS), f["concept"].isin(PER_SHARE_CONCEPTS)
+            if cnt.any() or per.any():
+                k = f.loc[cnt | per, "filed"].map(self.since)
+                f.loc[cnt, "val"] = f.loc[cnt, "val"] * k[cnt]
+                f.loc[per, "val"] = f.loc[per, "val"] / k[per]
         self._by = {c: g for c, g in f.groupby("concept")}
         self._fam: dict = {}
+
+    def since(self, day) -> float:
+        """How many of ``as_of``'s shares one share became between ``day`` and ``as_of``: the
+        product of the split ratios dated after ``day`` (and on or before ``as_of``)."""
+        k = 1.0
+        for d, r in self._splits:
+            if d > day:
+                k *= r
+        return k
+
+    def latest_dated(self, concepts, instant: bool):
+        """(value, period end, filed) of the latest-dated fact of the first of ``concepts`` that
+        has one - an instant, or a duration. The value is on ``as_of``'s share basis."""
+        for c in concepts:
+            g = self._by.get(c)
+            if g is None:
+                continue
+            g = g[g["start"].isna()] if instant else g[g["start"].notna()]
+            if g.empty:
+                continue
+            r = g.sort_values(["end", "filed"], kind="mergesort").iloc[-1]
+            return float(r["val"]), r["end"], r["filed"]
+        return None
+
+    def referee_count(self):
+        """Net income / diluted EPS for the latest period reporting both, or None. A share count
+        that carries no share-unit scaling at all, so it can tell a count filed in thousands from
+        one filed in units - and nothing finer: preferred dividends and rounding move it by
+        percents, which is why it referees and is a count only as a last resort."""
+        e = [self._by[c] for c in C["eps"] if c in self._by]
+        n = self._by.get("NetIncomeLoss")
+        if not e or n is None:
+            return None
+        e = pd.concat(e)
+        e = e[e["start"].notna() & (e["raw"].abs() >= MIN_REFEREE_EPS)]
+        m = e.merge(n[n["start"].notna()], on=["start", "end"], suffixes=("_e", "_n"))
+        m = m[(self.as_of - m["end"]).dt.days <= STALE_DAYS]
+        if m.empty:
+            return None
+        r = m.sort_values(["end", "filed_e"], kind="mergesort").iloc[-1]
+        v = r["val_n"] / r["val_e"]
+        return float(v) if np.isfinite(v) and v > 0 else None
 
     # ---------------------------------------------------------------- one concept
     def _rows(self, concept: str) -> pd.DataFrame | None:
@@ -493,18 +581,81 @@ def split_after(splits: pd.DataFrame | None, ticker: str, as_of) -> float:
     return float(np.prod(s["ratio"])) if not s.empty else 1.0
 
 
+def share_count(F: Filed, ticker: str, value_of=None):
+    """(share count on ``F.as_of``'s basis, how it was chosen) - NaN where the filings cannot say.
+
+    1. Three sources, each the latest visible on the day: the balance-sheet count, the
+       cover-page count, and the weighted-average count of the latest period.
+    2. A source dated more than ``STALE_DAYS`` before the day is not used.
+    3. A vote. In the order later-dated instant, other instant, weighted average, the first
+       that agrees within ``AGREE`` with another source is taken. One source alone stands.
+       Several and no two agreeing: nothing.
+    4. Only where the vote gives nothing, or gives a market value under ``MIN_MARKET_VALUE``,
+       does the referee (net income / EPS) decide: the first source within ``REFEREE`` of it
+       that clears the floor; none, and the referee itself if it clears; else unknown.
+    5. A market value under the floor is unknown, never a small company.
+
+    ``value_of(count)`` is the market value that count implies, for steps 4 and 5; None skips
+    both tests. Why a vote and a referee and not either alone: a vote of two cannot say which of
+    them slipped (ConocoPhillips' weighted average is in thousands for 97 months), and the
+    referee is itself the wrong figure for Halliburton for 43 - each fails where the other holds.
+    """
+    def fresh(x):
+        return x is not None and (F.as_of - x[1]).days <= STALE_DAYS
+
+    bs, cv = F.latest_dated(C["shares_out"], True), F.latest_dated(C["cover_shares"], True)
+    wa = F.latest_dated(WAVG_FOR_COUNT, False)
+    # a stable sort, newest first: on a tie of dates the balance sheet keeps its place ahead
+    inst = sorted([x for x in (bs, cv) if fresh(x)], key=lambda x: x[1], reverse=True)
+    vals = [x[0] for x in inst + ([wa] if fresh(wa) else []) if x[0] > 0]
+    unit = EQUIVALENT_UNITS.get(ticker, 1.0)
+
+    def clears(v):
+        if value_of is None:
+            return True
+        mv = value_of(v * unit)
+        return not np.isfinite(mv) or mv >= MIN_MARKET_VALUE
+
+    count, how = np.nan, "none"
+    if len(vals) == 1:
+        count, how = vals[0], "alone"
+    elif len(vals) > 1:
+        how = "disagree"
+        for i, v in enumerate(vals):
+            if any(j != i and 1 / AGREE <= v / w <= AGREE for j, w in enumerate(vals)):
+                count, how = v, "vote"
+                break
+    if not np.isfinite(count) or not clears(count):
+        how = "under-floor" if np.isfinite(count) else how
+        count = np.nan
+        ref = F.referee_count()
+        if ref is not None:
+            for v in vals:
+                if 1 / REFEREE <= v / ref <= REFEREE and clears(v):
+                    count, how = v, "referee-chose"
+                    break
+            else:
+                if clears(ref):
+                    count, how = ref, "referee"
+    count = count * unit
+    if np.isfinite(count) and not clears(count / unit):
+        count, how = np.nan, "under-floor"
+    return count, how
+
+
 def market_fields(stmt: dict, facts: pd.DataFrame, ticker: str, as_of, price: float,
                   filed: Filed | None = None, split: float = 1.0) -> dict:
     """The ``FIELD_CLASSES['market']`` fields at ``price``, from the same filings.
 
-    ``split`` (``split_after``) converts the filings' share counts and EPS to the basis of a
-    split-adjusted ``price``; 1.0 when the price is the day's own."""
+    ``split`` (``split_after``) converts share counts and EPS from the basis of ``as_of`` to
+    the basis of a split-adjusted ``price``; 1.0 when the price is the day's own. Getting each
+    fact from the basis of its own filing to the basis of ``as_of`` is ``Filed``'s job (it needs
+    the splits), and choosing the count is ``share_count``'s."""
     F = filed or Filed(facts, ticker, as_of)
     out = {k: np.nan for k in FIELD_CLASSES["market"]}
     if not stmt or not (price and np.isfinite(price) and price > 0):
         return out
-    got = [x for x in (F.latest_instant("shares_out"), F.latest_instant("cover_shares")) if x]
-    shares = max(got, key=lambda x: x[1])[0] if got else stmt.get("sharesBS", np.nan)
+    shares, _how = share_count(F, ticker, lambda c: price * c * split)
     shares = shares * split
     debt, cash = stmt.get("totalDebt_bs", np.nan), stmt.get("cash_sti_bs", np.nan)
     if not np.isfinite(cash):
@@ -538,12 +689,16 @@ def market_fields(stmt: dict, facts: pd.DataFrame, ticker: str, as_of, price: fl
     return out
 
 
-def record_as_of(base: dict, facts: pd.DataFrame, as_of, price: float, split: float = 1.0) -> dict:
+def record_as_of(base: dict, facts: pd.DataFrame, as_of, price: float, split: float = 1.0,
+                 splits: pd.DataFrame | None = None) -> dict:
     """``base`` (a raw record: static, price-history and estimate fields) with every statement
     and market field replaced by what the filings said on ``as_of``. A field the filings cannot
-    supply becomes NaN - never the base record's (today's) value."""
+    supply becomes NaN - never the base record's (today's) value.
+
+    ``splits`` is the company's split history (``Filed``); ``split`` the factor from ``as_of``'s
+    share basis to the price's (``split_after``)."""
     t = base["Ticker"]
-    F = Filed(facts, t, as_of)
+    F = Filed(facts, t, as_of, splits=splits)
     stmt = statement_fields(facts, t, as_of, filed=F)
     rec = dict(base)
     for k in FIELD_CLASSES["statement"] + FIELD_CLASSES["market"]:

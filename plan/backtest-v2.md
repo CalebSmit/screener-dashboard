@@ -366,7 +366,44 @@ Two consequences for how to approach it:
   alone. When v2 lands, those are the first things to test. Keeping that list
   current is part of this project.
 
-### An open data defect: wrong market caps for sixteen tickers (found 2026-11-19, not fixed)
+### A data defect: wrong market caps in 3% of name-months (found 2026-11-19, FIXED 2026-12-02 - two residues stated)
+
+**BUILT 2026-12-02 (owner-run), version 3 exactly as the note states it;
+`research/2026-11-19-engine-share-counts.md` section 8 is the record.** `pit_record.share_count`
+chooses the count (three sources, a 460-day staleness bound, a vote, net income / EPS as referee,
+a $50M backstop); `pit_record.Filed`, given the splits, puts every share-count and per-share fact
+on the day's share basis by the splits dated after its own **filing**, which also repairs the
+trailing EPS and the two balance-sheet counts the share-issuance signal compares
+(`piotroski_f_score` moved in 649 name-months). All 176 months rebuilt, every ledger row rerun.
+
+On the rebuilt months: **no market value under $100M (494 before); jumps of more than 5x in the
+count 2 (97 before); the newest month within 10% of the live count for 475 of 491 (453 of 478
+before).** Market value moved by more than 10% in 1,993 name-months, 481 of them by more than 10x;
+1,635 gained one. **The engine's answer did not move** (a *Backtest observation*, never evidence - rule 5): the current weighting's pooled IC is -0.0021 over 176 months against -0.0023 before, 0 of 27 alternatives better or worse as before, and the look-ahead control is still seen (t 5.68, was 5.74; its arm was rebuilt the same night).
+
+**Two of the four pre-written criteria are met and two are not, and neither was adjusted:**
+
+- **b: 436 name-months go from a value to "unknown" against a bar of 150** - Visa 176, Berkshire
+  123, Simon Property 69 and ten others. For those three the value lost was wrong. **Open: the
+  class-level share count for Visa and Berkshire** - the SEC's `companyfacts` carries no per-class
+  facts, so it has to come from the filings' own XBRL instances, a fetch change with no design
+  yet. Until then they have no market value, Size score or valuation ratio in the engine. Write
+  its criteria before building it.
+- **a: one name-month over $4 trillion that is not real** - Simon Property, January 2012, $39.9T:
+  its only share fact that month was a weighted average filed a thousand times too large, a
+  source standing alone has no second opinion where there is no net income / EPS pair, and the
+  backstop is a floor. The design's measurement could not see it (it had no price where the old
+  rule had no count). **Standing, on purpose:** a ceiling is a fourth version written after a
+  result, and needs its own criteria and another rebuild. One name-month in 66,657.
+
+**What binds:** the rule's five numbers and its one exception are pinned to the note by
+`tests/test_share_count_rule.py` - change the note, with a reason, before changing one;
+`backtest_v2.record_at` must hand `record_as_of` the company's own splits, or every fact is read
+as filed and the split fault returns silently (the same module tests it); and a rebuild is
+`backtest_v2.py --shard k/K` in **small** shards (two months each, six at a time: 176 months in 68
+minutes), because a controller that is stopped then loses minutes, not the run.
+
+*The record as it stood before the build:*
 
 Found while checking why `universe.min_market_cap` never fired
 (`research/measurements/2026-11-19-market-cap-floor-never-fires.py`, part 4). The point-in-time
