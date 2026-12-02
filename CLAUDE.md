@@ -832,14 +832,18 @@ before quoting any number here, and remember nothing either produces decides any
   regime** - reading the current run's regime is a third look-ahead vector, inside the weights
   rather than the metrics.
 
-*An open data defect, designed and not built (2026-11-19):* **about 3% of the engine's
-name-months carry a wrong market value** (1,992 off by more than 10%, 473 by more than 10x), from
-stale share tags, units slips in both directions and a split basis taken from the month-end
-instead of the filing date. `research/2026-11-19-engine-share-counts.md` has the causes, three
-candidate rules and the pre-written criteria; `plan/backtest-v2.md` the build order. It needs a
-rebuild and a full rerun - **about two and a half hours, so give it a 06:00 session to itself** -
-and its fourth criterion failed as written and **is not to be lowered to pass**. Do not guard
-with the weighted-average share count alone: it is the slipped figure for 56 tickers.
+*The engine's share counts - BUILT 2026-12-02 (owner-run; it was 3% of name-months with a wrong
+market value, 473 of them by more than 10x):* `pit_record.share_count` chooses among three filed
+counts with net income / EPS as referee, and `pit_record.Filed` puts each count and EPS on the
+share basis of its own **filing** date. `research/2026-11-19-engine-share-counts.md` section 8.
+**Two of its four pre-written criteria are met and two are not, and neither was adjusted** - say
+"two of four" wherever it is described. What binds: the rule's numbers are pinned to the note
+(`tests/test_share_count_rule.py`) and **are not tuned**; **Visa and Berkshire have no market
+value in the engine** until a class-level count is fetched from the filings (open, criteria
+first); Simon Property's January 2012 reads $39.9T and stands (a ceiling would be a fourth version
+written after a result); and **do not guard with the weighted-average share count alone** - it is
+the slipped figure for 56 tickers. A rebuild runs in two-month shards (`plan/backtest-v2.md`):
+176 months in 68 minutes, and a stopped run loses minutes.
 
 *Next:* the **34.1 free points** first (`lookahead.weight_buckets(cfg)` for the live figure). Then
 size the 49.0pp fundamentals half via SEC EDGAR's XBRL `companyconcept` endpoint, which is free

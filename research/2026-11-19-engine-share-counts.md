@@ -290,3 +290,23 @@ EV/sales 4,428, FCF yield 3,758, EV/EBITDA 3,652, price-to-book 278 (the banks, 
 scored). **And `piotroski_f_score` changed in 649**, with none lost or gained: that is 8b's wider
 change - the share-issuance signal compares two balance-sheet counts a year apart, and where a
 split fell between their filings it had been comparing two share bases.
+
+### 8e. The rerun (a *Backtest observation* - not evidence, CLAUDE.md rule 5)
+
+All 32 ledger rows rerun on the rebuilt months (`scripts/rerun_experiments.py --jobs 4`, 16
+minutes), and the look-ahead control's arm rebuilt first so the control does not set a new
+baseline against an old arm (`--diagnostic-filings-as-of 2026-10-25`, as registered).
+
+| | Before | After |
+|---|---|---|
+| Current weighting, pooled IC over 176 months | -0.0023 | **-0.0021** |
+| 95% interval | -0.0182 to +0.0137 | -0.0179 to +0.0136 |
+| 2012-2019 / 2020-2026 | -0.0031 / -0.0013 | -0.0031 / -0.0011 |
+| Smallest IC the test could detect | 0.0311 | 0.0307 |
+| Alternatives better / worse, of 27 | 0 / 0 | 0 / 0 |
+| Look-ahead control (must be seen) | t 5.74, IC +0.0523 over baseline | t 5.68, +0.0533 |
+
+**The answer did not move.** A market value wrong in 3% of name-months, some by a million times,
+was not what stood between this ranking and a measurable one-month edge, and it was not what made
+the control visible. What the fix buys is that the next number the engine prints is not resting
+on Garmin at $9.6 quadrillion - not a different number today.
