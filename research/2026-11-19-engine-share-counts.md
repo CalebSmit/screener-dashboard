@@ -310,3 +310,88 @@ baseline against an old arm (`--diagnostic-filings-as-of 2026-10-25`, as registe
 was not what stood between this ranking and a measurable one-month edge, and it was not what made
 the control visible. What the fix buys is that the next number the engine prints is not resting
 on Garmin at $9.6 quadrillion - not a different number today.
+
+## 9. Visa and Berkshire: the class-level count, criteria before the build (2026-12-02, 06:00)
+
+The owner's item (`OWNER_FOCUS.md`, 2026-12-01) puts this next on the instrument, "criteria
+first". This section is the criteria and the design they bind, written **before any code**. It
+was written on a morning when the build could not have been run anyway: Windows Smart App Control
+had switched to enforcing overnight and blocked pyarrow's parquet library (`NIGHTLY_LOG.md`, this
+date), so nothing that reads the engine's cache could run.
+
+### 9a. Whether the source exists - measured, not assumed
+
+Three read-only probes against the EDGAR archive, each reading a filing's own XBRL instance
+(`research/measurements/2026-12-02-class-share-counts-probe.py`, `-visa-conversion-probe.py`,
+`-class-eps-probe.py`):
+
+- **Every XBRL-era 10-K/10-Q of both companies carries a per-class cover count**
+  (`dei:EntityCommonStockSharesOutstanding` on `StatementClassOfStockAxis`). Visa files A, B and C
+  (B split into B1/B2/B3 by 2026); Berkshire files A and B. 2009-2026; the 1999-2008 filings
+  have no instance, which the engine (from 2012) does not need.
+- **Visa's instances carry no conversion-rate fact.** Its B and C classes (and since 2016 its
+  preferred series) convert into A at rates that move with the litigation escrow, so A + B + C on
+  the cover cannot be put on the listed line's basis from the instance alone.
+- **Visa does file its own as-converted count, per class:** class A's diluted weighted average
+  (`WeightedAverageNumberOfDilutedSharesOutstanding` on `CommonClassAMember`) assumes every B, C
+  and preferred share converted. Checked by its arithmetic: FY2026 class A diluted EPS 12.32 x
+  1,907M = $23.49bn against total net income $23.504bn; FY2019 5.32 x 2,272M = $12.09bn against
+  $12.080bn. The cover's class A count alone is 7.5% short of that in 2026 and about 25% short in
+  2013 (506.6M against 656M).
+- **Berkshire's cover counts convert at a fixed 1,500 to 1** (since the January 2010 class B
+  split, before the engine's first month).
+
+### 9b. What the count must equal: the live fetch's own definition
+
+The engine's market value is compared with the live screener's (criterion d), so it must mean
+the same thing. On the 2026-12-01 run, market value / price for the two lines is:
+
+- **BRK-B: 2,124.5M**, which is cover B 1,403,805,594 + cover A 480,476 x 1,500 =
+  2,124,519,594 - equal to the share.
+- **V: 1,865.8M**, between the cover's class A (1,724.5M) and the FY2026 as-converted average
+  (1,907M): the live figure is all classes as-converted at a point in time.
+
+So the definition is **every class, converted into the listed line**, which is also how index
+providers state a multi-class company's total market value before float adjustment.
+
+### 9c. The design these criteria bind
+
+- **Berkshire:** at each filing, cover A x 1,500 + cover B, dated by the cover's own date, on the
+  filing's share basis like every other count (section 8b). Point-in-time and exact.
+- **Visa:** the class A diluted weighted average of the newest period filed - the company's own
+  as-converted count. It lags a point count by half a period and includes dilution, about +2% on
+  the 2026 figures; that is the price of not inventing conversion rates.
+- **Where it goes:** a side file of these facts, fetched from the instances by a script under
+  `research/measurements/` and joined in `backtest_v2._load_facts` the way the predecessor side
+  file is (2026-10-24) - absent is "no class-level facts", never an error, and
+  `v2_experiments.DATA_SOURCES` records it. It carries its own concept name, read by
+  `pit_record.share_count` as a listed-line count, so it is **not** multiplied by
+  `EQUIVALENT_UNITS` (Berkshire's 1,500 is already applied in it). Scope: **V and BRK-B only**,
+  by name - the other multi-class companies in the index (Alphabet, Fox, News Corp, Brown-Forman)
+  list each class separately and are a different question, not opened here.
+- A data fix, so every ledger row reruns and the change is reported as a *Backtest observation*
+  only (rule 5).
+
+### 9d. The criteria - fixed now, not to be adjusted after the build
+
+On the rebuilt 176 months:
+
+| | Criterion | Bar |
+|---|---|---|
+| e | **Coverage** | V and BRK-B each have a market value in **at least 170 of 176** months |
+| f | **Section 4's criterion b, re-measured** | "had a value, now unknown" across the whole engine **at most 150** name-months (436 today; recovering all 299 Visa and Berkshire months predicts 137) |
+| g | **The newest filing against the live count** | BRK-B within **1%** of 2,124.5M; V within **5%** of 1,865.8M (the 2% averaging lag plus a year of buybacks) |
+| h | **Continuity** | no month-to-month change in either count over **1.25x**, except Visa's 4-for-1 split of March 2015, which must read **4.0x within 2%** - or 1.0x if the month straddles it on the same basis |
+| i | **Range** | Visa between **$50bn and $1.5T**, Berkshire between **$150bn and $1.5T**, in every month that has a value (Visa was about $70bn in January 2012, Berkshire about $195bn) |
+| j | **Blast radius** | **no other ticker's** market value, `size_log_mcap` or valuation ratio changes in any month - exact equality, not a tolerance |
+| k | **Traceability** | for three filings of each company, a test fixture holds the filed facts verbatim and reproduces the count the record uses |
+
+**What a miss means.** If e, g, h or i fails, the side file does not ship: the companies stay
+"unknown" (the honest blank section 8a chose) and the miss is written up here. j failing means
+a bug, fixed and re-measured. f is reported as met or not met exactly as written; it is not
+re-argued for the two companies' sake.
+
+**Second reader wanted on 9c before the build**, in particular on Visa: whether the company's
+as-converted *diluted average* is closer to what the engine should mean than an as-converted
+point count built from the conversion rates printed in the 10-Q text (not in the XBRL). My
+reason for the average: it is a filed fact with a date, which a rate read out of prose is not.

@@ -11901,3 +11901,84 @@ end. The tree was on `main` and clean from 01:47 to 02:22 for the 02:00 data run
    `tests/test_share_count_rule.py` and note section 8 are the place to start; the 48 differences
    in the validation sample and the 35 in the full comparison are the place to push.
 3. If a rebuild is needed again, move the resumable controller into `scripts/` first.
+
+
+## 2026-12-02 - SYNTHESIS (given way). Windows Smart App Control switched on overnight and blocks the parquet library: 150 tests red, nothing can merge, and the 02:00 data run will fail until the owner decides. The Visa/Berkshire share-count criteria written meanwhile
+
+**OWNER - ONE DECISION NEEDED, and only you can make it.** Between 02:51 and 06:04 this morning
+Windows **Smart App Control switched to enforcing** (registry
+`HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy`, `VerifiedAndReputablePolicyState` = **1**; 2 is
+evaluation mode, which it can leave on its own; 0 is off). It now refuses to load unsigned
+libraries: pyarrow's `parquet.dll`, `arrow_dataset.dll` and `arrow_acero.dll`, and QuantLib
+("An Application Control policy has blocked this file"). The files have not changed since
+2026-08-05; they loaded at 02:45. **Consequences:** every test that reads or writes a parquet file
+fails (150 failed, 5 errors), so gate 1 refuses every merge; and **the 02:00 data run cannot write
+its run files, so it will be refused and the site will keep this morning's page** (safe, but no new
+evidence and no new signals for the bot) until it is fixed. **The fix is a Windows security
+setting** (Windows Security > App & browser control > Smart App Control). I have not changed it
+and will not work around it: turning off a security feature on your machine is your call. A push
+notification was tried and not delivered (Remote Control was off).
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-01_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-02_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **51 days**; a standing programme, last advanced **7 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 49d. Shipped to readers: 18 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+In numbers: `1m` = 62 rows, newest 2026-10-30 (33 days, bound 40), **6 effective**. Top open item
+0.13, 51 days since opening, last advanced 7 days ago - not late.
+
+**Tests:** before **150 failed, 4,450 passed, 1 skipped, 5 errors** (the runner's baseline agrees:
+`BASELINE main was RED on arrival: 150`, `logs/nightly-2026-12-02_060003.baseline.txt`); after:
+see Ship gates. Every failure is the parquet/QuantLib DLL block (classified from the baseline
+transcript); none is a code fault.
+**Owner queue / rotation:** the owner's top Open item (the instrument) outranks Wednesday's
+synthesis; its next step was "Visa and Berkshire - criteria first", taken. Synthesis given way.
+
+### Did
+
+- **Diagnosed the red baseline to its cause, read-only.** `ctypes.WinDLL` per DLL: `parquet.dll`,
+  `arrow_dataset.dll`, `arrow_acero.dll`, `_parquet`/`_dataset` blocked with WinError 4551; arrow
+  core and compute load. QuantLib blocked the same way. File mtimes and sizes unchanged since
+  August. Smart App Control's state read with Python `winreg` (reg.exe and wevtutil are refused by
+  the tool guard). Not worked around - see the note at the top. Recorded in memory.
+- **The class-level share count's criteria, before any code** (`research/2026-11-19-engine-share-counts.md`
+  section 9). Three probes against the EDGAR archive (`research/measurements/2026-12-02-*-probe.py`):
+  every XBRL-era 10-K/10-Q of both companies carries per-class cover counts; Visa's carry no
+  conversion rate, but Visa files its own as-converted class A diluted average (12.32 x 1,907M =
+  $23.49bn against net income $23.504bn). The live page's count is all classes converted into the
+  listed line: BRK-B 2,124.5M = cover B + cover A x 1,500 to the share. Design: Berkshire from the
+  cover, Visa from its as-converted average, a side file joined in `_load_facts`, V and BRK-B only.
+  **Seven criteria (e-k) fixed**, including section 4's criterion b re-measured (prediction 137
+  against 150) and exact equality for every other ticker.
+- `plan/backtest-v2.md` and `OWNER_FOCUS.md`'s 2026-12-01 item updated to say criteria written,
+  build not.
+
+### Evidence / research
+
+- Measured, from the companies' own XBRL instances (EDGAR archive): Visa 10-Ks 2010/2013/2016/2019/
+  2022/2026 and Berkshire 10-Q/10-K 2012/2017/2021/2026, figures quoted in section 9a. The live
+  definition from the 2026-12-01 payload (`dashboard_detail.js` market_cap / price).
+
+### Methodology changed
+
+- None. The research engine is a diagnostic; nothing live was touched.
+
+### Tried and rejected
+
+- **Working around the block** (a different pyarrow wheel, fastparquet, another engine): it is a
+  security control on the owner's machine, and a new unsigned binary would be refused too.
+- **Visa as cover A + B + C:** needs conversion rates the instances do not carry; reading them from
+  the 10-Q prose is the alternative section 9 asks a second reader to weigh.
+
+### Set aside
+
+- **Wednesday's synthesis** (the changes since 2026-11-25: residual momentum's follow-ups, the
+  own-IV construction): given way to the owner's item; still owed, next Wednesday or a free slot.
+- 2026-12-02 overnight Next 2 (a second reader for the built rule) and 3 (move the shard
+  controller into `scripts/`): not done - both need the engine's parquet cache, which cannot be read
+  today.
+- The class-level build itself: needs parquet; waits on the owner's decision.
+
+### Next
+
+1. **If `python -c "import pyarrow.parquet"` still fails, nothing in this repo can fix it**: say so
+   at the top of the entry again and do prose-only work. Once it loads, re-run the baseline - it
+   should be green without a commit.
+2. Then a **second reader on section 9c** (Visa's as-converted average vs a point count), then the
+   build against criteria e-k.

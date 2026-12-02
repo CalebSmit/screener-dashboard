@@ -388,7 +388,11 @@ before).** Market value moved by more than 10% in 1,993 name-months, 481 of them
   class-level share count for Visa and Berkshire** - the SEC's `companyfacts` carries no per-class
   facts, so it has to come from the filings' own XBRL instances, a fetch change with no design
   yet. Until then they have no market value, Size score or valuation ratio in the engine. Write
-  its criteria before building it.
+  its criteria before building it. **Criteria written 2026-12-02 (06:00), not yet built:**
+  `research/2026-11-19-engine-share-counts.md` section 9 - the per-class facts are measured to
+  exist in every XBRL-era instance; Berkshire = cover A x 1,500 + B, Visa = its own class A
+  as-converted diluted average; a side file joined in `_load_facts`; criteria e-k, fixed. A
+  second reader on 9c, then the build.
 - **a: one name-month over $4 trillion that is not real** - Simon Property, January 2012, $39.9T:
   its only share fact that month was a weighted average filed a thousand times too large, a
   source standing alone has no second opinion where there is no net income / EPS pair, and the
