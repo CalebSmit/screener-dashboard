@@ -56,6 +56,12 @@ Two things still outrank this file, and neither is negotiable:
   `plan/backtest-v2.md`. **What is next on the instrument, in order:** (1) the class-level share
   count for Visa and Berkshire - criteria first; (2) the plan's "Next": the 34.1 free points, then
   the fundamentals half from EDGAR's filed dates. The 06:00 sessions carry on from there.
+  **2026-12-02 (06:00): step (1)'s criteria are written, the build is not.** The companies' own
+  filings carry the per-class counts in every year the test covers (checked against the filings,
+  not assumed); Berkshire's converts exactly to the figure the live page uses, and Visa's own
+  "as-converted" count is filed too. Seven pass/fail criteria are fixed in
+  `research/2026-11-19-engine-share-counts.md` section 9 before any code. The build waits on one
+  thing outside the routine - see the Smart App Control note in `NIGHTLY_LOG.md` for this date.
   **Also decided in the same message, recorded so no session guesses:**
   **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
   fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not
