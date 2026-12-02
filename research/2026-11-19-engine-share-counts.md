@@ -184,3 +184,48 @@ value in it - earnings yield, FCF yield, price-to-book, the enterprise-value mul
 4. Re-run `--evaluate --version 3` logic against the rebuilt cache: the shipped column should now
    equal the candidate column.
 5. Report how far the ledger moved as a *Backtest observation*, never as evidence.
+
+
+## 8. The build (2026-12-02, owner-run)
+
+Owner, 2026-12-01, asked what would make the tool better at picking stocks: *"the fixing of the
+measuring instrument is what i like for now"*, then *"do as much work as you can tonight"*.
+
+### 8a. Criterion b, decided before the rule was run on a single real filing
+
+Written after the rule was coded and passing its fixtures (`tests/test_share_count_rule.py`), and
+before it was run on real data or a month was rebuilt. Section 7 gives two choices.
+
+**Decision: build version 3 exactly as section 4 states it. Criterion b stays at 150 and is
+recorded as NOT MET.** The rule goes in as a repair of a measured data defect that met three of its
+four pre-written criteria, and every place that describes it says three of four.
+
+Why not wait for the class-level counts that would let it pass: that is a fetch change (the SEC's
+`companyfacts` carries no per-class facts, so Visa's and Berkshire's counts have to come from the
+filings' own XBRL instances), it has no design yet, and until it exists every number the engine
+prints rests on 1,992 name-months with a market value more than 10% wrong. Of the 436 name-months
+that go from a value to "unknown", 368 are Visa, Berkshire and Simon Property, where the value
+lost was wrong by 4x, 2,500x and without bound. Replacing a wrong number with an honest blank is
+the better record; it is still not what criterion b asked for, and b is not rewritten to say so.
+
+What follows from recording it as failed, so that it is not forgotten: **the class-level share
+count for Visa and Berkshire is an open item** (`plan/backtest-v2.md`), and until it is built
+those two companies have no market value, no Size score and no valuation ratios in the engine for
+most of 2012-2026. That is a stated hole, the same kind as the analyst inputs with no free history.
+
+**Nothing in the rule was tuned in the build.** The five numbers (460 days, 1.5x, 3x, 0.10, $50M)
+and the one exception (Berkshire, 1,500 to 1) are pinned by a test to this note.
+
+### 8b. What was built beyond the count, and why it is one change
+
+Section 6 said EPS has the same split-basis error and "the build should move both together", and
+that `sharesBS` / `sharesBS_prior` read the same balance-sheet concept and were not examined.
+The filed-date basis is one fact about a filing, so it is applied in one place: `pit_record.Filed`,
+given the company's splits, puts **every share-count fact** (balance-sheet count, cover-page
+count, the weighted averages) **and every per-share fact** (the two EPS concepts) on the share
+basis of the day being scored by the splits dated after that fact's own filing. So a trailing EPS
+is no longer the sum of a pre-split fiscal year and post-split year-to-dates, and the two
+balance-sheet counts a year apart that the share-issuance signal compares are on one basis. The
+vote, the referee, the staleness bound and the backstop apply to the market value's count only -
+`sharesBS` is still a single filed figure and can still carry a units slip; that was not examined
+here either and is not claimed fixed.

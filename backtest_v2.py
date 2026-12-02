@@ -10,8 +10,9 @@ decile from what the screener would have said at the time
   offline cache). Members with no current raw record (they left the index since) or no price are
   **counted and named in the census, never silently dropped** - that gap is survivorship, step 2.
 * **Fundamentals:** ``pit_record.record_as_of`` - the engine's raw record rebuilt from SEC filings
-  filed by the month-end, valued at that day's close (split-adjusted, not dividend-adjusted, and
-  put on the filings' share basis by ``split_after``).
+  filed by the month-end, valued at that day's close (split-adjusted, not dividend-adjusted).
+  Each filed share count and EPS is put on the price's share basis by the splits dated after its
+  own filing, and the count itself is chosen by ``pit_record.share_count`` (2026-12-02).
 * **Momentum and risk inputs:** ``factor_engine.price_history_fields`` - the live fetch's own code
   - on the 13 months of daily history to the month-end (reproduces the live fetch's fields exactly:
   ``tests/test_backtest_v2.py``); beta and alpha against ``^SP500TR`` over the year to the
@@ -262,7 +263,8 @@ def record_at(ticker: str, inputs: Inputs, as_of: pd.Timestamp, filings_as_of: p
     g = inputs.daily.get(ticker)
     if g is None:
         return None, "no_price"
-    hist = history_window(g, as_of, inputs.splits[inputs.splits["ticker"] == ticker])
+    own_splits = inputs.splits[inputs.splits["ticker"] == ticker]
+    hist = history_window(g, as_of, own_splits)
     if len(hist) < 10:
         return None, "no_price"
     close = g.loc[g.index <= as_of, "close"].dropna()
@@ -271,8 +273,10 @@ def record_at(ticker: str, inputs: Inputs, as_of: pd.Timestamp, filings_as_of: p
     price = float(close.iloc[-1])
     facts = inputs.facts.get(ticker, inputs.empty_facts)
     f_date = filings_as_of if filings_as_of is not None else as_of
+    # ``splits`` puts each filed count and EPS on the basis of ``f_date`` by the splits after its
+    # own filing; ``split`` then takes that to the price's basis (2026-12-02).
     rec = pr.record_as_of(dict(base), facts, f_date, price,
-                          split=pr.split_after(inputs.splits, ticker, f_date))
+                          split=pr.split_after(inputs.splits, ticker, f_date), splits=own_splits)
     if not np.isfinite(rec.get("netIncome", np.nan)) and not np.isfinite(rec.get("totalAssets", np.nan)):
         return None, "no_filings"
     for k in pr.FIELD_CLASSES["no_free_history"]:
