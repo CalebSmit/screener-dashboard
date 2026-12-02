@@ -11982,3 +11982,77 @@ synthesis; its next step was "Visa and Berkshire - criteria first", taken. Synth
    should be green without a commit.
 2. Then a **second reader on section 9c** (Visa's as-converted average vs a point count), then the
    build against criteria e-k.
+
+## 2026-12-02 (13:00) - QUEUE. Parquet still blocked, so prose only: the second reader on the share-count note's section 9c. Visa's as-converted average is cleared for the build against all 64 filings since 2011, with two details pinned
+
+**OWNER - the decision from this morning still stands, and nothing in the repo can make it.**
+`import pyarrow.parquet` still fails at 13:04 with "An Application Control policy has blocked this
+file", and Smart App Control still reads enforcing (`VerifiedAndReputablePolicyState` = 1). Until
+the setting changes, `main` stays red (150 failed, 5 errors), every code branch is held back, and
+tonight's 02:00 data run will be refused (the site keeps this morning's page). Nothing in this
+session works around it.
+
+**Health (rule 8, all five):** last code session ran? **held back by its gates (work kept on its branch, not on main)** - `logs/nightly-2026-12-02_060003.log` (held back by its gates (work kept on its branch, not on main): Run finished with failing gates - see above.). Data loop published? yes - `logs/datarun-2026-12-02_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **51 days**; a standing programme, last advanced **7 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 49d. Shipped to readers: 16 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days. **Held back by the gates, not on main:** `origin/nightly/2026-12-02` (2 commits, newest: NIGHTLY_LOG 2026-12-02: Smart App Control blocks parquet (owner decision); Visa/Berkshire ) - see prompts/nightly.md, "Work the gates held back".
+In numbers: `1m` = 62 rows, newest 2026-10-30 (33 days, bound 40), **6 effective**. Top open item
+0.13, 51 days since opening, last advanced 7 days ago - not late.
+
+**Tests:** before 150 failed / 4,450 passed / 1 skipped / 5 errors (runner's baseline,
+`logs/nightly-2026-12-02_130001-midday.baseline.txt`); after the same 150 + 5, with the failing
+set compared line by line: **0 new**. All are the parquet/QuantLib DLL block. Dry-run passes.
+**Owner queue / rotation:** carried on from the morning's Next. Next 1: parquet still blocked, said
+so above. Next 2: the second reader on 9c, done. The held-back branch `origin/nightly/2026-12-02`
+(prose and probes only; refused for the red baseline and gate 5's parquet read, not for its own
+content) is merged into this branch, so the runner judges both again.
+
+### Did
+
+- **Second reader on `research/2026-11-19-engine-share-counts.md` section 9c**, written up as 9e.
+  I did not write 9a-9d. Instead of the three spot checks they rest on, I measured every Visa
+  10-K and 10-Q filed 2011-2026 (64 filings,
+  `research/measurements/2026-12-02-visa-diluted-average-series.py`): class A's diluted weighted
+  average with the length of its period, beside the cover's class A count.
+  - Coverage is complete: all 64 carry it, so criterion e is not at risk from the source.
+  - The point-count alternative would have had to handle Visa's 2024 class B exchange offer by
+    hand. The cover's class A count rose 9.8% in two quarters while the as-converted average went
+    2,039 -> 2,029 -> 2,029. The cover-to-as-converted ratio drifts from 1.36 to 1.11 over 15
+    years. The average already carries those conversions; rates read out of prose would not.
+    **Verdict: cleared.**
+  - Two details 9c had not pinned. (1) A 10-Q files a quarter *and* a year-to-date average
+    (June 2026: 1,898M against 1,916M), so the rule is to take the shortest period ending on the
+    newest date. (2) A 10-K files only the year, so the count steps up by at most 1.2% at a 10-K
+    (FY2016; usually 0.2-0.5%). That is expected, not a defect.
+  - The 2015 split reads 3.97x, inside criterion h. The quarter that straddles it is already on
+    the new basis, so the build must test that no second factor of 4 is applied.
+- `plan/backtest-v2.md` and `OWNER_FOCUS.md`'s 2026-12-01 item now say the design was checked
+  by a second session and the build is next.
+
+### Evidence / research
+
+- Visa's own XBRL instances, EDGAR archive, 2011-02-02 to 2026-11-05 (figures in 9e). No
+  literature this session; the question was about the data source.
+
+### Methodology changed
+
+- None. The research engine is a diagnostic and nothing live was touched.
+
+### Tried and rejected
+
+- **Getting a fourth-quarter average by subtracting** (4 x year minus three quarters): it is a
+  number Visa never filed. The 10-K step it would remove is at most 1.2%.
+
+### Set aside
+
+- **The class-level build (criteria e-k):** needs the engine's parquet cache, which is blocked.
+- **Wednesday's synthesis** (changes since 2026-11-25): still owed, as the morning recorded. It
+  gave way to the owner's item again, because the second read was the owner item's next step and
+  needed no parquet.
+- Overnight Next 2 (a second reader for the built share-count rule) and 3 (move the shard
+  controller into `scripts/`): both need parquet.
+
+### Next
+
+1. Check `python -c "import pyarrow.parquet"`. If it still fails, say so at the top again and
+   do prose-only work; the synthesis is the obvious candidate. Once it loads, re-run the baseline,
+   which should be green with no commit.
+2. Then the **Visa/Berkshire build** against criteria e-k, using 9c plus the two
+   specifications in 9e.
