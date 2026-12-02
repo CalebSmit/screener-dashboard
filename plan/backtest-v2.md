@@ -391,8 +391,10 @@ before).** Market value moved by more than 10% in 1,993 name-months, 481 of them
   its criteria before building it. **Criteria written 2026-12-02 (06:00), not yet built:**
   `research/2026-11-19-engine-share-counts.md` section 9 - the per-class facts are measured to
   exist in every XBRL-era instance; Berkshire = cover A x 1,500 + B, Visa = its own class A
-  as-converted diluted average; a side file joined in `_load_facts`; criteria e-k, fixed. A
-  second reader on 9c, then the build.
+  as-converted diluted average; a side file joined in `_load_facts`; criteria e-k, fixed.
+  **Second reader done 2026-12-02 (13:00), section 9e: cleared**, with two specifications - take
+  the shortest period ending on the newest period end (the quarter in a 10-Q, never the year to
+  date), and expect a <=1.2% step up at each 10-K. Next: the build (needs parquet).
 - **a: one name-month over $4 trillion that is not real** - Simon Property, January 2012, $39.9T:
   its only share fact that month was a weighted average filed a thousand times too large, a
   source standing alone has no second opinion where there is no net income / EPS pair, and the

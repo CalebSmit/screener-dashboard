@@ -395,3 +395,48 @@ re-argued for the two companies' sake.
 as-converted *diluted average* is closer to what the engine should mean than an as-converted
 point count built from the conversion rates printed in the 10-Q text (not in the XBRL). My
 reason for the average: it is a filed fact with a date, which a rate read out of prose is not.
+
+### 9e. Second reader on 9c (2026-12-02, 13:00 session - did not write 9a-9d)
+
+**Verdict: the average stands, with two things 9c must specify before the build.** Read 9a-9d
+cold, then measured what 9c's Visa choice rests on rather than its three spot checks: every Visa
+10-K and 10-Q filed 2011-2026, each instance's class A diluted weighted average with the length
+of the period it covers, beside the cover's class A point count
+(`research/measurements/2026-12-02-visa-diluted-average-series.py`, 64 filings, read-only).
+
+What it shows:
+
+1. **Coverage is complete.** All 64 filings carry the fact on `CommonClassAMember` with no other
+   axis. From the 2011-11-18 10-K, the first the engine's January 2012 month can read, there is no
+   gap, so criterion e is not at risk from the source. (Since 2019 each fact appears twice in the
+   instance with the same value - a deduplication, not a conflict.)
+2. **The point-count alternative would have had to model a real event, the average does not.**
+   Visa's 2024 class B exchange offer moved shares between classes: the cover's class A count
+   jumps 1,574.2M (March 2024) -> 1,670.4M (June) -> 1,728.1M (September), +9.8% in two quarters,
+   while the as-converted diluted average moves 2,039 -> 2,029 -> 2,029, as buybacks should. The
+   cover-to-as-converted ratio drifts from 1.36 (FY2011 10-K) through 1.29 (FY2016) to 1.11 (FY2026). A point
+   count built from conversion rates read out of 10-Q prose would have to get every one of those
+   rate changes, and the exchange offer, right by hand; the company's own as-converted figure
+   already has. That is the answer to 9c's question, and it agrees with 9c's reason.
+3. **The split reads as criterion h expects.** Quarter ending 2014-12-31: 619M; quarter ending
+   2015-03-31: 2,460M - 3.97x, inside "4.0x within 2%". The quarter that straddles the
+   March 2015 split is already stated on the post-split basis, so the engine's filing-basis step
+   (section 8b) must not apply a second factor of 4 to it - **a test the build should carry.**
+
+What 9c must add, both from this table:
+
+- **Which period.** A 10-Q carries two averages ending on the same date - the quarter (89-91 days)
+  and the year to date (181-273 days) - and they differ (June 2026: 1,898M against 1,916M). **Take
+  the shortest period ending on the newest period end**: the quarter in a 10-Q, the year in a
+  10-K (which files no fourth-quarter figure). "The newest period filed" in 9c does not decide
+  this, and the year-to-date figure lags by up to four and a half months more.
+- **The 10-K sawtooth is real and small.** Because the 10-K offers only the year, the count steps
+  *up* at most 10-K filings against the preceding quarter (FY2016: 2,414M against 2,386M,
+  +1.2%, the largest in sixteen years; usually 0.2-0.5%). It is well inside criterion h's 1.25x
+  and g's 5%, and it is the cost of not deriving a fourth quarter by subtraction - which would be
+  a number Visa never filed, so the sawtooth is the right trade. State it in the build's write-up
+  so nobody later reads it as a defect.
+
+Not checked by this reader: Berkshire's half (9c's arithmetic is exact to the share on the live
+figure and needs no judgement), and criteria f and j, which only the build can measure.
+**9c is cleared for the build, with the two specifications above.**
