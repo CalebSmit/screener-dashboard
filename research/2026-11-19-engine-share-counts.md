@@ -516,3 +516,36 @@ All 32 ledger rows rerun on the rebuilt months, with the control's arm rebuilt f
 Two companies of about five hundred, in every month. As in 8e, what the fix buys is that the
 engine's next number is not missing its twelfth- and sixteenth-largest companies (by market
 value in August 2026) from Size and Valuation - not a different number today.
+
+### 9h. Second reader on the build (2026-12-03, 13:00 session - did not write 9f)
+
+Read `pit_record.share_count`'s listed-line branch, `Filed`'s split and filed-date handling,
+`backtest_v2._load_facts`'s admission rule, the side file itself and the 22 tests. **The build holds**;
+nothing below changes a criterion or asks for a rebuild.
+
+- **Point in time: yes.** Every side-file row carries its filing's own date (`filed` minus period
+  end: median 22 days, 127 of 128 rows under 70), `Filed` drops rows filed after the month, and the
+  concept is in `SHARE_COUNT_CONCEPTS`, so Visa's March 2015 4-for-1 split is applied by filing date
+  like every other count (`test_visas_split_is_applied_once`).
+- **Admission: only the two tickers and the one concept** reach the record, and `facts.parquet`
+  carries no `ListedLineSharesOutstanding` row of its own. Checked on the files, not only the tests.
+- **Against the live run `6336c3509735`** (the source's market value / price, the count the page
+  values them at): Berkshire 2,124,519,594 against 2,124,519,277 (the latter is a rounded market
+value divided by a price, so a 317-share gap is rounding, 0.00002%); Visa 1.907bn against
+  1.866bn, the +2.2% of criterion g. The source's `sharesOutstanding` for Visa (1.724bn) is class A
+  alone and is *not* the right comparison - a later reader should not "discover" a 10% gap there.
+- **One filer error found, immaterial, left alone.** Berkshire's FY2011 10-K (filed 2012-02-27,
+  `brka-20111231.xml`) dates its cover counts 2011-02-15 - a year early; the counts themselves are
+  the February 2012 ones (2,476,342,156 B-equivalents, not FY2010's 2,472,772k). Because
+  `latest_dated` orders by period end, the record uses the third-quarter 10-Q's count (2,476,139k)
+  for February-April 2012 instead: a 0.008% difference in three name-months. Correcting a filer's
+  date by hand is a rule written after a result for no measurable gain, so it is not done.
+- **One design consequence worth knowing:** Visa files no fourth quarter, so after each 10-K the
+  count is the fiscal *year's* average (1.907bn) and steps back up from the third quarter's
+  (1.898bn) - buybacks make the year's average the older figure. About 0.5% for three months a
+  year; the alternative (a fourth quarter backed out of the year and three quarters) is not additive
+  for weighted averages and is not proposed.
+- **Berkshire's trailing EPS in v2 is per Class A equivalent** (the filed EPS; the 1,500 unit is
+  applied to the count, not to EPS). Checked whether that reaches a score: `trailingEps` is read only
+  by `forward_eps_growth` and the EPS-basis flag, both of which need analyst figures v2 sets to NaN,
+  so it reaches nothing in v2. If an analyst panel is ever wired in, this must be fixed first.
