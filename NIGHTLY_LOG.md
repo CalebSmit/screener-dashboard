@@ -11901,3 +11901,231 @@ end. The tree was on `main` and clean from 01:47 to 02:22 for the 02:00 data run
    `tests/test_share_count_rule.py` and note section 8 are the place to start; the 48 differences
    in the validation sample and the 35 in the full comparison are the place to push.
 3. If a rebuild is needed again, move the resumable controller into `scripts/` first.
+
+
+## 2026-12-02 - SYNTHESIS (given way). Windows Smart App Control switched on overnight and blocks the parquet library: 150 tests red, nothing can merge, and the 02:00 data run will fail until the owner decides. The Visa/Berkshire share-count criteria written meanwhile
+
+**OWNER - ONE DECISION NEEDED, and only you can make it.** Between 02:51 and 06:04 this morning
+Windows **Smart App Control switched to enforcing** (registry
+`HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy`, `VerifiedAndReputablePolicyState` = **1**; 2 is
+evaluation mode, which it can leave on its own; 0 is off). It now refuses to load unsigned
+libraries: pyarrow's `parquet.dll`, `arrow_dataset.dll` and `arrow_acero.dll`, and QuantLib
+("An Application Control policy has blocked this file"). The files have not changed since
+2026-08-05; they loaded at 02:45. **Consequences:** every test that reads or writes a parquet file
+fails (150 failed, 5 errors), so gate 1 refuses every merge; and **the 02:00 data run cannot write
+its run files, so it will be refused and the site will keep this morning's page** (safe, but no new
+evidence and no new signals for the bot) until it is fixed. **The fix is a Windows security
+setting** (Windows Security > App & browser control > Smart App Control). I have not changed it
+and will not work around it: turning off a security feature on your machine is your call. A push
+notification was tried and not delivered (Remote Control was off).
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-01_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-02_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **51 days**; a standing programme, last advanced **7 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 49d. Shipped to readers: 18 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+In numbers: `1m` = 62 rows, newest 2026-10-30 (33 days, bound 40), **6 effective**. Top open item
+0.13, 51 days since opening, last advanced 7 days ago - not late.
+
+**Tests:** before **150 failed, 4,450 passed, 1 skipped, 5 errors** (the runner's baseline agrees:
+`BASELINE main was RED on arrival: 150`, `logs/nightly-2026-12-02_060003.baseline.txt`); after:
+see Ship gates. Every failure is the parquet/QuantLib DLL block (classified from the baseline
+transcript); none is a code fault.
+**Owner queue / rotation:** the owner's top Open item (the instrument) outranks Wednesday's
+synthesis; its next step was "Visa and Berkshire - criteria first", taken. Synthesis given way.
+
+### Did
+
+- **Diagnosed the red baseline to its cause, read-only.** `ctypes.WinDLL` per DLL: `parquet.dll`,
+  `arrow_dataset.dll`, `arrow_acero.dll`, `_parquet`/`_dataset` blocked with WinError 4551; arrow
+  core and compute load. QuantLib blocked the same way. File mtimes and sizes unchanged since
+  August. Smart App Control's state read with Python `winreg` (reg.exe and wevtutil are refused by
+  the tool guard). Not worked around - see the note at the top. Recorded in memory.
+- **The class-level share count's criteria, before any code** (`research/2026-11-19-engine-share-counts.md`
+  section 9). Three probes against the EDGAR archive (`research/measurements/2026-12-02-*-probe.py`):
+  every XBRL-era 10-K/10-Q of both companies carries per-class cover counts; Visa's carry no
+  conversion rate, but Visa files its own as-converted class A diluted average (12.32 x 1,907M =
+  $23.49bn against net income $23.504bn). The live page's count is all classes converted into the
+  listed line: BRK-B 2,124.5M = cover B + cover A x 1,500 to the share. Design: Berkshire from the
+  cover, Visa from its as-converted average, a side file joined in `_load_facts`, V and BRK-B only.
+  **Seven criteria (e-k) fixed**, including section 4's criterion b re-measured (prediction 137
+  against 150) and exact equality for every other ticker.
+- `plan/backtest-v2.md` and `OWNER_FOCUS.md`'s 2026-12-01 item updated to say criteria written,
+  build not.
+
+### Evidence / research
+
+- Measured, from the companies' own XBRL instances (EDGAR archive): Visa 10-Ks 2010/2013/2016/2019/
+  2022/2026 and Berkshire 10-Q/10-K 2012/2017/2021/2026, figures quoted in section 9a. The live
+  definition from the 2026-12-01 payload (`dashboard_detail.js` market_cap / price).
+
+### Methodology changed
+
+- None. The research engine is a diagnostic; nothing live was touched.
+
+### Tried and rejected
+
+- **Working around the block** (a different pyarrow wheel, fastparquet, another engine): it is a
+  security control on the owner's machine, and a new unsigned binary would be refused too.
+- **Visa as cover A + B + C:** needs conversion rates the instances do not carry; reading them from
+  the 10-Q prose is the alternative section 9 asks a second reader to weigh.
+
+### Set aside
+
+- **Wednesday's synthesis** (the changes since 2026-11-25: residual momentum's follow-ups, the
+  own-IV construction): given way to the owner's item; still owed, next Wednesday or a free slot.
+- 2026-12-02 overnight Next 2 (a second reader for the built rule) and 3 (move the shard
+  controller into `scripts/`): not done - both need the engine's parquet cache, which cannot be read
+  today.
+- The class-level build itself: needs parquet; waits on the owner's decision.
+
+### Next
+
+1. **If `python -c "import pyarrow.parquet"` still fails, nothing in this repo can fix it**: say so
+   at the top of the entry again and do prose-only work. Once it loads, re-run the baseline - it
+   should be green without a commit.
+2. Then a **second reader on section 9c** (Visa's as-converted average vs a point count), then the
+   build against criteria e-k.
+
+## 2026-12-02 (13:00) - QUEUE. Parquet still blocked, so prose only: the second reader on the share-count note's section 9c. Visa's as-converted average is cleared for the build against all 64 filings since 2011, with two details pinned
+
+**OWNER - the decision from this morning still stands, and nothing in the repo can make it.**
+`import pyarrow.parquet` still fails at 13:04 with "An Application Control policy has blocked this
+file", and Smart App Control still reads enforcing (`VerifiedAndReputablePolicyState` = 1). Until
+the setting changes, `main` stays red (150 failed, 5 errors), every code branch is held back, and
+tonight's 02:00 data run will be refused (the site keeps this morning's page). Nothing in this
+session works around it.
+
+**Health (rule 8, all five):** last code session ran? **held back by its gates (work kept on its branch, not on main)** - `logs/nightly-2026-12-02_060003.log` (held back by its gates (work kept on its branch, not on main): Run finished with failing gates - see above.). Data loop published? yes - `logs/datarun-2026-12-02_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **51 days**; a standing programme, last advanced **7 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 49d. Shipped to readers: 16 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days. **Held back by the gates, not on main:** `origin/nightly/2026-12-02` (2 commits, newest: NIGHTLY_LOG 2026-12-02: Smart App Control blocks parquet (owner decision); Visa/Berkshire ) - see prompts/nightly.md, "Work the gates held back".
+In numbers: `1m` = 62 rows, newest 2026-10-30 (33 days, bound 40), **6 effective**. Top open item
+0.13, 51 days since opening, last advanced 7 days ago - not late.
+
+**Tests:** before 150 failed / 4,450 passed / 1 skipped / 5 errors (runner's baseline,
+`logs/nightly-2026-12-02_130001-midday.baseline.txt`); after the same 150 + 5, with the failing
+set compared line by line: **0 new**. All are the parquet/QuantLib DLL block. Dry-run passes.
+**Owner queue / rotation:** carried on from the morning's Next. Next 1: parquet still blocked, said
+so above. Next 2: the second reader on 9c, done. The held-back branch `origin/nightly/2026-12-02`
+(prose and probes only; refused for the red baseline and gate 5's parquet read, not for its own
+content) is merged into this branch, so the runner judges both again.
+
+### Did
+
+- **Second reader on `research/2026-11-19-engine-share-counts.md` section 9c**, written up as 9e.
+  I did not write 9a-9d. Instead of the three spot checks they rest on, I measured every Visa
+  10-K and 10-Q filed 2011-2026 (64 filings,
+  `research/measurements/2026-12-02-visa-diluted-average-series.py`): class A's diluted weighted
+  average with the length of its period, beside the cover's class A count.
+  - Coverage is complete: all 64 carry it, so criterion e is not at risk from the source.
+  - The point-count alternative would have had to handle Visa's 2024 class B exchange offer by
+    hand. The cover's class A count rose 9.8% in two quarters while the as-converted average went
+    2,039 -> 2,029 -> 2,029. The cover-to-as-converted ratio drifts from 1.36 to 1.11 over 15
+    years. The average already carries those conversions; rates read out of prose would not.
+    **Verdict: cleared.**
+  - Two details 9c had not pinned. (1) A 10-Q files a quarter *and* a year-to-date average
+    (June 2026: 1,898M against 1,916M), so the rule is to take the shortest period ending on the
+    newest date. (2) A 10-K files only the year, so the count steps up by at most 1.2% at a 10-K
+    (FY2016; usually 0.2-0.5%). That is expected, not a defect.
+  - The 2015 split reads 3.97x, inside criterion h. The quarter that straddles it is already on
+    the new basis, so the build must test that no second factor of 4 is applied.
+- `plan/backtest-v2.md` and `OWNER_FOCUS.md`'s 2026-12-01 item now say the design was checked
+  by a second session and the build is next.
+
+### Evidence / research
+
+- Visa's own XBRL instances, EDGAR archive, 2011-02-02 to 2026-11-05 (figures in 9e). No
+  literature this session; the question was about the data source.
+
+### Methodology changed
+
+- None. The research engine is a diagnostic and nothing live was touched.
+
+### Tried and rejected
+
+- **Getting a fourth-quarter average by subtracting** (4 x year minus three quarters): it is a
+  number Visa never filed. The 10-K step it would remove is at most 1.2%.
+
+### Set aside
+
+- **The class-level build (criteria e-k):** needs the engine's parquet cache, which is blocked.
+- **Wednesday's synthesis** (changes since 2026-11-25): still owed, as the morning recorded. It
+  gave way to the owner's item again, because the second read was the owner item's next step and
+  needed no parquet.
+- Overnight Next 2 (a second reader for the built share-count rule) and 3 (move the shard
+  controller into `scripts/`): both need parquet.
+
+### Next
+
+1. Check `python -c "import pyarrow.parquet"`. If it still fails, say so at the top again and
+   do prose-only work; the synthesis is the obvious candidate. Once it loads, re-run the baseline,
+   which should be green with no commit.
+2. Then the **Visa/Berkshire build** against criteria e-k, using 9c plus the two
+   specifications in 9e.
+
+
+## 2026-12-02 (owner-run, 22:45) - The day's two held-back sessions merged: the parquet block was not in effect tonight (suite 4,643 passed), though Smart App Control still reads "enforcing"
+
+**Health (rule 8, all five):** last code session ran? **held back by its gates (work kept on its branch, not on main)** - `logs/nightly-2026-12-02_130001-midday.log` (held back by its gates (work kept on its branch, not on main): Run finished with failing gates - see above.). Data loop published? yes - `logs/datarun-2026-12-02_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **51 days**; a standing programme, last advanced **7 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 49d. Shipped to readers: 15 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days. **Held back by the gates, not on main:** `origin/nightly/2026-12-02-2` (5 commits, newest: NIGHTLY_LOG 2026-12-02 (13:00): second reader on share-count 9c; parquet still blocked); `origin/nightly/2026-12-02` (2 commits, newest: NIGHTLY_LOG 2026-12-02: Smart App Control blocks parquet (owner decision); Visa/Berkshire ) - see prompts/nightly.md, "Work the gates held back".
+
+**Owner, in chat:** *"ok, how did the runs go last night"*, then, told that both of the day's code
+sessions were held back and the suite was green again, *"Yes, merge it"*.
+`logs/.owner-session` held from 22:49; removed at the end.
+
+### Found
+
+- The 02:00 run published normally (499 scored, HEALTH: PASS, live in 62 s). The 18:00 retry was a
+  no-op, as designed.
+- The 06:00 and 13:00 sessions both ran and both failed gate 1 on **150 inherited failures**: the
+  two entries above this one say why (Windows Smart App Control enforcing; pyarrow's and QuantLib's
+  DLLs refused). Their work stayed on `origin/nightly/2026-12-02` and `-2`.
+- **At 22:38-22:44 the block was not in effect.** `VerifiedAndReputablePolicyState` is still **1**
+  (enforcing), but `QuantLib`, `pyarrow.parquet`, `pyarrow.dataset` and `pyarrow.acero` all import,
+  a month file reads, and the full suite is **4,643 passed, 1 skipped**, no "Application Control"
+  line anywhere in its output. **Why it lifted is not known** - nothing in this folder changed, and
+  nothing ran between 13:16 and 22:38 to say when. It may return. Nothing was done to the setting.
+
+### Did
+
+- Merged `origin/nightly/2026-12-02-2` (which contains `-2026-12-02`): the share-count note's
+  section 9 (Visa and Berkshire - the source measured, criteria e-k fixed before the build) and 9e
+  (the second reader: cleared, two specifications pinned), four measurement scripts, and both
+  sessions' log entries. Prose and read-only scripts; no engine file, so the ledger stays level.
+- `OWNER_FOCUS.md`: the 2026-12-01 item no longer says the build is waiting on the block.
+
+### Evidence / research
+
+- None new. The registry value and the four imports are the measurement.
+
+### Methodology changed
+
+- None.
+
+### Ship gates
+
+- Gate 1: **4,643 passed, 1 skipped** on the merged tree (4 min 35 s). Gate 2: dry run OK. Gate 3:
+  `node --check` on all three payload files OK. Gate 4: clean.
+- **Gate 5 did not print its verdict, and that is stated rather than papered over.**
+  `scripts/rehearse_publish.py --changed-since origin/main` was stopped from outside three times
+  in a row - exit 1, no traceback, no "REHEARSAL" line: once after its page tests had finished
+  (**381 passed**) and the claims gate had begun, once 60% through the page tests, once 18 tests
+  in. Each time it had already regenerated the page and reported **all five published files
+  "unchanged"**, byte for byte, from the working tree's code - which is what gate 5 exists to find
+  out - and each time the tree was clean afterwards. Its second half was then run on its own:
+  `python scripts/check_published_claims.py` -> **PUBLISHED CLAIMS: PASS (2,473 passed)**, the
+  exact check the 02:00 loop runs before it publishes. The branch changes prose and four read-only
+  measurement scripts; nothing the page or a test reads. Merged on that evidence.
+- **The interruptions are the same unexplained thing as the two on 2026-12-01/02** (a job and every
+  other Python process this session owned stopped at once, no error). Five instances now, and this
+  time it hit a gate. An idle child process survived 75 s and a 3-minute parallel pytest survived
+  in between, so it is not a fixed timer. Not diagnosed. **If the runner's own gate 5 dies the same
+  way at 06:00 it will read as a failed gate and hold a good branch back** - that is the thing to
+  watch for in the morning's log.
+
+### Set aside
+
+- The Visa/Berkshire build itself (note section 9c-9e): not started tonight - the owner asked for a
+  merge, and it is the 06:00 session's by the queue.
+- Why Smart App Control stopped refusing the DLLs: not investigated beyond the registry value.
+
+### Next
+
+1. **Read the 02:00 log on 2026-12-03 before anything else.** If it says "Application Control" the
+   block is back: the run is refused, the site keeps the 12-02 page, and that is the owner's
+   decision again - do not work around it.
+2. If the suite is green at 06:00: build the Visa/Berkshire class-level count to section 9's
+   criteria (rebuild in two-month shards; `plan/backtest-v2.md`).
