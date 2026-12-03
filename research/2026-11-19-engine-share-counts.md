@@ -1,4 +1,4 @@
-# The research engine's share counts: four causes, three candidate rules - version 3 built 2026-12-02, two of its four criteria met on the rebuilt months
+# The research engine's share counts: four causes, three candidate rules - version 3 built 2026-12-02; Visa and Berkshire given their class-level count 2026-12-03, and three of the four criteria now met
 
 **Date:** 2026-11-19 (13:00 session). **Scope:** `pit_record.market_fields`, which only backtest v2
 and the research engine read. Nothing here touches the live screener, whose market value comes
@@ -6,10 +6,12 @@ from the data source and is cross-checked against filings every morning (`sec_cr
 **No code changed.** Nothing below is evidence about returns (CLAUDE.md rule 5); it is a
 measurement of a data defect.
 
-**Status: BUILT 2026-12-02 (section 8), exactly as version 3 states it.** On the rebuilt months it
-meets criteria c and d and fails a (by one name-month the design's measurement could not see) and
-b (436 against 150, as predicted). Nothing was tuned to change either result. Sections 1-7 are the
-record as written on 2026-11-19 and are not edited.
+**Status: BUILT 2026-12-02 (section 8), exactly as version 3 states it; Visa's and Berkshire's
+class-level count BUILT 2026-12-03 (section 9f), meeting all seven of its own criteria (e-k).** On
+the months as they now stand the original four read: **b met (137 against 150), c and d met, a not
+met by one name-month** (Simon Property, January 2012). Nothing was tuned to change any result.
+Sections 1-7 are the record as written on 2026-11-19 and are not edited; section 8c's table is the
+record as measured on 2026-12-02.
 
 Scripts: `research/measurements/2026-11-19-engine-share-counts.py` (`--trace`, `--sweep`,
 `--evaluate --version 1|2|3`) and `...-readout.py`. The per-name-month tables are written to the
@@ -440,3 +442,77 @@ What 9c must add, both from this table:
 Not checked by this reader: Berkshire's half (9c's arithmetic is exact to the share on the live
 figure and needs no judgement), and criteria f and j, which only the build can measure.
 **9c is cleared for the build, with the two specifications above.**
+
+
+### 9f. The build, and criteria e-k on the rebuilt months (2026-12-03, owner-run overnight)
+
+Owner, 2026-12-02 ~23:15: *"keep making improvments and finding updates tonight please before the
+next session"*. Built to 9c with 9e's two specifications, by a session that wrote neither.
+
+**What was built.** `research/measurements/2026-12-03-class-share-facts.py` reads each company's
+10-K and 10-Q instances from 2011 on - **64 filings each, none without the facts it needs** - and
+writes one row per filing to `data/sec/pit/facts_class.parquet` under one concept,
+`pit_record.LISTED_LINE`: Berkshire `berkshire_listed_line` (cover A x 1,500 + cover B, dated by
+the cover), Visa `as_converted_average` (class A's diluted weighted average for the shortest
+period ending on the newest period end). `backtest_v2._load_facts` admits those rows for the two
+tickers by name and by concept; `pit_record.share_count` takes the listed-line count where one
+dated within 460 days exists and applies no unit to it; `Filed` puts it on the filing's share
+basis like every other count. The rule's five numbers are untouched. All 176 months and the
+control's arm rebuilt (`scripts/rebuild_months.py`, new this night), every ledger row rerun.
+
+| | Criterion | Bar | On the rebuilt months |
+|---|---|---|---|
+| e | Coverage | each >= 170 of 176 months | **met - 176 and 176** |
+| f | Section 4's criterion b, re-measured | <= 150 name-months | **met - 137**, the number predicted: Simon 69, Fox's two lines 15 each, Everest 11, Viatris 6, Ares 5, Smurfit Westrock 4, and 3 each for Baker Hughes, Amcor, Eaton and ICE |
+| g | The newest filing against the live count | BRK-B within 1%, V within 5% | **met** - Berkshire 2,124,519,594 against 2,124.5M (+0.00%); Visa 1,907.0M against 1,865.8M (+2.21%). In the newest rebuilt month (August 2026): +0.76% and +1.73% |
+| h | Continuity | no change over 1.25x; Visa's split 4.0x or 1.0x | **met** - Visa's largest moves x1.0117 up and x0.9741 down, Berkshire's x1.0006 and x0.9797; across March 2015, on one basis, 2,476M, 2,476M, 2,476M, 2,460M |
+| i | Range | V $50bn-$1.5T, BRK $150bn-$1.5T | **met** - Visa $71.2bn (January 2012) to $720.9bn; Berkshire $194.1bn to $1,150.4bn |
+| j | Blast radius | no other ticker changes, exactly | **met** - 67,808 name-months of 495 other tickers, 50 columns: none differs in any column, and no row is in one build only |
+| k | Traceability | filed facts verbatim for three filings each | **met** - `tests/test_class_share_count.py` holds four Visa and three Berkshire filings and reproduces the record's count |
+
+**All seven met; nothing adjusted.** In the two companies' own 352 name-months, market value and
+earnings yield changed in all 352, EV/EBITDA, EV/sales and price-to-book in 176 (Berkshire is
+scored as a financial) and FCF yield in 279.
+
+**The original four criteria, as the months now stand** (same script as 8c): **a not met, by the
+same one name-month** (Simon Property, January 2012, $39.9T - untouched by this, and still
+standing on purpose); **b met - 137**; **c met - 2**; **d met - 477 within 10% and 5 off by 2x,
+of 493 compared**. Three of four. b is met because the two companies' counts were found in their
+filings, not because the bar moved: it is the 150 written on 2026-11-19.
+
+**Three things about Visa's figure, so nobody later reads them as defects** (9e asked for this):
+
+- It is an **average over a period, with dilution**, not a count on a day: about +2% against a
+  point count on the 2026 figures. That is the price of using a number Visa filed rather than
+  conversion rates read out of prose.
+- It **steps up at most 10-Ks** - the 10-K offers only the year, the 10-Q before it the quarter.
+  The largest such step in the rebuilt months is +1.17%.
+- The quarter that straddles the **March 2015 split** was filed already on the new basis, and the
+  filing-basis rule (8b) leaves it alone; the quarter before it, filed in January, is multiplied
+  by four from the split date. A test holds both.
+
+**What this does not do.** It is two companies by name. The side file is **not** part of the
+weekly filings download: it holds filings to November 2026, which covers every month the engine
+scores today, and **it must be re-run before any rebuild that adds months** - a count is stale at
+460 days, so a side file left alone would quietly return both companies to "unknown" about
+fifteen months later. And a checkout without the side file builds months with no market value for
+either, exactly as before; `v2_experiments.DATA_SOURCES` records which file a result ran on.
+
+### 9g. The rerun (a *Backtest observation* - not evidence, CLAUDE.md rule 5)
+
+All 32 ledger rows rerun on the rebuilt months, with the control's arm rebuilt first as in 8e.
+
+| | Before (2026-12-02) | After |
+|---|---|---|
+| Current weighting, pooled IC over 176 months | -0.0021 | **-0.0022** |
+| 95% interval | -0.0179 to +0.0136 | -0.0180 to +0.0136 |
+| 2012-2019 / 2020-2026 | -0.0031 / -0.0011 | -0.0032 / -0.0010 |
+| Smallest IC the test could detect | 0.0307 | 0.0307 |
+| Alternatives better / worse, of 27 | 0 / 0 | 0 / 0 |
+| Look-ahead control (must be seen) | t 5.68, IC +0.0533 over baseline | t 5.69, +0.0535 |
+
+**The answer did not move, again.**
+
+Two companies of about five hundred, in every month. As in 8e, what the fix buys is that the
+engine's next number is not missing its twelfth- and sixteenth-largest companies (by market
+value in August 2026) from Size and Valuation - not a different number today.

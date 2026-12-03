@@ -381,7 +381,18 @@ count 2 (97 before); the newest month within 10% of the live count for 475 of 49
 before).** Market value moved by more than 10% in 1,993 name-months, 481 of them by more than 10x;
 1,635 gained one. **The engine's answer did not move** (a *Backtest observation*, never evidence - rule 5): the current weighting's pooled IC is -0.0021 over 176 months against -0.0023 before, 0 of 27 alternatives better or worse as before, and the look-ahead control is still seen (t 5.68, was 5.74; its arm was rebuilt the same night).
 
-**Two of the four pre-written criteria are met and two are not, and neither was adjusted:**
+**Since 2026-12-03 three of the four pre-written criteria are met** (it was two on 2026-12-02),
+**and none was adjusted. Visa's and Berkshire's class-level count is BUILT** (note section 9f):
+`research/measurements/2026-12-03-class-share-facts.py` reads the per-class facts from each
+filing's own XBRL instance into a side file, `data/sec/pit/facts_class.parquet`, that
+`backtest_v2._load_facts` joins for those two tickers by name. All seven of its own criteria (e-k)
+are met: both companies have a market value in all 176 months, no other ticker changed in any
+column, and "had a value, now unknown" is **137 against the bar of 150**. **The engine's answer did not move** (a *Backtest observation*, never evidence - rule 5): the current weighting's pooled IC is -0.0022 over 176 months against -0.0021 before, 0 of 27 alternatives better or worse, control t 5.69.
+**The side file is not part of the weekly download - re-run that script before any rebuild that
+adds months**, or both companies go quietly back to "unknown" once their newest count is 460 days
+old (`tests/test_class_share_count.py`).
+
+*How the two misses stood on 2026-12-02, kept for the record:*
 
 - **b: 436 name-months go from a value to "unknown" against a bar of 150** - Visa 176, Berkshire
   123, Simon Property 69 and ten others. For those three the value lost was wrong. **Open: the

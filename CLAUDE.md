@@ -836,11 +836,15 @@ before quoting any number here, and remember nothing either produces decides any
 market value, 473 of them by more than 10x):* `pit_record.share_count` chooses among three filed
 counts with net income / EPS as referee, and `pit_record.Filed` puts each count and EPS on the
 share basis of its own **filing** date. `research/2026-11-19-engine-share-counts.md` section 8.
-**Two of its four pre-written criteria are met and two are not, and neither was adjusted** - say
-"two of four" wherever it is described. What binds: the rule's numbers are pinned to the note
-(`tests/test_share_count_rule.py`) and **are not tuned**; **Visa and Berkshire have no market
-value in the engine** until a class-level count is fetched from the filings (open, criteria
-first); Simon Property's January 2012 reads $39.9T and stands (a ceiling would be a fourth version
+**Three of its four pre-written criteria are met and one is not, and none was adjusted** - say
+"three of four" wherever it is described (two until 2026-12-03). What binds: the rule's numbers
+are pinned to the note (`tests/test_share_count_rule.py`) and **are not tuned**; **Visa's and
+Berkshire's count comes from their filings' per-class facts** (section 9f, all seven of its
+criteria met; `tests/test_class_share_count.py`) in a side file, `data/sec/pit/facts_class.parquet`,
+that is **not** in the weekly download - **re-run
+`research/measurements/2026-12-03-class-share-facts.py` before any rebuild that adds months**, or
+both go back to "unknown" when their newest count is 460 days old; it is those two tickers by
+name; Simon Property's January 2012 reads $39.9T and stands (a ceiling would be a fourth version
 written after a result); and **do not guard with the weighted-average share count alone** - it is
 the slipped figure for 56 tickers. A rebuild is `python scripts/rebuild_months.py presample main` (then
 `lookahead`): two-month shards, 176 months in 68 minutes, and a stopped run resumes where it was.

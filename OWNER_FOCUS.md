@@ -69,6 +69,15 @@ Two things still outrank this file, and neither is negotiable:
   and the full suite passes (4,643), though Windows still reports Smart App Control as enforcing, so
   it may return. Both sessions' work is merged (owner: *"Yes, merge it"*). The build can go ahead
   whenever the suite is green; the Smart App Control setting is still the owner's to decide.
+  **2026-12-03, owner-run overnight ("keep making improvements ... before the next session"): step
+  (1) is BUILT.** Visa and Berkshire now have a market value in the test in every one of its 176
+  months, read from the share counts in their own filings; nothing about any other company changed
+  (checked exactly, all 495 of them). All seven pass/fail checks written for it the morning before
+  are met, and the earlier fix's failed check on "values that went missing" now passes as written
+  (137 against a limit of 150). One of the original four still fails, by the one Simon Property
+  month already described. **The engine's answer did not move** (a *Backtest observation*, never evidence - rule 5): the current weighting's pooled IC is -0.0022 over 176 months against -0.0021 before, 0 of 27 alternatives better or worse, control t 5.69. Rebuilding the test's months is now one resumable
+  command (`scripts/rebuild_months.py`). **Next on the instrument is step (2):** the plan's "Next" -
+  the 34.1 free points, then the fundamentals half from EDGAR's filed dates.
   **Also decided in the same message, recorded so no session guesses:**
   **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
   fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not
