@@ -12129,3 +12129,124 @@ sessions were held back and the suite was green again, *"Yes, merge it"*.
    decision again - do not work around it.
 2. If the suite is green at 06:00: build the Visa/Berkshire class-level count to section 9's
    criteria (rebuild in two-month shards; `plan/backtest-v2.md`).
+
+
+## 2026-12-03 (owner-run, overnight) - The 02:00 run was refused by a test's premise (fixed, rehearsed on that run); Visa and Berkshire given their class-level share count - criteria e-k all met, three of the original four; the rebuild is one resumable command
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-02_130001-midday.log` (held back by its gates, and that work has since reached main). Data loop published? **no** - `logs/datarun-2026-12-03_020001.log` (refused by its publish gates (published-claims check failed); HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **52 days**; a standing programme, last advanced **8 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 50d. Shipped to readers: 15 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+**Read this first: today's 02:00 data run did NOT publish.** HEALTH: PASS, then the claims gate
+failed one test, `tests/test_club_readiness.py::test_a_flag_changes_neither_the_score_nor_the_rank`
+(1 failed, 2,472 passed). **The page was right and the test was wrong** - below. The fix is merged
+and rehearsed on that very run, so the 18:00 retry publishes it; until then the site shows the
+2026-12-02 page. Not Smart App Control: no "Application Control" line anywhere tonight, though the
+setting still reads enforcing.
+
+**Owner, in chat, 2026-12-02 ~23:15:** *"keep making improvments and finding updates tonight please
+before the next session"*. `logs/.owner-session` held from 23:31; removed at the end. The tree was
+on `main` and clean from 01:49 to 02:22 for the data run.
+
+### Found
+
+- **The refused run.** The test said "flagged names keep their places" by requiring that **some
+  flagged stock rank in the top 50**. Tonight 92 stocks carry a flag and the best-ranked is VICI,
+  56th (Adobe, 21st and flagged on 12-02, no longer is). Rank was still exactly the composite
+  order. A fact about the day's data had been standing in for the claim - settled row
+  "premise->red" - and it cost a night's page. Measured on run `6336c3509735`'s own payload.
+- **The thing that stops Python jobs in this desktop session is session-wide.** A canary that only
+  wrote the time each second, run beside `rehearse_publish.py`, died in the same second as the
+  rehearsal and its wrapper (23:36:12, 36 s into the claims phase; exit 1, nothing printed). So the
+  cause is outside the project - a grep finds no kill-by-name in it. Reading Windows' event log to
+  find it was refused by the session's permission system, and that was left alone. The two
+  rehearsals after 02:20 ran to the end. **Seven instances now; the owner can look at Windows
+  Security > Protection history for 2026-12-02 22:59, 23:03, 23:05 and 23:36.**
+
+### Did
+
+- **The test** now checks the claim: every flagged stock's rank is the rank its composite alone
+  gives (between "strictly better composites + 1" and "composites at least as good"), wherever in
+  the table that is; no flagged stock at all is a loud skip. It passes on tonight's refused
+  payload and fails when a flagged stock is moved seven places.
+- **Visa's and Berkshire's class-level share count** - the owner's next step on the instrument,
+  designed and second-read by yesterday's two sessions (note section 9), built to that design:
+  - `research/measurements/2026-12-03-class-share-facts.py` reads 64 filings' XBRL instances for
+    each company (none lacking the facts) into `data/sec/pit/facts_class.parquet`: Berkshire cover
+    A x 1,500 + cover B; Visa class A's diluted weighted average for the shortest period ending on
+    the newest period end.
+  - `pit_record.LISTED_LINE`, `berkshire_listed_line`, `as_converted_average`; `share_count`
+    takes that count for the two tickers by name, with no 1,500 unit; `_load_facts` admits only
+    those rows; `DATA_SOURCES` records the file.
+  - All 176 months and the control's arm rebuilt, all 32 ledger rows rerun, `report`.
+  - **Criteria e-k (fixed 2026-12-02, before the build): all seven met.** e 176 and 176 of 176
+    months; f **137** name-months "had a value, now unknown" against 150 (436 before; 137
+    predicted); g Berkshire +0.00% and Visa +2.21% against the live count; h largest move x1.0117;
+    i Visa $71.2bn-$720.9bn, Berkshire $194.1bn-$1,150.4bn; **j no other ticker differs in any of
+    50 columns in any of 67,808 name-months**; k the filed facts of seven filings in a test.
+  - **The original four criteria now read three of four**: b met (137), c met (2), d met (477 and
+    5 of 493), **a still not met by the one Simon Property month**, which stands.
+- **`scripts/rebuild_months.py`** - the two-month-shard, skip-what-is-built controller that was a
+  scratch script for two nights, now in the repo with ten tests (`--status`, `--minutes`, a STOP
+  file, eras `presample main lookahead`). It built tonight's 176 months in 69 minutes and the arm
+  in 39 while being written.
+- Docs: note sections 9f-9g, `plan/backtest-v2.md`, `CLAUDE.md` ("three of four"; the side file is
+  not in the weekly download), `OWNER_FOCUS.md`.
+
+### Evidence / research
+
+- Measured as a data defect, not about returns: in the two companies' 352 name-months market
+  value and earnings yield changed in all, EV/EBITDA, EV/sales and price-to-book in 176, FCF yield
+  in 279. Nothing else changed anywhere.
+- **Backtest observation (not decision-grade, rule 5):** pooled IC **-0.0022** over 176 months
+  (-0.0021 before), interval -0.0180 to +0.0136, **0 of 27 alternatives better or worse**, control
+  t 5.69 (5.68). The answer did not move.
+
+### Methodology changed
+
+- None. The research engine is a diagnostic; nothing the live screener reads was touched.
+
+### Tests
+
+- New: `tests/test_class_share_count.py` (22), `tests/test_rebuild_months.py` (10). Changed on
+  purpose: the flag test above; one pinned set in `tests/test_share_count_rule.py` gained the
+  listed-line concept.
+
+### Ship gates
+
+- Gate 1: **4,676 passed, 1 skipped** (parallel, 4 min 13 s) on the combined tree. Gate 2: dry run OK.
+  Gate 3: `node --check` on all three payload files OK. Gate 4: clean.
+- Gate 5: `rehearse_publish.py --changed-since origin/main` - **REHEARSAL PASSED**, regenerating from
+  tonight's refused run `6336c3509735`: page tests 381 passed, **PUBLISHED CLAIMS: PASS (2,473)**,
+  files restored byte for byte. Run twice (once on the test fix alone, once on the combined tree),
+  both to the end.
+- On the test-fix branch alone gate 1 showed 2 failures, both `test_ledger_is_level_with_the_code`:
+  the months on disk had been rebuilt and that branch still carried yesterday's ledger. They are
+  why the two pieces of work were merged as one.
+
+### Tried and rejected
+
+- **Running the data loop again from this session** to publish today's page sooner. This session
+  is where jobs get stopped without warning; a data run cut off halfway leaves a dirty tree and a
+  lock for the 06:00 session to find. The 18:00 retry exists for exactly this.
+- **A point count for Visa built from conversion rates in the 10-Q text.** Section 9e's reader had
+  already answered it; the build did not reopen it.
+- **Reading the Windows event log** for the process stops: refused by the permission system; not
+  retried another way.
+
+### Set aside
+
+- The plan's "Next" on the instrument (the 34.1 free points; the fundamentals half from EDGAR's
+  filed dates): the owner's step (2), not started.
+- A check that the class side file is not stale before a rebuild that adds months: written down in
+  three places, not enforced by code.
+- `_stmt_age_days` differing between two builds (seen 12-02): still not examined.
+
+### Next
+
+1. **Confirm the 18:00 retry published** (`logs/datarun-2026-12-03_18*.log`, "Data loop
+   complete"). If it was refused again, read which test and ask first whether the claim is false.
+2. **Step (2) on the instrument** per `OWNER_FOCUS.md`: `lookahead.weight_buckets(cfg)`, the 34.1
+   free points.
+3. A second reader for tonight's build: `tests/test_class_share_count.py`, note 9f, and the
+   `_load_facts` admission rule are where to push.
+4. If the Smart App Control block returns (150 red tests, "Application Control" in the output), it
+   is the owner's decision again - nothing here works around it.
