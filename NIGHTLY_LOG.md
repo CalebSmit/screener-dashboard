@@ -12350,3 +12350,95 @@ half from EDGAR's filed dates". Took that.
    Budget ~2 hours if it builds (refresh, rebuild 176 months, rerun 32 rows).
 2. Confirm the 18:00 retry published (`logs/datarun-2026-12-03_18*.log`).
 3. A second reader for the class-level share count (overnight build, note 9f).
+
+## 2026-12-03 (13:00) - QUEUE. The morning's tag-gap proposal REFUSED by its second reader: one of seven candidate tags agrees with the live figures (~0.07 of 5.36 points), the interest lever fails, and the long-term-debt fallback could never meet criterion c. The overnight Visa/Berkshire build second-read: it holds
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-03_060001.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-03_020001.log` (refused by its publish gates (published-claims check failed); HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **52 days**; a standing programme, last advanced **8 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 50d. Shipped to readers: 12 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+**The data loop:** the 02:00 refusal is the one the overnight owner-run session fixed and rehearsed on
+that run (a test's premise); the fix is on `main` and the 18:00 retry should publish. Not re-done.
+No stash. Factor Lab: not late (8 days, bound 21), so not deferred.
+**Tests:** before 4,679 passed, 1 skipped (parallel, 4 min 15 s); after **4,679 passed, 1 skipped**
+(no test added or changed). Gates: 2 dry run OK; 3 `index.html` 1,003,169 bytes, all three payload
+files parse; 4 clean; 5 `rehearse_publish.py --changed-since origin/main` **REHEARSAL PASSED**.
+**Owner queue / rotation:** QUEUE slot. One open proposal on arrival (the 06:00 session's own,
+`research/2026-12-03-v2-free-points-and-tag-gaps.md` section 4), so deciding it came first, as both
+the prompt and the morning's Next required; then that entry's Next 3.
+
+### Did
+
+- **Reviewed the proposal against `pit_record.py` before measuring anything** and wrote three
+  findings into the note (section 6), committed before the measurement ran (`c4507fc`):
+  1. **Step 3 (long-term debt from the last 10-K) cannot meet criterion c by construction:**
+     `totalDebt_bs = _nan_sum(longTermDebt, current debt, leases)` is already finite for those
+     companies, so filling long-term debt changes a finite field, and EV and EV/EBITDA with it.
+     Refused; it would need its own proposal whose criteria own that consequence.
+  2. **Appending to the tag tuples, as step 2 said, can move a finite value too** - `Filed._pick`
+     tries each tag alone and only then the `"@key"` family, so a new tag would displace a value the
+     family formed today. Any build tries new tags *after* the family.
+  3. **Added criterion a2:** an interest candidate exists to form EBIT, so the EBITDA it forms must
+     meet the same 10%/80%/n>=3 bar against the live EBITDA.
+- **Measured criterion a** (`research/measurements/2026-12-03-v2-tag-candidates.py`, JSON beside it):
+  276 companies' `companyfacts`, candidate rows cached gitignored, each candidate tried alone in that
+  order, at v2's newest month against run `6336c3509735`. Passing: **`PaymentsOfOrdinaryDividends`
+  only** (16 of 16 within 10%). `InterestExpenseOperating` passes a (11 of 11) but forms EBITDA for
+  only 2 comparable companies (a2 fails, n < 3); `InterestAndDebtExpense` 60%; the three capex
+  candidates 0-38% (they are *parts* of capex: Welltower's capital improvements $1.17bn against
+  $34m, Weyerhaeuser's $52m against $543m); cost of goods before D&A 68% (within 4% for most
+  non-utilities, 40-115% off for PSEG, NiSource, Pinnacle West and Kinder Morgan).
+- **Decision: REFUSED as a build** (note section 7, status line rewritten; `open_proposals()` now
+  empty). What passes reaches one metric (sustainable growth, 1.95) for at most 17 companies, about
+  **0.07 of the 5.36** points - not worth a 176-month rebuild and a 32-row rerun on its own. The
+  dividends tag is recorded to ride with the next rebuild made for another reason, after the family,
+  with criterion c checked then; **the EBITDA gap is not a tag-list problem.** Updated CLAUDE.md
+  priority 3, `plan/backtest-v2.md`, `plan/research-engine.md` 4(d) and the owner item, which all
+  named this build as the instrument's next step - the next step is now survivorship.
+- **Second reader on the overnight Visa/Berkshire build** (the morning's Next 3; note section 9h):
+  it holds. Point in time (each side-file row carries its filing date; split by filing date);
+  admission is the two tickers and the one concept, checked on the files; Berkshire equals the live
+  count to 317 shares (rounding), Visa +2.2% (criterion g). Found and left alone: Berkshire's FY2011
+  10-K dates its cover count a year early, so Feb-Apr 2012 use the prior quarter's count (0.008%);
+  Visa's count steps up ~0.5% after each 10-K (the year's average); Berkshire's EPS in v2 is per
+  Class A, which reaches nothing because its only readers need analyst data v2 sets to NaN.
+- **Closed the twice-set-aside `_stmt_age_days` question:** it is measured from the wall clock
+  (`factor_engine.py` ~line 3308), so it differs between builds by design. Display only - no score
+  reads it or `_stale_data`, and the only other clock read inside `compute_metrics` (line 2272) feeds
+  `forward_eps_growth`, which needs analyst figures v2 does not have. No look-ahead into a v2 score.
+
+### Evidence / research
+
+- Measurements on this repository's caches and SEC `companyfacts` only. Not decision-grade under
+  rule 5, and not about returns: they decide what the backtest can compute.
+
+### Methodology changed
+
+- None. Nothing the live screener reads was touched; no `RESULT_PATHS` file edited; no ledger row staled.
+
+### Tried and rejected
+
+- **Building the one passing tag today.** A full rebuild and rerun for ~1% of the gap is not worth
+  it on its own. Left to ride with the next rebuild.
+- **Restricting the cost-of-goods candidate to non-utilities**, where it agrees: that would fit the
+  bar to the result. Not done.
+- **Starting survivorship (4(d)) in this slot.** Its first step is a registration commit plus code in
+  `RESULT_PATHS` and a full rerun; the owner's item says the 13:00 slot is too short for that kind of
+  job. It is the next 06:00 session's.
+
+### Set aside
+
+- Morning Next 1 (decide the proposal): done. Next 3 (second reader, 9f): done.
+- Morning Next 2 / overnight Next 1 (confirm the 18:00 retry published): cannot be seen before 18:00;
+  the next 06:00 session's health line shows it.
+- Overnight Next 4 (Smart App Control): not triggered; baseline green.
+
+### Next
+
+1. **Confirm the 18:00 retry published** (`logs/datarun-2026-12-03_18*.log`, "Data loop complete").
+   If refused again, read which test and ask first whether the claim is false.
+2. **The instrument: survivorship, step 1** - register `only-size-extended` in
+   `research/experiments/registry.yaml` per `research/2026-10-20-free-survivorship-sources.md`
+   section 8, with any `v2_experiments.py` data variant in the same commit, then the full rerun
+   (`--jobs 4`). A 06:00 session's job: budget about two hours. Size's current 2012-2019 lead is
+   +0.027 (RESULTS.md) against the registered +0.028 baseline figure - quote the current one.
+3. When any rebuild happens: append `PaymentsOfOrdinaryDividends` to `C["dividends"]` after the
+   family (note section 7) and check criterion c.

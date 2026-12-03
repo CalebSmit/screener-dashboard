@@ -86,8 +86,11 @@ Two things still outrank this file, and neither is negotiable:
   filings with a shorter list of accounting labels than they use, so for up to 169 stocks it cannot
   find gross profit, dividends, interest, capital spending, EBITDA or long-term debt that the live
   page has. Measured and written up with pass/fail checks before any code:
-  `research/2026-12-03-v2-free-points-and-tag-gaps.md`. **Next on the instrument:** build that
-  (a rebuild and a rerun, ~2 hours), then the stocks that left the index (survivorship).
+  `research/2026-12-03-v2-free-points-and-tag-gaps.md`. **2026-12-03 (13:00): measured and not
+  built.** Tested against the live page's figures, only one of the seven extra labels gave the same
+  numbers (dividends, for 17 companies - about 1% of the gap); the rest read a different or partial
+  line. Two hours of rebuilding for that is not worth it on its own, so it waits to ride along with
+  the next rebuild. **Next on the instrument:** the stocks that left the index (survivorship).
   **Also decided in the same message, recorded so no session guesses:**
   **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
   fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not

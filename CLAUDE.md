@@ -854,10 +854,11 @@ the slipped figure for 56 tickers. A rebuild is `python scripts/rebuild_months.p
 points" every month since 2026-10-15 (measured: 33.11 of 34.46, no ticker frozen; the other 1.35,
 `price_target_upside`, needs analyst targets and was never free - `tests/test_backtest_v2.py` pins it),
 and the fundamentals half is `pit_record.py` on `companyfacts` with filed dates. **Do not queue either
-again.** *Next:* **XBRL tag coverage** - v2's filings record lacks six raw fields the live fetch has for
-up to 169 stocks (gross profit, dividends, interest, capex, EBITDA, long-term debt; 5.36 weight-points
-per stock re-mixed on the newest month); that note's section 4 is the build and its criteria. Then
-survivorship (`plan/research-engine.md` 4(d)). The analyst-estimate metrics (15.85 points with
+again.** **XBRL tag coverage was measured and REFUSED as a build** (2026-12-03, same note sections
+6-7): of seven candidate tags only `PaymentsOfOrdinaryDividends` agreed with the live figures (~0.07
+of the 5.36 re-mixed weight-points), so it rides with the next rebuild made for another reason,
+appended *after* the existing tags' family; the EBITDA gap is not a missing tag. **Do not re-propose
+the failed candidates as near misses.** *Next:* survivorship (`plan/research-engine.md` 4(d)). The analyst-estimate metrics (15.85 points with
 `price_target_upside`) stay reportable only as unmeasurable. **Do not buy the
 $199/yr delisted-price feed** - the owner decided 2026-10-15 to use **no paid data**; survivorship
 is narrowed with free sources or stated, never bought.
