@@ -150,9 +150,13 @@ The build, in order (one session; budget the 176-month rebuild, ~70 min, and the
 
 1. **Add the candidate concepts to `sec_fundamentals.FACT_CONCEPTS`** and refresh the facts cache
    once (`refresh_companyfacts(force=True)`, ~3 min). First check every live reader of
-   `facts.parquet` (`sec_crosscheck`, `valuation_history`, `sec_fundamentals`'s own readers) selects
-   concepts by name and so cannot be moved by extra rows - a live figure that moves is a failed
-   build, because this is a backtest change.
+   `facts.parquet` selects concepts by name and so cannot be moved by extra rows - a live figure
+   that moves is a failed build, because this is a backtest change. The readers found by grep on
+   2026-12-03: `generate_dashboard.py` (~line 1122, a cached read for the page), `sec_crosscheck.py`,
+   `valuation_history.py` and `sec_fundamentals.py` itself (`refresh_companyfacts` callers); plus
+   `backtest_v2._load_facts`, which is the point. `facts.parquet` is also one of
+   `v2_experiments.DATA_SOURCES`, so the refresh alone stales the ledger's data half - the rerun in
+   step 4 covers it.
 2. **Append** each accepted candidate to the end of its `pit_record.C` tuple (first with data wins,
    so nothing that has a value today can change - criterion c checks it).
 3. **The year-end fallback for long-term debt only**: where no value exists at the latest quarter's
