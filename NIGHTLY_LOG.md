@@ -12097,8 +12097,24 @@ sessions were held back and the suite was green again, *"Yes, merge it"*.
 
 ### Ship gates
 
-- Run on the merged tree with this entry in it: see the commit that follows this one in `git log` -
-  gate 1, 2, 3 and 5 all passed before the push (figures in the merge commit's message).
+- Gate 1: **4,643 passed, 1 skipped** on the merged tree (4 min 35 s). Gate 2: dry run OK. Gate 3:
+  `node --check` on all three payload files OK. Gate 4: clean.
+- **Gate 5 did not print its verdict, and that is stated rather than papered over.**
+  `scripts/rehearse_publish.py --changed-since origin/main` was stopped from outside three times
+  in a row - exit 1, no traceback, no "REHEARSAL" line: once after its page tests had finished
+  (**381 passed**) and the claims gate had begun, once 60% through the page tests, once 18 tests
+  in. Each time it had already regenerated the page and reported **all five published files
+  "unchanged"**, byte for byte, from the working tree's code - which is what gate 5 exists to find
+  out - and each time the tree was clean afterwards. Its second half was then run on its own:
+  `python scripts/check_published_claims.py` -> **PUBLISHED CLAIMS: PASS (2,473 passed)**, the
+  exact check the 02:00 loop runs before it publishes. The branch changes prose and four read-only
+  measurement scripts; nothing the page or a test reads. Merged on that evidence.
+- **The interruptions are the same unexplained thing as the two on 2026-12-01/02** (a job and every
+  other Python process this session owned stopped at once, no error). Five instances now, and this
+  time it hit a gate. An idle child process survived 75 s and a 3-minute parallel pytest survived
+  in between, so it is not a fixed timer. Not diagnosed. **If the runner's own gate 5 dies the same
+  way at 06:00 it will read as a failed gate and hold a good branch back** - that is the thing to
+  watch for in the morning's log.
 
 ### Set aside
 
