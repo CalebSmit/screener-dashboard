@@ -390,7 +390,8 @@ are met: both companies have a market value in all 176 months, no other ticker c
 column, and "had a value, now unknown" is **137 against the bar of 150**. **The engine's answer did not move** (a *Backtest observation*, never evidence - rule 5): the current weighting's pooled IC is -0.0022 over 176 months against -0.0021 before, 0 of 27 alternatives better or worse, control t 5.69.
 **The side file is not part of the weekly download - re-run that script before any rebuild that
 adds months**, or both companies go quietly back to "unknown" once their newest count is 460 days
-old (`tests/test_class_share_count.py`).
+old (`tests/test_class_share_count.py`). `scripts/rebuild_months.py` says so before it builds if
+the side file is missing or its newest filing is over 150 days old - a note, never a refusal.
 
 *How the two misses stood on 2026-12-02, kept for the record:*
 

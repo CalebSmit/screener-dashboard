@@ -79,6 +79,7 @@ def _harness(tmp_path, fail=(), slow=1):
         return 0, f"merged {era}"
 
     def run(eras, **kw):
+        kw.setdefault("class_note", lambda: "")
         return R.control(eras, logs, cache, launch=launch, merge=merge, poll=0, say=lambda *a, **k: None,
                          sleep=lambda s: None, **kw)
     return run, logs, cache, launched, merged, peak
@@ -162,6 +163,44 @@ def test_an_era_merged_in_this_run_is_not_rebuilt(tmp_path):
     assert run(["presample", "main"]) == 0
     assert [e for e, _, _ in launched[n:]] == ["main"] * 41 and merged == [("presample", 48), ("main", 41)]
     assert R.status(logs, cache)[:2] == ["presample: merged in this run", "main: merged in this run"]
+
+
+# --------------------------------------------------------------------------- the class-level side file
+def _class_file(tmp_path, rows):
+    import pandas as pd
+    p = tmp_path / "facts_class.parquet"
+    pd.DataFrame(rows, columns=["ticker", "filed"]).assign(filed=lambda d: pd.to_datetime(d["filed"])).to_parquet(p)
+    return p
+
+
+def test_a_rebuild_says_so_when_the_class_side_file_is_missing_or_behind(tmp_path):
+    """Visa's and Berkshire's counts are not in the weekly download. Left alone, the side file
+    returns both to "no market value" once its newest count is 460 days old, and a rebuild would
+    bake that into every month without a word."""
+    import datetime as dt
+    today = dt.date(2026, 12, 3)                      # a fixed day: the note must not depend on the clock
+    assert "no facts_class.parquet" in R.class_facts_note(tmp_path / "facts_class.parquet", today)
+    fresh = _class_file(tmp_path, [("V", "2026-11-05"), ("V", "2026-07-29"), ("BRK-B", "2026-11-09")])
+    assert R.class_facts_note(fresh, today) == ""
+    assert R.class_facts_note(fresh, dt.date(2027, 4, 3)) == "", "149 days after the newest filing is still in date"
+    late = R.class_facts_note(fresh, dt.date(2027, 4, 5))
+    assert "is behind" in late and "V's newest filing in it is 2026-11-05 (151 days ago" in late
+    assert R.CLASS_FACTS_SCRIPT in late and (ROOT / R.CLASS_FACTS_SCRIPT).is_file()
+    assert R.CLASS_FACTS_MAX_AGE_DAYS == 150
+    import backtest_v2 as b2
+    assert R.CLASS_FACTS == ROOT / b2.CLASS_FACTS, "the file the engine joins"
+
+
+def test_the_note_is_said_once_before_the_build_and_never_stops_it(tmp_path):
+    import datetime as dt
+    run, logs, cache, launched, merged, _ = _harness(tmp_path)
+    assert run(["main"], class_note=lambda: "NOTE: the side file is behind") == 0
+    log = (logs / "controller.log").read_text(encoding="utf-8")
+    assert log.count("NOTE: the side file is behind") == 1 and log.index("NOTE:") < log.index("main:")
+    assert len(launched) == 41 and merged == [("main", 41)], "a note, never a refusal"
+    bad = tmp_path / "facts_class.parquet"
+    bad.write_text("not a parquet file")
+    assert "could not be read" in R.class_facts_note(bad, dt.date(2026, 12, 3))
 
 
 def test_it_runs_the_engine_and_nothing_else():

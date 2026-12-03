@@ -12236,8 +12236,10 @@ on `main` and clean from 01:49 to 02:22 for the data run.
 
 - The plan's "Next" on the instrument (the 34.1 free points; the fundamentals half from EDGAR's
   filed dates): the owner's step (2), not started.
-- A check that the class side file is not stale before a rebuild that adds months: written down in
-  three places, not enforced by code.
+- ~~A check that the class side file is not stale before a rebuild that adds months~~ - done later
+  the same night: `scripts/rebuild_months.py` says so, once, before it builds, if the side file is
+  missing or its newest filing is more than 150 days old (a note, never a refusal;
+  `--status` prints it too). Two more tests, twelve in all.
 - `_stmt_age_days` differing between two builds (seen 12-02): still not examined.
 
 ### Next

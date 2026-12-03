@@ -63,6 +63,38 @@ ERAS = {  # name: (start, end, extra arguments, tag of the part and output files
 }
 
 
+# Visa's and Berkshire's share counts come from a side file that is NOT part of the weekly filings
+# download (research/2026-11-19-engine-share-counts.md section 9f). A count is stale at 460 days, so
+# a side file nobody re-runs would quietly return both companies to "no market value" about fifteen
+# months on - and a rebuild is the moment that would be baked into every month. Each company files
+# a 10-Q or 10-K about every 91 days, so a newest filing older than this means one was missed.
+CLASS_FACTS = ROOT / "data" / "sec" / "pit" / "facts_class.parquet"
+CLASS_FACTS_SCRIPT = "research/measurements/2026-12-03-class-share-facts.py"
+CLASS_FACTS_MAX_AGE_DAYS = 150
+
+
+def class_facts_note(path: Path = CLASS_FACTS, today: _dt.date | None = None) -> str:
+    """One line to say before a rebuild if the class-level side file is absent or behind; "" if
+    it is in date. A note, never a refusal: a build without it is still a valid build, with no
+    market value for those two companies, and the ledger records which file a result ran on."""
+    today = today or _dt.date.today()
+    if not path.is_file():
+        return (f"NOTE: no {path.name} - Visa and Berkshire will have no market value in these months. "
+                f"Run: python {CLASS_FACTS_SCRIPT}")
+    try:
+        import pandas as pd
+        d = pd.read_parquet(path, columns=["ticker", "filed"])
+        newest = {t: pd.Timestamp(v).date() for t, v in d.groupby("ticker")["filed"].max().items()}
+    except Exception as e:  # noqa: BLE001 - a note must never stop a build
+        return f"NOTE: {path.name} could not be read ({type(e).__name__}); Visa and Berkshire may have no market value."
+    behind = {t: (today - v).days for t, v in newest.items() if (today - v).days > CLASS_FACTS_MAX_AGE_DAYS}
+    if not behind:
+        return ""
+    worst = max(behind, key=behind.get)
+    return (f"NOTE: {path.name} is behind - {worst}'s newest filing in it is {newest[worst]} ({behind[worst]} days ago; "
+            f"a filing arrives about every 91). Run: python {CLASS_FACTS_SCRIPT}  before building months it does not cover.")
+
+
 def n_months(start: str, end: str) -> int:
     """Month-ends in [start, end] - ``universe_history.month_ends`` counts the same ones."""
     s, e = _dt.date.fromisoformat(start), _dt.date.fromisoformat(end)
@@ -110,7 +142,8 @@ def _merge(era: str, K: int) -> tuple[int, str]:
 
 
 def control(eras: list[str], logs: Path, cache: Path, deadline: float | None = None, pool: int = POOL,
-            launch=_launch, merge=_merge, poll: float = 5.0, say=print, clock=time.time, sleep=time.sleep) -> int:
+            launch=_launch, merge=_merge, poll: float = 5.0, say=print, clock=time.time, sleep=time.sleep,
+            class_note=class_facts_note) -> int:
     logs.mkdir(parents=True, exist_ok=True)
 
     def note(msg: str) -> None:
@@ -119,6 +152,9 @@ def control(eras: list[str], logs: Path, cache: Path, deadline: float | None = N
             f.write(line + "\n")
         say(line, flush=True)
 
+    warn = class_note() if class_note else ""
+    if warn:
+        note(warn)
     for era in eras:
         if (logs / f"{era}.done").exists():
             note(f"{era}: already merged")
@@ -183,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     logs, cache = ROOT / "logs" / f"rebuild-{a.name}", ROOT / "cache"
     if a.status:
-        print("\n".join(status(logs, cache)))
+        print("\n".join(status(logs, cache) + [n for n in [class_facts_note()] if n]))
         return 0
     deadline = time.time() + 60 * a.minutes if a.minutes else None
     return control(a.eras or ["presample", "main"], logs, cache, deadline, pool=max(1, a.pool))
