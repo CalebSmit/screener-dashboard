@@ -12262,7 +12262,11 @@ on `main` and clean from 01:49 to 02:22 for the data run.
 one the owner-run overnight session already diagnosed, fixed and rehearsed on that very run - the
 test's premise, not the page, was wrong. Its fix is on `main`; the 18:00 retry publishes. Not
 re-done here. No stash. No open proposal on arrival.
-**Tests:** before 4,678 passed, 1 skipped (parallel, 4 min 4 s); after: see Ship gates.
+**Tests:** before 4,678 passed, 1 skipped (parallel, 4 min 4 s); after **4,679 passed, 1 skipped**
+(the new test). Gates: 2 dry run OK; 3 all three payload files parse (`node --check`, through Python -
+the tool guard refuses `node` directly), `index.html` 1,003,169 bytes; 4 clean; 5
+`rehearse_publish.py --changed-since origin/main` **REHEARSAL PASSED** (page tests, published claims,
+files restored byte for byte).
 **Owner queue / rotation:** Thursday BUILD; the top owner item (2026-12-01, "fix the measuring
 instrument first") outranks it, and its step (2) was "the 34.1 free points, then the fundamentals
 half from EDGAR's filed dates". Took that.
