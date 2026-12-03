@@ -849,10 +849,16 @@ written after a result); and **do not guard with the weighted-average share coun
 the slipped figure for 56 tickers. A rebuild is `python scripts/rebuild_months.py presample main` (then
 `lookahead`): two-month shards, 176 months in 68 minutes, and a stopped run resumes where it was.
 
-*Next:* the **34.1 free points** first (`lookahead.weight_buckets(cfg)` for the live figure). Then
-size the 49.0pp fundamentals half via SEC EDGAR's XBRL `companyconcept` endpoint, which is free
-and carries a `filed` date per fact; expect the 9.0pp of analyst-estimate metrics to have no free
-retrospective source and to be reportable only as permanently unmeasurable. **Do not buy the
+*Both halves of the old "Next" were already done* (found 2026-12-03,
+`research/2026-12-03-v2-free-points-and-tag-gaps.md`): `backtest_v2.py` has recomputed the "34.1 free
+points" every month since 2026-10-15 (measured: 33.11 of 34.46, no ticker frozen; the other 1.35,
+`price_target_upside`, needs analyst targets and was never free - `tests/test_backtest_v2.py` pins it),
+and the fundamentals half is `pit_record.py` on `companyfacts` with filed dates. **Do not queue either
+again.** *Next:* **XBRL tag coverage** - v2's filings record lacks six raw fields the live fetch has for
+up to 169 stocks (gross profit, dividends, interest, capex, EBITDA, long-term debt; 5.36 weight-points
+per stock re-mixed on the newest month); that note's section 4 is the build and its criteria. Then
+survivorship (`plan/research-engine.md` 4(d)). The analyst-estimate metrics (15.85 points with
+`price_target_upside`) stay reportable only as unmeasurable. **Do not buy the
 $199/yr delisted-price feed** - the owner decided 2026-10-15 to use **no paid data**; survivorship
 is narrowed with free sources or stated, never bought.
 

@@ -12252,3 +12252,101 @@ on `main` and clean from 01:49 to 02:22 for the data run.
    `_load_facts` admission rule are where to push.
 4. If the Smart App Control block returns (150 red tests, "Application Control" in the output), it
    is the owner's decision again - nothing here works around it.
+
+
+## 2026-12-03 - BUILD (owner's instrument item, step 2). Step 2 was already done in October: backtest v2 recomputes 33.1 of the "34.1 free points" every month, and the other 1.35 were never free. The real remaining free gap is filed-input coverage - measured, and a build written with its criteria first (Proposal OPEN)
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-02_130001-midday.log` (held back by its gates, and that work has since reached main). Data loop published? **no** - `logs/datarun-2026-12-03_020001.log` (refused by its publish gates (published-claims check failed); HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **52 days**; a standing programme, last advanced **8 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 50d. Shipped to readers: 14 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+**The data loop:** the 02:00 refusal (`test_a_flag_changes_neither_the_score_nor_the_rank`) is the
+one the owner-run overnight session already diagnosed, fixed and rehearsed on that very run - the
+test's premise, not the page, was wrong. Its fix is on `main`; the 18:00 retry publishes. Not
+re-done here. No stash. No open proposal on arrival.
+**Tests:** before 4,678 passed, 1 skipped (parallel, 4 min 4 s); after **4,679 passed, 1 skipped**
+(the new test). Gates: 2 dry run OK; 3 all three payload files parse (`node --check`, through Python -
+the tool guard refuses `node` directly), `index.html` 1,003,169 bytes; 4 clean; 5
+`rehearse_publish.py --changed-since origin/main` **REHEARSAL PASSED** (page tests, published claims,
+files restored byte for byte).
+**Owner queue / rotation:** Thursday BUILD; the top owner item (2026-12-01, "fix the measuring
+instrument first") outranks it, and its step (2) was "the 34.1 free points, then the fundamentals
+half from EDGAR's filed dates". Took that.
+
+### Did
+
+- **Found step (2) already done, and showed it on the data rather than the docstring.**
+  `research/measurements/2026-12-03-v2-free-points.py` reads all 176 built months: of
+  `lookahead.weight_buckets(cfg)`'s 34.46 price-restatable and price-derived points, **33.11 are
+  recomputed every month with no ticker frozen** (the price-restatable ones change in 99.9% of
+  month pairs; `max_drawdown_1y` in 37%, correctly - a trailing year's worst fall repeats - with a
+  median of 129 distinct values per ticker). The other **1.35, `price_target_upside`, divides by the
+  analysts' mean target and was never free**; v2 gives it weight 0. `backtest_v2.py` has done this
+  since 2026-10-15; the plan's "Next" was written 2026-10-09 and copied forward into CLAUDE.md and
+  `OWNER_FOCUS.md` without re-checking. The fundamentals half is `pit_record.py` on `companyfacts`
+  with filed dates (2026-10-15). Both corrected in `plan/backtest-v2.md`, CLAUDE.md priority 3 and
+  the owner item - so no session rebuilds them.
+- **A test pins it both ways:** `tests/test_backtest_v2.py::test_v2_scores_every_free_metric_whose_inputs_have_a_free_history`
+  - a free-bucket metric is zero-weighted in v2 exactly when one of its published lineage inputs is
+  in `pit_record.FIELD_CLASSES['no_free_history']`.
+- **Measured the gap that is actually left inside the scored universe:** coverage of filed inputs.
+  `2026-12-03-v2-statement-coverage.py` - v2's newest month (2026-08-31) against the newest live run,
+  496 common tickers, bank profile respected: **5.36 composite weight-points per stock** are scored on
+  a different mix in v2 because a statement metric the live run has is NaN; gross profit / assets
+  (153 stocks), FCF yield (62), sustainable growth (111), EBITDA's two metrics and ROIC are most of
+  it. Raw fields behind it: gross profit 169, dividends 117, interest expense 100, capex 66, long-term
+  debt 59, EBITDA 56.
+- **Found what those companies file** (`2026-12-03-v2-tag-discovery.py`: one `companyfacts` per gap
+  company, 278 downloads, concept names only, cached gitignored). Three kinds of gap: tags the record
+  does not read (e.g. `PaymentsOfOrdinaryDividends` 21, `InterestAndDebtExpense` 13,
+  `InterestExpenseOperating` 12); figures filed where the record does not look (**44 of 56 EBITDA
+  gaps are a missing EBIT** whose `pretax + interest` fallback has no interest - so interest expense
+  is the lever for EV/EBITDA, net debt/EBITDA and ROIC; 12 of 17 long-term-debt filers tag it only in
+  10-Ks); and nothing to find (89 gross-profit gaps file no cost-of-sales line - utilities, REITs,
+  insurers; 72 dividend gaps probably paid none).
+- **Wrote the build, criteria first, and left it for another session**:
+  `research/2026-12-03-v2-free-points-and-tag-gaps.md` section 4, `**Proposal status: OPEN**`.
+  Candidates are accepted only by agreement with the live figure (10% for 80%, at least 3 companies),
+  nothing that had a value may move in any of the 176 months, no live figure may move, the
+  definitional gaps stay stated, and a prediction (5.36 -> 4.5 or below; EBITDA gaps 56 -> 30 or
+  below) is reported pass or fail.
+
+### Evidence / research
+
+- Measurements only, on this repository's caches; every figure is in the three JSON files beside
+  the scripts. Not decision-grade under rule 5 and not about returns: they describe what the
+  backtest computes. XBRL element meanings used to reject candidates (cash interest paid, net
+  interest, minority/preferred dividends, acquisitions) are from the standard labels - not read
+  element by element, and the note's criterion a, not the label, decides acceptance.
+
+### Methodology changed
+
+- None. No file in `v2_experiments.RESULT_PATHS` touched; no ledger row staled; nothing the live
+  screener reads changed.
+
+### Tried and rejected
+
+- **Building the tag fix today.** It is my own proposal; the rule is that a proposal needs a
+  reader who did not write it. And `pit_record.py` is in `RESULT_PATHS`: a build is a ~70-minute
+  rebuild plus a ~25-minute rerun, which should start from a reviewed design.
+- **Correcting `lookahead.PRICE_RESTATABLE`** to drop `price_target_upside`: for what that module
+  measures (v1's bias, restating a snapshot at a past price with today's target held) the
+  classification is right. "Free to fix" was the plan's phrase, and that is what was corrected.
+- **Counting bank-like stocks' gaps** (a first pass gave 5.48): the bank profile weights most of
+  these metrics at 0, so a gap there changes nothing.
+
+### Set aside
+
+- Previous entry's Next 1 (confirm the 18:00 retry published): not yet possible at 06:00 - the
+  retry runs at 18:00. The 13:00 session cannot see it either; the next 06:00 session's health line will.
+- Next 2 (step (2) on the instrument): done - by finding it finished and measuring what is left.
+- Next 3 (a second reader for the overnight class-share-count build): not done; the instrument item
+  ranked first and its step turned out to need correcting. Still open for a session.
+- Next 4 (Smart App Control): not triggered; baseline green.
+- `_stmt_age_days` differing between two builds (12-02): still not examined.
+
+### Next
+
+1. **Decide the OPEN proposal** (`research/2026-12-03-v2-free-points-and-tag-gaps.md` section 4):
+   a session that did not write it reviews the candidate list and criteria, then builds or refuses.
+   Budget ~2 hours if it builds (refresh, rebuild 176 months, rerun 32 rows).
+2. Confirm the 18:00 retry published (`logs/datarun-2026-12-03_18*.log`).
+3. A second reader for the class-level share count (overnight build, note 9f).
