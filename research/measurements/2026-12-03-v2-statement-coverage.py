@@ -58,16 +58,27 @@ def main() -> dict:
     live = live.set_index("Ticker")
     common = sorted(set(v2.index) & set(live.index))
 
+    # A bank-like stock is scored on ``bank_metric_weights`` in the categories that table names,
+    # where most of these metrics carry 0 - a gap there changes nothing, so it is not counted.
+    bank_cfg = dict(cfg)
+    bank_cfg["metric_weights"] = {**cfg["metric_weights"], **(cfg.get("bank_metric_weights") or {})}
+    bank_w = lookahead.composite_metric_weights(bank_cfg)
+    is_bank = live["_is_bank_like"].fillna(False).astype(bool) if "_is_bank_like" in live else \
+        pd.Series(False, index=live.index)
+
+    def w_for(t, m):
+        return bank_w.get(m, 0.0) if is_bank.get(t, False) else weights[m]
+
     rows = []
     for m in metrics:
         a, b = v2.loc[common, m], live.loc[common, m]
-        missing = [t for t in common if pd.isna(a[t]) and pd.notna(b[t])]
+        missing = [t for t in common if pd.isna(a[t]) and pd.notna(b[t]) and w_for(t, m) > 0]
         inputs = [row[1] for row in ml.LINEAGE[m]["inputs"]]
         rows.append({"metric": m, "weight": round(weights[m], 3),
                      "v2_coverage": round(float(a.notna().mean()), 3),
                      "live_coverage": round(float(b.notna().mean()), 3),
                      "live_only": len(missing), "v2_only": int((a.notna() & b.isna()).sum()),
-                     "lost_weight_points": round(weights[m] * len(missing) / len(common), 3),
+                     "lost_weight_points": round(sum(w_for(t, m) for t in missing) / len(common), 3),
                      "lineage_inputs": inputs, "live_only_tickers": missing})
 
     # Which raw statement fields does v2's own rebuild lack for the live-only tickers? Rebuild the

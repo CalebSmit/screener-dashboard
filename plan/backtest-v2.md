@@ -622,8 +622,8 @@ system talks itself into noise.
    other 1.35 (`price_target_upside`) divides by the analysts' target and was never free (weight 0 in
    v2; `tests/test_backtest_v2.py::test_v2_scores_every_free_metric_whose_inputs_have_a_free_history`).
    The fundamentals half is `pit_record.py`. **The live Next, in order:** (i) **XBRL tag coverage** -
-   the filings record misses gross profit for 173 stocks, dividends 117, interest 104, capex 70, EBITDA
-   60, long-term debt 60 that the live fetch has (5.48 weight-points per stock re-mixed on the newest
+   the filings record misses gross profit for 169 stocks, dividends 117, interest 100, capex 66, EBITDA
+   56, long-term debt 59 that the live fetch has (5.36 weight-points per stock re-mixed on the newest
    month); the note's section 4 is the build with criteria fixed first. (ii) Step 2, survivorship, by
    `plan/research-engine.md` 4(d)'s route.
 4. A/B regression harness with confidence intervals.

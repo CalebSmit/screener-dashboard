@@ -855,7 +855,7 @@ points" every month since 2026-10-15 (measured: 33.11 of 34.46, no ticker frozen
 `price_target_upside`, needs analyst targets and was never free - `tests/test_backtest_v2.py` pins it),
 and the fundamentals half is `pit_record.py` on `companyfacts` with filed dates. **Do not queue either
 again.** *Next:* **XBRL tag coverage** - v2's filings record lacks six raw fields the live fetch has for
-up to 173 stocks (gross profit, dividends, interest, capex, EBITDA, long-term debt; 5.48 weight-points
+up to 169 stocks (gross profit, dividends, interest, capex, EBITDA, long-term debt; 5.36 weight-points
 per stock re-mixed on the newest month); that note's section 4 is the build and its criteria. Then
 survivorship (`plan/research-engine.md` 4(d)). The analyst-estimate metrics (15.85 points with
 `price_target_upside`) stay reportable only as unmeasurable. **Do not buy the

@@ -15,7 +15,7 @@ month, with no ticker frozen in any of them**; the remaining **1.35 (`price_targ
 free** - it divides by the analysts' mean target, which has no free history, and v2 correctly gives
 it weight 0. A test now pins that both ways. The instrument's real remaining free gap *inside the
 scored universe* is **coverage of the filed inputs**: a filings-only record lacks whatever XBRL tag a
-company did not use, and on the newest built month that costs **5.48 composite weight-points per
+company did not use, and on the newest built month that costs **5.36 composite weight-points per
 stock on average** against the live fetch (section 2), almost all of it six raw fields. Section 3
 lists which concepts those companies actually file, and section 4 is the build, with its pass/fail
 criteria written before any code.
@@ -72,7 +72,7 @@ missing points.
 | Metric | Weight | v2 coverage | Live coverage | Live only | v2 only | "Lost" |
 |---|---|---|---|---|---|---|
 | gross_profit_assets | 4.84 | 0.579 | 0.885 | 153 | 1 | 1.493 |
-| fcf_yield | 9.90 | 0.798 | 0.913 | 68 | 11 | 1.357 |
+| fcf_yield | 9.90 | 0.798 | 0.913 | 62 | 11 | 1.238 |
 | roic | 6.38 | 0.819 | 0.903 | 43 | 1 | 0.553 |
 | ev_ebitda | 5.50 | 0.802 | 0.897 | 49 | 2 | 0.543 |
 | net_debt_to_ebitda | 4.40 | 0.790 | 0.897 | 55 | 2 | 0.488 |
@@ -80,19 +80,115 @@ missing points.
 | beneish_m_score | 1.76 | 0.724 | 0.843 | 61 | 2 | 0.216 |
 | piotroski_f_score | 3.52 | 0.968 | 0.994 | 14 | 1 | 0.099 |
 | (seven others) | | | | | | 0.30 |
-| **Total** | | | | | | **5.48** |
+| **Total** | | | | | | **5.36** |
 
-Raw fields NaN in v2's rebuild among the 288 tickers with any such gap: **grossProfit 173** (and the
-Beneish cost-of-goods inputs with it), **dividendsPaid 117**, **interestExpense 104**, **capex 70**,
-**ebitda 60**, **longTermDebt 60**, the Beneish SG&A / PP&E / receivables inputs 63-166. By sector the
+A bank-like stock (46 in the live run) is scored on `bank_metric_weights` in Valuation and Quality,
+where most of these metrics carry 0; a gap there changes nothing and is not counted (counting it gave
+5.48 on a first pass). Raw fields NaN in v2's rebuild among the 284 tickers with any counted gap:
+**grossProfit 169** (and the Beneish cost-of-goods inputs with it), **dividendsPaid 117**,
+**interestExpense 100**, **capex 66**, **longTermDebt 59**, **ebitda 56**, the Beneish SG&A / PP&E /
+receivables inputs 69-162. By sector the
 gross-profit gap is Financials 34, Industrials 32, Utilities 27, Real Estate 19 - so part of it is
 companies whose income statement has no cost-of-sales line at all, where the live source synthesises
 one. That part is definitional, not a missing tag, and section 4 keeps the two apart.
 
 ## 3. What the gap companies file (`2026-12-03-v2-tag-discovery.py`)
 
-*Filled in below once the download finishes (one `companyfacts` per gap company).*
+One `companyfacts` download for each of the 278 companies with a gap in one of the six fields (bank-
+like stocks excluded where the bank profile gives the metric weight 0), keeping only which us-gaap
+concepts each files with USD facts in a 10-K or 10-Q (`data/sec/pit/concept_census/`, gitignored).
+"Record tag" means a concept `pit_record.C` already reads for the field; "since 2025" means a period
+ending on or after 2025-01-01.
+
+| Field | Gap companies | File no candidate since 2025 | Already file a record tag since 2025 | ... only in 10-Ks |
+|---|---|---|---|---|
+| grossProfit | 169 | **89** | 13 | 2 |
+| dividendsPaid | 117 | **72** | 15 | 5 |
+| interestExpense | 100 | 7 | 22 | 10 |
+| capex | 66 | 3 | 15 | 3 |
+| longTermDebt | 59 | 13 | 17 | **12** |
+| ebitda | 56 | 0 | **46** | 2 |
+
+What it shows - three different kinds of gap, which need three different fixes:
+
+1. **Concepts the record does not read (a tag list fix).** The candidates found most often:
+   interest - `InterestAndDebtExpense` 13, `InterestExpenseOperating` 12; dividends -
+   `PaymentsOfOrdinaryDividends` 21; capex - `PaymentsForCapitalImprovements` 12,
+   `PaymentsToAcquireOtherProductiveAssets` 11, `PaymentsToAcquireRealEstate` 13; gross profit -
+   `CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization` 23. Each is a *candidate*:
+   whether it means what the engine's input means is decided in section 4 by agreement with the live
+   figure, not by its name. Several names that match the patterns are rejected outright because they
+   measure something else: `InterestPaidNet` (78 - cash paid, not the expense),
+   `InterestIncomeExpenseNet` / `...NonoperatingNet` (net of interest *income*, can change sign),
+   `PaymentsOfDividendsMinorityInterest` and `...PreferredStock...` (not the common dividend),
+   `PaymentsToAcquireBusinessesNetOfCashAcquired` (acquisitions are not capex), and the
+   `...AccumulatedDepreciation...` / `...AmortizationExpenseYearN` disclosures (balances and
+   schedules, not the year's charge).
+2. **The figure is filed, but not where the record looks (a formation fix).** EBITDA is the clear
+   case: 46 of its 56 gap companies file a record tag, and in **44 of the 56 the missing half is EBIT,
+   not D&A** - no `OperatingIncomeLoss` (the Exxon case of 2026-10-24) and then the fallback
+   `pretax + interest` fails because interest expense is missing too. So **fixing interest expense is
+   what fixes EBITDA**, and with it EV/EBITDA, net debt / EBITDA and ROIC (5.5 + 4.4 + 6.38 points of
+   weight). Long-term debt is the other: 12 of the 17 companies that file a record tag file it only
+   in 10-Ks, so the record, which reads the balance sheet at the latest quarter's date, finds nothing.
+3. **Nothing to find (a definitional gap, stated rather than filled).** 89 of the 169 gross-profit
+   gaps file no cost-of-sales concept at all - utilities, REITs, insurers and exchanges whose income
+   statements have no such line; the live source synthesises one. 72 of the 117 dividend gaps file
+   no dividend concept since 2025, which for most will mean they paid none; reading absence as zero
+   is a definitional choice with consequences (sustainable growth = ROE x retention) and is **not**
+   part of this build.
 
 ## 4. The build, and its criteria - written before any code
 
-*Below, after section 3.*
+**Proposal status: OPEN** - widen backtest v2's filed-input reading (`pit_record.C` tag tuples,
+`sec_fundamentals.FACT_CONCEPTS`) and let a balance-sheet item disclosed only at the year end stand
+in for the latest quarter, under criteria a-f below; for a session that did not write this note to
+review, then build or refuse.
+
+The build, in order (one session; budget the 176-month rebuild, ~70 min, and the 32-row rerun,
+~25 min with `--jobs 4`):
+
+1. **Add the candidate concepts to `sec_fundamentals.FACT_CONCEPTS`** and refresh the facts cache
+   once (`refresh_companyfacts(force=True)`, ~3 min). First check every live reader of
+   `facts.parquet` (`sec_crosscheck`, `valuation_history`, `sec_fundamentals`'s own readers) selects
+   concepts by name and so cannot be moved by extra rows - a live figure that moves is a failed
+   build, because this is a backtest change.
+2. **Append** each accepted candidate to the end of its `pit_record.C` tuple (first with data wins,
+   so nothing that has a value today can change - criterion c checks it).
+3. **The year-end fallback for long-term debt only**: where no value exists at the latest quarter's
+   date, the latest 10-K value no more than 15 months old. Not for any other field in this build.
+4. Rebuild (`python scripts/rebuild_months.py presample main`, then `lookahead`), rerun every ledger
+   row, `report`, and quote the ledger's movement as a *Backtest observation* only (rule 5).
+
+**Criteria, fixed here before any code; not to be adjusted after a result:**
+
+- **a. Each candidate earns its place by agreement, not by its name.** On v2's newest built month,
+  among the companies the candidate fills where the live run also has the field, its value is within
+  **10%** of the live value for at least **80%** of them (the months differ, so some timing
+  disagreement is expected). A candidate below that bar is **not added** - it is listed in this note
+  as refused with its agreement rate. No candidate is added that fills fewer than **3** companies.
+- **b. The year-end fallback earns its place the same way** (criterion a's bar, on long-term debt).
+- **c. Nothing that had a value moves.** Across all 176 months, every raw field that was finite
+  before the build is unchanged after it, for every name-month; only NaN -> value changes are
+  allowed. A single exception fails the build.
+- **d. Prediction, reported pass or fail:** on the newest built month the coverage measurement's
+  "lost" total (section 2, re-run with the same script) falls from **5.36 to 4.5 or below**, and
+  EBITDA's live-only count from **56 to 30 or below** (interest expense is the lever).
+- **e. No live figure moves** (step 1's check): the published payload regenerated from the newest
+  run with the build's code is byte-identical (`scripts/rehearse_publish.py`), because nothing in a
+  published run may read the new concepts.
+- **f. The definitional gaps stay gaps:** no zero-dividend imputation, no synthesised gross profit,
+  and the 89 + 72 companies are stated in the build's note as the residual.
+
+What this build cannot do, said in advance: it narrows the difference between v2's screener and the
+live one; it does not touch survivorship (23% of member-months unscored over the 176 months, 41% in
+2012 - `plan/research-engine.md` 4(d)) and cannot make the 15.85 analyst-estimate points measurable.
+
+## 5. Sources
+
+Not a literature note: every number is a measurement on this repository's own caches, reproducible
+with the three scripts named above (JSON beside each). The XBRL element definitions relied on for the
+rejections in section 3 are the US GAAP Financial Reporting Taxonomy's
+(https://xbrl.us/xbrl-taxonomy/ - element names are self-describing for these; `InterestPaidNet`'s
+cash basis and `...NonoperatingNet`'s netting are in their standard labels) - **not read** element
+by element this session; criterion a's agreement test is what decides acceptance, not the label.

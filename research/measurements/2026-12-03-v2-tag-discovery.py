@@ -117,6 +117,25 @@ def main(limit: int | None = None) -> dict:
             "candidate_concepts_any_year": dict(cnt.most_common(25)),
             "no_recent_candidate": sorted(none_found),
         }
+    # Of the gap companies, how many already file one of the concepts the record *reads* for that
+    # field (``pit_record``'s tag tuple) for a period since 2025 - and in 10-Qs, or only in 10-Ks?
+    # A gap there is not a missing tag but how the record forms the figure (a balance-sheet item
+    # disclosed only at the year end has no value at the latest quarter's date; a cash-flow line
+    # with a missing comparative cannot make a trailing twelve months).
+    import pandas as pd
+    import pit_record as pr
+    facts = pd.read_parquet(ROOT / "data" / "sec" / "pit" / "facts.parquet")
+    facts = facts[facts["end"] >= "2025-01-01"]
+    record_tags = {"grossProfit": pr.C["gross_profit"] + pr.C["cogs"], "capex": pr.C["capex"],
+                   "dividendsPaid": pr.C["dividends"], "interestExpense": pr.C["interest"],
+                   "ebitda": pr.C["operating_income"] + pr.C["d_and_a"], "longTermDebt": pr.C["lt_debt"]}
+    for field, tags in record_tags.items():
+        missing = [t for t in have if field in want[t]]
+        sub = facts[facts["ticker"].isin(missing) & facts["concept"].isin(tags)]
+        forms = sub.groupby("ticker")["form"].agg(lambda s: set(x[:4] for x in s))
+        result["fields"][field]["record_tags"] = list(tags)
+        result["fields"][field]["already_file_a_record_tag"] = int(len(forms))
+        result["fields"][field]["of_which_10k_only"] = sorted(t for t, f in forms.items() if f == {"10-K"})
     OUT.write_text(json.dumps(result, indent=1), encoding="utf-8")
     return result
 
@@ -129,7 +148,9 @@ if __name__ == "__main__":
     print(f"gap companies {r['gap_companies']}, censused {r['fetched']}")
     for field, v in r["fields"].items():
         print(f"\n{field}: {v['companies_missing_it']} companies missing it; "
-              f"{len(v['no_recent_candidate'])} file no candidate concept for a period since 2025")
+              f"{len(v['no_recent_candidate'])} file no candidate concept for a period since 2025; "
+              f"{v['already_file_a_record_tag']} already file a tag the record reads "
+              f"({len(v['of_which_10k_only'])} only in 10-Ks)")
         for c, n in list(v["candidate_concepts_recent"].items())[:12]:
             print(f"   {n:4d}  {c}")
     print("\nDONE")

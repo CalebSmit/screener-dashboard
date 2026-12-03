@@ -83,7 +83,7 @@ Two things still outrank this file, and neither is negotiable:
   month since 2026-10-15 (checked on all 176 months: none held still; one small input, the
   analysts' price target, was never obtainable free and is openly left out). Nothing to build there.
   **What is actually left inside the stocks the test already covers** is that it reads the companies'
-  filings with a shorter list of accounting labels than they use, so for up to 173 stocks it cannot
+  filings with a shorter list of accounting labels than they use, so for up to 169 stocks it cannot
   find gross profit, dividends, interest, capital spending, EBITDA or long-term debt that the live
   page has. Measured and written up with pass/fail checks before any code:
   `research/2026-12-03-v2-free-points-and-tag-gaps.md`. **Next on the instrument:** build that
