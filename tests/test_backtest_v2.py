@@ -44,6 +44,29 @@ def test_every_unmeasurable_metric_is_a_real_metric():
     assert set(v2.UNMEASURABLE_METRICS) <= set(fe.METRIC_COLS)
 
 
+def test_v2_scores_every_free_metric_whose_inputs_have_a_free_history():
+    """2026-12-03. ``plan/backtest-v2.md`` called ``lookahead``'s price-restatable and price-derived
+    buckets "34.1 free points" and the priorities named them the next step for weeks after
+    ``backtest_v2`` had begun recomputing them every month (built 2026-10-15; measured on the 176
+    built months by ``research/measurements/2026-12-03-v2-free-points.py``: no ticker frozen in any
+    of them). One of them was never free: ``price_target_upside`` divides by the analysts' mean
+    target, which has no free history. Pinned both ways, from the code rather than a number: a free-
+    bucket metric is zero-weighted in v2 exactly when one of its published inputs has no free
+    history, so the "free" accounting cannot drift from what v2 actually scores."""
+    import lookahead
+    import metric_lineage as ml
+    import pit_record as pr
+    no_free = set(pr.FIELD_CLASSES["no_free_history"])
+    weighted = {m for m, w in lookahead.composite_metric_weights(CFG).items() if w > 0}
+    free = (set(lookahead.PRICE_RESTATABLE) | set(lookahead.PRICE_DERIVED_HELD)) & weighted
+    assert free, "no weighted metric in the free buckets - the premise of this test is gone"
+    for m in sorted(free):
+        inputs = {row[1] for row in ml.LINEAGE[m]["inputs"]}
+        needs_estimates = bool(inputs & no_free)
+        assert (m in v2.UNMEASURABLE_METRICS) == needs_estimates, (m, sorted(inputs & no_free))
+    assert "price_target_upside" in free and "price_target_upside" in v2.UNMEASURABLE_METRICS
+
+
 # --------------------------------------------------------------------------- one computation
 def test_the_fetch_and_v2_share_one_price_history_function():
     src = (ROOT / "factor_engine.py").read_text(encoding="utf-8")
