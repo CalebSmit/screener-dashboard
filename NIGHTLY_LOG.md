@@ -12056,3 +12056,60 @@ content) is merged into this branch, so the runner judges both again.
    which should be green with no commit.
 2. Then the **Visa/Berkshire build** against criteria e-k, using 9c plus the two
    specifications in 9e.
+
+
+## 2026-12-02 (owner-run, 22:45) - The day's two held-back sessions merged: the parquet block was not in effect tonight (suite 4,643 passed), though Smart App Control still reads "enforcing"
+
+**Health (rule 8, all five):** last code session ran? **held back by its gates (work kept on its branch, not on main)** - `logs/nightly-2026-12-02_130001-midday.log` (held back by its gates (work kept on its branch, not on main): Run finished with failing gates - see above.). Data loop published? yes - `logs/datarun-2026-12-02_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **51 days**; a standing programme, last advanced **7 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 49d. Shipped to readers: 15 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days. **Held back by the gates, not on main:** `origin/nightly/2026-12-02-2` (5 commits, newest: NIGHTLY_LOG 2026-12-02 (13:00): second reader on share-count 9c; parquet still blocked); `origin/nightly/2026-12-02` (2 commits, newest: NIGHTLY_LOG 2026-12-02: Smart App Control blocks parquet (owner decision); Visa/Berkshire ) - see prompts/nightly.md, "Work the gates held back".
+
+**Owner, in chat:** *"ok, how did the runs go last night"*, then, told that both of the day's code
+sessions were held back and the suite was green again, *"Yes, merge it"*.
+`logs/.owner-session` held from 22:49; removed at the end.
+
+### Found
+
+- The 02:00 run published normally (499 scored, HEALTH: PASS, live in 62 s). The 18:00 retry was a
+  no-op, as designed.
+- The 06:00 and 13:00 sessions both ran and both failed gate 1 on **150 inherited failures**: the
+  two entries above this one say why (Windows Smart App Control enforcing; pyarrow's and QuantLib's
+  DLLs refused). Their work stayed on `origin/nightly/2026-12-02` and `-2`.
+- **At 22:38-22:44 the block was not in effect.** `VerifiedAndReputablePolicyState` is still **1**
+  (enforcing), but `QuantLib`, `pyarrow.parquet`, `pyarrow.dataset` and `pyarrow.acero` all import,
+  a month file reads, and the full suite is **4,643 passed, 1 skipped**, no "Application Control"
+  line anywhere in its output. **Why it lifted is not known** - nothing in this folder changed, and
+  nothing ran between 13:16 and 22:38 to say when. It may return. Nothing was done to the setting.
+
+### Did
+
+- Merged `origin/nightly/2026-12-02-2` (which contains `-2026-12-02`): the share-count note's
+  section 9 (Visa and Berkshire - the source measured, criteria e-k fixed before the build) and 9e
+  (the second reader: cleared, two specifications pinned), four measurement scripts, and both
+  sessions' log entries. Prose and read-only scripts; no engine file, so the ledger stays level.
+- `OWNER_FOCUS.md`: the 2026-12-01 item no longer says the build is waiting on the block.
+
+### Evidence / research
+
+- None new. The registry value and the four imports are the measurement.
+
+### Methodology changed
+
+- None.
+
+### Ship gates
+
+- Run on the merged tree with this entry in it: see the commit that follows this one in `git log` -
+  gate 1, 2, 3 and 5 all passed before the push (figures in the merge commit's message).
+
+### Set aside
+
+- The Visa/Berkshire build itself (note section 9c-9e): not started tonight - the owner asked for a
+  merge, and it is the 06:00 session's by the queue.
+- Why Smart App Control stopped refusing the DLLs: not investigated beyond the registry value.
+
+### Next
+
+1. **Read the 02:00 log on 2026-12-03 before anything else.** If it says "Application Control" the
+   block is back: the run is refused, the site keeps the 12-02 page, and that is the owner's
+   decision again - do not work around it.
+2. If the suite is green at 06:00: build the Visa/Berkshire class-level count to section 9's
+   criteria (rebuild in two-month shards; `plan/backtest-v2.md`).

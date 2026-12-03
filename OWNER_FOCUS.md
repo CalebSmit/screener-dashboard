@@ -65,6 +65,10 @@ Two things still outrank this file, and neither is negotiable:
   **2026-12-02 (13:00): the design was checked by a second session** against every Visa filing since
   2011 (all 64 carry the count it needs); cleared, with two details pinned. Still waiting on the same
   Smart App Control decision before it can be built.
+  **2026-12-02 (22:45, owner-run): the block was not in effect tonight** - all four libraries load
+  and the full suite passes (4,643), though Windows still reports Smart App Control as enforcing, so
+  it may return. Both sessions' work is merged (owner: *"Yes, merge it"*). The build can go ahead
+  whenever the suite is green; the Smart App Control setting is still the owner's to decide.
   **Also decided in the same message, recorded so no session guesses:**
   **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
   fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not
