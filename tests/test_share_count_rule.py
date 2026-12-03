@@ -236,7 +236,8 @@ def test_only_share_counts_and_per_share_figures_are_converted():
     by = {c: (float(g["raw"].iloc[0]), float(g["val"].iloc[0])) for c, g in F._by.items()}
     assert by[NI] == (14.88e9, 14.88e9) and by["Assets"] == (77e9, 77e9)
     assert by[BS] == (2.46e9, pytest.approx(24.6e9)) and by[EPS] == (5.98, pytest.approx(0.598))
-    assert pr.SHARE_COUNT_CONCEPTS == set(pr.C["shares_out"] + pr.C["cover_shares"] + pr.C["diluted_shares"])
+    assert pr.SHARE_COUNT_CONCEPTS == set(pr.C["shares_out"] + pr.C["cover_shares"] + pr.C["diluted_shares"]
+                                          + (pr.LISTED_LINE,))     # the class-level count, 2026-12-03
     assert pr.PER_SHARE_CONCEPTS == set(pr.C["eps"])
 
 

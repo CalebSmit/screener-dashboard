@@ -120,6 +120,40 @@ EQUIVALENT_UNITS = {"BRK-B": 1500.0}
 WAVG_FOR_COUNT = ("WeightedAverageNumberOfSharesOutstandingBasic",
                   "WeightedAverageNumberOfDilutedSharesOutstanding")
 
+# Two companies tag their share counts per class, and the SEC's companyfacts carries only facts
+# with no dimension - so the three sources above hold nothing usable for either, and after
+# 2026-12-02 both had no market value at all (Visa in 176 months, Berkshire in 123). Their count
+# comes from the per-class facts in each filing's own XBRL instance, written to a side file by
+# research/measurements/2026-12-03-class-share-facts.py under this one concept name
+# (research/2026-11-19-engine-share-counts.md section 9: the design and its criteria e-k, fixed
+# before this was built). It is the listed line's own count - every class converted into the
+# line that is scored - so ``EQUIVALENT_UNITS`` is NOT applied to it. By name, these two only:
+# the other multi-class companies in the index list each class separately.
+LISTED_LINE = "ListedLineSharesOutstanding"
+CLASS_LEVEL_TICKERS = ("V", "BRK-B")
+
+
+def berkshire_listed_line(cover_class_a: float, cover_class_b: float) -> float:
+    """Berkshire in Class B shares: one Class A converts into 1,500 Class B (fixed since the
+    January 2010 split). On the 2026-12-01 run this equals the live page's count to the share."""
+    return cover_class_a * EQUIVALENT_UNITS["BRK-B"] + cover_class_b
+
+
+def as_converted_average(averages):
+    """Visa's own as-converted count: of its class A diluted weighted averages - which assume
+    every class B, class C and preferred share converted - the one for the **shortest period
+    ending on the newest period end** (the quarter in a 10-Q, never the year to date, which lags
+    up to four and a half months more; the year in a 10-K, which files no fourth quarter).
+
+    ``averages`` is (start, end, value) per fact; returns one of them, or None. A filing's
+    instance carries no conversion rate, and the rates move with the litigation escrow, so a
+    point count would have to be built from rates read out of prose (note section 9e)."""
+    avgs = [(pd.Timestamp(s), pd.Timestamp(e), float(v)) for s, e, v in averages if s and e and v and float(v) > 0]
+    if not avgs:
+        return None
+    newest = max(e for _, e, _ in avgs)
+    return min((a for a in avgs if a[1] == newest), key=lambda a: (a[1] - a[0], a[2]))
+
 BENEISH = ("net_receivables", "revenue", "cogs", "current_assets", "ppe", "total_assets",
            "depreciation", "sga", "lt_debt", "current_liab")
 
@@ -178,7 +212,7 @@ FIELD_CLASSES = {
 # the 10-for-1 split was 7 June, and the next 10-Q arrived in late August (194 name-months, 77
 # tickers, at exact split ratios). A trailing EPS built from a pre-split fiscal year and
 # post-split year-to-dates had the same fault inside one number.
-SHARE_COUNT_CONCEPTS = frozenset(C["shares_out"] + C["cover_shares"] + C["diluted_shares"])
+SHARE_COUNT_CONCEPTS = frozenset(C["shares_out"] + C["cover_shares"] + C["diluted_shares"] + (LISTED_LINE,))
 PER_SHARE_CONCEPTS = frozenset(C["eps"])
 
 
@@ -237,14 +271,16 @@ class Filed:
                 k *= r
         return k
 
-    def latest_dated(self, concepts, instant: bool):
+    def latest_dated(self, concepts, instant: bool | None):
         """(value, period end, filed) of the latest-dated fact of the first of ``concepts`` that
-        has one - an instant, or a duration. The value is on ``as_of``'s share basis."""
+        has one - an instant, a duration, or (``None``) either. The value is on ``as_of``'s
+        share basis."""
         for c in concepts:
             g = self._by.get(c)
             if g is None:
                 continue
-            g = g[g["start"].isna()] if instant else g[g["start"].notna()]
+            if instant is not None:
+                g = g[g["start"].isna()] if instant else g[g["start"].notna()]
             if g.empty:
                 continue
             r = g.sort_values(["end", "filed"], kind="mergesort").iloc[-1]
@@ -584,6 +620,8 @@ def split_after(splits: pd.DataFrame | None, ticker: str, as_of) -> float:
 def share_count(F: Filed, ticker: str, value_of=None):
     """(share count on ``F.as_of``'s basis, how it was chosen) - NaN where the filings cannot say.
 
+    0. For the two companies in ``CLASS_LEVEL_TICKERS``, the listed line's own count from the
+       per-class facts (``LISTED_LINE``), where one dated within ``STALE_DAYS`` exists.
     1. Three sources, each the latest visible on the day: the balance-sheet count, the
        cover-page count, and the weighted-average count of the latest period.
     2. A source dated more than ``STALE_DAYS`` before the day is not used.
@@ -602,6 +640,17 @@ def share_count(F: Filed, ticker: str, value_of=None):
     """
     def fresh(x):
         return x is not None and (F.as_of - x[1]).days <= STALE_DAYS
+
+    # Visa and Berkshire: the listed line's own count from the per-class facts, where the side
+    # file holds one in date. It is already in the shares that are scored, so no unit is applied;
+    # the backstop still is. Without it (a checkout with no side file) the rule below stands.
+    if ticker in CLASS_LEVEL_TICKERS:
+        ll = F.latest_dated((LISTED_LINE,), None)
+        if fresh(ll) and ll[0] > 0:
+            mv = value_of(ll[0]) if value_of is not None else np.nan
+            if np.isfinite(mv) and mv < MIN_MARKET_VALUE:
+                return np.nan, "under-floor"
+            return ll[0], "listed-line"
 
     bs, cv = F.latest_dated(C["shares_out"], True), F.latest_dated(C["cover_shares"], True)
     wa = F.latest_dated(WAVG_FOR_COUNT, False)
