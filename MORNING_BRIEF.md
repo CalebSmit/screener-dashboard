@@ -1,4 +1,4 @@
-# Morning Brief - Wednesday 02 December 2026, 13:16
+# Morning Brief - Thursday 03 December 2026, 02:20
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -7,21 +7,21 @@ history is in `NIGHTLY_LOG.md`.
 
 | | |
 |---|---|
-| Data run (2 AM) | **completed** - last ran today |
-| Code session (latest) | **held back by its gates (work kept on its branch, not on main)** - last ran today |
+| Data run (2 AM) | **refused by its publish gates (published-claims check failed)** - last ran today |
+| Code session (latest) | **held back by its gates, and that work has since reached main** - last ran today |
 | Dashboard data from | 2026-12-02 02:00 |
 | Stocks scored | 499 |
 | With a price | 499/499 |
 | With an analyst target | 497/499 |
 | Top 5 | EXPE, APA, VLO, SNDK, EG |
 | Ranking's lean on growth | -0.021 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 16 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (33 days ago, bound 40) |
+| Shipped to readers | 15 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Evidence for weight changes | 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (34 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 452/487 within 5%; 22 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 6 days ago |
-| Top 25, worth a look | EXPE (#1: equity 6.2% of assets); HST (#7: net income 1.29x after-tax operating income); PSX (#9: net income 1.28x after-tax operating income); DXCM (#14: operating cash flow 36% off the filing); CF (#18: net income 15% off the filing) |
-| Data run timing | **17 min** total; slowest `fetch.tickers` 557 s, `snapshot` 158 s, `context.sec_insider` 131 s; 0 tickers rate-limited |
-| Code-session login | 2026-12-30 20:32 (28 days) |
+| Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 452/487 within 5%; 23 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 7 days ago |
+| Top 25, worth a look | EXPE (#1: equity 6.2% of assets); HST (#2: net income 1.29x after-tax operating income); PSX (#9: net income 1.28x after-tax operating income); DXCM (#13: operating cash flow 36% off the filing); CF (#25: net income 15% off the filing) |
+| Data run timing | **17 min** total; slowest `fetch.tickers` 546 s, `context.sec_insider` 158 s, `snapshot` 140 s; 0 tickers rate-limited |
+| Code-session login | 2026-12-30 20:32 (27 days) |
 | Context coverage | options usable 469/499 (30 quotes-closed) - insider from SEC 499/499 - earnings variability 440 |
 
 ## Coming up
@@ -29,12 +29,15 @@ history is in `NIGHTLY_LOG.md`.
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-04 (in 2 days) - The expected move's first one-month reading: readings before 2026-11-04 recorded no price and are excluded, not spliced. (The ATM volatility and the skew restart under our own construction from the 2026-11-27 log - see 2026-12-28.) `METHODOLOGY_CHANGELOG.md`
-- 2026-12-15 (in 13 days) - Decide the year-to-date-column proposal (score a stock on the filed twelve months when its operating cash flow provably counts part of a year twice): re-run `research/measurements/2026-11-17-ytd-signature-history.py`; section 7's four conditions were written before any further page was read. Its status line reads WAITING, not OPEN, until then. `research/2026-11-17-ytd-in-a-quarterly-column.md`
-- 2026-12-15 (in 13 days) - Re-run the filing cross-check's range table over the runs from 2026-11-18 (`research/measurements/2026-11-17-filing-crosscheck-range.py`); promote total assets, equity and operating cash flow to a gate at 25 only if each stayed <= 5 on every one. The 2026-11-16 re-run was NOT met (operating cash flow 10; section 6). Read section 7 first: the check cannot see 20 companies whose filings the SEC's record stopped carrying, and the rule is unchanged by that. `research/2026-10-14-yahoo-vs-sec.md`
+- 2026-12-04 (in 1 day) - The expected move's first one-month reading: readings before 2026-11-04 recorded no price and are excluded, not spliced. (The ATM volatility and the skew restart under our own construction from the 2026-11-27 log - see 2026-12-28.) `METHODOLOGY_CHANGELOG.md`
+- 2026-12-15 (in 12 days) - Decide the year-to-date-column proposal (score a stock on the filed twelve months when its operating cash flow provably counts part of a year twice): re-run `research/measurements/2026-11-17-ytd-signature-history.py`; section 7's four conditions were written before any further page was read. Its status line reads WAITING, not OPEN, until then. `research/2026-11-17-ytd-in-a-quarterly-column.md`
+- 2026-12-15 (in 12 days) - Re-run the filing cross-check's range table over the runs from 2026-11-18 (`research/measurements/2026-11-17-filing-crosscheck-range.py`); promote total assets, equity and operating cash flow to a gate at 25 only if each stayed <= 5 on every one. The 2026-11-16 re-run was NOT met (operating cash flow 10; section 6). Read section 7 first: the check cannot see 20 companies whose filings the SEC's record stopped carrying, and the rule is unchanged by that. `research/2026-10-14-yahoo-vs-sec.md`
 
 ## Things that needed attention
 
+- The regenerated artifacts contradict claims this project asserts about them.
+- Refusing to publish. The live site keeps the last good version.
+- Run discarded: published-claims check failed - fix the generator, not the file.
 - BASELINE main was RED on arrival: 150 pre-existing failure(s). The session did not cause these:
 - tests/test_context_layer.py::test_context_log_writes_one_file_per_date
 - tests/test_context_layer.py::test_context_log_takes_the_gics_sector_from_the_scored_table
@@ -349,7 +352,14 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `0d5ad5f NIGHTLY_LOG 2026-12-02 (22:45): the gates as they actually ran - gate 5's wrapper was interrupted, its halves passed separately`
+- `cc557cd NIGHTLY_LOG 2026-12-02 (owner-run, 22:45): the held-back sessions merged; the parquet block was not in effect tonight`
+- `929ef8f brief: code session 2026-12-02-midday`
+- `b635d22 NIGHTLY_LOG 2026-12-02 (13:00): second reader on share-count 9c; parquet still blocked`
+- `3fdb91e Share-count note 9e: second reader on Visa's as-converted average - cleared, period rule and 10-K step pinned`
 - `b67543b brief: code session 2026-12-02`
+- `89eda75 NIGHTLY_LOG 2026-12-02: Smart App Control blocks parquet (owner decision); Visa/Berkshire criteria written`
+- `aa5e969 Share-count note section 9: Visa and Berkshire class-level count - source measured, criteria e-k fixed before the build`
 - `63401a2 NIGHTLY_LOG 2026-12-02 (owner-run, overnight): the engine's share counts built, months rebuilt, ledger rerun`
 - `9b7a35f Research engine rerun on the rebuilt share counts: 32 rows, the answer did not move`
 - `74f7e48 brief: data run 2026-12-02`
@@ -357,61 +367,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `06b919b Share-count note: the four criteria on the rebuilt months - two met, two not, nothing adjusted`
 - `191b32d Measurement: the built share-count rule against its four pre-written criteria`
 - `0c59bc8 Research engine: the share count is voted on, refereed and put on the filing's own split basis`
-- `623382b Owner queue 2026-12-01: the back-test's share counts first; the wider universe waits for the owner's word`
-- `ea7b060 brief: code session 2026-12-01-midday`
-- `cd9f245 NIGHTLY_LOG 2026-12-01 13:00: gates`
-- `48425b8 a price history that stops early says so on the rows, the trend card, the case against and provenance`
-- `d8583a3 context record: both ends of a return come from one adjusted download`
-- `dd0fcca brief: code session 2026-12-01`
-- `87c5616 NIGHTLY_LOG 2026-12-01: gates`
 
 ## The session's own account
 
-> 2026-12-02 (owner-run, overnight) - The research engine's share counts BUILT: 176 months rebuilt, 32 rows rerun, and the answer did not move. Two of the rule's four pre-written criteria met, two not, neither adjusted
+> 2026-12-02 (owner-run, 22:45) - The day's two held-back sessions merged: the parquet block was not in effect tonight (suite 4,643 passed), though Smart App Control still reads "enforcing"
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-01_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-02_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **51 days**; a standing programme, last advanced **7 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 49d. Shipped to readers: 18 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+> **Health (rule 8, all five):** last code session ran? **held back by its gates (work kept on its branch, not on main)** - `logs/nightly-2026-12-02_130001-midday.log` (held back by its gates (work kept on its branch, not on main): Run finished with failing gates - see above.). Data loop published? yes - `logs/datarun-2026-12-02_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **51 days**; a standing programme, last advanced **7 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 49d. Shipped to readers: 15 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days. **Held back by the gates, not on main:** `origin/nightly/2026-12-02-2` (5 commits, newest: NIGHTLY_LOG 2026-12-02 (13:00): second reader on share-count 9c; parquet still blocked); `origin/nightly/2026-12-02` (2 commits, newest: NIGHTLY_LOG 2026-12-02: Smart App Control blocks parquet (owner decision); Visa/Berkshire ) - see prompts/nightly.md, "Work the gates held back".
 > 
-> **Owner, in chat, 2026-12-01 ~23:25:** *"ok it should have worked, do as much work as you can tonight
-> please to get a headstart before the sessions pick it up"* - "it" being the CLI login, which
-> `scripts/check_cli_login.py` confirms: **valid until 2026-12-30 20:32**. The work is the item he put
-> at the top of `OWNER_FOCUS.md` an hour earlier. `logs/.owner-session` held from 23:26; removed at the
-> end. The tree was on `main` and clean from 01:47 to 02:22 for the 02:00 data run, which published.
+> **Owner, in chat:** *"ok, how did the runs go last night"*, then, told that both of the day's code
+> sessions were held back and the suite was green again, *"Yes, merge it"*.
+> `logs/.owner-session` held from 22:49; removed at the end.
+> 
+> ### Found
+> 
+> - The 02:00 run published normally (499 scored, HEALTH: PASS, live in 62 s). The 18:00 retry was a
+>   no-op, as designed.
+> - The 06:00 and 13:00 sessions both ran and both failed gate 1 on **150 inherited failures**: the
+>   two entries above this one say why (Windows Smart App Control enforcing; pyarrow's and QuantLib's
+>   DLLs refused). Their work stayed on `origin/nightly/2026-12-02` and `-2`.
+> - **At 22:38-22:44 the block was not in effect.** `VerifiedAndReputablePolicyState` is still **1**
+>   (enforcing), but `QuantLib`, `pyarrow.parquet`, `pyarrow.dataset` and `pyarrow.acero` all import,
+>   a month file reads, and the full suite is **4,643 passed, 1 skipped**, no "Application Control"
+>   line anywhere in its output. **Why it lifted is not known** - nothing in this folder changed, and
+>   nothing ran between 13:16 and 22:38 to say when. It may return. Nothing was done to the setting.
 > 
 > ### Did
 > 
-> - **Criterion b decided in writing before the rule met a real filing** (note section 8a): version 3
->   is built exactly as `research/2026-11-19-engine-share-counts.md` section 4 states it, and b stays
->   at 150 and is recorded as not met.
-> - **The rule** (`pit_record.py`, commit `0c59bc8`): `share_count()` - three sources (balance-sheet
->   count, cover-page count, weighted average), a 460-day staleness bound, a vote, net income / EPS
->   as referee where the vote gives nothing or a value under $50M, the $50M backstop, Berkshire's
->   1,500-to-1. And `Filed`, given the company's splits, puts **every** share-count and per-share
->   fact on the day's basis by the splits dated after that fact's own filing - so the trailing EPS
->   and the two balance-sheet counts behind the share-issuance signal are repaired by the same line
->   (section 8b says why that is one change and what it does not claim). `backtest_v2.record_at`
->   passes the splits.
-> - **Checked against the design before the long run:** on 5,415 real name-months (five whole months
->   and 23 named tickers in every month) the built rule equals the measurement script's version 3 in
->   5,367; the 48 that differ are explained (section 8c).
-> - **Rebuilt** all 176 months and the look-ahead control's arm; **reran** all 32 ledger rows;
->   `report`. `research.html`, `RESULTS.md`, `summary.json`, `ledger.jsonl` committed together.
-> - **The four criteria on the rebuilt months** (`research/measurements/2026-12-02-engine-share-counts-built.py`):
+> - Merged `origin/nightly/2026-12-02-2` (which contains `-2026-12-02`): the share-count note's
+>   section 9 (Visa and Berkshire - the source measured, criteria e-k fixed before the build) and 9e
+>   (the second reader: cleared, two specifications pinned), four measurement scripts, and both
+>   sessions' log entries. Prose and read-only scripts; no engine file, so the ledger stays level.
+> - `OWNER_FOCUS.md`: the 2026-12-01 item no longer says the build is waiting on the block.
 > 
->   | | Bar | Result |
->   |---|---|---|
->   | a | none under $100M; none over $4T but the four real ones | **not met, by one name-month**: 0 under $100M (494 before); Simon Property, January 2012, at $39.9T |
->   | b | at most 150 go from a value to unknown | **not met: 436**, as predicted to the unit (Visa 176, Berkshire 123, Simon 69) |
->   | c | at most 3 jumps over 5x | **met: 2** (97 before) |
->   | d | newest month: >= 474 within 10%, <= 5 off by 2x | **met: 475 and 5** of 491 (453 and 12 before) |
+> ### Evidence / research
 > 
->   The note had said three of four. The fourth miss is one name-month the design's measurement
->   could not see: it had no price wherever the old rule had no count, and the built rule gives
->   1,635 such name-months a value for the first time - one of them wrong. **Not patched**: a ceiling
->   is a fourth version written after a result. Recorded as standing in `plan/backtest-v2.md`.
-> - Docs: `CLAUDE.md` (the "open data defect" paragraph is now what binds), `plan/backtest-v2.md`
->   (built; two residues; how to rebuild), `OWNER_FOCUS.md` (the 2026-12-01 item says what happened
->   and what is next on the instrument), the note's sections 8a-8e.
+> - None new. The registry value and the four imports are the measurement.
 > 
+> ### Methodology changed
+> 
+> - None.
+> 
+> ### Ship gates
+> 
+> - Gate 1: **4,643 passed, 1 skipped** on the merged tree (4 min 35 s). Gate 2: dry run OK. Gate 3:
+>   `node --check` on all three payload files OK. Gate 4: clean.
+> - **Gate 5 did not print its verdict, and that is stated rather than papered over.**
+>   `scripts/rehearse_publish.py --changed-since origin/main` was stopped from outside three times
+>   in a row - exit 1, no traceback, no "REHEARSAL" line: once after its page tests had finished
+>   (**381 passed**) and the claims gate had begun, once 60% through the page tests, once 18 tests
 > ...
 
 ---
