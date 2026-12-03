@@ -188,6 +188,41 @@ What this build cannot do, said in advance: it narrows the difference between v2
 live one; it does not touch survivorship (23% of member-months unscored over the 176 months, 41% in
 2012 - `plan/research-engine.md` 4(d)) and cannot make the 15.85 analyst-estimate points measurable.
 
+## 6. Second reader's review (2026-12-03, 13:00 session) - written before any candidate was measured
+
+Read against `pit_record.py` as it stands. Three findings, the first two from the code alone:
+
+1. **Step 3 (the year-end fallback for long-term debt) cannot meet criterion c, by construction.**
+   `totalDebt_bs = _nan_sum(longTermDebt, current debt, leases)` (`pit_record.py` ~line 605). For a
+   company whose long-term debt is NaN today but whose current debt or leases are filed, total debt
+   is already *finite* - so filling long-term debt changes a finite raw field, and enterprise value
+   with it, and so EV/EBITDA and EV/sales for names that already had them. Criterion c says a single
+   exception fails the build. Loosening c to admit it would be changing a criterion to fit a design,
+   and the fallback would also mix a year-old balance with this quarter's current debt. **Step 3 and
+   criterion b are refused**; a session that wants them writes a separate proposal whose criteria
+   own the total-debt consequence.
+2. **Appending to the tag tuples, as step 2 says, can also move a finite value** - through the
+   multi-tag family. `Filed._pick` tries each concept in `C[key]` alone, and only then `"@key"`, the
+   whole family as one series. A value formed today by the family (a trailing year whose pieces come
+   from two tags) would be displaced by an appended tag that can form one alone; and an appended
+   tag inside the family can supply a period the family lacked. So the build must try the new
+   concepts **after** the family of the current ones (a separate `EXTRA` tuple per key, consulted
+   last), which keeps criterion c true by construction rather than by luck. The measurement below
+   uses exactly that order.
+3. **Added criterion a2, fixed here before the measurement:** an interest-expense candidate is in
+   the build to form EBIT where operating income is not tagged (`pretax + interest`), so the EBITDA
+   it forms must meet criterion a's bar (10%, 80%, at least 3 companies) against the live EBITDA too.
+   A candidate that agrees on interest and not on EBITDA moves v2 away from the live screener on the
+   metrics it was added for, and is refused.
+
+The cost-of-goods candidate (`CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization`)
+is *not* refused on its name: gross profit before depreciation is what Compustat's COGS (which
+excludes depreciation) gives, so it is arguably closer to Novy-Marx's construction, not further.
+Criterion a decides it like the rest.
+
+Criterion a is measured by `research/measurements/2026-12-03-v2-tag-candidates.py` (JSON beside
+it); its result is section 7.
+
 ## 5. Sources
 
 Not a literature note: every number is a measurement on this repository's own caches, reproducible
