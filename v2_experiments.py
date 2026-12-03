@@ -127,7 +127,10 @@ DATA_SOURCES = {"v2_daily": "cache/v2_daily.parquet",       # the prices every r
                 "sec_facts": "data/sec/pit/facts.parquet",  # the filings every fundamental comes from
                 # each member's predecessor registrant's filings, for the years before a
                 # holding-company reorganisation (2026-10-24; backtest_v2._load_facts)
-                "sec_facts_predecessor": "data/sec/pit/facts_predecessor.parquet"}
+                "sec_facts_predecessor": "data/sec/pit/facts_predecessor.parquet",
+                # the listed line's share count for the two companies whose counts are tagged per
+                # class, from their filings' own XBRL instances (2026-12-03; backtest_v2._load_facts)
+                "sec_facts_class": "data/sec/pit/facts_class.parquet"}
 
 # Of those five, the ones an **experiment** reads. Every row still records all five (see
 # ``content_fingerprint``); only these decide whether a row is stale.

@@ -160,6 +160,7 @@ class Inputs:
 
 
 PREDECESSOR_FACTS = Path("data") / "sec" / "pit" / "facts_predecessor.parquet"
+CLASS_FACTS = Path("data") / "sec" / "pit" / "facts_class.parquet"    # Visa and Berkshire, 2026-12-03
 
 
 def _load_facts(root: Path) -> pd.DataFrame:
@@ -180,13 +181,23 @@ def _load_facts(root: Path) -> pd.DataFrame:
     - a clean checkout has neither parquet - so an absent side file is silently no predecessors,
     never an error, and ``v2_experiments.DATA_SOURCES`` records which one the result ran on."""
     facts = pd.read_parquet(root / "data" / "sec" / "pit" / "facts.parquet")
+    parts = [facts]
     p = root / PREDECESSOR_FACTS
-    if not p.is_file():
-        return facts
-    pred = pd.read_parquet(p)
-    if pred.empty:
-        return facts
-    return pd.concat([facts, pred[list(facts.columns)]], ignore_index=True)
+    if p.is_file():
+        pred = pd.read_parquet(p)
+        if not pred.empty:
+            parts.append(pred[list(facts.columns)])
+    # The listed line's share count for the two companies whose counts are tagged per class
+    # (2026-12-03; pit_record.LISTED_LINE). Same contract as the predecessor file: absent is "no
+    # class-level facts", never an error. Admitted by name and by concept, so a stray row in the
+    # side file cannot reach any other company or any other field.
+    c = root / CLASS_FACTS
+    if c.is_file():
+        cls = pd.read_parquet(c)
+        cls = cls[cls["ticker"].isin(pr.CLASS_LEVEL_TICKERS) & (cls["concept"] == pr.LISTED_LINE)]
+        if not cls.empty:
+            parts.append(cls[list(facts.columns)])
+    return facts if len(parts) == 1 else pd.concat(parts, ignore_index=True)
 
 
 def _load_month_ciks(root: Path) -> dict:
