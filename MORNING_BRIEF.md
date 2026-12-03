@@ -1,4 +1,4 @@
-# Morning Brief - Thursday 03 December 2026, 06:45
+# Morning Brief - Thursday 03 December 2026, 13:36
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 497/499 |
 | Top 5 | EXPE, APA, VLO, SNDK, EG |
 | Ranking's lean on growth | -0.021 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 14 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (34 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 452/487 within 5%; 23 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 7 days ago |
@@ -23,13 +23,6 @@ history is in `NIGHTLY_LOG.md`.
 | Data run timing | **17 min** total; slowest `fetch.tickers` 546 s, `context.sec_insider` 158 s, `snapshot` 140 s; 0 tickers rate-limited |
 | Code-session login | 2026-12-30 20:32 (27 days) |
 | Context coverage | options usable 469/499 (30 quotes-closed) - insider from SEC 499/499 - earnings variability 440 |
-
-## Waiting for a decision
-
-A session researched these, proposed a change and left it for review. The next
-session decides and records why; you can also answer in `OWNER_FOCUS.md`.
-
-- **widen backtest v2's filed-input reading (`pit_record.C` tag tuples, `sec_fundamentals.FACT_CONCEPTS`) and let a balance-sheet item disclosed only at the year end stand in for the latest quarter...** - open today - `research/2026-12-03-v2-free-points-and-tag-gaps.md`
 
 ## Coming up
 
@@ -48,6 +41,11 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `7e36531 NIGHTLY_LOG 2026-12-03 (13:00): the tag-gap proposal refused by its second reader; the class-level share count second-read`
+- `2c9e80b Second reader on the Visa/Berkshire class-level share count (note 9h): holds; one immaterial filer date error recorded`
+- `05e4812 v2 tag-gap proposal REFUSED: 1 of 7 candidates passes criterion a (~0.07 of 5.36 points), interest lever fails a/a2; dividends tag rides with the next rebuild`
+- `c4507fc Second reader on the v2 tag-gap proposal: step 3 refused (cannot meet criterion c), extra tags after the family, criterion a2 - fixed before measuring`
+- `6e40785 brief: code session 2026-12-03`
 - `d90ba63 NIGHTLY_LOG 2026-12-03 (06:00): gate results`
 - `360a682 NIGHTLY_LOG 2026-12-03 (06:00): the instrument's step 2 was already done; the filed-input coverage gap measured and a build proposed`
 - `cd9d5ba Note: v2's remaining free gap is filed-input coverage - which tags the gap companies file, and a build with criteria fixed first (Proposal OPEN)`
@@ -58,59 +56,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `8eade87 Share-count note 9f-9g, plan, project rules and owner queue: the class-level count as built - criteria e-k all met; three of the original four`
 - `80e28f6 A flag changes neither the score nor the rank: check that, not where today's flagged stocks happen to rank`
 - `3eb9d1c brief: data run 2026-12-03`
-- `31b419d Research engine rerun with Visa's and Berkshire's class-level counts: 32 rows on the rebuilt months`
-- `021b5e0 scripts/rebuild_months.py: the resumable two-month-shard rebuild, with tests; criteria e-k measurement script`
-- `da2adbb Research engine: Visa's and Berkshire's share count from their filings' per-class facts`
-- `0d5ad5f NIGHTLY_LOG 2026-12-02 (22:45): the gates as they actually ran - gate 5's wrapper was interrupted, its halves passed separately`
-- `cc557cd NIGHTLY_LOG 2026-12-02 (owner-run, 22:45): the held-back sessions merged; the parquet block was not in effect tonight`
 
 ## The session's own account
 
-> 2026-12-03 - BUILD (owner's instrument item, step 2). Step 2 was already done in October: backtest v2 recomputes 33.1 of the "34.1 free points" every month, and the other 1.35 were never free. The real remaining free gap is filed-input coverage - measured, and a build written with its criteria first (Proposal OPEN)
+> 2026-12-03 (13:00) - QUEUE. The morning's tag-gap proposal REFUSED by its second reader: one of seven candidate tags agrees with the live figures (~0.07 of 5.36 points), the interest lever fails, and the long-term-debt fallback could never meet criterion c. The overnight Visa/Berkshire build second-read: it holds
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-02_130001-midday.log` (held back by its gates, and that work has since reached main). Data loop published? **no** - `logs/datarun-2026-12-03_020001.log` (refused by its publish gates (published-claims check failed); HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **52 days**; a standing programme, last advanced **8 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 50d. Shipped to readers: 14 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-03_060001.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-03_020001.log` (refused by its publish gates (published-claims check failed); HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **52 days**; a standing programme, last advanced **8 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 50d. Shipped to readers: 12 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
 > 
-> **The data loop:** the 02:00 refusal (`test_a_flag_changes_neither_the_score_nor_the_rank`) is the
-> one the owner-run overnight session already diagnosed, fixed and rehearsed on that very run - the
-> test's premise, not the page, was wrong. Its fix is on `main`; the 18:00 retry publishes. Not
-> re-done here. No stash. No open proposal on arrival.
-> **Tests:** before 4,678 passed, 1 skipped (parallel, 4 min 4 s); after **4,679 passed, 1 skipped**
-> (the new test). Gates: 2 dry run OK; 3 all three payload files parse (`node --check`, through Python -
-> the tool guard refuses `node` directly), `index.html` 1,003,169 bytes; 4 clean; 5
-> `rehearse_publish.py --changed-since origin/main` **REHEARSAL PASSED** (page tests, published claims,
-> files restored byte for byte).
-> **Owner queue / rotation:** Thursday BUILD; the top owner item (2026-12-01, "fix the measuring
-> instrument first") outranks it, and its step (2) was "the 34.1 free points, then the fundamentals
-> half from EDGAR's filed dates". Took that.
+> **The data loop:** the 02:00 refusal is the one the overnight owner-run session fixed and rehearsed on
+> that run (a test's premise); the fix is on `main` and the 18:00 retry should publish. Not re-done.
+> No stash. Factor Lab: not late (8 days, bound 21), so not deferred.
+> **Tests:** before 4,679 passed, 1 skipped (parallel, 4 min 15 s); after **4,679 passed, 1 skipped**
+> (no test added or changed). Gates: 2 dry run OK; 3 `index.html` 1,003,169 bytes, all three payload
+> files parse; 4 clean; 5 `rehearse_publish.py --changed-since origin/main` **REHEARSAL PASSED**.
+> **Owner queue / rotation:** QUEUE slot. One open proposal on arrival (the 06:00 session's own,
+> `research/2026-12-03-v2-free-points-and-tag-gaps.md` section 4), so deciding it came first, as both
+> the prompt and the morning's Next required; then that entry's Next 3.
 > 
 > ### Did
 > 
-> - **Found step (2) already done, and showed it on the data rather than the docstring.**
->   `research/measurements/2026-12-03-v2-free-points.py` reads all 176 built months: of
->   `lookahead.weight_buckets(cfg)`'s 34.46 price-restatable and price-derived points, **33.11 are
->   recomputed every month with no ticker frozen** (the price-restatable ones change in 99.9% of
->   month pairs; `max_drawdown_1y` in 37%, correctly - a trailing year's worst fall repeats - with a
->   median of 129 distinct values per ticker). The other **1.35, `price_target_upside`, divides by the
->   analysts' mean target and was never free**; v2 gives it weight 0. `backtest_v2.py` has done this
->   since 2026-10-15; the plan's "Next" was written 2026-10-09 and copied forward into CLAUDE.md and
->   `OWNER_FOCUS.md` without re-checking. The fundamentals half is `pit_record.py` on `companyfacts`
->   with filed dates (2026-10-15). Both corrected in `plan/backtest-v2.md`, CLAUDE.md priority 3 and
->   the owner item - so no session rebuilds them.
-> - **A test pins it both ways:** `tests/test_backtest_v2.py::test_v2_scores_every_free_metric_whose_inputs_have_a_free_history`
->   - a free-bucket metric is zero-weighted in v2 exactly when one of its published lineage inputs is
->   in `pit_record.FIELD_CLASSES['no_free_history']`.
-> - **Measured the gap that is actually left inside the scored universe:** coverage of filed inputs.
->   `2026-12-03-v2-statement-coverage.py` - v2's newest month (2026-08-31) against the newest live run,
->   496 common tickers, bank profile respected: **5.36 composite weight-points per stock** are scored on
->   a different mix in v2 because a statement metric the live run has is NaN; gross profit / assets
->   (153 stocks), FCF yield (62), sustainable growth (111), EBITDA's two metrics and ROIC are most of
->   it. Raw fields behind it: gross profit 169, dividends 117, interest expense 100, capex 66, long-term
->   debt 59, EBITDA 56.
-> - **Found what those companies file** (`2026-12-03-v2-tag-discovery.py`: one `companyfacts` per gap
->   company, 278 downloads, concept names only, cached gitignored). Three kinds of gap: tags the record
->   does not read (e.g. `PaymentsOfOrdinaryDividends` 21, `InterestAndDebtExpense` 13,
->   `InterestExpenseOperating` 12); figures filed where the record does not look (**44 of 56 EBITDA
->   gaps are a missing EBIT** whose `pretax + interest` fallback has no interest - so interest expense
+> - **Reviewed the proposal against `pit_record.py` before measuring anything** and wrote three
+>   findings into the note (section 6), committed before the measurement ran (`c4507fc`):
+>   1. **Step 3 (long-term debt from the last 10-K) cannot meet criterion c by construction:**
+>      `totalDebt_bs = _nan_sum(longTermDebt, current debt, leases)` is already finite for those
+>      companies, so filling long-term debt changes a finite field, and EV and EV/EBITDA with it.
+>      Refused; it would need its own proposal whose criteria own that consequence.
+>   2. **Appending to the tag tuples, as step 2 said, can move a finite value too** - `Filed._pick`
+>      tries each tag alone and only then the `"@key"` family, so a new tag would displace a value the
+>      family formed today. Any build tries new tags *after* the family.
+>   3. **Added criterion a2:** an interest candidate exists to form EBIT, so the EBITDA it forms must
+>      meet the same 10%/80%/n>=3 bar against the live EBITDA.
+> - **Measured criterion a** (`research/measurements/2026-12-03-v2-tag-candidates.py`, JSON beside it):
+>   276 companies' `companyfacts`, candidate rows cached gitignored, each candidate tried alone in that
+>   order, at v2's newest month against run `6336c3509735`. Passing: **`PaymentsOfOrdinaryDividends`
+>   only** (16 of 16 within 10%). `InterestExpenseOperating` passes a (11 of 11) but forms EBITDA for
+>   only 2 comparable companies (a2 fails, n < 3); `InterestAndDebtExpense` 60%; the three capex
+>   candidates 0-38% (they are *parts* of capex: Welltower's capital improvements $1.17bn against
+>   $34m, Weyerhaeuser's $52m against $543m); cost of goods before D&A 68% (within 4% for most
+>   non-utilities, 40-115% off for PSEG, NiSource, Pinnacle West and Kinder Morgan).
+> - **Decision: REFUSED as a build** (note section 7, status line rewritten; `open_proposals()` now
+>   empty). What passes reaches one metric (sustainable growth, 1.95) for at most 17 companies, about
+>   **0.07 of the 5.36** points - not worth a 176-month rebuild and a 32-row rerun on its own. The
+>   dividends tag is recorded to ride with the next rebuild made for another reason, after the family,
+>   with criterion c checked then; **the EBITDA gap is not a tag-list problem.** Updated CLAUDE.md
+>   priority 3, `plan/backtest-v2.md`, `plan/research-engine.md` 4(d) and the owner item, which all
+>   named this build as the instrument's next step - the next step is now survivorship.
+> - **Second reader on the overnight Visa/Berkshire build** (the morning's Next 3; note section 9h):
+>   it holds. Point in time (each side-file row carries its filing date; split by filing date);
+>   admission is the two tickers and the one concept, checked on the files; Berkshire equals the live
 > ...
 
 ---
