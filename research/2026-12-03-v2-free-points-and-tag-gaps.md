@@ -140,7 +140,9 @@ What it shows - three different kinds of gap, which need three different fixes:
 
 ## 4. The build, and its criteria - written before any code
 
-**Proposal status: OPEN** - widen backtest v2's filed-input reading (`pit_record.C` tag tuples,
+**Proposal status: REFUSED** (2026-12-03, 13:00 session, second reader; sections 6-7: step 3 cannot
+meet criterion c, and of seven candidates only the dividends concept passes criterion a - about 0.07
+of 5.36 points, not worth a rebuild on its own; it rides with the next rebuild) - was: widen backtest v2's filed-input reading (`pit_record.C` tag tuples,
 `sec_fundamentals.FACT_CONCEPTS`) and let a balance-sheet item disclosed only at the year end stand
 in for the latest quarter, under criteria a-f below; for a session that did not write this note to
 review, then build or refuse.
@@ -223,7 +225,49 @@ Criterion a decides it like the rest.
 Criterion a is measured by `research/measurements/2026-12-03-v2-tag-candidates.py` (JSON beside
 it); its result is section 7.
 
-## 5. Sources
+## 7. Criterion a, measured - and the decision (2026-12-03, 13:00 session)
+
+`research/measurements/2026-12-03-v2-tag-candidates.py` (JSON beside it): 276 gap companies'
+`companyfacts` downloaded once, candidate facts cached in `data/sec/pit/candidate_facts.parquet`
+(gitignored); each candidate tried alone, after the record's own concepts and their family, at v2's
+newest month (2026-08-31), against live run `6336c3509735`.
+
+| Candidate | Filled | Comparable | Within 10% | a (>= 80%, n >= 3) | a2 (EBITDA) |
+|---|---|---|---|---|---|
+| `InterestAndDebtExpense` | 10 | 10 | 60% | **fail** | 5 of 9 - fail |
+| `InterestExpenseOperating` | 11 | 11 | 100% | pass | 2 of 2 comparable - **fail** (n < 3) |
+| `PaymentsOfOrdinaryDividends` | 17 | 16 | 100% | **pass** | - |
+| `PaymentsForCapitalImprovements` | 10 | 8 | 38% | fail | - |
+| `PaymentsToAcquireOtherProductiveAssets` | 9 | 8 | 25% | fail | - |
+| `PaymentsToAcquireRealEstate` | 7 | 7 | 0% | fail | - |
+| `CostOfGoodsAndServiceExcludingDepreciationDepletionAndAmortization` | 22 | 22 | 68% | fail | - |
+
+What the failures look like, so nobody re-proposes them as near misses: the capex candidates are
+*parts* of capital spending (Welltower's capital improvements are $1.17bn against a total the live
+source reads as $34m; Weyerhaeuser's $52m against $543m); `InterestAndDebtExpense` disagrees most for
+the oil companies (ConocoPhillips $798m against $1,107m, Occidental $1,038m against $833m); and the
+cost-of-goods-before-D&A line agrees within 4% for most non-utility filers and by 40-115% for the
+utilities and energy companies (PSEG, NiSource, Pinnacle West, Kinder Morgan), where the live source
+builds a different cost line. Restricting that candidate by sector now would be fitting the bar to
+the result, and is not done.
+
+**Decision: REFUSED as a build.** One concept of seven earns its place, and it is the least
+important: `PaymentsOfOrdinaryDividends` fills dividends for at most 17 companies, which reaches one
+metric (sustainable growth, weight 1.95) - **at most ~0.07 of the 5.36 weight-points** of section 2.
+The proposal's lever, interest expense into EBIT, fails criteria a and a2, so prediction d (5.36 ->
+4.5; EBITDA gaps 56 -> 30) would certainly fail. A 176-month rebuild and a 32-row rerun (~2 hours of
+a session, and a ledger exposed to a half-finished state) buys almost nothing; that trade is the
+reason, not any criterion being relaxed.
+
+**What carries forward:** `PaymentsOfOrdinaryDividends` has met criterion a and may be appended
+(after the family, per section 6 item 2) **in the next rebuild that happens for another reason** -
+survivorship (`plan/research-engine.md` 4(d)) or a class-share side-file refresh - with criterion c
+checked on that rebuild. And the EBITDA gap is **not** a missing tag: for 44 of 56 gap companies
+there is no `OperatingIncomeLoss`, and no interest concept forms EBIT that agrees with the live
+figure. A future proposal on it starts from how the live source forms those companies' EBITDA, not
+from another tag list.
+
+## 8. Sources
 
 Not a literature note: every number is a measurement on this repository's own caches, reproducible
 with the three scripts named above (JSON beside each). The XBRL element definitions relied on for the

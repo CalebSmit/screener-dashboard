@@ -320,8 +320,11 @@ weighting; the baseline's IC is ~0 in both eras; the design can see an IC differ
    is now **coverage, not registrants** - 725 records were built in 2012-2019 and 398 scored,
    because a filings-only record is missing whatever tags the filer did not use (Exxon files no
    `OperatingIncomeLoss` at all and is ranked in 1 month of 176 despite having a record in every
-   one). **More XBRL tags per input in the 2026-10-09 census script's `INPUTS` is the next free
-   improvement to v2's record, and it needs no new source.**
+   one). ~~More XBRL tags per input is the next free improvement~~ - **measured and refused
+   2026-12-03** (`research/2026-12-03-v2-free-points-and-tag-gaps.md` sections 6-7): of seven
+   candidate tags only the dividends one agrees with the live figures; Exxon's kind of gap (no
+   operating income, and no interest concept that forms an EBIT agreeing with the live one) is not a
+   tag-list problem.
 
    **(e) Measure today's sector and industry taxonomy on historical months before changing it.**
    v2 assigns each historical member today's sector (the engine ranks within sector, so this sets

@@ -621,11 +621,15 @@ system talks itself into noise.
    built months 33.11 of the 34.46 free points are recomputed every month with no ticker frozen; the
    other 1.35 (`price_target_upside`) divides by the analysts' target and was never free (weight 0 in
    v2; `tests/test_backtest_v2.py::test_v2_scores_every_free_metric_whose_inputs_have_a_free_history`).
-   The fundamentals half is `pit_record.py`. **The live Next, in order:** (i) **XBRL tag coverage** -
-   the filings record misses gross profit for 169 stocks, dividends 117, interest 100, capex 66, EBITDA
-   56, long-term debt 59 that the live fetch has (5.36 weight-points per stock re-mixed on the newest
-   month); the note's section 4 is the build with criteria fixed first. (ii) Step 2, survivorship, by
-   `plan/research-engine.md` 4(d)'s route.
+   The fundamentals half is `pit_record.py`. (i) **XBRL tag coverage** - the filings record misses
+   gross profit for 169 stocks, dividends 117, interest 100, capex 66, EBITDA 56, long-term debt 59
+   that the live fetch has (5.36 weight-points per stock re-mixed on the newest month). **REFUSED as a
+   build 2026-12-03 (13:00)** after its second reader measured criterion a (note sections 6-7): only
+   `PaymentsOfOrdinaryDividends` passes (~0.07 points), the interest lever fails, and the long-term
+   debt fallback cannot meet criterion c (it moves `totalDebt_bs`). **The next rebuild made for any
+   other reason appends `PaymentsOfOrdinaryDividends` to `C["dividends"]` - tried after the existing
+   tags' `"@dividends"` family, never inside it - and checks criterion c.** **The live Next:** step 2,
+   survivorship, by `plan/research-engine.md` 4(d)'s route.
 4. A/B regression harness with confidence intervals.
 5. Wire it into the improvement engine as the validation gate.
 
