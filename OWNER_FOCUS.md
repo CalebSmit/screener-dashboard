@@ -78,6 +78,16 @@ Two things still outrank this file, and neither is negotiable:
   month already described. **The engine's answer did not move** (a *Backtest observation*, never evidence - rule 5): the current weighting's pooled IC is -0.0022 over 176 months against -0.0021 before, 0 of 27 alternatives better or worse, control t 5.69. Rebuilding the test's months is now one resumable
   command (`scripts/rebuild_months.py`). **Next on the instrument is step (2):** the plan's "Next" -
   the 34.1 free points, then the fundamentals half from EDGAR's filed dates.
+  **2026-12-03 (06:00): step (2) turned out to be finished already** - the plan's wording predated
+  the October build of the honest back-test, which has re-scored those price-based inputs every
+  month since 2026-10-15 (checked on all 176 months: none held still; one small input, the
+  analysts' price target, was never obtainable free and is openly left out). Nothing to build there.
+  **What is actually left inside the stocks the test already covers** is that it reads the companies'
+  filings with a shorter list of accounting labels than they use, so for up to 173 stocks it cannot
+  find gross profit, dividends, interest, capital spending, EBITDA or long-term debt that the live
+  page has. Measured and written up with pass/fail checks before any code:
+  `research/2026-12-03-v2-free-points-and-tag-gaps.md`. **Next on the instrument:** build that
+  (a rebuild and a rerun, ~2 hours), then the stocks that left the index (survivorship).
   **Also decided in the same message, recorded so no session guesses:**
   **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
   fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not

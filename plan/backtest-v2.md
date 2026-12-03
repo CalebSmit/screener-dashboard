@@ -45,6 +45,8 @@ figures it was measured with. `lookahead.weight_buckets(cfg)` is always current.
 
 **34.1 of those 83.1 points need no vendor, no licence and no permission.** That
 is the cheapest honest improvement available to v2 and it should come first.
+*(DONE: `backtest_v2.py` recomputes them every month since 2026-10-15 - 33.11 of 34.46 measured
+2026-12-03; `price_target_upside`'s 1.35 needs analyst targets and was never free.)*
 
 ### Two things this corrected about the module's own description
 
@@ -573,7 +575,8 @@ system talks itself into noise.
    point-in-time universe. And **34.1 of the 83.1 held-constant weight points are
    free to fix** - the 28.0pp of price-restatable metrics plus the 6.1pp of
    price-derived ones - which makes that the cheapest honest improvement available
-   and the thing to build first within step 3.
+   and the thing to build first within step 3. *(DONE by `backtest_v2.py`, 2026-10-15; measured
+   2026-12-03 at 33.11 of 34.46 - see step 3's last paragraph.)*
 2. Point-in-time universe. **Not the bigger bias here** - the heading used to say
    "bigger bias, usually" and the 2026-10-01 measurement reversed it for this
    screener: 11.4% of the panel against >= 63.2%.
@@ -613,6 +616,16 @@ system talks itself into noise.
    half via SEC EDGAR XBRL `companyconcept` (free, carries a `filed` date per
    fact); expect the 9.0pp of analyst-estimate metrics to be reportable only as
    permanently unmeasurable.
+   **2026-12-03: that "Next" (written 2026-10-09) was already DONE by `backtest_v2.py` on 2026-10-15
+   and kept being copied forward** - `research/2026-12-03-v2-free-points-and-tag-gaps.md`. On the 176
+   built months 33.11 of the 34.46 free points are recomputed every month with no ticker frozen; the
+   other 1.35 (`price_target_upside`) divides by the analysts' target and was never free (weight 0 in
+   v2; `tests/test_backtest_v2.py::test_v2_scores_every_free_metric_whose_inputs_have_a_free_history`).
+   The fundamentals half is `pit_record.py`. **The live Next, in order:** (i) **XBRL tag coverage** -
+   the filings record misses gross profit for 173 stocks, dividends 117, interest 104, capex 70, EBITDA
+   60, long-term debt 60 that the live fetch has (5.48 weight-points per stock re-mixed on the newest
+   month); the note's section 4 is the build with criteria fixed first. (ii) Step 2, survivorship, by
+   `plan/research-engine.md` 4(d)'s route.
 4. A/B regression harness with confidence intervals.
 5. Wire it into the improvement engine as the validation gate.
 
