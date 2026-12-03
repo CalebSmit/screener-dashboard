@@ -842,8 +842,8 @@ share basis of its own **filing** date. `research/2026-11-19-engine-share-counts
 value in the engine** until a class-level count is fetched from the filings (open, criteria
 first); Simon Property's January 2012 reads $39.9T and stands (a ceiling would be a fourth version
 written after a result); and **do not guard with the weighted-average share count alone** - it is
-the slipped figure for 56 tickers. A rebuild runs in two-month shards (`plan/backtest-v2.md`):
-176 months in 68 minutes, and a stopped run loses minutes.
+the slipped figure for 56 tickers. A rebuild is `python scripts/rebuild_months.py presample main` (then
+`lookahead`): two-month shards, 176 months in 68 minutes, and a stopped run resumes where it was.
 
 *Next:* the **34.1 free points** first (`lookahead.weight_buckets(cfg)` for the live figure). Then
 size the 49.0pp fundamentals half via SEC EDGAR's XBRL `companyconcept` endpoint, which is free

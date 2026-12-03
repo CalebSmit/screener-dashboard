@@ -407,7 +407,10 @@ before).** Market value moved by more than 10% in 1,993 name-months, 481 of them
 `backtest_v2.record_at` must hand `record_as_of` the company's own splits, or every fact is read
 as filed and the split fault returns silently (the same module tests it); and a rebuild is
 `backtest_v2.py --shard k/K` in **small** shards (two months each, six at a time: 176 months in 68
-minutes), because a controller that is stopped then loses minutes, not the run.
+minutes), because a controller that is stopped then loses minutes, not the run. **Since 2026-12-03
+that is one command, `python scripts/rebuild_months.py presample main`** (then `lookahead` for the
+control's arm; `--status`, `--minutes N` and a `STOP` file; `tests/test_rebuild_months.py`) - it
+skips any shard already built, so the same command resumes.
 
 *The record as it stood before the build:*
 
