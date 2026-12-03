@@ -190,11 +190,27 @@ def test_the_largest_company_in_each_sector_scores_near_zero_on_size(payload):
 
 
 def test_a_flag_changes_neither_the_score_nor_the_rank(payload):
+    """Every flagged stock sits exactly where its composite alone puts it.
+
+    2026-12-03: this test refused the 02:00 run and a correct page was discarded. It used to say
+    "flagged names keep their places" by requiring that **some flagged stock rank in the top 50**
+    - true on most days, and a fact about the day's data rather than about the rule. That morning
+    92 stocks carried a flag and the best-ranked of them was 56th (Adobe, 21st and flagged the day
+    before, was no longer flagged), so the premise failed while the claim held: rank was still the
+    composite order, for flagged and unflagged alike. The claim is now checked for what it says -
+    a flagged stock's rank is the rank its composite gives - wherever in the table that is
+    (CLAUDE.md, settled row "premise->red")."""
     rows = sorted(payload["table_data"], key=lambda r: r["Rank"])
     comps = [r["Composite"] for r in rows]
     assert all(a >= b for a, b in zip(comps, comps[1:])), "rank is not the composite order"
     flagged = [r for r in rows if r["Value_Trap_Flag"] or r["Growth_Trap_Flag"]]
-    assert flagged and min(r["Rank"] for r in flagged) < 50     # flagged names keep their places
+    if not flagged:
+        pytest.skip("MISSING DATA: no stock carries a trap flag in this run, so there is no flagged rank to check")
+    for r in flagged:
+        above = sum(c > r["Composite"] for c in comps)        # strictly better composites
+        level = sum(c >= r["Composite"] for c in comps)       # ... and those tied with it
+        assert above + 1 <= r["Rank"] <= level, \
+            f"a flagged stock ranks {r['Rank']} where its composite alone puts it {above + 1}-{level}"
     js = gd.generate_html()
     top5 = js[js.index("function renderTop5()"):js.index("function renderTop5()") + 1500]
     assert "Value_Trap_Flag" in top5 and "Growth_Trap_Flag" in top5
