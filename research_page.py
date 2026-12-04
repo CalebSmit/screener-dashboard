@@ -278,8 +278,8 @@ def stop_verdict(base: dict, arm: dict, periods: list) -> str:
     And it has to be able to say a period was **not a test of the stop at all** (2026-12-04, 13:00).
     The rule stops buying while equity is ``drawdown_halt_pct`` below its peak; a stop sells into
     cash, and cash earns nothing here, so a stopped book that crosses the halt never recovers and
-    never buys again. After the point-in-time sector rerun the stopped rule crossed it in early
-    2020 by under a point and sat in cash for 78 months - which this sentence then read as "the stop
+    never buys again. After the point-in-time sector rerun the stopped rule crossed it in March
+    2020 (73.8% of peak against 75.1% before) and sat in cash for 78 months - which this sentence then read as "the stop
     cut the deepest fall" (a book in cash has a drawdown of 0) and "turnover rose, to 0.0x". A
     period where the arm was halted for more than half its months is named and judged neither way."""
     kept, broke, cash = [], [], []

@@ -152,7 +152,8 @@ weighting; the baseline's IC is ~0 in both eras; the design can see an IC differ
    `tests/test_registry_can_measure_what_it_registers.py` now fails the suite on any registered
    transform that leaves v2's configuration unchanged, weights an `UNMEASURABLE_METRICS` column, or
    leaves nothing measurable carrying weight.
-   **Queued: fold the same three conditions into `v2_experiments.run` as a refusal**, beside
+   **DONE 2026-12-04 (13:00, in the sector rerun): `v2_experiments.refuse_unmeasurable`.** The
+   original queue entry follows. **Queued: fold the same three conditions into `v2_experiments.run` as a refusal**, beside
    `refuse_known_outcomes` and `refuse_edited_tree`, so the engine declines before ~45 minutes of
    compute rather than at the gates. Not done on 2026-11-05 because `v2_experiments.py` is in
    `RESULT_PATHS` and the edit stales all 32 ledger rows for a rerun whose numbers provably cannot
@@ -350,7 +351,18 @@ weighting; the baseline's IC is ~0 in both eras; the design can see an IC differ
    from the one the live engine would have used that month. 85 of 497 companies are affected; FISV is
    "Unknown", a sector of one, in all 176 months. In 2012-2019 the top tenth keeps 88.8% of its names
    (worst month 73.5%), with month Spearman 0.966. No IC was computed; the proposal's section 7
-   says what to register first. Next: a second reader decides it.
+   says what to register first.
+   **ACCEPTED and BUILT 2026-12-04 (13:00 session, second reader; note sections 8-9).** v2 now
+   ranks each month within that month's GICS sector (`backtest_v2.PIT_SECTORS`, committed
+   `research/experiments/pit_sectors.json`, built from cached revisions only by
+   `research/measurements/2026-12-04-pit-sectors-build.py`; substituted at rank time in
+   `build_month` and `v2_experiments.load_months`; hashed as a source read at run time). All five
+   pre-written criteria pass (`tests/test_pit_sectors.py`). Rerun: the baseline IC moved 0.01-0.05
+   standard errors; `orthogonalised-categories` held out t 2.15 -> 1.98; the stop-loss evaluation
+   crossed its drawdown halt in March 2020 and sat in cash (a cliff in the rule, note section 9).
+   **Still open from 8(e):** the bank rule and Beneish read *today's* GICS inside `compute_metrics`
+   (note section 5). That needs a rebuild, so it rides with the next rebuild made for another reason,
+   like the dividends tag.
 
 ## Things not to do
 

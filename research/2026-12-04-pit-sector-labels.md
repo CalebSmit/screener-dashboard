@@ -244,3 +244,47 @@ owner's standing item puts the instrument first. The cost is one rerun.
   the extended build checked against the GICS sector their admission recorded, 0 disagreements.
 - The expectation was registered in `research/experiments/registry.yaml` ("PEER GROUPS") and
   committed before the rerun. The rerun's result is recorded in section 9.
+
+## 9. The rerun (2026-12-04, 13:00 session) - a *Backtest observation*, decides nothing (rule 5)
+
+All 33 ledger rows were rerun on the point-in-time peer groups (`scripts/rerun_experiments.py
+--jobs 4`, ~16 minutes) and the report rewritten. Against the expectation registered in
+`registry.yaml` ("PEER GROUPS") before the run:
+
+**(1) Held.** The baseline's IC moved by a small fraction of its own standard error:
+
+| Period | Before | After | Move in standard errors |
+|---|---|---|---|
+| 2012-2019 | -0.00319 | -0.00275 | +0.05 |
+| 2020-2026 | -0.00098 | -0.00139 | -0.03 |
+| pooled | -0.00219 | -0.00213 | +0.01 |
+
+Still 0 of 27 alternatives better or worse; the positive control still sees its signal (+0.054,
+t 5.69, inside its band).
+
+**(2) Did not fully hold. Two readings changed, and are reported as changed:**
+
+- `orthogonalised-categories`, held out: t **2.15 -> 1.98**, so its verdict moves from "different
+  only in the held-out months - not confirmed" to "not distinguishable from the baseline". Neither
+  reading cleared the multiple-testing bar (|t| >= 3.37 over 38 months), before or after.
+- **`bot-rule-v1.1-stop10`, 2020-2026.** The stopped rule's month from the February 2020 ranking
+  (March 2020's crash) went from -14.6% to -15.2%. After three falling months in a row, that took
+  the book to 73.8% of its peak, past the rule's 25% drawdown halt. The previous path bottomed at
+  75.1%, just short of it (both compounded from the ledger rows' own monthly returns). Once halted, the rule buys nothing; the stops had
+  already moved every position to cash, and cash earns nothing in this engine, so the halt can never
+  lift. The book then sat in cash for 40 of 42 months (2020 to mid-2023) and all 38 held-out
+  months. **That is a property of the rule as registered, not of the peer groups.** A halt that is
+  lifted only by a recovery, together with a stop that sells into cash, has no way out. The sector
+  change only decided which side of a cliff the 2020 path landed on, by 1.3 points of peak equity. The
+  unstopped rule (`bot-rule-v1.1`) keeps its holdings through a halt, so it recovers. Its readings
+  moved by small amounts only. The research page's generated verdict misread the halted periods
+  ("cut the deepest fall", "turnover rose, to 0.0x"). That was fixed in the same session
+  (`research_page.stop_verdict`, claim `research.stop_verdict`): such a period is now named and
+  judged neither way.
+- The universe test's reading is unchanged: Size's 2012-2019 lead goes +0.031 -> +0.004 (change
+  -0.027, t -4.46; before, -0.027 and t -4.67), "consistent with survivorship, not confirming".
+
+**For the bot's own repo, not this one:** any future rule that pairs a stop with a drawdown halt
+needs a way for the halt to lift (a cash return, a time limit or a re-entry rule). As registered,
+one deep month decides the rest of the record. This session records that and does not act on it.
+Nightly sessions here do not work on the bot.

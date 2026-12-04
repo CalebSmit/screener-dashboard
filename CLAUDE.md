@@ -872,8 +872,12 @@ and runs last in `scripts/rerun_experiments.py`). **A rebuild of the current mon
 apart. **4(e) MEASURED 2026-12-04** (`research/2026-12-04-pit-sector-labels.md`): **v2 ranks within
 Yahoo's sectors, the live engine within GICS**, and v2 also uses today's labels. 7.5% of stock-months
 (11.1% in 2012-2019) are in another peer group than the live engine would have used that month.
-*Next:* a second reader decides its OPEN proposal (re-rank on each month's GICS; criteria and the
-expectation to register are in its section 7). The analyst-estimate metrics (15.85 points with
+**BUILT the same day** (second reader, 13:00): v2 ranks each month within that month's GICS sector
+(`backtest_v2.PIT_SECTORS`, a committed label file hashed as a source read at run time; all five
+pre-written criteria pass, `tests/test_pit_sectors.py`). **Do not go back to the cached months' own
+`Sector`** for an experiment (`load_months(pit_sectors=False)` exists only to measure the difference).
+The bank rule and Beneish still read today's GICS inside `compute_metrics`; that needs a rebuild and
+rides with the next one. The analyst-estimate metrics (15.85 points with
 `price_target_upside`) stay reportable only as unmeasurable. **Do not buy the
 $199/yr delisted-price feed** - the owner decided 2026-10-15 to use **no paid data**; survivorship
 is narrowed with free sources or stated, never bought.
