@@ -730,6 +730,63 @@ def refuse_known_outcomes(entries: list[dict]) -> None:
                          f"outcome_known_at_registration, or register a new idea instead: {bad}")
 
 
+# The two transform kinds whose configuration is *meant* to equal the baseline's, with the reason
+# each is not a vacuous arm. Anything else that leaves the configuration untouched is one.
+CONFIG_IDENTICAL_BY_DESIGN = {
+    "baseline": "it is the baseline",
+    # `rank_all(..., whole_market=True)` scores every stock against the whole market instead of
+    # its sector; the weighting is deliberately unchanged (apply_transform).
+    "whole_market": "it changes the peer group in the ranking, not the weighting",
+}
+
+
+def measurable_shares(cfg: dict) -> dict[str, float]:
+    """Each metric's share of the composite under ``cfg`` (moved from
+    ``tests/test_registry_can_measure_what_it_registers.py`` 2026-12-04). A metric counts for
+    nothing if its category carries no weight, and nothing if the category's weights sum to zero -
+    which is how ``v2_config`` leaves Revisions."""
+    fw = cfg["factor_weights"]
+    total = sum(float(w) for w in fw.values())
+    out: dict[str, float] = {}
+    if total <= 0:
+        return out
+    for cat, metrics in (cfg.get("metric_weights") or {}).items():
+        cat_w = float(fw.get(cat, 0.0))
+        within = sum(float(w) for w in metrics.values())
+        if cat_w <= 0 or within <= 0:
+            continue
+        for m, w in metrics.items():
+            if float(w) > 0:
+                out[m] = out.get(m, 0.0) + cat_w / total * float(w) / within
+    return out
+
+
+def unmeasurable_reason(transform: dict, base: dict) -> str | None:
+    """Why the engine cannot measure an arm, or None. The three conditions of
+    ``tests/test_registry_can_measure_what_it_registers.py``: the transform changes the baseline
+    configuration (two kinds excepted by design); it weights no column the record leaves NaN
+    (``backtest_v2.UNMEASURABLE_METRICS``); and something v2 measures still carries weight."""
+    cfg = apply_transform(base, transform)
+    if cfg == base and transform.get("kind") not in CONFIG_IDENTICAL_BY_DESIGN:
+        return "leaves the baseline configuration unchanged (a difference of zero by construction)"
+    shares = measurable_shares(cfg)
+    on_nan = sorted(m for m in shares if m in v2.UNMEASURABLE_METRICS)
+    if on_nan:
+        return f"weights {on_nan}, whose columns the record leaves NaN"
+    if not [m for m in shares if m not in v2.UNMEASURABLE_METRICS]:
+        return "ranks on nothing v2 carries"
+    return None
+
+
+def refuse_unmeasurable(entries: list[dict], base: dict | None = None) -> None:
+    """``run``'s guard (plan/research-engine.md item 6, queued 2026-11-05, folded in 2026-12-04):
+    decline before ~45 minutes of compute rather than at the gates."""
+    base = base_config() if base is None else base
+    bad = {e["id"]: why for e in entries if (why := unmeasurable_reason(e["transform"], base))}
+    if bad:
+        raise SystemExit(f"the engine cannot measure these arms - do not run them: {bad}")
+
+
 def run(ids: list[str] | None = None) -> list[dict]:
     reg = load_registry()
     by_id = {e["id"]: e for e in reg}
@@ -738,6 +795,7 @@ def run(ids: list[str] | None = None) -> list[dict]:
         if unknown:
             raise SystemExit(f"not registered (register before running): {unknown}")
     refuse_known_outcomes([e for e in reg if not ids or e["id"] in ids])
+    refuse_unmeasurable([e for e in reg if not ids or e["id"] in ids])
     refuse_edited_tree()
     months = load_months()
     if not months:

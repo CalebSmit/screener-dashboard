@@ -44,36 +44,11 @@ sys.path.insert(0, str(ROOT))
 import backtest_v2 as v2      # noqa: E402
 import v2_experiments as X    # noqa: E402
 
-#: The two kinds whose configuration is *meant* to equal the baseline's, with the reason each is
-#: not a vacuous arm. Anything else that leaves the configuration untouched is one.
-CONFIG_IDENTICAL_BY_DESIGN = {
-    "baseline": "it is the baseline",
-    # `rank_all(..., whole_market=True)` scores every stock against the whole market instead of
-    # its sector; the weighting is deliberately unchanged (v2_experiments.apply_transform).
-    "whole_market": "it changes the peer group in the ranking, not the weighting",
-}
-
-
-def _measurable_weight(cfg: dict) -> dict[str, float]:
-    """Each metric's share of the composite under ``cfg``, counting only metrics v2 can measure.
-
-    A metric counts for nothing if its category carries no weight, and nothing if the category's
-    weights sum to zero - which is how ``v2_config`` leaves Revisions.
-    """
-    fw = cfg["factor_weights"]
-    total = sum(float(w) for w in fw.values())
-    out: dict[str, float] = {}
-    if total <= 0:
-        return out
-    for cat, metrics in (cfg.get("metric_weights") or {}).items():
-        cat_w = float(fw.get(cat, 0.0))
-        within = sum(float(w) for w in metrics.values())
-        if cat_w <= 0 or within <= 0:
-            continue
-        for m, w in metrics.items():
-            if float(w) > 0:
-                out[m] = out.get(m, 0.0) + cat_w / total * float(w) / within
-    return out
+#: The two kinds whose configuration is *meant* to equal the baseline's, and the composite-share
+#: arithmetic the guards read - moved into the engine 2026-12-04 so ``v2_experiments.run`` refuses
+#: an unmeasurable arm itself (``refuse_unmeasurable``); this module keeps its fixtures.
+CONFIG_IDENTICAL_BY_DESIGN = X.CONFIG_IDENTICAL_BY_DESIGN
+_measurable_weight = X.measurable_shares
 
 
 def unmeasurable_weight(cfg: dict) -> dict[str, float]:
@@ -200,3 +175,20 @@ def test_the_measurable_share_is_the_composite_and_sums_to_one(base):
     only_value = X.apply_transform(base, {"kind": "only_category", "category": "valuation"})
     assert set(_measurable_weight(only_value)) == {
         m for m, w in base["metric_weights"]["valuation"].items() if float(w) > 0}
+
+
+@pytest.mark.parametrize("name", sorted(REFUSED))
+def test_the_engine_itself_refuses_each_refused_registration(base, name):
+    """Folded into ``v2_experiments.run`` 2026-12-04 (plan/research-engine.md item 6): the engine
+    declines before the compute, not only the suite at the gates."""
+    transform, _why = REFUSED[name]
+    assert X.unmeasurable_reason(transform, base)
+    with pytest.raises(SystemExit, match="cannot measure"):
+        X.refuse_unmeasurable([{"id": name, "transform": transform}], base)
+
+
+def test_the_engine_runs_every_registered_entry(base):
+    """And the guard refuses nothing the registry holds - or the next rerun would stop at once."""
+    X.refuse_unmeasurable(X.load_registry(), base)
+    src = (ROOT / "v2_experiments.py").read_text(encoding="utf-8")
+    assert 'refuse_unmeasurable([e for e in reg if not ids or e["id"] in ids])' in src
