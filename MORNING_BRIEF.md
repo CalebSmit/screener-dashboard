@@ -1,4 +1,4 @@
-# Morning Brief - Thursday 03 December 2026, 13:36
+# Morning Brief - Thursday 03 December 2026, 18:36
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -7,22 +7,22 @@ history is in `NIGHTLY_LOG.md`.
 
 | | |
 |---|---|
-| Data run (2 AM) | **refused by its publish gates (published-claims check failed)** - last ran today |
+| Data run (2 AM) | **completed** - last ran today |
 | Code session (latest) | **completed** - last ran today |
-| Dashboard data from | 2026-12-02 02:00 |
+| Dashboard data from | 2026-12-03 18:00 |
 | Stocks scored | 499 |
 | With a price | 499/499 |
 | With an analyst target | 497/499 |
-| Top 5 | EXPE, APA, VLO, SNDK, EG |
-| Ranking's lean on growth | -0.021 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 158 rows across all horizons), newest 1m run date 2026-10-30 (34 days ago, bound 40) |
+| Top 5 | EXPE, HST, APA, VLO, MPC |
+| Ranking's lean on growth | -0.016 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
+| Shipped to readers | 10 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Evidence for weight changes | 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 160 rows across all horizons), newest 1m run date 2026-10-30 (34 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 452/487 within 5%; 23 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 7 days ago |
-| Top 25, worth a look | EXPE (#1: equity 6.2% of assets); HST (#2: net income 1.29x after-tax operating income); PSX (#9: net income 1.28x after-tax operating income); DXCM (#13: operating cash flow 36% off the filing); CF (#25: net income 15% off the filing) |
-| Data run timing | **17 min** total; slowest `fetch.tickers` 546 s, `context.sec_insider` 158 s, `snapshot` 140 s; 0 tickers rate-limited |
+| Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 452/487 within 5%; 23 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 0 days ago |
+| Top 25, worth a look | EXPE (#1: equity 6.2% of assets); HST (#2: net income 1.29x after-tax operating income); DXCM (#7: operating cash flow 36% off the filing); PSX (#10: net income 1.28x after-tax operating income); NTAP (#11: a period behind its filings); BBY (#13: a period behind its filings); TPR (#22: equity 5.2% of assets); CF (#25: net income 15% off the filing) |
+| Data run timing | **30 min** total; slowest `fetch.tickers` 642 s, `fetch.sec_roe_history` 373 s, `context.options_pass` 189 s; **48 tickers rate-limited** |
 | Code-session login | 2026-12-30 20:32 (27 days) |
-| Context coverage | options usable 469/499 (30 quotes-closed) - insider from SEC 499/499 - earnings variability 440 |
+| Context coverage | options usable 426/499 - insider from SEC 499/499 - earnings variability 440 |
 
 ## Coming up
 
@@ -33,14 +33,10 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - 2026-12-15 (in 12 days) - Decide the year-to-date-column proposal (score a stock on the filed twelve months when its operating cash flow provably counts part of a year twice): re-run `research/measurements/2026-11-17-ytd-signature-history.py`; section 7's four conditions were written before any further page was read. Its status line reads WAITING, not OPEN, until then. `research/2026-11-17-ytd-in-a-quarterly-column.md`
 - 2026-12-15 (in 12 days) - Re-run the filing cross-check's range table over the runs from 2026-11-18 (`research/measurements/2026-11-17-filing-crosscheck-range.py`); promote total assets, equity and operating cash flow to a gate at 25 only if each stayed <= 5 on every one. The 2026-11-16 re-run was NOT met (operating cash flow 10; section 6). Read section 7 first: the check cannot see 20 companies whose filings the SEC's record stopped carrying, and the rule is unchanged by that. `research/2026-10-14-yahoo-vs-sec.md`
 
-## Things that needed attention
-
-- The regenerated artifacts contradict claims this project asserts about them.
-- Refusing to publish. The live site keeps the last good version.
-- Run discarded: published-claims check failed - fix the generator, not the file.
-
 ## What changed in the repo
 
+- `21af943 data: screener run 2026-12-03 - 499 scored, top: EXPE HST APA VLO MPC`
+- `bf776b9 brief: code session 2026-12-03-midday`
 - `7e36531 NIGHTLY_LOG 2026-12-03 (13:00): the tag-gap proposal refused by its second reader; the class-level share count second-read`
 - `2c9e80b Second reader on the Visa/Berkshire class-level share count (note 9h): holds; one immaterial filer date error recorded`
 - `05e4812 v2 tag-gap proposal REFUSED: 1 of 7 candidates passes criterion a (~0.07 of 5.36 points), interest lever fails a/a2; dividends tag rides with the next rebuild`
@@ -54,8 +50,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `2e94e5f rebuild_months: say so before a rebuild if Visa's and Berkshire's side file is missing or behind`
 - `472a343 NIGHTLY_LOG 2026-12-03 (owner-run, overnight): the refused run's cause fixed; Visa and Berkshire's class-level count built`
 - `8eade87 Share-count note 9f-9g, plan, project rules and owner queue: the class-level count as built - criteria e-k all met; three of the original four`
-- `80e28f6 A flag changes neither the score nor the rank: check that, not where today's flagged stocks happen to rank`
-- `3eb9d1c brief: data run 2026-12-03`
 
 ## The session's own account
 
