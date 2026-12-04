@@ -1,4 +1,4 @@
-# Morning Brief - Friday 04 December 2026, 02:24
+# Morning Brief - Friday 04 December 2026, 07:00
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -24,6 +24,13 @@ history is in `NIGHTLY_LOG.md`.
 | Code-session login | 2026-12-30 20:32 (26 days) |
 | Context coverage | options usable 467/499 (32 quotes-closed) - insider from SEC 499/499 - earnings variability 440 |
 
+## Waiting for a decision
+
+A session researched these, proposed a change and left it for review. The next
+session decides and records why; you can also answer in `OWNER_FOCUS.md`.
+
+- **make backtest v2 rank each month within the GICS sector of that month (ranking C), so its peer groups match what the live screener would have used: substitute the month's revision's GICS sector...** - open today - `research/2026-12-04-pit-sector-labels.md`
+
 ## Coming up
 
 Dates the project has committed to. A past-due line stays until the session that
@@ -35,6 +42,12 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `bc99df0 NIGHTLY_LOG 2026-12-04: gate results`
+- `6bc5d12 NIGHTLY_LOG 2026-12-04: research-engine 8(e) measured, proposal OPEN`
+- `919b3e0 Plan, project rules, owner queue: research-engine 8(e) measured, proposal waiting for a second reader`
+- `e37a594 Note: backtest v2's sector labels against point-in-time GICS - 7.5% of stock-months in another peer group (11.1% in 2012-2019); proposal OPEN`
+- `dec14f4 wip: measure backtest v2's sector labels against point-in-time GICS (research-engine 8(e))`
+- `a8c875e brief: data run 2026-12-04`
 - `a0fcadb data: screener run 2026-12-04 - 499 scored, top: EXPE HST APA VLO MPC`
 - `a46fda5 NIGHTLY_LOG 2026-12-03 (owner-run, evening): gate results`
 - `38c57eb Note section 10, plans, project rules, owner queue and log: the survivorship test as built and run`
@@ -44,60 +57,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `21d12f5 only-size-extended: refuse PCS, SAIC and CMCSK by name, for the reasons the 2026-10-24 data fix refused them - still before any extended input exists`
 - `6440b75 Register only-size-extended: the survivorship test of Size's 2012-2019 lead, before any extended input or month exists`
 - `ec0b847 brief: data run 2026-12-03`
-- `21af943 data: screener run 2026-12-03 - 499 scored, top: EXPE HST APA VLO MPC`
-- `bf776b9 brief: code session 2026-12-03-midday`
-- `7e36531 NIGHTLY_LOG 2026-12-03 (13:00): the tag-gap proposal refused by its second reader; the class-level share count second-read`
-- `2c9e80b Second reader on the Visa/Berkshire class-level share count (note 9h): holds; one immaterial filer date error recorded`
-- `05e4812 v2 tag-gap proposal REFUSED: 1 of 7 candidates passes criterion a (~0.07 of 5.36 points), interest lever fails a/a2; dividends tag rides with the next rebuild`
-- `c4507fc Second reader on the v2 tag-gap proposal: step 3 refused (cannot meet criterion c), extra tags after the family, criterion a2 - fixed before measuring`
 
 ## The session's own account
 
-> 2026-12-03 (owner-run, evening) - The instrument: the survivorship test registered, built and run in one night. Size's 2012-2019 lead goes +0.030 -> +0.003 with the departed members back - "consistent with survivorship, not confirming"; the registered prediction was wrong; the research page says so
+> 2026-12-04 - THE FACTOR LAB (given way to the owner's instrument item). Backtest v2's sector labels measured against point-in-time GICS: v2 ranks within Yahoo's sectors while the live engine ranks within GICS, and uses today's labels - 7.5% of stock-months (11.1% in 2012-2019) in another peer group. Proposal OPEN
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-03_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-03_180001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 160 rows across all horizons), newest 1m run date 2026-10-30 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **52 days**; a standing programme, last advanced **8 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 50d. Shipped to readers: 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-> 
-> **Owner, in chat, 2026-12-03 ~21:15:** asked how the day's runs went (answered: 02:00 refused by the
-> test fixed overnight, 06:00 and 13:00 shipped, the 18:00 retry published 499 stocks), then *"keep
-> making improvements tonight before the next session"*. `logs/.owner-session` held from 21:20;
-> removed at the end. The work chosen is the owner's top open item (2026-12-01, the measuring
-> instrument) at the step both of today's sessions named as next: survivorship. Factor Lab: not late
-> (8 days, bound 21), so not deferred.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-03_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-04_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (63 rows, but overlapping windows are not independent; 163 rows across all horizons), newest 1m run date 2026-11-03 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **53 days**; a standing programme, last advanced **9 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 51d. Shipped to readers: 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Tests:** before 4,712 passed / 1 skipped (parallel, 4:06); after - see Ship gates.
+> **Owner queue / rotation:** `OWNER_FOCUS.md`'s top open item (2026-12-01, "fix the measuring
+> instrument first ... the instrument is the owner's priority until he says otherwise") outranks the
+> Friday lab. I took its named next step, `plan/research-engine.md` 8(e), which last night's entry
+> also listed as Next 1. **The Factor Lab is not deferred:** it last advanced 9 days ago (bound 21), so
+> the next non-retrospective Friday is still on time. No stash; no held-back branch; no open proposal
+> on arrival.
 > 
 > ### Did
 > 
-> - **Registered first, and pushed, before any extended input existed** (`6440b75` 21:25, amended
->   `21d12f5` 21:27). A new `universe_tests:` section in `research/experiments/registry.yaml` - a
->   universe test changes *who is in the months* and holds the weighting and the filings fixed, so it
->   is not an experiment, not a control and not in the multiple-testing count. The entry fixes: the
->   five admission clauses, the statistic (Size's lead on the extended months, and the paired
->   month-by-month change), the prediction, and the ONE-SIDED reading from the note's section 7
->   (falsified at +0.020 or more; below +0.014 "consistent, NOT confirming"; between, "neither").
->   The amendment refuses PCS, SAIC and CMCSK by name, for the reasons the 2026-10-24 data fix did.
-> - **Inputs** (`research/measurements/2026-12-03-extended-inputs.py`, counts in the JSON beside it;
->   the data files are gitignored): of 15,547 departed member-months in 2012-2019, **5,675 of 91
->   symbols** pass all five clauses. Prices are the Yahoo series cached on 2026-10-20 (never
->   re-downloaded); filings are `companyfacts` for each departed CIK (494,995 facts, none failed);
->   each month's sector is that month's Wikipedia revision's GICS sector through a fixed label table.
-> - **Engine code** (`c22bb02`): `backtest_v2.py --extended` builds into its own folder
->   (`cache/v2_metrics_extended`) on the base run the current months were built on, admits only listed
->   member-months, and refuses a symbol that collides with today's universe or the existing prices;
->   `v2_experiments.py universe` computes the registered reading and records, in the ledger row, a
->   measured check that only rows were added; `scripts/rerun_experiments.py` runs it last, once every
->   experiment row is level; `scripts/rebuild_months.py extended` builds it (never in the default
->   rebuild).
-> - **Built the 96 extended months** (48 two-month shards, 21:56-22:53) and checked them: 5,653 rows
->   added, all 32,644 current rows present with identical metrics.
-> - **Ran it** (twice - see Tried): **lead +0.03043 on the current months (the ledger's own figure),
->   +0.00327 on the extended ones; change -0.02716, t -4.67, 95% interval -0.039 to -0.016; the lead
->   fell in 69 of 96 months.** Registered reading: **"consistent with survivorship, not
->   confirming"**. **The registered prediction (+0.014 to +0.024) was wrong** - the fall was about
->   twice the largest predicted. Nothing was adjusted.
-> - **The public research page was saying something no longer true** - its Size paragraph ended "that
->   rebuild is queued". It now states the result in the registered words, generated from the ledger
->   row (`research_page.universe_sentence`; claim `research.size_sentence` extended and two tests
->   named; the two new sentences have verdicts in `RESEARCH_PAGE_SENTENCES`).
-> - **Docs:** note section 10 (the whole record, with the commit order), `plan/research-engine.md`
+> - **Measured** (`research/measurements/2026-12-04-pit-sector-labels.py`, output `.json` beside it):
+>   for all 68,160 stock-months in `cache/v2_metrics` (2012-01 to 2026-08), the engine's sector, the
+>   GICS sector from that month's Wikipedia revision, and today's GICS sector, renamed by the
+>   survivorship build's registered `SECTOR_LABEL` table. Then every month re-ranked three ways with
+>   the engine's own `rank_month` under the published weighting. No return or IC was computed. The
+>   ~80 revisions for 2020-2026 were fetched once into the gitignored `data/survivorship/wiki_revisions/`.
+> - **What it found that the plan item did not expect:** v2 and the live engine use **different
+>   sector taxonomies**. The live run overwrites Yahoo's `Sector` with the S&P list's GICS sector
+>   (`run_screener.py` ~2112, `factor_engine.py` ~4909); v2 never ported that, so it ranks within
+>   Yahoo's sectors. That is 3.8% of stock-months by taxonomy (packaging in Consumer Cyclical,
+>   payroll and payments in Technology, and so on) and 6.3% by time (REITs before 2016-09, the 2018
+>   Communication Services move, payments into Financials in 2023-03). Together: **7.5% of stock-months,
+>   11.1% in 2012-2019**, are in a different peer group from the one the live engine would have used
+>   that month. 85 of 497 companies are affected. **Fiserv is "Unknown" in all 176 months**: a sector
+>   of one, ranked against the whole universe. The live page is unaffected (it shows Financials).
+> - **Ranking effect, A (as built) vs C (point-in-time GICS):** in 2012-2019 the median month's
+>   Spearman is 0.966, 7.9% of stocks move 10+ percentile points, and the top tenth keeps 88.8% of its
+>   names (worst month, 2014-02: 73.5%). In 2020-2026 the figures are 0.993 and 94.6%.
+> - **Checked the source** against three public GICS reclassification dates (Real Estate 2016,
+>   Communication Services 2018, payments 2023): all appear between the bracketing months.
+>   68,159 of 68,160 rows matched. The miss is one revision (2019-12) spelling "Communications
+>   Services" for LYV. It was left unmapped rather than adding a label to the registered table after
+>   the fact.
+> - **Note:** `research/2026-12-04-pit-sector-labels.md`. It ends in **Proposal status: OPEN**:
+>   re-rank v2 on each month's GICS sector, with five pass/fail criteria written before any code, the
+>   rerun cost, an expectation to register before rerunning, and the argument against.
+> - **Partial second read of last night's survivorship build** (its Next 3, the sector-table half):
+>   the variant spelling touches only LYV, a current member. The extended build's removals contain no
+>   "no sector" clause at all (`2026-12-03-extended-inputs.json`), so the label table cost it nothing.
+>   The admission clauses against the inputs on disk were **not** re-read.
+> - Docs: `plan/research-engine.md` 8(e), CLAUDE.md priority 3's Next, and a plain-English dated
+>   paragraph under the owner's instrument item in `OWNER_FOCUS.md` (the item stays open, as a
 > ...
 
 ---
