@@ -1,4 +1,4 @@
-# Morning Brief - Friday 04 December 2026, 07:00
+# Morning Brief - Friday 04 December 2026, 14:06
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -24,13 +24,6 @@ history is in `NIGHTLY_LOG.md`.
 | Code-session login | 2026-12-30 20:32 (26 days) |
 | Context coverage | options usable 467/499 (32 quotes-closed) - insider from SEC 499/499 - earnings variability 440 |
 
-## Waiting for a decision
-
-A session researched these, proposed a change and left it for review. The next
-session decides and records why; you can also answer in `OWNER_FOCUS.md`.
-
-- **make backtest v2 rank each month within the GICS sector of that month (ranking C), so its peer groups match what the live screener would have used: substitute the month's revision's GICS sector...** - open today - `research/2026-12-04-pit-sector-labels.md`
-
 ## Coming up
 
 Dates the project has committed to. A past-due line stays until the session that
@@ -42,69 +35,69 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `1a29dec NIGHTLY_LOG 2026-12-04 (13:00): gate results`
+- `0e95c7f test_overfitting: pin each PBO sentence's era on distinct readings of its own, not on the ledger happening to hold three`
+- `0aa8d29 NIGHTLY_LOG 2026-12-04 (13:00): sector proposal accepted and built, rerun, stop-verdict fix`
+- `0833716 Note section 9 (the rerun), plan 8(e) BUILT and item 6 DONE, CLAUDE.md priority 3, owner item paragraph`
+- `8be70fc Research page: the stop-loss verdict names a period spent halted in cash instead of reading it as a cut drawdown`
+- `4b7b5a3 Research engine rerun on point-in-time GICS peer groups: 33 rows, report`
+- `09d2cb0 Research engine refuses an arm it cannot measure before running it (plan item 6, queued 2026-11-05)`
+- `8018a25 Backtest v2 ranks each month within that month's GICS sector (8(e) proposal ACCEPTED by its second reader)`
+- `2c3615f brief: code session 2026-12-04`
 - `bc99df0 NIGHTLY_LOG 2026-12-04: gate results`
 - `6bc5d12 NIGHTLY_LOG 2026-12-04: research-engine 8(e) measured, proposal OPEN`
 - `919b3e0 Plan, project rules, owner queue: research-engine 8(e) measured, proposal waiting for a second reader`
 - `e37a594 Note: backtest v2's sector labels against point-in-time GICS - 7.5% of stock-months in another peer group (11.1% in 2012-2019); proposal OPEN`
 - `dec14f4 wip: measure backtest v2's sector labels against point-in-time GICS (research-engine 8(e))`
 - `a8c875e brief: data run 2026-12-04`
-- `a0fcadb data: screener run 2026-12-04 - 499 scored, top: EXPE HST APA VLO MPC`
-- `a46fda5 NIGHTLY_LOG 2026-12-03 (owner-run, evening): gate results`
-- `38c57eb Note section 10, plans, project rules, owner queue and log: the survivorship test as built and run`
-- `c58fd48 Research page: the Size paragraph states what the registered survivorship test found; ledger level with the code`
-- `5449aee only-size-extended run: Size's 2012-2019 lead +0.030 -> +0.003 on the extended months; the report now says in words that the prediction was wrong`
-- `c22bb02 Research engine: an extended universe for the survivorship test, built to the rule registered in 21d12f5`
-- `21d12f5 only-size-extended: refuse PCS, SAIC and CMCSK by name, for the reasons the 2026-10-24 data fix refused them - still before any extended input exists`
-- `6440b75 Register only-size-extended: the survivorship test of Size's 2012-2019 lead, before any extended input or month exists`
-- `ec0b847 brief: data run 2026-12-03`
 
 ## The session's own account
 
-> 2026-12-04 - THE FACTOR LAB (given way to the owner's instrument item). Backtest v2's sector labels measured against point-in-time GICS: v2 ranks within Yahoo's sectors while the live engine ranks within GICS, and uses today's labels - 7.5% of stock-months (11.1% in 2012-2019) in another peer group. Proposal OPEN
+> 2026-12-04 (13:00) - QUEUE. The morning's sector proposal ACCEPTED by its second reader and built: backtest v2 now ranks each month within that month's GICS sector. Rerun: the answer did not move. It exposed a cliff in the stop-loss rule, which the research page had misreported
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-03_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-04_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (63 rows, but overlapping windows are not independent; 163 rows across all horizons), newest 1m run date 2026-11-03 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **53 days**; a standing programme, last advanced **9 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 51d. Shipped to readers: 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-> **Tests:** before 4,712 passed / 1 skipped (parallel, 4:06); after - see Ship gates.
-> **Owner queue / rotation:** `OWNER_FOCUS.md`'s top open item (2026-12-01, "fix the measuring
-> instrument first ... the instrument is the owner's priority until he says otherwise") outranks the
-> Friday lab. I took its named next step, `plan/research-engine.md` 8(e), which last night's entry
-> also listed as Next 1. **The Factor Lab is not deferred:** it last advanced 9 days ago (bound 21), so
-> the next non-retrospective Friday is still on time. No stash; no held-back branch; no open proposal
-> on arrival.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-04_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-04_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (63 rows, but overlapping windows are not independent; 163 rows across all horizons), newest 1m run date 2026-11-03 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **53 days**; a standing programme, last advanced **9 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 51d. Shipped to readers: 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Tests:** before 4,711 passed / 1 failed / 1 skipped (parallel). The failure was
+> `test_page_shell.py::...[America/New_York]` with `net::ERR_NO_BUFFER_SPACE` (Windows socket buffers
+> under the parallel run). It passed 4/4 alone, so it is a flake, not a defect. After: see Ship gates.
+> **Owner queue / rotation:** the morning entry's Next 1 was to decide the OPEN proposal in
+> `research/2026-12-04-pit-sector-labels.md` as its second reader. That sits under the owner's
+> instrument item, the top open item in `OWNER_FOCUS.md`. Taken. No stash, no held-back branch, no
+> other open proposal. The Factor Lab is not deferred: it last advanced 9 days ago (bound 21).
 > 
 > ### Did
-> 
-> - **Measured** (`research/measurements/2026-12-04-pit-sector-labels.py`, output `.json` beside it):
->   for all 68,160 stock-months in `cache/v2_metrics` (2012-01 to 2026-08), the engine's sector, the
->   GICS sector from that month's Wikipedia revision, and today's GICS sector, renamed by the
->   survivorship build's registered `SECTOR_LABEL` table. Then every month re-ranked three ways with
->   the engine's own `rank_month` under the published weighting. No return or IC was computed. The
->   ~80 revisions for 2020-2026 were fetched once into the gitignored `data/survivorship/wiki_revisions/`.
-> - **What it found that the plan item did not expect:** v2 and the live engine use **different
->   sector taxonomies**. The live run overwrites Yahoo's `Sector` with the S&P list's GICS sector
->   (`run_screener.py` ~2112, `factor_engine.py` ~4909); v2 never ported that, so it ranks within
->   Yahoo's sectors. That is 3.8% of stock-months by taxonomy (packaging in Consumer Cyclical,
->   payroll and payments in Technology, and so on) and 6.3% by time (REITs before 2016-09, the 2018
->   Communication Services move, payments into Financials in 2023-03). Together: **7.5% of stock-months,
->   11.1% in 2012-2019**, are in a different peer group from the one the live engine would have used
->   that month. 85 of 497 companies are affected. **Fiserv is "Unknown" in all 176 months**: a sector
->   of one, ranked against the whole universe. The live page is unaffected (it shows Financials).
-> - **Ranking effect, A (as built) vs C (point-in-time GICS):** in 2012-2019 the median month's
->   Spearman is 0.966, 7.9% of stocks move 10+ percentile points, and the top tenth keeps 88.8% of its
->   names (worst month, 2014-02: 73.5%). In 2020-2026 the figures are 0.993 and 94.6%.
-> - **Checked the source** against three public GICS reclassification dates (Real Estate 2016,
->   Communication Services 2018, payments 2023): all appear between the bracketing months.
->   68,159 of 68,160 rows matched. The miss is one revision (2019-12) spelling "Communications
->   Services" for LYV. It was left unmapped rather than adding a label to the registered table after
->   the fact.
-> - **Note:** `research/2026-12-04-pit-sector-labels.md`. It ends in **Proposal status: OPEN**:
->   re-rank v2 on each month's GICS sector, with five pass/fail criteria written before any code, the
->   rerun cost, an expectation to register before rerunning, and the argument against.
-> - **Partial second read of last night's survivorship build** (its Next 3, the sector-table half):
->   the variant spelling touches only LYV, a current member. The extended build's removals contain no
->   "no sector" clause at all (`2026-12-03-extended-inputs.json`), so the label table cost it nothing.
->   The admission clauses against the inputs on disk were **not** re-read.
-> - Docs: `plan/research-engine.md` 8(e), CLAUDE.md priority 3's Next, and a plain-English dated
->   paragraph under the owner's instrument item in `OWNER_FOCUS.md` (the item stays open, as a
+> - **Decided the proposal: ACCEPTED** (note section 8). I checked before deciding rather than taking
+>   the note's word:
+>   - **Code.** In `rank_month`, `Sector` drives only the percentile peer groups (plus an empty
+>     exclusion list and a display column), so relabelling cannot switch a weight profile.
+>   - **The live engine.** It does overwrite Yahoo's sector with GICS (`factor_engine.py` ~4909).
+>   - **Counts.** An independent recount of the joint A/B/C table reproduces 5,127. The two
+>     identical 3,623s in 2012-2019 are a real coincidence: 454 stock-months on each off-diagonal.
+> - **Built it.**
+>   - The labels are a committed file, `research/experiments/pit_sectors.json` (41 KB), built from
+>     cached revisions only by `research/measurements/2026-12-04-pit-sectors-build.py`. The builder
+>     sits there because `scripts/` may not import backtest_v2; the extended build set that
+>     precedent.
+>   - `backtest_v2.with_pit_sectors` substitutes the labels at rank time in `build_month` and in
+>     `v2_experiments.load_months`.
+>   - The file is in `DATA_SOURCES` **and** `SOURCES_READ_AT_RUN`, so a relabel stales every row.
+>   - **All five pre-written criteria pass** (`tests/test_pit_sectors.py`, 18 tests): (a) 5,127
+>     relabelled, exactly the note's figure; (b) GICS names only; (c) Fiserv 134/42; (d) nine
+>     reclassification checks; (e) 5,653 admitted extended stock-months, 0 disagreements.
+> - **Registered the expectation, committed it (8018a25) and only then reran** all 33 rows
+>   (`--jobs 4`, ~16 min) and the report (4b7b5a3).
+>   - **Expectation (1) held.** The baseline IC moved 0.05 / 0.03 / 0.01 of its standard error.
+>     Still 0 of 27 alternatives better or worse.
+>   - **Expectation (2) did not fully hold.** `orthogonalised-categories` held out: t 2.15 -> 1.98.
+>     The stop-loss evaluation's 2020-2026 halves also changed (below).
+> - **Found and fixed a false sentence on the public research page.**
+>   - What happened: the stopped rule's March 2020 month took it to 73.8% of peak (75.1% before),
+>     past the 25% drawdown halt. A halted rule buys nothing, the stops had already put everything in
+>     cash, and cash earns nothing, so it stayed in cash for 78 months.
+>   - What the page then said: `research_page.stop_verdict` turned this into "the stop cut ... the
+>     deepest fall in 2020 - mid-2023 and mid-2023 - 2026" and "Turnover rose as predicted, to
+>     1.4x / 0.2x / 0.0x".
+>   - The fix: a period the arm spent mostly halted is now named and judged neither way, and "rose as
+>     predicted" is said only when turnover actually rose. Test added; claim `research.stop_verdict`
 > ...
 
 ---
