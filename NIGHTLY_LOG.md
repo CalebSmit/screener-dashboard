@@ -12519,7 +12519,18 @@ instrument) at the step both of today's sessions named as next: survivorship. Fa
 
 ### Ship gates
 
-GATES_PLACEHOLDER
+Run on the tree that was merged (the only later change is this paragraph, prose).
+
+- **Gate 1:** `python scripts/run_tests.py tests/ test_screener.py -q` - **4,712 passed, 1 skipped**
+  (parallel, 4 min 18 s). The 13:00 session's figure was 4,679 passed, 1 skipped; the 33 more are
+  tonight's new tests. No failure before or after.
+- **Gate 2:** `python run_screener.py --dry-run` - OK.
+- **Gate 3:** `index.html` 1,003,169 bytes; `dashboard_data.js`, `dashboard_context.js` and
+  `dashboard_detail.js` all pass `node --check`.
+- **Gate 4:** `git status --porcelain` - clean.
+- **Gate 5:** `python scripts/rehearse_publish.py --changed-since origin/main` - **REHEARSAL
+  PASSED** (page tests, the claims gate, published files restored byte for byte). No scoring module
+  changed, so the 02:00 run scores exactly as the 18:00 one did.
 
 ### Tried and rejected
 
