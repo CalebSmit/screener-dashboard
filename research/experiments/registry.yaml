@@ -194,7 +194,19 @@ universe_tests:
         (4) the cached series (data/survivorship/yahoo_daily.parquet and yahoo_alt.parquet as
         downloaded 2026-10-20, never downloaded again for this test) has a close in the seven days
         to the month-end and at least 240 daily rows in the 13 months to it - the measurement's own
-        history test.
+        history test;
+        (5) the symbol is not PCS, SAIC or CMCSK. The 2026-10-24 data fix examined each for the
+        current build and refused it for a reason about the symbol's own data, which applies here
+        unchanged (universe_history.py, above PRE_REVISION_CIKS): PCS - the measurement's own float
+        check is a MISMATCH (median ratio 0.353), because MetroPCS's 1:2 reverse split and special
+        dividend leave the filed share count irreconcilable with the adjusted price, so its market
+        value would be wrong, and market value is the Size score; SAIC - the registrant resolved is
+        Leidos and the price series is today's SAIC, two companies; CMCSK - a second class of a
+        registrant the build already scores, refused there on the share-class decision. 20
+        member-months in all. ACE and TYC, refused there because TODAY'S symbol's record (CB, JCI)
+        cannot stand for two members, are admitted here: each is built from its own registrant's
+        filings and its own cached series under its own symbol, which is the case that refusal did
+        not cover. (Amended 2026-12-03, a second commit, still before any input file existed.)
         Admission is by this list, never by row count. A listed member-month that then has no filed
         net income or total assets by the month-end is counted no_filings and not scored, exactly as
         for any member.
