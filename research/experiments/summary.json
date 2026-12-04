@@ -5,9 +5,9 @@
  "worse": 0,
  "data_hash": "599d9f0158b3",
  "baseline_ic": {
-  "presample": -0.00319,
-  "all": -0.00098,
-  "pooled": -0.00219
+  "presample": -0.00275,
+  "all": -0.00139,
+  "pooled": -0.00213
  },
  "months": {
   "presample": 96,
@@ -16,15 +16,15 @@
  },
  "baseline_ic_ci95": {
   "presample": [
-   -0.0215,
-   0.0152
+   -0.021,
+   0.0155
   ],
   "all": [
-   -0.0283,
-   0.0263
+   -0.0287,
+   0.026
   ],
   "pooled": [
-   -0.018,
+   -0.0179,
    0.0136
   ]
  },
@@ -36,11 +36,11 @@
   "sees": true,
   "period": "all",
   "months": 80,
-  "ic_vs_baseline": 0.05354,
+  "ic_vs_baseline": 0.05394,
   "t": 5.69,
-  "detectable": 0.0384,
+  "detectable": 0.0386,
   "in_band": true,
   "arm_ic": 0.05251,
-  "baseline_ic_on_common": -0.00103
+  "baseline_ic_on_common": -0.00143
  }
 }
