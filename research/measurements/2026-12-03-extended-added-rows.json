@@ -1,0 +1,68 @@
+{
+ "added_rows": 5653,
+ "kept_rows": 32644,
+ "added_with_market_value": 5622,
+ "added_under_100m": 0,
+ "added_over_1tn": 0,
+ "median_market_value_bn": {
+  "added": 9.05,
+  "current": 23.27
+ },
+ "added_mean_size_percentile_in_month": 0.204,
+ "added_share_in_smallest_fifth": 0.576,
+ "added_share_in_largest_fifth": 0.0,
+ "smallest_added": [
+  [
+   "DV",
+   "2012-08-31",
+   1.238
+  ],
+  [
+   "DV",
+   "2012-07-31",
+   1.285
+  ],
+  [
+   "DV",
+   "2012-09-30",
+   1.459
+  ],
+  [
+   "CNX",
+   "2015-10-31",
+   1.525
+  ],
+  [
+   "FOSL",
+   "2015-12-31",
+   1.759
+  ]
+ ],
+ "largest_added": [
+  [
+   "VFC",
+   "2019-12-31",
+   39.8
+  ],
+  [
+   "NOV",
+   "2014-06-30",
+   39.2
+  ],
+  [
+   "NOV",
+   "2014-07-31",
+   38.6
+  ],
+  [
+   "ACE",
+   "2014-12-31",
+   38.1
+  ],
+  [
+   "ACE",
+   "2014-11-30",
+   37.9
+  ]
+ ]
+}

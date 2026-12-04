@@ -1052,10 +1052,15 @@ CLAIMS: tuple[Claim, ...] = (
             "own 2012-2019 mean and t, and says \"beyond\" the pass bar once |t| reaches the "
             "2012-2019 bar the method prints and \"short of\" below it, on either sign. \"From X% "
             "in its first year to Y% in its last\" is each of those years' mean monthly coverage "
-            "over the months the test has a reading for."
+            "over the months the test has a reading for. Once the registered survivorship test has "
+            "a ledger row, the paragraph prints that row's two leads and the one-sided reading fixed "
+            "before the rebuild existed - a fall is consistent with survivorship and is never called "
+            "a confirmation - and whether the registered prediction held."
         ),
         made_true_by="research_page:size_paragraph",
         checked_by=(
+            "tests/test_research_page.py::test_the_survivorship_test_is_reported_in_its_registered_one_sided_words",
+            "tests/test_research_page.py::test_the_committed_page_prints_the_ledgers_own_survivorship_reading",
             "tests/test_research_page.py::test_the_size_sentence_is_the_top_rows_own_reading_and_its_word_turns_at_the_bar",
             "tests/test_research_page.py::test_the_coverage_percentages_are_the_first_and_last_years_means",
             "tests/test_research_page.py::test_the_page_prints_the_coverage_relation_of_the_committed_files",

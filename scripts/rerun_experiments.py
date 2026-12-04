@@ -130,6 +130,27 @@ def stale_controls(X, latest: dict[str, dict], current: dict) -> tuple[list[str]
     return todo, blocked
 
 
+def stale_universe(X, latest: dict[str, dict], current: dict) -> tuple[list[str], list[str]]:
+    """(universe tests to rerun, universe tests that cannot be run yet and why) - 2026-12-03.
+
+    A universe test reads a second build of the months, which the four provenance keys cannot see
+    for the reason they cannot see a control's arm: ``content_hash`` is ``cache/v2_metrics``. The row
+    records that build and its inputs by content (``universe_data``), and the whole record is
+    compared with the disk here, so a rebuilt extended month or a re-assembled input stales the row.
+    An extended build that does not exist is reported, never run - the same rule as an unbuilt arm.
+    An engine without universe tests (a test's stand-in) has none."""
+    todo, blocked = [], []
+    for e in getattr(X, "load_universe_tests", lambda: [])():
+        now = X.universe_data(e)
+        if not now.get("month_file_count"):
+            blocked.append(f"{e['id']}: {now.get('metrics')} not built - run: {now.get('built_by', '?')}")
+            continue
+        row = latest.get(e["id"])
+        if row is None or any(row.get(k) != current[k] for k in PROVENANCE_KEYS)                 or (row.get("universe_data") or {}) != now:
+            todo.append(e["id"])
+    return todo, blocked
+
+
 def rows_are_level(ids: list[str], latest: dict[str, dict]) -> bool:
     """Whether every id has a row and all those rows share one provenance - what the report checks."""
     if any(i not in latest for i in ids):
@@ -165,7 +186,8 @@ def remaining(X) -> int:
     latest = latest_rows(X.LEDGER)
     return (len(stale_ids([e["id"] for e in X.load_registry()], latest, current))
             + len(stale_ids([e["id"] for e in X.load_evaluations()], latest, current))
-            + len(stale_controls(X, latest, current)[0]))
+            + len(stale_controls(X, latest, current)[0])
+            + len(stale_universe(X, latest, current)[0]))
 
 
 # --------------------------------------------------------------------------- --jobs N (2026-10-26)
@@ -492,6 +514,11 @@ def main(argv: list[str] | None = None) -> int:
         print("stale controls:", ", ".join(stale[2]) or "none")
         for b in stale[4]:
             print("control not runnable:", b)
+        ut, ub = stale_universe(X, latest_rows(X.LEDGER), current_provenance(X))
+        print("stale universe tests:", ", ".join(ut) or "none")
+        for b in ub:
+            print("universe test not runnable:", b)
+        total += len(ut)
         # Not the same question. The report and its tests ask whether the rows are level with EACH
         # OTHER; "stale" asks whether they match the tree as it is now. A change that cannot move a
         # number (2026-10-18: a report-wording fix to v2_experiments.py) leaves every row stale and
@@ -504,6 +531,15 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{total} stale; running {len(exps)} experiment(s), {len(evs)} evaluation(s) and "
           f"{len(ctrls)} control(s) now", flush=True)
     execute(X, exps, evs, ctrls, jobs)
+    # Universe tests go last and in this process: each reads the baseline ranking of two builds, and
+    # its row must sit on a ledger that is otherwise level, so it waits until nothing else is stale
+    # (a --limit that leaves experiments behind leaves these behind too).
+    ut, ub = stale_universe(X, latest_rows(X.LEDGER), current_provenance(X))
+    for b in ub:
+        print("universe test not runnable:", b, flush=True)
+    if ut and remaining(X) == len(ut):
+        print(f"running {len(ut)} universe test(s) now", flush=True)
+        X.run_universe_tests(ut)
     X.report()
     print(f"wrote {X.RESULTS.relative_to(X.ROOT)} - commit the ledger and the report now", flush=True)
     print(f"STALE REMAINING: {remaining(X)}", flush=True)

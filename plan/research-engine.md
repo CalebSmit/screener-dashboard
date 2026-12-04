@@ -303,9 +303,20 @@ weighting; the baseline's IC is ~0 in both eras; the design can see an IC differ
    **The Size test is runnable one-sidedly:** the rebuild adds the shrinking leavers and still omits
    the acquired ones, and both lean against Size, so a lead that stays at **+0.020 or more still
    falsifies** the survivorship explanation, while a fall **below +0.014 would not confirm it**.
-   **Next step (not done): register `only-size-extended` with that one-sided reading and the paired
-   month-by-month statistic, committed before any extended month exists** - it stales every ledger
-   row, so budget the ~47-minute rerun - then follow the note's section 8 build plan.
+   ~~Next step (not done): register `only-size-extended`, then follow the note's section 8 build
+   plan~~ - **DONE 2026-12-03 (owner-run), note section 10.** Registered and pushed before any
+   extended input existed (`6440b75`, `21d12f5`), under a new `universe_tests:` section of the
+   registry (not an experiment, not a control, not in the multiple-testing count). 5,675
+   member-months of 91 symbols admitted; 96 extended months built into `cache/v2_metrics_extended`
+   with every current row carried over unchanged. **Size's 2012-2019 lead: +0.030 on the current
+   months, +0.003 on the extended ones; change -0.027 (t -4.67).** By the registered reading that is
+   "consistent with survivorship, not confirming" - the acquired members are still omitted. The
+   registered prediction (a fall to +0.014..+0.024) was wrong and the report says so. A *Backtest
+   observation* (rule 5). What it settles for the instrument: that lead is not to be quoted as a
+   finding either way. **What is left of (d) is not buildable free** (monthly prices for acquired
+   members); do not re-run this with a different admission rule or threshold - that would be a
+   variation of a result already read. Rebuild with `python scripts/rebuild_months.py extended`;
+   the universe test runs last in `scripts/rerun_experiments.py`.
    Yahoo deletes a delisted symbol's history, so this route shrinks every year: the
    accepted series are cached in the main checkout's `data/survivorship/`.
 

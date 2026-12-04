@@ -628,8 +628,17 @@ system talks itself into noise.
    `PaymentsOfOrdinaryDividends` passes (~0.07 points), the interest lever fails, and the long-term
    debt fallback cannot meet criterion c (it moves `totalDebt_bs`). **The next rebuild made for any
    other reason appends `PaymentsOfOrdinaryDividends` to `C["dividends"]` - tried after the existing
-   tags' `"@dividends"` family, never inside it - and checks criterion c.** **The live Next:** step 2,
-   survivorship, by `plan/research-engine.md` 4(d)'s route.
+   tags' `"@dividends"` family, never inside it - and checks criterion c.** ~~The live Next: step 2,
+   survivorship, by `plan/research-engine.md` 4(d)'s route.~~ **Survivorship's free half is DONE
+   2026-12-03 (owner-run):** the registered test `only-size-extended` put back the 5,675 departed
+   member-months free data covers (scored coverage of 2012-2019 65.8% -> 77.4%) and Size's lead went
+   +0.030 -> +0.003 (change -0.027, t -4.67) - "consistent with survivorship, not confirming", and the
+   registered prediction was wrong (`research/2026-10-20-free-survivorship-sources.md` section 10; a
+   *Backtest observation*). The acquired and bankrupt members (51.5% of the gap) have no free
+   monthly prices and stay stated, not bought. **The live Next:** `plan/research-engine.md` 4(e) -
+   measure today's sector labels against the point-in-time GICS sector on the historical months
+   (the 96 Wikipedia revisions and the label table are already cached by the 12-03 inputs builder)
+   before changing anything.
 4. A/B regression harness with confidence intervals.
 5. Wire it into the improvement engine as the validation gate.
 

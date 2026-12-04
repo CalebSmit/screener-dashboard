@@ -37,6 +37,7 @@ Usage::
     python v2_experiments.py run [ID ...]     # run registered experiments (all if none named)
     python v2_experiments.py evaluate [ID ...] # run registered evaluations (a trading rule's record)
     python v2_experiments.py control [ID ...] # run registered controls (can the test see a signal?)
+    python v2_experiments.py universe [ID ...] # run registered universe tests (who is in the months?)
     python v2_experiments.py report           # rewrite research/experiments/RESULTS.md
 
 Reads ``cache/v2_metrics/<month>.parquet`` (written by ``backtest_v2.py``) and
@@ -219,9 +220,11 @@ def config_hash(cfg: dict, tr: dict) -> str:
 
 
 # --------------------------------------------------------------------------- data
-def load_months() -> dict[str, tuple[pd.DataFrame, dict]]:
+def load_months(metrics_dir: Path | None = None) -> dict[str, tuple[pd.DataFrame, dict]]:
+    """Every cached month's metrics - from ``cache/v2_metrics`` unless a universe test names the
+    directory of another build."""
     out = {}
-    for p in sorted(v2.METRICS_DIR.glob("*.parquet")):
+    for p in sorted((metrics_dir or v2.METRICS_DIR).glob("*.parquet")):
         try:
             if not pd.Timestamp(p.stem).is_month_end:
                 continue                                # only month-ends are months
@@ -246,8 +249,12 @@ def data_fingerprint(months: dict) -> dict:
     return {"data_hash": h.hexdigest()[:12], "stock_months": n}
 
 
-def forward_returns(months: list[str]) -> pd.DataFrame:
+def forward_returns(months: list[str], extra_daily: Path | None = None) -> pd.DataFrame:
+    """Next month's return per ticker. ``extra_daily`` joins the prices of members only another
+    build carries (a universe test's departed members), read by the same function as everyone's."""
     daily = pd.read_parquet(ROOT / "cache" / "v2_daily.parquet")
+    if extra_daily is not None:
+        daily = pd.concat([daily, pd.read_parquet(extra_daily)[list(daily.columns)]], ignore_index=True)
     last = months[-1]
     nxt = (pd.Timestamp(last) + pd.offsets.MonthEnd(1)).strftime("%Y-%m-%d")
     return br.forward_returns(br.month_end_prices(daily, months + [nxt]))
@@ -1402,6 +1409,263 @@ def _control_lines(latest: dict, n_tests: int) -> list[str]:
     return lines
 
 
+# --------------------------------------------------------------------------- universe tests (4(d))
+# 2026-12-03. An experiment changes the weighting and a control changes the filings; a universe test
+# changes WHO IS IN THE MONTHS and holds everything else fixed. The first one is the survivorship
+# test of Size's 2012-2019 lead (``only-size-extended``): the registered ``only-size`` transform and
+# the baseline, measured once on the months every other row reads and once on a build that also
+# carries the departed members a free, identity-checked price series exists for.
+#
+# Everything a universe test may decide was fixed in ``registry.yaml`` before any of this code or any
+# extended month existed - who is admitted, the statistic, the prediction and a ONE-SIDED reading.
+# This section implements that registration and adds no choice to it. The two leads come from the
+# engine's own ``rank_all`` and ``per_month`` (method version 2), exactly as an experiment's do, so
+# the lead on the current months has to reproduce the ledger's own ``only-size`` row, and the row
+# says whether it did.
+#
+# Like a control it is never an alternative, never a term in the multiple-testing denominator and
+# never support for a weighting change. On this design it can only remove an explanation.
+UNIVERSE_IGNORED_COLUMNS = ("_stmt_age_days",)   # measured from the wall clock at build time; display only
+
+
+def load_universe_tests() -> list[dict]:
+    """The registered universe tests (``universe_tests:``). Their own section for the reason
+    controls have one: an entry here has no ``transform`` of its own."""
+    return yaml.safe_load(REGISTRY.read_text(encoding="utf-8")).get("universe_tests") or []
+
+
+def _dir_fingerprint(d: Path) -> dict:
+    """A directory of monthly records by content - what ``content_fingerprint`` records for the
+    current months, for another build's."""
+    h, n = hashlib.sha256(), 0
+    for p in sorted(d.glob("*.parquet")):
+        h.update((p.name + ":" + _file_sha256(p) + ";").encode("utf-8"))
+        n += 1
+    return {"month_files": h.hexdigest()[:16] if n else "none", "month_file_count": n}
+
+
+def universe_data(entry: dict, root: Path = ROOT) -> dict:
+    """What the extended side of a universe test was built from, by content. ``content_hash`` is the
+    current months and cannot see any of it, so the row names it here and the rerun tool compares
+    it with the disk (``scripts/rerun_experiments.py``)."""
+    ext = entry["extended_universe"]
+    mdir = root / ext["metrics"]
+    out = {"metrics": ext["metrics"], "built_by": ext.get("built_by", ""), **_dir_fingerprint(mdir)}
+    rec = mdir / Path(BUILD_RECORD).name
+    try:
+        out["base_run"] = json.loads(rec.read_text(encoding="utf-8")).get("base_run", "unrecorded")
+    except (OSError, ValueError):
+        out["base_run"] = "unrecorded"
+    out["inputs"] = {name: (_file_sha256(root / rel)[:16] if (root / rel).is_file() else "missing")
+                     for name, rel in v2.EXTENDED_INPUTS.items()}
+    return out
+
+
+def only_rows_were_added(current: dict, extended: dict) -> dict:
+    """Whether the extended months are the current months **plus rows**. Every member the current
+    build carries should be in the extended build with identical metrics - the metrics are computed
+    per stock, before any peer comparison - so a difference here is a difference in the two builds'
+    inputs (a refreshed filings cache, another live run's sectors), and the change the test reports
+    would carry it. Counted and published with the row, never repaired here."""
+    out = {"months": 0, "current_rows": 0, "extended_rows": 0, "added_rows": 0,
+           "current_rows_missing_from_extended": 0, "common_rows_differing": 0, "columns_differing": {}}
+    for m in sorted(set(current) & set(extended)):
+        a, b = current[m][0], extended[m][0]
+        out["months"] += 1
+        out["current_rows"] += len(a)
+        out["extended_rows"] += len(b)
+        b_by = b.set_index("Ticker")
+        common = [t for t in a["Ticker"] if t in b_by.index]
+        out["current_rows_missing_from_extended"] += len(a) - len(common)
+        out["added_rows"] += len(b) - len(common)
+        x, y = a.set_index("Ticker").loc[common], b_by.loc[common]
+        bad = pd.Series(False, index=x.index)
+        for col in x.columns:
+            if col in UNIVERSE_IGNORED_COLUMNS or col not in y.columns:
+                continue
+            ne = ~((x[col] == y[col]) | (x[col].isna() & y[col].isna()))
+            if ne.any():
+                out["columns_differing"][col] = out["columns_differing"].get(col, 0) + int(ne.sum())
+                bad |= ne
+        out["common_rows_differing"] += int(bad.sum())
+    return out
+
+
+def run_universe_tests(ids: list[str] | None = None) -> list[dict]:
+    """Run the registered universe tests, each lead through the engine's own pairing."""
+    reg = load_universe_tests()
+    by_id = {e["id"]: e for e in reg}
+    if ids:
+        unknown = [i for i in ids if i not in by_id]
+        if unknown:
+            raise SystemExit(f"not registered (register before running): {unknown}")
+    todo = [e for e in reg if not ids or e["id"] in ids]
+    if not todo:
+        return []
+    refuse_edited_tree()
+    experiments = {e["id"]: e for e in load_registry()}
+    current_all = load_months()
+    if not current_all:
+        raise SystemExit("no cached monthly metrics - run backtest_v2.py first")
+    vintage = data_fingerprint(current_all) | content_fingerprint()
+    code = code_fingerprint()
+    cfg0 = base_config()
+    results = []
+    for e in todo:
+        tr = experiments[e["experiment"]]["transform"]
+        cfg = apply_transform(cfg0, tr)
+        lo, hi = (str(x) for x in e["window"])
+        ext_dir = ROOT / e["extended_universe"]["metrics"]
+        arms = {"current": ({m: v for m, v in current_all.items() if lo <= m <= hi}, None),
+                "extended": ({m: v for m, v in load_months(ext_dir).items() if lo <= m <= hi},
+                             ROOT / v2.EXTENDED_DAILY)}
+        if not arms["extended"][0]:
+            raise SystemExit(f"{e['id']}: no months in {e['extended_universe']['metrics']} - run: "
+                             f"{e['extended_universe'].get('built_by', '?')}")
+        pms = {}
+        for name, (months, extra) in arms.items():
+            fwd = forward_returns(sorted(months), extra_daily=extra)
+            pms[name] = per_month(rank_all(months, cfg, whole_market=(tr["kind"] == "whole_market")),
+                                  fwd, baseline_scores=rank_all(months, cfg0))
+        lead = {k: (pm["ic"] - pm["base_ic"]) for k, pm in pms.items()}
+        both = lead["current"].index.intersection(lead["extended"].index)
+        change = lead["extended"].loc[both] - lead["current"].loc[both]
+        res = {"id": e["id"], "kind": "universe_test", "experiment": e["experiment"],
+               "run_at": datetime.now().isoformat(timespec="seconds"), "commit": git_commit(),
+               "config_hash": config_hash(cfg, tr),
+               "base_config_hash": config_hash(cfg0, {"kind": "baseline"}),
+               "months": int(len(both)), "window": [lo, hi], "method_version": METHOD_VERSION,
+               **vintage, **code,
+               "universe_data": universe_data(e),
+               "only_rows_were_added": only_rows_were_added(arms["current"][0], arms["extended"][0]),
+               "summary": {
+                   "lead_current": _stats(lead["current"]), "lead_extended": _stats(lead["extended"]),
+                   "change": _stats(change),
+                   "ic_current": _stats(pms["current"]["ic"]), "ic_extended": _stats(pms["extended"]["ic"]),
+                   "baseline_ic_current": _stats(pms["current"]["base_ic"]),
+                   "baseline_ic_extended": _stats(pms["extended"]["base_ic"]),
+                   "n_common_current": int(pms["current"]["n_common"].mean().round()),
+                   "n_common_extended": int(pms["extended"]["n_common"].mean().round())},
+               "lead_current_by_month": {m: round(float(v), 5) for m, v in lead["current"].items() if pd.notna(v)},
+               "lead_extended_by_month": {m: round(float(v), 5) for m, v in lead["extended"].items() if pd.notna(v)},
+               "n_common_extended_by_month": {m: int(v) for m, v in pms["extended"]["n_common"].items()}}
+        LEDGER.parent.mkdir(parents=True, exist_ok=True)
+        with LEDGER.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(res) + "\n")
+        results.append(res)
+        s = res["summary"]
+        print(f"{e['id']:28} lead {s['lead_current'].get('mean')} -> {s['lead_extended'].get('mean')} "
+              f"(change {s['change'].get('mean')}, t {s['change'].get('t')}) over {res['months']} months",
+              flush=True)
+    return results
+
+
+def universe_verdict(e: dict, res: dict, latest: dict | None = None) -> dict:
+    """The registered one-sided reading of a universe test, against what happened.
+
+    Three outcomes and no fourth, as registered: the lead on the extended months is at or above
+    the falsifying threshold; it is below the lower one, which is recorded as consistent and **not**
+    as a confirmation; or it is between them. Whether the prediction held and whether the current
+    side reproduced the ledger's own row are reported beside it and decide nothing."""
+    s = res.get("summary") or {}
+    L, rule = s.get("lead_extended", {}).get("mean"), e.get("reading") or {}
+    if L is None:
+        return {"ran": False, "words": "not run"}
+    hi, lo = float(rule["falsified_at_or_above"]), float(rule["not_confirming_below"])
+    if L >= hi:
+        outcome = "falsified"
+        words = (f"the survivorship explanation is **falsified**: the lead is {L:+.3f} with the departed "
+                 f"members back, at or above the {hi:+.3f} written beforehand")
+    elif L < lo:
+        outcome = "consistent, not confirming"
+        words = (f"**consistent with survivorship, not confirming**: the lead falls to {L:+.3f}, below "
+                 f"{lo:+.3f}, and the acquired members are still omitted")
+    else:
+        outcome = "neither"
+        words = f"**neither**: the lead is {L:+.3f}, between the two thresholds written beforehand"
+    out = {"ran": True, "outcome": outcome, "words": words, "lead_extended": L,
+           "lead_current": s.get("lead_current", {}).get("mean"), "change": s.get("change", {})}
+    held = {}
+    for key, got in (("lead_extended", L), ("change", (s.get("change") or {}).get("mean"))):
+        band = (e.get("prediction_range") or {}).get(key)
+        if band and got is not None:
+            held[key] = {"predicted": [float(band[0]), float(band[1])], "got": float(got),
+                         "held": bool(float(band[0]) <= float(got) <= float(band[1]))}
+    if held:
+        out["prediction"] = held
+        out["prediction_held"] = all(h["held"] for h in held.values())
+    row = (latest or {}).get(e["experiment"])
+    if row:
+        ledger = (((row.get("summary") or {}).get("presample") or {}).get("ic_vs_baseline") or {}).get("mean")
+        if ledger is not None and out["lead_current"] is not None:
+            out["reproduces_ledger"] = bool(abs(float(ledger) - float(out["lead_current"])) < 5e-5)
+            out["ledger_lead"] = ledger
+    return out
+
+
+def _universe_lines(latest: dict) -> list[str]:
+    tests = load_universe_tests()
+    if not tests:
+        return []
+    lines = ["", "## Universe tests - how much of a reading is the members the engine cannot see?", "",
+             "A universe test holds the weighting and the filings fixed and changes **who is in the "
+             "months**. It is not an alternative, it is not counted in the multiple-testing bar, and "
+             "its reading was fixed in `registry.yaml` before the months it reads were built. The "
+             "*lead* is an experiment's monthly IC minus the baseline's, on the stocks both rank.", "",
+             "| Test | Experiment | Months | Lead, current months | Lead, extended months | Change "
+             "(t; 95% interval) | Stocks compared a month | Reading |", "|---|---|---|---|---|---|---|---|"]
+    for e in tests:
+        r = latest.get(e["id"])
+        if not r:
+            lines.append(f"| {e['id']} | {e['experiment']} | not run | | | | | |")
+            continue
+        v, s = universe_verdict(e, r, latest), r["summary"]
+        ch, ci = s["change"], s["change"].get("ci95") or [0, 0]
+        lines.append(f"| {e['id']} | {e['experiment']} | {r.get('months')} | "
+                     f"{s['lead_current'].get('mean', 0):+.3f} (t {s['lead_current'].get('t', 0):.2f}) | "
+                     f"{s['lead_extended'].get('mean', 0):+.3f} (t {s['lead_extended'].get('t', 0):.2f}) | "
+                     f"{ch.get('mean', 0):+.4f} ({ch.get('t', 0):.2f}; {ci[0]:+.4f} to {ci[1]:+.4f}) | "
+                     f"{s['n_common_current']} -> {s['n_common_extended']} | {v['words']} |")
+    for e in tests:
+        lines += ["", f"**{e['id']}** - {e.get('hypothesis', '')}", "",
+                  f"Predicted, before the build: {e.get('prediction', '')}", "",
+                  f"How it is read, fixed before the build: {(e.get('reading') or {}).get('words', '')}", "",
+                  f"What it cannot see: {e.get('limits', '')}"]
+        r = latest.get(e["id"])
+        if not r:
+            continue
+        v, d, o = universe_verdict(e, r, latest), r.get("universe_data") or {}, r.get("only_rows_were_added") or {}
+        if "prediction_held" in v:
+            names = {"lead_extended": "the lead on the extended months", "change": "the change"}
+            parts = "; ".join(f"{names[k]} is {h['got']:+.3f} where {h['predicted'][0]:+.3f} to "
+                              f"{h['predicted'][1]:+.3f} was predicted" for k, h in v["prediction"].items())
+            lines += ["", ("The prediction held: " if v["prediction_held"] else "**The prediction was wrong:** ")
+                      + parts + ". The reading does not depend on the prediction and is unchanged by it."]
+        lines += ["", f"Extended months read from `{d.get('metrics')}` ({d.get('month_file_count')} files, "
+                  f"content `{d.get('month_files')}`), built by `{d.get('built_by')}` on the static fields of "
+                  f"live run `{d.get('base_run')}`. Its inputs by content: "
+                  + ", ".join(f"{k} `{h}`" for k, h in (d.get("inputs") or {}).items()) + "."]
+        if "reproduces_ledger" in v:
+            lines += ["", ("The lead on the current months reproduces the ledger's own "
+                           f"`{e['experiment']}` row ({v['ledger_lead']:+.5f})." if v["reproduces_ledger"] else
+                           f"**The lead on the current months ({v['lead_current']:+.5f}) does NOT reproduce "
+                           f"the ledger's own `{e['experiment']}` row ({v['ledger_lead']:+.5f})** - the two "
+                           "were not measured the same way, and the change above is not to be read until "
+                           "that is explained.")]
+        if o:
+            clean = not o.get("common_rows_differing") and not o.get("current_rows_missing_from_extended")
+            lines += ["", f"The extended months are the current months plus {o.get('added_rows'):,} rows "
+                      f"({o.get('current_rows'):,} -> {o.get('extended_rows'):,} over {o.get('months')} months): "
+                      + ("every row the current build carries is in the extended build with identical "
+                         "metrics, so the two differ by the added members and by nothing else."
+                         if clean else
+                         f"**{o.get('common_rows_differing'):,} shared rows differ and "
+                         f"{o.get('current_rows_missing_from_extended'):,} are missing** "
+                         f"({', '.join(sorted(o.get('columns_differing') or {})[:8])}) - the two builds did "
+                         "not share their inputs, and the change above carries that difference too.")]
+    return lines
+
+
 def summary_for_page(reg: list, latest: dict) -> dict:
     """The few numbers the public methodology page quotes, computed here once and published as
     ``summary.json`` (2026-10-15): the baseline's mean monthly IC in each era, how many alternatives
@@ -1544,6 +1808,7 @@ def report() -> Path:
         lines += ["**How some screens are built here** (`construction_note`):", ""]
         lines += [f"- **{e['id']}** - {e['construction_note']}" for e in notes] + [""]
     lines += _control_lines(latest, n)
+    lines += _universe_lines(latest)
     lines += _evaluation_lines(latest)
     lines += [""]
     RESULTS.write_text("\n".join(lines), encoding="utf-8")
@@ -1559,7 +1824,7 @@ def report() -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
-    if not argv or argv[0] not in ("run", "evaluate", "control", "report"):
+    if not argv or argv[0] not in ("run", "evaluate", "control", "universe", "report"):
         print(__doc__)
         return 2
     if argv[0] == "run":
@@ -1568,6 +1833,8 @@ def main(argv: list[str] | None = None) -> int:
         run_evaluations(argv[1:] or None)
     elif argv[0] == "control":
         run_controls(argv[1:] or None)
+    elif argv[0] == "universe":
+        run_universe_tests(argv[1:] or None)
     report()
     print(f"wrote {RESULTS.relative_to(ROOT)}")
     return 0

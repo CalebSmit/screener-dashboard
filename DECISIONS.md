@@ -911,6 +911,26 @@ pipeline fed today's filings - which is what look-ahead does to a result (sectio
 version 1 a narrow screen was measured over its own smaller set, so part of every difference was a
 difference in who was ranked.
 
+### Survivorship, the free half: the registered test of Size's 2012-2019 lead (2026-12-03, owner-run)
+
+`only-size-extended`, registered in `registry.yaml` under `universe_tests:` and pushed (`6440b75`,
+amended `21d12f5`) before any extended input existed. The extended months add the departed
+member-months free data covers - 5,675 of 91 symbols admitted by five written clauses, 5,653 rows -
+to their own folder, `cache/v2_metrics_extended`; every one of the 32,644 current rows is carried
+over with identical metrics, and scored coverage of 2012-2019 rises from 65.8% to 77.4%.
+
+| | Current months | Extended months | Change |
+|---|---|---|---|
+| Size's lead over the baseline, per month (96 months) | +0.030 (t 2.11) | +0.003 (t 0.19) | -0.027 (t -4.67; -0.039 to -0.016) |
+
+**Reading, fixed beforehand and one-sided:** "consistent with survivorship, NOT confirming" - the
+acquired members (51.5% of the gap) are still omitted and lean the same way. **The registered
+prediction (+0.014 to +0.024) was wrong.** Nothing was adjusted after the result. A *Backtest
+observation* under rule 5: it moves no weight. What it settles: the one 2012-2019 difference that
+came nearest the pass bar is not to be quoted as a finding in either direction. Full record:
+`research/2026-10-20-free-survivorship-sources.md` section 10; `research/experiments/RESULTS.md`
+"Universe tests"; `tests/test_extended_universe.py`.
+
 ## 0.14, the three input definitions settled against the filings (moved out of `CLAUDE.md` 2026-10-30)
 
 All three were proposals to change what a metric is computed from, all three were answered with a

@@ -91,6 +91,21 @@ Two things still outrank this file, and neither is negotiable:
   numbers (dividends, for 17 companies - about 1% of the gap); the rest read a different or partial
   line. Two hours of rebuilding for that is not worth it on its own, so it waits to ride along with
   the next rebuild. **Next on the instrument:** the stocks that left the index (survivorship).
+  **2026-12-03, owner-run evening ("keep making improvements tonight before the next session"): the
+  survivorship test is BUILT and RUN.** The back-test has only ever been able to score companies
+  that are still in the index today, so about a third of the 2012-2019 record was missing. Tonight
+  the missing companies that left the index but kept trading were put back (91 companies, 5,653
+  company-months; the test now covers 77% of those years instead of 66%). Companies that were bought
+  out or went bankrupt still cannot be put back without paid data. **What it showed** (a *Backtest
+  observation*, never evidence - rule 5): the one result in those years that had looked interesting -
+  small companies beating the current weighting - shrinks from +0.030 to +0.003 a month once they
+  are back. The rule for reading it was written and pushed before anything was built: that outcome is
+  "consistent with the earlier result being an illusion of who was left out, but not proof of it".
+  The prediction written beforehand (a smaller fall) was wrong, and the page says so. Nothing about
+  the live ranking or its weights changed. The research page's paragraph on Size, which said this
+  test was "queued", now states the result. **Next on the instrument:** check the sector each company
+  is ranked in against the sector it was actually in at the time (the historical sectors were
+  collected tonight as a by-product).
   **Also decided in the same message, recorded so no session guesses:**
   **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
   fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not

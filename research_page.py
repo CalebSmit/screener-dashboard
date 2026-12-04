@@ -196,9 +196,39 @@ def size_coverage_relation(latest: dict, coverage: dict) -> dict | None:
             "last_year": years[-1], "last_cov": year_cov(years[-1])}
 
 
-def size_paragraph(row: dict, rel: dict | None, bar: float) -> str:
+def universe_sentence(v: dict | None, added: int | None = None) -> str:
+    """What the registered survivorship test found, in the one-sided words fixed before it was built
+    (2026-12-03). ``v`` is ``v2_experiments.universe_verdict``'s reading of the ledger's row; with no
+    row yet, the sentence says the rebuild is still to come. A fall is never called a confirmation."""
+    if not v or not v.get("ran"):
+        return ("Rebuilding the departed members from free filings and prices would test it; that rebuild is "
+                "queued with its prediction written down in advance.")
+    rows = f' (<span class="num">{added:,}</span> company-months)' if added else ""
+    reading = {
+        "falsified": "By the rule written beforehand, that rules survivorship out as the explanation: the "
+                     "difference survived the companies being put back.",
+        "consistent, not confirming": "By the rule written beforehand, that is consistent with survivorship and "
+                                      "does not confirm it: the acquired companies are still missing, and "
+                                      "leaving them out pulls the result the same way.",
+        "neither": "By the rule written beforehand, that settles nothing: the difference landed between the "
+                   "two thresholds.",
+    }[v["outcome"]]
+    out = (f"That explanation has now been tested, to a rule written down before the rebuild existed. Putting back the "
+           f"departed members whose prices are still free to obtain{rows} took the difference from "
+           f'<span class="num">{num(v["lead_current"])}</span> to <span class="num">{num(v["lead_extended"])}</span> '
+           f"a month. {reading}")
+    pred = (v.get("prediction") or {}).get("lead_extended")
+    if pred:
+        lo, hi = pred["predicted"]
+        out += (f' The prediction written beforehand, a difference between <span class="num">{num(lo)}</span> and '
+                f'<span class="num">{num(hi)}</span>, ' + ("held." if v.get("prediction_held") else "was wrong."))
+    return out + " Companies that were acquired or went bankrupt cannot be put back from free data."
+
+
+def size_paragraph(row: dict, rel: dict | None, bar: float, universe: str | None = None) -> str:
     """The sentence under the chart about the top dot when it is Size: a hypothesis, generated from
-    what the coverage relation can and cannot show."""
+    what the coverage relation can and cannot show, then what the registered survivorship test found
+    (``universe``, from ``universe_sentence``)."""
     if not rel:
         return ""
     p = row["p"]
@@ -217,8 +247,7 @@ def size_paragraph(row: dict, rel: dict | None, bar: float) -> str:
             f'calendar is <span class="num">{rel["r_time"]:.3f}</span>), and within 2012&ndash;2019 the Size screen\'s '
             f"monthly result moved with that share {moved} the current weighting's did (correlations of "
             f'<span class="num">{num(rel["pre_r_size"])}</span> and <span class="num">{num(rel["pre_r_base"])}</span>). '
-            f"Rebuilding the departed members from free filings and prices would test it; that rebuild is queued "
-            f"with its prediction written down in advance.</p>")
+            f"{universe or universe_sentence(None)}</p>")
 
 
 def bot_sentence(b: dict, periods: list, p_value) -> str:
@@ -788,7 +817,12 @@ def build(reg: list, latest: dict, summary: dict, detectable, evaluations: list)
         f'<td class="num" data-l="2012&ndash;2019 (t)">{num(r["p"]["mean"])} <span class="t">({num(r["p"]["t"], 1)})</span></td></tr>'
         for r in sorted(rows, key=lambda r: label(r["id"])))
 
-    size_html = size_paragraph(rows[0], size_coverage_relation(latest, coverage), bar_p) \
+    size_test = next((u for u in X.load_universe_tests() if u.get("experiment") == "only-size"), None)
+    size_row = latest.get(size_test["id"]) if size_test else None
+    size_said = universe_sentence(X.universe_verdict(size_test, size_row, latest),
+                                  (size_row.get("only_rows_were_added") or {}).get("added_rows")) \
+        if size_row else None
+    size_html = size_paragraph(rows[0], size_coverage_relation(latest, coverage), bar_p, size_said) \
         if rows and rows[0]["id"] == "only-size" else ""
 
     overfit_html = overfitting_section(reg, latest)
