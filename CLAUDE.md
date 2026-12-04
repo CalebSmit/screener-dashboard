@@ -869,8 +869,11 @@ months live in `cache/v2_metrics_extended`, built by `python scripts/rebuild_mon
 in the default rebuild; a universe test is registered under `universe_tests:` before its months exist
 and runs last in `scripts/rerun_experiments.py`). **A rebuild of the current months must be followed by
 `rebuild_months.py extended`**, or the test's own "only rows were added" check reports the two builds
-apart. *Next:* `plan/research-engine.md` 4(e), today's
-sector labels against point-in-time GICS. The analyst-estimate metrics (15.85 points with
+apart. **4(e) MEASURED 2026-12-04** (`research/2026-12-04-pit-sector-labels.md`): **v2 ranks within
+Yahoo's sectors, the live engine within GICS**, and v2 also uses today's labels. 7.5% of stock-months
+(11.1% in 2012-2019) are in another peer group than the live engine would have used that month.
+*Next:* a second reader decides its OPEN proposal (re-rank on each month's GICS; criteria and the
+expectation to register are in its section 7). The analyst-estimate metrics (15.85 points with
 `price_target_upside`) stay reportable only as unmeasurable. **Do not buy the
 $199/yr delisted-price feed** - the owner decided 2026-10-15 to use **no paid data**; survivorship
 is narrowed with free sources or stated, never bought.

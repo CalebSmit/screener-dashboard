@@ -106,6 +106,15 @@ Two things still outrank this file, and neither is negotiable:
   test was "queued", now states the result. **Next on the instrument:** check the sector each company
   is ranked in against the sector it was actually in at the time (the historical sectors were
   collected tonight as a by-product).
+  **2026-12-04 (06:00): measured, nothing changed yet.** The test groups companies by a different
+  sector scheme from the live screener's (Yahoo's labels where the page uses the official GICS
+  sectors), and it also uses today's sectors for every past month. Together that puts 7.5% of the
+  test's company-months in a different peer group from the one the live screener would have used
+  then, 11% in 2012-2019. In those years about one in nine of the test's top-tenth names would change.
+  One company, Fiserv, had no sector at all in the test for all 14 years. The fix is written as a
+  proposal with pass/fail checks for the next session to accept or refuse
+  (`research/2026-12-04-pit-sector-labels.md`). Expect it to make the test more faithful, not to
+  change its answer.
   **Also decided in the same message, recorded so no session guesses:**
   **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
   fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not
