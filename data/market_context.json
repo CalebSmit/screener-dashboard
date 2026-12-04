@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-03",
+ "as_of": "2026-12-04",
  "source": "FRED, Federal Reserve Bank of St. Louis (fred.stlouisfed.org)",
  "series": {
   "DGS10": {
@@ -7,10 +7,10 @@
    "label": "10-year Treasury yield",
    "unit": "%",
    "freq": "daily",
-   "last": 5.06,
-   "date": "2026-12-01",
-   "chg_1m": 0.12,
-   "chg_1y": 0.97,
+   "last": 5.07,
+   "date": "2026-12-02",
+   "chg_1m": 0.16,
+   "chg_1y": 0.98,
    "pct_10y": 99.0,
    "min_10y": 0.52,
    "max_10y": 5.31,
@@ -172,7 +172,7 @@
     5.15,
     4.92,
     4.94,
-    5.06
+    5.07
    ],
    "spark_d": [
     "2023-12-08",
@@ -331,7 +331,7 @@
     "2026-11-13",
     "2026-11-20",
     "2026-11-27",
-    "2026-12-01"
+    "2026-12-02"
    ]
   },
   "DGS2": {
@@ -339,14 +339,14 @@
    "label": "2-year Treasury yield",
    "unit": "%",
    "freq": "daily",
-   "last": 4.84,
-   "date": "2026-12-01",
-   "chg_1m": 0.28,
-   "chg_1y": 1.3,
-   "pct_10y": 94.8,
+   "last": 4.86,
+   "date": "2026-12-02",
+   "chg_1m": 0.27,
+   "chg_1y": 1.35,
+   "pct_10y": 95.2,
    "min_10y": 0.09,
    "max_10y": 5.19,
-   "median_10y": 2.6,
+   "median_10y": 2.605,
    "spark": [
     4.71,
     4.44,
@@ -504,7 +504,7 @@
     4.88,
     4.63,
     4.69,
-    4.84
+    4.86
    ],
    "spark_d": [
     "2023-12-08",
@@ -663,7 +663,7 @@
     "2026-11-13",
     "2026-11-20",
     "2026-11-27",
-    "2026-12-01"
+    "2026-12-02"
    ]
   },
   "T10Y3M": {
@@ -672,9 +672,9 @@
    "unit": "pp",
    "freq": "daily",
    "last": 0.74,
-   "date": "2026-12-02",
-   "chg_1m": 0.04,
-   "chg_1y": 0.42,
+   "date": "2026-12-03",
+   "chg_1m": 0.0,
+   "chg_1y": 0.4,
    "pct_10y": 59.6,
    "min_10y": -1.89,
    "max_10y": 2.27,
@@ -995,7 +995,7 @@
     "2026-11-13",
     "2026-11-20",
     "2026-11-27",
-    "2026-12-02"
+    "2026-12-03"
    ]
   },
   "T10Y2Y": {
@@ -1003,11 +1003,11 @@
    "label": "10-year minus 2-year yield",
    "unit": "pp",
    "freq": "daily",
-   "last": 0.21,
-   "date": "2026-12-02",
-   "chg_1m": -0.11,
-   "chg_1y": -0.37,
-   "pct_10y": 35.5,
+   "last": 0.22,
+   "date": "2026-12-03",
+   "chg_1m": -0.12,
+   "chg_1y": -0.35,
+   "pct_10y": 36.6,
    "min_10y": -1.08,
    "max_10y": 1.59,
    "median_10y": 0.36,
@@ -1168,7 +1168,7 @@
     0.27,
     0.29,
     0.25,
-    0.21
+    0.22
    ],
    "spark_d": [
     "2023-12-08",
@@ -1327,7 +1327,7 @@
     "2026-11-13",
     "2026-11-20",
     "2026-11-27",
-    "2026-12-02"
+    "2026-12-03"
    ]
   },
   "BAA10Y": {
@@ -1335,11 +1335,11 @@
    "label": "Corporate credit spread (Baa over 10-year)",
    "unit": "pp",
    "freq": "daily",
-   "last": 1.56,
-   "date": "2026-12-01",
-   "chg_1m": 0.03,
-   "chg_1y": -0.22,
-   "pct_10y": 10.7,
+   "last": 1.55,
+   "date": "2026-12-02",
+   "chg_1m": 0.02,
+   "chg_1y": -0.21,
+   "pct_10y": 9.9,
    "min_10y": 1.36,
    "max_10y": 4.31,
    "median_10y": 1.93,
@@ -1500,7 +1500,7 @@
     1.47,
     1.61,
     1.56,
-    1.56
+    1.55
    ],
    "spark_d": [
     "2023-12-08",
@@ -1659,7 +1659,7 @@
     "2026-11-13",
     "2026-11-20",
     "2026-11-27",
-    "2026-12-01"
+    "2026-12-02"
    ]
   },
   "VIXCLS": {
@@ -1667,14 +1667,14 @@
    "label": "VIX (expected S&P 500 volatility)",
    "unit": "",
    "freq": "daily",
-   "last": 19.26,
-   "date": "2026-12-01",
-   "chg_1m": -0.16,
-   "chg_1y": 2.02,
-   "pct_10y": 64.6,
+   "last": 18.38,
+   "date": "2026-12-02",
+   "chg_1m": -2.77,
+   "chg_1y": 1.79,
+   "pct_10y": 58.9,
    "min_10y": 9.14,
    "max_10y": 82.69,
-   "median_10y": 17.045,
+   "median_10y": 17.05,
    "spark": [
     12.35,
     12.28,
@@ -1832,7 +1832,7 @@
     19.3,
     35.89,
     23.81,
-    19.26
+    18.38
    ],
    "spark_d": [
     "2023-12-08",
@@ -1991,7 +1991,7 @@
     "2026-11-13",
     "2026-11-20",
     "2026-11-27",
-    "2026-12-01"
+    "2026-12-02"
    ]
   },
   "DFF": {
@@ -2000,10 +2000,10 @@
    "unit": "%",
    "freq": "daily",
    "last": 3.89,
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "chg_1m": 0.01,
    "chg_1y": 0.0,
-   "pct_10y": 71.1,
+   "pct_10y": 71.0,
    "min_10y": 0.04,
    "max_10y": 5.33,
    "median_10y": 2.2,
@@ -2323,7 +2323,7 @@
     "2026-11-13",
     "2026-11-20",
     "2026-11-27",
-    "2026-12-01"
+    "2026-12-02"
    ]
   },
   "UNRATE": {
@@ -2507,16 +2507,15 @@
    "label": "Initial jobless claims",
    "unit": "k",
    "freq": "weekly",
-   "last": 189.0,
-   "date": "2026-11-21",
-   "chg_1m": -6.0,
-   "chg_1y": -33.0,
-   "pct_10y": 0.2,
-   "min_10y": 189.0,
+   "last": 181.0,
+   "date": "2026-11-28",
+   "chg_1m": -14.0,
+   "chg_1y": -37.0,
+   "pct_10y": 0.1,
+   "min_10y": 181.0,
    "max_10y": 6137.0,
    "median_10y": 224.0,
    "spark": [
-    213.0,
     215.0,
     203.0,
     209.0,
@@ -2672,10 +2671,10 @@
     191.0,
     202.0,
     202.0,
-    189.0
+    191.0,
+    181.0
    ],
    "spark_d": [
-    "2023-11-25",
     "2023-12-02",
     "2023-12-09",
     "2023-12-16",
@@ -2831,7 +2830,8 @@
     "2026-10-31",
     "2026-11-07",
     "2026-11-14",
-    "2026-11-21"
+    "2026-11-21",
+    "2026-11-28"
    ]
   }
  },
@@ -2848,13 +2848,13 @@
    "k": "credit",
    "state": "tight",
    "title": "Credit spreads",
-   "text": "Lower-grade corporate bonds yield 1.56pp over Treasuries, higher than 11% of the last ten years. A wider spread is partly compensation for expected defaults and partly the premium lenders charge above that; Gilchrist & Zakrajsek (2012) find it is the second part that has predicted economic activity. Wide spreads have coincided with stress for indebted companies."
+   "text": "Lower-grade corporate bonds yield 1.55pp over Treasuries, higher than 10% of the last ten years. A wider spread is partly compensation for expected defaults and partly the premium lenders charge above that; Gilchrist & Zakrajsek (2012) find it is the second part that has predicted economic activity. Wide spreads have coincided with stress for indebted companies."
   },
   {
    "k": "vol",
    "state": "normal",
    "title": "Volatility",
-   "text": "The VIX is 19.3, against a ten-year median of 17.0. It is the S&P 500 options market's price for the next 30 days' swings. Momentum strategies have historically suffered their sharpest losses in rebounds after high-volatility declines (Daniel & Moskowitz 2016). This screener cuts momentum's weight in their panic state, when the index is down over two years and volatile, and never raises it."
+   "text": "The VIX is 18.4, against a ten-year median of 17.1. It is the S&P 500 options market's price for the next 30 days' swings. Momentum strategies have historically suffered their sharpest losses in rebounds after high-volatility declines (Daniel & Moskowitz 2016). This screener cuts momentum's weight in their panic state, when the index is down over two years and volatile, and never raises it."
   },
   {
    "k": "inflation",
