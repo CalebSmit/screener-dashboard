@@ -948,6 +948,23 @@ CLAIMS: tuple[Claim, ...] = (
         # absent by design the day an interval leaves zero, so no regex can be required of the page
         detect=None,
     ),
+    Claim(
+        id="research.stop_verdict",
+        surface=RESEARCH,
+        asserts=(
+            "The research page's verdict on the pre-registered stop-loss says, from the two "
+            "evaluations' summaries, whether the stop cut both the worst month and the deepest fall "
+            "in each period; names any period the stopped rule spent mostly halted in cash as not a "
+            "test of the stop, judged neither way; and says turnover 'rose as predicted' only when it "
+            "rose in every period judged (registered 2026-12-04, after the sentence read a book "
+            "halted in cash as a cut drawdown and a 0.0x turnover as a rise)"
+        ),
+        made_true_by="research_page:stop_verdict",
+        checked_by=(
+            "tests/test_research_page.py::test_the_stop_loss_arm_is_shown_beside_the_rule_with_a_verdict_that_can_say_it_failed",
+        ),
+        detect=None,
+    ),
     # The "How long would it take to prove an edge?" section, registered 2026-10-29. All three of
     # these sentences state the arithmetic of a published number and none of them was in this
     # register, so they were outside `check_published_claims.py`'s derivation - the data loop
@@ -1143,6 +1160,9 @@ CLAIMS: tuple[Claim, ...] = (
             # the prose, figure by figure - the three rows the claims-mutation audit opened on
             # 2026-10-29 and closed 2026-10-31 (rows 139-143). These read the *generated* page.
             "tests/test_overfitting.py::test_each_prose_pbo_carries_the_rows_own_reading_and_its_word",
+            # which era's figure each sentence prints, on three distinct readings of its own
+            # (2026-12-04: the rerun ledger's recent and without-the-winner PBOs both print 0.69)
+            "tests/test_overfitting.py::test_each_prose_pbo_is_wired_to_its_own_era",
             "tests/test_overfitting.py::test_the_out_of_sample_shares_and_the_configuration_count_are_the_rows_own",
             "tests/test_overfitting.py::test_the_top_winners_two_era_leads_and_the_clause_that_depends_on_their_signs",
             "tests/test_overfitting.py::test_the_word_beside_each_pbo_turns_at_its_own_bars",

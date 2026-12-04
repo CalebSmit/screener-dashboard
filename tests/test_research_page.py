@@ -333,6 +333,18 @@ def test_the_stop_loss_arm_is_shown_beside_the_rule_with_a_verdict_that_can_say_
     assert "prediction failed" in rp.stop_verdict(base, one, periods)
     assert "2.0x" in rp.stop_verdict(base, better, periods)
 
+    # a period the arm spent mostly halted in cash is named and judged neither way (2026-12-04:
+    # the sentence read a book in cash as "the stop cut the deepest fall" and "turnover rose, to 0.0x")
+    in_cash = dict(base["holdout"], worst_month=0.0, max_drawdown=0.0, turnover_a_year=0.0, positions_stopped=0,
+                   months_halted=38, ret={"n": 38})
+    halted = rp.stop_verdict(base, dict(worse, holdout=in_cash), periods)
+    assert "not a test of the stop" in halted and "mid-2023 &ndash; 2026" in halted
+    assert "38</span> of <span class=\"num\">38</span> months" in halted
+    assert "prediction failed" in halted and "half failed" not in halted
+    assert "0.0x" not in halted
+    mixed_turn = rp.stop_verdict(base, dict(better, holdout=dict(better["holdout"], turnover_a_year=0.5)), periods)
+    assert "rose as predicted" not in mixed_turn and "did not rise in every period" in mixed_turn
+
     # and the page says whichever of those the measured rows actually support
     b, s = latest["bot-rule-v1.1"]["summary"], latest[sev["id"]]["summary"]
     assert rp.stop_verdict(b, s, periods) in page

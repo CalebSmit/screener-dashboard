@@ -191,9 +191,32 @@ def test_each_prose_pbo_carries_the_rows_own_reading_and_its_word():
             "and the winner beat the current weighting out of sample") in page
     assert (f"Drop {html.escape(rp.label(wo['dropped']))} from the set and the PBO over every "
             f'year is <span class="num">{wo["pbo"]:.2f}</span>, {word(wo["pbo"])}.') in page
-    # the three readings are genuinely three different numbers on this ledger, so none of the
-    # assertions above can be satisfied by another era's figure
-    assert len({round(a["pbo"], 2), round(rec["pbo"], 2), round(wo["pbo"], 2)}) == 3
+    # Whether each sentence carries *its own* era's figure, rather than another era's, needs three
+    # different numbers at the page's two decimals. Until 2026-12-04 this asserted the committed
+    # ledger had them - a premise of the data, which the point-in-time sector rerun broke (recent
+    # 0.686 and without-the-winner 0.695 both print 0.69). That property is now pinned on three
+    # distinct figures of the test's own (`test_each_prose_pbo_is_wired_to_its_own_era`), which no
+    # ledger can take away; here it is reported when the ledger cannot show it.
+    if len({round(a["pbo"], 2), round(rec["pbo"], 2), round(wo["pbo"], 2)}) < 3:
+        print("two PBO readings coincide at two decimals on this ledger; the wiring is pinned by "
+              "test_each_prose_pbo_is_wired_to_its_own_era")
+
+
+def test_each_prose_pbo_is_wired_to_its_own_era(monkeypatch):
+    """Each of the three sentences prints its own era's PBO and word, on three readings chosen to
+    differ at two decimals and to land under three different words - so no sentence can pass on
+    another era's figure, whatever the committed ledger happens to hold."""
+    page = _section(monkeypatch, pbo_all=0.21, pbo_recent=0.69, pbo_without=0.50)
+    assert ('the PBO was <span class="num">0.21</span>, ' + BETTER
+            + ", and the winner beat the current weighting on the other half") in page
+    assert ('alone the PBO was <span class="num">0.69</span>, ' + WORSE
+            + ", and the winner beat the current weighting out of sample") in page
+    assert ('from the set and the PBO over every year is <span class="num">0.50</span>, '
+            + LUCK + ".") in page
+    for wrong in ('2026 the PBO was <span class="num">0.69</span>', '2026 the PBO was <span class="num">0.50</span>',
+                  'alone the PBO was <span class="num">0.21</span>',
+                  'every year is <span class="num">0.69</span>'):
+        assert wrong not in page, wrong
 
 
 def test_the_out_of_sample_shares_and_the_configuration_count_are_the_rows_own():

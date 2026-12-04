@@ -115,6 +115,16 @@ Two things still outrank this file, and neither is negotiable:
   proposal with pass/fail checks for the next session to accept or refuse
   (`research/2026-12-04-pit-sector-labels.md`). Expect it to make the test more faithful, not to
   change its answer.
+  **2026-12-04 (13:00): accepted by a second session and built.** The test now groups each company
+  with the peers the live screener would have used that month, and the whole set of tests was
+  rerun. As expected, the answer did not move: the ranking's monthly correlation with next month's
+  returns is still about zero, and nothing beats the current weighting. One side result is worth
+  knowing. The tested stop-loss version of the bot's rule turns out to have a trap. When a crash
+  takes it past its 25% "stop buying" limit, its stops have already put everything in cash, so it
+  can never recover and never buys again. In the rerun, March 2020 pushed it 1.3 points past that
+  line, and it sat in cash for the remaining six and a half years of the record. The research page now says that plainly instead of
+  calling it a smaller loss. This matters only if a stop is ever added to the real bot, which is
+  that repo's business.
   **Also decided in the same message, recorded so no session guesses:**
   **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
   fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not
