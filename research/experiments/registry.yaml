@@ -248,6 +248,13 @@ universe_tests:
       The lead falls, but by less than half. L_extended lands between +0.014 and +0.024 a month, and
       D-bar is negative, between -0.014 and -0.002. So survivorship among the members free data can
       restore is predicted to explain part of Size's 2012-2019 lead and not all of it.
+    # Added 2026-12-03 AFTER the run, and it changes nothing: the two ranges in the sentence above
+    # (committed in 6440b75, before any extended input existed) copied as numbers, so that the report
+    # can say in words whether the prediction held. tests/test_extended_universe.py fails if a number
+    # here is not in that sentence. The prediction decides nothing; the reading below does.
+    prediction_range:
+      lead_extended: [0.014, 0.024]
+      change: [-0.014, -0.002]
     reading:
       falsified_at_or_above: 0.020
       not_confirming_below: 0.014

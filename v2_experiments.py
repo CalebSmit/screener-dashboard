@@ -1585,6 +1585,15 @@ def universe_verdict(e: dict, res: dict, latest: dict | None = None) -> dict:
         words = f"**neither**: the lead is {L:+.3f}, between the two thresholds written beforehand"
     out = {"ran": True, "outcome": outcome, "words": words, "lead_extended": L,
            "lead_current": s.get("lead_current", {}).get("mean"), "change": s.get("change", {})}
+    held = {}
+    for key, got in (("lead_extended", L), ("change", (s.get("change") or {}).get("mean"))):
+        band = (e.get("prediction_range") or {}).get(key)
+        if band and got is not None:
+            held[key] = {"predicted": [float(band[0]), float(band[1])], "got": float(got),
+                         "held": bool(float(band[0]) <= float(got) <= float(band[1]))}
+    if held:
+        out["prediction"] = held
+        out["prediction_held"] = all(h["held"] for h in held.values())
     row = (latest or {}).get(e["experiment"])
     if row:
         ledger = (((row.get("summary") or {}).get("presample") or {}).get("ic_vs_baseline") or {}).get("mean")
@@ -1626,6 +1635,12 @@ def _universe_lines(latest: dict) -> list[str]:
         if not r:
             continue
         v, d, o = universe_verdict(e, r, latest), r.get("universe_data") or {}, r.get("only_rows_were_added") or {}
+        if "prediction_held" in v:
+            names = {"lead_extended": "the lead on the extended months", "change": "the change"}
+            parts = "; ".join(f"{names[k]} is {h['got']:+.3f} where {h['predicted'][0]:+.3f} to "
+                              f"{h['predicted'][1]:+.3f} was predicted" for k, h in v["prediction"].items())
+            lines += ["", ("The prediction held: " if v["prediction_held"] else "**The prediction was wrong:** ")
+                      + parts + ". The reading does not depend on the prediction and is unchanged by it."]
         lines += ["", f"Extended months read from `{d.get('metrics')}` ({d.get('month_file_count')} files, "
                   f"content `{d.get('month_files')}`), built by `{d.get('built_by')}` on the static fields of "
                   f"live run `{d.get('base_run')}`. Its inputs by content: "

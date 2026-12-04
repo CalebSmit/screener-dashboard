@@ -383,3 +383,37 @@ def test_the_inputs_on_disk_obey_the_registered_rule():
     assert labels <= set(B.SECTOR_LABEL.values())
     summary = json.loads(B.SUMMARY.read_text(encoding="utf-8"))
     assert summary["admitted_member_months"] == len(listed) and summary["admitted_symbols"] == len(symbols)
+
+
+def test_the_predicted_ranges_are_the_numbers_in_the_registered_sentence():
+    """`prediction_range` was added after the run so the report can say whether the prediction held.
+    It may only repeat the sentence committed before any extended input existed."""
+    e = _entry()
+    prose = " ".join(e["prediction"].split())
+    lo, hi = e["prediction_range"]["lead_extended"]
+    assert f"L_extended lands between {lo:+.3f} and {hi:+.3f}" in prose
+    lo, hi = e["prediction_range"]["change"]
+    assert f"D-bar is negative, between {lo:+.3f} and {hi:+.3f}" in prose
+
+
+def _ch(mean):
+    return {"mean": mean, "t": -1.0, "ci95": [-0.04, -0.01]}
+
+
+def test_a_missed_prediction_is_said_in_words_and_changes_no_reading():
+    e = _entry()
+    inside = X.universe_verdict(e, _row(0.018, change=_ch(-0.010)))
+    assert inside["prediction_held"] is True and inside["outcome"] == "neither"
+    missed = X.universe_verdict(e, _row(0.003, change=_ch(-0.027)))
+    assert missed["prediction_held"] is False
+    assert missed["outcome"] == "consistent, not confirming"
+    assert missed["prediction"]["lead_extended"]["held"] is False
+    half = X.universe_verdict(e, _row(0.018, change=_ch(-0.027)))
+    assert half["prediction_held"] is False and half["prediction"]["lead_extended"]["held"] is True
+    no_band = {k: v for k, v in e.items() if k != "prediction_range"}
+    assert "prediction_held" not in X.universe_verdict(no_band, _row(0.003, change=_ch(-0.027)))
+    wrong = " ".join(X._universe_lines({"only-size-extended": _row(0.003, change=_ch(-0.027))}))
+    assert "**The prediction was wrong:**" in wrong and "+0.014 to +0.024 was predicted" in wrong
+    assert "unchanged by it" in wrong
+    right = " ".join(X._universe_lines({"only-size-extended": _row(0.018, change=_ch(-0.010))}))
+    assert "The prediction held:" in right and "was wrong" not in right
