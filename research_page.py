@@ -273,16 +273,37 @@ def stop_verdict(base: dict, arm: dict, periods: list) -> str:
 
     The prediction registered before the arm ran was: a less negative worst month and maximum
     drawdown in **every** period, excess about unchanged or slightly lower, turnover higher. So the
-    sentence has to be able to say the prediction failed - which is what it says."""
-    kept, broke = [], []
+    sentence has to be able to say the prediction failed - which is what it says.
+
+    And it has to be able to say a period was **not a test of the stop at all** (2026-12-04, 13:00).
+    The rule stops buying while equity is ``drawdown_halt_pct`` below its peak; a stop sells into
+    cash, and cash earns nothing here, so a stopped book that crosses the halt never recovers and
+    never buys again. After the point-in-time sector rerun the stopped rule crossed it in early
+    2020 by under a point and sat in cash for 78 months - which this sentence then read as "the stop
+    cut the deepest fall" (a book in cash has a drawdown of 0) and "turnover rose, to 0.0x". A
+    period where the arm was halted for more than half its months is named and judged neither way."""
+    kept, broke, cash = [], [], []
     for k, lab in periods:
         if k not in base or k not in arm:
+            continue
+        n = (arm[k].get("ret") or {}).get("n") or 0
+        if n and arm[k].get("months_halted", 0) > n / 2 > base[k].get("months_halted", 0):
+            cash.append((k, lab, arm[k]["months_halted"], n))
             continue
         better = (arm[k]["worst_month"] > base[k]["worst_month"]
                   and arm[k]["max_drawdown"] > base[k]["max_drawdown"])
         (kept if better else broke).append(lab)
+    halted = ""
+    if cash:
+        halted = (f" In {' and '.join(lab for _, lab, _, _ in cash)} it was not a test of the stop: the "
+                  f"stopped rule fell past its drawdown halt with its positions stopped out to cash, and "
+                  f"the halt (no new buys while the book is that far below its peak) kept it in cash for "
+                  + " and ".join(f'<span class="num">{h}</span> of <span class="num">{n}</span> months'
+                                 for _, _, h, n in cash)
+                  + ". Cash earns nothing here, so the halt never lifted; those figures describe a book in "
+                    "cash and count neither for nor against the prediction.")
     if not kept and not broke:
-        return ""
+        return f"<p>{halted.strip()}</p>" if halted else ""
     if not broke:
         head = ("The prediction held: the stop cut both the worst month and the deepest fall in "
                 "every period measured.")
@@ -294,11 +315,18 @@ def stop_verdict(base: dict, arm: dict, periods: list) -> str:
         head = (f"<strong>The prediction half failed.</strong> The stop cut both the worst month and "
                 f"the deepest fall in {' and '.join(kept)}, and made at least one of them worse in "
                 f"{' and '.join(broke)}.")
-    tn = [f'{arm[k]["turnover_a_year"] / base[k]["turnover_a_year"]:.1f}x' for k, _ in periods
-          if k in arm and k in base and base[k]["turnover_a_year"]]
-    turn = (f" Turnover rose as predicted, to {' / '.join(tn)} the unstopped rule's." if tn else "")
+    in_cash = {k for k, _, _, _ in cash}
+    ratios = [arm[k]["turnover_a_year"] / base[k]["turnover_a_year"] for k, _ in periods
+              if k in arm and k in base and k not in in_cash and base[k]["turnover_a_year"]]
+    tn = " / ".join(f"{r:.1f}x" for r in ratios)
+    if not ratios:
+        turn = ""
+    elif all(r > 1 for r in ratios):
+        turn = f" Turnover rose as predicted, to {tn} the unstopped rule's."
+    else:
+        turn = f" Turnover did not rise in every period as predicted: {tn} the unstopped rule's."
     stops = sum(arm[k]["positions_stopped"] for k, _ in periods if k in arm)
-    return (f"<p>{head}{turn} The stop closed <span class=\"num\">{stops}</span> positions across the "
+    return (f"<p>{head}{halted}{turn} The stop closed <span class=\"num\">{stops}</span> positions across the "
             f"periods shown. A stop exits into a fall and holds cash until the next monthly "
             f"rebalance, so it trades the falls it escapes for the rebounds it misses, and the "
             f"periods above disagree about whether that is a good trade. One stop level was tested, "

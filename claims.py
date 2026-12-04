@@ -948,6 +948,23 @@ CLAIMS: tuple[Claim, ...] = (
         # absent by design the day an interval leaves zero, so no regex can be required of the page
         detect=None,
     ),
+    Claim(
+        id="research.stop_verdict",
+        surface=RESEARCH,
+        asserts=(
+            "The research page's verdict on the pre-registered stop-loss says, from the two "
+            "evaluations' summaries, whether the stop cut both the worst month and the deepest fall "
+            "in each period; names any period the stopped rule spent mostly halted in cash as not a "
+            "test of the stop, judged neither way; and says turnover 'rose as predicted' only when it "
+            "rose in every period judged (registered 2026-12-04, after the sentence read a book "
+            "halted in cash as a cut drawdown and a 0.0x turnover as a rise)"
+        ),
+        made_true_by="research_page:stop_verdict",
+        checked_by=(
+            "tests/test_research_page.py::test_the_stop_loss_arm_is_shown_beside_the_rule_with_a_verdict_that_can_say_it_failed",
+        ),
+        detect=None,
+    ),
     # The "How long would it take to prove an edge?" section, registered 2026-10-29. All three of
     # these sentences state the arithmetic of a published number and none of them was in this
     # register, so they were outside `check_published_claims.py`'s derivation - the data loop
