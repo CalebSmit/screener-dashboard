@@ -815,6 +815,13 @@ RESEARCH_PAGE_SENTENCES: dict[str, str] = {
     "{row['label']} shows the largest 2012-2019 difference, {num(p['mean'])} "
     "(t {num(p['t'], 2)}), {reach} the pass bar.":
         "claim:research.size_sentence",
+    # The registered survivorship test's own row (2026-12-03): both leads and the predicted range
+    # are the ledger's and the registry's, checked by the two tests the claim names.
+    "Putting back the departed members whose prices are still free to obtain{rows} took the "
+    "difference from {num(v['lead_current'])} to {num(v['lead_extended'])} a month.":
+        "claim:research.size_sentence",
+    "The prediction written beforehand, a difference between {num(lo)} and {num(hi)} ,":
+        "claim:research.size_sentence",
     "The share of each month's members the test could include rose steadily, from "
     "{rel['first_cov'] * 100}% in {rel['first_year']} to {rel['last_cov'] * 100}% in "
     "{rel['last_year']} (its correlation with the calendar is {rel['r_time']} ), and within "

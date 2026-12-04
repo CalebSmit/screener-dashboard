@@ -97,6 +97,8 @@ def test_the_dashboard_sends_readers_to_the_evidence_and_the_lab():
 
 # --------------------------------------------------------------------------- the 2026-10-16 audit
 import copy  # noqa: E402
+
+import pytest  # noqa: E402
 import math  # noqa: E402
 
 import numpy as np  # noqa: E402
@@ -1053,3 +1055,46 @@ def test_the_share_preview_counts_the_alternatives_the_page_counts():
     body = re.search(r"tests the screener's weighting, and (\d+) alternatives", page)
     assert len(metas) == 2 and body, (metas, body)
     assert set(metas) == {body.group(1)}, (metas, body.group(1))
+
+
+def _verdict(lead_extended, change, lead_current=0.03043):
+    e = next(u for u in X.load_universe_tests() if u["id"] == "only-size-extended")
+    row = {"summary": {"lead_current": {"mean": lead_current}, "lead_extended": {"mean": lead_extended},
+                       "change": {"mean": change}}}
+    return X.universe_verdict(e, row)
+
+
+def test_the_survivorship_test_is_reported_in_its_registered_one_sided_words():
+    """Claim ``research.size_sentence``: once the registered universe test has a ledger row, the Size
+    paragraph prints both leads from that row and the reading fixed before the rebuild - a fall is
+    "consistent with survivorship and does not confirm it", never a confirmation - and says whether
+    the registered prediction held. With no row it still says the rebuild is to come."""
+    assert "queued" in rp.universe_sentence(None)
+    fell = rp.universe_sentence(_verdict(0.00327, -0.02716), 5653)
+    assert f'from <span class="num">{rp.num(0.03043)}</span> to <span class="num">{rp.num(0.00327)}</span>' in fell
+    assert "consistent with survivorship and does not confirm it" in fell and "was wrong." in fell
+    assert '<span class="num">5,653</span> company-months' in fell
+    for bad in ("confirms", "confirmed", "proves", "is explained by"):
+        assert bad not in fell.replace("does not confirm it", "")
+    stayed = rp.universe_sentence(_verdict(0.025, -0.005))
+    assert "rules survivorship out as the explanation" in stayed and "was wrong." in stayed
+    between = rp.universe_sentence(_verdict(0.018, -0.012))
+    assert "settles nothing" in between and "held." in between
+    for s in (fell, stayed, between):
+        assert "cannot be put back from free data" in s and "queued" not in s
+
+
+def test_the_committed_page_prints_the_ledgers_own_survivorship_reading():
+    latest = _latest()
+    row = latest.get("only-size-extended")
+    if not row:
+        pytest.skip("MISSING DATA: the registered universe test has no ledger row yet")
+    e = next(u for u in X.load_universe_tests() if u["id"] == "only-size-extended")
+    said = rp.universe_sentence(X.universe_verdict(e, row, latest), row["only_rows_were_added"]["added_rows"])
+    page = rp.PAGE.read_text(encoding="utf-8")
+    reg = X.load_registry()
+    built = rp.build(reg, latest, X.summary_for_page(reg, latest), X.detectable, X.load_evaluations())
+    top_is_size = "shows the largest 2012&ndash;2019 difference" in built and "Survivorship could explain it" in built
+    if top_is_size:
+        assert said in page and "that rebuild is queued" not in page
+
