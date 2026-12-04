@@ -1,0 +1,535 @@
+{
+ "generated_by": "2026-12-04-pit-sector-labels.py",
+ "now_revision": "1384572480",
+ "label_table": "research/measurements/2026-12-03-extended-inputs.py SECTOR_LABEL",
+ "labels": {
+  "stock_months": 68160,
+  "with_gics_then": 68159,
+  "with_gics_now": 68160,
+  "unmapped_gics_labels": {
+   "Communications Services": 1
+  },
+  "engine_vs_then": {
+   "all": {
+    "differ": 5127,
+    "of": 68159,
+    "share": 0.0752
+   },
+   "2012-2019": {
+    "differ": 3623,
+    "of": 32643,
+    "share": 0.111
+   },
+   "2020-2026": {
+    "differ": 1504,
+    "of": 35516,
+    "share": 0.0423
+   }
+  },
+  "engine_vs_now (taxonomy)": {
+   "all": {
+    "differ": 2587,
+    "of": 68160,
+    "share": 0.038
+   },
+   "2012-2019": {
+    "differ": 1069,
+    "of": 32644,
+    "share": 0.0327
+   },
+   "2020-2026": {
+    "differ": 1518,
+    "of": 35516,
+    "share": 0.0427
+   }
+  },
+  "now_vs_then (time)": {
+   "all": {
+    "differ": 4327,
+    "of": 68159,
+    "share": 0.0635
+   },
+   "2012-2019": {
+    "differ": 3623,
+    "of": 32643,
+    "share": 0.111
+   },
+   "2020-2026": {
+    "differ": 704,
+    "of": 35516,
+    "share": 0.0198
+   }
+  },
+  "top_taxonomy_pairs (engine, gics now)": [
+   {
+    "from": "Consumer Cyclical",
+    "to": "Basic Materials",
+    "stock_months": 751
+   },
+   {
+    "from": "Technology",
+    "to": "Industrials",
+    "stock_months": 711
+   },
+   {
+    "from": "Technology",
+    "to": "Financial Services",
+    "stock_months": 383
+   },
+   {
+    "from": "Basic Materials",
+    "to": "Industrials",
+    "stock_months": 176
+   },
+   {
+    "from": "Unknown",
+    "to": "Financial Services",
+    "stock_months": 176
+   },
+   {
+    "from": "Technology",
+    "to": "Consumer Cyclical",
+    "stock_months": 165
+   },
+   {
+    "from": "Industrials",
+    "to": "Financial Services",
+    "stock_months": 125
+   },
+   {
+    "from": "Consumer Cyclical",
+    "to": "Industrials",
+    "stock_months": 95
+   },
+   {
+    "from": "Consumer Cyclical",
+    "to": "Consumer Defensive",
+    "stock_months": 5
+   }
+  ],
+  "top_time_pairs (gics then, gics now)": [
+   {
+    "from": "Financial Services",
+    "to": "Real Estate",
+    "stock_months": 840
+   },
+   {
+    "from": "Technology",
+    "to": "Financial Services",
+    "stock_months": 818
+   },
+   {
+    "from": "Technology",
+    "to": "Industrials",
+    "stock_months": 437
+   },
+   {
+    "from": "Consumer Cyclical",
+    "to": "Consumer Defensive",
+    "stock_months": 391
+   },
+   {
+    "from": "Consumer Cyclical",
+    "to": "Communication Services",
+    "stock_months": 358
+   },
+   {
+    "from": "Industrials",
+    "to": "Technology",
+    "stock_months": 298
+   },
+   {
+    "from": "Technology",
+    "to": "Communication Services",
+    "stock_months": 287
+   },
+   {
+    "from": "Consumer Cyclical",
+    "to": "Industrials",
+    "stock_months": 191
+   },
+   {
+    "from": "Basic Materials",
+    "to": "Industrials",
+    "stock_months": 175
+   },
+   {
+    "from": "Consumer Defensive",
+    "to": "Healthcare",
+    "stock_months": 80
+   },
+   {
+    "from": "Technology",
+    "to": "Consumer Cyclical",
+    "stock_months": 80
+   },
+   {
+    "from": "Industrials",
+    "to": "Real Estate",
+    "stock_months": 70
+   }
+  ],
+  "companies_engine_vs_then_any_month": 85,
+  "companies_total": 497
+ },
+ "sanity_checks": {
+  "GOOGL": {
+   "2015-12-31": [
+    "Communication Services",
+    "Technology"
+   ],
+   "2016-12-31": [
+    "Communication Services",
+    "Technology"
+   ],
+   "2018-08-31": [
+    "Communication Services",
+    "Technology"
+   ],
+   "2018-10-31": [
+    "Communication Services",
+    "Communication Services"
+   ],
+   "2023-02-28": [
+    "Communication Services",
+    "Communication Services"
+   ],
+   "2023-04-30": [
+    "Communication Services",
+    "Communication Services"
+   ]
+  },
+  "META": {
+   "2015-12-31": [
+    "Communication Services",
+    "Technology"
+   ],
+   "2016-12-31": [
+    "Communication Services",
+    "Technology"
+   ],
+   "2018-08-31": [
+    "Communication Services",
+    "Technology"
+   ],
+   "2018-10-31": [
+    "Communication Services",
+    "Communication Services"
+   ],
+   "2023-02-28": [
+    "Communication Services",
+    "Communication Services"
+   ],
+   "2023-04-30": [
+    "Communication Services",
+    "Communication Services"
+   ]
+  },
+  "DIS": {
+   "2015-12-31": [
+    "Communication Services",
+    "Consumer Cyclical"
+   ],
+   "2016-12-31": [
+    "Communication Services",
+    "Consumer Cyclical"
+   ],
+   "2018-08-31": [
+    "Communication Services",
+    "Consumer Cyclical"
+   ],
+   "2018-10-31": [
+    "Communication Services",
+    "Communication Services"
+   ],
+   "2023-02-28": [
+    "Communication Services",
+    "Communication Services"
+   ],
+   "2023-04-30": [
+    "Communication Services",
+    "Communication Services"
+   ]
+  },
+  "NFLX": {
+   "2015-12-31": [
+    "Communication Services",
+    "Technology"
+   ],
+   "2016-12-31": [
+    "Communication Services",
+    "Technology"
+   ],
+   "2018-08-31": [
+    "Communication Services",
+    "Technology"
+   ],
+   "2018-10-31": [
+    "Communication Services",
+    "Communication Services"
+   ],
+   "2023-02-28": [
+    "Communication Services",
+    "Communication Services"
+   ],
+   "2023-04-30": [
+    "Communication Services",
+    "Communication Services"
+   ]
+  },
+  "CMCSA": {
+   "2015-12-31": [
+    "Communication Services",
+    "Consumer Cyclical"
+   ],
+   "2016-12-31": [
+    "Communication Services",
+    "Consumer Cyclical"
+   ],
+   "2018-08-31": [
+    "Communication Services",
+    "Consumer Cyclical"
+   ],
+   "2018-10-31": [
+    "Communication Services",
+    "Communication Services"
+   ],
+   "2023-02-28": [
+    "Communication Services",
+    "Communication Services"
+   ],
+   "2023-04-30": [
+    "Communication Services",
+    "Communication Services"
+   ]
+  },
+  "AMZN": {
+   "2015-12-31": [
+    "Consumer Cyclical",
+    "Consumer Cyclical"
+   ],
+   "2016-12-31": [
+    "Consumer Cyclical",
+    "Consumer Cyclical"
+   ],
+   "2018-08-31": [
+    "Consumer Cyclical",
+    "Consumer Cyclical"
+   ],
+   "2018-10-31": [
+    "Consumer Cyclical",
+    "Consumer Cyclical"
+   ],
+   "2023-02-28": [
+    "Consumer Cyclical",
+    "Consumer Cyclical"
+   ],
+   "2023-04-30": [
+    "Consumer Cyclical",
+    "Consumer Cyclical"
+   ]
+  },
+  "V": {
+   "2015-12-31": [
+    "Financial Services",
+    "Technology"
+   ],
+   "2016-12-31": [
+    "Financial Services",
+    "Technology"
+   ],
+   "2018-08-31": [
+    "Financial Services",
+    "Technology"
+   ],
+   "2018-10-31": [
+    "Financial Services",
+    "Technology"
+   ],
+   "2023-02-28": [
+    "Financial Services",
+    "Technology"
+   ],
+   "2023-04-30": [
+    "Financial Services",
+    "Financial Services"
+   ]
+  },
+  "MA": {
+   "2015-12-31": [
+    "Financial Services",
+    "Technology"
+   ],
+   "2016-12-31": [
+    "Financial Services",
+    "Technology"
+   ],
+   "2018-08-31": [
+    "Financial Services",
+    "Technology"
+   ],
+   "2018-10-31": [
+    "Financial Services",
+    "Technology"
+   ],
+   "2023-02-28": [
+    "Financial Services",
+    "Technology"
+   ],
+   "2023-04-30": [
+    "Financial Services",
+    "Financial Services"
+   ]
+  },
+  "SPG": {
+   "2015-12-31": [
+    "Real Estate",
+    "Financial Services"
+   ],
+   "2016-12-31": [
+    "Real Estate",
+    "Real Estate"
+   ],
+   "2018-08-31": [
+    "Real Estate",
+    "Real Estate"
+   ],
+   "2018-10-31": [
+    "Real Estate",
+    "Real Estate"
+   ],
+   "2023-02-28": [
+    "Real Estate",
+    "Real Estate"
+   ],
+   "2023-04-30": [
+    "Real Estate",
+    "Real Estate"
+   ]
+  },
+  "AMT": {
+   "2015-12-31": [
+    "Real Estate",
+    "Financial Services"
+   ],
+   "2016-12-31": [
+    "Real Estate",
+    "Real Estate"
+   ],
+   "2018-08-31": [
+    "Real Estate",
+    "Real Estate"
+   ],
+   "2018-10-31": [
+    "Real Estate",
+    "Real Estate"
+   ],
+   "2023-02-28": [
+    "Real Estate",
+    "Real Estate"
+   ],
+   "2023-04-30": [
+    "Real Estate",
+    "Real Estate"
+   ]
+  }
+ },
+ "rankings": {
+  "A_vs_B (taxonomy)": {
+   "all": {
+    "months": 176,
+    "spearman_median": 0.9921,
+    "spearman_min": 0.9803,
+    "spearman_min_month": "2025-03-31",
+    "median_abs_pctile_move_pts": 0.68,
+    "share_moved_10pct_plus": 0.0242,
+    "top_tenth_kept_mean": 0.9503,
+    "top_tenth_kept_min": 0.878
+   },
+   "2012-2019": {
+    "months": 96,
+    "spearman_median": 0.9917,
+    "spearman_min": 0.9841,
+    "spearman_min_month": "2012-06-30",
+    "median_abs_pctile_move_pts": 0.65,
+    "share_moved_10pct_plus": 0.0249,
+    "top_tenth_kept_mean": 0.9506,
+    "top_tenth_kept_min": 0.8824
+   },
+   "2020-2026": {
+    "months": 80,
+    "spearman_median": 0.9927,
+    "spearman_min": 0.9803,
+    "spearman_min_month": "2025-03-31",
+    "median_abs_pctile_move_pts": 0.7,
+    "share_moved_10pct_plus": 0.0233,
+    "top_tenth_kept_mean": 0.9499,
+    "top_tenth_kept_min": 0.878
+   }
+  },
+  "B_vs_C (time)": {
+   "all": {
+    "months": 176,
+    "spearman_median": 0.9898,
+    "spearman_min": 0.9397,
+    "spearman_min_month": "2014-02-28",
+    "median_abs_pctile_move_pts": 0.98,
+    "share_moved_10pct_plus": 0.0479,
+    "top_tenth_kept_mean": 0.9284,
+    "top_tenth_kept_min": 0.7931
+   },
+   "2012-2019": {
+    "months": 96,
+    "spearman_median": 0.9674,
+    "spearman_min": 0.9397,
+    "spearman_min_month": "2014-02-28",
+    "median_abs_pctile_move_pts": 1.87,
+    "share_moved_10pct_plus": 0.0786,
+    "top_tenth_kept_mean": 0.893,
+    "top_tenth_kept_min": 0.7931
+   },
+   "2020-2026": {
+    "months": 80,
+    "spearman_median": 0.9975,
+    "spearman_min": 0.9845,
+    "spearman_min_month": "2020-05-31",
+    "median_abs_pctile_move_pts": 0.23,
+    "share_moved_10pct_plus": 0.0111,
+    "top_tenth_kept_mean": 0.9708,
+    "top_tenth_kept_min": 0.878
+   }
+  },
+  "A_vs_C (both: substituting point-in-time GICS)": {
+   "all": {
+    "months": 176,
+    "spearman_median": 0.9859,
+    "spearman_min": 0.9398,
+    "spearman_min_month": "2014-02-28",
+    "median_abs_pctile_move_pts": 0.88,
+    "share_moved_10pct_plus": 0.0527,
+    "top_tenth_kept_mean": 0.9142,
+    "top_tenth_kept_min": 0.7353
+   },
+   "2012-2019": {
+    "months": 96,
+    "spearman_median": 0.9659,
+    "spearman_min": 0.9398,
+    "spearman_min_month": "2014-02-28",
+    "median_abs_pctile_move_pts": 1.89,
+    "share_moved_10pct_plus": 0.0793,
+    "top_tenth_kept_mean": 0.8877,
+    "top_tenth_kept_min": 0.7353
+   },
+   "2020-2026": {
+    "months": 80,
+    "spearman_median": 0.993,
+    "spearman_min": 0.9816,
+    "spearman_min_month": "2025-03-31",
+    "median_abs_pctile_move_pts": 0.71,
+    "share_moved_10pct_plus": 0.0209,
+    "top_tenth_kept_mean": 0.9461,
+    "top_tenth_kept_min": 0.8913
+   }
+  }
+ }
+}

@@ -342,6 +342,15 @@ weighting; the baseline's IC is ~0 in both eras; the design can see an IC differ
    every peer group). Measure, on the months where a point-in-time classification can be had free
    (SEC SIC codes by filing date), how many members change sector and how far their within-sector
    percentiles move. Change nothing until that number is in a note.
+   **MEASURED 2026-12-04 - `research/2026-12-04-pit-sector-labels.md`; proposal OPEN.** The source
+   is each month's Wikipedia revision (the live engine's own source), not SIC. **v2 ranks within
+   Yahoo's sectors while the live engine ranks within GICS** (it overwrites Yahoo's label from the
+   S&P list; v2 never ported that), so there are two gaps: taxonomy (3.8% of stock-months) and
+   time (6.3%). Together, **7.5% of stock-months (11.1% in 2012-2019)** sit in a different peer group
+   from the one the live engine would have used that month. 85 of 497 companies are affected; FISV is
+   "Unknown", a sector of one, in all 176 months. In 2012-2019 the top tenth keeps 88.8% of its names
+   (worst month 73.5%), with month Spearman 0.966. No IC was computed; the proposal's section 7
+   says what to register first. Next: a second reader decides it.
 
 ## Things not to do
 

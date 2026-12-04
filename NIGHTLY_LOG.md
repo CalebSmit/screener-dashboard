@@ -12574,3 +12574,101 @@ Run on the tree that was merged (the only later change is this paragraph, prose)
 3. A second reader for tonight's build (the admission clauses against the inputs on disk, and the
    sector table) - the same standard the Visa/Berkshire build was held to.
 
+
+## 2026-12-04 - THE FACTOR LAB (given way to the owner's instrument item). Backtest v2's sector labels measured against point-in-time GICS: v2 ranks within Yahoo's sectors while the live engine ranks within GICS, and uses today's labels - 7.5% of stock-months (11.1% in 2012-2019) in another peer group. Proposal OPEN
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-03_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-04_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (63 rows, but overlapping windows are not independent; 163 rows across all horizons), newest 1m run date 2026-11-03 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **53 days**; a standing programme, last advanced **9 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 51d. Shipped to readers: 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,712 passed / 1 skipped (parallel, 4:06); after - see Ship gates.
+**Owner queue / rotation:** `OWNER_FOCUS.md`'s top open item (2026-12-01, "fix the measuring
+instrument first ... the instrument is the owner's priority until he says otherwise") outranks the
+Friday lab. I took its named next step, `plan/research-engine.md` 8(e), which last night's entry
+also listed as Next 1. **The Factor Lab is not deferred:** it last advanced 9 days ago (bound 21), so
+the next non-retrospective Friday is still on time. No stash; no held-back branch; no open proposal
+on arrival.
+
+### Did
+
+- **Measured** (`research/measurements/2026-12-04-pit-sector-labels.py`, output `.json` beside it):
+  for all 68,160 stock-months in `cache/v2_metrics` (2012-01 to 2026-08), the engine's sector, the
+  GICS sector from that month's Wikipedia revision, and today's GICS sector, renamed by the
+  survivorship build's registered `SECTOR_LABEL` table. Then every month re-ranked three ways with
+  the engine's own `rank_month` under the published weighting. No return or IC was computed. The
+  ~80 revisions for 2020-2026 were fetched once into the gitignored `data/survivorship/wiki_revisions/`.
+- **What it found that the plan item did not expect:** v2 and the live engine use **different
+  sector taxonomies**. The live run overwrites Yahoo's `Sector` with the S&P list's GICS sector
+  (`run_screener.py` ~2112, `factor_engine.py` ~4909); v2 never ported that, so it ranks within
+  Yahoo's sectors. That is 3.8% of stock-months by taxonomy (packaging in Consumer Cyclical,
+  payroll and payments in Technology, and so on) and 6.3% by time (REITs before 2016-09, the 2018
+  Communication Services move, payments into Financials in 2023-03). Together: **7.5% of stock-months,
+  11.1% in 2012-2019**, are in a different peer group from the one the live engine would have used
+  that month. 85 of 497 companies are affected. **Fiserv is "Unknown" in all 176 months**: a sector
+  of one, ranked against the whole universe. The live page is unaffected (it shows Financials).
+- **Ranking effect, A (as built) vs C (point-in-time GICS):** in 2012-2019 the median month's
+  Spearman is 0.966, 7.9% of stocks move 10+ percentile points, and the top tenth keeps 88.8% of its
+  names (worst month, 2014-02: 73.5%). In 2020-2026 the figures are 0.993 and 94.6%.
+- **Checked the source** against three public GICS reclassification dates (Real Estate 2016,
+  Communication Services 2018, payments 2023): all appear between the bracketing months.
+  68,159 of 68,160 rows matched. The miss is one revision (2019-12) spelling "Communications
+  Services" for LYV. It was left unmapped rather than adding a label to the registered table after
+  the fact.
+- **Note:** `research/2026-12-04-pit-sector-labels.md`. It ends in **Proposal status: OPEN**:
+  re-rank v2 on each month's GICS sector, with five pass/fail criteria written before any code, the
+  rerun cost, an expectation to register before rerunning, and the argument against.
+- **Partial second read of last night's survivorship build** (its Next 3, the sector-table half):
+  the variant spelling touches only LYV, a current member. The extended build's removals contain no
+  "no sector" clause at all (`2026-12-03-extended-inputs.json`), so the label table cost it nothing.
+  The admission clauses against the inputs on disk were **not** re-read.
+- Docs: `plan/research-engine.md` 8(e), CLAUDE.md priority 3's Next, and a plain-English dated
+  paragraph under the owner's instrument item in `OWNER_FOCUS.md` (the item stays open, as a
+  standing priority).
+
+### Evidence / research
+
+- Measurement as above (not a return, so not a *Backtest observation*. It decides nothing about
+  any weight).
+- Bhojraj, Lee & Oler (2003), *J. Accounting Research* 41(5) 745-774: GICS beats SIC, NAICS and
+  Fama-French as a peer grouping for large companies. **Not read**; marked so in the note.
+- Practice: Compustat keeps a historical GICS table beside the current one, because back-filling
+  today's classification is a look-ahead. Second-hand; **not read**.
+
+### Methodology changed
+
+- None. No screener weight, metric or engine file was touched; the ledger was not rerun (no
+  `RESULT_PATHS` file changed).
+
+### Tried and rejected
+
+- **SEC SIC codes** as the point-in-time source (the plan's suggestion): rejected because the live
+  engine's own source is the S&P list's GICS, and a third taxonomy would swap one mismatch for another.
+- **Computing the IC on ranking C today:** not done. It is an outcome, and the engine's rules want
+  it registered first. The proposal says what to register.
+- **Fixing it in the same session:** the plan item says "change nothing until that number is in a
+  note", and the proposal needs a reader who did not write it.
+
+### Set aside
+
+- Last entry's Next 1 (8(e)): done.
+- Next 2 (any rebuild of the current months must be followed by `rebuild_months.py extended`): no
+  rebuild happened, so nothing owed. The proposal is a re-rank, not a rebuild, and says so.
+- Next 3 (second reader for the survivorship build): the sector-table half is done (above). The
+  admission-clauses half is not, for time. It goes to the next session after the proposal.
+- `PaymentsOfOrdinaryDividends` tag: still rides with the next rebuild; none happened.
+- Queued since 2026-11-05: fold the "three conditions" refusal into `v2_experiments.run`. Only in a
+  session already paying for a rerun. If the sector proposal is accepted, **that build is the
+  session to do it in**: both edits stale the same rows, so one rerun covers both.
+
+### Next
+
+1. **Decide the OPEN proposal** in `research/2026-12-04-pit-sector-labels.md` (section 7), as its
+   second reader. If accepted: build the re-rank, check criteria (a)-(e), register the expectation,
+   then `rerun_experiments.py --jobs 4` and `report`. Fold in the "three conditions" refusal in the
+   same rerun.
+2. The admission-clauses half of the survivorship build's second read.
+
+### Ship gates
+
+- Gate 1: 4,712 passed, 1 skipped (parallel, 4:12) - identical to the baseline; no new failure.
+- Gate 2: `run_screener.py --dry-run` OK.
+- Gate 3: `index.html` 1,003,169 bytes. `node --check` was refused by this session's tool guard (a known limit); no payload file is in the diff, and the runner re-runs gate 3 itself.
+- Gate 4: clean.
+- Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED, files restored byte for byte. No engine file changed.
