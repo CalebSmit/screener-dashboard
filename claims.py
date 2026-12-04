@@ -1160,6 +1160,9 @@ CLAIMS: tuple[Claim, ...] = (
             # the prose, figure by figure - the three rows the claims-mutation audit opened on
             # 2026-10-29 and closed 2026-10-31 (rows 139-143). These read the *generated* page.
             "tests/test_overfitting.py::test_each_prose_pbo_carries_the_rows_own_reading_and_its_word",
+            # which era's figure each sentence prints, on three distinct readings of its own
+            # (2026-12-04: the rerun ledger's recent and without-the-winner PBOs both print 0.69)
+            "tests/test_overfitting.py::test_each_prose_pbo_is_wired_to_its_own_era",
             "tests/test_overfitting.py::test_the_out_of_sample_shares_and_the_configuration_count_are_the_rows_own",
             "tests/test_overfitting.py::test_the_top_winners_two_era_leads_and_the_clause_that_depends_on_their_signs",
             "tests/test_overfitting.py::test_the_word_beside_each_pbo_turns_at_its_own_bars",

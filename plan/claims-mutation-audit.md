@@ -717,7 +717,7 @@ Five rows - `pbo-all-era-prose`, `pbo-recent-era-prose`, `pbo-without-winner-pro
 |---|---|---|
 | 139 | the "worse than a coin toss" bar moves 0.55 -> 0.65 | `test_the_word_beside_each_pbo_turns_at_its_own_bars` (and the prose test, on the `without` era) |
 | 140 | the "better than luck" bar moves 0.45 -> 0.25 | same |
-| 141 | the recent-era sentence prints the all-years PBO | `test_each_prose_pbo_carries_the_rows_own_reading_and_its_word` |
+| 141 | the recent-era sentence prints the all-years PBO | `test_each_prose_pbo_carries_the_rows_own_reading_and_its_word`; since 2026-12-04 (two ledger readings coincide at 0.69) `test_each_prose_pbo_is_wired_to_its_own_era` |
 | 141b | the without-winner PBO drops a decimal (`.2f` -> `.1f`) | same |
 | 142 | the all-years share becomes the winner's median out-of-sample percentile | `test_the_out_of_sample_shares_and_the_configuration_count_are_the_rows_own` |
 | 143 | the count of alternatives stops excluding the current weighting | same |
