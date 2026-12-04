@@ -121,7 +121,7 @@ def main(argv: list[str] | None = None) -> dict:
     ap.add_argument("--offline", action="store_true")
     args = ap.parse_args(argv)
 
-    months = vx.load_months()
+    months = vx.load_months(pit_sectors=False)   # "A" is the months as cached (load_months substitutes since 13:00)
     names = sorted(months)
     print(f"{len(names)} months, {names[0]} .. {names[-1]}")
     ciks = v2._load_ciks(ROOT)

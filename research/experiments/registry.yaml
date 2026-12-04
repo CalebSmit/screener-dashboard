@@ -23,6 +23,17 @@
 #     Expected, and the reason for checking: no verdict changes, because the differences involved
 #     are far below what this design can detect.
 #
+# PEER GROUPS, 2026-12-04 (13:00) - not a method version and not an experiment: a correction to the
+# instrument (research/2026-12-04-pit-sector-labels.md, proposal ACCEPTED in its section 8). Every
+# month is now ranked within the GICS sector that month's constituents list gave each stock
+# (backtest_v2.PIT_SECTORS), as the live screener ranks, instead of Yahoo's sector of today. It
+# relabels 5,127 of 68,159 stock-months. Expectation, written and committed before the rerun:
+#   (1) the baseline's IC in each period (2012-2019 and 2020-2026) moves by less than one of its
+#       own standard errors;
+#   (2) no experiment's verdict changes, and the universe test's reading stays "consistent with
+#       survivorship, not confirming".
+#   Whatever the rerun shows is reported as it is - a verdict that changes is reported as changed.
+#
 # Disclosure fields added 2026-10-16, after the audit; no prediction, result or transform changed:
 #   outcome_known_at_registration - periods whose outcome had already been computed and committed
 #     before the entry was registered. The seven only-* entries: each category score's 2020-2026 IC

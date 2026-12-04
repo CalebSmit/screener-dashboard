@@ -159,7 +159,7 @@ or it is not run (section 6).
 
 ## 7. Proposal
 
-**Proposal status: OPEN** - make backtest v2 rank each month within the GICS sector of that month
+**Proposal status: ACCEPTED 2026-12-04 (13:00 session, second reader) - built; see section 8** - make backtest v2 rank each month within the GICS sector of that month
 (ranking C), so its peer groups match what the live screener would have used: substitute the
 month's revision's GICS sector, through the registered `SECTOR_LABEL` table renamed to the
 *live engine's* GICS names, for `Sector` at rank time in `backtest_v2.rank_month`'s caller, for
@@ -191,3 +191,56 @@ What a second reader should decide, and the criteria to hold the build to, writt
    buys fidelity, not an answer. The case for it anyway is the owner's: the instrument is the
    priority, and an instrument that ranks within a different taxonomy from the thing it tests
    cannot be cited as testing it.
+
+## 8. Second reader's decision (2026-12-04, 13:00 session): ACCEPTED, and built
+
+I did not write sections 1-7. What I checked before deciding, rather than taking the note's word:
+
+1. **The mechanism is a pure peer-group change.** Inside `backtest_v2.rank_month`, `Sector` is read
+   in exactly three places: the `(Sector, size band)` groups of `compute_sector_percentiles`, the
+   `exclude_sectors` filter (empty in `config.yaml`), and a display-only `Composite_Pct` branch that
+   the published configuration does not take. No weight profile, bank rule or Beneish switch keys
+   on it at rank time - those read `_gics_sector` / `_gics_sub` inside `compute_metrics`, which this
+   change does not touch (section 5 stands as written). So renaming the labels cannot change a
+   weight by accident; only the partition matters.
+2. **The live engine really does rank within GICS.** `factor_engine.py` ~4909-4916 overwrites
+   `Sector` from the S&P list ("Always use Wikipedia GICS sector names"). Confirmed by reading.
+3. **The counts reproduce.** An independent recount over the same cached revisions (my own script,
+   not the measurement's aggregation) gives the joint breakdown:
+
+   | | A=B, A=C | A=B, A!=C | A!=B, A=C | A!=B, A!=C, B=C | all three differ |
+   |---|---|---|---|---|---|
+   | 2012-2019 | 28,566 | 3,008 | 454 | 454 | 161 |
+   | 2020-2026 | 33,691 | 307 | 321 | 1,121 | 76 |
+
+   A!=C = 3,623 + 1,504 = **5,127**, as section 3 says. The identical 3,623 for "A vs C" and "B vs C"
+   in 2012-2019, which looked like a slip, is a genuine coincidence: 454 stock-months where Yahoo's
+   label happens to match the GICS of the time but not today's, and 454 the other way.
+   Fiserv: 134 months "Information Technology", 42 "Financials", as criterion (c) says.
+4. **The label table is one-to-one except Telecommunication Services**, whose two spellings map to
+   one group - historically right, and a partition, not a name, is what ranks.
+
+**Why accept, given section 7.5's argument against.** The argument against is correct that this buys
+fidelity, not an answer. But the engine's whole claim is that it tests *the screener as published*;
+a back-test that groups peers in a different taxonomy from the live engine is testing a different
+screen, and one company (Fiserv) was a peer group of one for 14 years. Treating classification as
+dated data is the rule v2 already follows for membership and filings (`pit_record.py`), and the
+owner's standing item puts the instrument first. The cost is one rerun.
+
+**What was built** (criteria from section 7, written before the code; all five pass,
+`tests/test_pit_sectors.py`):
+
+- `research/measurements/2026-12-04-pit-sectors-build.py` writes `research/experiments/pit_sectors.json` (committed, 41 KB,
+  run-length encoded per ticker) from the cached revisions only, through the registered table,
+  in GICS names. 73,813 stock-months across the current and extended builds; **one unlabelled**,
+  the "Communications Services" spelling, which keeps the engine's label as the proposal says.
+- `backtest_v2.with_pit_sectors` substitutes it at rank time, in `build_month` and in
+  `v2_experiments.load_months` (so every experiment, evaluation and universe test). The cached
+  monthly metrics are unchanged - a re-rank, not a rebuild.
+- The file is in `v2_experiments.DATA_SOURCES` **and** `SOURCES_READ_AT_RUN`, so a change to a label
+  stales every ledger row, as a change to a month file does.
+- Criteria: (a) **5,127** relabelled, exactly the note's; (b) every month's groups are GICS names;
+  (c) Fiserv 134 / 42; (d) all nine reclassification checks; (e) **5,653** admitted stock-months of
+  the extended build checked against the GICS sector their admission recorded, 0 disagreements.
+- The expectation was registered in `research/experiments/registry.yaml` ("PEER GROUPS") and
+  committed before the rerun. The rerun's result is recorded in section 9.

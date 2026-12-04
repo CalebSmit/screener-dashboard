@@ -1,0 +1,4117 @@
+{
+"built_by": "python research/measurements/2026-12-04-pit-sectors-build.py",
+"note": "research/2026-12-04-pit-sector-labels.md",
+"label_table": "research/measurements/2026-12-03-extended-inputs.py SECTOR_LABEL",
+"revisions": {
+"2012-01-31": "474234932",
+"2012-02-29": "477264414",
+"2012-03-31": "484386967",
+"2012-04-30": "486071834",
+"2012-05-31": "495285546",
+"2012-06-30": "500104048",
+"2012-07-31": "505142228",
+"2012-08-31": "509936213",
+"2012-09-30": "515161036",
+"2012-10-31": "517160280",
+"2012-11-30": "523449381",
+"2012-12-31": "530268767",
+"2013-01-31": "535613028",
+"2013-02-28": "540829941",
+"2013-03-31": "545248876",
+"2013-04-30": "552034319",
+"2013-05-31": "556657177",
+"2013-06-30": "560385556",
+"2013-07-31": "565096446",
+"2013-08-31": "570751162",
+"2013-09-30": "575022813",
+"2013-10-31": "578934961",
+"2013-11-30": "582857985",
+"2013-12-31": "588150360",
+"2014-01-31": "592751798",
+"2014-02-28": "594958357",
+"2014-03-31": "601413159",
+"2014-04-30": "606541231",
+"2014-05-31": "609712965",
+"2014-06-30": "615063327",
+"2014-07-31": "618192665",
+"2014-08-31": "621944550",
+"2014-09-30": "627538410",
+"2014-10-31": "630001316",
+"2014-11-30": "635593708",
+"2014-12-31": "640147366",
+"2015-01-31": "644366768",
+"2015-02-28": "648083260",
+"2015-03-31": "654387069",
+"2015-04-30": "659948745",
+"2015-05-31": "664180368",
+"2015-06-30": "669156533",
+"2015-07-31": "673815087",
+"2015-08-31": "678833261",
+"2015-09-30": "683545779",
+"2015-10-31": "685417487",
+"2015-11-30": "691291445",
+"2015-12-31": "697200065",
+"2016-01-31": "702590066",
+"2016-02-29": "705845275",
+"2016-03-31": "712739840",
+"2016-04-30": "717406907",
+"2016-05-31": "722392889",
+"2016-06-30": "727141812",
+"2016-07-31": "729875005",
+"2016-08-31": "737054667",
+"2016-09-30": "741981720",
+"2016-10-31": "745940834",
+"2016-11-30": "752336101",
+"2016-12-31": "757478916",
+"2017-01-31": "762319635",
+"2017-02-28": "767962013",
+"2017-03-31": "773052884",
+"2017-04-30": "777916028",
+"2017-05-31": "783216691",
+"2017-06-30": "786648328",
+"2017-07-31": "792700872",
+"2017-08-31": "797887606",
+"2017-09-30": "801637797",
+"2017-10-31": "808078947",
+"2017-11-30": "812940398",
+"2017-12-31": "816702509",
+"2018-01-31": "821321383",
+"2018-02-28": "828166632",
+"2018-03-31": "833052312",
+"2018-04-30": "838979851",
+"2018-05-31": "843790751",
+"2018-06-30": "848091676",
+"2018-07-31": "851252056",
+"2018-08-31": "857297425",
+"2018-09-30": "861235961",
+"2018-10-31": "866568340",
+"2018-11-30": "870885561",
+"2018-12-31": "876091698",
+"2019-01-31": "881155440",
+"2019-02-28": "885359982",
+"2019-03-31": "889061070",
+"2019-04-30": "894904201",
+"2019-05-31": "899412784",
+"2019-06-30": "903160297",
+"2019-07-31": "906900594",
+"2019-08-31": "912848421",
+"2019-09-30": "918683707",
+"2019-10-31": "923461473",
+"2019-11-30": "928477191",
+"2019-12-31": "933395471",
+"2020-01-31": "938422340",
+"2020-02-29": "942834690",
+"2020-03-31": "945114809",
+"2020-04-30": "951876743",
+"2020-05-31": "959337467",
+"2020-06-30": "964964792",
+"2020-07-31": "970059090",
+"2020-08-31": "975804880",
+"2020-09-30": "980783480",
+"2020-10-31": "986445016",
+"2020-11-30": "991614697",
+"2020-12-31": "997494787",
+"2021-01-31": "1003675500",
+"2021-02-28": "1009336661",
+"2021-03-31": "1014924736",
+"2021-04-30": "1019447802",
+"2021-05-31": "1025307873",
+"2021-06-30": "1030573330",
+"2021-07-31": "1034925865",
+"2021-08-31": "1041124731",
+"2021-09-30": "1046858083",
+"2021-10-31": "1052601537",
+"2021-11-30": "1057954438",
+"2021-12-31": "1062834329",
+"2022-01-31": "1068687285",
+"2022-02-28": "1074046438",
+"2022-03-31": "1078861896",
+"2022-04-30": "1084651745",
+"2022-05-31": "1088943114",
+"2022-06-30": "1095558369",
+"2022-07-31": "1101270019",
+"2022-08-31": "1107350164",
+"2022-09-30": "1113035208",
+"2022-10-31": "1118820590",
+"2022-11-30": "1123392420",
+"2022-12-31": "1130173030",
+"2023-01-31": "1133913867",
+"2023-02-28": "1142160472",
+"2023-03-31": "1146429089",
+"2023-04-30": "1147947704",
+"2023-05-31": "1156097513",
+"2023-06-30": "1160956732",
+"2023-07-31": "1168074456",
+"2023-08-31": "1173149676",
+"2023-09-30": "1177710839",
+"2023-10-31": "1181754381",
+"2023-11-30": "1186077809",
+"2023-12-31": "1192789360",
+"2024-01-31": "1197645693",
+"2024-02-29": "1205523539",
+"2024-03-31": "1216084649",
+"2024-04-30": "1219339331",
+"2024-05-31": "1225357006",
+"2024-06-30": "1231032496",
+"2024-07-31": "1237530658",
+"2024-08-31": "1242985834",
+"2024-09-30": "1248679132",
+"2024-10-31": "1253625479",
+"2024-11-30": "1259811770",
+"2024-12-31": "1265285344",
+"2025-01-31": "1267185833",
+"2025-02-28": "1277835390",
+"2025-03-31": "1283349047",
+"2025-04-30": "1286498810",
+"2025-05-31": "1292523673",
+"2025-06-30": "1295035732",
+"2025-07-31": "1302049498",
+"2025-08-31": "1308482549",
+"2025-09-30": "1314254751",
+"2025-10-31": "1319706093",
+"2025-11-30": "1324692884",
+"2025-12-31": "1329075976",
+"2026-01-31": "1335000805",
+"2026-02-28": "1340186477",
+"2026-03-31": "1345606266",
+"2026-04-30": "1349933445",
+"2026-05-31": "1355685534",
+"2026-06-30": "1361794875",
+"2026-07-31": "1365256480",
+"2026-08-31": "1370105675"
+},
+"stock_months": 73813,
+"unlabelled": {
+"Communications Services": 1
+},
+"tickers": {
+"A": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2012-03-31",
+"Health Care"
+]
+],
+"AAL": [
+[
+"2015-03-31",
+"Industrials"
+]
+],
+"AAP": [
+[
+"2015-07-31",
+"Consumer Discretionary"
+]
+],
+"AAPL": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"ABBV": [
+[
+"2013-05-31",
+"Health Care"
+]
+],
+"ABNB": [
+[
+"2023-09-30",
+"Consumer Discretionary"
+]
+],
+"ABT": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"ACE": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"ACGL": [
+[
+"2022-11-30",
+"Financials"
+]
+],
+"ACN": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"ADBE": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"ADI": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"ADM": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"ADP": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2023-03-31",
+"Industrials"
+]
+],
+"ADS": [
+[
+"2013-12-31",
+"Information Technology"
+]
+],
+"ADSK": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"AEE": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"AEP": [
+[
+"2012-01-31",
+"Utilities"
+],
+[
+"2014-03-31",
+"Energy"
+],
+[
+"2014-04-30",
+"Utilities"
+]
+],
+"AES": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"AFL": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"AIG": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"AIV": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"AIZ": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"AJG": [
+[
+"2016-05-31",
+"Financials"
+]
+],
+"AKAM": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"ALB": [
+[
+"2016-07-31",
+"Materials"
+]
+],
+"ALGN": [
+[
+"2017-06-30",
+"Health Care"
+]
+],
+"ALK": [
+[
+"2016-05-31",
+"Industrials"
+]
+],
+"ALL": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"ALLE": [
+[
+"2014-04-30",
+"Industrials"
+]
+],
+"AMAT": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"AMCR": [
+[
+"2019-06-30",
+"Materials"
+]
+],
+"AMD": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"AME": [
+[
+"2013-11-30",
+"Industrials"
+]
+],
+"AMG": [
+[
+"2014-06-30",
+"Financials"
+]
+],
+"AMGN": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"AMP": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"AMT": [
+[
+"2012-01-31",
+"Telecommunication Services"
+],
+[
+"2012-04-30",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"AMZN": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"AN": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"ANET": [
+[
+"2018-08-31",
+"Information Technology"
+]
+],
+"ANF": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"AON": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"AOS": [
+[
+"2017-07-31",
+"Industrials"
+]
+],
+"APA": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"APD": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"APH": [
+[
+"2012-01-31",
+"Industrials"
+],
+[
+"2017-01-31",
+"Information Technology"
+]
+],
+"APO": [
+[
+"2024-12-31",
+"Financials"
+]
+],
+"APP": [
+[
+"2025-09-30",
+"Information Technology"
+],
+[
+"2026-08-31",
+"Communication Services"
+]
+],
+"APTV": [
+[
+"2012-12-31",
+"Consumer Discretionary"
+]
+],
+"ARE": [
+[
+"2017-03-31",
+"Real Estate"
+]
+],
+"ARES": [
+[
+"2025-12-31",
+"Financials"
+]
+],
+"ATI": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"ATO": [
+[
+"2019-02-28",
+"Utilities"
+]
+],
+"AVGO": [
+[
+"2014-05-31",
+"Information Technology"
+]
+],
+"AVY": [
+[
+"2012-01-31",
+"Industrials"
+],
+[
+"2013-09-30",
+"Materials"
+]
+],
+"AWK": [
+[
+"2016-03-31",
+"Utilities"
+]
+],
+"AXON": [
+[
+"2023-05-31",
+"Industrials"
+]
+],
+"AXP": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"AYI": [
+[
+"2016-05-31",
+"Industrials"
+]
+],
+"AZO": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"BA": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"BAC": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"BALL": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"BAX": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"BBY": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"BDX": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"BEN": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"BF-B": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"BG": [
+[
+"2023-03-31",
+"Consumer Staples"
+]
+],
+"BHF": [
+[
+"2018-06-30",
+"Financials"
+]
+],
+"BIIB": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"BKNG": [
+[
+"2012-01-31",
+"Industrials"
+],
+[
+"2013-02-28",
+"Consumer Discretionary"
+]
+],
+"BKR": [
+[
+"2017-07-31",
+"Energy"
+]
+],
+"BLK": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"BMY": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"BNY": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"BR": [
+[
+"2018-06-30",
+"Information Technology"
+],
+[
+"2023-03-31",
+"Industrials"
+]
+],
+"BRK-B": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"BRO": [
+[
+"2021-09-30",
+"Financials"
+]
+],
+"BSX": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"BWA": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"BX": [
+[
+"2023-09-30",
+"Financials"
+]
+],
+"BXP": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"C": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"CAG": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"CAH": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"CARR": [
+[
+"2020-05-31",
+"Industrials"
+]
+],
+"CASY": [
+[
+"2026-04-30",
+"Consumer Staples"
+]
+],
+"CAT": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"CB": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"CBOE": [
+[
+"2017-02-28",
+"Financials"
+]
+],
+"CBRE": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"CCI": [
+[
+"2012-04-30",
+"Telecommunication Services"
+],
+[
+"2014-04-30",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"CCL": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"CDNS": [
+[
+"2017-09-30",
+"Information Technology"
+]
+],
+"CDW": [
+[
+"2019-09-30",
+"Information Technology"
+]
+],
+"CE": [
+[
+"2018-12-31",
+"Materials"
+]
+],
+"CEG": [
+[
+"2022-05-31",
+"Utilities"
+]
+],
+"CF": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"CFG": [
+[
+"2016-01-31",
+"Financials"
+]
+],
+"CHD": [
+[
+"2015-12-31",
+"Consumer Staples"
+]
+],
+"CHRW": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"CHTR": [
+[
+"2016-09-30",
+"Consumer Discretionary"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"CI": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"CIEN": [
+[
+"2026-02-28",
+"Information Technology"
+]
+],
+"CINF": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"CL": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"CLF": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"CLX": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"CMCSA": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"CME": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"CMG": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"CMI": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"CMS": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"CNC": [
+[
+"2016-03-31",
+"Health Care"
+]
+],
+"CNP": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"CNX": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"COF": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"COHR": [
+[
+"2026-03-31",
+"Information Technology"
+]
+],
+"COIN": [
+[
+"2025-05-31",
+"Financials"
+]
+],
+"COO": [
+[
+"2016-09-30",
+"Health Care"
+]
+],
+"COP": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"COR": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"COST": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"COTY": [
+[
+"2016-09-30",
+"Consumer Staples"
+]
+],
+"CPAY": [
+[
+"2018-06-30",
+"Information Technology"
+],
+[
+"2023-03-31",
+"Financials"
+]
+],
+"CPB": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"CPRI": [
+[
+"2019-01-31",
+"Consumer Discretionary"
+]
+],
+"CPRT": [
+[
+"2018-07-31",
+"Industrials"
+]
+],
+"CPT": [
+[
+"2022-04-30",
+"Real Estate"
+]
+],
+"CRH": [
+[
+"2026-01-31",
+"Materials"
+]
+],
+"CRL": [
+[
+"2021-05-31",
+"Health Care"
+]
+],
+"CRM": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"CRWD": [
+[
+"2024-06-30",
+"Information Technology"
+]
+],
+"CSCO": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"CSGP": [
+[
+"2022-09-30",
+"Industrials"
+],
+[
+"2023-09-30",
+"Real Estate"
+]
+],
+"CSX": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"CTAS": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"CTL": [
+[
+"2012-01-31",
+"Telecommunication Services"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"CTSH": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"CVNA": [
+[
+"2026-01-31",
+"Consumer Discretionary"
+]
+],
+"CVS": [
+[
+"2012-01-31",
+"Consumer Staples"
+],
+[
+"2018-09-30",
+"Health Care"
+]
+],
+"CVX": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"D": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"DAL": [
+[
+"2013-09-30",
+"Industrials"
+]
+],
+"DASH": [
+[
+"2025-03-31",
+"Consumer Discretionary"
+]
+],
+"DD": [
+[
+"2012-01-31",
+"Materials"
+],
+[
+"2026-08-31",
+"Industrials"
+]
+],
+"DDOG": [
+[
+"2025-07-31",
+"Information Technology"
+]
+],
+"DE": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"DECK": [
+[
+"2024-03-31",
+"Consumer Discretionary"
+]
+],
+"DELL": [
+[
+"2024-09-30",
+"Information Technology"
+]
+],
+"DG": [
+[
+"2012-12-31",
+"Consumer Discretionary"
+],
+[
+"2023-03-31",
+"Consumer Staples"
+]
+],
+"DGX": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"DHI": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"DHR": [
+[
+"2012-01-31",
+"Industrials"
+],
+[
+"2017-03-31",
+"Health Care"
+]
+],
+"DIS": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"DLR": [
+[
+"2016-05-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"DLTR": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2023-03-31",
+"Consumer Staples"
+]
+],
+"DOC": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"DOV": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"DOW": [
+[
+"2019-04-30",
+"Materials"
+]
+],
+"DPZ": [
+[
+"2020-05-31",
+"Consumer Discretionary"
+]
+],
+"DRI": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"DTE": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"DUK": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"DV": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"DVA": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"DVN": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"DXC": [
+[
+"2017-04-30",
+"Information Technology"
+]
+],
+"DXCM": [
+[
+"2020-05-31",
+"Health Care"
+]
+],
+"EBAY": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2018-09-30",
+"Consumer Discretionary"
+]
+],
+"ECHO": [
+[
+"2026-03-31",
+"Communication Services"
+]
+],
+"ECL": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"ED": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"EFX": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2017-01-31",
+"Industrials"
+]
+],
+"EG": [
+[
+"2017-06-30",
+"Financials"
+]
+],
+"EIX": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"EL": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"ELV": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"EME": [
+[
+"2025-09-30",
+"Industrials"
+]
+],
+"EMN": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"EMR": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"EOG": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"EQIX": [
+[
+"2015-03-31",
+"Information Technology"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"EQT": [
+[
+"2012-01-31",
+"Utilities"
+],
+[
+"2013-09-30",
+"Energy"
+]
+],
+"ERIE": [
+[
+"2024-09-30",
+"Financials"
+]
+],
+"ES": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"ESS": [
+[
+"2014-04-30",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"ETN": [
+[
+"2012-11-30",
+"Industrials"
+]
+],
+"ETR": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"EVRG": [
+[
+"2018-08-31",
+"Utilities"
+]
+],
+"EW": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"EXC": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"EXE": [
+[
+"2025-03-31",
+"Energy"
+]
+],
+"EXPD": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"EXPE": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"EXR": [
+[
+"2016-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"F": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"FANG": [
+[
+"2018-12-31",
+"Energy"
+]
+],
+"FAST": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"FBHS": [
+[
+"2016-06-30",
+"Industrials"
+]
+],
+"FCX": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"FDS": [
+[
+"2021-12-31",
+"Financials"
+]
+],
+"FDX": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"FDXF": [
+[
+"2026-08-31",
+"Industrials"
+]
+],
+"FE": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"FERG": [
+[
+"2026-08-31",
+"Industrials"
+]
+],
+"FFIV": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"FHN": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"FICO": [
+[
+"2023-03-31",
+"Information Technology"
+]
+],
+"FIS": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2023-03-31",
+"Financials"
+]
+],
+"FISV": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2023-03-31",
+"Financials"
+]
+],
+"FITB": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"FIX": [
+[
+"2026-01-31",
+"Industrials"
+]
+],
+"FLEX": [
+[
+"2026-06-30",
+"Information Technology"
+]
+],
+"FLR": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"FLS": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"FMC": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"FOSL": [
+[
+"2012-04-30",
+"Consumer Discretionary"
+]
+],
+"FOX": [
+[
+"2019-03-31",
+"Communication Services"
+]
+],
+"FOXA": [
+[
+"2019-03-31",
+"Communication Services"
+]
+],
+"FRT": [
+[
+"2016-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"FSLR": [
+[
+"2012-01-31",
+"Industrials"
+],
+[
+"2014-03-31",
+"Energy"
+],
+[
+"2015-01-31",
+"Information Technology"
+]
+],
+"FTI": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"FTNT": [
+[
+"2018-10-31",
+"Information Technology"
+]
+],
+"FTV": [
+[
+"2016-08-31",
+"Industrials"
+]
+],
+"GD": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"GDDY": [
+[
+"2024-06-30",
+"Information Technology"
+]
+],
+"GE": [
+[
+"2012-01-31",
+"Industrials"
+],
+[
+"2014-03-31",
+"Energy"
+],
+[
+"2014-07-31",
+"Industrials"
+]
+],
+"GEHC": [
+[
+"2023-04-30",
+"Health Care"
+]
+],
+"GEN": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"GEV": [
+[
+"2024-04-30",
+"Industrials"
+]
+],
+"GHC": [
+[
+"2013-12-31",
+"Consumer Discretionary"
+]
+],
+"GILD": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"GIS": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"GL": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"GLW": [
+[
+"2012-01-31",
+"Industrials"
+],
+[
+"2017-01-31",
+"Information Technology"
+]
+],
+"GM": [
+[
+"2013-06-30",
+"Consumer Discretionary"
+]
+],
+"GME": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"GNRC": [
+[
+"2021-03-31",
+"Industrials"
+]
+],
+"GNW": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"GOOG": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"GOOGL": [
+[
+"2014-04-30",
+"Information Technology"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"GPC": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"GPN": [
+[
+"2016-04-30",
+"Information Technology"
+],
+[
+"2023-03-31",
+"Financials"
+]
+],
+"GPS": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"GRMN": [
+[
+"2012-12-31",
+"Consumer Discretionary"
+]
+],
+"GS": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"GT": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"GWW": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"HAL": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"HAS": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"HBAN": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"HCA": [
+[
+"2015-01-31",
+"Health Care"
+]
+],
+"HD": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"HIG": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"HII": [
+[
+"2018-01-31",
+"Industrials"
+]
+],
+"HLT": [
+[
+"2017-06-30",
+"Consumer Discretionary"
+]
+],
+"HOG": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"HON": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"HONA": [
+[
+"2026-08-31",
+"Industrials"
+]
+],
+"HOOD": [
+[
+"2025-09-30",
+"Financials"
+]
+],
+"HP": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"HPE": [
+[
+"2015-12-31",
+"Information Technology"
+]
+],
+"HPQ": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"HRB": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2013-02-28",
+"Financials"
+],
+[
+"2018-09-30",
+"Consumer Discretionary"
+]
+],
+"HRL": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"HSIC": [
+[
+"2015-03-31",
+"Health Care"
+]
+],
+"HST": [
+[
+"2014-02-28",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"HSY": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"HUBB": [
+[
+"2023-10-31",
+"Industrials"
+]
+],
+"HUM": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"HWM": [
+[
+"2016-11-30",
+"Industrials"
+]
+],
+"IBKR": [
+[
+"2025-08-31",
+"Financials"
+]
+],
+"IBM": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"ICE": [
+[
+"2013-11-30",
+"Financials"
+]
+],
+"IDXX": [
+[
+"2017-01-31",
+"Health Care"
+]
+],
+"IEX": [
+[
+"2019-08-31",
+"Industrials"
+]
+],
+"IFF": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"ILMN": [
+[
+"2015-11-30",
+"Health Care"
+]
+],
+"INCY": [
+[
+"2017-02-28",
+"Health Care"
+]
+],
+"INTC": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"INTU": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"INVH": [
+[
+"2022-09-30",
+"Real Estate"
+]
+],
+"IP": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"IPGP": [
+[
+"2018-03-31",
+"Information Technology"
+]
+],
+"IQV": [
+[
+"2017-08-31",
+"Health Care"
+]
+],
+"IR": [
+[
+"2020-03-31",
+"Industrials"
+]
+],
+"IRM": [
+[
+"2012-01-31",
+"Industrials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"ISRG": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"IT": [
+[
+"2017-04-30",
+"Information Technology"
+]
+],
+"ITW": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"IVZ": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"J": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"JBHT": [
+[
+"2015-07-31",
+"Industrials"
+]
+],
+"JBL": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"JCI": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2016-12-31",
+"Industrials"
+]
+],
+"JEF": [
+[
+"2018-05-31",
+"Financials"
+]
+],
+"JKHY": [
+[
+"2018-11-30",
+"Information Technology"
+],
+[
+"2023-03-31",
+"Financials"
+]
+],
+"JNJ": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"JPM": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"KDP": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"KEY": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"KEYS": [
+[
+"2018-11-30",
+"Information Technology"
+]
+],
+"KHC": [
+[
+"2015-07-31",
+"Consumer Staples"
+]
+],
+"KIM": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"KKR": [
+[
+"2024-06-30",
+"Financials"
+]
+],
+"KLAC": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"KMB": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"KMI": [
+[
+"2012-05-31",
+"Energy"
+]
+],
+"KMX": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"KO": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"KORS": [
+[
+"2013-11-30",
+"Consumer Discretionary"
+]
+],
+"KR": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"KSS": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"L": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"LB": [
+[
+"2013-12-31",
+"Consumer Discretionary"
+]
+],
+"LDOS": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2013-02-28",
+"Industrials"
+],
+[
+"2019-08-31",
+"Information Technology"
+],
+[
+"2021-03-31",
+"Industrials"
+]
+],
+"LEN": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"LH": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"LHX": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2018-09-30",
+"Industrials"
+]
+],
+"LII": [
+[
+"2024-12-31",
+"Industrials"
+]
+],
+"LIN": [
+[
+"2018-11-30",
+"Materials"
+]
+],
+"LITE": [
+[
+"2026-03-31",
+"Information Technology"
+]
+],
+"LKQ": [
+[
+"2016-05-31",
+"Consumer Discretionary"
+]
+],
+"LLY": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"LMT": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"LNC": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"LNT": [
+[
+"2016-07-31",
+"Utilities"
+]
+],
+"LOW": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"LRCX": [
+[
+"2012-06-30",
+"Information Technology"
+]
+],
+"LTD": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"LUK": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"LULU": [
+[
+"2023-10-31",
+"Consumer Discretionary"
+]
+],
+"LUV": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"LVS": [
+[
+"2019-10-31",
+"Consumer Discretionary"
+]
+],
+"LW": [
+[
+"2018-12-31",
+"Consumer Staples"
+]
+],
+"LYB": [
+[
+"2012-09-30",
+"Materials"
+]
+],
+"LYV": [
+[
+"2019-12-31",
+null
+],
+[
+"2020-01-31",
+"Communication Services"
+]
+],
+"M": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"MA": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2019-03-31",
+"Financials"
+],
+[
+"2019-04-30",
+"Information Technology"
+],
+[
+"2023-03-31",
+"Financials"
+]
+],
+"MAA": [
+[
+"2016-12-31",
+"Real Estate"
+]
+],
+"MAC": [
+[
+"2013-05-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"MAR": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"MAS": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"MAT": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"MCD": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"MCHP": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"MCK": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"MCO": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"MDLZ": [
+[
+"2012-10-31",
+"Consumer Staples"
+]
+],
+"MDT": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"MET": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"META": [
+[
+"2013-12-31",
+"Information Technology"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"MGM": [
+[
+"2017-07-31",
+"Consumer Discretionary"
+]
+],
+"MHK": [
+[
+"2013-12-31",
+"Consumer Discretionary"
+]
+],
+"MKC": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"MKTX": [
+[
+"2019-07-31",
+"Financials"
+]
+],
+"MLM": [
+[
+"2014-07-31",
+"Materials"
+]
+],
+"MMM": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"MNST": [
+[
+"2012-06-30",
+"Consumer Staples"
+]
+],
+"MO": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"MOS": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"MPC": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"MPWR": [
+[
+"2021-02-28",
+"Information Technology"
+]
+],
+"MRK": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"MRNA": [
+[
+"2021-07-31",
+"Health Care"
+]
+],
+"MRSH": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"MRVL": [
+[
+"2026-06-30",
+"Information Technology"
+]
+],
+"MS": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"MSCI": [
+[
+"2018-04-30",
+"Financials"
+]
+],
+"MSFT": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"MSI": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"MTB": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"MTD": [
+[
+"2016-09-30",
+"Health Care"
+]
+],
+"MU": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"MUR": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"NAVI": [
+[
+"2015-03-31",
+"Financials"
+]
+],
+"NBR": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"NCLH": [
+[
+"2017-10-31",
+"Consumer Discretionary"
+]
+],
+"NDAQ": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"NDSN": [
+[
+"2022-02-28",
+"Industrials"
+]
+],
+"NEE": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"NEM": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"NFLX": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"NI": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"NKE": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"NKTR": [
+[
+"2018-03-31",
+"Health Care"
+]
+],
+"NOC": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"NOV": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"NOW": [
+[
+"2019-11-30",
+"Information Technology"
+]
+],
+"NRG": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"NSC": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"NTAP": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"NTRS": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"NUE": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"NVDA": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"NVR": [
+[
+"2019-09-30",
+"Consumer Discretionary"
+]
+],
+"NWL": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"NWS": [
+[
+"2015-09-30",
+"Consumer Discretionary"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"NWSA": [
+[
+"2013-11-30",
+"Consumer Discretionary"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"NXPI": [
+[
+"2021-03-31",
+"Information Technology"
+]
+],
+"O": [
+[
+"2015-04-30",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"ODFL": [
+[
+"2019-12-31",
+"Industrials"
+]
+],
+"OI": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"OKE": [
+[
+"2012-01-31",
+"Utilities"
+],
+[
+"2014-04-30",
+"Energy"
+]
+],
+"OMC": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"ON": [
+[
+"2022-06-30",
+"Information Technology"
+]
+],
+"ORCL": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"ORLY": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"OTIS": [
+[
+"2020-05-31",
+"Industrials"
+]
+],
+"OXY": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"PANW": [
+[
+"2023-06-30",
+"Information Technology"
+]
+],
+"PAYX": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2023-03-31",
+"Industrials"
+]
+],
+"PBI": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"PCAR": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"PCG": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"PEG": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"PEP": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"PFE": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"PFG": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"PG": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"PGR": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"PH": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"PHM": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"PKG": [
+[
+"2017-07-31",
+"Materials"
+]
+],
+"PLD": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"PLTR": [
+[
+"2024-09-30",
+"Information Technology"
+]
+],
+"PM": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"PNC": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"PNR": [
+[
+"2012-10-31",
+"Industrials"
+]
+],
+"PNW": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"PODD": [
+[
+"2023-03-31",
+"Health Care"
+]
+],
+"PPG": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"PPL": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"PRGO": [
+[
+"2013-11-30",
+"Health Care"
+]
+],
+"PRU": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"PSA": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"PSX": [
+[
+"2012-05-31",
+"Energy"
+]
+],
+"PTC": [
+[
+"2021-04-30",
+"Information Technology"
+]
+],
+"PVH": [
+[
+"2013-02-28",
+"Consumer Discretionary"
+]
+],
+"PWR": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"PYPL": [
+[
+"2015-07-31",
+"Information Technology"
+],
+[
+"2023-03-31",
+"Financials"
+]
+],
+"Q": [
+[
+"2025-11-30",
+"Information Technology"
+]
+],
+"QCOM": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"R": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"RCL": [
+[
+"2014-12-31",
+"Consumer Discretionary"
+]
+],
+"RDDT": [
+[
+"2026-08-31",
+"Communication Services"
+]
+],
+"REG": [
+[
+"2017-03-31",
+"Real Estate"
+]
+],
+"REGN": [
+[
+"2013-05-31",
+"Health Care"
+]
+],
+"RF": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"RHI": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"RIG": [
+[
+"2013-12-31",
+"Energy"
+]
+],
+"RJF": [
+[
+"2017-03-31",
+"Financials"
+]
+],
+"RL": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"RMD": [
+[
+"2017-07-31",
+"Health Care"
+]
+],
+"ROK": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"ROL": [
+[
+"2018-10-31",
+"Industrials"
+]
+],
+"ROP": [
+[
+"2012-01-31",
+"Industrials"
+],
+[
+"2022-08-31",
+"Information Technology"
+]
+],
+"ROST": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"RRC": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"RSG": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"RTX": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"RVTY": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"SBAC": [
+[
+"2017-09-30",
+"Real Estate"
+]
+],
+"SBUX": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"SCHW": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"SHW": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2013-09-30",
+"Materials"
+]
+],
+"SIG": [
+[
+"2015-07-31",
+"Consumer Discretionary"
+]
+],
+"SJM": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"SLB": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"SLG": [
+[
+"2015-03-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"SLM": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"SMCI": [
+[
+"2024-03-31",
+"Information Technology"
+]
+],
+"SNA": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2018-09-30",
+"Industrials"
+]
+],
+"SNDK": [
+[
+"2025-12-31",
+"Information Technology"
+]
+],
+"SNPS": [
+[
+"2017-03-31",
+"Information Technology"
+]
+],
+"SO": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"SOLV": [
+[
+"2024-05-31",
+"Health Care"
+]
+],
+"SPG": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"SPGI": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2013-02-28",
+"Financials"
+]
+],
+"SRE": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"STE": [
+[
+"2019-12-31",
+"Health Care"
+]
+],
+"STLD": [
+[
+"2022-12-31",
+"Materials"
+]
+],
+"STT": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"STX": [
+[
+"2012-07-31",
+"Information Technology"
+]
+],
+"STZ": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"SW": [
+[
+"2024-07-31",
+"Materials"
+]
+],
+"SWK": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2018-09-30",
+"Industrials"
+]
+],
+"SWKS": [
+[
+"2015-03-31",
+"Information Technology"
+]
+],
+"SYF": [
+[
+"2015-11-30",
+"Financials"
+]
+],
+"SYK": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"SYY": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"T": [
+[
+"2012-01-31",
+"Telecommunication Services"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"TAP": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"TDC": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"TDG": [
+[
+"2016-06-30",
+"Industrials"
+]
+],
+"TDY": [
+[
+"2020-07-31",
+"Industrials"
+],
+[
+"2022-08-31",
+"Information Technology"
+]
+],
+"TECH": [
+[
+"2021-08-31",
+"Health Care"
+]
+],
+"TEL": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"TER": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"TFC": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"TFX": [
+[
+"2019-01-31",
+"Health Care"
+]
+],
+"TGT": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2023-03-31",
+"Consumer Staples"
+]
+],
+"THC": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"TJX": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"TKO": [
+[
+"2025-03-31",
+"Communication Services"
+]
+],
+"TMO": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"TMUS": [
+[
+"2019-07-31",
+"Communication Services"
+]
+],
+"TPL": [
+[
+"2024-11-30",
+"Energy"
+]
+],
+"TPR": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"TRGP": [
+[
+"2022-10-31",
+"Energy"
+]
+],
+"TRIP": [
+[
+"2012-11-30",
+"Consumer Discretionary"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"TRMB": [
+[
+"2021-01-31",
+"Information Technology"
+]
+],
+"TROW": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"TRV": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"TSCO": [
+[
+"2014-02-28",
+"Consumer Discretionary"
+]
+],
+"TSLA": [
+[
+"2020-12-31",
+"Consumer Discretionary"
+]
+],
+"TSN": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"TT": [
+[
+"2014-05-31",
+"Industrials"
+]
+],
+"TTWO": [
+[
+"2018-03-31",
+"Information Technology"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"TXN": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"TXT": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"TYC": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"TYL": [
+[
+"2020-07-31",
+"Information Technology"
+]
+],
+"UA-C": [
+[
+"2016-08-31",
+"Consumer Discretionary"
+]
+],
+"UAA": [
+[
+"2016-12-31",
+"Consumer Discretionary"
+]
+],
+"UAL": [
+[
+"2015-09-30",
+"Industrials"
+]
+],
+"UBER": [
+[
+"2023-12-31",
+"Industrials"
+]
+],
+"UDR": [
+[
+"2016-03-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"UHS": [
+[
+"2014-09-30",
+"Health Care"
+]
+],
+"ULTA": [
+[
+"2016-04-30",
+"Consumer Discretionary"
+]
+],
+"UNH": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"UNM": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"UNP": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"UPS": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"URBN": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"URI": [
+[
+"2014-09-30",
+"Industrials"
+]
+],
+"USB": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"V": [
+[
+"2012-01-31",
+"Information Technology"
+],
+[
+"2019-03-31",
+"Financials"
+],
+[
+"2019-04-30",
+"Information Technology"
+],
+[
+"2023-03-31",
+"Financials"
+]
+],
+"VEEV": [
+[
+"2026-05-31",
+"Health Care"
+]
+],
+"VFC": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"VICI": [
+[
+"2022-06-30",
+"Real Estate"
+]
+],
+"VLO": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"VLTO": [
+[
+"2023-10-31",
+"Industrials"
+]
+],
+"VMC": [
+[
+"2012-01-31",
+"Materials"
+]
+],
+"VMRK": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"VNO": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"VRSK": [
+[
+"2015-10-31",
+"Industrials"
+]
+],
+"VRSN": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"VRT": [
+[
+"2026-03-31",
+"Industrials"
+]
+],
+"VRTX": [
+[
+"2013-11-30",
+"Health Care"
+]
+],
+"VST": [
+[
+"2024-05-31",
+"Utilities"
+]
+],
+"VTR": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"VTRS": [
+[
+"2020-11-30",
+"Health Care"
+]
+],
+"VZ": [
+[
+"2012-01-31",
+"Telecommunication Services"
+],
+[
+"2018-09-30",
+"Communication Services"
+]
+],
+"WAB": [
+[
+"2019-02-28",
+"Industrials"
+]
+],
+"WAT": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"WDAY": [
+[
+"2024-12-31",
+"Information Technology"
+]
+],
+"WDC": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"WEC": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"WELL": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-11-30",
+"Real Estate"
+]
+],
+"WFC": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"WHR": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"WM": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"WMB": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"WMT": [
+[
+"2012-01-31",
+"Consumer Staples"
+]
+],
+"WPO": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"WRB": [
+[
+"2019-12-31",
+"Financials"
+]
+],
+"WSM": [
+[
+"2025-03-31",
+"Consumer Discretionary"
+]
+],
+"WST": [
+[
+"2020-05-31",
+"Health Care"
+]
+],
+"WTW": [
+[
+"2016-01-31",
+"Financials"
+]
+],
+"WU": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"WY": [
+[
+"2012-01-31",
+"Financials"
+],
+[
+"2016-10-31",
+"Materials"
+],
+[
+"2016-11-30",
+"Real Estate"
+],
+[
+"2019-03-31",
+"Materials"
+],
+[
+"2019-04-30",
+"Real Estate"
+]
+],
+"WYN": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"WYNN": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+],
+[
+"2018-05-31",
+"Health Care"
+],
+[
+"2018-06-30",
+"Consumer Discretionary"
+]
+],
+"XEL": [
+[
+"2012-01-31",
+"Utilities"
+]
+],
+"XOM": [
+[
+"2012-01-31",
+"Energy"
+]
+],
+"XRAY": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"XRX": [
+[
+"2012-01-31",
+"Information Technology"
+]
+],
+"XYL": [
+[
+"2012-01-31",
+"Industrials"
+]
+],
+"XYZ": [
+[
+"2025-07-31",
+"Financials"
+]
+],
+"YUM": [
+[
+"2012-01-31",
+"Consumer Discretionary"
+]
+],
+"ZBH": [
+[
+"2012-01-31",
+"Health Care"
+]
+],
+"ZBRA": [
+[
+"2019-12-31",
+"Information Technology"
+]
+],
+"ZION": [
+[
+"2012-01-31",
+"Financials"
+]
+],
+"ZTS": [
+[
+"2013-08-31",
+"Health Care"
+]
+]
+}
+}

@@ -131,7 +131,10 @@ DATA_SOURCES = {"v2_daily": "cache/v2_daily.parquet",       # the prices every r
                 "sec_facts_predecessor": "data/sec/pit/facts_predecessor.parquet",
                 # the listed line's share count for the two companies whose counts are tagged per
                 # class, from their filings' own XBRL instances (2026-12-03; backtest_v2._load_facts)
-                "sec_facts_class": "data/sec/pit/facts_class.parquet"}
+                "sec_facts_class": "data/sec/pit/facts_class.parquet",
+                # each stock-month's GICS sector of the time, the peer group it is ranked in
+                # (2026-12-04; backtest_v2.PIT_SECTORS - committed, not a cache)
+                "pit_sectors": "research/experiments/pit_sectors.json"}
 
 # Of those five, the ones an **experiment** reads. Every row still records all five (see
 # ``content_fingerprint``); only these decide whether a row is stale.
@@ -158,7 +161,11 @@ DATA_SOURCES = {"v2_daily": "cache/v2_daily.parquet",       # the prices every r
 # is recorded in ``content_parts`` and reported, never alarmed on. ``v2_index`` and ``splits`` sit
 # on this side too, by the same test - they are read by ``backtest_v2.Inputs.load`` alone - and
 # they are the files to move back here the moment an experiment starts reading one.
-SOURCES_READ_AT_RUN = ("v2_daily",)
+#
+# `pit_sectors` (2026-12-04, 13:00) is read at run time too: every month's peer groups are set from
+# it when the months are loaded (`load_months`), so a change to it changes a ranking without any
+# month file moving.
+SOURCES_READ_AT_RUN = ("v2_daily", "pit_sectors")
 
 # The parts of the fingerprint a staleness verdict reads: the monthly records, how many there are,
 # the live run whose static fields they borrow, and the sources read at run time.
@@ -220,9 +227,13 @@ def config_hash(cfg: dict, tr: dict) -> str:
 
 
 # --------------------------------------------------------------------------- data
-def load_months(metrics_dir: Path | None = None) -> dict[str, tuple[pd.DataFrame, dict]]:
+def load_months(metrics_dir: Path | None = None,
+                pit_sectors: bool = True) -> dict[str, tuple[pd.DataFrame, dict]]:
     """Every cached month's metrics - from ``cache/v2_metrics`` unless a universe test names the
-    directory of another build."""
+    directory of another build - with ``Sector`` set to the month's own GICS sector
+    (``backtest_v2.with_pit_sectors``, 2026-12-04). ``pit_sectors=False`` gives the months as cached,
+    for a measurement of the difference itself, never for an experiment."""
+    table = v2.load_pit_sectors() if pit_sectors else None
     out = {}
     for p in sorted((metrics_dir or v2.METRICS_DIR).glob("*.parquet")):
         try:
@@ -232,7 +243,10 @@ def load_months(metrics_dir: Path | None = None) -> dict[str, tuple[pd.DataFrame
             continue
         df = pd.read_parquet(p)
         state = {"state": df["_month_state"].iloc[0] if "_month_state" in df and len(df) else "UNKNOWN"}
-        out[p.stem] = (df.drop(columns=["_month_state"], errors="ignore"), state)
+        df = df.drop(columns=["_month_state"], errors="ignore")
+        if table is not None:
+            df = v2.with_pit_sectors(df, p.stem, table)
+        out[p.stem] = (df, state)
     return out
 
 

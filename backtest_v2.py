@@ -447,6 +447,54 @@ def score_month(records: list[dict], cfg: dict, market_returns: pd.Series, rf: f
 METRICS_DIR = CACHE / "v2_metrics"
 BUILD_RECORD = METRICS_DIR / "_build.json"
 
+# Each stock-month's GICS sector as that month's constituents list gave it (2026-12-04, 13:00;
+# research/2026-12-04-pit-sector-labels.md, proposal ACCEPTED section 8). The live screener ranks
+# within the GICS sector of the list current when it runs (factor_engine.py, "Always use Wikipedia
+# GICS sector names"); the cached months carry Yahoo's sector from one live run - another taxonomy,
+# and today's. So the months' `Sector` is replaced at *rank* time and the cached metrics stand (a
+# re-rank, not a rebuild). Committed, built from cached revisions only by research/measurements/2026-12-04-pit-sectors-build.py,
+# and hashed into every ledger row as a source read at run time (v2_experiments.DATA_SOURCES).
+PIT_SECTORS = Path("research") / "experiments" / "pit_sectors.json"
+_PIT_CACHE: dict = {}
+
+
+def load_pit_sectors(root: Path | None = None) -> dict[str, list]:
+    """``{ticker: [[first_month, sector or None], ...]}``. A missing file stops the ranking: an
+    experiment run silently on today's Yahoo sectors is the defect this replaced."""
+    p = (root or ROOT) / PIT_SECTORS
+    key = str(p)
+    if key not in _PIT_CACHE:
+        if not p.is_file():
+            raise SystemExit(f"{PIT_SECTORS.as_posix()} is missing - run: python research/measurements/2026-12-04-pit-sectors-build.py")
+        _PIT_CACHE[key] = json.loads(p.read_text(encoding="utf-8"))["tickers"]
+    return _PIT_CACHE[key]
+
+
+def pit_sector(series: list | None, month: str) -> str | None:
+    """The label in force at ``month``: the latest entry dated on or before it."""
+    out = None
+    for first, sector in series or ():
+        if first <= month:
+            out = sector
+        else:
+            break
+    return out
+
+
+def with_pit_sectors(metrics: pd.DataFrame, month: str, table: dict | None = None) -> pd.DataFrame:
+    """A copy of one month's metrics with ``Sector`` replaced by that month's GICS sector. A
+    stock-month with no label keeps the engine's own (counted in ``attrs["pit_sector_kept"]``)."""
+    df = metrics.copy()
+    if "Sector" not in df.columns or "Ticker" not in df.columns or df.empty:
+        df.attrs["pit_sector_kept"] = 0
+        return df                       # nothing to rank, or no peer groups to set (rank_month decides)
+    table = load_pit_sectors() if table is None else table
+    labels = [pit_sector(table.get(str(t)), month) for t in df["Ticker"]]
+    kept = sum(1 for s in labels if s is None)
+    df["Sector"] = [s if s is not None else old for s, old in zip(labels, df["Sector"])]
+    df.attrs["pit_sector_kept"] = kept
+    return df
+
 
 def record_build(months: list[str], base_run: str, path: Path | None = None) -> Path:
     """What the cached months were built from, beside the months themselves (item 8b).
@@ -567,7 +615,7 @@ def build_month(as_of: str, inputs: Inputs, cfg: dict, filings_as_of: pd.Timesta
                          (metrics_dir / f"{as_of}.parquet") if metrics_dir is not None else None)
         except Exception as exc:  # noqa: BLE001 - a cache for experiments must never stop a build
             print(f"{as_of}: metrics not cached ({type(exc).__name__}: {exc})", flush=True)
-    df = rank_month(metrics, cfg, state)
+    df = rank_month(with_pit_sectors(metrics, as_of), cfg, state)   # the month's own GICS peer groups
     cats = [c for c in cfg["factor_weights"] if f"{c}_score" in df]
     out = df[["Ticker", "Composite", "Rank"] + [f"{c}_score" for c in cats]].copy()
     out.insert(0, "month", as_of)
