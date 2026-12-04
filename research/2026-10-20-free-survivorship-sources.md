@@ -384,3 +384,91 @@ coverage is undocumented; at most a cross-check after Tiingo.
 the data may not be displayed or shared with another person or organization), and its full terms of service
 could not be read. A result derived from it is therefore not publishable here until Tiingo confirms in
 writing that aggregate statistics may appear on a public, non-commercial research page.
+
+## 10. Built and run, 2026-12-03 (owner-run): the lead falls from +0.030 to +0.003
+
+**What this section is.** Section 8's steps 1-4, done in that order in one night. Under CLAUDE.md
+rule 5 everything below is a *Backtest observation*: it decides no weight and is not evidence for
+a methodology change before 2027-02-11. By its own design the test could only ever *remove* an
+explanation, and it did not remove it.
+
+**The result, as registered.** On the same 96 months of 2012-2019, Size's lead over the baseline
+(its monthly IC minus the baseline's, on the stocks both rank) is **+0.030 (t 2.11)** on the months
+the engine has always read and **+0.003 (t 0.19)** once the departed members free data can restore
+are put back. The month-by-month change is **-0.027 (t -4.67; 95% interval -0.039 to -0.016)**; the
+lead fell in 69 of the 96 months. By the reading fixed before any extended month existed, that is
+**"consistent with survivorship, NOT confirming: the acquired members are still omitted"** - below
+the +0.014 line, and never a confirmation, because leaving the acquired members out pushes the
+same way the hypothesis does (section 7).
+
+**The prediction was wrong.** The registration predicted the lead would fall "by less than half",
+to between +0.014 and +0.024, with a change between -0.014 and -0.002. The change was about twice
+the largest fall predicted. Nothing was adjusted: the thresholds, the admission rule and the
+statistic are the committed ones, and the report says in words that the prediction missed
+(`research/experiments/RESULTS.md`, "Universe tests").
+
+**The order of events, checkable in `git log`.**
+
+| When (2026-12-03, CST) | Commit | What |
+|---|---|---|
+| 21:25 | `6440b75` | `only-size-extended` registered under a new `universe_tests:` section of `registry.yaml`, and pushed: who is admitted (five clauses), the statistic, the prediction, the one-sided reading. No extended input file existed. |
+| 21:27 | `21d12f5` | Clause 5 added - PCS, SAIC and CMCSK refused by name for the reasons the 2026-10-24 data fix refused them (20 member-months). Still before any input existed. |
+| 21:41 | - | Inputs built by `research/measurements/2026-12-03-extended-inputs.py` (counts in the JSON beside it). No score, return or IC is computed there. |
+| 21:56 | `c22bb02` | The engine code: `backtest_v2.py --extended`, `v2_experiments.py universe`, tests. |
+| 21:56-22:53 | - | 96 extended months built into `cache/v2_metrics_extended` (never the current months' folder). |
+| 23:17 | - | First reading, run on `c22bb02` and committed in `5449aee`. That commit also added the report's "the prediction was wrong" line, which staled every row; the full rerun at 23:43 on `5449aee` gave the same number. |
+
+**Who was admitted.** Of the 15,547 member-months of 2012-2019 whose symbol the current build
+cannot score, **5,675 (36.5%) of 91 symbols** pass all five clauses; 9,300 have no series accepted
+as the same company (mostly acquisitions - section 2), 70 fail the price-history clause, 20 are
+refused by name. 5,653 of the 5,675 have a filed income or assets figure by the month-end and
+became rows. Scored member-months rise from **31,775 to 37,388 of 48,282 (65.8% -> 77.4%)**; the
+stocks compared a month from 327 to 385.
+
+**Validity checks, both recorded in the ledger row itself.**
+
+- *Only rows were added.* Every one of the 32,644 rows the current months carry is in the extended
+  months with identical metrics (0 missing, 0 differing, no column differing); the two builds
+  differ by the 5,653 added rows and nothing else. Both were built on the static fields of the same
+  live run (`ee8d481c489c`).
+- *The current side reproduces the ledger.* The lead measured on the current months inside the
+  test, +0.03043, is the `only-size` row's own 2012-2019 figure.
+
+**A description of the added rows, made after the result and deciding nothing**
+(`research/measurements/2026-12-03-extended-added-rows.py`): their market values run from $1.2bn
+to $40bn, none under $100m and none over $1tn (the share-count rule applies to them unchanged);
+their median is $9.1bn against $23.3bn for the rows already there; **58% sit in the smallest fifth
+of their month and none in the largest fifth.** That is what the hypothesis says the missing members
+look like - small members that then left - and it is why a fall was expected. It does not say the
+fall is survivorship rather than the omission of the acquired members' good months.
+
+**What this build does not do, stated rather than tuned.**
+
+- **Acquired and bankrupt members are still missing** - 51.5% of the departed member-months, 1.2%
+  covered. This is the reason the reading is one-sided.
+- **Sector.** A departed member carries its month's GICS sector from that month's Wikipedia
+  revision, mapped to the engine's labels by a fixed table written into the registration; current
+  members carry today's Yahoo label (the two agree for 480 of 503 names today). Three consequences
+  were found while building and left as they are: departed REITs before September 2016 were GICS
+  Financials and are ranked among Financial Services; a financial with no sub-industry in an early
+  revision takes the bank metric set; a few early revisions carry a sector name in the
+  sub-industry cell.
+- **The last month of a departed series** has no forward return when the series ends inside it, so
+  a delisting month is not in either build.
+- **Peers are re-ranked.** The engine ranks within sector, so adding members moves the percentile
+  of members already scored. The comparison is of two whole builds, as registered; the *metrics* of
+  the common rows are identical, their *scores* are not.
+
+**What it changes.** The public research page's Size paragraph said this rebuild was "queued"; it
+now states the result in the registered words, generated from the ledger row
+(`research_page.universe_sentence`, claim `research.size_sentence`). Size's weight in the screener
+is untouched (5%, settled 2026-10-20 on other grounds) and nothing here bears on it before
+2027-02-11. For the instrument, the practical reading is narrower: **the one 2012-2019 difference
+that came nearest the pass bar does not survive putting a third of the missing members back**, so
+it should not be quoted as a finding in either direction.
+
+**To rerun.** `python research/measurements/2026-12-03-extended-inputs.py --offline`, then
+`python scripts/rebuild_months.py extended --name <name>` (96 months in 48 two-month shards, about
+40 minutes; resumable), then `python scripts/rerun_experiments.py --jobs 4`, which runs the universe
+test last, after every experiment row is level. The Yahoo series are read from
+`data/survivorship/` and never downloaded again (section 3: Yahoo deletes them).

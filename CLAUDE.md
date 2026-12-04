@@ -858,7 +858,19 @@ again.** **XBRL tag coverage was measured and REFUSED as a build** (2026-12-03, 
 6-7): of seven candidate tags only `PaymentsOfOrdinaryDividends` agreed with the live figures (~0.07
 of the 5.36 re-mixed weight-points), so it rides with the next rebuild made for another reason,
 appended *after* the existing tags' family; the EBITDA gap is not a missing tag. **Do not re-propose
-the failed candidates as near misses.** *Next:* survivorship (`plan/research-engine.md` 4(d)). The analyst-estimate metrics (15.85 points with
+the failed candidates as near misses.** **Survivorship's free half is DONE** (2026-12-03, owner-run; note
+`research/2026-10-20-free-survivorship-sources.md` section 10): the registered universe test
+`only-size-extended` put back the 5,675 departed member-months free data covers and Size's 2012-2019
+lead went **+0.030 -> +0.003** (change -0.027, t -4.67) - by the reading fixed beforehand,
+"consistent with survivorship, **not confirming**", and its registered prediction was wrong. **Do not
+quote that lead as a finding either way, do not call the fall a confirmation, and do not re-run the
+test under another admission rule or threshold** (`tests/test_extended_universe.py`; the extended
+months live in `cache/v2_metrics_extended`, built by `python scripts/rebuild_months.py extended`, never
+in the default rebuild; a universe test is registered under `universe_tests:` before its months exist
+and runs last in `scripts/rerun_experiments.py`). **A rebuild of the current months must be followed by
+`rebuild_months.py extended`**, or the test's own "only rows were added" check reports the two builds
+apart. *Next:* `plan/research-engine.md` 4(e), today's
+sector labels against point-in-time GICS. The analyst-estimate metrics (15.85 points with
 `price_target_upside`) stay reportable only as unmeasurable. **Do not buy the
 $199/yr delisted-price feed** - the owner decided 2026-10-15 to use **no paid data**; survivorship
 is narrowed with free sources or stated, never bought.

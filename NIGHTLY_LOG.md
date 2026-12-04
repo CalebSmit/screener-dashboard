@@ -12442,3 +12442,124 @@ the prompt and the morning's Next required; then that entry's Next 3.
    +0.027 (RESULTS.md) against the registered +0.028 baseline figure - quote the current one.
 3. When any rebuild happens: append `PaymentsOfOrdinaryDividends` to `C["dividends"]` after the
    family (note section 7) and check criterion c.
+
+## 2026-12-03 (owner-run, evening) - The instrument: the survivorship test registered, built and run in one night. Size's 2012-2019 lead goes +0.030 -> +0.003 with the departed members back - "consistent with survivorship, not confirming"; the registered prediction was wrong; the research page says so
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-03_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-03_180001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (62 rows, but overlapping windows are not independent; 160 rows across all horizons), newest 1m run date 2026-10-30 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **52 days**; a standing programme, last advanced **8 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 50d. Shipped to readers: 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+**Owner, in chat, 2026-12-03 ~21:15:** asked how the day's runs went (answered: 02:00 refused by the
+test fixed overnight, 06:00 and 13:00 shipped, the 18:00 retry published 499 stocks), then *"keep
+making improvements tonight before the next session"*. `logs/.owner-session` held from 21:20;
+removed at the end. The work chosen is the owner's top open item (2026-12-01, the measuring
+instrument) at the step both of today's sessions named as next: survivorship. Factor Lab: not late
+(8 days, bound 21), so not deferred.
+
+### Did
+
+- **Registered first, and pushed, before any extended input existed** (`6440b75` 21:25, amended
+  `21d12f5` 21:27). A new `universe_tests:` section in `research/experiments/registry.yaml` - a
+  universe test changes *who is in the months* and holds the weighting and the filings fixed, so it
+  is not an experiment, not a control and not in the multiple-testing count. The entry fixes: the
+  five admission clauses, the statistic (Size's lead on the extended months, and the paired
+  month-by-month change), the prediction, and the ONE-SIDED reading from the note's section 7
+  (falsified at +0.020 or more; below +0.014 "consistent, NOT confirming"; between, "neither").
+  The amendment refuses PCS, SAIC and CMCSK by name, for the reasons the 2026-10-24 data fix did.
+- **Inputs** (`research/measurements/2026-12-03-extended-inputs.py`, counts in the JSON beside it;
+  the data files are gitignored): of 15,547 departed member-months in 2012-2019, **5,675 of 91
+  symbols** pass all five clauses. Prices are the Yahoo series cached on 2026-10-20 (never
+  re-downloaded); filings are `companyfacts` for each departed CIK (494,995 facts, none failed);
+  each month's sector is that month's Wikipedia revision's GICS sector through a fixed label table.
+- **Engine code** (`c22bb02`): `backtest_v2.py --extended` builds into its own folder
+  (`cache/v2_metrics_extended`) on the base run the current months were built on, admits only listed
+  member-months, and refuses a symbol that collides with today's universe or the existing prices;
+  `v2_experiments.py universe` computes the registered reading and records, in the ledger row, a
+  measured check that only rows were added; `scripts/rerun_experiments.py` runs it last, once every
+  experiment row is level; `scripts/rebuild_months.py extended` builds it (never in the default
+  rebuild).
+- **Built the 96 extended months** (48 two-month shards, 21:56-22:53) and checked them: 5,653 rows
+  added, all 32,644 current rows present with identical metrics.
+- **Ran it** (twice - see Tried): **lead +0.03043 on the current months (the ledger's own figure),
+  +0.00327 on the extended ones; change -0.02716, t -4.67, 95% interval -0.039 to -0.016; the lead
+  fell in 69 of 96 months.** Registered reading: **"consistent with survivorship, not
+  confirming"**. **The registered prediction (+0.014 to +0.024) was wrong** - the fall was about
+  twice the largest predicted. Nothing was adjusted.
+- **The public research page was saying something no longer true** - its Size paragraph ended "that
+  rebuild is queued". It now states the result in the registered words, generated from the ledger
+  row (`research_page.universe_sentence`; claim `research.size_sentence` extended and two tests
+  named; the two new sentences have verdicts in `RESEARCH_PAGE_SENTENCES`).
+- **Docs:** note section 10 (the whole record, with the commit order), `plan/research-engine.md`
+  4(d), `plan/backtest-v2.md`, `DECISIONS.md` (a table under "3. Backtest v2"), CLAUDE.md priority 3
+  (what binds, and the new Next), `OWNER_FOCUS.md` (a dated paragraph in plain English; the item
+  stays open - the instrument is a standing priority).
+
+### Evidence / research
+
+- **Backtest observation, not evidence (rule 5):** everything above. It moves no weight, and by
+  design it could only ever remove an explanation; it did not remove it.
+- Sources in the registration: Shumway (1997), *J. Finance* 52(1); Shumway & Warther (1999),
+  *J. Finance* 54(6); Linnainmaa & Roberts (2018), *RFS* 31(7); Palepu (1986) and Andrade, Mitchell
+  & Stafford (2001) for why the omitted acquisitions lean the same way.
+- A description made after the result, deciding nothing
+  (`research/measurements/2026-12-03-extended-added-rows.py`): the added rows' market values run
+  $1.2bn-$40bn (none absurd), median $9.1bn against $23.3bn, 58% in the smallest fifth of their month.
+
+### Methodology changed
+
+- None. No screener parameter, weight or metric was touched; no changelog entry is owed. The
+  research engine gained a kind of test; `registry.yaml` and three `RESULT_PATHS` files changed, so
+  all 32 experiment rows were rerun and are level (every experiment figure unchanged).
+
+### Tests
+
+- New: `tests/test_extended_universe.py` (31 tests: admission by list only, collisions refused, the
+  ordinary build unchanged, the reading at its exact thresholds, never worded as a confirmation, the
+  prediction's outcome said in words, the registration older than the code); two in
+  `tests/test_research_page.py`; two verdict lines in `tests/test_claims_register.py`.
+- Full suite and gates: see **Ship gates** below.
+
+### Ship gates
+
+GATES_PLACEHOLDER
+
+### Tried and rejected
+
+- **Ran the ledger rerun twice, on purpose.** After the first reading, the report showed the
+  prediction and the result but never said the prediction had missed, which `universe_verdict`'s
+  docstring promised. Saying it needed an edit to `v2_experiments.py`, which stales every row. Paid
+  for the second 25-minute rerun rather than leave a missed prediction unsaid; the numbers are
+  identical. The two predicted ranges were copied into the registry as numbers for that one line,
+  marked as added after the run, with a test that they repeat the sentence committed beforehand.
+- **A structured field in the registration from the start** would have avoided that. Future universe
+  tests should carry `prediction_range` when registered.
+- **Folding the "three conditions" refusal into `v2_experiments.run`** (plan item 6, "do it in a
+  session already paying for a rerun"): not done - a second unrelated code change in a night whose
+  whole point was one pre-registered reading.
+- **Looking at the page in a browser.** The change to `research.html` is four sentences in an
+  existing paragraph; the page tests (structure, phone reading, links) pass. Not looked at on a
+  screen tonight - say so rather than imply it.
+
+### Set aside
+
+- 13:00 Next 1 (confirm the 18:00 retry published): done - it did (`logs/datarun-2026-12-03_180001.log`).
+- 13:00 Next 2 (survivorship, step 1): done, and steps 2-4 with it.
+- 13:00 Next 3 (append `PaymentsOfOrdinaryDividends` "when any rebuild happens"): **not done, on
+  purpose.** Tonight built *extended* months beside the current ones; the test's validity check is
+  that the current rows are unchanged, and a tag change would have rebuilt them in the same night.
+  It still rides with the next rebuild of the current months.
+- Machine: a foreground job whose output was piped through `tail` under `timeout` was killed
+  silently four times between 22:16 and 22:34 (no error; children gone). The same commands with
+  output redirected to a file, no pipe and no `timeout`, ran every time. Cause not established.
+  Smart App Control was not involved (no "Application Control" line).
+
+### Next
+
+1. **`plan/research-engine.md` 4(e):** measure today's sector labels against the point-in-time GICS
+   sector on the historical months. The 96 Wikipedia revisions are cached by tonight's inputs
+   builder (`data/survivorship/wiki_revisions/`) and the label table is in the registration; current
+   members were not compared tonight. Change nothing until the number is in a note.
+2. **Any rebuild of the current months** (for example to add the dividends tag) must be followed by
+   `python scripts/rebuild_months.py extended`, or `only-size-extended`'s only-rows check will report
+   the two builds apart. `scripts/rerun_experiments.py --status` names it when it is stale.
+3. A second reader for tonight's build (the admission clauses against the inputs on disk, and the
+   sector table) - the same standard the Visa/Berkshire build was held to.
+
