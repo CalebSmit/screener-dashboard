@@ -135,6 +135,133 @@ controls:
       uniform look-ahead would do; and the universe's own limits (survivorship, no analyst inputs)
       apply to both arms equally and so cancel in the difference.
 
+# ---- universe tests: one registered experiment measured on a DIFFERENT set of member-months
+# (plan/research-engine.md item 4(d); registered 2026-12-03, owner-run, night). An experiment
+# changes the weighting and a control changes the filings; a universe test changes WHO IS IN THE
+# MONTHS and holds everything else fixed. It answers one question about the instrument - how much
+# of a reading is produced by the members the engine cannot see - and nothing about the weighting.
+#
+# This block was committed and pushed BEFORE the inputs it names were assembled, before the code
+# that builds or reads an extended month existed, and before any extended month was built. Nothing
+# in v2_experiments.py reads this section yet; the code that does must implement what is written
+# here and may not add a choice.
+#
+# Like a control, a universe test is NOT an experiment: it has no transform of its own, it is never
+# counted in the multiple-testing denominator N, it never appears among the alternatives, and it
+# can never support a weighting change (CLAUDE.md rule 5 - and on this design it can only remove
+# an explanation, never install one).
+universe_tests:
+  - id: only-size-extended
+    kind: universe_test
+    experiment: only-size          # the registered transform, unchanged; the baseline is the baseline
+    window: [2012-01-31, 2019-12-31]
+    hypothesis: >-
+      Size's lead over the baseline in 2012-2019 is produced by survivorship. Backtest v2 scores only
+      the members still in the index today, so the members of those years that have since left are
+      missing (32.3% of the member-months), and the ones that left because they shrank are exactly
+      the stocks a small-company screen would have ranked high just before they did badly. If that is
+      the explanation, putting them back removes the lead.
+    source: >-
+      Shumway (1997), "The Delisting Bias in CRSP Data", Journal of Finance 52(1), 327-340, and
+      Shumway & Warther (1999), Journal of Finance 54(6): a size effect that disappeared once omitted
+      delisting returns were corrected. Linnainmaa & Roberts (2018), "The History of the
+      Cross-Section of Stock Returns", Review of Financial Studies 31(7), 2606-2649: the pre-sample
+      design this period comes from. What free sources can and cannot put back, measured before this
+      was registered: research/2026-10-20-free-survivorship-sources.md (5,776 of the 15,590 departed
+      member-months, 37.0%; members that left the index and kept trading 85.5% covered, acquired
+      members 1.2%, bankruptcies 0%). The prediction's two thresholds were written on 2026-10-16 in
+      plan/research-engine.md item 4(d), before that measurement.
+    reading_on_file: >-
+      The outcome on the CURRENT months is known and is not what is being tested: only-size's
+      2012-2019 difference from the baseline is +0.030 a month (t 2.11, 96 months; ledger rows of
+      2026-12-03, after the share-count rebuild), +0.028 when item 4(d) was written and +0.027 when
+      the 2026-10-20 note was. No extended month, extended input file or code reading one exists at
+      this commit.
+    extended_universe:
+      built_by: python backtest_v2.py --extended --start 2012-01-31 --end 2019-12-31 --tag _presample_extended
+      metrics: cache/v2_metrics_extended      # its own directory: cache/v2_metrics is never written by it
+      admits: >-
+        A member-month enters the extended build, beyond what the current build scores, only if ALL
+        of these hold, and each is decided from files that exist at this commit:
+        (1) the symbol is one of the 100 whose cached Yahoo series the 2026-10-20 measurement
+        accepted as the same company (route_a_yahoo.per_ticker[symbol].identity.verdict ==
+        "same company" in research/measurements/2026-10-20-survivorship-free-sources.json, as
+        committed);
+        (2) the current build's census (cache/v2_census_presample.json) lists the member under
+        not_scoreable.no_current_record for that month - never no_price, never symbol_reused, and
+        never a member the current build already scores under another symbol;
+        (3) the symbol is not a ticker of today's universe and not a ticker in cache/v2_daily.parquet;
+        (4) the cached series (data/survivorship/yahoo_daily.parquet and yahoo_alt.parquet as
+        downloaded 2026-10-20, never downloaded again for this test) has a close in the seven days
+        to the month-end and at least 240 daily rows in the 13 months to it - the measurement's own
+        history test.
+        Admission is by this list, never by row count. A listed member-month that then has no filed
+        net income or total assets by the month-end is counted no_filings and not scored, exactly as
+        for any member.
+      prices: >-
+        The cached Yahoo daily close (split-adjusted), adjusted close and volume, keyed by the
+        departed symbol, read by the same functions that read every other member's
+        (backtest_v2.history_window, backtest_v2_returns.month_end_prices). Splits are the ones
+        Yahoo recorded for the series' own symbol.
+      filings: >-
+        SEC companyfacts for the registrant's CIK as the 2026-10-20 measurement resolved it
+        (data/survivorship/classified.json), the same concepts and forms as
+        data/sec/pit/facts.parquet, selected by filed date by pit_record as for every member.
+      sector: >-
+        The engine ranks within sector, and backtest v2 groups current members by today's Yahoo
+        sector label. A departed member has no record today, so its sector is the GICS Sector in
+        that month's own Wikipedia revision of the constituents list, renamed to the engine's label
+        by this fixed table: Information Technology -> Technology; Financials -> Financial Services;
+        Health Care -> Healthcare; Consumer Discretionary -> Consumer Cyclical; Consumer Staples ->
+        Consumer Defensive; Materials -> Basic Materials; Telecommunication Services,
+        Telecommunications Services and Communication Services -> Communication Services;
+        Industrials, Energy, Utilities and Real Estate unchanged. Measured on today's universe before
+        registration, the two labels agree under this table for 480 of 503 companies (95.4%). The
+        sub-industry is taken from the same revision where it has one and decides the bank metric
+        set by the engine's own rule (factor_engine._is_bank_like); Yahoo's industry is absent. A
+        member-month whose revision carries no sector for the symbol is not admitted.
+    statistic: >-
+      Computed twice, once on each build, by the engine's own functions and method version 2: for
+      each month of the window rank the month under the baseline configuration and under only-size's
+      transform (v2_experiments.rank_all), cut both rankings to the tickers both carry with a
+      next-month return (per_month with baseline_scores; a month needs 50 common stocks), and take
+      lead(m) = IC of only-size minus IC of the baseline on those stocks. L_current is the mean of
+      lead(m) over the current months and must reproduce the only-size row's 2012-2019
+      ic_vs_baseline; L_extended is the same mean over the extended months. D(m) = lead on the
+      extended build minus lead on the current build, for the months present in both; D-bar, its
+      standard error, t and 95% interval come from the engine's _stats (Student's t on n - 1, with
+      the Newey-West t beside it). L_extended is what the reading below is taken from; D-bar is how
+      much the added members moved the lead and how surely.
+    prediction: >-
+      The lead falls, but by less than half. L_extended lands between +0.014 and +0.024 a month, and
+      D-bar is negative, between -0.014 and -0.002. So survivorship among the members free data can
+      restore is predicted to explain part of Size's 2012-2019 lead and not all of it.
+    reading:
+      falsified_at_or_above: 0.020
+      not_confirming_below: 0.014
+      words: >-
+        ONE-SIDED, and fixed here before any extended month exists. If L_extended is +0.020 or more,
+        the survivorship explanation of the lead is FALSIFIED - more firmly than on a complete
+        universe, because the acquired members still missing lean the same way as the hypothesis (see
+        limits). If L_extended is below +0.014 the result is recorded as "consistent with
+        survivorship, NOT confirming: the acquired members are still omitted", never as a
+        confirmation. Between the two it is recorded as "neither". No other reading counts, and
+        D-bar is reported whatever L_extended is.
+    limits: >-
+      The extended universe adds the members that left the index and kept trading and still omits
+      the acquired ones (51.5% of the departed member-months, 1.2% covered) and the bankrupt ones
+      (0%). Acquired members are disproportionately the smaller members (Palepu 1986, Journal of
+      Accounting and Economics 8(1)) and their announcement month carries the takeover premium
+      (Andrade, Mitchell & Stafford 2001, Journal of Economic Perspectives 15(2)), so leaving them
+      out removes small members' best months and pushes Size's measured lead DOWN - the same
+      direction the hypothesis predicts. That is why a fall cannot confirm and a lead that survives
+      can falsify. Adding members also re-ranks every sector's peers, so composites of members the
+      current build already scores move too; the comparison is of two whole builds, not of the
+      added rows. Departed members' sectors are point-in-time GICS and current members' are today's
+      Yahoo labels (above). Yahoo's terms reserve its data for personal use; the series are cached
+      gitignored and never committed, the footing the live fetch already stands on. Nothing here
+      decides a weight before 2027-02-11.
+
 # ---- evaluations: what a construction rule would have done (registered 2026-10-15, night, before
 # its first run; plan/research-engine.md item 4). Run with `python v2_experiments.py evaluate`.
 evaluations:
