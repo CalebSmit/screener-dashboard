@@ -12754,3 +12754,18 @@ other open proposal. The Factor Lab is not deferred: it last advanced 9 days ago
 ### Next
 1. The admission-clauses half of the survivorship build's second read (morning Next 2).
 2. Friday 2026-12-11 is a lab Friday unless a retrospective is due.
+
+### Ship gates
+- Gate 1: **4,736 passed, 1 skipped** (parallel, 4:08). Fixed on the way: my rerun broke one
+  test's premise. `test_overfitting.py` asserted the committed ledger's three PBO readings differ at
+  two decimals; the new ledger's recent and without-the-winner readings both print 0.69. The property
+  the premise protected (each sentence prints its own era's figure) is now pinned on three distinct
+  readings of the test's own (`test_each_prose_pbo_is_wired_to_its_own_era`, added to the claim and
+  to audit row 141), so no ledger can take it away. Not weakened: the ledger test still checks every
+  sentence.
+- Gate 2: `run_screener.py --dry-run` OK.
+- Gate 3: `index.html` 1,003,169 bytes. The tool guard refused `node --check` (a known limit). No
+  payload file differs from `origin/main`, and the runner re-runs this gate itself.
+- Gate 4: clean after the final commit.
+- Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED, files restored byte
+  for byte.
