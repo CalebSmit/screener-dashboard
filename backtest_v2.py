@@ -102,7 +102,15 @@ class Inputs:
 
     def __init__(self, daily: pd.DataFrame, index: pd.DataFrame, splits: pd.DataFrame,
                  facts: pd.DataFrame, base: dict, ciks: dict | None = None,
-                 month_ciks: dict | None = None, base_run: str = "unrecorded"):
+                 month_ciks: dict | None = None, base_run: str = "unrecorded",
+                 extended: dict | None = None):
+        # The extended universe (2026-12-03): departed member-months on the registered admission
+        # list, with their own prices, splits and filings. ``admitted`` is {symbol: {month: static
+        # fields}} and stays empty for every ordinary build, which then runs exactly as before.
+        self.admitted: dict = {}
+        if extended:
+            daily, splits, facts = _with_extended(daily, splits, facts, base, extended)
+            self.admitted = {t: dict(a["months"]) for t, a in extended["symbols"].items()}
         daily = daily.copy()
         daily["date"] = pd.to_datetime(daily["date"])
         # one ticker form everywhere - the universe's (``BRK-B``, not ``BRK.B``); a cache written
@@ -146,17 +154,40 @@ class Inputs:
         cands = sorted(t for t in self._by_cik.get(cik, []) if t not in members and t not in taken)
         return cands[0] if cands else None
 
+    def extended_base(self, ticker: str, as_of) -> dict | None:
+        """The static record of a departed member **in a month the admission list names**, or
+        ``None``. Admission is by that list and by nothing else - never by whether a price or a
+        filing happens to exist (the INFO lesson: a series can be present, plausible and another
+        company's). The sector is the one that month's own revision of the constituents list gave
+        the symbol, already renamed to the engine's label; Yahoo's industry does not exist for a
+        company with no record today and is left empty."""
+        st = self.admitted.get(ticker, {}).get(pd.Timestamp(as_of).strftime("%Y-%m-%d"))
+        if st is None:
+            return None
+        name = st.get("longName") or ticker
+        return {"Ticker": ticker, "longName": name, "shortName": name, "sector": st["sector"],
+                "industry": "", "_gics_sector": st.get("_gics_sector"), "_gics_sub": st.get("_gics_sub")}
+
     @classmethod
-    def load(cls, root: Path = ROOT) -> "Inputs":
+    def load(cls, root: Path = ROOT, extended: bool = False, base_run: str | None = None) -> "Inputs":
         runs = sorted((root / "runs").glob("*/00_raw_fetch.parquet"), key=lambda p: p.stat().st_mtime)
-        raw = pd.read_parquet(runs[-1])
+        raw_path = runs[-1]
+        if base_run:
+            # a named live run, so two builds that are to be compared borrow the same static
+            # fields: the sector is the peer group, and the newest run changes five mornings a week
+            raw_path = root / "runs" / base_run / "00_raw_fetch.parquet"
+            if not raw_path.is_file():
+                raise SystemExit(f"--base-run {base_run}: {raw_path} does not exist (pruned?) - rebuild "
+                                 "the months it is to be compared with, or name a run that exists")
+        raw = pd.read_parquet(raw_path)
         static = pr.FIELD_CLASSES["static"]
         base = {r["Ticker"]: {k: r.get(k) for k in static} for r in raw.to_dict("records")}
         return cls(pd.read_parquet(root / "cache" / "v2_daily.parquet"),
                    pd.read_parquet(root / "cache" / "v2_index.parquet"),
                    pd.read_parquet(root / "cache" / "splits.parquet"),
                    _load_facts(root), base,
-                   _load_ciks(root), _load_month_ciks(root), base_run=runs[-1].parent.name)
+                   _load_ciks(root), _load_month_ciks(root), base_run=raw_path.parent.name,
+                   extended=load_extended(root) if extended else None)
 
 
 PREDECESSOR_FACTS = Path("data") / "sec" / "pit" / "facts_predecessor.parquet"
@@ -198,6 +229,64 @@ def _load_facts(root: Path) -> pd.DataFrame:
         if not cls.empty:
             parts.append(cls[list(facts.columns)])
     return facts if len(parts) == 1 else pd.concat(parts, ignore_index=True)
+
+
+# --------------------------------------------------------------------------- the extended universe
+# research/experiments/registry.yaml, ``universe_tests: only-size-extended`` (registered 2026-12-03,
+# before any of this existed). The members of 2012-2019 that have since left the index are missing
+# from every ordinary build; for the ones whose cached price series was identity-checked, the
+# registered rule admits named member-months, and ``research/measurements/2026-12-03-extended-
+# inputs.py`` writes the four files below to that rule. Nothing here decides who is admitted: the
+# list is read, checked for collisions, and joined.
+EXTENDED_DAILY = Path("cache") / "v2_daily_extended.parquet"
+EXTENDED_SPLITS = Path("cache") / "splits_extended.parquet"
+EXTENDED_FACTS = Path("data") / "sec" / "pit" / "facts_extended.parquet"
+EXTENDED_STATIC = Path("data") / "survivorship" / "static_extended.json"
+EXTENDED_INPUTS = {"daily": EXTENDED_DAILY, "splits": EXTENDED_SPLITS, "facts": EXTENDED_FACTS,
+                   "static": EXTENDED_STATIC}
+EXTENDED_BUILT_BY = "python research/measurements/2026-12-03-extended-inputs.py"
+EXTENDED_TAG = "_presample_extended"
+EXTENDED_METRICS_DIR = CACHE / "v2_metrics_extended"    # never cache/v2_metrics: every ledger row reads that
+
+
+def load_extended(root: Path = ROOT) -> dict:
+    """The extended inputs as the builder wrote them: ``{"symbols", "daily", "splits", "facts"}``.
+    All four files or none - a build that found three would score departed members on part of
+    their data and say nothing."""
+    missing = [str(p).replace("\\", "/") for p in EXTENDED_INPUTS.values() if not (root / p).is_file()]
+    if missing:
+        raise SystemExit(f"the extended inputs are not built ({', '.join(missing)}) - run: {EXTENDED_BUILT_BY}")
+    static = json.loads((root / EXTENDED_STATIC).read_text(encoding="utf-8"))
+    return {"symbols": static["symbols"],
+            "daily": pd.read_parquet(root / EXTENDED_DAILY),
+            "splits": pd.read_parquet(root / EXTENDED_SPLITS),
+            "facts": pd.read_parquet(root / EXTENDED_FACTS)}
+
+
+def _with_extended(daily: pd.DataFrame, splits: pd.DataFrame, facts: pd.DataFrame, base: dict,
+                   ext: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """The three frames with the admitted symbols' rows joined - or a refusal.
+
+    Refused, never repaired: an admitted symbol that is a ticker of today's universe or already
+    has a price series here (its rows would be read as that other company's, or the other way
+    round - the symbol-reuse case the registered rule excludes), and any row for a symbol the list
+    does not name (a stray series must not become a member by being present)."""
+    symbols = set(ext["symbols"])
+    in_base = sorted(symbols & set(base))
+    if in_base:
+        raise ValueError(f"extended symbols that are tickers of today's universe: {in_base}")
+    have = set(daily["ticker"].map(lambda s: s if str(s).startswith("^") else uh.normalize_ticker(s)))
+    priced = sorted(symbols & have)
+    if priced:
+        raise ValueError(f"extended symbols that already have a price series in v2_daily: {priced}")
+    out = []
+    for name, frame, ours in (("daily", daily, ext["daily"]), ("splits", splits, ext["splits"]),
+                              ("facts", facts, ext["facts"])):
+        stray = sorted(set(ours["ticker"]) - symbols)
+        if stray:
+            raise ValueError(f"extended {name} rows for symbols the admission list does not name: {stray}")
+        out.append(pd.concat([frame, ours[list(frame.columns)]], ignore_index=True))
+    return out[0], out[1], out[2]
 
 
 def _load_month_ciks(root: Path) -> dict:
@@ -269,6 +358,8 @@ def record_at(ticker: str, inputs: Inputs, as_of: pd.Timestamp, filings_as_of: p
     rebuild v1's look-ahead on purpose and measure what it does to the result. Never set it to
     produce a v2 result."""
     base = inputs.base.get(ticker)
+    if base is None:
+        base = inputs.extended_base(ticker, as_of)      # None unless the list admits this member-month
     if base is None:
         return None, "no_current_record"
     g = inputs.daily.get(ticker)
@@ -427,11 +518,13 @@ def save_metrics(as_of: str, metrics: pd.DataFrame, state: dict, path: Path | No
     return p
 
 
-def build_month(as_of: str, inputs: Inputs, cfg: dict, filings_as_of: pd.Timestamp | None = None):
-    """(scores frame, census dict) for one month-end."""
+def build_month(as_of: str, inputs: Inputs, cfg: dict, filings_as_of: pd.Timestamp | None = None,
+                metrics_dir: Path | None = None):
+    """(scores frame, census dict) for one month-end. ``metrics_dir`` is where the month's metrics
+    are cached - ``cache/v2_metrics`` unless a build of another universe names its own."""
     t = pd.Timestamp(as_of)
     snap = uh.members_on(as_of, allow_network=False)
-    records, missing, renamed = [], {}, {}
+    records, missing, renamed, extended = [], {}, {}, []
     members = set(snap.tickers)
     then = inputs.month_ciks.get(as_of, {})
     then_symbol = {c: s for s, c in then.items()}
@@ -464,11 +557,14 @@ def build_month(as_of: str, inputs: Inputs, cfg: dict, filings_as_of: pd.Timesta
             missing.setdefault(why, []).append(tk)
         else:
             records.append(rec)
+            if sym not in inputs.base:
+                extended.append(tk)        # built from the admission list, not from today's record
     mr, rf, state = market_inputs(inputs, t, cfg.get("momentum_regime"))
     metrics = metrics_month(records, cfg, mr, rf, market_closes_to(inputs, t))
     if filings_as_of is None:
         try:
-            save_metrics(as_of, metrics, state)
+            save_metrics(as_of, metrics, state,
+                         (metrics_dir / f"{as_of}.parquet") if metrics_dir is not None else None)
         except Exception as exc:  # noqa: BLE001 - a cache for experiments must never stop a build
             print(f"{as_of}: metrics not cached ({type(exc).__name__}: {exc})", flush=True)
     df = rank_month(metrics, cfg, state)
@@ -481,6 +577,11 @@ def build_month(as_of: str, inputs: Inputs, cfg: dict, filings_as_of: pd.Timesta
               "not_scoreable": {k: sorted(v) for k, v in missing.items()},
               "renamed": dict(sorted(renamed.items())),
               "regime": state.get("state"), "risk_free": round(rf, 4)}
+    if inputs.admitted:
+        # an extended build says which members it built from the list, and how many the list named
+        # for the month - the difference is in ``not_scoreable`` under its ordinary reason
+        census["extended"] = sorted(extended)
+        census["extended_listed"] = sum(1 for months in inputs.admitted.values() if as_of in months)
     return out, census
 
 
@@ -496,10 +597,38 @@ def main():
     ap.add_argument("--tag", default="", help="a separate output for another period, e.g. _presample "
                     "(2012-2019, registered 2026-10-15): v2_scores<tag>.parquet / v2_census<tag>.json, so "
                     "it never replaces the 2020-2026 result. Monthly metrics share cache/v2_metrics/")
+    ap.add_argument("--extended", action="store_true",
+                    help="the registered extended universe (registry.yaml, universe_tests): also build the "
+                         "departed member-months on the admission list. Its own outputs throughout - "
+                         f"v2_scores{EXTENDED_TAG}.parquet, v2_census{EXTENDED_TAG}.json and "
+                         "cache/v2_metrics_extended/ - so no file an ordinary build writes is touched")
+    ap.add_argument("--base-run", default="",
+                    help="the live run whose static fields (sector, industry) the build borrows; default the "
+                         "newest, or with --extended the one the current months were built from")
     args = ap.parse_args()
     global SCORES_PATH, CENSUS_PATH
     tag = ""
     f_as_of = None
+    metrics_dir, build_record_path = None, BUILD_RECORD
+    if args.extended:
+        if args.diagnostic_filings_as_of:
+            raise SystemExit("--extended is a point-in-time build; it does not combine with the look-ahead diagnostic")
+        args.tag = args.tag or EXTENDED_TAG
+        if args.tag in ("", "_presample", "_lookahead"):
+            raise SystemExit(f"--extended needs its own --tag (default {EXTENDED_TAG}), never an ordinary build's")
+        metrics_dir = EXTENDED_METRICS_DIR
+        build_record_path = EXTENDED_METRICS_DIR / BUILD_RECORD.name
+        if not args.base_run and not args.merge:
+            # The test this build exists for compares it with the current months, so the two must
+            # borrow one live run's sectors: otherwise a company whose sector label changed between
+            # the two runs would move in the comparison for a reason that is not the added members.
+            try:
+                args.base_run = json.loads(BUILD_RECORD.read_text(encoding="utf-8")).get("base_run", "")
+            except (OSError, ValueError):
+                args.base_run = ""
+            if not args.base_run or "+" in args.base_run or args.base_run == "unrecorded":
+                raise SystemExit("--extended: the current months do not record one live run "
+                                 f"({args.base_run or 'none'}) - pass --base-run, or rebuild them first")
     if args.diagnostic_filings_as_of:
         f_as_of = pd.Timestamp(args.diagnostic_filings_as_of)
         tag = "_lookahead"
@@ -518,11 +647,13 @@ def main():
         CENSUS_PATH.write_text(json.dumps(allc, indent=1), encoding="utf-8")
         for p in parts + cens:
             p.unlink()
-        merge_build_records(args.merge)
+        merge_build_records(args.merge, build_record_path)
         print(f"merged {len(allc)} months -> {SCORES_PATH.name}, {CENSUS_PATH.name}")
         return
     cfg = v2_config(yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8")))
-    inputs = Inputs.load()
+    # an ordinary build makes exactly the call it always made
+    inputs = (Inputs.load(extended=args.extended, base_run=args.base_run or None)
+              if args.extended or args.base_run else Inputs.load())
     months = uh.month_ends(args.start, args.end)
     scores_path, census_path = SCORES_PATH, CENSUS_PATH
     if args.shard:
@@ -533,7 +664,7 @@ def main():
     frames, census, built = [], [], []
     for m in months:
         try:
-            out, c = build_month(m, inputs, cfg, f_as_of)
+            out, c = build_month(m, inputs, cfg, f_as_of, metrics_dir)
             if f_as_of is None:
                 built.append(m)          # the diagnostic build caches no metrics, so it records none
         except uh.UniverseHistoryError as e:
@@ -545,14 +676,17 @@ def main():
         census.append(c)
         miss = {k: len(v) for k, v in c["not_scoreable"].items()}
         print(f"{m}: {c['members']} members, {c['scored']} scored, not scoreable {miss}, "
-              f"regime {c['regime']}", flush=True)
+              f"regime {c['regime']}"
+              + (f", {len(c['extended'])} of {c['extended_listed']} listed departed members built"
+                 if "extended" in c else ""), flush=True)
     (pd.concat(frames) if frames else pd.DataFrame(columns=["month", "Ticker", "Composite", "Rank"])
      ).to_parquet(scores_path)
     census_path.write_text(json.dumps(census, indent=1), encoding="utf-8")
     if built:
         k = args.shard.split("/")[0] if args.shard else None
         record_build(built, inputs.base_run,
-                     BUILD_RECORD.with_name(f"{BUILD_RECORD.stem}.shard{k}.json") if k else None)
+                     build_record_path.with_name(f"{build_record_path.stem}.shard{k}.json") if k
+                     else build_record_path)
 
 
 if __name__ == "__main__":

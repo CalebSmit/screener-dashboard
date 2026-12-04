@@ -60,6 +60,11 @@ ERAS = {  # name: (start, end, extra arguments, tag of the part and output files
     "presample": ("2012-01-31", "2019-12-31", ["--tag", "_presample"], "_presample"),
     "main": ("2020-01-31", "2026-09-30", [], ""),
     "lookahead": ("2020-01-31", "2026-09-30", ["--diagnostic-filings-as-of", LOOKAHEAD_AS_OF], "_lookahead"),
+    # the registered extended universe (2026-12-03; registry.yaml universe_tests): 2012-2019 with the
+    # departed member-months on the admission list. Its own scores, census and metrics directory, so
+    # it never touches a file the three eras above write. Never part of the default rebuild.
+    "extended": ("2012-01-31", "2019-12-31", ["--extended", "--tag", "_presample_extended"],
+                 "_presample_extended"),
 }
 
 
