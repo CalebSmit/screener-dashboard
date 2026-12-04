@@ -12664,3 +12664,11 @@ on arrival.
    then `rerun_experiments.py --jobs 4` and `report`. Fold in the "three conditions" refusal in the
    same rerun.
 2. The admission-clauses half of the survivorship build's second read.
+
+### Ship gates
+
+- Gate 1: 4,712 passed, 1 skipped (parallel, 4:12) - identical to the baseline; no new failure.
+- Gate 2: `run_screener.py --dry-run` OK.
+- Gate 3: `index.html` 1,003,169 bytes. `node --check` was refused by this session's tool guard (a known limit); no payload file is in the diff, and the runner re-runs gate 3 itself.
+- Gate 4: clean.
+- Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED, files restored byte for byte. No engine file changed.
