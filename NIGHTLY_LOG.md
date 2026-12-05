@@ -12769,3 +12769,136 @@ other open proposal. The Factor Lab is not deferred: it last advanced 9 days ago
 - Gate 4: clean after the final commit.
 - Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED, files restored byte
   for byte.
+
+---
+
+## 2026-12-04 (owner-run, evening) - "keep making improvements tonight before the next session". The survivorship build's second read (rule applied exactly; 96 of 5,653 added rows flawed, stated on the page, not rerun), the lab's monthly refresh (every replication figure identical; five after-the-paper sentences rewritten), the expected move's first reading recorded
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-04_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-04_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (63 rows, but overlapping windows are not independent; 163 rows across all horizons), newest 1m run date 2026-11-03 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **53 days**; a standing programme, last advanced **0 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 51d. Shipped to readers: 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+Owner-run, started 18:52 CST Friday with `logs/.owner-session` in place; the next scheduled
+session is Saturday 06:00 and there is no data run until Monday. Three pieces, chosen from what
+the day's sessions left: the 13:00 session's Next 1, a commitment that came due today, and the
+lab's first-Friday refresh (today's lab Friday went to the instrument item and 2026-12-11 is
+probably a retrospective).
+
+### Did
+
+**1. The second read of the survivorship build's admission clauses (13:00 Next 1).** Done by a
+fresh agent that had not seen the build - given the registration, the inputs and the caches, told
+what to check and not what to find - and then its three defects were checked again by me from the
+extended months (`research/measurements/2026-12-04-extended-second-read.py`, committed with its
+JSON). Full account: `research/2026-10-20-free-survivorship-sources.md` section 11.
+
+- **Holds:** the admitted list is the five clauses applied mechanically (5,675 member-months, 91
+  symbols, identical in both directions; no month on a clause-4 boundary); the engine added only
+  admitted rows (5,653; the 22 missing are PRGO with no filings, as registered) and changed no
+  current row; every forward return is sound (all 91 series run to 2020-02-28); the rule was
+  committed before the code.
+- **Does not hold - 96 rows, 1.7%, four symbols:** ACE and TYC (56 rows, 2012-01..2014-04)
+  duplicate "CB" and "JCI" rows the *current* months already carry, built from the same
+  registrants; FTI (36 rows from 2017-01) is scored on FMC Technologies' filings after it merged
+  into TechnipFMC; UA-C (4 rows) is priced on class A. Clause 5 refused SAIC and CMCSK for the last
+  two defects by name and did not state them as principles, so FTI and UA-C passed.
+- **Not rerun without them**, deliberately (CLAUDE.md priority 3: no second admission rule after a
+  result). The reading stands as registered. The research page now says so beside the result:
+  "A second reading of the rows put back found 96 of them flawed (56 ..., 36 ..., 4 ...). The test
+  was not run again without them, because the rule that admits a company was fixed before the
+  result." (`research_page.second_read_sentence`; printed only against a ledger row of the same
+  count; claim `research.size_sentence` gains two checks).
+- **A defect in the current months, found by this:** the symbol-reuse check has no CIK before
+  2014-05, so for 2012-01..2014-04 the baseline's own CB and JCI rows are ACE's and Tyco's and the
+  old Chubb and Johnson Controls Inc. are absent - 56 of 32,644 rows, every experiment. Needs a
+  rebuild and a full rerun; queued to ride with the next rebuild (`plan/research-engine.md`).
+
+**2. The Factor Lab's monthly library refresh** (`plan/factor-lab.md` "Cadence"). `factor_lab.fetch()`
+(the French library only; the pinned OSAP release was not re-downloaded) then `--build`.
+
+- 20 of 21 library files changed; each gained September 2026 (Mkt-RF -1.07, SMB -4.60, HML -1.55,
+  RMW -3.22, CMA +1.08). In the sections the lab reads, history is unchanged except the last two
+  months by at most 0.22. One file's equal-weighted section changed throughout because the old
+  download had eight columns under six headers; the lab reads only its value-weighted section.
+- **The comparison report is byte-identical before and after: all 233 replication figures, 155
+  within.** Nothing scored moved.
+- **Five sentences about the years after the papers were out of date**, each caught by a test that
+  pins the sentence to the data, each rewritten at its source with its test, none by stretching a
+  bound:
+  1. Experiment 20's three-factor alpha since 2001: the page said -0.58 (t -2.2) and the takeaway
+     "about half its gap remains, in its years and since". With September 2026 (a +13.3% spread
+     in one month) it is **-0.52 (t -1.9)**. Now: "about two-fifths of its gap remains in its
+     years, and an estimate of the same size since, at the edge of what can be told from zero";
+     the open detail gives both dated figures. The test pins each dated figure to its own window
+     and checks "since" as a band on everything the library holds. The note
+     (`research/2026-11-25-lab-idiosyncratic-volatility.md` section 8) records it and corrects its
+     own table: two rows labelled "to 2026-09" were to 2026-08, because the factor file was a
+     month behind the sort file that day. The stale "downloaded a month after" detail is removed.
+  2. Methodology limitation 11: the size factor since 2014 averages -0.214% a month (was -0.185),
+     past the 0.2 the test has always meant by "close to zero". Now "the value and investment
+     factors have each averaged close to zero, the size factor has averaged below zero".
+  3. Methodology section 4 and the lab scorecard's Momentum row: momentum among big companies
+     outside the panic state since 2000 is 0.353% a month (was 0.334; the bound was 0.25-0.35).
+     "about 0.3%" became "between 0.3% and 0.4%".
+  4. The Size rule's reading (`research/2026-10-20-size-weight.md` section 11, dated addition):
+     **0.157% a month, t 2.22** over 759 months, was 0.166 and 2.36. **Still not refuted** against
+     the rule's fixed 0.136 and 1.5; neither threshold touched.
+  5. The same experiment's takeaway: "by 0.17% over 1963-2026" is now 0.16%.
+- `ASSET_VERSION` 32 with the four `?v=` tags in `lab.html`, so a browser holding last month's
+  `lab_data.js` cannot meet this month's parts. `SCREENER_OVERVIEW.md` regenerated
+  (`scripts/regenerate_overview.py`), `index.html`/`dashboard.html` rebuilt
+  (`scripts/rebuild_page.py`: payload byte-identical).
+- **Looked at the pages.** `lab.html` at 1440 and 375 px - the overview, experiment 20 and the Size
+  experiment: no console errors, no horizontal overflow, the mismatch banner hidden, "155 of 233",
+  the new sentences present. Dashboard home height **6,124 px before and after at 375**, 23,322
+  before and after at 1440 (the two changed sentences are inside the folded methodology).
+
+**3. The expected move's first one-month reading**, due today per the 2026-11-03 changelog entry:
+recorded against that entry (one observation, the 2026-11-04 log against returns to 2026-12-04,
+379 stocks, IC -0.195; one effective observation of the 8 the gate needs; a reading, not a
+result). Its line is deleted from `COMING_UP` in `scripts/write_brief.py`.
+
+### Evidence / research
+- Second read: `research/measurements/2026-12-04-extended-second-read.py/.json`; the note's
+  section 11.
+- Lab: the before/after comparison reports (identical), `research/measurements/2026-11-25-idiosyncratic-volatility-alpha.py`
+  rerun unchanged (three-factor file -0.503, t -1.86; the lab's 2x3 file -0.519, t -1.91).
+- Everything from the research engine is a *Backtest observation* (rule 5); the lab sets no
+  parameter.
+
+### Methodology changed
+None. No weight, metric, threshold or rule. Two methodology-page sentences and three lab sentences
+were corrected to what the data now shows; the changelog gains one observation line under the
+2026-11-03 entry.
+
+### Tests
+- `tests/test_research_page.py` +2 (the second reading is stated from the measurement; it is of the
+  ledger's own row). `tests/test_claims_register.py`: one verdict line.
+- `tests/test_factor_lab.py`, `tests/test_large_company_evidence.py`: the five sentences' checks
+  rewritten with the sentences, each recording what the figure was and why it moved.
+
+### Tried and rejected
+- **Rerunning the survivorship test without the 96 rows.** Refused: a second admission rule chosen
+  after the first one's answer. The size of the effect of those rows is therefore unmeasured, and
+  the note says so.
+- **Stretching the three bounds** (0.2 on "close to zero", 0.35 on "about 0.3%", two decimals on
+  the alpha) so the old sentences still passed. Each bound was what the sentence meant.
+- **Bumping only the data and leaving `ASSET_VERSION`.** The comment says "shape", and no shape
+  changed; bumped anyway, because `lab_data.js` carries each experiment's expected result and the
+  parts carry the series.
+
+### Set aside
+- 13:00 Next 2 (the lab Friday of 2026-12-11) - not due.
+- The current months' mislabelled CB/JCI rows, the bank-rule/Beneish point-in-time GICS and the
+  `PaymentsOfOrdinaryDividends` tag all wait for the next rebuild made for another reason. Three
+  items now ride on it; that is close to being a reason in itself, and a session with two free
+  hours could take it (rebuild `presample main`, `lookahead`, `extended`, then the 33-row rerun).
+- The registration's 5,776 against the 5,675 admitted (101 member-months) was not traced.
+- XRX's doubled spin-off adjustment (one forward return, and the momentum windows across
+  2017-01-03) is stated in the note and not corrected.
+
+### Next
+1. Friday 2026-12-11: the lab, unless a retrospective is due (last one 2026-11-27, so it is due on
+   or after 2026-12-10 - it probably is).
+2. The rebuild above, when a session has the two hours: three fixes ride on it.
+3. 2026-12-15: the two dated re-measurements in CLAUDE.md priority 0.14 (the filings cross-check's
+   range, DexCom's four conditions). 2026-12-28: the ATM volatility's and skew's first reading.
+

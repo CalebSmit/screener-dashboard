@@ -125,6 +125,16 @@ Two things still outrank this file, and neither is negotiable:
   line, and it sat in cash for the remaining six and a half years of the record. The research page now says that plainly instead of
   calling it a smaller loss. This matters only if a stop is ever added to the real bot, which is
   that repo's business.
+  **2026-12-04 (owner-run evening, "keep making improvements tonight"): last night's survivorship
+  test was checked by a fresh reader.** The rule for which companies to put back was applied exactly
+  as written - the reader rebuilt the list independently and got the same 5,675 company-months. But
+  96 of the 5,653 rows that went in (1.7%) are flawed: two companies were already in the test under
+  the ticker they use today (ACE as Chubb, Tyco as Johnson Controls), one is scored on a company
+  that had merged away (FMC Technologies after it became TechnipFMC), and one uses the price of a
+  different share class (Under Armour). The test was **not** rerun without them: the rule was fixed
+  before the result, and dropping rows after seeing the answer is exactly what that is meant to
+  stop. The research page now says all of this beside the result. The reading stands as it was -
+  "consistent with, not proof of".
   **Also decided in the same message, recorded so no session guesses:**
   **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
   fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not
