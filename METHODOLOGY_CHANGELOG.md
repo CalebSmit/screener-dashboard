@@ -5032,6 +5032,15 @@ than 5% for 28 - IT 13.2%, FISV 12.5%, SYY 9.3%, mostly stocks that moved on a r
 30 cached readings from earlier sessions carry no divisor and are withheld until refreshed.
 **Applied by:** owner-run session, 2026-11-03 evening (owner: "Keep finding improvements ... an elite
 level of detail and precision").
+**The first one-month reading, recorded 2026-12-04 (owner-run, evening; `context_eval.daily_ics`):**
+it arrived on the day this entry gave. One observation: the 2026-11-04 log's expected moves against
+each stock's total return to the 2026-12-04 session, 379 stocks, Spearman IC **-0.195** - the stocks
+the options market expected to move most returned less over the month. One daily observation is one
+effective observation, against a gate of 8 (about mid-2027 if logged daily); the logs before
+2026-11-04 are excluded as this entry said, not spliced. **One month is a reading, not a result,
+and it changes nothing:** the signal is context shown beside the score and is not a score candidate
+(settled row "ctx"). The ATM volatility and the put skew have no reading yet under our own
+construction; theirs is due about 2026-12-28.
 **Rollback:** revert the commit; the tag before it is `good/2026-11-03-1354`.
 
 ## 2026-11-03 (night) - Context: the at-the-money volatility and the skew go with the price they were measured from

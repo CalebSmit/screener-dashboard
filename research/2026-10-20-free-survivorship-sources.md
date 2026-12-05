@@ -472,3 +472,81 @@ it should not be quoted as a finding in either direction.
 40 minutes; resumable), then `python scripts/rerun_experiments.py --jobs 4`, which runs the universe
 test last, after every experiment row is level. The Yahoo series are read from
 `data/survivorship/` and never downloaded again (section 3: Yahoo deletes them).
+
+## 11. Second read of the admitted rows, 2026-12-04 (owner-run, evening)
+
+Section 10's build was read the night it was made by the session that made it. The 13:00 session of
+2026-12-04 read the sector labels; it left the admission clauses for a reader that had not seen the
+build. That reader was a fresh agent given the registration, the inputs and the caches, and no
+conclusion to confirm. It re-derived everything from the raw files; the first session then checked
+its three defects independently (`research/measurements/2026-12-04-extended-second-read.py`, which
+anybody can rerun). **Rule 5 applies to all of it: a Backtest observation, deciding nothing.**
+
+**What holds.**
+
+- **The rule was applied exactly as written.** Recomputed independently from the five clauses, the
+  admitted list is the same 5,675 member-months of 91 symbols - nothing admitted that a clause
+  refuses, nothing refused that the clauses admit. The removal tallies match the builder's (clause 1
+  9,300; clause 4 "no close" 32, all BTU; clause 4 "under 240 rows" 38, all new listings; clause 5
+  20). No month sits on a boundary: the last close is 0-3 days old everywhere and no series has 239
+  rows, so the inclusive and exclusive readings of clause 4 give the same set.
+- **The engine added only those rows.** 5,653 of the 5,675 became rows (the other 22 are PRGO
+  2012-01..2013-10, which has no filings, as registered); no row is off the list; the 32,644 current
+  rows are identical in every column but the statement-age diagnostic.
+- **Forward returns are sound.** Every one of the 91 series runs to 2020-02-28, so no return is taken
+  to a last trade and then held at zero; none of the 5,653 lacks a forward return or crosses a gap.
+- **The rule was committed before the code** (`6440b75` 21:25, `21d12f5` 21:27, `c22bb02` 21:56,
+  `5449aee` 23:20), and nothing in the admitted set depends on a return. What git cannot show: about
+  1,400 lines of builder and engine code existed uncommitted when the rule was registered. No sign
+  of an earlier run was found; an overwritten file would leave none.
+
+**What does not hold: 96 of the 5,653 rows (1.7%), four symbols.** The clauses were applied
+faithfully; these are what the clauses let through.
+
+| Defect | Symbols | Rows | What is wrong |
+|---|---|---|---|
+| Already in the month under a later ticker | ACE (as CB), TYC (as JCI) | 56 (28 each, 2012-01..2014-04) | The *current* months already hold a "CB" and a "JCI" row built from ACE's and Tyco's filings and prices - the registrants that later took those names. The membership file carries a CIK only from 2014-05, so before it the symbol-reuse check cannot see that "CB" then meant the old Chubb and "JCI" Johnson Controls Inc. The extended build put ACE and TYC beside them: the same company twice, identical size score to the last decimal. |
+| Scored on a predecessor after a merger | FTI | 36 (2017-01..2019-12) | Built from FMC Technologies' record (CIK 1135152), whose last periodic filing is 2016-10-27. The member from January 2017 is TechnipFMC plc; the membership file's own CIK says so in 33 of the 36 months. 24 of the rows have no market value and the other 12 take it from the predecessor's share count. |
+| Priced on another share class | UA-C | 4 (2016-08..2016-11) | The series is UAA's, class A. Clause 5 refused CMCSK on this ground by name and did not name UA-C. |
+
+Clause 5 refused SAIC for the second defect and CMCSK for the third, by name. FTI and UA-C are the
+same two defects and were admitted, because the registered words name three symbols and not a
+principle. That is a weakness in how the rule was written, not a breach of it.
+
+**One wrong return, stated.** Yahoo records Xerox's 2017-01-03 Conduent spin-off as both a split and
+a dividend, so XRX's forward return for 2016-12 is +38.4% where +20.5% is right, and momentum windows
+spanning that date carry the same error. One row of 5,653.
+
+**The stated limits, sized.** "A few" understated two of them: 178 added rows (3.1%) are four REITs
+labelled Financials through 2016-10 and scored on the bank metric set (AIV, VNO, MAC, SLG), and 130
+are ten Financials with no sub-industry in 2012-01..2013-01 (each bank-like in later months).
+
+**What was done about it, and what was not.**
+
+- **The test was not re-run without the 96 rows, and will not be.** The admission rule was fixed
+  before the result; choosing which rows to drop after seeing it is a second admission rule, which
+  is exactly what the registration exists to prevent. The change was -0.027 at t -4.67 on 5,653
+  rows, and 96 rows are 1.7% of them - but that is an argument about what a rerun would probably
+  show, not a measurement, and it is offered as nothing more.
+- **The reading stands as registered** - "consistent with survivorship, not confirming" - and the
+  instruction in section 10 stands with it: the lead is not to be quoted as a finding either way.
+- **The public page says so.** The Size paragraph on `research.html` now states that a second
+  reading found 96 of the rows flawed, of which kinds, and that the test was not run again without
+  them (`research_page.second_read_sentence`, from the committed measurement; printed only against a
+  ledger row of the same count, so a rebuild that changes the count fails a test until the reading is
+  redone).
+- **One defect is in the current months, not only the extended ones**, and matters beyond this
+  test: for 2012-01..2014-04 the rows labelled CB and JCI are ACE's and Tyco's, and the old Chubb
+  and Johnson Controls Inc. are absent. That is 56 of 32,644 presample rows, in every experiment's
+  baseline and arm alike. The fix belongs in `backtest_v2`'s symbol-reuse check (a CIK for the months
+  before 2014-05) and needs a rebuild and a full ledger rerun; it rides with the next rebuild made
+  for another reason, like the two items already waiting on one (`plan/research-engine.md`).
+- **Not reconciled:** the registration's 5,776 (the October measurement's count) against the 5,675
+  admitted. Both were computed from the same clauses on different days' inputs; nobody has traced
+  the 101.
+
+**For whoever builds the next universe test:** write clause 5's two grounds as principles the
+builder can apply (a member whose registrant changed inside the window ends at the change; a symbol
+priced on another class's series is refused) and require a CIK for every admitted month, before any
+month exists.
+

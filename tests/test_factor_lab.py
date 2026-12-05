@@ -871,17 +871,31 @@ def test_each_takeaway_is_what_the_data_shows(published):
     inside = fl.sort_run(iv, "196307", "200012", "vw")
     assert round(inside["groups"][4]["mean"], 2) == 0.76
     assert 0.25 < inside["spread"]["mean"] / -1.06 < 0.4 and abs(inside["spread"]["t"]) < 2
-    # "...about half its gap remains, in its years and since" (open detail: about -0.54, t -3.7;
-    # about -0.58 since 2001, t -2.2; a size loading above 1) - on the published factor series
+    # "...about two-fifths of its gap remains in its years, and an estimate of the same size since, at
+    # the edge of what can be told from zero" (open detail: about -0.54, t -3.7; about -0.52 from 2001
+    # to September 2026, t -1.9; a size loading above 1) - on the published factor series.
+    # The two dated figures are pinned to their own windows, so they stay true; the sentence about
+    # "since" is checked on everything the library now holds, as bands. Rewritten 2026-12-04: the
+    # open-ended figure had been pinned to two decimals (-0.58, t -2.2), and the first month the
+    # refresh added (September 2026, a +13.3 spread) moved it to -0.52 and its t below 2 - the
+    # picture the page drew ("it survived") had changed, which is what this test is for.
     fa = published["factors"]
     three = {m: [fa["mktrf"][i], fa["smb"][i], fa["hml"][i]] for i, m in enumerate(fa["months"])}
     paper_years, since = fl.ff3_alpha(iv, three, "196307", "200012"), fl.ff3_alpha(iv, three, "200101", "209912")
+    dated = fl.ff3_alpha(iv, three, "200101", "202609")
+    before = fl.ff3_alpha(iv, three, "200101", "202608")
     assert round(paper_years["alpha"], 2) == -0.54 and round(paper_years["t"], 1) == -3.7
-    assert round(since["alpha"], 2) == -0.58 and round(since["t"], 1) == -2.2
-    assert all(0.35 < r["alpha"] / -1.31 < 0.6 and r["loadings"][1] > 1 for r in (paper_years, since))
+    assert round(dated["alpha"], 2) == -0.52 and round(dated["t"], 1) == -1.9
+    assert round(before["alpha"], 2) == -0.58 and round(before["t"], 1) == -2.2
+    assert all(0.33 < r["alpha"] / -1.31 < 0.47 and r["loadings"][1] > 0.9 for r in (paper_years, since))
+    assert paper_years["loadings"][1] > 1                              # "a size loading above 1"
+    assert 1.5 < abs(since["t"]) < 2.5 and since["alpha"] < 0          # "at the edge of what can be told from zero"
     exp = next(x for x in fl.EXPERIMENTS if x["id"] == "idiosyncratic-volatility")
-    assert any("about -0.54% a month" in d and "t -3.7" in d and "-0.58% since 2001 (t -2.2)" in d
+    assert any("about -0.54% a month" in d and "t -3.7" in d
+               and "-0.52% from 2001 to September 2026 (t -1.9)" in d and "-0.58, t -2.2" in d
                for d in exp["open_details"])
+    assert "about two-fifths of its gap remains" in fl.TAKEAWAYS["idiosyncratic-volatility"]
+    assert "edge of what can be told from zero" in fl.TAKEAWAYS["idiosyncratic-volatility"]
 
     # 15. "of the 119 ... 83% ... to 2020, and 76% inside the mega caps alone - close to the paper's 77%.
     #      Since 2014 only 9 of them clear that bar among mega caps, over a period too short to settle it."
@@ -894,14 +908,16 @@ def test_each_takeaway_is_what_the_data_shows(published):
     assert sum(1 for m in jk["months"] if m >= "201401") < 240
 
     # 4b. "the fourth size group beat the largest by about 0.24% a month in the paper's years, close to
-    #     the paper's 0.25%, and by 0.17% over 1963-2026 - enough to pass the test set in advance. Since
+    #     the paper's 0.25%, and by 0.16% over 1963-2026 - enough to pass the test set in advance. Since
     #     2013 below zero, over a period too short to settle it."
     db = published["double"]
     x = next(e for e in published["experiments"] if e["id"] == "size-given-profitability")
     rows = {r["key"]: r for r in x["result"]["rows"]}
     assert round(rows["fourq"]["here"], 2) == 0.24 and rows["fourq"]["within"] and rows["fourq"]["paper"] == 0.254
     crit = x["result"]["criterion"]
-    assert round(crit["mean"], 2) == 0.17 and crit["first"] == "196307" and crit["refuted"] is False
+    # 0.17 until the refresh of 2026-12-04 added September 2026 (0.166 -> 0.157; the note's section 11)
+    assert round(crit["mean"], 2) == 0.16 and crit["first"] == "196307" and crit["refuted"] is False
+    assert "by 0.16% over 1963-2026" in fl.TAKEAWAYS["size-given-profitability"]
     late = fl.double_run(db, "201301", "209912")
     assert late["fourq"]["mean"] < 0 and len(late["months"]) < 240
 
@@ -1289,8 +1305,14 @@ def test_the_methodology_says_what_the_factors_did_since_2014(published):
     for k in ("smb", "hml", "rmw", "cma"):
         assert 0.2 <= first["stats"][k]["mean"] <= 0.45                 # "between 0.2% and 0.45% a month"
         assert abs(since["stats"][k]["t"]) < 2                          # "none ... distinguishable from zero"
-    for k in ("smb", "hml", "cma"):
+    assert "the value and investment factors have each averaged close to zero" in para
+    assert "the size factor has averaged below zero" in para
+    for k in ("hml", "cma"):
         assert abs(since["stats"][k]["mean"]) < 0.2                     # "each averaged close to zero"
+    # Size was in that list until the refresh of 2026-12-04: September 2026 (SMB -4.60) took its
+    # average since 2014 from -0.185 to -0.214, past the 0.2 this test had always meant by "close to
+    # zero". The bound was kept and the sentence changed.
+    assert since["stats"]["smb"]["mean"] < -0.1                         # "the size factor has averaged below zero"
     assert since["stats"]["rmw"]["mean"] < first["stats"]["rmw"]["mean"]   # "profitability has earned less"
     assert len(since["months"]) < 360                                   # still short of "roughly thirty years"
 

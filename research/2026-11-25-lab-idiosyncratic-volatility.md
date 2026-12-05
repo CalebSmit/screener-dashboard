@@ -168,3 +168,45 @@ experiments", the verdict "3 of 6 ... A result of no effect at all would match 1
 reference figures in Table VI Panel B; recompute the six library figures and the two alphas without
 importing `factor_lab`; confirm in `git log` that `1c9aa54` precedes every figure; and try to
 obtain the published article's Table VI.
+
+## 8. Refresh, 2026-12-04 (owner-run): one more month, and a correction to the table in 5b
+
+The lab's monthly library refresh brought every file to September 2026. Two things follow for this
+note, both recorded here and neither edited into the sections above.
+
+**A correction.** The two "2001-01 - 2026-09" rows of the table in section 5b were labelled with the
+last month of the *sort* file. The factor files they were regressed on ended in August 2026 on
+2026-11-25, and `factor_lab.ff3_alpha` uses only months present in both, so those rows are 308
+months, January 2001 to **August** 2026. The figures themselves were right for that window: rerun
+tonight on the refreshed files and cut at August 2026, the lab's 2x3 file gives -0.583 (t -2.23).
+
+**The reading with September 2026 in it** (`research/measurements/2026-11-25-idiosyncratic-volatility-alpha.py`,
+rerun unchanged; 309 months):
+
+| Period | Factors | 5-1 FF-3 alpha | NW t (6 lags) | Loadings mkt / SMB / HML |
+|---|---|---|---|---|
+| 1963-07 - 2000-12 | three-factor file | -0.562 | -4.07 | +0.32 / +1.27 / -0.30 |
+| 2001-01 - 2026-09 | three-factor file | -0.503 | -1.86 | +0.74 / +1.07 / -0.48 |
+| 1963-07 - 2000-12 | lab's 2x3 file | -0.536 | -3.71 | +0.31 / +1.25 / -0.47 |
+| 2001-01 - 2026-09 | lab's 2x3 file | -0.519 | -1.91 | +0.76 / +0.98 / -0.67 |
+
+The paper's years are unchanged, as they must be. September 2026 was one month in which the most
+volatile fifth gained 8.34% while the two calmest lost about 5% each - a spread of +13.34% against
+factor returns of -1.07 (market), -4.60 (size) and -1.55 (value) - and it alone took the since-2001
+alpha from -0.58 to -0.52 and its t-statistic from -2.2 to -1.9.
+
+**What that changes.** Section 5b's "about the same alpha has persisted since" was written on a
+t-statistic just above 2 and is now on one just below it. The size of the estimate is the same
+(about two-fifths of the paper's -1.31 in both periods); its certainty since 2001 is at the edge of
+the usual bar, on either side of it depending on a single month. The page said "about half its gap
+remains, in its years and since" and the open detail quoted -0.58 (t -2.2); both were rewritten
+tonight to say two-fifths, to give the dated figure, and to say that since 2001 it sits at the edge
+of what can be told from zero. The test that pinned the open-ended figure to two decimals now pins
+each dated figure to its own window and checks the sentence about "since" as a band on everything
+the library holds (`tests/test_factor_lab.py`, experiment 20's block).
+
+**What it does not change.** The scored comparison (3 of 6 within, on raw averages in the paper's
+years) is identical before and after the refresh, as is every other replication figure in the lab
+(233 figures, compared line by line). Nothing here was ever scored, no tolerance existed for it,
+and section 6's conclusion - research only, no weight proposed - stands.
+

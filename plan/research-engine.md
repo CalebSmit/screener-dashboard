@@ -320,6 +320,17 @@ weighting; the baseline's IC is ~0 in both eras; the design can see an IC differ
    the universe test runs last in `scripts/rerun_experiments.py`.
    Yahoo deletes a delisted symbol's history, so this route shrinks every year: the
    accepted series are cached in the main checkout's `data/survivorship/`.
+   **Second read, 2026-12-04 (owner-run evening; note section 11):** a fresh reader re-derived the
+   admitted list from the five clauses - identical, both directions - and the engine side holds.
+   **96 of the 5,653 added rows (1.7%) are flawed**: ACE and TYC duplicate rows the current months
+   already carry as "CB" and "JCI" (56), FTI is scored on FMC Technologies' filings after the 2017
+   merger (36), UA-C is priced on class A (4). The test was **not** re-run without them (that is a
+   second admission rule) and the page says so beside the result
+   (`research_page.second_read_sentence`). **Rides with the next rebuild made for another reason:**
+   the symbol-reuse check has no CIK before 2014-05, so the *current* months' CB and JCI rows for
+   2012-01..2014-04 are ACE's and Tyco's and the old Chubb and Johnson Controls Inc. are absent
+   (56 of 32,644 rows, in every experiment). The next universe test writes clause 5's two grounds
+   as principles and requires a CIK for every admitted month.
 
    **The two non-survivorship data fixes that note found (its section 6) are DONE, 2026-10-24
    (13:00 session)** - `research/2026-10-24-v2-pre-2014-renames.md`, which is the rebuild and the

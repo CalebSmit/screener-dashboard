@@ -661,10 +661,6 @@ def login_alert(data_lines: list[str], code_lines: list[str], data_is_newer: boo
 # tests/test_morning_brief.py fails if that file stops carrying it - so an entry cannot outlive or
 # contradict its source. When one is done, delete it here in the same commit.
 COMING_UP = (
-    ("2026-12-04", "The expected move's first one-month reading: readings before 2026-11-04 recorded "
-                   "no price and are excluded, not spliced. (The ATM volatility and the skew restart "
-                   "under our own construction from the 2026-11-27 log - see 2026-12-28.)",
-     "METHODOLOGY_CHANGELOG.md"),
     ("2026-12-28", "The ATM implied volatility's and the put skew's first one-month reading under our own "
                    "construction (published 2026-11-26): the record counts own_mid readings only, from "
                    "the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run "

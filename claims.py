@@ -1072,10 +1072,15 @@ CLAIMS: tuple[Claim, ...] = (
             "over the months the test has a reading for. Once the registered survivorship test has "
             "a ledger row, the paragraph prints that row's two leads and the one-sided reading fixed "
             "before the rebuild existed - a fall is consistent with survivorship and is never called "
-            "a confirmation - and whether the registered prediction held."
+            "a confirmation - and whether the registered prediction held. Where a second reading of "
+            "the rows put back found some flawed, the paragraph says how many and of which kind, from "
+            "the committed measurement of that same ledger row, and that the test was not run again "
+            "without them."
         ),
         made_true_by="research_page:size_paragraph",
         checked_by=(
+            "tests/test_research_page.py::test_the_second_reading_of_the_rows_put_back_is_stated_beside_the_result",
+            "tests/test_research_page.py::test_the_second_reading_is_of_the_ledgers_own_row",
             "tests/test_research_page.py::test_the_survivorship_test_is_reported_in_its_registered_one_sided_words",
             "tests/test_research_page.py::test_the_committed_page_prints_the_ledgers_own_survivorship_reading",
             "tests/test_research_page.py::test_the_size_sentence_is_the_top_rows_own_reading_and_its_word_turns_at_the_bar",
