@@ -196,10 +196,43 @@ def size_coverage_relation(latest: dict, coverage: dict) -> dict | None:
             "last_year": years[-1], "last_cov": year_cov(years[-1])}
 
 
-def universe_sentence(v: dict | None, added: int | None = None) -> str:
+SECOND_READ = Path(__file__).resolve().parent / "research" / "measurements" / "2026-12-04-extended-second-read.json"
+
+#: The three ways a company-month put back by the survivorship test can be flawed, in the words the
+#: page uses; the keys are the measurement's (research/measurements/2026-12-04-extended-second-read.py).
+SECOND_READ_FLAWS = (
+    ("already_present_under_a_later_symbol", "duplicate a company already in the month under a later ticker"),
+    ("scored_on_a_predecessor_after_a_merger", "are scored on a predecessor's filings after a merger"),
+    ("priced_on_another_share_class", "are priced on another share class"),
+)
+
+
+def second_read(test_id: str, added: int | None, path: Path = SECOND_READ) -> dict | None:
+    """The second reading of the rows the survivorship test put back, if it is of this test and of
+    this many rows. A reading of another build says nothing about this one, so it is not printed."""
+    if not path.is_file():
+        return None
+    r = json.loads(path.read_text(encoding="utf-8"))
+    return r if r.get("experiment") == test_id and r.get("added_rows") == added else None
+
+
+def second_read_sentence(r: dict | None) -> str:
+    """What the second reading found wrong with the rows put back, and that the test was not rerun
+    without them (2026-12-04). Empty when there is no reading or it found nothing."""
+    if not r or not r.get("flawed_rows"):
+        return ""
+    parts = [f'<span class="num">{r[k]["rows"]:,}</span> {words}' for k, words in SECOND_READ_FLAWS
+             if (r.get(k) or {}).get("rows")]
+    return (f' A second reading of the rows put back found <span class="num">{r["flawed_rows"]:,}</span> of them '
+            f'flawed ({", ".join(parts)}). The test was not run again without them, because the rule that '
+            f"admits a company was fixed before the result.")
+
+
+def universe_sentence(v: dict | None, added: int | None = None, reread: dict | None = None) -> str:
     """What the registered survivorship test found, in the one-sided words fixed before it was built
     (2026-12-03). ``v`` is ``v2_experiments.universe_verdict``'s reading of the ledger's row; with no
-    row yet, the sentence says the rebuild is still to come. A fall is never called a confirmation."""
+    row yet, the sentence says the rebuild is still to come. A fall is never called a confirmation.
+    ``reread`` is ``second_read``'s account of the rows put back, stated beside the result."""
     if not v or not v.get("ran"):
         return ("Rebuilding the departed members from free filings and prices would test it; that rebuild is "
                 "queued with its prediction written down in advance.")
@@ -222,7 +255,8 @@ def universe_sentence(v: dict | None, added: int | None = None) -> str:
         lo, hi = pred["predicted"]
         out += (f' The prediction written beforehand, a difference between <span class="num">{num(lo)}</span> and '
                 f'<span class="num">{num(hi)}</span>, ' + ("held." if v.get("prediction_held") else "was wrong."))
-    return out + " Companies that were acquired or went bankrupt cannot be put back from free data."
+    return (out + second_read_sentence(reread)
+            + " Companies that were acquired or went bankrupt cannot be put back from free data.")
 
 
 def size_paragraph(row: dict, rel: dict | None, bar: float, universe: str | None = None) -> str:
@@ -847,8 +881,9 @@ def build(reg: list, latest: dict, summary: dict, detectable, evaluations: list)
 
     size_test = next((u for u in X.load_universe_tests() if u.get("experiment") == "only-size"), None)
     size_row = latest.get(size_test["id"]) if size_test else None
-    size_said = universe_sentence(X.universe_verdict(size_test, size_row, latest),
-                                  (size_row.get("only_rows_were_added") or {}).get("added_rows")) \
+    size_added = (size_row.get("only_rows_were_added") or {}).get("added_rows") if size_row else None
+    size_said = universe_sentence(X.universe_verdict(size_test, size_row, latest), size_added,
+                                  second_read(size_test["id"], size_added)) \
         if size_row else None
     size_html = size_paragraph(rows[0], size_coverage_relation(latest, coverage), bar_p, size_said) \
         if rows and rows[0]["id"] == "only-size" else ""

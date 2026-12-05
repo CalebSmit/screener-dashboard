@@ -1102,11 +1102,56 @@ def test_the_committed_page_prints_the_ledgers_own_survivorship_reading():
     if not row:
         pytest.skip("MISSING DATA: the registered universe test has no ledger row yet")
     e = next(u for u in X.load_universe_tests() if u["id"] == "only-size-extended")
-    said = rp.universe_sentence(X.universe_verdict(e, row, latest), row["only_rows_were_added"]["added_rows"])
+    added = row["only_rows_were_added"]["added_rows"]
+    said = rp.universe_sentence(X.universe_verdict(e, row, latest), added, rp.second_read(e["id"], added))
     page = rp.PAGE.read_text(encoding="utf-8")
     reg = X.load_registry()
     built = rp.build(reg, latest, X.summary_for_page(reg, latest), X.detectable, X.load_evaluations())
     top_is_size = "shows the largest 2012&ndash;2019 difference" in built and "Survivorship could explain it" in built
     if top_is_size:
         assert said in page and "that rebuild is queued" not in page
+
+
+def test_the_second_reading_of_the_rows_put_back_is_stated_beside_the_result():
+    """Claim ``research.size_sentence`` (2026-12-04): a second reader found some of the company-months
+    the survivorship test put back flawed. The page says how many, of which kind, and that the test
+    was not run again without them - from the committed measurement, and only when that measurement
+    is of this test and of this many rows."""
+    r = json.loads(rp.SECOND_READ.read_text(encoding="utf-8"))
+    kinds = [k for k, _ in rp.SECOND_READ_FLAWS]
+    assert r["flawed_rows"] == sum(r[k]["rows"] for k in kinds) > 0
+    for k in kinds:
+        assert r[k]["rows"] == sum(s["rows"] for s in r[k]["symbols"].values())
+    assert r["rerun_without_them"] is False
+    said = rp.second_read_sentence(r)
+    assert f'found <span class="num">{r["flawed_rows"]:,}</span> of them flawed' in said
+    for k, words in rp.SECOND_READ_FLAWS:
+        assert f'<span class="num">{r[k]["rows"]:,}</span> {words}' in said
+    assert "was not run again without them" in said and "fixed before the result" in said
+    # nothing to say: no reading, or a reading that found nothing
+    assert rp.second_read_sentence(None) == "" and rp.second_read_sentence({**r, "flawed_rows": 0}) == ""
+    # a kind with no rows is left out, not printed as zero
+    one = {**r, "priced_on_another_share_class": {"rows": 0, "symbols": {}}}
+    assert "another share class" not in rp.second_read_sentence(one)
+    # a reading of another test, or of another build's row count, is not printed against this one
+    assert rp.second_read(r["experiment"], r["added_rows"]) == r
+    assert rp.second_read("some-other-test", r["added_rows"]) is None
+    assert rp.second_read(r["experiment"], r["added_rows"] + 1) is None
+    v = _verdict(0.00327, -0.02716)
+    with_it = rp.universe_sentence(v, r["added_rows"], r)
+    assert said in with_it and with_it.index(said) < with_it.index("cannot be put back from free data")
+    assert said not in rp.universe_sentence(v, r["added_rows"])
+
+
+def test_the_second_reading_is_of_the_ledgers_own_row():
+    """The measurement counts the rows it looked at; the page prints it only against a ledger row of
+    the same count. If a rebuild changes the count, this fails and the reading is redone."""
+    latest = _latest()
+    row = latest.get("only-size-extended")
+    if not row:
+        pytest.skip("MISSING DATA: the registered universe test has no ledger row yet")
+    r = json.loads(rp.SECOND_READ.read_text(encoding="utf-8"))
+    assert r["experiment"] == "only-size-extended"
+    assert r["added_rows"] == row["only_rows_were_added"]["added_rows"]
+    assert rp.second_read_sentence(r) in rp.PAGE.read_text(encoding="utf-8")
 

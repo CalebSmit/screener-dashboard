@@ -822,6 +822,10 @@ RESEARCH_PAGE_SENTENCES: dict[str, str] = {
         "claim:research.size_sentence",
     "The prediction written beforehand, a difference between {num(lo)} and {num(hi)} ,":
         "claim:research.size_sentence",
+    # The second reading of those rows (2026-12-04): the counts are the committed measurement's, and
+    # it is printed only against a ledger row of the same count (the two tests the claim names).
+    "A second reading of the rows put back found {r['flawed_rows']} of them flawed ({', '.join(parts)}).":
+        "claim:research.size_sentence",
     "The share of each month's members the test could include rose steadily, from "
     "{rel['first_cov'] * 100}% in {rel['first_year']} to {rel['last_cov'] * 100}% in "
     "{rel['last_year']} (its correlation with the calendar is {rel['r_time']} ), and within "
