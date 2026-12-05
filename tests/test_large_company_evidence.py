@@ -79,8 +79,10 @@ def test_momentum_says_what_the_last_quarter_century_shows(overview, split):
 
 
 def test_momentum_outside_the_panic_state_is_as_the_page_says(overview, split):
-    """ "about 0.3% a month since 2000 outside the panic state the rule below watches for" - the
-    state as known before each month, at the rule's own two numbers."""
+    """ "between 0.3% and 0.4% a month since 2000 outside the panic state the rule below watches for" -
+    the state as known before each month, at the rule's own two numbers. It read "about 0.3%" (checked
+    as 0.25 to 0.35) until the lab's refresh of 2026-12-04 added September 2026 and the average went
+    from 0.33 to 0.35; the sentence was changed, not the bound stretched."""
     pub = fl.load_published()
     months, trail, vol = pub["momentum"]["months"], pub["market"]["trail"]["24"], pub["market"]["vol"]["126"]
     at = {m: i for i, m in enumerate(months)}
@@ -93,8 +95,8 @@ def test_momentum_outside_the_panic_state_is_as_the_page_says(overview, split):
             continue
         (inside if trail[j] < 0 and vol[j] > cfg["vol_threshold"] else outside).append(split["momentum"]["big"][i])
     out, ins = fl.mean_t(outside), fl.mean_t(inside)
-    assert "about 0.3% a month since 2000 outside the panic state" in section(overview, "### 4. Momentum", "### 5.")
-    assert 0.25 <= out["mean"] < 0.35 and ins["mean"] < -1 and len(inside) < 60 < len(outside)
+    assert "between 0.3% and 0.4% a month since 2000 outside the panic state" in section(overview, "### 4. Momentum", "### 5.")
+    assert 0.3 <= out["mean"] < 0.4 and ins["mean"] < -1 and len(inside) < 60 < len(outside)
 
 
 def test_the_note_keeps_the_weights_and_says_why():

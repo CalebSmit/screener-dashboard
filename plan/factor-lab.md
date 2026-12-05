@@ -410,6 +410,21 @@ runner's payload gate names `lab_data.js` - the lab's parse check is `tests/test
 
 ## Progress (update each session)
 
+- **2026-12-04 (owner-run evening) - the monthly library refresh, a refresh and not an experiment.**
+  `factor_lab.fetch()` then `--build` (the pinned Open Source Asset Pricing release was not
+  re-downloaded). Twenty of the 21 French files changed, each gaining September 2026 (market -1.07,
+  size -4.60, value -1.55, profitability -3.22, investment +1.08); history in the sections the lab
+  reads is unchanged but for the last two months by at most 0.22. **Every replication figure is
+  identical before and after - 155 of 233 within, the comparison report byte for byte.** Four
+  sentences that describe the years *after* the papers went out of date and were rewritten at
+  their source, each with its test and none by stretching a bound: experiment 20's alpha since 2001
+  is **-0.52 (t -1.9)** where the page said -0.58 (t -2.2) and "it survived" - now "at the edge of
+  what can be told from zero" (note section 8, which also corrects a mislabelled window in its
+  table); the size factor since 2014 averages -0.21% a month, so the methodology's limitation 11 no
+  longer lists it as "close to zero"; momentum among big companies outside the panic state is 0.35%
+  a month since 2000, so "about 0.3%" became "between 0.3% and 0.4%"; and the Size rule's reading
+  is **0.157% a month, t 2.22 - still not refuted** (was 0.166, 2.36; `research/2026-10-20-size-weight.md`
+  section 11). `ASSET_VERSION` 32. No weight is proposed by any of it.
 - **2026-11-25 (13:00 session) - experiment 20: Ang, Hodrick, Xing & Zhang (2006), idiosyncratic
   volatility, on the French library's residual-variance quintiles.** The queue's Next,
   `EarningsSurprise`, was not built: Foster, Olsen & Shevlin (1984) is on JSTOR with no open copy

@@ -649,6 +649,19 @@ as written. The test also adds one reason to keep reading item 2 closely: the on
 for the 5 points is now a quality-conditional spread among large companies, so a cut to Quality
 would remove the condition this result depends on.
 
+**Refreshed 2026-12-04 (owner-run; the lab's monthly library refresh).** The library now runs to
+September 2026, and the page recomputes the rule's reading on every build, so this note carries the
+new one beside the first (`tests/test_factor_lab.py::test_the_note_records_what_its_rule_said`).
+Over July 1963 to September 2026 (759 months): **0.157% a month, t-statistic 2.22.** Row by row,
+weakest profitability to most: 0.190, 0.188, 0.123, 0.142, 0.144. The one month added was a poor
+one for smaller companies (the library's size factor returned -4.60% in September 2026), which is
+the whole of the move from 0.166 and 2.36. The verdict is unchanged: **Not refuted** - 0.157 is
+larger than 0.136 and 2.22 is above 1.5. The 0.136 is the figure written into the rule on
+2026-10-20 and is not recomputed; neither threshold was touched. The margin on the level is now
+0.021 points where it was 0.030, so the caution above - that the strengthening is small and is a
+direction test - applies with a little more force. No proposal is opened and nothing in section 9
+changes.
+
 ## 12. Second reading, 2026-10-23 (13:00 session): experiment 16 confirmed, paper and arithmetic
 
 `OWNER_FOCUS.md` 2026-10-20 item 2 - every new lab experiment needs a reader who did not build it.

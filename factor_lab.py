@@ -508,8 +508,11 @@ MISSING = -99.0                      # the library marks missing data -99.99 or 
 # 30 = experiment 19, Mohanram's growth score on the same library's six MS groups (a new sort part,
 #      sorts_mohanram), the Growth group in the menu, and the scorecard's Growth row;
 # 31 = experiment 20, Ang, Hodrick, Xing & Zhang's idiosyncratic-volatility sort on the French library's
-#      residual-variance portfolios (a new sort part, sorts_idiosyncratic-volatility).
-ASSET_VERSION = 31
+#      residual-variance portfolios (a new sort part, sorts_idiosyncratic-volatility);
+# 32 = the December 2026 library refresh (September 2026 added to every series). No shape changed, but
+#      lab_data.js carries each experiment's expected result and the parts carry the series, so a
+#      browser holding the old one must not meet the new other.
+ASSET_VERSION = 32
 
 # Trading-day windows the page offers for the volatility forecast. 126 is the paper's.
 VOL_WINDOWS = (21, 63, 126, 252)
@@ -3414,12 +3417,11 @@ IDIOSYNCRATIC_VOL = {
         "has not been read here.",
         "Only the raw averages are scored. The paper's stronger figure is the gap after the market, size "
         "and value factors: -1.31% a month (t -7.00). On the library's portfolios the most volatile fifth "
-        "leans heavily towards small companies (a size loading above 1), and once the three factors are "
+        "leans heavily towards small companies (a size loading of about 1 or more), and once the three factors are "
         "allowed for, the gap is about -0.54% a month in the paper's years (Newey-West t -3.7) and about "
-        "-0.58% since 2001 (t -2.2): roughly half the paper's, and below zero in both periods. Not scored, "
-        "because no tolerance was written for it before the run.",
-        "The library's file was downloaded a month after the other sorts on this page (it runs to "
-        "September 2026, they to August).",
+        "-0.52% from 2001 to September 2026 (t -1.9): roughly two-fifths of the paper's in both periods, "
+        "and since 2001 at the edge of what can be told from zero (to August 2026 it was -0.58, t -2.2; "
+        "one month moved it). Not scored, because no tolerance was written for it before the run.",
     ],
     "in_the_screener": (
         "The screener's Risk category scores total volatility, not the stock-specific part, alongside "
@@ -3454,8 +3456,9 @@ TAKEAWAYS = {
                                  "three calmer fifths earned what the paper found, but the most volatile fifth "
                                  "earned about 0.76% a month instead of nothing, so the paper's one-point gap "
                                  "shrinks to a third and cannot be told from zero. Allowing for the market, size "
-                                 "and value, as the paper also does, about half its gap remains, in its years "
-                                 "and since."),
+                                 "and value, as the paper also does, about two-fifths of its gap remains in "
+                                 "its years, and an estimate of the same size since, at the edge of what can "
+                                 "be told from zero."),
     "earnings-yield": ("Returns rose step by step with earnings yield, in the paper's sample and for "
                        "decades after it. Since 2007 the gap has all but closed, and among large "
                        "companies it reversed."),
@@ -3487,7 +3490,7 @@ TAKEAWAYS = {
                            "close to the paper's 77%. Since 2014 only 9 of them clear that bar among mega caps, "
                            "over a period too short to settle it."),
     "size-given-profitability": ("Holding profitability fixed, the fourth size group beat the largest by about 0.24% a "
-                                 "month in the paper's years, close to the paper's 0.25%, and by 0.17% over 1963-2026 - "
+                                 "month in the paper's years, close to the paper's 0.25%, and by 0.16% over 1963-2026 - "
                                  "enough to pass the test the screener's research note set in advance. Since 2013 it "
                                  "has been below zero, over a period too short to settle it."),
     "piotroski": ("On the authors' public portfolios, the highest-scoring tenth of high book-to-market companies "
@@ -3594,7 +3597,7 @@ SCORECARD_OPEN = {
                "category is made of, not what it is worth."),
     "momentum": ("Reviewed 2026-10-12: every published study finds momentum among large companies, "
                  "and none has data past 2014. Outside the panic state the crash rule watches for, it "
-                 "has averaged about 0.3% a month since 2000. The lab and the literature disagree, so "
+                 "has averaged between 0.3% and 0.4% a month since 2000. The lab and the literature disagree, so "
                  "the weight stays, as the least well-supported of the large ones."),
     "risk": ("The category lowers risk for a similar return. It is not evidence of a higher one, and "
              "the methodology now says so."),
