@@ -12902,3 +12902,21 @@ were corrected to what the data now shows; the changelog gains one observation l
 3. 2026-12-15: the two dated re-measurements in CLAUDE.md priority 0.14 (the filings cross-check's
    range, DexCom's four conditions). 2026-12-28: the ATM volatility's and skew's first reading.
 
+### Ship gates
+- Baseline: the 13:00 session's gate 1 on this `main` (`1c2478a`), 4,736 passed, 1 skipped.
+- Gate 1: **4,738 passed, 1 skipped** (parallel, 4:28) on the committed tree. **A flake on the way,
+  recorded so the next session recognises it:** the run before that one failed
+  `tests/test_case_against.py::test_each_line_opens_the_section_that_shows_it` -
+  `('report', 'modal-summary', -963.2, 873)`, the sheet still 963 px below the section the click
+  should have scrolled to after the test's 8 s wait. Not reproduced: 3 of 3 alone, 2 of 2 with 213
+  browser tests on 16 workers, and both full runs either side of it (the tree was identical). The
+  logs hold no earlier failure of this test. Cause not established; the smooth scroll in
+  `scrollSheetTo` not finishing under load is the guess, and it is only a guess. If it recurs,
+  that is the place to look.
+- Gate 2: `run_screener.py --dry-run` OK.
+- Gate 3: `index.html` 1,003,215 bytes; `node --check` passes on `dashboard_data.js`,
+  `dashboard_context.js` and `dashboard_detail.js`; none of the three differs from `origin/main`.
+- Gate 4: clean after the final commit.
+- Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests, the
+  claims gate, published files restored byte for byte).
+
