@@ -610,3 +610,51 @@ experiments:
       counterweight (research/2026-10-12-growth-category.md section 10). This is deliberately
       NOT drop-growth, which removes the counterweight itself and was already run (-0.003,
       t -0.49).
+
+  # ---- batch 4, registered 2026-12-07 (06:00 session), from that day's Monday note
+  # research/2026-12-07-what-is-quality-for.md (plan/factor-lab.md question 5). Registered and
+  # committed BEFORE its first run. Nothing in that note computes an IC, a forward return or a
+  # backtest number - its two measurements describe today's scores and the cached months' metric
+  # coverage and overlap only - so no outcome is known at registration. Checked first that the
+  # transform is not void: net_debt_to_ebitda has a value for 73% of v2 stock-months (57-82% by
+  # month; research/measurements/2026-12-07-v2-leverage-coverage.json).
+  - id: drop-leverage
+    hypothesis: >-
+      Removing net debt to EBITDA from Quality does not make the ranking worse. The literature
+      read for the note finds leverage the least robust quality component as a return predictor -
+      nonrobust in Hsu, Kalesnik & Kose's tests, wrong-signed in Dimensional's and in Campbell,
+      Hilscher & Szilagyi's full regression, insignificant among global large caps in Kyosev et
+      al. - while index practice (MSCI, FTSE, S&P) includes it. In this screener the metric is
+      half a profitability measure (within-sector rank correlation +0.45 with roic and +0.39 with
+      gross_profit_assets on the 2026-12-07 payload; -0.49 and -0.37 on the raw ratio over all 176
+      cached months), so whatever it adds beyond profitability is what this tests.
+    source: >-
+      Hsu, Kalesnik & Kose (2019), What Is Quality?, Financial Analysts Journal 75(2), 44-61,
+      doi:10.1080/0015198X.2019.1567194 - capital structure significant in 11% of US tests, Table 4
+      p. 52, "Nonrobust" Table 5 p. 54. Ahn & Saito (2023), Assessing Alternative Quality Metrics,
+      Dimensional Fund Advisors, p. 3 - the high-leverage 30% beat the low by 10bp a month,
+      1974-2022. Campbell, Hilscher & Szilagyi (2008), Journal of Finance 63(6), 2899-2939 -
+      leverage enters their return regression with a positive sign (NBER w12362 p. 23). Against:
+      George & Hwang (2010), JFE 96(1), 56-79 - low book leverage earned more, 1966-2003, no
+      large-company result. research/2026-12-07-what-is-quality-for.md sections 6-7.
+    prediction: >-
+      Not distinguishable from the baseline in either period, and the difference small in both
+      directions (|difference| below 0.005), because the metric's profitability half stays in the
+      category through roic and gross_profit_assets and its debt half carries little return
+      information in the sources. A distinguishable NEGATIVE difference (the ranking worse without
+      it) would contradict the note's reading of the literature for this universe and is the
+      outcome that refutes it; a distinguishable positive one would be a reason for a Monday, never
+      for a weight change (CLAUDE.md rule 5).
+    transform:
+      kind: config
+      set:
+        metric_weights.quality.net_debt_to_ebitda: 0
+    construction_note: >-
+      Differences from the cited studies, stated rather than assumed. (1) Every study tests book
+      leverage (debt over assets or equity) or market leverage; this metric is net debt over EBITDA,
+      which no study read tests, and whose EBITDA denominator is what makes it overlap
+      profitability. (2) The studies rank across the market; the engine ranks within each month's
+      GICS sector (backtest_v2.PIT_SECTORS). (3) The engine renormalises Quality over the metrics
+      that remain, so the 20 points are shared in proportion among roic, gross_profit_assets,
+      piotroski_f_score, accruals and beneish_m_score rather than moved to any one of them; the
+      category keeps its weight. The live engine's piotroski_conditional rule applies as configured.
