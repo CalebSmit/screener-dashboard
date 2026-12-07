@@ -13020,3 +13020,16 @@ None. No weight, metric, threshold or rule.
 3. A later Monday: the *form* of profitability - `roic` against operating or cash-based operating
    profitability (Ball et al. 2015, 2016), note section 10.
 
+### Ship gates
+- Gate 1: **4,738 passed, 1 skipped** (parallel, 4:14) on the committed tree - identical to the
+  baseline.
+- Gate 2: `run_screener.py --dry-run` - DRY-RUN PASSED.
+- Gate 3: `index.html` 1,003,215 bytes. `node` is refused by this session's tool guard; none of
+  `dashboard_data.js`, `dashboard_context.js`, `dashboard_detail.js` differs from `origin/main`
+  (`git diff --stat` empty), and the runner parses all three itself.
+- Gate 4: clean after the final commit.
+- Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests, the
+  claims gate, published files restored byte for byte). The diff touches no engine file.
+- Also updated (rule 9): `plan/factor-lab.md` question 5 row, CLAUDE.md 0.13's "Question 5"
+  line, and `prompts/nightly.md`'s "3 and 5 are open Mondays" (both are now answered).
+
