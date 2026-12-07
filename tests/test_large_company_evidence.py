@@ -99,6 +99,39 @@ def test_momentum_outside_the_panic_state_is_as_the_page_says(overview, split):
     assert 0.3 <= out["mean"] < 0.4 and ins["mean"] < -1 and len(inside) < 60 < len(outside)
 
 
+QUALITY_NOTE = ROOT / "research" / "2026-12-07-what-is-quality-for.md"
+
+
+def test_quality_says_what_it_is_for_among_large_companies(overview, split):
+    """`research/2026-12-07-what-is-quality-for.md` section 9.1, decided by its second reader the same
+    day: the Quality section states the category's evidence at the strength the sources support.
+    The lab's figures are held to the lab's data, like Momentum's above."""
+    sec = section(overview, "### 2. Quality", "### 3.")
+    assert "**What Quality is for, among large companies.**" in sec and QUALITY_NOTE.name in sec
+    # Novy-Marx (2013), largest size quintile, as the note checked against the manuscript (p. 13)
+    assert "0.26% a month" in sec and "t-statistic of 1.88" in sec and "Novy-Marx 2013" in sec
+    note = QUALITY_NOTE.read_text(encoding="utf-8")
+    assert "| Largest size quintile | **0.26 (1.88)** |" in note
+    prof = fl.split_run(split, "196307", "209912")["factors"]["profitability"]
+    assert "about 0.2% a month since 1963" in sec and 0.15 <= prof["big"]["mean"] < 0.25
+    # "Less than half ... is on the side a ranking like this one holds ... about 0.1% a month"
+    assert "beat the market by about 0.1% a month" in sec and 0.05 <= prof["long"]["mean"] < 0.15
+    assert "Less than half" in sec and prof["long"]["mean"] < prof["big"]["mean"] / 2
+    assert "deserve to be cheap" in sec and "value-trap flag" in sec
+
+
+def test_quality_no_longer_overstates_its_sources(overview):
+    """The two sentences the note's section 9.1 found stronger than any source read: ROIC as "the single
+    best measure of business quality", and the F-Score as "highly predictive" for cheap stocks and
+    uninformative for expensive ones "because the market has already priced in quality" - Piotroski
+    (2000) tested cheap stocks only and found the effect weak among the largest third (reprint p. 19)."""
+    for stale in ("single best measure of business quality", "the F-Score is highly predictive",
+                  "the market has already priced in quality"):
+        assert stale not in overview, stale
+    assert "Piotroski (2000) tested it only among cheap stocks" in overview
+    assert "weak among the largest third of companies" in overview
+
+
 def test_the_note_keeps_the_weights_and_says_why():
     note = NOTE.read_text(encoding="utf-8")
     assert "**No weight is proposed to change.**" in note
