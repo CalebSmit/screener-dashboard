@@ -13033,3 +13033,101 @@ None. No weight, metric, threshold or rule.
 - Also updated (rule 9): `plan/factor-lab.md` question 5 row, CLAUDE.md 0.13's "Question 5"
   line, and `prompts/nightly.md`'s "3 and 5 are open Mondays" (both are now answered).
 
+
+## 2026-12-07 (13:00) - QUEUE. The morning's Quality proposal ACCEPTED by its second reader, with three amendments checked against the PDFs and the lab's data, and built: the methodology page no longer calls ROIC "the single best measure" or the F-Score "highly predictive", and says what Quality is for among large companies
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-07_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-07_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **56 days**; a standing programme, last advanced **3 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 54d. Shipped to readers: 10 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before - the runner's baseline, 4,738 passed, 1 skipped (GREEN). My own baseline call
+reported 7 failures, all in modules that read `run_screener.py`, because I had started editing that
+file while the suite ran; the same 7 (`test_methodology_claims_audit` x5, `test_per_band_gates`,
+`test_history_retry`) pass on the edited tree, 102 of 102. After: **4,740 passed, 1 skipped** (two
+new tests).
+**Owner queue / rotation:** no `auto-rescue` stash; no owner marker. The morning's Next 1 was this
+proposal - the one open proposal in `write_brief.open_proposals()`, and deciding it is a second
+reader's first job. The list is empty now.
+
+### Did
+
+**Decided `research/2026-12-07-what-is-quality-for.md` section 9.1: ACCEPTED, built with three
+amendments** (recorded in the note's new section 9.4). Checked against sources, not the note:
+
+- **Piotroski (2000)**, the reprint in `data/lab/papers/`: p. 20's "differentiation is weak among the
+  largest firms ... isolated to firms in the bottom two-thirds of market capitalization" - confirmed.
+  But p. 6 *argues* (does not test) that growth stocks are less suited to statement analysis because
+  their prices rest on long-term forecasts. The note's wording dropped that; the page now says he
+  argued it but did not test it. The old sentence's "the market has already priced in quality" is in
+  neither page.
+- **Asness, Frazzini & Pedersen**, AQR working-paper copy read with `pypdf` (scratch folder outside
+  the repo): the value-trap sentence is on p. 23 - quoted with only the words that the copy and the
+  note's published version share. pp. 20 and 25 say QMJ does well in crises because unprofitable
+  stocks fall more "even adjusting for their betas", so the page does **not** repeat the note's 5.1
+  reading ("the long-short factor's negative beta"); it says the gain belongs to the side that sells
+  junk, which a long-only holder does not have. 5.1's conclusion for this screener is unchanged.
+- **The lab's figures** recomputed from `factor_lab.load_published()["split"]` (759 months to
+  2026-09): profitability among big companies 0.22% a month (t 2.30), held side 0.09 (t 2.21),
+  shorted 0.13 (t 2.02). The page uses these and Novy-Marx's checked 0.26 (t 1.88), and leaves out the
+  two QMJ figures the note marks "as reported" (Table 15's 0.23, Table 6's 0.03).
+
+What changed on the page (`build_screener_overview()` in `run_screener.py`; `SCREENER_OVERVIEW.md`
+regenerated, page rebuilt with `scripts/rebuild_page.py`, payload byte-identical):
+1. Quality's Rationale: "ROIC is the single best measure of business quality" -> "ROIC measures
+   profitability, the part of quality with the strongest published evidence (Novy-Marx 2013; Hsu,
+   Kalesnik & Kose 2019)". Shortened from the note's suggestion so it makes no claim about weights.
+2. The Piotroski conditional paragraph's opening: what the paper tested, where it was weak, what it
+   only argued.
+3. New **"What Quality is for, among large companies."** paragraph: the three jobs and how strongly
+   each is supported, with the papers' and the lab's figures, ending "not results of this screener"
+   (CLAUDE.md 0.15).
+
+`tests/test_large_company_evidence.py` (in the publish gate) gains two tests: the paragraph's figures
+are held to the note's checked table row and to the lab's published data (so a lab refresh that moves
+them fails instead of leaving the page wrong); and the two old sentences may not return. Nothing in
+`tests/`, `claims.py` or `scripts/` pinned the old sentences (grepped).
+
+**Looked at:** the Methodology dialog at 1440 (paragraph renders as above, 466 px tall) and at
+375 px (inside the folded "The 8 factor categories" section, as the phone rule requires; about
+1,000 px when that section is open; no horizontal overflow). The home page is unchanged - the
+Methodology is a dialog filled on first open.
+
+Also updated (rule 9): the note's status line and section 9.4, `plan/factor-lab.md` question 5 row,
+CLAUDE.md 0.13's question-5 line.
+
+### Evidence / research
+- Piotroski (2000), *JAR* 38 (Supplement), 1-41 - reprint pp. 6 and 20, read today.
+- Asness, Frazzini & Pedersen (2019), *Review of Accounting Studies* 24(1), 34-112,
+  doi:10.1007/s11142-018-9470-2 - AQR working-paper copy pp. 20, 23, 25 read today.
+- Novy-Marx (2013), doi:10.1016/j.jfineco.2013.01.003 - figure as the morning session checked it (p. 13);
+  not re-read by this session.
+- The lab's Fama-French split, recomputed today.
+
+### Methodology changed
+None. Wording on the methodology page only - no weight, metric, threshold or rule, so no
+`METHODOLOGY_CHANGELOG.md` entry (one would be counted as a methodology change by the health line).
+
+### Tried and rejected
+- **Quoting the note's suggested text verbatim.** Three parts of it were stronger or narrower than
+  the sources (see Did). A second reader who builds a proposal unread adds nothing.
+- **A changelog entry for a wording change.** Precedent and the health line's counting both say no.
+
+### Set aside
+- Morning Next 2 (the instrument's rebuild three fixes ride on, ~2.5 hours plus a full rerun) - does
+  not fit a 13:00 session with its gates before 16:00; still for an owner-run evening or a weekend
+  06:00.
+- Morning Next 3 (the form of profitability, a Monday note) - a Monday's work; next Monday.
+- 12-04 evening's dated re-measurements (2026-12-15, 2026-12-28) - not yet due.
+- No ACCEPTED proposal is waiting to be built (this one is built).
+
+### Next
+1. The instrument's rebuild (12-04 evening Next 2), for the first session with 2.5 free hours.
+2. Monday 2026-12-14: the form of profitability - `roic` against operating or cash-based operating
+   profitability (Ball et al. 2015, 2016), `research/2026-12-07-what-is-quality-for.md` section 10.
+3. Friday 2026-12-11: the lab, or the retrospective if 13 days have passed since the last one.
+
+### Ship gates
+- Gate 1: **4,740 passed, 1 skipped** (parallel, 4:20) on the committed tree.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: `index.html` 1,005,438 bytes; none of the three payload files differs from `origin/main`
+  (`node` is refused by this session's tool guard; the runner parses all three).
+- Gate 4: clean after the final commit.
+- Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests, claims
+  gate, files restored byte for byte). `run_screener.py` changed only inside the overview generator.
