@@ -400,6 +400,16 @@ that it is not void: in backtest v2 the metric has a value for 73% of stock-mont
 `research/measurements/2026-12-07-v2-leverage-coverage.py`). Whatever it shows is a *Backtest
 observation*, never evidence (rule 5), and cannot move the weight before 2027-02-11.
 
+**Backtest observation (added after the run, same session; not decision-grade).** Registered in
+commit "Register drop-leverage before its first run", then every ledger row rerun
+(`scripts/rerun_experiments.py --jobs 4`; no other row's figure moved). Held-out months 2023-07..
+2026-08: difference from the baseline **-0.000 (t -0.17)**, where this design can see about 0.007;
+2012-2019: **+0.001 (t 1.2)**, where it can see about 0.004. "Not distinguishable from the baseline"
+in both periods, inside the registered |0.005|; the prediction held, and the refuting outcome (a
+distinguishable negative difference) did not occur. Read with the baseline's own IC of about zero,
+this says only that removing the 20 points changes nothing this instrument can see - not that they
+are worthless, and not a reason to move them (rule 5, and section 8's reading-rule verdict stands).
+
 ### 9.3 No weight change, no composition change
 
 The category stays at 22 and every metric at its weight. The reasons are the reading rules and

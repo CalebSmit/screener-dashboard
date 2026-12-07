@@ -12979,8 +12979,14 @@ second reader per the proposal rule; no test pins either sentence (grepped).
 
 **3. Experiment `drop-leverage` registered, committed, then run** (note section 9.2). Checked first
 that it is not void (the metric has a value for 73% of v2 stock-months). Editing the registry stales
-every ledger row by design, so the whole ledger was rerun (`rerun_experiments.py --jobs 4`).
-[Result below under Evidence - a *Backtest observation*, never evidence.]
+every ledger row by design, so the whole ledger was rerun (`rerun_experiments.py --jobs 4`, about
+17 minutes on four workers). **No other row's figure moved**; the count of alternatives went 27 -> 28
+(still 0 better, 0 worse), so `summary.json`, `RESULTS.md`, `research.html`, `SCREENER_OVERVIEW.md`
+(`scripts/regenerate_overview.py`) and the page (`scripts/rebuild_page.py`, payload byte-identical)
+were regenerated in the same commits - one word on the methodology page, "27" -> "28".
+*Backtest observation, not evidence (rule 5):* `drop-leverage` held-out -0.000 (t -0.17, the design
+sees ~0.007), 2012-2019 +0.001 (t 1.2, sees ~0.004) - not distinguishable in either period, inside
+the registered |0.005|. The prediction held; it moves nothing.
 
 ### Evidence / research
 - Citations with what was and was not obtained: the note's section 2 table (Kyosev et al. 2020,
