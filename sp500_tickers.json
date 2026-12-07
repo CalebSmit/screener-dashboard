@@ -42,12 +42,6 @@
     "SubIndustry": "Semiconductors"
   },
   {
-    "Ticker": "AES",
-    "Company": "AES Corporation",
-    "Sector": "Utilities",
-    "SubIndustry": "Independent Power Producers & Energy Traders"
-  },
-  {
     "Ticker": "AFL",
     "Company": "Aflac",
     "Sector": "Financials",
@@ -370,12 +364,6 @@
     "Company": "Best Buy",
     "Sector": "Consumer Discretionary",
     "SubIndustry": "Computer & Electronics Retail"
-  },
-  {
-    "Ticker": "TECH",
-    "Company": "Bio-Techne",
-    "Sector": "Health Care",
-    "SubIndustry": "Life Sciences Tools & Services"
   },
   {
     "Ticker": "BIIB",
@@ -2364,6 +2352,12 @@
     "SubIndustry": "Investment Banking & Brokerage"
   },
   {
+    "Ticker": "RKT",
+    "Company": "Rocket Companies",
+    "Sector": "Financials",
+    "SubIndustry": "Commercial & Residential Mortgage Finance"
+  },
+  {
     "Ticker": "ROK",
     "Company": "Rockwell Automation",
     "Sector": "Industrials",
@@ -2446,6 +2440,12 @@
     "Company": "ServiceNow",
     "Sector": "Information Technology",
     "SubIndustry": "Systems Software"
+  },
+  {
+    "Ticker": "SN",
+    "Company": "SharkNinja",
+    "Sector": "Consumer Discretionary",
+    "SubIndustry": "Household Appliances"
   },
   {
     "Ticker": "SHW",
