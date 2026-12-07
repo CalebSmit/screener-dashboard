@@ -1,6 +1,6 @@
 {
- "registered": 28,
- "alternatives": 27,
+ "registered": 29,
+ "alternatives": 28,
  "better": 0,
  "worse": 0,
  "data_hash": "599d9f0158b3",
@@ -38,7 +38,7 @@
   "months": 80,
   "ic_vs_baseline": 0.05394,
   "t": 5.69,
-  "detectable": 0.0386,
+  "detectable": 0.0387,
   "in_band": true,
   "arm_ic": 0.05251,
   "baseline_ic_on_common": -0.00143

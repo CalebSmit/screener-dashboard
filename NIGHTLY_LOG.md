@@ -12920,3 +12920,116 @@ were corrected to what the data now shows; the changelog gains one observation l
 - Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests, the
   claims gate, published files restored byte for byte).
 
+## 2026-12-07 - RESEARCH. What is Quality for? (plan/factor-lab.md question 5, the last open weight question). Quality among large companies is a small raw premium kept mostly by the short side, a long-short hedge rather than a long-only one, and a value-trap guard; in this screener it is 85% profitability. No weight changes; leverage is where literature and practice disagree. Proposal OPEN (the page overstates two sentences); `drop-leverage` registered and run
+
+**Health (rule 8, all five):** last code session ran? **failed** - `logs/nightly-2026-12-06_130000-midday.log` (failed: Cannot reach the git remote after 10 attempts over about 5 minutes (offline, or credentials unavailable). Skipping today's run.). Data loop published? yes - `logs/datarun-2026-12-07_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **56 days**; a standing programme, last advanced **3 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 54d. Shipped to readers: 10 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+**The "failed" session, read:** not a loop fault. Every scheduled session from 2026-12-05 02:20 to
+2026-12-06 13:00 (five code-loop starts, and the 12-05 02:03 data-loop catch-up) logged `Could not
+resolve host: github.com` - a weekend network outage on this machine. Each set its brief aside in
+`logs/MORNING_BRIEF.unpublished.md` and left the tree clean, as designed. The network was back by
+02:00 today: the data run published (HEALTH: PASS) and this session's runner reached the remote at
+06:00:03. Nothing to fix; no weekday data run was lost (the Friday run published at 02:00 on 12-04).
+**Tests:** baseline (the runner's, on `af6e853`) 4,738 passed, 1 skipped; dry-run OK. After: see
+Ship gates.
+**Owner queue / rotation:** no open proposal waiting (`write_brief.open_proposals()` was empty) and
+no `auto-rescue` stash. The top owner item (the instrument) has one remaining piece of work: the
+rebuild of the current months that three small fixes ride on (12-04 evening's Next 2). It needs
+about two and a half hours of rebuilding plus a full rerun and is a build, not a Monday; at 06:05
+with the 09:00 stop it would not have fitted with its gates. Deferred for that reason - it is the
+first thing for a session with a free afternoon (a 13:00 slot cannot fit it either; the next
+owner-run evening or a weekend 06:00 can). Today's focus taken as scheduled: question 5, the one
+weight question CLAUDE.md lists as "an open Monday".
+
+### Did
+
+**1. `research/2026-12-07-what-is-quality-for.md` - complete.** Six papers read in parallel by
+sub-agents told the question and not the answer, plus the provider rulebooks; headline figures
+re-read by this session against the PDFs (Novy-Marx p. 13-14, QMJ Table 14 in full, Hsu-Kalesnik-Kose
+Tables 4-5 and p. 48, Piotroski's size sentence, Dimensional p. 3, Campbell et al. p. 23,
+Beneish et al. p. 75). What it finds:
+
+- **Premium among large companies:** raw long-short about 0.2% a month at t 1.5-2.3 in every source
+  (Novy-Marx largest quintile 0.26, t 1.88; Ball et al. 0.20, t 1.48; QMJ largest decile 0.23,
+  t 2.15); alphas two to three times larger only because quality loads against value and the market.
+- **Held side:** about 0.1% a month over the market for a long-only holder (lab exp. 8 0.09, t 2.19;
+  QMJ big-quality CAPM alpha 0.10, t 2.26), 40-60% of the alpha - Quality keeps weak names out more
+  than it lifts strong ones in.
+- **Crash protection** is the long-short factor's negative beta: QMJ's raw return in severe bear
+  markets is 0.03% (t 0.03).
+- **Value-trap guard** is the role practice states most plainly, and the one the screener uses. But
+  the literature's *hedge* rests on quality against book-to-market; here Quality and Valuation
+  correlate **+0.13** within sector, so the screener does not carry it.
+- **Composition:** profitability (51 points) robust everywhere; leverage (20) nonrobust or
+  wrong-signed in the literature and in most index rulebooks - **the disagreement**; Piotroski (16)
+  weak among the largest third in the paper's own Table 4; Beneish and accruals (13) decayed.
+- **Measured on today's payload** (`research/measurements/2026-12-07-quality-composition.py`):
+  `roic`, `gross_profit_assets` and `net_debt_to_ebitda` carry 85% of the Quality score's
+  within-sector variance; net debt/EBITDA is a profitability twin (+0.45 with ROIC, +0.39 with
+  GP/A; the same over all 176 backtest-v2 months, -0.49/-0.37 on the raw ratio) and **not** a
+  low-risk measure (-0.09 with Risk) - so the literature's objection that leverage is a hidden
+  low-beta bet does not describe this metric.
+
+**2. Proposal OPEN** (note section 9.1): the methodology says "ROIC is the single best measure of
+business quality" and "For cheap stocks... the F-Score is highly predictive... for expensive stocks...
+less informative because the market has already priced in quality" - the first unsupported by any
+source read, the second stronger than Piotroski's own large-firm result and untested on expensive
+stocks. Suggested wording is in the note, plus a short "What Quality is for" paragraph. Left for a
+second reader per the proposal rule; no test pins either sentence (grepped).
+
+**3. Experiment `drop-leverage` registered, committed, then run** (note section 9.2). Checked first
+that it is not void (the metric has a value for 73% of v2 stock-months). Editing the registry stales
+every ledger row by design, so the whole ledger was rerun (`rerun_experiments.py --jobs 4`, about
+17 minutes on four workers). **No other row's figure moved**; the count of alternatives went 27 -> 28
+(still 0 better, 0 worse), so `summary.json`, `RESULTS.md`, `research.html`, `SCREENER_OVERVIEW.md`
+(`scripts/regenerate_overview.py`) and the page (`scripts/rebuild_page.py`, payload byte-identical)
+were regenerated in the same commits - one word on the methodology page, "27" -> "28".
+*Backtest observation, not evidence (rule 5):* `drop-leverage` held-out -0.000 (t -0.17, the design
+sees ~0.007), 2012-2019 +0.001 (t 1.2, sees ~0.004) - not distinguishable in either period, inside
+the registered |0.005|. The prediction held; it moves nothing.
+
+### Evidence / research
+- Citations with what was and was not obtained: the note's section 2 table (Kyosev et al. 2020,
+  Green-Hand-Soliman 2011 and Penman-Richardson-Tuna 2007 marked **not read**; S&P's rulebook not
+  obtained today, cited from the 2026-11-02 note).
+
+### Methodology changed
+None. No weight, metric, threshold or rule.
+
+### Tried and rejected
+- **Cutting leverage's 20 points.** The literature supports it; index practice (MSCI a third, FTSE
+  half, S&P a third, AQR in Safety) does not; by the reading rules the weight stays where they
+  disagree. And this screener's metric is not the one the literature tests (book leverage).
+- **Raising Quality on the strength of profitability's t-statistic.** The held side is under half
+  of it; the lab's findings note already argued this, and nothing read today changes it.
+- **Adding earnings variability (MSCI's third input, weight 0 here).** Every source read classes it
+  as a low-beta variant; Risk already carries that bet.
+
+### Set aside
+- 12-04 evening Next 1 (Friday's lab or retrospective) - not due until 2026-12-11.
+- 12-04 evening Next 2 (the rebuild three fixes ride on) - does not fit a 06:00 session with gates;
+  see Owner queue above.
+- 12-04 evening Next 3 (2026-12-15 and 2026-12-28 dated re-measurements) - not yet due.
+- No ACCEPTED proposal is waiting to be built.
+
+### Next
+1. **Decide this note's proposal** (section 9.1) - a second reader, ideally the 13:00 session today:
+   build the three wording changes in `build_screener_overview()` and regenerate, or refuse with
+   the reason.
+2. The instrument's rebuild (three fixes ride on it) when a session has 2.5 free hours.
+3. A later Monday: the *form* of profitability - `roic` against operating or cash-based operating
+   profitability (Ball et al. 2015, 2016), note section 10.
+
+### Ship gates
+- Gate 1: **4,738 passed, 1 skipped** (parallel, 4:14) on the committed tree - identical to the
+  baseline.
+- Gate 2: `run_screener.py --dry-run` - DRY-RUN PASSED.
+- Gate 3: `index.html` 1,003,215 bytes. `node` is refused by this session's tool guard; none of
+  `dashboard_data.js`, `dashboard_context.js`, `dashboard_detail.js` differs from `origin/main`
+  (`git diff --stat` empty), and the runner parses all three itself.
+- Gate 4: clean after the final commit.
+- Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests, the
+  claims gate, published files restored byte for byte). The diff touches no engine file.
+- Also updated (rule 9): `plan/factor-lab.md` question 5 row, CLAUDE.md 0.13's "Question 5"
+  line, and `prompts/nightly.md`'s "3 and 5 are open Mondays" (both are now answered).
+

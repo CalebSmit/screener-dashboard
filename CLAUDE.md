@@ -758,7 +758,9 @@ and the reasoning is there rather than here.
   pre-written in the note.
 - **Investment stays standalone** (fold REFUSED 2026-11-04,
   `research/2026-11-02-investment-inside-quality.md`; the practitioner convention is on the page).
-  **Question 5 is an open Monday.**
+  **Question 5 (what Quality is for) was researched 2026-12-07 - weight and composition kept**
+  (`research/2026-12-07-what-is-quality-for.md`; leverage is where literature and practice
+  disagree, so it stays; its wording proposal is in that note's section 9.1).
 
 **0.14. The inputs against the companies' own filings (opened 2026-10-14, owner-run).**
 The narrative to 2026-11-19 is in `DECISIONS.md` "0.14, the filings cross-check - the record"

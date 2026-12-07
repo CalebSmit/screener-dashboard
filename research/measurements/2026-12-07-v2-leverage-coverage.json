@@ -1,0 +1,58 @@
+{
+ "months": 176,
+ "first": "2012-01-31",
+ "last": "2026-08-31",
+ "median_rows": 389,
+ "coverage_share": {
+  "roic": {
+   "months": 176,
+   "mean": 0.762,
+   "min": 0.616,
+   "max": 0.85
+  },
+  "gross_profit_assets": {
+   "months": 176,
+   "mean": 0.572,
+   "min": 0.525,
+   "max": 0.611
+  },
+  "net_debt_to_ebitda": {
+   "months": 176,
+   "mean": 0.729,
+   "min": 0.567,
+   "max": 0.824
+  },
+  "piotroski_f_score": {
+   "months": 176,
+   "mean": 0.925,
+   "min": 0.823,
+   "max": 0.993
+  },
+  "accruals": {
+   "months": 176,
+   "mean": 0.84,
+   "min": 0.625,
+   "max": 0.975
+  },
+  "beneish_m_score": {
+   "months": 176,
+   "mean": 0.714,
+   "min": 0.651,
+   "max": 0.754
+  }
+ },
+ "within_sector_spearman_raw_ndebt_vs": {
+  "roic": {
+   "months": 176,
+   "mean": -0.487,
+   "min": -0.603,
+   "max": -0.35
+  },
+  "gross_profit_assets": {
+   "months": 176,
+   "mean": -0.374,
+   "min": -0.523,
+   "max": -0.197
+  }
+ }
+}
