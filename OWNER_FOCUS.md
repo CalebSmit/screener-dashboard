@@ -272,6 +272,14 @@ Add items below. Anything under this heading is unclaimed work.
 
 Completed items, newest first.
 
+- **2026-12-08 - "please do visual improvements as well ... the words are not centered or
+  something, doesnt look professional" (the alternatives chart on the tested page) - DONE 2026-12-08
+  (owner-run, night).** Measured first: 8 of 28 labels wrapped to two lines, the value and its
+  t-statistic did not line up down the column, and the page's text blocks ended at five different
+  right edges. Now every label is on one line and every row the same height, the two figures form
+  two columns, and all prose on the page shares one right edge (680 px) under figures that share
+  another. `research_page.py` stylesheet only; every number and sentence byte-identical. Seen at
+  1440, 760 and 375 px. `NIGHTLY_LOG.md` 2026-12-08 (owner-run, night).
 - **2026-11-19 - Fresh-eyes review: five decisions - CLOSED 2026-11-26 (06:00), every part done**
   (owner: *"do whatever you think is best!"*). Findings: `research/2026-11-19-fresh-eyes-review.md`.
   **Done that night:** (1) a category a stock cannot be scored on counts at 50, the sector median,

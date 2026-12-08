@@ -1030,15 +1030,16 @@ p a:hover, li a:hover, .foot > a:hover, .src a:hover {{ text-decoration-color: c
 .bar nav a[aria-current=page] {{ color: var(--text-primary); background: var(--bg-elevated); box-shadow: inset 0 0 0 1px var(--border-bright); }}
 @media (max-width: 719px) {{ .bar {{ position: static; height: auto; min-height: 56px; flex-wrap: wrap; padding: 10px 0 8px; gap: 4px; }}
     .bar nav {{ margin-left: -12px; }} .bar nav a {{ padding: 10px 12px; }} }}
-.lede {{ padding: 56px 0 8px; max-width: 70ch; }}
+.wrap {{ --measure: 42.5rem; }}
+.lede {{ padding: 56px 0 8px; max-width: var(--measure); }}
 .eyebrow {{ font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }}
 h1 {{ margin: 12px 0 20px; color: var(--text-primary); font-family: var(--font-display); font-size: clamp(36px, 4.6vw, 56px);
       line-height: 1.04; font-weight: 600; letter-spacing: -.032em; text-wrap: balance; }}
-.lede p {{ font-size: 17px; line-height: 1.6; max-width: 62ch; }}
+.lede p {{ font-size: 17px; line-height: 1.6; max-width: var(--measure); }}
 h2 {{ margin: 0 0 14px; color: var(--text-primary); font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 30px);
       line-height: 1.15; font-weight: 600; letter-spacing: -.022em; text-wrap: balance; }}
 h3 {{ color: var(--text-primary); font-size: 15px; font-weight: 600; margin: 28px 0 8px; }}
-p {{ margin: 0 0 12px; max-width: 68ch; }}
+p {{ margin: 0 0 12px; max-width: var(--measure); }}
 section {{ margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--border); }}
 @media (max-width: 719px) {{ .lede {{ padding-top: 28px; }} .lede p {{ font-size: 16px; }} section {{ margin-top: 44px; padding-top: 28px; }} }}
 .fine {{ font-size: 13px; color: var(--text-muted); }}
@@ -1052,9 +1053,9 @@ strong {{ color: var(--text-primary); }}
 .answer li:first-child > strong:first-child {{ display: block; margin-bottom: 4px; font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 30px);
     font-weight: 600; line-height: 1.15; letter-spacing: -.022em; }}
 @media (min-width: 720px) {{ .answer {{ grid-template-columns: 1fr 1fr; }} .answer li:first-child {{ grid-column: 1 / -1; }} }}
-.terms {{ max-width: 76ch; margin: 12px 0 0; line-height: 1.55; }}
+.terms {{ max-width: var(--measure); margin: 12px 0 0; line-height: 1.55; }}
 .terms strong {{ color: var(--text-secondary); font-weight: 600; }}
-.steps {{ list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 14px; max-width: 76ch; }}
+.steps {{ list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 14px; max-width: var(--measure); }}
 .steps li {{ display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; align-items: start; }}
 .steps li > .num {{ display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--border-bright); border-radius: 50%;
     color: var(--text-primary); font-size: 13px; font-weight: 600; }}
@@ -1097,9 +1098,9 @@ strong {{ color: var(--text-primary); }}
   .fp-track {{ grid-column: 1 / -1; }}
   .fp-axis > div:first-child, .fp-axis > div:last-child {{ display: none; }} .fp-ticks {{ grid-column: 1 / -1; }}
 }}
-.dot-row, .axis {{ display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 7.5em; gap: 12px; align-items: center; }}
-.dot-row {{ padding-block: 3px; }}
-.dot-name {{ font-size: 13.5px; min-width: 0; overflow-wrap: anywhere; color: var(--text-secondary); }}
+.dot-row, .axis {{ display: grid; grid-template-columns: minmax(0, 20.5em) minmax(0, 1fr) 8.5em; gap: 16px; align-items: center; }}
+.dot-row {{ padding-block: 5px; }}
+.dot-name {{ font-size: 13.5px; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; color: var(--text-secondary); }}
 .track {{ position: relative; height: 18px; }}
 .track span {{ position: absolute; top: 50%; transform: translateY(-50%); }}
 .see {{ height: 18px; background: var(--band); border-radius: 3px; }}
@@ -1108,7 +1109,14 @@ strong {{ color: var(--text-primary); }}
 .tick {{ width: 2px; height: 10px; margin-left: -1px; background: var(--text-primary); opacity: .55; }}
 .dot {{ width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--accent-text); }}
 .dot-val {{ font-size: 12.5px; text-align: right; }}
+.dot-val .t {{ display: inline-block; min-width: 3.8em; text-align: right; }}
 .axis {{ margin-top: 6px; }}
+@media (max-width: 859px) {{
+  .dot-row, .axis {{ grid-template-columns: minmax(0, 1fr) 8.5em; gap: 3px 12px; }}
+  .dot-row {{ padding-block: 7px; }}
+  .dot-name {{ grid-column: 1 / -1; }}
+  .axis > div:first-child {{ display: none; }}
+}}
 .ticks {{ display: flex; justify-content: space-between; font: 11.5px var(--font-body); font-variant-numeric: tabular-nums; color: var(--text-muted); }}
 .legend {{ display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 12.5px; color: var(--text-muted); margin-top: 14px; }}
 .legend i {{ display: inline-block; vertical-align: middle; margin-right: 6px; }}
@@ -1134,7 +1142,7 @@ td.per {{ white-space: nowrap; }}
 .claim p {{ margin: 0; }}
 details summary {{ cursor: pointer; color: var(--accent-text); font-size: 14px; margin-top: 12px; padding: 6px 0; }}
 details summary:hover {{ color: var(--text-primary); }}
-ul {{ padding-left: 20px; max-width: 72ch; }} li::marker {{ color: var(--text-muted); }}
+ul {{ padding-left: 20px; max-width: var(--measure); }} li::marker {{ color: var(--text-muted); }}
 code {{ font-family: var(--font-mono); font-size: .9em; }}
 .foot .num {{ white-space: normal; overflow-wrap: anywhere; }}
 @media (prefers-reduced-motion: reduce) {{ * {{ transition-duration: 0s !important; }} }}
@@ -1178,9 +1186,7 @@ section[id], #top {{ scroll-margin-top: calc(var(--bar-h) + 16px); }}
       letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); white-space: normal; }}
   td .t {{ display: block; }}
   .bot td.num {{ white-space: normal; }}
-  .dot-row, .axis {{ grid-template-columns: minmax(0, 1fr) 6.2em; }}
-  .dot-name {{ grid-column: 1 / -1; margin-bottom: -2px; }}
-  .axis > div:first-child {{ display: none; }}
+  .dot-row, .axis {{ grid-template-columns: minmax(0, 1fr) 6.4em; }}
 }}
 </style>
 </head>

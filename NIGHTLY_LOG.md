@@ -13131,3 +13131,104 @@ None. Wording on the methodology page only - no weight, metric, threshold or rul
 - Gate 4: clean after the final commit.
 - Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests, claims
   gate, files restored byte for byte). `run_screener.py` changed only inside the overview generator.
+
+---
+
+## 2026-12-08 (owner-run, night) - "keep making improvements tonight before the next session" and, mid-session, "please do visual improvements as well ... the words are not centered or something, doesnt look professional" (the alternatives chart on the tested page). The chart's layout fixed in the generator; the rule that removes the CB/JCI mislabel measured and proposed, not built
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-07_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-07_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 10 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+Owner-run, 00:43 to about 02:40 CST, with `logs/.owner-session` held throughout and removed at the
+end. Everything was merged and the tree clean on `main` before the 02:00 data run.
+
+### Did
+
+**1. The alternatives chart on `research.html` ("Each alternative against the current weighting,
+2012-2019") - the owner's screenshot.** Looked at the page at 1440, 760 and 375 px before touching
+it. Three things were wrong, each measured:
+
+- **8 of the 28 row labels wrapped to two lines** in a 225 px column, so rows were 28 or 49 px tall
+  and the plot looked ragged. The longest label needs 288 px.
+- **The value and its t-statistic were set as one right-aligned string**, so the values did not line
+  up under each other ("0.000 t 0.0" is shorter than "+0.031 t +2.2").
+- **The page's text blocks ended at five different right edges** (830, 895, 915, 934 and 991 px at
+  1440) because each was capped in `ch`, which scales with the block's own font size. The chart's
+  13 px caption was 558 px wide under an 896 px heading and card - the "not centered" look.
+
+Changed, in `research_page.py`'s stylesheet only: the label column is 20.5em (308 px), every label
+on one line, every row 30 px; the t-statistic sits in its own fixed-width, right-aligned box so both
+figures form columns; one prose measure for the whole page (`--measure: 42.5rem`, 680 px) so every
+paragraph, list and caption ends at 952 px and every figure at 1168 px - two edges where there were
+six. Below 860 px the label stacks above its track (it was 600 px; a 308 px label column leaves the
+plot too narrow between the two), with the label 3 px above its own track and 14 px between rows.
+
+**What I saw after:** at 1440 the chart is 936 px tall (was 1,041), labels, plot and both number
+columns each on a clean vertical line. At 375 the open section's chart is 1,690 px (was 1,757) and
+reads as label / plot / value rows with no wrapping. **Heights at 375 px:** the page as it loads
+(sections folded) 3,516 px before and after; with this section open 6,486 before, 6,420 after.
+**Every number and sentence is identical:** the regenerated `research.html` equals the old one byte
+for byte outside its `<style>` block (checked by stripping the block from both), and the markup the
+tests pin (`tests/test_research_page.py` line 795) is untouched.
+
+**2. The rule behind "the mislabelled CB and JCI rows ride with the next rebuild" - measured,
+proposed, not built.** `research/2026-12-08-registrant-before-the-cik-column.md` (**Proposal status:
+OPEN**), `research/measurements/2026-12-08-cik-before-2014.py`. The S&P 500 list's revisions carry a
+registrant number only from 2014-05-31, so for 28 months `build_month` cannot tell a reused ticker
+and scores it on today's holder. The rule: carry the first number back to the months the ticker was
+continuously a member. Effect: 3 tickers, 84 member-months - CB and JCI become `symbol_reused`, and
+**IR, which the 12-04 second read did not find, goes to Trane Technologies' record** (the engine has
+been scoring 2012-2014 "Ingersoll Rand" on the former Gardner Denver). Marked on the months where
+the truth is known, 120 pretend windows: 99.935% of 1,694,045 decisions agree, **0 invented**, all
+1,103 misses leave a ticker as it is today. Five build criteria are in the note's section 5.
+
+**3. A rebuild can be rehearsed outside the live checkout.** A detached worktree outside OneDrive
+with the caches copied in (`cp -rp`, 1.1 GB) built one shard on unchanged code with
+`--base-run ee8d481c489c`; both its months matched the cached ones in every cell except
+`_stmt_age_days` (the wall clock). One shard of 48 - not a full rebuild. Worktree removed afterwards.
+
+### Evidence / research
+- Chart: before/after measurements above, from a Playwright script at three widths; the page's own
+  tests.
+- CIK rule: the measurement's JSON. No return and no IC was computed (rule 5 does not arise).
+
+### Methodology changed
+None. `METHODOLOGY_CHANGELOG.md` not touched. No scoring file, no `RESULT_PATHS` file and no ledger
+row changed.
+
+### Tests
+No test added. The chart change is CSS inside a generated page whose text is pinned byte for byte;
+a pixel assertion on label wrapping would be a `paint->red` test, so the measurement is in this
+entry instead.
+
+### Tried and rejected
+- **Running the rebuild tonight.** It builds in place under `cache/`, needs about 2.5 hours plus the
+  32-row rerun, and the only window was between a 02:00 data run and a 06:00 session. A half-built
+  cache reddens the next session's baseline. Prepared it instead (2 and 3 above).
+- **Narrowing the whole page so text and figures share one width.** At a width the six-column tables
+  and this chart need, body text runs past 110 characters a line. Kept figures wider than prose and
+  made each of the two edges consistent.
+- **Moving the chart's caption inside the card as a footnote.** The caption says how to read the
+  plot, and a reader needs it before the plot.
+
+### Set aside
+- 12-07 (13:00) Next 1, the instrument's rebuild - see "Tried and rejected". It now also needs the
+  `--base-run` passthrough in `scripts/rebuild_months.py` (the note's section 6), without which the
+  build's criterion 3 cannot be checked.
+- 12-07 (13:00) Next 2 and 3 (Monday's profitability note; Friday's lab) - not due.
+- Dated re-measurements (2026-12-15, 2026-12-28) - not yet due.
+- The new proposal is OPEN, not ACCEPTED: nothing is waiting to be built from tonight.
+
+### Next
+1. A second reader for `research/2026-12-08-registrant-before-the-cik-column.md`; if ACCEPTED, the
+   rebuild carries it - first `--base-run` in `rebuild_months.py`, and a copy of `runs/ee8d481c489c`
+   somewhere the prune does not reach.
+2. Tuesday 06:00: the product day, as the rotation has it.
+3. Monday 2026-12-14: the form of profitability. Friday 2026-12-11: the lab or the retrospective.
+
+### Ship gates
+- Gate 1: **4,740 passed, 1 skipped** (parallel, 4:34) on the staged tree, this entry included but for these lines.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: `index.html` 1,005,438 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`; none of the four differs from `origin/main`.
+- Gate 4: clean after the final commit.
+- Gate 5: `rehearse_publish.py --changed-since origin/main` on the commit - result in the commit that follows this entry's first line of the merge (see the merge message).
+
