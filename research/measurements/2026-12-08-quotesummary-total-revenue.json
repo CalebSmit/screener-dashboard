@@ -1,0 +1,2746 @@
+{
+ "criterion": "each of 1-4 within 0.5% for >= 98% of stocks; a sector under 90% on any is excluded",
+ "summary": {
+  "1_latest_year": {
+   "compared": 503,
+   "within": 415,
+   "share": 0.825,
+   "passes": false
+  },
+  "2_year_before": {
+   "compared": 499,
+   "within": 397,
+   "share": 0.7956,
+   "passes": false
+  },
+  "3_three_years_before": {
+   "compared": 493,
+   "within": 379,
+   "share": 0.7688,
+   "passes": false
+  },
+  "4_trailing_twelve_months": {
+   "compared": 499,
+   "within": 364,
+   "share": 0.7295,
+   "passes": false
+  }
+ },
+ "passes_annual": false,
+ "passes_all": false,
+ "sectors_under_floor": [
+  "Communication Services",
+  "Consumer Discretionary",
+  "Consumer Staples",
+  "Energy",
+  "Financials",
+  "Health Care",
+  "Industrials",
+  "Information Technology",
+  "Materials",
+  "Real Estate",
+  "Utilities"
+ ],
+ "by_sector": {
+  "1_latest_year": {
+   "Industrials": 0.9036,
+   "Health Care": 0.8983,
+   "Information Technology": 0.9211,
+   "Materials": 0.9583,
+   "Financials": 0.4805,
+   "Consumer Discretionary": 0.9583,
+   "Real Estate": 0.6333,
+   "Utilities": 1.0,
+   "Communication Services": 0.9091,
+   "Consumer Staples": 0.9394,
+   "Energy": 0.5238
+  },
+  "2_year_before": {
+   "Industrials": 0.8889,
+   "Health Care": 0.8983,
+   "Information Technology": 0.9067,
+   "Materials": 0.8333,
+   "Financials": 0.4286,
+   "Consumer Discretionary": 0.9583,
+   "Real Estate": 0.6207,
+   "Utilities": 0.9667,
+   "Communication Services": 0.8636,
+   "Consumer Staples": 0.8485,
+   "Energy": 0.5238
+  },
+  "3_three_years_before": {
+   "Industrials": 0.875,
+   "Health Care": 0.7586,
+   "Information Technology": 0.8649,
+   "Materials": 0.8333,
+   "Financials": 0.4545,
+   "Consumer Discretionary": 0.9167,
+   "Real Estate": 0.6552,
+   "Utilities": 0.9667,
+   "Communication Services": 0.75,
+   "Consumer Staples": 0.9062,
+   "Energy": 0.4762
+  },
+  "4_trailing_twelve_months": {
+   "Industrials": 0.8272,
+   "Health Care": 0.8475,
+   "Information Technology": 0.7368,
+   "Materials": 0.9167,
+   "Financials": 0.4675,
+   "Consumer Discretionary": 0.8125,
+   "Real Estate": 0.6071,
+   "Utilities": 0.8,
+   "Communication Services": 0.9091,
+   "Consumer Staples": 0.6667,
+   "Energy": 0.5238
+  }
+ },
+ "pull_errors": [],
+ "no_quarters": [],
+ "quarter_basis_yesterday": 496,
+ "stocks": 503,
+ "outside": {
+  "1_latest_year": [
+   {
+    "ticker": "MMM",
+    "quotesummary": 24279000000.0,
+    "yesterday": 24948000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "A",
+    "quotesummary": 7551000000.0,
+    "yesterday": 6948000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AFL",
+    "quotesummary": 17537000000.0,
+    "yesterday": 17355000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ARE",
+    "quotesummary": 3026556000.0,
+    "yesterday": 2945175000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ALL",
+    "quotesummary": 67685000000.0,
+    "yesterday": 67069000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMCR",
+    "quotesummary": 15009000000.0,
+    "yesterday": 23506000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMP",
+    "quotesummary": 18293000000.0,
+    "yesterday": 18480000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "APA",
+    "quotesummary": 9220000000.0,
+    "yesterday": 8920000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ADI",
+    "quotesummary": 15179047000.0,
+    "yesterday": 11019707000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "APO",
+    "quotesummary": 4465000000.0,
+    "yesterday": 32049000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMAT",
+    "quotesummary": 34446000000.0,
+    "yesterday": 28368000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ACGL",
+    "quotesummary": 16476000000.0,
+    "yesterday": 19294000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ARES",
+    "quotesummary": 4256938000.0,
+    "yesterday": 5601482000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AJG",
+    "quotesummary": 13751000000.0,
+    "yesterday": 13942000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BDX",
+    "quotesummary": 19457000000.0,
+    "yesterday": 21840000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BRK-B",
+    "quotesummary": 371444000000.0,
+    "yesterday": 410522000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BX",
+    "quotesummary": 13076749000.0,
+    "yesterday": 12410012000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BNY",
+    "quotesummary": 20080000000.0,
+    "yesterday": 19759000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BRO",
+    "quotesummary": 5902000000.0,
+    "yesterday": 5763000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CBOE",
+    "quotesummary": 2429100000.0,
+    "yesterday": 4714200000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "COR",
+    "quotesummary": 337397299000.0,
+    "yesterday": 321332819000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CVX",
+    "quotesummary": 189031000000.0,
+    "yesterday": 184432000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CB",
+    "quotesummary": 47563000000.0,
+    "yesterday": 60071000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "COP",
+    "quotesummary": 61548000000.0,
+    "yesterday": 58944000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "COO",
+    "quotesummary": 4246300000.0,
+    "yesterday": 4092400000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GLW",
+    "quotesummary": 16408000000.0,
+    "yesterday": 15629000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DE",
+    "quotesummary": 41292000000.0,
+    "yesterday": 44665000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FANG",
+    "quotesummary": 15026000000.0,
+    "yesterday": 14929000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ELV",
+    "quotesummary": 197584000000.0,
+    "yesterday": 199125000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EQT",
+    "quotesummary": 8644211000.0,
+    "yesterday": 8353217000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ERIE",
+    "quotesummary": 4067258000.0,
+    "yesterday": 4148570000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EG",
+    "quotesummary": 15513000000.0,
+    "yesterday": 17218000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EXE",
+    "quotesummary": 8476000000.0,
+    "yesterday": 12189000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EXR",
+    "quotesummary": 2895190000.0,
+    "yesterday": 3377542000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "XOM",
+    "quotesummary": 332238000000.0,
+    "yesterday": 323905000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FDX",
+    "quotesummary": 87926000000.0,
+    "yesterday": 94720000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FERG",
+    "quotesummary": 31316000000.0,
+    "yesterday": 30762000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FITB",
+    "quotesummary": 9037000000.0,
+    "yesterday": 8821000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FISV",
+    "quotesummary": 19804000000.0,
+    "yesterday": 21193000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "F",
+    "quotesummary": 173996000000.0,
+    "yesterday": 187267000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GE",
+    "quotesummary": 42322000000.0,
+    "yesterday": 45855000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GPN",
+    "quotesummary": 9315056000.0,
+    "yesterday": 7705878000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HIG",
+    "quotesummary": 28368000000.0,
+    "yesterday": 28071000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DOC",
+    "quotesummary": 2760732000.0,
+    "yesterday": 2822512000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HPE",
+    "quotesummary": 46739000000.0,
+    "yesterday": 34296000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HPQ",
+    "quotesummary": 60527000000.0,
+    "yesterday": 55295000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HBAN",
+    "quotesummary": 8231000000.0,
+    "yesterday": 8131000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "IBKR",
+    "quotesummary": 6156000000.0,
+    "yesterday": 10222000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ICE",
+    "quotesummary": 9931000000.0,
+    "yesterday": 12640000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "IVZ",
+    "quotesummary": 4658500000.0,
+    "yesterday": 6377100000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "J",
+    "quotesummary": 15776851000.0,
+    "yesterday": 12029783000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KEY",
+    "quotesummary": 7513000000.0,
+    "yesterday": 7285000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KEYS",
+    "quotesummary": 7157000000.0,
+    "yesterday": 5375000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KIM",
+    "quotesummary": 2121400000.0,
+    "yesterday": 2140116000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KKR",
+    "quotesummary": 7658169000.0,
+    "yesterday": 19207544000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "L",
+    "quotesummary": 0.0,
+    "yesterday": 18176000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MTB",
+    "quotesummary": 9690000000.0,
+    "yesterday": 9632000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MPC",
+    "quotesummary": 135222000000.0,
+    "yesterday": 132699000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MET",
+    "quotesummary": 78840000000.0,
+    "yesterday": 75654000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MRNA",
+    "quotesummary": 1944000000.0,
+    "yesterday": 1922000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MS",
+    "quotesummary": 70645000000.0,
+    "yesterday": 65966000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NDAQ",
+    "quotesummary": 5249000000.0,
+    "yesterday": 8262000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NVR",
+    "quotesummary": 10094269000.0,
+    "yesterday": 10341845000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "OXY",
+    "quotesummary": 22075000000.0,
+    "yesterday": 21593000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PCAR",
+    "quotesummary": 26235100000.0,
+    "yesterday": 28444800000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PSX",
+    "quotesummary": 136560000000.0,
+    "yesterday": 132376000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PFG",
+    "quotesummary": 16059100000.0,
+    "yesterday": 15625500000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PGR",
+    "quotesummary": 83174000000.0,
+    "yesterday": 87637000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PLD",
+    "quotesummary": 8158904000.0,
+    "yesterday": 8790127000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PRU",
+    "quotesummary": 57677000000.0,
+    "yesterday": 60967000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RJF",
+    "quotesummary": 15791000000.0,
+    "yesterday": 13842000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "O",
+    "quotesummary": 5437332000.0,
+    "yesterday": 5749377000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "REG",
+    "quotesummary": 1525166000.0,
+    "yesterday": 1553524000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RF",
+    "quotesummary": 7575000000.0,
+    "yesterday": 7526000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RKT",
+    "quotesummary": 6859000000.0,
+    "yesterday": 6257000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SPG",
+    "quotesummary": 5839160000.0,
+    "yesterday": 6364505000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SNA",
+    "quotesummary": 4743200000.0,
+    "yesterday": 5156100000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SKYD",
+    "quotesummary": 28891000000.0,
+    "yesterday": 29213000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TTWO",
+    "quotesummary": 6721000000.0,
+    "yesterday": 6656400000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TROW",
+    "quotesummary": 7387300000.0,
+    "yesterday": 7314800000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TRV",
+    "quotesummary": 43914000000.0,
+    "yesterday": 48828000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TFC",
+    "quotesummary": 20515000000.0,
+    "yesterday": 20319000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "UDR",
+    "quotesummary": 1700956000.0,
+    "yesterday": 1712317000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "VMRK",
+    "quotesummary": 0.0,
+    "yesterday": 3040725000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "VYLR",
+    "quotesummary": 17401000000.0,
+    "yesterday": 10067000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WRB",
+    "quotesummary": 12446938000.0,
+    "yesterday": 14639850000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WMT",
+    "quotesummary": 706413000000.0,
+    "yesterday": 713163000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WELL",
+    "quotesummary": 10838034000.0,
+    "yesterday": 10667136000.0,
+    "agrees": false
+   }
+  ],
+  "2_year_before": [
+   {
+    "ticker": "MMM",
+    "quotesummary": 23630000000.0,
+    "yesterday": 24575000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "A",
+    "quotesummary": 6948000000.0,
+    "yesterday": 6510000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AFL",
+    "quotesummary": 17405000000.0,
+    "yesterday": 19128000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ARE",
+    "quotesummary": 3116394000.0,
+    "yesterday": 3049706000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ALL",
+    "quotesummary": 64106000000.0,
+    "yesterday": 63515000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMCR",
+    "quotesummary": 13640000000.0,
+    "yesterday": 15009000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMP",
+    "quotesummary": 17079000000.0,
+    "yesterday": 17264000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ADI",
+    "quotesummary": 11019707000.0,
+    "yesterday": 9427157000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "APO",
+    "quotesummary": 3652000000.0,
+    "yesterday": 26114000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMAT",
+    "quotesummary": 28368000000.0,
+    "yesterday": 27176000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "APP",
+    "quotesummary": 4709248000.0,
+    "yesterday": 3224058000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ACGL",
+    "quotesummary": 15732000000.0,
+    "yesterday": 16930000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ARES",
+    "quotesummary": 3494601000.0,
+    "yesterday": 3884781000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AJG",
+    "quotesummary": 11400600000.0,
+    "yesterday": 11555000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BAC",
+    "quotesummary": 101887000000.0,
+    "yesterday": 105856000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BDX",
+    "quotesummary": 21840000000.0,
+    "yesterday": 20178000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BRK-B",
+    "quotesummary": 371433000000.0,
+    "yesterday": 424232000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BX",
+    "quotesummary": 11649036000.0,
+    "yesterday": 10930540000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BNY",
+    "quotesummary": 18619000000.0,
+    "yesterday": 18258000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BRO",
+    "quotesummary": 4805000000.0,
+    "yesterday": 4705000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CBOE",
+    "quotesummary": 2072400000.0,
+    "yesterday": 4094500000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "COR",
+    "quotesummary": 321332819000.0,
+    "yesterday": 293958599000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CVX",
+    "quotesummary": 202792000000.0,
+    "yesterday": 193414000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CB",
+    "quotesummary": 45142000000.0,
+    "yesterday": 56150000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "C",
+    "quotesummary": 81139000000.0,
+    "yesterday": 80672000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "COP",
+    "quotesummary": 56953000000.0,
+    "yesterday": 54745000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "COO",
+    "quotesummary": 4092400000.0,
+    "yesterday": 3895400000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GLW",
+    "quotesummary": 14469000000.0,
+    "yesterday": 13118000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CCI",
+    "quotesummary": 6568000000.0,
+    "yesterday": 4460000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DE",
+    "quotesummary": 38917000000.0,
+    "yesterday": 50518000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DLTR",
+    "quotesummary": 30845600000.0,
+    "yesterday": 17578500000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DD",
+    "quotesummary": 12386000000.0,
+    "yesterday": 6719000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ELV",
+    "quotesummary": 175204000000.0,
+    "yesterday": 176810000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EOG",
+    "quotesummary": 23698000000.0,
+    "yesterday": 23378000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EQT",
+    "quotesummary": 5273309000.0,
+    "yesterday": 5222192000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ERIE",
+    "quotesummary": 3795115000.0,
+    "yesterday": 3862404000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ESS",
+    "quotesummary": 1764185000.0,
+    "yesterday": 1774450000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EG",
+    "quotesummary": 15814000000.0,
+    "yesterday": 17076000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EXE",
+    "quotesummary": 2969000000.0,
+    "yesterday": 4221000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EXR",
+    "quotesummary": 2803252000.0,
+    "yesterday": 3256902000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "XOM",
+    "quotesummary": 349585000000.0,
+    "yesterday": 339247000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FITB",
+    "quotesummary": 8503000000.0,
+    "yesterday": 8274000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FISV",
+    "quotesummary": 19123000000.0,
+    "yesterday": 20456000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "F",
+    "quotesummary": 172706000000.0,
+    "yesterday": 184992000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FTV",
+    "quotesummary": 6231800000.0,
+    "yesterday": 4080900000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "IT",
+    "quotesummary": 6300000000.0,
+    "yesterday": 6267411000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GE",
+    "quotesummary": 35121000000.0,
+    "yesterday": 38702000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GPN",
+    "quotesummary": 9154007000.0,
+    "yesterday": 7735970000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HIG",
+    "quotesummary": 26535000000.0,
+    "yesterday": 26384000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DOC",
+    "quotesummary": 2655671000.0,
+    "yesterday": 2700449000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HPE",
+    "quotesummary": 34296000000.0,
+    "yesterday": 30127000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HRL",
+    "quotesummary": 12106160000.0,
+    "yesterday": 11920797000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HON",
+    "quotesummary": 38498000000.0,
+    "yesterday": 34717000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HPQ",
+    "quotesummary": 55295000000.0,
+    "yesterday": 53559000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "IBKR",
+    "quotesummary": 5257000000.0,
+    "yesterday": 9316000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ICE",
+    "quotesummary": 9279000000.0,
+    "yesterday": 11761000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "IP",
+    "quotesummary": 18619000000.0,
+    "yesterday": 15835000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "IVZ",
+    "quotesummary": 4400500000.0,
+    "yesterday": 6067000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "J",
+    "quotesummary": 12029783000.0,
+    "yesterday": 11500941000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "JPM",
+    "quotesummary": 177556000000.0,
+    "yesterday": 169439000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KEY",
+    "quotesummary": 4619000000.0,
+    "yesterday": 4396000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KEYS",
+    "quotesummary": 5375000000.0,
+    "yesterday": 4979000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KIM",
+    "quotesummary": 2019065000.0,
+    "yesterday": 2037014000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KMB",
+    "quotesummary": 20058000000.0,
+    "yesterday": 16805000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KKR",
+    "quotesummary": 7122040000.0,
+    "yesterday": 21640288000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "L",
+    "quotesummary": 14931000000.0,
+    "yesterday": 17239000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "LYB",
+    "quotesummary": 40302000000.0,
+    "yesterday": 33394000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MTB",
+    "quotesummary": 9279000000.0,
+    "yesterday": 9231000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MPC",
+    "quotesummary": 140412000000.0,
+    "yesterday": 138864000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MLM",
+    "quotesummary": 6536000000.0,
+    "yesterday": 5662000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MET",
+    "quotesummary": 73051000000.0,
+    "yesterday": 70131000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MRNA",
+    "quotesummary": 3236000000.0,
+    "yesterday": 3199000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MS",
+    "quotesummary": 61761000000.0,
+    "yesterday": 57621000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NDAQ",
+    "quotesummary": 4683000000.0,
+    "yesterday": 7400000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NI",
+    "quotesummary": 5515500000.0,
+    "yesterday": 5455100000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NVR",
+    "quotesummary": 10292425000.0,
+    "yesterday": 10543571000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "OXY",
+    "quotesummary": 26880000000.0,
+    "yesterday": 22019000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PCAR",
+    "quotesummary": 31564300000.0,
+    "yesterday": 33663800000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PSX",
+    "quotesummary": 145496000000.0,
+    "yesterday": 143153000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PNC",
+    "quotesummary": 21555000000.0,
+    "yesterday": 20809000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PFG",
+    "quotesummary": 15632300000.0,
+    "yesterday": 16127700000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PGR",
+    "quotesummary": 74424000000.0,
+    "yesterday": 75343000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PLD",
+    "quotesummary": 7514705000.0,
+    "yesterday": 8201610000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PRU",
+    "quotesummary": 68053000000.0,
+    "yesterday": 70675000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RJF",
+    "quotesummary": 14065000000.0,
+    "yesterday": 12639000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "O",
+    "quotesummary": 5043748000.0,
+    "yesterday": 5271142000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "REG",
+    "quotesummary": 1426030000.0,
+    "yesterday": 1453904000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RF",
+    "quotesummary": 7133000000.0,
+    "yesterday": 7083000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RKT",
+    "quotesummary": 4902000000.0,
+    "yesterday": 4932000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SPG",
+    "quotesummary": 5389760000.0,
+    "yesterday": 5963798000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SNA",
+    "quotesummary": 4707400000.0,
+    "yesterday": 5108400000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SKYD",
+    "quotesummary": 29213000000.0,
+    "yesterday": 29652000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "STT",
+    "quotesummary": 13000000000.0,
+    "yesterday": 12919000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SYF",
+    "quotesummary": 16125000000.0,
+    "yesterday": 15056000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TPL",
+    "quotesummary": 0.0,
+    "yesterday": 705823000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TKO",
+    "quotesummary": 2804300000.0,
+    "yesterday": 4884241000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TRV",
+    "quotesummary": 41941000000.0,
+    "yesterday": 46428000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TFC",
+    "quotesummary": 13490000000.0,
+    "yesterday": 13278000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "VYLR",
+    "quotesummary": 16908000000.0,
+    "yesterday": 9545000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WRB",
+    "quotesummary": 11548485000.0,
+    "yesterday": 13691128000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WMT",
+    "quotesummary": 674538000000.0,
+    "yesterday": 680985000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WELL",
+    "quotesummary": 7991118000.0,
+    "yesterday": 7853618000.0,
+    "agrees": false
+   }
+  ],
+  "3_three_years_before": [
+   {
+    "ticker": "MMM",
+    "quotesummary": 34229000000.0,
+    "yesterday": 26161000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AFL",
+    "quotesummary": 19502000000.0,
+    "yesterday": 19151000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ARE",
+    "quotesummary": 2588962000.0,
+    "yesterday": 2576040000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ALL",
+    "quotesummary": 50340000000.0,
+    "yesterday": 50617000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMCR",
+    "quotesummary": 14544000000.0,
+    "yesterday": 14694000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AIG",
+    "quotesummary": 56437000000.0,
+    "yesterday": 29975000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMT",
+    "quotesummary": 10711100000.0,
+    "yesterday": 9645400000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "APA",
+    "quotesummary": 12132000000.0,
+    "yesterday": 11075000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ADI",
+    "quotesummary": 12305539000.0,
+    "yesterday": 12013953000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "APO",
+    "quotesummary": 2619500000.0,
+    "yesterday": 10968000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMAT",
+    "quotesummary": 26517000000.0,
+    "yesterday": 25785000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ACGL",
+    "quotesummary": 11077189000.0,
+    "yesterday": 9613000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ARES",
+    "quotesummary": 2803171000.0,
+    "yesterday": 3055443000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AJG",
+    "quotesummary": 8420100000.0,
+    "yesterday": 8550600000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BALL",
+    "quotesummary": 15349000000.0,
+    "yesterday": 13372000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BAX",
+    "quotesummary": 15113000000.0,
+    "yesterday": 10057000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BDX",
+    "quotesummary": 19372000000.0,
+    "yesterday": 18870000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BRK-B",
+    "quotesummary": 302089000000.0,
+    "yesterday": 234121000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BX",
+    "quotesummary": 12590037000.0,
+    "yesterday": 7132632000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BNY",
+    "quotesummary": 16377000000.0,
+    "yesterday": 16186000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CARR",
+    "quotesummary": 20421000000.0,
+    "yesterday": 17288000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CBOE",
+    "quotesummary": 1741700000.0,
+    "yesterday": 3958500000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "COR",
+    "quotesummary": 262173411000.0,
+    "yesterday": 238587006000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CVX",
+    "quotesummary": 246252000000.0,
+    "yesterday": 235717000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CB",
+    "quotesummary": 38112000000.0,
+    "yesterday": 42975000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CI",
+    "quotesummary": 180642000000.0,
+    "yesterday": 179363000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "C",
+    "quotesummary": 75338000000.0,
+    "yesterday": 74480000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "COP",
+    "quotesummary": 82156000000.0,
+    "yesterday": 78494000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "COO",
+    "quotesummary": 3593200000.0,
+    "yesterday": 3308400000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GLW",
+    "quotesummary": 14805000000.0,
+    "yesterday": 14189000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DHR",
+    "quotesummary": 31471000000.0,
+    "yesterday": 26643000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DE",
+    "quotesummary": 55565000000.0,
+    "yesterday": 51282000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FANG",
+    "quotesummary": 9643000000.0,
+    "yesterday": 9566000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DLTR",
+    "quotesummary": 28331700000.0,
+    "yesterday": 15411500000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "D",
+    "quotesummary": 17174000000.0,
+    "yesterday": 13938000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DOV",
+    "quotesummary": 8508088000.0,
+    "yesterday": 7844174000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ECHO",
+    "quotesummary": 1998093000.0,
+    "yesterday": 18634246000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EW",
+    "quotesummary": 5382400000.0,
+    "yesterday": 4464000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ELV",
+    "quotesummary": 155660000000.0,
+    "yesterday": 156595000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EOG",
+    "quotesummary": 25702000000.0,
+    "yesterday": 29492000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EQT",
+    "quotesummary": 7497689000.0,
+    "yesterday": 12140621000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ESS",
+    "quotesummary": 1595675000.0,
+    "yesterday": 1606814000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EG",
+    "quotesummary": 12344000000.0,
+    "yesterday": 11985000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EXE",
+    "quotesummary": 9892000000.0,
+    "yesterday": 11443000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EXR",
+    "quotesummary": 1654735000.0,
+    "yesterday": 1924170000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "XOM",
+    "quotesummary": 413680000000.0,
+    "yesterday": 398675000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FDX",
+    "quotesummary": 93512000000.0,
+    "yesterday": 90155000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FIS",
+    "quotesummary": 14528000000.0,
+    "yesterday": 9720000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FITB",
+    "quotesummary": 8391000000.0,
+    "yesterday": 8102000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FISV",
+    "quotesummary": 16773000000.0,
+    "yesterday": 17737000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FLEX",
+    "quotesummary": 30346000000.0,
+    "yesterday": 28502000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "F",
+    "quotesummary": 148980000000.0,
+    "yesterday": 158057000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GE",
+    "quotesummary": 76555000000.0,
+    "yesterday": 29139000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GEN",
+    "quotesummary": 3338000000.0,
+    "yesterday": 3317000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GPN",
+    "quotesummary": 8091650000.0,
+    "yesterday": 8975515000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HIG",
+    "quotesummary": 22362000000.0,
+    "yesterday": 21854000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DOC",
+    "quotesummary": 2037878000.0,
+    "yesterday": 2061178000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HPE",
+    "quotesummary": 29135000000.0,
+    "yesterday": 28496000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HRL",
+    "quotesummary": 12110010000.0,
+    "yesterday": 12458806000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HPQ",
+    "quotesummary": 53718000000.0,
+    "yesterday": 62910000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "IBKR",
+    "quotesummary": 3213000000.0,
+    "yesterday": 4192000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ICE",
+    "quotesummary": 7292000000.0,
+    "yesterday": 9636000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "IVZ",
+    "quotesummary": 4645000000.0,
+    "yesterday": 6048900000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "J",
+    "quotesummary": 16352414000.0,
+    "yesterday": 9783074000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "JNJ",
+    "quotesummary": 94943000000.0,
+    "yesterday": 79990000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "JCI",
+    "quotesummary": 26793000000.0,
+    "yesterday": 22331000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "JPM",
+    "quotesummary": 128695000000.0,
+    "yesterday": 127727000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KEY",
+    "quotesummary": 7272000000.0,
+    "yesterday": 7026000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KEYS",
+    "quotesummary": 5464000000.0,
+    "yesterday": 5420000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KIM",
+    "quotesummary": 1710848000.0,
+    "yesterday": 1727684000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KKR",
+    "quotesummary": 6834162000.0,
+    "yesterday": 5565056000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "LH",
+    "quotesummary": 14876800000.0,
+    "yesterday": 11863900000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "L",
+    "quotesummary": 13613000000.0,
+    "yesterday": 14050000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MTB",
+    "quotesummary": 8178559000.0,
+    "yesterday": 8013000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MPC",
+    "quotesummary": 179952000000.0,
+    "yesterday": 177453000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MET",
+    "quotesummary": 75548000000.0,
+    "yesterday": 67409000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MRNA",
+    "quotesummary": 19263000000.0,
+    "yesterday": 18875000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MS",
+    "quotesummary": 53668000000.0,
+    "yesterday": 50210000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NDAQ",
+    "quotesummary": 3582000000.0,
+    "yesterday": 6226000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NWSA",
+    "quotesummary": 9879000000.0,
+    "yesterday": 8012000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NWS",
+    "quotesummary": 9879000000.0,
+    "yesterday": 8012000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NTRS",
+    "quotesummary": 6806800000.0,
+    "yesterday": 6761200000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NVR",
+    "quotesummary": 10326770000.0,
+    "yesterday": 10538287000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "OXY",
+    "quotesummary": 37095000000.0,
+    "yesterday": 36634000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PCAR",
+    "quotesummary": 27314300000.0,
+    "yesterday": 28819700000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PFE",
+    "quotesummary": 100330000000.0,
+    "yesterday": 101175000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PSX",
+    "quotesummary": 175702000000.0,
+    "yesterday": 169990000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PPG",
+    "quotesummary": 17652000000.0,
+    "yesterday": 15614000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PFG",
+    "quotesummary": 13475000000.0,
+    "yesterday": 17536100000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PGR",
+    "quotesummary": 51081100000.0,
+    "yesterday": 49587000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PLD",
+    "quotesummary": 4913171000.0,
+    "yesterday": 5973692000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PRU",
+    "quotesummary": 60050000000.0,
+    "yesterday": 56986000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PHM",
+    "quotesummary": 16228995000.0,
+    "yesterday": 16002979000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RJF",
+    "quotesummary": 11619000000.0,
+    "yesterday": 10851000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "O",
+    "quotesummary": 3299657000.0,
+    "yesterday": 3343681000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "REG",
+    "quotesummary": 1198171000.0,
+    "yesterday": 1224022000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RF",
+    "quotesummary": 7262000000.0,
+    "yesterday": 7165000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RVTY",
+    "quotesummary": 4611012000.0,
+    "yesterday": 3311822000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RKT",
+    "quotesummary": 4628000000.0,
+    "yesterday": 5684897000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SPGI",
+    "quotesummary": 11842000000.0,
+    "yesterday": 11181000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SN",
+    "quotesummary": 0.0,
+    "yesterday": 3717366000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SW",
+    "quotesummary": 13748524840.0,
+    "yesterday": 13509000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SNA",
+    "quotesummary": 4492800000.0,
+    "yesterday": 4842500000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SKYD",
+    "quotesummary": 30154000000.0,
+    "yesterday": 28586000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "STE",
+    "quotesummary": 4957839000.0,
+    "yesterday": 4536266000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SNPS",
+    "quotesummary": 5081542000.0,
+    "yesterday": 4615714000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TTWO",
+    "quotesummary": 5283600000.0,
+    "yesterday": 5349900000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TRV",
+    "quotesummary": 33763000000.0,
+    "yesterday": 36896000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TFC",
+    "quotesummary": 23177000000.0,
+    "yesterday": 19973000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WRB",
+    "quotesummary": 9561429000.0,
+    "yesterday": 11217429000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WMT",
+    "quotesummary": 605881000000.0,
+    "yesterday": 611289000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WFC",
+    "quotesummary": 73785000000.0,
+    "yesterday": 74368000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WELL",
+    "quotesummary": 5860615000.0,
+    "yesterday": 5776068000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WDC",
+    "quotesummary": 12318000000.0,
+    "yesterday": 6255000000.0,
+    "agrees": false
+   }
+  ],
+  "4_trailing_twelve_months": [
+   {
+    "ticker": "MMM",
+    "quotesummary": 25110000000.0,
+    "yesterday": 25247000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ABT",
+    "quotesummary": 48229000000.0,
+    "yesterday": 44328000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "A",
+    "quotesummary": 7551000000.0,
+    "yesterday": 7372000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AFL",
+    "quotesummary": 17039000000.0,
+    "yesterday": 16866000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ARE",
+    "quotesummary": 2759402000.0,
+    "yesterday": 2678713000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "LNT",
+    "quotesummary": 4504000000.0,
+    "yesterday": 4362000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ALL",
+    "quotesummary": 70230000000.0,
+    "yesterday": 69280000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMZN",
+    "quotesummary": 797455000000.0,
+    "yesterday": 716924000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AEE",
+    "quotesummary": 8932000000.0,
+    "yesterday": 8799000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMCR",
+    "quotesummary": 22405000000.0,
+    "yesterday": 23890000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMP",
+    "quotesummary": 19664000000.0,
+    "yesterday": 19829000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "APH",
+    "quotesummary": 33046900000.0,
+    "yesterday": 23094700000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "APA",
+    "quotesummary": 9404000000.0,
+    "yesterday": 9460000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ADI",
+    "quotesummary": 15179047000.0,
+    "yesterday": 13881744000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "APO",
+    "quotesummary": 5223000000.0,
+    "yesterday": 30813000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AMAT",
+    "quotesummary": 34446000000.0,
+    "yesterday": 30837000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ACGL",
+    "quotesummary": 15891000000.0,
+    "yesterday": 18071000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ARES",
+    "quotesummary": 4733885000.0,
+    "yesterday": 5763366000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ADSK",
+    "quotesummary": 8097000000.0,
+    "yesterday": 7790000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BAC",
+    "quotesummary": 120155000000.0,
+    "yesterday": 113097000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BDX",
+    "quotesummary": 20223000000.0,
+    "yesterday": 20840000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BRK-B",
+    "quotesummary": 399312000000.0,
+    "yesterday": 438990000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BBY",
+    "quotesummary": 42765000000.0,
+    "yesterday": 42201000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BX",
+    "quotesummary": 14387988000.0,
+    "yesterday": 13784998000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BNY",
+    "quotesummary": 21962000000.0,
+    "yesterday": 19759000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BA",
+    "quotesummary": 94913000000.0,
+    "yesterday": 89463000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "AVGO",
+    "quotesummary": 75465000000.0,
+    "yesterday": 89104000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BF-B",
+    "quotesummary": 3894000000.0,
+    "yesterday": 3915000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "BRO",
+    "quotesummary": 6909000000.0,
+    "yesterday": 6814000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CHRW",
+    "quotesummary": 18217726000.0,
+    "yesterday": 16232763000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CPT",
+    "quotesummary": 1553572000.0,
+    "yesterday": 1573544000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CBOE",
+    "quotesummary": 2843800000.0,
+    "yesterday": 5278400000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "COR",
+    "quotesummary": 337397299000.0,
+    "yesterday": 332771323000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CVX",
+    "quotesummary": 233333000000.0,
+    "yesterday": 225779000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CB",
+    "quotesummary": 48976000000.0,
+    "yesterday": 62426000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CHD",
+    "quotesummary": 6245600000.0,
+    "yesterday": 6203200000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CINF",
+    "quotesummary": 13275000000.0,
+    "yesterday": 12631000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "COP",
+    "quotesummary": 69818000000.0,
+    "yesterday": 67749000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CPRT",
+    "quotesummary": 4722123000.0,
+    "yesterday": 4666209000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GLW",
+    "quotesummary": 18576000000.0,
+    "yesterday": 17719000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CRWD",
+    "quotesummary": 5745320000.0,
+    "yesterday": 5396145000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DE",
+    "quotesummary": 41292000000.0,
+    "yesterday": 46882000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DELL",
+    "quotesummary": 179129000000.0,
+    "yesterday": 151197000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FANG",
+    "quotesummary": 18609000000.0,
+    "yesterday": 18466000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DLR",
+    "quotesummary": 7096302000.0,
+    "yesterday": 6112692000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DG",
+    "quotesummary": 44121081000.0,
+    "yesterday": 43637998000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DLTR",
+    "quotesummary": 20396100000.0,
+    "yesterday": 20068700000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DTE",
+    "quotesummary": 16665000000.0,
+    "yesterday": 15814000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DD",
+    "quotesummary": 7061000000.0,
+    "yesterday": 6849000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ELV",
+    "quotesummary": 199071000000.0,
+    "yesterday": 201831000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ETR",
+    "quotesummary": 14035376000.0,
+    "yesterday": 12946686000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EOG",
+    "quotesummary": 29728000000.0,
+    "yesterday": 29086000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EG",
+    "quotesummary": 13097000000.0,
+    "yesterday": 15800000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "P",
+    "quotesummary": 4757488000.0,
+    "yesterday": 4262150000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ES",
+    "quotesummary": 13756638000.0,
+    "yesterday": 13547244000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EXE",
+    "quotesummary": 9331000000.0,
+    "yesterday": 13970000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "EXR",
+    "quotesummary": 2974439000.0,
+    "yesterday": 3377542000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "XOM",
+    "quotesummary": 396627000000.0,
+    "yesterday": 388232000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FDX",
+    "quotesummary": 89479000000.0,
+    "yesterday": 94720000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FERG",
+    "quotesummary": 32744000000.0,
+    "yesterday": 30762000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FITB",
+    "quotesummary": 11741000000.0,
+    "yesterday": 11452000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FISV",
+    "quotesummary": 19390000000.0,
+    "yesterday": 20799000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "FLEX",
+    "quotesummary": 30954000000.0,
+    "yesterday": 27914000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "F",
+    "quotesummary": 173238000000.0,
+    "yesterday": 186965000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "GE",
+    "quotesummary": 49398000000.0,
+    "yesterday": 52575000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HIG",
+    "quotesummary": 29048000000.0,
+    "yesterday": 28543000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "DOC",
+    "quotesummary": 3007059000.0,
+    "yesterday": 3064825000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HPE",
+    "quotesummary": 46739000000.0,
+    "yesterday": 41871000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HRL",
+    "quotesummary": 12063194000.0,
+    "yesterday": 12146911000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HON",
+    "quotesummary": 29082000000.0,
+    "yesterday": 30716000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HPQ",
+    "quotesummary": 60527000000.0,
+    "yesterday": 59162000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "HBAN",
+    "quotesummary": 10452000000.0,
+    "yesterday": 10372000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ILMN",
+    "quotesummary": 4575000000.0,
+    "yesterday": 4343000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "IBKR",
+    "quotesummary": 7105000000.0,
+    "yesterday": 11504000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ICE",
+    "quotesummary": 10912000000.0,
+    "yesterday": 14049000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "IFF",
+    "quotesummary": 10053000000.0,
+    "yesterday": 9226000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "IVZ",
+    "quotesummary": 5234000000.0,
+    "yesterday": 7135300000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "J",
+    "quotesummary": 15776851000.0,
+    "yesterday": 14219216000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "JPM",
+    "quotesummary": 203153000000.0,
+    "yesterday": 198653000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KEY",
+    "quotesummary": 7974000000.0,
+    "yesterday": 7753000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KEYS",
+    "quotesummary": 7157000000.0,
+    "yesterday": 6582000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KKR",
+    "quotesummary": 9353456000.0,
+    "yesterday": 20098467000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "KR",
+    "quotesummary": 150341000000.0,
+    "yesterday": 149326000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "L",
+    "quotesummary": 0.0,
+    "yesterday": 18520000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "LOW",
+    "quotesummary": 92374000000.0,
+    "yesterday": 90432000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MTB",
+    "quotesummary": 9984000000.0,
+    "yesterday": 9835000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MPC",
+    "quotesummary": 176814000000.0,
+    "yesterday": 174800000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MRVL",
+    "quotesummary": 10531000000.0,
+    "yesterday": 9450300000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MDT",
+    "quotesummary": 37944000000.0,
+    "yesterday": 37541000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MET",
+    "quotesummary": 82855000000.0,
+    "yesterday": 80676000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MDLZ",
+    "quotesummary": 39898000000.0,
+    "yesterday": 38537000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "MS",
+    "quotesummary": 80156000000.0,
+    "yesterday": 74841000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NDAQ",
+    "quotesummary": 5780000000.0,
+    "yesterday": 9186000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NTAP",
+    "quotesummary": 7986000000.0,
+    "yesterday": 7391000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NI",
+    "quotesummary": 6946300000.0,
+    "yesterday": 6881500000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NTRS",
+    "quotesummary": 9356700000.0,
+    "yesterday": 8747100000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NVDA",
+    "quotesummary": 361807000000.0,
+    "yesterday": 302969000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "NVR",
+    "quotesummary": 9099148000.0,
+    "yesterday": 9339068000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "OXY",
+    "quotesummary": 25631000000.0,
+    "yesterday": 21614000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "OKTA",
+    "quotesummary": 3165000000.0,
+    "yesterday": 3073000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PCAR",
+    "quotesummary": 26861000000.0,
+    "yesterday": 29080500000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PSX",
+    "quotesummary": 172885000000.0,
+    "yesterday": 168192000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PNC",
+    "quotesummary": 25673000000.0,
+    "yesterday": 25212000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PFG",
+    "quotesummary": 16243400000.0,
+    "yesterday": 16628000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PGR",
+    "quotesummary": 86527000000.0,
+    "yesterday": 91699000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PLD",
+    "quotesummary": 8599534000.0,
+    "yesterday": 9363405000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "PRU",
+    "quotesummary": 57402000000.0,
+    "yesterday": 61414000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RJF",
+    "quotesummary": 15791000000.0,
+    "yesterday": 15000000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "O",
+    "quotesummary": 5750668000.0,
+    "yesterday": 6066845000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "REG",
+    "quotesummary": 1620368000.0,
+    "yesterday": 1553524000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RF",
+    "quotesummary": 7730000000.0,
+    "yesterday": 7674000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RVTY",
+    "quotesummary": 2903889000.0,
+    "yesterday": 2941761000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "RKT",
+    "quotesummary": 10597000000.0,
+    "yesterday": 10414401000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ROST",
+    "quotesummary": 25166806000.0,
+    "yesterday": 24511798000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "CRM",
+    "quotesummary": 45309000000.0,
+    "yesterday": 43938000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SPG",
+    "quotesummary": 6608983000.0,
+    "yesterday": 7153709000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SJM",
+    "quotesummary": 9110000000.0,
+    "yesterday": 9156900000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SNA",
+    "quotesummary": 4857900000.0,
+    "yesterday": 5265300000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "SKYD",
+    "quotesummary": 29433000000.0,
+    "yesterday": 28380000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "LUV",
+    "quotesummary": 31830000000.0,
+    "yesterday": 31546000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TTWO",
+    "quotesummary": 6324600000.0,
+    "yesterday": 6409700000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TGT",
+    "quotesummary": 109502000000.0,
+    "yesterday": 107705000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TER",
+    "quotesummary": 5000771000.0,
+    "yesterday": 4464031000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TJX",
+    "quotesummary": 63198000000.0,
+    "yesterday": 62363000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TRV",
+    "quotesummary": 43609000000.0,
+    "yesterday": 48921000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "TFC",
+    "quotesummary": 19594000000.0,
+    "yesterday": 20319000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "UDR",
+    "quotesummary": 1699660000.0,
+    "yesterday": 1712435000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "ULTA",
+    "quotesummary": 13179386000.0,
+    "yesterday": 12955517000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "VEEV",
+    "quotesummary": 3600298000.0,
+    "yesterday": 3458098000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "VYLR",
+    "quotesummary": 16132000000.0,
+    "yesterday": 10067000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WRB",
+    "quotesummary": 12696155000.0,
+    "yesterday": 14881604000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WMT",
+    "quotesummary": 743436000000.0,
+    "yesterday": 735840000000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WELL",
+    "quotesummary": 13793300000.0,
+    "yesterday": 10667136000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WSM",
+    "quotesummary": 8113517000.0,
+    "yesterday": 8005156000.0,
+    "agrees": false
+   },
+   {
+    "ticker": "WDAY",
+    "quotesummary": 10428000000.0,
+    "yesterday": 10155000000.0,
+    "agrees": false
+   }
+  ]
+ }
+}

@@ -24,6 +24,24 @@ Two things still outrank this file, and neither is negotiable:
 
 ## Open
 
+- **2026-12-08 - Yahoo stopped serving companies' "Total Revenue": one decision for you if it does not
+  come back.** *Opened by the 06:00 session, not by the owner.* Since the 02:00 run of 2026-12-08
+  Yahoo's statements carry no "Total Revenue" line, so four inputs (revenue growth, 3-year revenue
+  growth, EV/sales and the Beneish score - about 9 of the composite's 100 points) are empty for every
+  stock, and the publish check refuses the run. The site keeps showing the page of 2026-12-07, dated as
+  such; the trading bot sees a stale file and stands still. Three stand-ins from Yahoo were measured
+  against a bar written before each comparison (the same figure as yesterday within 0.5% for 98% of
+  stocks); none came close (86%, 83% and worse), so none was built. Reading revenue from the companies'
+  filings is a real research question, not a quick fix.
+  **Your decision, only if Yahoo still has no Total Revenue on the 02:00 run of Monday 2026-12-14:**
+  (a) **publish without the four inputs** - measured on the refused run: about three times an ordinary
+  day's reshuffle of the ranking, once (5 new names in the top 25, median stock moves 15 places), and
+  again when the data returns; the page would say so and the methodology version would change so the
+  bot can tell; or (b) **keep waiting** while a Monday session researches revenue from the filings.
+  Until then nothing changes and no session will loosen the check. The numbers:
+  `research/2026-12-08-yahoo-stopped-returning-total-revenue.md` section 6. If Yahoo's series returns,
+  a session closes this item.
+
 - **2026-12-01 - Fix the measuring instrument first: the back-test's share counts.** Owner, in chat,
   after asking what would make the tool better at picking stocks and being given four things in
   order (fix the back-test, widen the universe, judge over 6-12 months, fewer inputs): *"the fixing

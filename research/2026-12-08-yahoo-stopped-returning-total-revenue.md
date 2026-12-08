@@ -102,3 +102,74 @@ Nothing below was built or decided tonight. It is what was measured in passing.
 
 If the series is still missing at the 18:00 retry, this is the data loop's top open problem and
 outranks the day's rotation (`CLAUDE.md`, "The two loops").
+
+## 6. The 06:00 session: still missing, a third stand-in refused, and what waiting costs (2026-12-08)
+
+*Added by the 06:00 code session - a reader who did not write sections 1-5.*
+
+**Still missing at 06:10-06:35 CST.** `financials` / `quarterly_financials` for AAPL, MAR, MRNA and JPM
+carry "Operating Revenue" and no "Total Revenue"; asked directly, `annualTotalRevenue`,
+`quarterlyTotalRevenue` and `trailingTotalRevenue` return 0 points from **both** `query1` and `query2`
+(`annualOperatingRevenue` returns 4). It is not one host.
+
+**A third route, measured and REFUSED: the same provider's quoteSummary modules.** Yahoo's older
+`incomeStatementHistory` / `incomeStatementHistoryQuarterly` modules still carry a `totalRevenue` (four
+fiscal years, four quarters), and for Apple it equals the missing series to the dollar. Judged by
+section 3's criterion **unchanged** - written into the script's header and committed before the
+comparison over the universe ran (`research/measurements/2026-12-08-quotesummary-total-revenue.py`,
+output in the `.json` beside it):
+
+| | Compared | Within 0.5% | Share | Needed |
+|---|---|---|---|---|
+| Latest fiscal year | 503 | 415 | **82.5%** | 98% |
+| The year before | 499 | 397 | **79.6%** | 98% |
+| Three years before | 493 | 379 | **76.9%** | 98% |
+| Trailing twelve months | 499 | 364 | **73.0%** | 98% |
+
+Every sector is under the 90% floor. It is worse than Operating Revenue. The misses are not rounding:
+Apollo's latest year reads $4.5bn against $32.0bn, Amcor's $15.0bn against $23.5bn, Analog Devices'
+$15.2bn against $11.0bn; Agilent's and Applied Materials' "latest year" is a different fiscal year
+from the one the statements carried. Whatever feeds those modules is not the statement series the
+engine has scored on. It would also have carried only four quarters, so 496 of 503 stocks would have
+lost the same-quarter-a-year-earlier revenue growth they had yesterday. **Not built.**
+
+**The filings route is weaker than section 5's 91% suggests.** That figure is `sec_crosscheck`'s, and
+for revenue it compares the run's number with the filed revenue line **nearest Yahoo's own figure**
+(`sec_crosscheck.py`, module docstring, `near=`): companies file several revenue lines and which one
+Yahoo reports varies by company. With Yahoo's figure gone there is nothing to choose the line with,
+so any fixed rule agrees with yesterday's figures at most as often as 91%, and likely less. Scoring
+revenue from filings is therefore a research question - which line, chosen how, for which kinds of
+company - and not a bridge for an outage. It was not measured further today.
+
+**What publishing without the four metrics would do - measured on the refused run's own scores.** The
+refused run `920a82ef32fd` was scored in full with the four metrics missing for every stock (their
+weight shared inside their categories: EV/Sales 10 of Valuation's 100, Beneish 8 of Quality's, the two
+revenue growth metrics 40 of Growth's - about **9.2 of the composite's 100 points**). Against the
+published run of the day before, and against the five ordinary day-to-day changes before it:
+
+| | Spearman of composites | New top-25 names | Top-25 names now below 40 | Median rank move | 90th percentile |
+|---|---|---|---|---|---|
+| 12-07 -> 12-08 without the four | **0.980** | **5** | 0 | **15** | **45** |
+| Five ordinary days, 12-01 .. 12-07 | 0.993 - 0.9995 | 0 - 2 | 0 | 1 - 7 | 6 - 26 |
+
+So: about three times an ordinary day's reshuffle, once, and again when the series returns - inside
+the trading bot's own continuity gates (Spearman >= 0.90, <= 8 new top-25 names, <= 3 below 40), which
+is itself a reason for care: the bot would trade a ranking on a different metric set without anything
+in `kpis.methodology_version` saying so. (Scratch computation over `runs/*/05_final_scored.parquet`;
+part of the 12-08 move is a day of prices, as in every row of the table.)
+
+**What waiting costs, which is less than it looks.** The evidence the improvement engine counts is
+*effective* 1-month observations - non-overlapping windows, about one a month (`CLAUDE.md` row 0).
+A window needs one snapshot in it, not one every weekday, so a week of refused runs loses close to no
+effective observation; the newest `1m` run date is 2026-11-04 and its 40-day bound (2026-12-14) is
+fed by snapshots already taken. What a refused week does cost: the page and `signals.json` stay at
+2026-12-07 (dated as such; the bot declines a stale file and stands still), and one weekday of
+`1w` rows per day.
+
+**So this session's reading, for the owner to overrule:** keep the run refused while this is days old;
+the health gate is doing its job and no stand-in from Yahoo meets the bar. Publishing without the four
+metrics is the owner's decision (`CLAUDE.md` says not to loosen the gate for it), and the numbers above
+are what it would cost. It is put to him in `OWNER_FOCUS.md` (2026-12-08 item) with a date: if Yahoo
+still serves no Total Revenue on the 02:00 run of **Monday 2026-12-14**, a week of refusals, the choice
+is his - publish without the four (stated on the page, with a changelog entry and a methodology-version
+bump so the bot can see it), or keep waiting while a Monday researches the filings route properly.
