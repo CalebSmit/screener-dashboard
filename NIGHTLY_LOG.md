@@ -13492,3 +13492,72 @@ None. No scoring file, no `RESULT_PATHS` file, no ledger row. `METHODOLOGY_CHANG
 - Gate 3: `index.html` 1,005,438 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js`, `dashboard_detail.js` (none changed by this branch).
 - Gate 4: clean after the final commit.
 - Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests, claims gate, files restored byte for byte).
+
+## 2026-12-08 (13:00) - QUEUE. The morning's Next 2, the ACCEPTED registrant rule, built end to end: presample and extended months rebuilt, all 34 ledger rows rerun, all five pre-written criteria met; the research page's flawed-row count falls from 96 to 40 with the reason stated, and the survivorship test's first result is printed beside its rerun
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-08_060002.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-08_020001.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 14 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,749 passed, 1 skipped (the morning's gate 1 on this tree's base); after **4,753 passed, 1 skipped** (parallel, 4:29) - four new tests.
+**Owner queue / rotation:** no stash. The data loop's refusal is a source outage the morning session already worked and dated for the owner (2026-12-14); nothing new to do before the 18:00 retry (morning Next 1). No OPEN proposal (`write_brief.open_proposals()` empty). So the morning's Next 2: the registrant rule, the next step of the owner's top instrument item ("fix the measuring instrument first").
+
+### Did
+- **The rule** (`backtest_v2.carry_first_ciks_back`, applied in `_load_month_ciks`): before the first
+  revision with a CIK column (2014-05-31), a symbol takes that revision's registrant if it was a member
+  in every month between. `build_month`'s branch is untouched. No fallback (a build skipping the rule
+  silently would differ by exactly the rows it corrects). Two tests in `tests/test_backtest_v2.py`.
+- **Only the months it can reach were rebuilt**: `rebuild_months.py presample extended --base-run
+  ee8d481c489c --name registrant` (presample 30 min, extended 46 min beside the rerun); `main` and
+  `lookahead` start in 2020 and read the same registrants by construction. The cached months were
+  copied aside first (`logs/registrant-before/`, gitignored) for criterion 3.
+- **All five criteria, as written** (`research/measurements/2026-12-08-registrant-rule-criteria.py`/`.json`,
+  note section 9): (1) CB and JCI out of all 28 gap months, counted `symbol_reused`; (2) IR renamed to TT
+  in 28 of 28; (3) metrics identical in every cell in the 68 later months, and each gap month differs by
+  exactly CB, JCI out and TT in; (4) on the **built** code (`build_month` itself deciding, base run
+  `ee8d481c489c`): 120 windows, 1,694,045 decisions, **0 invented**, misses 616/406/81 exactly as the
+  note; (5) 0 gap months hold ACE+CB or TYC+JCI (56 pair-months before).
+- **Two corrections to the note, found by the build** (section 9): IR was not scored on Gardner
+  Denver's filings before - it was **not scored at all** (`no_price`), so the rule adds 28 member-months;
+  and inside the gap other stocks' scores move with their peer groups (median 0.01 composite points,
+  max 1.01). Outside the gap scores are identical against a control (the kept metrics ranked by today's
+  code) - the kept scores file predates the 12-04 sector-ranking change and differs everywhere for that.
+- **All 34 ledger rows rerun** (`rerun_experiments.py --jobs 3 --limit 32` beside the extended build,
+  safe because the universe test waits for everything else; then the control and the universe test) and
+  `report`. *Backtest observation, not decision-grade (rule 5):* pooled IC -0.00213 -> -0.00218, 0 of 28
+  better or worse, control t 5.69 unchanged, survivorship lead +0.031 -> +0.005 (first run +0.030 ->
+  +0.003), same reading.
+- **The research page** (reader-visible): the second reading of the survivorship rows was redone on the
+  rebuilt months by the 12-04 script unchanged (`2026-12-08-extended-second-read-after-registrant.py`):
+  **40 flawed of 5,653**, not 96. The page says what became of the other 56 (no longer duplicates, and
+  why) instead of letting the count fall silently, and - as the note's section 5 required - prints the
+  test's **first-run figures and date beside the latest** (it had been replacing them silently since the
+  12-04 sector rebuild moved them +0.030 -> +0.031). Two tests, two registered sentences, claim
+  `research.size_sentence` widened. Docs: `CLAUDE.md` priority 3, `plan/backtest-v2.md`, `OWNER_FOCUS.md`.
+
+### Evidence / research
+- The note's own pre-written criteria (section 5), all met; no return or IC used to decide anything.
+
+### Methodology changed
+- None for the live screener. The research engine's instrument changed (recorded in the note, the plan
+  and `OWNER_FOCUS.md`, as for the 12-02/12-03 instrument builds); `METHODOLOGY_CHANGELOG.md` untouched.
+
+### Tried and rejected
+- Checking criterion 3 on the kept **scores** file - it predates commit 8018a25 and would have "failed"
+  for a reason unrelated to the rule; replaced with a control ranked by today's code.
+
+### Set aside
+- Morning Next 1 (read the 18:00 retry log): not yet run at this hour.
+- Morning Next 3 (Monday 2026-12-14's research): not due.
+- Night entry's Next 3 (25 rows before "Show the next 50" on a phone): still no owner item; not a design day.
+- The registrant note's two other riders (dividends tag; bank rule/Beneish on the sector of the time):
+  not ACCEPTED builds of their own yet; the second has no source for a sub-industry of the time.
+
+### Next
+1. **Read `logs/datarun-2026-12-08_18*.log`** (morning Next 1 carried): if Yahoo's Total Revenue is back,
+   close the 2026-12-08 `OWNER_FOCUS.md` item and its `COMING_UP` line; if not, wait for the owner's date.
+2. The instrument's next step per `plan/backtest-v2.md`: nothing queued is ready to build - the riders
+   each need their own criteria met first. A Monday could take the profitability-form question (2026-12-07
+   note section 10) or the filings-revenue research the owner's option (b) needs.
+
+### Ship gates
+- Gate 1: 4,753 passed, 1 skipped. Gate 2: DRY-RUN PASSED. Gate 3: `index.html` 1,005,438 bytes; `node
+  --check` exit 0 on all three payload files (unchanged by this branch). Gate 4: clean after the final
+  commit. Gate 5: REHEARSAL PASSED (page tests, claims gate, files restored byte for byte).
