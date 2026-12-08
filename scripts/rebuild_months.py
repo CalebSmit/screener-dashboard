@@ -23,6 +23,10 @@ in ``v2_experiments.RESULT_PATHS``, and nothing in them changed to make it possi
     python scripts/rebuild_months.py lookahead               # the positive control's arm
     python scripts/rebuild_months.py presample main --minutes 8   # start shards for 8 minutes, then
                                                              # let the ones in flight finish
+    python scripts/rebuild_months.py presample main --base-run ee8d481c489c --name <change>
+                                                             # every shard on one named live run, so
+                                                             # the build differs from the cache only
+                                                             # by the change (see KEPT_BASE_RUNS)
 
 ``--minutes N`` stops new shards from starting after N minutes (a file named ``STOP`` in the run's
 log folder does the same at once); the exit status is then 2 and the same command resumes. Exit 0:
@@ -43,6 +47,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import functools
 import math
 import os
 import subprocess
@@ -134,10 +139,52 @@ def stopping(logs: Path, deadline: float | None, clock=time.time) -> str:
     return ""
 
 
-def _launch(era: str, k: int, K: int, logs: Path):
+# --base-run (2026-12-08, research/2026-12-08-registrant-before-the-cik-column.md sections 6 and 8).
+# Without it every shard borrows the static fields (sector, industry) of the NEWEST live run, which
+# changes five mornings a week - so a rebuild made to test one change cannot show that nothing else
+# moved ("no other row is added, removed or changed"): a sector relabel between two runs would move
+# rows too. Naming the run the cached months were built from (cache/v2_metrics/_build.json
+# "base_run") makes the old and new builds differ only by the change. backtest_v2.py reads the run
+# from runs/<id>/ and nowhere else; the data loop prunes runs/ to twenty runs (about four weeks), so a
+# run kept for this purpose lives in KEPT_BASE_RUNS, outside OneDrive and the prune, and is put back
+# into runs/ before the first shard starts.
+KEPT_BASE_RUNS = Path(os.environ.get("LOCALAPPDATA") or Path.home()) / "ScreenerRebuildBase"
+RAW = "00_raw_fetch.parquet"
+
+
+def shard_command(era: str, k: int, K: int, base_run: str = "") -> list[str]:
+    """The one command a shard runs - ``backtest_v2.py`` itself, never a second engine."""
+    extra = ["--base-run", base_run] if base_run else []
+    return [sys.executable, "backtest_v2.py", *era_args(era), *extra, "--shard", f"{k}/{K}"]
+
+
+def prepare_base_run(base_run: str, runs_dir: Path | None = None, kept: Path | None = None,
+                     say=print) -> str:
+    """"" when ``runs/<base_run>/`` holds the run's raw fetch (putting a kept copy back first if the
+    prune has removed it); otherwise why it cannot, so the rebuild stops before any shard starts -
+    one clear refusal rather than every shard failing on the same missing file.
+
+    The copy keeps file times (``shutil.copytree`` copies with ``copy2``): ``backtest_v2`` takes the
+    run with the newest raw-fetch *mtime* as its default, and a restored old run must never become it.
+    """
+    import shutil
+    runs_dir = runs_dir or ROOT / "runs"
+    kept = kept or KEPT_BASE_RUNS
+    if not base_run:
+        return ""
+    if (runs_dir / base_run / RAW).is_file():
+        return ""
+    if (kept / base_run / RAW).is_file():
+        shutil.copytree(kept / base_run, runs_dir / base_run, dirs_exist_ok=True)
+        say(f"base run {base_run}: restored to runs/ from {kept / base_run} (the prune had removed it)")
+        return ""
+    return (f"base run {base_run}: no {RAW} in {runs_dir / base_run} or in {kept / base_run} - "
+            "name a run that exists, or rebuild the months it is to be compared with")
+
+
+def _launch(era: str, k: int, K: int, logs: Path, base_run: str = ""):
     out = open(logs / f"{era}_shard{k}.txt", "w", encoding="utf-8")
-    return subprocess.Popen([sys.executable, "backtest_v2.py", *era_args(era), "--shard", f"{k}/{K}"],
-                            cwd=ROOT, stdout=out, stderr=subprocess.STDOUT)
+    return subprocess.Popen(shard_command(era, k, K, base_run), cwd=ROOT, stdout=out, stderr=subprocess.STDOUT)
 
 
 def _merge(era: str, K: int) -> tuple[int, str]:
@@ -221,13 +268,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--minutes", type=float, help="stop starting shards after this many minutes")
     ap.add_argument("--name", default=_dt.date.today().isoformat(), help="the run's name: logs/rebuild-<name>/")
     ap.add_argument("--pool", type=int, default=min(POOL, os.cpu_count() or POOL))
+    ap.add_argument("--base-run", default="",
+                    help="the live run every shard borrows its static fields from (backtest_v2.py --base-run); "
+                         "default the newest. Name the cached months' own (cache/v2_metrics/_build.json) when "
+                         "the rebuild must show that nothing but the change moved")
     a = ap.parse_args(argv)
     logs, cache = ROOT / "logs" / f"rebuild-{a.name}", ROOT / "cache"
     if a.status:
         print("\n".join(status(logs, cache) + [n for n in [class_facts_note()] if n]))
         return 0
+    why = prepare_base_run(a.base_run)
+    if why:
+        print(f"REFUSED: {why}")
+        return 1
     deadline = time.time() + 60 * a.minutes if a.minutes else None
-    return control(a.eras or ["presample", "main"], logs, cache, deadline, pool=max(1, a.pool))
+    launch = functools.partial(_launch, base_run=a.base_run)
+    return control(a.eras or ["presample", "main"], logs, cache, deadline, pool=max(1, a.pool), launch=launch)
 
 
 if __name__ == "__main__":

@@ -424,7 +424,11 @@ as filed and the split fault returns silently (the same module tests it); and a 
 minutes), because a controller that is stopped then loses minutes, not the run. **Since 2026-12-03
 that is one command, `python scripts/rebuild_months.py presample main`** (then `lookahead` for the
 control's arm; `--status`, `--minutes N` and a `STOP` file; `tests/test_rebuild_months.py`) - it
-skips any shard already built, so the same command resumes.
+skips any shard already built, so the same command resumes. **Since 2026-12-08, `--base-run <id>`**
+puts every shard on one named live run, so a rebuild made to test one change differs from the cached
+months only by that change; name the cached months' own (`cache/v2_metrics/_build.json`). A run kept
+for that purpose lives outside the prune in `%LOCALAPPDATA%\ScreenerRebuildBase` and is put back into
+`runs/` if pruned (`ee8d481c489c` is kept there; `research/2026-12-08-registrant-before-the-cik-column.md`).
 
 *The record as it stood before the build:*
 

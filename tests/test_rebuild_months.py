@@ -212,6 +212,66 @@ def test_it_runs_the_engine_and_nothing_else():
     assert "scripts/rebuild_months.py" not in X.RESULT_PATHS, "a scheduler cannot change a number"
 
 
+# --------------------------------------------------------------------------- --base-run (2026-12-08)
+# research/2026-12-08-registrant-before-the-cik-column.md sections 6 and 8: a rebuild that must show
+# "no other row changed" has to borrow the same live run's static fields as the cached months, and
+# that run has to survive the data loop's prune of runs/.
+def test_a_named_base_run_reaches_every_shard_and_none_is_added_without_one():
+    plain = R.shard_command("main", 3, 41)
+    named = R.shard_command("main", 3, 41, "ee8d481c489c")
+    assert "--base-run" not in plain, "an ordinary rebuild makes exactly the call it always made"
+    assert named[:2] == plain[:2] and named[-2:] == plain[-2:] == ["--shard", "3/41"]
+    assert named[named.index("--base-run") + 1] == "ee8d481c489c"
+    assert R.shard_command("presample", 0, 48, "x")[2:-2] == [*R.era_args("presample"), "--base-run", "x"]
+    src = (ROOT / "backtest_v2.py").read_text(encoding="utf-8")
+    assert 'add_argument("--base-run"' in src, "the engine's own flag - this script only passes it on"
+
+
+def _run_dir(root, name, mtime=1_000_000_000):
+    import os
+    d = root / name
+    d.mkdir(parents=True)
+    for f in (R.RAW, "meta.json"):
+        (d / f).write_text(f)
+        os.utime(d / f, (mtime, mtime))
+    return d
+
+
+def test_a_pruned_base_run_is_put_back_from_the_kept_copy_with_its_old_file_times(tmp_path):
+    runs, kept, said = tmp_path / "runs", tmp_path / "kept", []
+    runs.mkdir()
+    _run_dir(kept, "ee8d481c489c")
+    assert R.prepare_base_run("ee8d481c489c", runs, kept, say=said.append) == ""
+    assert (runs / "ee8d481c489c" / R.RAW).read_text() == R.RAW and (runs / "ee8d481c489c" / "meta.json").is_file()
+    assert (runs / "ee8d481c489c" / R.RAW).stat().st_mtime == 1_000_000_000, \
+        "backtest_v2 defaults to the newest raw fetch by mtime - a restored old run must not become it"
+    assert len(said) == 1 and "restored" in said[0]
+    said.clear()
+    assert R.prepare_base_run("ee8d481c489c", runs, kept, say=said.append) == "" and said == [], \
+        "present in runs/: nothing to do and nothing said"
+
+
+def test_a_base_run_that_exists_nowhere_stops_the_rebuild_before_any_shard(tmp_path, monkeypatch):
+    runs, kept = tmp_path / "runs", tmp_path / "kept"
+    runs.mkdir()
+    why = R.prepare_base_run("gone", runs, kept, say=lambda *_: None)
+    assert "gone" in why and R.RAW in why
+    assert R.prepare_base_run("", runs, kept) == "", "no name, no check: the default is the newest run"
+    monkeypatch.setattr(R, "KEPT_BASE_RUNS", kept)
+    monkeypatch.setattr(R, "control", lambda *a, **k: pytest.fail("no shard may start"))
+    assert R.main(["main", "--base-run", "no-such-run-a5f3", "--name", "t"]) == 1
+
+
+def test_main_hands_the_base_run_to_the_launcher(monkeypatch):
+    got = {}
+    monkeypatch.setattr(R, "prepare_base_run", lambda name: "")
+    monkeypatch.setattr(R, "control", lambda eras, logs, cache, deadline, pool, launch: got.update(
+        eras=eras, launch=launch) or 0)
+    assert R.main(["presample", "main", "--base-run", "ee8d481c489c", "--name", "t"]) == 0
+    assert got["eras"] == ["presample", "main"]
+    assert got["launch"].func is R._launch and got["launch"].keywords == {"base_run": "ee8d481c489c"}
+
+
 def test_the_plan_points_at_this_script():
     plan = (ROOT / "plan" / "backtest-v2.md").read_text(encoding="utf-8")
     assert "scripts/rebuild_months.py" in plan

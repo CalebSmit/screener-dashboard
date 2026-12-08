@@ -181,7 +181,11 @@ Read by a session that did not write sections 1-7. What was checked, not assumed
    on 2026-12-08 to `%LOCALAPPDATA%\ScreenerRebuildBase\ee8d481c489c` (20 files, 14.6 MB, compared
    byte for byte with the original). A rebuild after the prune reads it from there.
 
-The build order does not change: `--base-run` in `scripts/rebuild_months.py` first (section 6), then
-the rebuild with this rule alone, criteria 1-5, then `rebuild_months.py extended`, the 32-row rerun
+The build order does not change: `--base-run` in `scripts/rebuild_months.py` first (section 6) -
+**built the same morning**: `python scripts/rebuild_months.py presample main --base-run ee8d481c489c
+--name <change>` hands the run to every shard, puts a pruned run back into `runs/` from the kept copy
+(file times kept, so it never becomes the engine's "newest"), and refuses before any shard starts if
+the run exists in neither place (`tests/test_rebuild_months.py`, four tests) - then the rebuild with
+this rule alone, criteria 1-5, then `rebuild_months.py extended`, the 32-row rerun
 and `report`. It needs a whole session and is not this one's: the data loop is refused today for a
 source outage (`research/2026-12-08-yahoo-stopped-returning-total-revenue.md`), and that outranks it.
