@@ -210,3 +210,65 @@ def test_on_a_wide_screen_nothing_is_folded_or_rearranged(browser, page_url):
         assert errors == []
     finally:
         ctx.close()
+
+
+def test_on_a_phone_a_row_of_like_things_scrolls_sideways_and_no_caveat_does(browser, page_url):
+    """Owner, 2026-12-08: "consider making things scrollable to the right and left, so it reduces how
+    long everything is." Three things on this page are rows of like things, and on a phone each is now
+    one: the contents list (467 px of links -> a 91 px strip), the two trading-rule tables (736 px each
+    as stacked cards -> 263 px tables under a pinned Period column) and each group of statistic tiles
+    (three short rows, figure left).
+
+    What has to stay true: the page itself never scrolls sideways; every contents link is still a
+    44 px target on one line; the table's first column stays put while the rest moves, and its last
+    column can be brought fully into view; and the two sections that are never folded - the caveats -
+    hold nothing that scrolls sideways, because a caveat a reader has to swipe to is a caveat hidden.
+    """
+    ctx, page, errors = _open(browser, page_url)
+    try:
+        page.wait_for_function(ARMED, timeout=WAIT)
+        toc = page.evaluate("""() => { const ol = document.querySelector('.toc ol'), a = [...ol.querySelectorAll('a')];
+            return { scroll: ol.scrollWidth, client: ol.clientWidth, height: document.querySelector('.toc').offsetHeight, links: a.length,
+                     shortest: Math.min(...a.map(x => x.getBoundingClientRect().height)),
+                     lines: new Set(a.map(x => Math.round(x.getBoundingClientRect().top))).size }; }""")
+        assert toc["links"] == len(FOLDED) + len(ALWAYS_OPEN), toc
+        assert toc["scroll"] > toc["client"] and toc["lines"] == 1 and toc["height"] < 140, toc
+        assert toc["shortest"] >= 44, toc
+
+        page.click("#trading-rule .sec-t")
+        page.wait_for_function("document.getElementById('trading-rule-body').getBoundingClientRect().height > 500", timeout=WAIT)
+        t = page.evaluate("""() => { const w = document.querySelector('#trading-rule .tw'), tb = w.querySelector('table');
+            const left = () => tb.querySelector('td.per').getBoundingClientRect().left;
+            const before = left(); w.scrollLeft = w.scrollWidth;
+            return { scroll: w.scrollWidth, client: w.clientWidth, height: w.offsetHeight, rows: tb.querySelectorAll('tbody tr').length,
+                     pinned: [before, left()], lastRight: tb.querySelector('tbody tr td:last-child').getBoundingClientRect().right, view: innerWidth,
+                     head: getComputedStyle(tb.querySelector('thead')).display }; }""")
+        assert t["scroll"] > t["client"] + 100 and t["head"] == "table-header-group", t   # a table again, wider than the screen
+        assert t["height"] < 120 * t["rows"] + 120, t                                     # rows, not a card per row
+        assert abs(t["pinned"][0] - t["pinned"][1]) < 1, t                                # the period stays put
+        assert t["lastRight"] <= t["view"] + 0.5, t                                       # and the last column arrives whole
+        assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+
+        page.click("#best-backtest .sec-t")
+        page.wait_for_function("document.getElementById('best-backtest-body').getBoundingClientRect().height > 300", timeout=WAIT)
+        tiles = page.evaluate("""[...document.querySelectorAll('#best-backtest .stat')].map(e => { const v = e.querySelector('.v').getBoundingClientRect(),
+            k = e.querySelector('.k').getBoundingClientRect(); return [k.left >= v.right, e.getBoundingClientRect().right <= innerWidth]; })""")
+        assert tiles and all(beside and inside for beside, inside in tiles), tiles         # figure left, what it is right, all on screen
+
+        sideways = page.evaluate("""['what-it-means', 'limits'].flatMap(id => [...document.getElementById(id).querySelectorAll('*')]
+            .filter(e => getComputedStyle(e).overflowX !== 'visible' && e.scrollWidth > e.clientWidth + 1).map(e => id + ' ' + e.className))""")
+        assert sideways == [], sideways
+
+        page.emulate_media(media="print")
+        assert page.evaluate("getComputedStyle(document.querySelector('#trading-rule td.per')).position") == "static"
+        assert errors == []
+    finally:
+        ctx.close()
+    ctx, page, errors = _open(browser, page_url, 1280, 900)
+    try:
+        wide = page.evaluate("""() => { const ol = document.querySelector('.toc ol'), w = document.querySelector('#trading-rule .tw');
+            return [ol.scrollWidth <= ol.clientWidth + 1, w.scrollWidth <= w.clientWidth + 1, getComputedStyle(w.querySelector('td.per')).position]; }""")
+        assert wide == [True, True, "static"], wide
+        assert errors == []
+    finally:
+        ctx.close()

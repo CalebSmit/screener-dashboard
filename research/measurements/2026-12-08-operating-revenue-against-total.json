@@ -1,0 +1,2366 @@
+{
+ "as_of": "2026-12-08",
+ "yesterday_run": "d6b47dd892a7",
+ "tolerance": 0.005,
+ "needed_share": 0.98,
+ "sector_floor": 0.9,
+ "stocks": 503,
+ "pull_errors": 0,
+ "stocks_with_total_revenue_row_today": 0,
+ "stocks_with_operating_revenue_row_today": 503,
+ "summary": {
+  "1_latest_year": {
+   "compared": 502,
+   "within_0.5pct": 434,
+   "share": 0.86454,
+   "passes": false
+  },
+  "2_year_before": {
+   "compared": 502,
+   "within_0.5pct": 430,
+   "share": 0.85657,
+   "passes": false
+  },
+  "3_three_years_before": {
+   "compared": 500,
+   "within_0.5pct": 431,
+   "share": 0.862,
+   "passes": false
+  },
+  "4_trailing_twelve_months": {
+   "compared": 491,
+   "within_0.5pct": 399,
+   "share": 0.81263,
+   "passes": false
+  }
+ },
+ "by_sector": {
+  "Communication Services": {
+   "1_latest_year": {
+    "compared": 22,
+    "share": 0.6364
+   },
+   "2_year_before": {
+    "compared": 22,
+    "share": 0.6364
+   },
+   "3_three_years_before": {
+    "compared": 22,
+    "share": 0.7273
+   },
+   "4_trailing_twelve_months": {
+    "compared": 22,
+    "share": 0.5909
+   }
+  },
+  "Consumer Discretionary": {
+   "1_latest_year": {
+    "compared": 48,
+    "share": 0.8542
+   },
+   "2_year_before": {
+    "compared": 48,
+    "share": 0.8542
+   },
+   "3_three_years_before": {
+    "compared": 48,
+    "share": 0.8542
+   },
+   "4_trailing_twelve_months": {
+    "compared": 48,
+    "share": 0.8333
+   }
+  },
+  "Consumer Staples": {
+   "1_latest_year": {
+    "compared": 33,
+    "share": 0.8485
+   },
+   "2_year_before": {
+    "compared": 33,
+    "share": 0.8485
+   },
+   "3_three_years_before": {
+    "compared": 32,
+    "share": 0.8438
+   },
+   "4_trailing_twelve_months": {
+    "compared": 31,
+    "share": 0.8065
+   }
+  },
+  "Energy": {
+   "1_latest_year": {
+    "compared": 21,
+    "share": 0.8571
+   },
+   "2_year_before": {
+    "compared": 21,
+    "share": 0.8095
+   },
+   "3_three_years_before": {
+    "compared": 21,
+    "share": 0.8095
+   },
+   "4_trailing_twelve_months": {
+    "compared": 21,
+    "share": 0.8095
+   }
+  },
+  "Financials": {
+   "1_latest_year": {
+    "compared": 77,
+    "share": 0.8701
+   },
+   "2_year_before": {
+    "compared": 77,
+    "share": 0.8701
+   },
+   "3_three_years_before": {
+    "compared": 77,
+    "share": 0.8701
+   },
+   "4_trailing_twelve_months": {
+    "compared": 74,
+    "share": 0.8649
+   }
+  },
+  "Health Care": {
+   "1_latest_year": {
+    "compared": 59,
+    "share": 0.8475
+   },
+   "2_year_before": {
+    "compared": 59,
+    "share": 0.8475
+   },
+   "3_three_years_before": {
+    "compared": 59,
+    "share": 0.8305
+   },
+   "4_trailing_twelve_months": {
+    "compared": 58,
+    "share": 0.8103
+   }
+  },
+  "Industrials": {
+   "1_latest_year": {
+    "compared": 82,
+    "share": 0.8902
+   },
+   "2_year_before": {
+    "compared": 82,
+    "share": 0.8902
+   },
+   "3_three_years_before": {
+    "compared": 81,
+    "share": 0.9012
+   },
+   "4_trailing_twelve_months": {
+    "compared": 82,
+    "share": 0.8171
+   }
+  },
+  "Information Technology": {
+   "1_latest_year": {
+    "compared": 76,
+    "share": 0.9605
+   },
+   "2_year_before": {
+    "compared": 76,
+    "share": 0.9605
+   },
+   "3_three_years_before": {
+    "compared": 76,
+    "share": 0.9737
+   },
+   "4_trailing_twelve_months": {
+    "compared": 74,
+    "share": 0.9324
+   }
+  },
+  "Materials": {
+   "1_latest_year": {
+    "compared": 24,
+    "share": 0.9583
+   },
+   "2_year_before": {
+    "compared": 24,
+    "share": 0.9583
+   },
+   "3_three_years_before": {
+    "compared": 24,
+    "share": 0.9583
+   },
+   "4_trailing_twelve_months": {
+    "compared": 24,
+    "share": 0.9583
+   }
+  },
+  "Real Estate": {
+   "1_latest_year": {
+    "compared": 30,
+    "share": 0.8
+   },
+   "2_year_before": {
+    "compared": 30,
+    "share": 0.8
+   },
+   "3_three_years_before": {
+    "compared": 30,
+    "share": 0.8
+   },
+   "4_trailing_twelve_months": {
+    "compared": 29,
+    "share": 0.6207
+   }
+  },
+  "Utilities": {
+   "1_latest_year": {
+    "compared": 30,
+    "share": 0.7667
+   },
+   "2_year_before": {
+    "compared": 30,
+    "share": 0.6667
+   },
+   "3_three_years_before": {
+    "compared": 30,
+    "share": 0.6667
+   },
+   "4_trailing_twelve_months": {
+    "compared": 28,
+    "share": 0.5714
+   }
+  }
+ },
+ "sectors_under_the_floor": [
+  "Communication Services",
+  "Consumer Discretionary",
+  "Consumer Staples",
+  "Energy",
+  "Financials",
+  "Health Care",
+  "Industrials",
+  "Real Estate",
+  "Utilities"
+ ],
+ "verdict": "criterion fails: no fallback",
+ "outside_tolerance": {
+  "1_latest_year": [
+   {
+    "ticker": "LNT",
+    "sector": "Utilities",
+    "operating_today": 4273000000.0,
+    "total_yesterday": 4362000000.0,
+    "ratio": 0.9796
+   },
+   {
+    "ticker": "MO",
+    "sector": "Consumer Staples",
+    "operating_today": 23279000000.0,
+    "total_yesterday": 20139000000.0,
+    "ratio": 1.1559
+   },
+   {
+    "ticker": "AEP",
+    "sector": "Utilities",
+    "operating_today": 21350000000.0,
+    "total_yesterday": 21876000000.0,
+    "ratio": 0.976
+   },
+   {
+    "ticker": "AMGN",
+    "sector": "Health Care",
+    "operating_today": 35148000000.0,
+    "total_yesterday": 36751000000.0,
+    "ratio": 0.9564
+   },
+   {
+    "ticker": "AJG",
+    "sector": "Financials",
+    "operating_today": 12988000000.0,
+    "total_yesterday": 13942000000.0,
+    "ratio": 0.9316
+   },
+   {
+    "ticker": "ADSK",
+    "sector": "Information Technology",
+    "operating_today": 6776000000.0,
+    "total_yesterday": 7206000000.0,
+    "ratio": 0.9403
+   },
+   {
+    "ticker": "BMY",
+    "sector": "Health Care",
+    "operating_today": 47203000000.0,
+    "total_yesterday": 48195000000.0,
+    "ratio": 0.9794
+   },
+   {
+    "ticker": "BF-B",
+    "sector": "Consumer Staples",
+    "operating_today": 5082000000.0,
+    "total_yesterday": 3928000000.0,
+    "ratio": 1.2938
+   },
+   {
+    "ticker": "CVNA",
+    "sector": "Consumer Discretionary",
+    "operating_today": 18589000000.0,
+    "total_yesterday": 20322000000.0,
+    "ratio": 0.9147
+   },
+   {
+    "ticker": "CASY",
+    "sector": "Consumer Staples",
+    "operating_today": 16955849000.0,
+    "total_yesterday": 17561101000.0,
+    "ratio": 0.9655
+   },
+   {
+    "ticker": "CDW",
+    "sector": "Information Technology",
+    "operating_today": 22309300000.0,
+    "total_yesterday": 22424100000.0,
+    "ratio": 0.9949
+   },
+   {
+    "ticker": "CNC",
+    "sector": "Health Care",
+    "operating_today": 174581000000.0,
+    "total_yesterday": 194777000000.0,
+    "ratio": 0.8963
+   },
+   {
+    "ticker": "CHTR",
+    "sector": "Communication Services",
+    "operating_today": 51363000000.0,
+    "total_yesterday": 54774000000.0,
+    "ratio": 0.9377
+   },
+   {
+    "ticker": "CI",
+    "sector": "Health Care",
+    "operating_today": 256933000000.0,
+    "total_yesterday": 273854000000.0,
+    "ratio": 0.9382
+   },
+   {
+    "ticker": "CTAS",
+    "sector": "Industrials",
+    "operating_today": 8621624000.0,
+    "total_yesterday": 11264761000.0,
+    "ratio": 0.7654
+   },
+   {
+    "ticker": "CME",
+    "sector": "Financials",
+    "operating_today": 6084200000.0,
+    "total_yesterday": 6520600000.0,
+    "ratio": 0.9331
+   },
+   {
+    "ticker": "COIN",
+    "sector": "Financials",
+    "operating_today": 6883438000.0,
+    "total_yesterday": 7181325000.0,
+    "ratio": 0.9585
+   },
+   {
+    "ticker": "STZ",
+    "sector": "Consumer Staples",
+    "operating_today": 9755500000.0,
+    "total_yesterday": 9139000000.0,
+    "ratio": 1.0675
+   },
+   {
+    "ticker": "CSX",
+    "sector": "Industrials",
+    "operating_today": 13562000000.0,
+    "total_yesterday": 14092000000.0,
+    "ratio": 0.9624
+   },
+   {
+    "ticker": "DVA",
+    "sector": "Health Care",
+    "operating_today": 13007186000.0,
+    "total_yesterday": 13643069000.0,
+    "ratio": 0.9534
+   },
+   {
+    "ticker": "DAL",
+    "sector": "Industrials",
+    "operating_today": 52668000000.0,
+    "total_yesterday": 63364000000.0,
+    "ratio": 0.8312
+   },
+   {
+    "ticker": "EVRG",
+    "sector": "Utilities",
+    "operating_today": 5705100000.0,
+    "total_yesterday": 5961600000.0,
+    "ratio": 0.957
+   },
+   {
+    "ticker": "FRT",
+    "sector": "Real Estate",
+    "operating_today": 1246604000.0,
+    "total_yesterday": 1278975000.0,
+    "ratio": 0.9747
+   },
+   {
+    "ticker": "FE",
+    "sector": "Utilities",
+    "operating_today": 14500000000.0,
+    "total_yesterday": 15090000000.0,
+    "ratio": 0.9609
+   },
+   {
+    "ticker": "FOXA",
+    "sector": "Communication Services",
+    "operating_today": 15397000000.0,
+    "total_yesterday": 17126000000.0,
+    "ratio": 0.899
+   },
+   {
+    "ticker": "BEN",
+    "sector": "Financials",
+    "operating_today": 9362000000.0,
+    "total_yesterday": 9415300000.0,
+    "ratio": 0.9943
+   },
+   {
+    "ticker": "FOX",
+    "sector": "Communication Services",
+    "operating_today": 15397000000.0,
+    "total_yesterday": 17126000000.0,
+    "ratio": 0.899
+   },
+   {
+    "ticker": "IT",
+    "sector": "Information Technology",
+    "operating_today": 6269812000.0,
+    "total_yesterday": 6497226000.0,
+    "ratio": 0.965
+   },
+   {
+    "ticker": "HCA",
+    "sector": "Health Care",
+    "operating_today": 73142000000.0,
+    "total_yesterday": 75600000000.0,
+    "ratio": 0.9675
+   },
+   {
+    "ticker": "HLT",
+    "sector": "Consumer Discretionary",
+    "operating_today": 4702000000.0,
+    "total_yesterday": 12039000000.0,
+    "ratio": 0.3906
+   },
+   {
+    "ticker": "HST",
+    "sector": "Real Estate",
+    "operating_today": 5510000000.0,
+    "total_yesterday": 6114000000.0,
+    "ratio": 0.9012
+   },
+   {
+    "ticker": "IBKR",
+    "sector": "Financials",
+    "operating_today": 9931000000.0,
+    "total_yesterday": 10222000000.0,
+    "ratio": 0.9715
+   },
+   {
+    "ticker": "IVZ",
+    "sector": "Financials",
+    "operating_today": 6174900000.0,
+    "total_yesterday": 6377100000.0,
+    "ratio": 0.9683
+   },
+   {
+    "ticker": "KMI",
+    "sector": "Energy",
+    "operating_today": 16745000000.0,
+    "total_yesterday": 16937000000.0,
+    "ratio": 0.9887
+   },
+   {
+    "ticker": "LOW",
+    "sector": "Consumer Discretionary",
+    "operating_today": 84894000000.0,
+    "total_yesterday": 86286000000.0,
+    "ratio": 0.9839
+   },
+   {
+    "ticker": "MAR",
+    "sector": "Consumer Discretionary",
+    "operating_today": 7117000000.0,
+    "total_yesterday": 26186000000.0,
+    "ratio": 0.2718
+   },
+   {
+    "ticker": "MCD",
+    "sector": "Consumer Discretionary",
+    "operating_today": 26238000000.0,
+    "total_yesterday": 26885000000.0,
+    "ratio": 0.9759
+   },
+   {
+    "ticker": "META",
+    "sector": "Communication Services",
+    "operating_today": 198382000000.0,
+    "total_yesterday": 200966000000.0,
+    "ratio": 0.9871
+   },
+   {
+    "ticker": "MRNA",
+    "sector": "Health Care",
+    "operating_today": 3304000000.0,
+    "total_yesterday": 1922000000.0,
+    "ratio": 1.719
+   },
+   {
+    "ticker": "NDAQ",
+    "sector": "Financials",
+    "operating_today": 8201000000.0,
+    "total_yesterday": 8262000000.0,
+    "ratio": 0.9926
+   },
+   {
+    "ticker": "NWSA",
+    "sector": "Communication Services",
+    "operating_today": 8350000000.0,
+    "total_yesterday": 9028000000.0,
+    "ratio": 0.9249
+   },
+   {
+    "ticker": "NWS",
+    "sector": "Communication Services",
+    "operating_today": 8350000000.0,
+    "total_yesterday": 9028000000.0,
+    "ratio": 0.9249
+   },
+   {
+    "ticker": "NI",
+    "sector": "Utilities",
+    "operating_today": 6522800000.0,
+    "total_yesterday": 6642200000.0,
+    "ratio": 0.982
+   },
+   {
+    "ticker": "NRG",
+    "sector": "Utilities",
+    "operating_today": 30425000000.0,
+    "total_yesterday": 30713000000.0,
+    "ratio": 0.9906
+   },
+   {
+    "ticker": "PAYX",
+    "sector": "Industrials",
+    "operating_today": 6301100000.0,
+    "total_yesterday": 6512000000.0,
+    "ratio": 0.9676
+   },
+   {
+    "ticker": "PM",
+    "sector": "Consumer Staples",
+    "operating_today": 93859000000.0,
+    "total_yesterday": 40648000000.0,
+    "ratio": 2.3091
+   },
+   {
+    "ticker": "RDDT",
+    "sector": "Communication Services",
+    "operating_today": 2062480000.0,
+    "total_yesterday": 2202506000.0,
+    "ratio": 0.9364
+   },
+   {
+    "ticker": "O",
+    "sector": "Real Estate",
+    "operating_today": 5437332000.0,
+    "total_yesterday": 5749377000.0,
+    "ratio": 0.9457
+   },
+   {
+    "ticker": "REGN",
+    "sector": "Health Care",
+    "operating_today": 13640300000.0,
+    "total_yesterday": 14342900000.0,
+    "ratio": 0.951
+   },
+   {
+    "ticker": "RSG",
+    "sector": "Industrials",
+    "operating_today": 15767000000.0,
+    "total_yesterday": 16591000000.0,
+    "ratio": 0.9503
+   },
+   {
+    "ticker": "HOOD",
+    "sector": "Financials",
+    "operating_today": 4142000000.0,
+    "total_yesterday": 4473000000.0,
+    "ratio": 0.926
+   },
+   {
+    "ticker": "SN",
+    "sector": "Consumer Discretionary",
+    "operating_today": 5572850000.0,
+    "total_yesterday": 6399188000.0,
+    "ratio": 0.8709
+   },
+   {
+    "ticker": "SPG",
+    "sector": "Real Estate",
+    "operating_today": 5983586000.0,
+    "total_yesterday": 6364505000.0,
+    "ratio": 0.9401
+   },
+   {
+    "ticker": "SNA",
+    "sector": "Industrials",
+    "operating_today": 5122200000.0,
+    "total_yesterday": 5156100000.0,
+    "ratio": 0.9934
+   },
+   {
+    "ticker": "SO",
+    "sector": "Utilities",
+    "operating_today": 28269000000.0,
+    "total_yesterday": 29553000000.0,
+    "ratio": 0.9566
+   },
+   {
+    "ticker": "LUV",
+    "sector": "Industrials",
+    "operating_today": 25706000000.0,
+    "total_yesterday": 28063000000.0,
+    "ratio": 0.916
+   },
+   {
+    "ticker": "SBUX",
+    "sector": "Consumer Discretionary",
+    "operating_today": 35556000000.0,
+    "total_yesterday": 37910600000.0,
+    "ratio": 0.9379
+   },
+   {
+    "ticker": "TMUS",
+    "sector": "Communication Services",
+    "operating_today": 87278000000.0,
+    "total_yesterday": 88309000000.0,
+    "ratio": 0.9883
+   },
+   {
+    "ticker": "UNP",
+    "sector": "Industrials",
+    "operating_today": 23220000000.0,
+    "total_yesterday": 24510000000.0,
+    "ratio": 0.9474
+   },
+   {
+    "ticker": "UAL",
+    "sector": "Industrials",
+    "operating_today": 55217000000.0,
+    "total_yesterday": 59070000000.0,
+    "ratio": 0.9348
+   },
+   {
+    "ticker": "VLO",
+    "sector": "Energy",
+    "operating_today": 129435000000.0,
+    "total_yesterday": 122687000000.0,
+    "ratio": 1.055
+   },
+   {
+    "ticker": "VTR",
+    "sector": "Real Estate",
+    "operating_today": 5790377000.0,
+    "total_yesterday": 5833980000.0,
+    "ratio": 0.9925
+   },
+   {
+    "ticker": "VTRS",
+    "sector": "Health Care",
+    "operating_today": 23732900000.0,
+    "total_yesterday": 14299900000.0,
+    "ratio": 1.6597
+   },
+   {
+    "ticker": "VICI",
+    "sector": "Real Estate",
+    "operating_today": 3928637000.0,
+    "total_yesterday": 4006116000.0,
+    "ratio": 0.9807
+   },
+   {
+    "ticker": "V",
+    "sector": "Financials",
+    "operating_today": 58543000000.0,
+    "total_yesterday": 45903000000.0,
+    "ratio": 1.2754
+   },
+   {
+    "ticker": "VMC",
+    "sector": "Materials",
+    "operating_today": 6932800000.0,
+    "total_yesterday": 7941100000.0,
+    "ratio": 0.873
+   },
+   {
+    "ticker": "WMB",
+    "sector": "Energy",
+    "operating_today": 11830000000.0,
+    "total_yesterday": 11950000000.0,
+    "ratio": 0.99
+   },
+   {
+    "ticker": "WTW",
+    "sector": "Financials",
+    "operating_today": 9056000000.0,
+    "total_yesterday": 9708000000.0,
+    "ratio": 0.9328
+   }
+  ],
+  "2_year_before": [
+   {
+    "ticker": "LNT",
+    "sector": "Utilities",
+    "operating_today": 3891000000.0,
+    "total_yesterday": 3981000000.0,
+    "ratio": 0.9774
+   },
+   {
+    "ticker": "MO",
+    "sector": "Consumer Staples",
+    "operating_today": 24018000000.0,
+    "total_yesterday": 20444000000.0,
+    "ratio": 1.1748
+   },
+   {
+    "ticker": "AEP",
+    "sector": "Utilities",
+    "operating_today": 19239000000.0,
+    "total_yesterday": 19721000000.0,
+    "ratio": 0.9756
+   },
+   {
+    "ticker": "AMGN",
+    "sector": "Health Care",
+    "operating_today": 32026000000.0,
+    "total_yesterday": 33424000000.0,
+    "ratio": 0.9582
+   },
+   {
+    "ticker": "AJG",
+    "sector": "Financials",
+    "operating_today": 10774000000.0,
+    "total_yesterday": 11555000000.0,
+    "ratio": 0.9324
+   },
+   {
+    "ticker": "ADSK",
+    "sector": "Information Technology",
+    "operating_today": 5758000000.0,
+    "total_yesterday": 6131000000.0,
+    "ratio": 0.9392
+   },
+   {
+    "ticker": "BMY",
+    "sector": "Health Care",
+    "operating_today": 47257000000.0,
+    "total_yesterday": 48300000000.0,
+    "ratio": 0.9784
+   },
+   {
+    "ticker": "BF-B",
+    "sector": "Consumer Staples",
+    "operating_today": 5056000000.0,
+    "total_yesterday": 3975000000.0,
+    "ratio": 1.2719
+   },
+   {
+    "ticker": "CVNA",
+    "sector": "Consumer Discretionary",
+    "operating_today": 12522000000.0,
+    "total_yesterday": 13673000000.0,
+    "ratio": 0.9158
+   },
+   {
+    "ticker": "CASY",
+    "sector": "Consumer Staples",
+    "operating_today": 15531682000.0,
+    "total_yesterday": 15940899000.0,
+    "ratio": 0.9743
+   },
+   {
+    "ticker": "CDW",
+    "sector": "Information Technology",
+    "operating_today": 20890800000.0,
+    "total_yesterday": 20998700000.0,
+    "ratio": 0.9949
+   },
+   {
+    "ticker": "CNC",
+    "sector": "Health Care",
+    "operating_today": 145505000000.0,
+    "total_yesterday": 163071000000.0,
+    "ratio": 0.8923
+   },
+   {
+    "ticker": "CHTR",
+    "sector": "Communication Services",
+    "operating_today": 52043000000.0,
+    "total_yesterday": 55085000000.0,
+    "ratio": 0.9448
+   },
+   {
+    "ticker": "CI",
+    "sector": "Health Care",
+    "operating_today": 231358000000.0,
+    "total_yesterday": 246148000000.0,
+    "ratio": 0.9399
+   },
+   {
+    "ticker": "CTAS",
+    "sector": "Industrials",
+    "operating_today": 7976073000.0,
+    "total_yesterday": 10340181000.0,
+    "ratio": 0.7714
+   },
+   {
+    "ticker": "CME",
+    "sector": "Financials",
+    "operating_today": 5698400000.0,
+    "total_yesterday": 6130100000.0,
+    "ratio": 0.9296
+   },
+   {
+    "ticker": "COIN",
+    "sector": "Financials",
+    "operating_today": 6293246000.0,
+    "total_yesterday": 6564028000.0,
+    "ratio": 0.9587
+   },
+   {
+    "ticker": "STZ",
+    "sector": "Consumer Staples",
+    "operating_today": 10956900000.0,
+    "total_yesterday": 10208700000.0,
+    "ratio": 1.0733
+   },
+   {
+    "ticker": "CSX",
+    "sector": "Industrials",
+    "operating_today": 14041000000.0,
+    "total_yesterday": 14540000000.0,
+    "ratio": 0.9657
+   },
+   {
+    "ticker": "DVA",
+    "sector": "Health Care",
+    "operating_today": 12260375000.0,
+    "total_yesterday": 12815550000.0,
+    "ratio": 0.9567
+   },
+   {
+    "ticker": "DAL",
+    "sector": "Industrials",
+    "operating_today": 51716000000.0,
+    "total_yesterday": 61643000000.0,
+    "ratio": 0.839
+   },
+   {
+    "ticker": "D",
+    "sector": "Utilities",
+    "operating_today": 14182000000.0,
+    "total_yesterday": 14459000000.0,
+    "ratio": 0.9808
+   },
+   {
+    "ticker": "ETR",
+    "sector": "Utilities",
+    "operating_today": 11805802000.0,
+    "total_yesterday": 11879653000.0,
+    "ratio": 0.9938
+   },
+   {
+    "ticker": "EVRG",
+    "sector": "Utilities",
+    "operating_today": 5704400000.0,
+    "total_yesterday": 5847300000.0,
+    "ratio": 0.9756
+   },
+   {
+    "ticker": "FRT",
+    "sector": "Real Estate",
+    "operating_today": 1171194000.0,
+    "total_yesterday": 1202452000.0,
+    "ratio": 0.974
+   },
+   {
+    "ticker": "FE",
+    "sector": "Utilities",
+    "operating_today": 13124000000.0,
+    "total_yesterday": 13472000000.0,
+    "ratio": 0.9742
+   },
+   {
+    "ticker": "FOXA",
+    "sector": "Communication Services",
+    "operating_today": 14645000000.0,
+    "total_yesterday": 16300000000.0,
+    "ratio": 0.8985
+   },
+   {
+    "ticker": "BEN",
+    "sector": "Financials",
+    "operating_today": 8721000000.0,
+    "total_yesterday": 8770700000.0,
+    "ratio": 0.9943
+   },
+   {
+    "ticker": "FOX",
+    "sector": "Communication Services",
+    "operating_today": 14645000000.0,
+    "total_yesterday": 16300000000.0,
+    "ratio": 0.8985
+   },
+   {
+    "ticker": "IT",
+    "sector": "Information Technology",
+    "operating_today": 5970812000.0,
+    "total_yesterday": 6267411000.0,
+    "ratio": 0.9527
+   },
+   {
+    "ticker": "HCA",
+    "sector": "Health Care",
+    "operating_today": 68061000000.0,
+    "total_yesterday": 70603000000.0,
+    "ratio": 0.964
+   },
+   {
+    "ticker": "HLT",
+    "sector": "Consumer Discretionary",
+    "operating_today": 4514000000.0,
+    "total_yesterday": 11174000000.0,
+    "ratio": 0.404
+   },
+   {
+    "ticker": "HST",
+    "sector": "Real Estate",
+    "operating_today": 5142000000.0,
+    "total_yesterday": 5684000000.0,
+    "ratio": 0.9046
+   },
+   {
+    "ticker": "IBKR",
+    "sector": "Financials",
+    "operating_today": 9036000000.0,
+    "total_yesterday": 9316000000.0,
+    "ratio": 0.9699
+   },
+   {
+    "ticker": "IVZ",
+    "sector": "Financials",
+    "operating_today": 5868400000.0,
+    "total_yesterday": 6067000000.0,
+    "ratio": 0.9673
+   },
+   {
+    "ticker": "KMI",
+    "sector": "Energy",
+    "operating_today": 14873000000.0,
+    "total_yesterday": 15100000000.0,
+    "ratio": 0.985
+   },
+   {
+    "ticker": "LOW",
+    "sector": "Consumer Discretionary",
+    "operating_today": 82472000000.0,
+    "total_yesterday": 83674000000.0,
+    "ratio": 0.9856
+   },
+   {
+    "ticker": "MAR",
+    "sector": "Consumer Discretionary",
+    "operating_today": 6721000000.0,
+    "total_yesterday": 25100000000.0,
+    "ratio": 0.2678
+   },
+   {
+    "ticker": "MCD",
+    "sector": "Consumer Discretionary",
+    "operating_today": 25497000000.0,
+    "total_yesterday": 25920000000.0,
+    "ratio": 0.9837
+   },
+   {
+    "ticker": "META",
+    "sector": "Communication Services",
+    "operating_today": 162779000000.0,
+    "total_yesterday": 164501000000.0,
+    "ratio": 0.9895
+   },
+   {
+    "ticker": "MRNA",
+    "sector": "Health Care",
+    "operating_today": 4517000000.0,
+    "total_yesterday": 3199000000.0,
+    "ratio": 1.412
+   },
+   {
+    "ticker": "NDAQ",
+    "sector": "Financials",
+    "operating_today": 7337000000.0,
+    "total_yesterday": 7400000000.0,
+    "ratio": 0.9915
+   },
+   {
+    "ticker": "NWSA",
+    "sector": "Communication Services",
+    "operating_today": 7833000000.0,
+    "total_yesterday": 8452000000.0,
+    "ratio": 0.9268
+   },
+   {
+    "ticker": "NWS",
+    "sector": "Communication Services",
+    "operating_today": 7833000000.0,
+    "total_yesterday": 8452000000.0,
+    "ratio": 0.9268
+   },
+   {
+    "ticker": "NI",
+    "sector": "Utilities",
+    "operating_today": 5282900000.0,
+    "total_yesterday": 5455100000.0,
+    "ratio": 0.9684
+   },
+   {
+    "ticker": "NRG",
+    "sector": "Utilities",
+    "operating_today": 27823000000.0,
+    "total_yesterday": 28130000000.0,
+    "ratio": 0.9891
+   },
+   {
+    "ticker": "OXY",
+    "sector": "Energy",
+    "operating_today": 22710000000.0,
+    "total_yesterday": 22019000000.0,
+    "ratio": 1.0314
+   },
+   {
+    "ticker": "PAYX",
+    "sector": "Industrials",
+    "operating_today": 5410000000.0,
+    "total_yesterday": 5571700000.0,
+    "ratio": 0.971
+   },
+   {
+    "ticker": "PM",
+    "sector": "Consumer Staples",
+    "operating_today": 89441000000.0,
+    "total_yesterday": 37878000000.0,
+    "ratio": 2.3613
+   },
+   {
+    "ticker": "RDDT",
+    "sector": "Communication Services",
+    "operating_today": 1185456000.0,
+    "total_yesterday": 1300205000.0,
+    "ratio": 0.9117
+   },
+   {
+    "ticker": "O",
+    "sector": "Real Estate",
+    "operating_today": 5043748000.0,
+    "total_yesterday": 5271142000.0,
+    "ratio": 0.9569
+   },
+   {
+    "ticker": "REGN",
+    "sector": "Health Care",
+    "operating_today": 13687000000.0,
+    "total_yesterday": 14202000000.0,
+    "ratio": 0.9637
+   },
+   {
+    "ticker": "RSG",
+    "sector": "Industrials",
+    "operating_today": 15244000000.0,
+    "total_yesterday": 16032000000.0,
+    "ratio": 0.9508
+   },
+   {
+    "ticker": "HOOD",
+    "sector": "Financials",
+    "operating_today": 2756000000.0,
+    "total_yesterday": 2951000000.0,
+    "ratio": 0.9339
+   },
+   {
+    "ticker": "SN",
+    "sector": "Consumer Discretionary",
+    "operating_today": 4959903000.0,
+    "total_yesterday": 5528639000.0,
+    "ratio": 0.8971
+   },
+   {
+    "ticker": "SPG",
+    "sector": "Real Estate",
+    "operating_today": 5523010000.0,
+    "total_yesterday": 5963798000.0,
+    "ratio": 0.9261
+   },
+   {
+    "ticker": "SNA",
+    "sector": "Industrials",
+    "operating_today": 5078600000.0,
+    "total_yesterday": 5108400000.0,
+    "ratio": 0.9942
+   },
+   {
+    "ticker": "SO",
+    "sector": "Utilities",
+    "operating_today": 25573000000.0,
+    "total_yesterday": 26724000000.0,
+    "ratio": 0.9569
+   },
+   {
+    "ticker": "LUV",
+    "sector": "Industrials",
+    "operating_today": 25155000000.0,
+    "total_yesterday": 27483000000.0,
+    "ratio": 0.9153
+   },
+   {
+    "ticker": "SBUX",
+    "sector": "Consumer Discretionary",
+    "operating_today": 35095200000.0,
+    "total_yesterday": 37184400000.0,
+    "ratio": 0.9438
+   },
+   {
+    "ticker": "TMUS",
+    "sector": "Communication Services",
+    "operating_today": 80441000000.0,
+    "total_yesterday": 81400000000.0,
+    "ratio": 0.9882
+   },
+   {
+    "ticker": "UNP",
+    "sector": "Industrials",
+    "operating_today": 22811000000.0,
+    "total_yesterday": 24250000000.0,
+    "ratio": 0.9407
+   },
+   {
+    "ticker": "UAL",
+    "sector": "Industrials",
+    "operating_today": 53572000000.0,
+    "total_yesterday": 57063000000.0,
+    "ratio": 0.9388
+   },
+   {
+    "ticker": "VLO",
+    "sector": "Energy",
+    "operating_today": 135788000000.0,
+    "total_yesterday": 129881000000.0,
+    "ratio": 1.0455
+   },
+   {
+    "ticker": "VTR",
+    "sector": "Real Estate",
+    "operating_today": 4887095000.0,
+    "total_yesterday": 4924266000.0,
+    "ratio": 0.9925
+   },
+   {
+    "ticker": "VTRS",
+    "sector": "Health Care",
+    "operating_today": 24905200000.0,
+    "total_yesterday": 14739300000.0,
+    "ratio": 1.6897
+   },
+   {
+    "ticker": "VICI",
+    "sector": "Real Estate",
+    "operating_today": 3771783000.0,
+    "total_yesterday": 3849205000.0,
+    "ratio": 0.9799
+   },
+   {
+    "ticker": "V",
+    "sector": "Financials",
+    "operating_today": 51698000000.0,
+    "total_yesterday": 40000000000.0,
+    "ratio": 1.2925
+   },
+   {
+    "ticker": "VMC",
+    "sector": "Materials",
+    "operating_today": 6429500000.0,
+    "total_yesterday": 7417700000.0,
+    "ratio": 0.8668
+   },
+   {
+    "ticker": "WEC",
+    "sector": "Utilities",
+    "operating_today": 8467700000.0,
+    "total_yesterday": 8599900000.0,
+    "ratio": 0.9846
+   },
+   {
+    "ticker": "WMB",
+    "sector": "Energy",
+    "operating_today": 10753000000.0,
+    "total_yesterday": 10503000000.0,
+    "ratio": 1.0238
+   },
+   {
+    "ticker": "WTW",
+    "sector": "Financials",
+    "operating_today": 9321000000.0,
+    "total_yesterday": 9930000000.0,
+    "ratio": 0.9387
+   }
+  ],
+  "3_three_years_before": [
+   {
+    "ticker": "LNT",
+    "sector": "Utilities",
+    "operating_today": 4112000000.0,
+    "total_yesterday": 4205000000.0,
+    "ratio": 0.9779
+   },
+   {
+    "ticker": "MO",
+    "sector": "Consumer Staples",
+    "operating_today": 25096000000.0,
+    "total_yesterday": 20688000000.0,
+    "ratio": 1.2131
+   },
+   {
+    "ticker": "AEP",
+    "sector": "Utilities",
+    "operating_today": 19231300000.0,
+    "total_yesterday": 19639500000.0,
+    "ratio": 0.9792
+   },
+   {
+    "ticker": "AMGN",
+    "sector": "Health Care",
+    "operating_today": 24801000000.0,
+    "total_yesterday": 26323000000.0,
+    "ratio": 0.9422
+   },
+   {
+    "ticker": "AJG",
+    "sector": "Financials",
+    "operating_today": 7928100000.0,
+    "total_yesterday": 8550600000.0,
+    "ratio": 0.9272
+   },
+   {
+    "ticker": "ADSK",
+    "sector": "Information Technology",
+    "operating_today": 4716000000.0,
+    "total_yesterday": 5005000000.0,
+    "ratio": 0.9423
+   },
+   {
+    "ticker": "BIIB",
+    "sector": "Health Care",
+    "operating_today": 9688300000.0,
+    "total_yesterday": 10173400000.0,
+    "ratio": 0.9523
+   },
+   {
+    "ticker": "BMY",
+    "sector": "Health Care",
+    "operating_today": 45413000000.0,
+    "total_yesterday": 46159000000.0,
+    "ratio": 0.9838
+   },
+   {
+    "ticker": "BF-B",
+    "sector": "Consumer Staples",
+    "operating_today": 5372000000.0,
+    "total_yesterday": 4228000000.0,
+    "ratio": 1.2706
+   },
+   {
+    "ticker": "CVNA",
+    "sector": "Consumer Discretionary",
+    "operating_today": 12863000000.0,
+    "total_yesterday": 13604000000.0,
+    "ratio": 0.9455
+   },
+   {
+    "ticker": "CASY",
+    "sector": "Consumer Staples",
+    "operating_today": 14795647000.0,
+    "total_yesterday": 15094475000.0,
+    "ratio": 0.9802
+   },
+   {
+    "ticker": "CDW",
+    "sector": "Information Technology",
+    "operating_today": 23617900000.0,
+    "total_yesterday": 23748700000.0,
+    "ratio": 0.9945
+   },
+   {
+    "ticker": "CNC",
+    "sector": "Health Care",
+    "operating_today": 135479000000.0,
+    "total_yesterday": 144547000000.0,
+    "ratio": 0.9373
+   },
+   {
+    "ticker": "CHTR",
+    "sector": "Communication Services",
+    "operating_today": 51848000000.0,
+    "total_yesterday": 54022000000.0,
+    "ratio": 0.9598
+   },
+   {
+    "ticker": "CI",
+    "sector": "Health Care",
+    "operating_today": 168482000000.0,
+    "total_yesterday": 179363000000.0,
+    "ratio": 0.9393
+   },
+   {
+    "ticker": "CTAS",
+    "sector": "Industrials",
+    "operating_today": 6897130000.0,
+    "total_yesterday": 8815769000.0,
+    "ratio": 0.7824
+   },
+   {
+    "ticker": "CME",
+    "sector": "Financials",
+    "operating_today": 4753600000.0,
+    "total_yesterday": 5019400000.0,
+    "ratio": 0.947
+   },
+   {
+    "ticker": "COIN",
+    "sector": "Financials",
+    "operating_today": 3148815000.0,
+    "total_yesterday": 3194208000.0,
+    "ratio": 0.9858
+   },
+   {
+    "ticker": "STZ",
+    "sector": "Consumer Staples",
+    "operating_today": 10177200000.0,
+    "total_yesterday": 9452600000.0,
+    "ratio": 1.0767
+   },
+   {
+    "ticker": "CSX",
+    "sector": "Industrials",
+    "operating_today": 13945000000.0,
+    "total_yesterday": 14853000000.0,
+    "ratio": 0.9389
+   },
+   {
+    "ticker": "DVA",
+    "sector": "Health Care",
+    "operating_today": 11176464000.0,
+    "total_yesterday": 11609894000.0,
+    "ratio": 0.9627
+   },
+   {
+    "ticker": "DAL",
+    "sector": "Industrials",
+    "operating_today": 41268000000.0,
+    "total_yesterday": 50582000000.0,
+    "ratio": 0.8159
+   },
+   {
+    "ticker": "D",
+    "sector": "Utilities",
+    "operating_today": 14552000000.0,
+    "total_yesterday": 13938000000.0,
+    "ratio": 1.0441
+   },
+   {
+    "ticker": "ETR",
+    "sector": "Utilities",
+    "operating_today": 13420765000.0,
+    "total_yesterday": 13764237000.0,
+    "ratio": 0.975
+   },
+   {
+    "ticker": "EVRG",
+    "sector": "Utilities",
+    "operating_today": 5589200000.0,
+    "total_yesterday": 5859100000.0,
+    "ratio": 0.9539
+   },
+   {
+    "ticker": "FRT",
+    "sector": "Real Estate",
+    "operating_today": 1048879000.0,
+    "total_yesterday": 1074378000.0,
+    "ratio": 0.9763
+   },
+   {
+    "ticker": "FE",
+    "sector": "Utilities",
+    "operating_today": 11779000000.0,
+    "total_yesterday": 12459000000.0,
+    "ratio": 0.9454
+   },
+   {
+    "ticker": "BEN",
+    "sector": "Financials",
+    "operating_today": 7809300000.0,
+    "total_yesterday": 7849400000.0,
+    "ratio": 0.9949
+   },
+   {
+    "ticker": "HCA",
+    "sector": "Health Care",
+    "operating_today": 56719000000.0,
+    "total_yesterday": 60233000000.0,
+    "ratio": 0.9417
+   },
+   {
+    "ticker": "HLT",
+    "sector": "Consumer Discretionary",
+    "operating_today": 3634000000.0,
+    "total_yesterday": 8773000000.0,
+    "ratio": 0.4142
+   },
+   {
+    "ticker": "HST",
+    "sector": "Real Estate",
+    "operating_today": 4432000000.0,
+    "total_yesterday": 4907000000.0,
+    "ratio": 0.9032
+   },
+   {
+    "ticker": "IBKR",
+    "sector": "Financials",
+    "operating_today": 4008000000.0,
+    "total_yesterday": 4192000000.0,
+    "ratio": 0.9561
+   },
+   {
+    "ticker": "IVZ",
+    "sector": "Financials",
+    "operating_today": 5832100000.0,
+    "total_yesterday": 6048900000.0,
+    "ratio": 0.9642
+   },
+   {
+    "ticker": "KMI",
+    "sector": "Energy",
+    "operating_today": 19042000000.0,
+    "total_yesterday": 19200000000.0,
+    "ratio": 0.9918
+   },
+   {
+    "ticker": "LOW",
+    "sector": "Consumer Discretionary",
+    "operating_today": 95570000000.0,
+    "total_yesterday": 97059000000.0,
+    "ratio": 0.9847
+   },
+   {
+    "ticker": "MAR",
+    "sector": "Consumer Discretionary",
+    "operating_today": 5445000000.0,
+    "total_yesterday": 20773000000.0,
+    "ratio": 0.2621
+   },
+   {
+    "ticker": "MCD",
+    "sector": "Consumer Discretionary",
+    "operating_today": 22854000000.0,
+    "total_yesterday": 23182000000.0,
+    "ratio": 0.9859
+   },
+   {
+    "ticker": "META",
+    "sector": "Communication Services",
+    "operating_today": 115801000000.0,
+    "total_yesterday": 116609000000.0,
+    "ratio": 0.9931
+   },
+   {
+    "ticker": "MRNA",
+    "sector": "Health Care",
+    "operating_today": 18435000000.0,
+    "total_yesterday": 18875000000.0,
+    "ratio": 0.9767
+   },
+   {
+    "ticker": "NDAQ",
+    "sector": "Financials",
+    "operating_today": 6178000000.0,
+    "total_yesterday": 6226000000.0,
+    "ratio": 0.9923
+   },
+   {
+    "ticker": "NWSA",
+    "sector": "Communication Services",
+    "operating_today": 7379000000.0,
+    "total_yesterday": 8012000000.0,
+    "ratio": 0.921
+   },
+   {
+    "ticker": "NWS",
+    "sector": "Communication Services",
+    "operating_today": 7379000000.0,
+    "total_yesterday": 8012000000.0,
+    "ratio": 0.921
+   },
+   {
+    "ticker": "NI",
+    "sector": "Utilities",
+    "operating_today": 5738600000.0,
+    "total_yesterday": 5850600000.0,
+    "ratio": 0.9809
+   },
+   {
+    "ticker": "OXY",
+    "sector": "Energy",
+    "operating_today": 36234000000.0,
+    "total_yesterday": 36634000000.0,
+    "ratio": 0.9891
+   },
+   {
+    "ticker": "PAYX",
+    "sector": "Industrials",
+    "operating_today": 4907300000.0,
+    "total_yesterday": 5007100000.0,
+    "ratio": 0.9801
+   },
+   {
+    "ticker": "PM",
+    "sector": "Consumer Staples",
+    "operating_today": 80720000000.0,
+    "total_yesterday": 31762000000.0,
+    "ratio": 2.5414
+   },
+   {
+    "ticker": "RDDT",
+    "sector": "Communication Services",
+    "operating_today": 652562000.0,
+    "total_yesterday": 666701000.0,
+    "ratio": 0.9788
+   },
+   {
+    "ticker": "O",
+    "sector": "Real Estate",
+    "operating_today": 3299657000.0,
+    "total_yesterday": 3343681000.0,
+    "ratio": 0.9868
+   },
+   {
+    "ticker": "REGN",
+    "sector": "Health Care",
+    "operating_today": 11807800000.0,
+    "total_yesterday": 12172900000.0,
+    "ratio": 0.97
+   },
+   {
+    "ticker": "RSG",
+    "sector": "Industrials",
+    "operating_today": 12826000000.0,
+    "total_yesterday": 13511000000.0,
+    "ratio": 0.9493
+   },
+   {
+    "ticker": "HOOD",
+    "sector": "Financials",
+    "operating_today": 1238000000.0,
+    "total_yesterday": 1358000000.0,
+    "ratio": 0.9116
+   },
+   {
+    "ticker": "SN",
+    "sector": "Consumer Discretionary",
+    "operating_today": 3600780000.0,
+    "total_yesterday": 3717366000.0,
+    "ratio": 0.9686
+   },
+   {
+    "ticker": "SPG",
+    "sector": "Real Estate",
+    "operating_today": 5022079000.0,
+    "total_yesterday": 5291447000.0,
+    "ratio": 0.9491
+   },
+   {
+    "ticker": "SO",
+    "sector": "Utilities",
+    "operating_today": 28547000000.0,
+    "total_yesterday": 29279000000.0,
+    "ratio": 0.975
+   },
+   {
+    "ticker": "LUV",
+    "sector": "Industrials",
+    "operating_today": 21585000000.0,
+    "total_yesterday": 23814000000.0,
+    "ratio": 0.9064
+   },
+   {
+    "ticker": "SBUX",
+    "sector": "Consumer Discretionary",
+    "operating_today": 33975000000.0,
+    "total_yesterday": 35975600000.0,
+    "ratio": 0.9444
+   },
+   {
+    "ticker": "TMUS",
+    "sector": "Communication Services",
+    "operating_today": 78453000000.0,
+    "total_yesterday": 79571000000.0,
+    "ratio": 0.9859
+   },
+   {
+    "ticker": "UNP",
+    "sector": "Industrials",
+    "operating_today": 23159000000.0,
+    "total_yesterday": 24875000000.0,
+    "ratio": 0.931
+   },
+   {
+    "ticker": "UAL",
+    "sector": "Industrials",
+    "operating_today": 42203000000.0,
+    "total_yesterday": 44955000000.0,
+    "ratio": 0.9388
+   },
+   {
+    "ticker": "VLO",
+    "sector": "Energy",
+    "operating_today": 181577000000.0,
+    "total_yesterday": 176383000000.0,
+    "ratio": 1.0294
+   },
+   {
+    "ticker": "VTR",
+    "sector": "Real Estate",
+    "operating_today": 4077398000.0,
+    "total_yesterday": 4129193000.0,
+    "ratio": 0.9875
+   },
+   {
+    "ticker": "VTRS",
+    "sector": "Health Care",
+    "operating_today": 27662100000.0,
+    "total_yesterday": 16262700000.0,
+    "ratio": 1.701
+   },
+   {
+    "ticker": "VICI",
+    "sector": "Real Estate",
+    "operating_today": 2541068000.0,
+    "total_yesterday": 2600697000.0,
+    "ratio": 0.9771
+   },
+   {
+    "ticker": "V",
+    "sector": "Financials",
+    "operating_today": 42471000000.0,
+    "total_yesterday": 32653000000.0,
+    "ratio": 1.3007
+   },
+   {
+    "ticker": "VST",
+    "sector": "Utilities",
+    "operating_today": 15631000000.0,
+    "total_yesterday": 13728000000.0,
+    "ratio": 1.1386
+   },
+   {
+    "ticker": "VMC",
+    "sector": "Materials",
+    "operating_today": 6354900000.0,
+    "total_yesterday": 7315200000.0,
+    "ratio": 0.8687
+   },
+   {
+    "ticker": "WMB",
+    "sector": "Energy",
+    "operating_today": 11352000000.0,
+    "total_yesterday": 10965000000.0,
+    "ratio": 1.0353
+   },
+   {
+    "ticker": "WTW",
+    "sector": "Financials",
+    "operating_today": 8326000000.0,
+    "total_yesterday": 8866000000.0,
+    "ratio": 0.9391
+   },
+   {
+    "ticker": "XEL",
+    "sector": "Utilities",
+    "operating_today": 15203000000.0,
+    "total_yesterday": 15310000000.0,
+    "ratio": 0.993
+   }
+  ],
+  "4_trailing_twelve_months": [
+   {
+    "ticker": "ABT",
+    "sector": "Health Care",
+    "operating_today": 47005000000.0,
+    "total_yesterday": 44328000000.0,
+    "ratio": 1.0604
+   },
+   {
+    "ticker": "LNT",
+    "sector": "Utilities",
+    "operating_today": 4649000000.0,
+    "total_yesterday": 4362000000.0,
+    "ratio": 1.0658
+   },
+   {
+    "ticker": "MO",
+    "sector": "Consumer Staples",
+    "operating_today": 23469000000.0,
+    "total_yesterday": 20634000000.0,
+    "ratio": 1.1374
+   },
+   {
+    "ticker": "AMZN",
+    "sector": "Consumer Discretionary",
+    "operating_today": 777018000000.0,
+    "total_yesterday": 716924000000.0,
+    "ratio": 1.0838
+   },
+   {
+    "ticker": "AEP",
+    "sector": "Utilities",
+    "operating_today": 23104100000.0,
+    "total_yesterday": 23612300000.0,
+    "ratio": 0.9785
+   },
+   {
+    "ticker": "APH",
+    "sector": "Information Technology",
+    "operating_today": 30483200000.0,
+    "total_yesterday": 23094700000.0,
+    "ratio": 1.3199
+   },
+   {
+    "ticker": "AMGN",
+    "sector": "Health Care",
+    "operating_today": 37005000000.0,
+    "total_yesterday": 38903000000.0,
+    "ratio": 0.9512
+   },
+   {
+    "ticker": "AJG",
+    "sector": "Financials",
+    "operating_today": 15223600000.0,
+    "total_yesterday": 16365200000.0,
+    "ratio": 0.9302
+   },
+   {
+    "ticker": "ADSK",
+    "sector": "Information Technology",
+    "operating_today": 7357000000.0,
+    "total_yesterday": 7790000000.0,
+    "ratio": 0.9444
+   },
+   {
+    "ticker": "BA",
+    "sector": "Industrials",
+    "operating_today": 93623000000.0,
+    "total_yesterday": 89463000000.0,
+    "ratio": 1.0465
+   },
+   {
+    "ticker": "BMY",
+    "sector": "Health Care",
+    "operating_today": 48881000000.0,
+    "total_yesterday": 50034000000.0,
+    "ratio": 0.977
+   },
+   {
+    "ticker": "BF-B",
+    "sector": "Consumer Staples",
+    "operating_today": 5072000000.0,
+    "total_yesterday": 3915000000.0,
+    "ratio": 1.2955
+   },
+   {
+    "ticker": "CHRW",
+    "sector": "Industrials",
+    "operating_today": 17420474000.0,
+    "total_yesterday": 16232763000.0,
+    "ratio": 1.0732
+   },
+   {
+    "ticker": "CPT",
+    "sector": "Real Estate",
+    "operating_today": 1556304000.0,
+    "total_yesterday": 1573544000.0,
+    "ratio": 0.989
+   },
+   {
+    "ticker": "CVNA",
+    "sector": "Consumer Discretionary",
+    "operating_today": 25346000000.0,
+    "total_yesterday": 27451000000.0,
+    "ratio": 0.9233
+   },
+   {
+    "ticker": "CASY",
+    "sector": "Consumer Staples",
+    "operating_today": 18040712000.0,
+    "total_yesterday": 18672331000.0,
+    "ratio": 0.9662
+   },
+   {
+    "ticker": "CDW",
+    "sector": "Information Technology",
+    "operating_today": 24394600000.0,
+    "total_yesterday": 24517500000.0,
+    "ratio": 0.995
+   },
+   {
+    "ticker": "CNC",
+    "sector": "Health Care",
+    "operating_today": 178862000000.0,
+    "total_yesterday": 203895000000.0,
+    "ratio": 0.8772
+   },
+   {
+    "ticker": "CHTR",
+    "sector": "Communication Services",
+    "operating_today": 51851000000.0,
+    "total_yesterday": 55646000000.0,
+    "ratio": 0.9318
+   },
+   {
+    "ticker": "CI",
+    "sector": "Health Care",
+    "operating_today": 267371000000.0,
+    "total_yesterday": 285217000000.0,
+    "ratio": 0.9374
+   },
+   {
+    "ticker": "CINF",
+    "sector": "Financials",
+    "operating_today": 12727000000.0,
+    "total_yesterday": 12631000000.0,
+    "ratio": 1.0076
+   },
+   {
+    "ticker": "CTAS",
+    "sector": "Industrials",
+    "operating_today": 8825294000.0,
+    "total_yesterday": 11560620000.0,
+    "ratio": 0.7634
+   },
+   {
+    "ticker": "CME",
+    "sector": "Financials",
+    "operating_today": 6514400000.0,
+    "total_yesterday": 6972300000.0,
+    "ratio": 0.9343
+   },
+   {
+    "ticker": "COIN",
+    "sector": "Financials",
+    "operating_today": 5364150000.0,
+    "total_yesterday": 5629761000.0,
+    "ratio": 0.9528
+   },
+   {
+    "ticker": "STZ",
+    "sector": "Consumer Staples",
+    "operating_today": 9831200000.0,
+    "total_yesterday": 9208700000.0,
+    "ratio": 1.0676
+   },
+   {
+    "ticker": "CSX",
+    "sector": "Industrials",
+    "operating_today": 14415000000.0,
+    "total_yesterday": 14942000000.0,
+    "ratio": 0.9647
+   },
+   {
+    "ticker": "DVA",
+    "sector": "Health Care",
+    "operating_today": 13446672000.0,
+    "total_yesterday": 14167545000.0,
+    "ratio": 0.9491
+   },
+   {
+    "ticker": "DAL",
+    "sector": "Industrials",
+    "operating_today": 57426000000.0,
+    "total_yesterday": 71800000000.0,
+    "ratio": 0.7998
+   },
+   {
+    "ticker": "DLR",
+    "sector": "Real Estate",
+    "operating_today": 6749496000.0,
+    "total_yesterday": 6112692000.0,
+    "ratio": 1.1042
+   },
+   {
+    "ticker": "D",
+    "sector": "Utilities",
+    "operating_today": 19349000000.0,
+    "total_yesterday": 19209000000.0,
+    "ratio": 1.0073
+   },
+   {
+    "ticker": "DTE",
+    "sector": "Utilities",
+    "operating_today": 16823000000.0,
+    "total_yesterday": 15814000000.0,
+    "ratio": 1.0638
+   },
+   {
+    "ticker": "DD",
+    "sector": "Industrials",
+    "operating_today": 3497000000.0,
+    "total_yesterday": 6849000000.0,
+    "ratio": 0.5106
+   },
+   {
+    "ticker": "EVRG",
+    "sector": "Utilities",
+    "operating_today": 6094800000.0,
+    "total_yesterday": 6380600000.0,
+    "ratio": 0.9552
+   },
+   {
+    "ticker": "ES",
+    "sector": "Utilities",
+    "operating_today": 14041244000.0,
+    "total_yesterday": 13547244000.0,
+    "ratio": 1.0365
+   },
+   {
+    "ticker": "EXR",
+    "sector": "Real Estate",
+    "operating_today": 3461746000.0,
+    "total_yesterday": 3377542000.0,
+    "ratio": 1.0249
+   },
+   {
+    "ticker": "FRT",
+    "sector": "Real Estate",
+    "operating_today": 1316592000.0,
+    "total_yesterday": 1351859000.0,
+    "ratio": 0.9739
+   },
+   {
+    "ticker": "FDX",
+    "sector": "Industrials",
+    "operating_today": 95331000000.0,
+    "total_yesterday": 94720000000.0,
+    "ratio": 1.0065
+   },
+   {
+    "ticker": "FERG",
+    "sector": "Industrials",
+    "operating_today": 32889000000.0,
+    "total_yesterday": 30762000000.0,
+    "ratio": 1.0691
+   },
+   {
+    "ticker": "FE",
+    "sector": "Utilities",
+    "operating_today": 15242000000.0,
+    "total_yesterday": 16234000000.0,
+    "ratio": 0.9389
+   },
+   {
+    "ticker": "FOXA",
+    "sector": "Communication Services",
+    "operating_today": 16641000000.0,
+    "total_yesterday": 17959000000.0,
+    "ratio": 0.9266
+   },
+   {
+    "ticker": "BEN",
+    "sector": "Financials",
+    "operating_today": 9362000000.0,
+    "total_yesterday": 9415300000.0,
+    "ratio": 0.9943
+   },
+   {
+    "ticker": "FOX",
+    "sector": "Communication Services",
+    "operating_today": 16641000000.0,
+    "total_yesterday": 17959000000.0,
+    "ratio": 0.9266
+   },
+   {
+    "ticker": "IT",
+    "sector": "Information Technology",
+    "operating_today": 6374966000.0,
+    "total_yesterday": 6444345000.0,
+    "ratio": 0.9892
+   },
+   {
+    "ticker": "GNRC",
+    "sector": "Industrials",
+    "operating_today": 4983906000.0,
+    "total_yesterday": 4619158000.0,
+    "ratio": 1.079
+   },
+   {
+    "ticker": "HCA",
+    "sector": "Health Care",
+    "operating_today": 76217000000.0,
+    "total_yesterday": 78701000000.0,
+    "ratio": 0.9684
+   },
+   {
+    "ticker": "HLT",
+    "sector": "Consumer Discretionary",
+    "operating_today": 4904000000.0,
+    "total_yesterday": 12690000000.0,
+    "ratio": 0.3864
+   },
+   {
+    "ticker": "HST",
+    "sector": "Real Estate",
+    "operating_today": 5644000000.0,
+    "total_yesterday": 6235000000.0,
+    "ratio": 0.9052
+   },
+   {
+    "ticker": "IBKR",
+    "sector": "Financials",
+    "operating_today": 11158000000.0,
+    "total_yesterday": 11504000000.0,
+    "ratio": 0.9699
+   },
+   {
+    "ticker": "IVZ",
+    "sector": "Financials",
+    "operating_today": 6939100000.0,
+    "total_yesterday": 7135300000.0,
+    "ratio": 0.9725
+   },
+   {
+    "ticker": "KMI",
+    "sector": "Energy",
+    "operating_today": 18142000000.0,
+    "total_yesterday": 18344000000.0,
+    "ratio": 0.989
+   },
+   {
+    "ticker": "LOW",
+    "sector": "Consumer Discretionary",
+    "operating_today": 88831000000.0,
+    "total_yesterday": 90432000000.0,
+    "ratio": 0.9823
+   },
+   {
+    "ticker": "MAR",
+    "sector": "Consumer Discretionary",
+    "operating_today": 7694000000.0,
+    "total_yesterday": 27420000000.0,
+    "ratio": 0.2806
+   },
+   {
+    "ticker": "MCD",
+    "sector": "Consumer Discretionary",
+    "operating_today": 27055000000.0,
+    "total_yesterday": 27781000000.0,
+    "ratio": 0.9739
+   },
+   {
+    "ticker": "META",
+    "sector": "Communication Services",
+    "operating_today": 237817000000.0,
+    "total_yesterday": 241606000000.0,
+    "ratio": 0.9843
+   },
+   {
+    "ticker": "MRNA",
+    "sector": "Health Care",
+    "operating_today": 4122000000.0,
+    "total_yesterday": 2520000000.0,
+    "ratio": 1.6357
+   },
+   {
+    "ticker": "NWSA",
+    "sector": "Communication Services",
+    "operating_today": 8491000000.0,
+    "total_yesterday": 9165000000.0,
+    "ratio": 0.9265
+   },
+   {
+    "ticker": "NWS",
+    "sector": "Communication Services",
+    "operating_today": 8491000000.0,
+    "total_yesterday": 9165000000.0,
+    "ratio": 0.9265
+   },
+   {
+    "ticker": "NI",
+    "sector": "Utilities",
+    "operating_today": 6738600000.0,
+    "total_yesterday": 6881500000.0,
+    "ratio": 0.9792
+   },
+   {
+    "ticker": "NRG",
+    "sector": "Utilities",
+    "operating_today": 34602000000.0,
+    "total_yesterday": 34956000000.0,
+    "ratio": 0.9899
+   },
+   {
+    "ticker": "OXY",
+    "sector": "Energy",
+    "operating_today": 21359000000.0,
+    "total_yesterday": 21614000000.0,
+    "ratio": 0.9882
+   },
+   {
+    "ticker": "PAYX",
+    "sector": "Industrials",
+    "operating_today": 6389400000.0,
+    "total_yesterday": 6602500000.0,
+    "ratio": 0.9677
+   },
+   {
+    "ticker": "PM",
+    "sector": "Consumer Staples",
+    "operating_today": 96349000000.0,
+    "total_yesterday": 43138000000.0,
+    "ratio": 2.2335
+   },
+   {
+    "ticker": "RDDT",
+    "sector": "Communication Services",
+    "operating_today": 2923014000.0,
+    "total_yesterday": 3088880000.0,
+    "ratio": 0.9463
+   },
+   {
+    "ticker": "O",
+    "sector": "Real Estate",
+    "operating_today": 5750668000.0,
+    "total_yesterday": 6066845000.0,
+    "ratio": 0.9479
+   },
+   {
+    "ticker": "REG",
+    "sector": "Real Estate",
+    "operating_today": 1623275000.0,
+    "total_yesterday": 1553524000.0,
+    "ratio": 1.0449
+   },
+   {
+    "ticker": "REGN",
+    "sector": "Health Care",
+    "operating_today": 15983100000.0,
+    "total_yesterday": 16896200000.0,
+    "ratio": 0.946
+   },
+   {
+    "ticker": "RSG",
+    "sector": "Industrials",
+    "operating_today": 16262000000.0,
+    "total_yesterday": 17237000000.0,
+    "ratio": 0.9434
+   },
+   {
+    "ticker": "HOOD",
+    "sector": "Financials",
+    "operating_today": 4616000000.0,
+    "total_yesterday": 5082000000.0,
+    "ratio": 0.9083
+   },
+   {
+    "ticker": "SN",
+    "sector": "Consumer Discretionary",
+    "operating_today": 6429805000.0,
+    "total_yesterday": 7256143000.0,
+    "ratio": 0.8861
+   },
+   {
+    "ticker": "SPG",
+    "sector": "Real Estate",
+    "operating_today": 6771964000.0,
+    "total_yesterday": 7153709000.0,
+    "ratio": 0.9466
+   },
+   {
+    "ticker": "SNA",
+    "sector": "Industrials",
+    "operating_today": 5237900000.0,
+    "total_yesterday": 5265300000.0,
+    "ratio": 0.9948
+   },
+   {
+    "ticker": "SKYD",
+    "sector": "Communication Services",
+    "operating_today": 28134000000.0,
+    "total_yesterday": 28380000000.0,
+    "ratio": 0.9913
+   },
+   {
+    "ticker": "SO",
+    "sector": "Utilities",
+    "operating_today": 29882000000.0,
+    "total_yesterday": 31198000000.0,
+    "ratio": 0.9578
+   },
+   {
+    "ticker": "LUV",
+    "sector": "Industrials",
+    "operating_today": 29060000000.0,
+    "total_yesterday": 31546000000.0,
+    "ratio": 0.9212
+   },
+   {
+    "ticker": "SBUX",
+    "sector": "Consumer Discretionary",
+    "operating_today": 35555900000.0,
+    "total_yesterday": 37910600000.0,
+    "ratio": 0.9379
+   },
+   {
+    "ticker": "TMUS",
+    "sector": "Communication Services",
+    "operating_today": 92704000000.0,
+    "total_yesterday": 93816000000.0,
+    "ratio": 0.9881
+   },
+   {
+    "ticker": "TYL",
+    "sector": "Information Technology",
+    "operating_today": 2429114000.0,
+    "total_yesterday": 2481344000.0,
+    "ratio": 0.979
+   },
+   {
+    "ticker": "UNP",
+    "sector": "Industrials",
+    "operating_today": 24983000000.0,
+    "total_yesterday": 26363000000.0,
+    "ratio": 0.9477
+   },
+   {
+    "ticker": "UAL",
+    "sector": "Industrials",
+    "operating_today": 61400000000.0,
+    "total_yesterday": 65552000000.0,
+    "ratio": 0.9367
+   },
+   {
+    "ticker": "VLO",
+    "sector": "Energy",
+    "operating_today": 160125000000.0,
+    "total_yesterday": 153327000000.0,
+    "ratio": 1.0443
+   },
+   {
+    "ticker": "VTR",
+    "sector": "Real Estate",
+    "operating_today": 6739035000.0,
+    "total_yesterday": 6784366000.0,
+    "ratio": 0.9933
+   },
+   {
+    "ticker": "VTRS",
+    "sector": "Health Care",
+    "operating_today": 23842900000.0,
+    "total_yesterday": 14726900000.0,
+    "ratio": 1.619
+   },
+   {
+    "ticker": "VICI",
+    "sector": "Real Estate",
+    "operating_today": 4079934000.0,
+    "total_yesterday": 4155600000.0,
+    "ratio": 0.9818
+   },
+   {
+    "ticker": "V",
+    "sector": "Financials",
+    "operating_today": 58543000000.0,
+    "total_yesterday": 45903000000.0,
+    "ratio": 1.2754
+   },
+   {
+    "ticker": "VST",
+    "sector": "Utilities",
+    "operating_today": 20351000000.0,
+    "total_yesterday": 20588000000.0,
+    "ratio": 0.9885
+   },
+   {
+    "ticker": "VMC",
+    "sector": "Materials",
+    "operating_today": 6431000000.0,
+    "total_yesterday": 8008900000.0,
+    "ratio": 0.803
+   },
+   {
+    "ticker": "VYLR",
+    "sector": "Consumer Staples",
+    "operating_today": 4695000000.0,
+    "total_yesterday": 10067000000.0,
+    "ratio": 0.4664
+   },
+   {
+    "ticker": "WEC",
+    "sector": "Utilities",
+    "operating_today": 10176500000.0,
+    "total_yesterday": 10324000000.0,
+    "ratio": 0.9857
+   },
+   {
+    "ticker": "WELL",
+    "sector": "Real Estate",
+    "operating_today": 12761143000.0,
+    "total_yesterday": 10667136000.0,
+    "ratio": 1.1963
+   },
+   {
+    "ticker": "WMB",
+    "sector": "Energy",
+    "operating_today": 12677000000.0,
+    "total_yesterday": 12504000000.0,
+    "ratio": 1.0138
+   },
+   {
+    "ticker": "WTW",
+    "sector": "Financials",
+    "operating_today": 9568000000.0,
+    "total_yesterday": 10274000000.0,
+    "ratio": 0.9313
+   },
+   {
+    "ticker": "ZBH",
+    "sector": "Health Care",
+    "operating_today": 8666200000.0,
+    "total_yesterday": 8570300000.0,
+    "ratio": 1.0112
+   }
+  ]
+ }
+}
