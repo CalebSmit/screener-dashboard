@@ -468,7 +468,7 @@ h2[tabindex="-1"]:focus { outline: none; }
 }
 /* Phone reading, 2026-11-22 (owner: "there is too much info and it got way too long and hard to know
    where to go"). At 375 px the overview was 14,249 px. The introduction is set tighter; each card is
-   a row, with "What it found" beside its count instead of on a line of its own; and the tables after
+   a row (since 2026-12-08 the rows scroll sideways in two lines, below); and the tables after
    the cards fold under their headings, each heading and the sentence that introduces it left in
    place. A tap on the heading, a link or an address that names it, and paper all open a fold.
    Nothing is removed, no word changes, and a wider screen is not touched. */
@@ -495,8 +495,9 @@ h2[tabindex="-1"]:focus { outline: none; }
     .card .meter { margin-top: 4px; } .card .meter .m-l { font-size: 12.5px; }
     .card-more { font-size: 13px; gap: 5px; }
 }
-/* beside the count where both fit on one line; under it on the narrowest phones */
-@media (min-width: 372px) and (max-width: 719px) { .card:not(.open) .card-more { align-self: flex-end; margin-top: -36px; } }
+/* "What it found" sits under the count at every phone width since 2026-12-08. From 2026-11-22 it sat
+   beside the count from 372 px, to save a line on each of twenty cards in a list; in two sideways rows a
+   card is 84% of the screen, the two no longer fit on one line, and the line saved would be two, not twenty. */
 /* 2026-12-08, owner: "consider making things scrollable to the right and left, so it reduces how long
    everything is". On a phone the overview's cards are two rows that scroll sideways (2,895 px of list at
    375 px before). The card cut off at the right edge is the sign there is more, and the Experiments menu
@@ -509,7 +510,6 @@ h2[tabindex="-1"]:focus { outline: none; }
     #o-exp ~ .cards .card { scroll-snap-align: start; }
     /* each card keeps its own height; the upper row sits on the lower one, so the slack is outside the pair */
     #o-exp ~ .cards .card:nth-child(odd) { align-self: end; }
-    #o-exp ~ .cards .card:not(.open) .card-more { align-self: flex-start; margin-top: 0; }
 }
 @media print { .exp > section.fold.shut > .sec-body { display: block !important; } .sec-t::after { display: none !important; } }
 /* Printed (a club handing round one experiment): ink on paper, the page's own controls left off. */

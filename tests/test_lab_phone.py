@@ -3,7 +3,7 @@ long and hard to know where to go").
 
 At 375 px the overview was 14,249 px: the introduction, a card per experiment at about 213 px each,
 then three tables and a guide read one after another (about 6,500 px between them). Now the
-introduction is set tighter, each card is a row with "What it found" beside its count, and the four
+introduction is set tighter, each card is a row with "What it found" under its count, and the four
 sections after the cards fold under their headings - each heading and the sentence introducing it
 left in place, the table behind a tap. What these tests hold:
 
@@ -15,6 +15,14 @@ left in place, the table behind a tap. What these tests hold:
 
 The bounds are per card and for the page's fixed parts, never one ceiling on a list that grows by an
 experiment at a time (``test_lab_reading_and_access.py`` says why). Every wait is on a condition.
+
+2026-12-08 (owner: "consider making things scrollable to the right and left, so it reduces how long
+everything is"): the cards are two rows that scroll sideways, 456 px where the list was 2,895 px at
+375 px. A card is 84% of the screen, so "What it found" sits under the count at every phone width -
+it sat beside it from 372 px while the cards were a list of twenty and the line saved was twenty
+lines. The per-card bound is therefore the one the narrow layout always had (215 px), the box the
+cards scroll in is bounded on its own, and ``test_lab_reading_and_access.py``'s last test holds the
+sideways rows themselves.
 """
 from __future__ import annotations
 
@@ -71,16 +79,19 @@ def test_on_a_phone_the_overview_is_short_with_every_experiment_on_it(browser, w
         assert page.evaluate("[...document.querySelectorAll('.card .card-a strong')].filter(e => e.offsetParent).length") == n
         r = page.evaluate("""() => { const cards = [...document.querySelectorAll('.card')].map(c => c.offsetHeight);
             return { page: document.documentElement.scrollHeight, cards: cards.reduce((a, b) => a + b, 0),
+                     box: document.querySelector('#o-exp ~ .cards').offsetHeight, tallest: Math.max(...cards),
                      hero: document.querySelector('.hero').offsetHeight,
                      folds: [...document.querySelectorAll('section.fold')].reduce((a, s) => a + s.offsetHeight, 0),
                      sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth }; }""")
         assert not r["sideways"], r
-        # per card where the list grows, a ceiling only on what does not: 146 px a card at 375 px
-        # (188 at 320, where the button sits under the count), 620 px of introduction, 700 of folds
-        assert r["cards"] / n < (175 if width == 375 else 215), (r, n)
+        # per card where the list grows, a ceiling only on what does not: about 187 px a card with the
+        # button under the count (it was 146 at 375 px while the button sat beside it - see the note
+        # above), 620 px of introduction, 700 of folds; and the box the cards scroll in is two rows
+        assert r["cards"] / n < 215, (r, n)
+        assert r["box"] <= 2 * r["tallest"] + 40, r
         assert r["hero"] < (700 if width == 375 else 820), r
         assert r["folds"] < 900, r
-        assert r["page"] - r["cards"] < 3600, r                 # everything but the cards; it was 10,200
+        assert r["page"] - r["box"] < 3600, r                   # everything but the cards; it was 10,200
         # each fold's heading is a button of a comfortable size that says it is closed
         rows = page.evaluate("""[...document.querySelectorAll('section.fold > h3 > button.sec-t')].map(b =>
             [b.getBoundingClientRect().height, b.getAttribute('aria-expanded'), !!document.getElementById(b.getAttribute('aria-controls'))])""")
@@ -90,9 +101,10 @@ def test_on_a_phone_the_overview_is_short_with_every_experiment_on_it(browser, w
         ctx.close()
 
 
-def test_on_a_phone_what_it_found_sits_beside_the_count_and_never_on_it(browser):
-    """From 372 px the button shares the count's line; below that it goes under it. Either way the two
-    never overlap, and the button keeps its 44 px."""
+def test_on_a_phone_what_it_found_sits_under_the_count_and_never_on_it(browser):
+    """At every phone width the button is on the line under the count (2026-12-08; from 372 px it
+    shared the count's line until the cards became sideways rows 84% of the screen wide). The two never
+    overlap, the button keeps its 44 px, and it stays inside its card."""
     for width in (320, 360, 372, 375, 390):
         ctx, page, errors = _open(browser, width)
         try:
@@ -105,8 +117,8 @@ def test_on_a_phone_what_it_found_sits_beside_the_count_and_never_on_it(browser)
                          inside: b.right <= c.getBoundingClientRect().right && b.bottom <= c.getBoundingClientRect().bottom + 1 }; })""")
             assert len(rows) == len(fl.EXPERIMENTS)
             assert all(r["h"] >= 44 and r["inside"] for r in rows), (width, rows)
-            assert all(r["sameLine"] for r in rows) if width >= 372 else not any(r["sameLine"] for r in rows), (width, rows)
-            assert min(r["gap"] for r in rows) >= (8 if width >= 372 else 0), (width, rows)
+            assert not any(r["sameLine"] for r in rows), (width, rows)
+            assert min(r["gap"] for r in rows) >= 0, (width, rows)
             assert errors == []
         finally:
             ctx.close()
