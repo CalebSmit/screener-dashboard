@@ -3,11 +3,11 @@
  "alternatives": 28,
  "better": 0,
  "worse": 0,
- "data_hash": "599d9f0158b3",
+ "data_hash": "66ddcc039c90",
  "baseline_ic": {
-  "presample": -0.00275,
+  "presample": -0.00284,
   "all": -0.00139,
-  "pooled": -0.00213
+  "pooled": -0.00218
  },
  "months": {
   "presample": 96,
@@ -16,7 +16,7 @@
  },
  "baseline_ic_ci95": {
   "presample": [
-   -0.021,
+   -0.0212,
    0.0155
   ],
   "all": [
@@ -24,7 +24,7 @@
    0.026
   ],
   "pooled": [
-   -0.0179,
+   -0.018,
    0.0136
   ]
  },

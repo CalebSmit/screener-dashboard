@@ -824,7 +824,21 @@ RESEARCH_PAGE_SENTENCES: dict[str, str] = {
         "claim:research.size_sentence",
     # The second reading of those rows (2026-12-04): the counts are the committed measurement's, and
     # it is printed only against a ledger row of the same count (the two tests the claim names).
-    "A second reading of the rows put back found {r['flawed_rows']} of them flawed ({', '.join(parts)}).":
+    "A second reading of the rows put back found {r['flawed_rows']} of them flawed ({', '.join(parts)})."
+    "{resolved_duplicates_sentence(r)} The test was not run again without them, because the rule that "
+    "admits a company was fixed before the result.":
+        "claim:research.size_sentence",
+    # 2026-12-08: the test's first ledger row beside the latest, when they differ at the printed precision
+    # (tests/test_research_page.py::test_a_rerun_on_rebuilt_months_is_reported_beside_the_first_result_not_in_place_of_it)
+    "When it was first run, on {str(first_at)[:10]}, the two figures were {num(fv['lead_current'])} and "
+    "{num(fv['lead_extended'])} ; the ones above are from the months as rebuilt since, most recently on "
+    "{str(latest_at)[:10]},":
+        "claim:research.size_sentence",
+    # 2026-12-08: the duplicates the earlier reading counted, from the two committed readings
+    # (tests/test_research_page.py::test_duplicates_an_earlier_reading_counted_are_accounted_for_not_dropped)
+    "An earlier reading also counted {n} rows of {put_back} as duplicates of {later}; they stopped being "
+    "duplicates on {r.get('as_of', 'a later date')}, when the months the test is compared with stopped "
+    "scoring {later} on the filings of {put_back} for the months before the index list carried registrant numbers.":
         "claim:research.size_sentence",
     "The share of each month's members the test could include rose steadily, from "
     "{rel['first_cov'] * 100}% in {rel['first_year']} to {rel['last_cov'] * 100}% in "

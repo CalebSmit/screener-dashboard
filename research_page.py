@@ -196,7 +196,12 @@ def size_coverage_relation(latest: dict, coverage: dict) -> dict | None:
             "last_year": years[-1], "last_cov": year_cov(years[-1])}
 
 
-SECOND_READ = Path(__file__).resolve().parent / "research" / "measurements" / "2026-12-04-extended-second-read.json"
+#: The reading of the build the ledger's row ran on. 2026-12-08: the 2026-12-04 script rerun on the months
+#: rebuilt under the registrant rule (its own JSON stays as the record of what was read then, and is the
+#: reading's ``earlier_reading``).
+SECOND_READ = Path(__file__).resolve().parent / "research" / "measurements" / \
+    "2026-12-08-extended-second-read-after-registrant.json"
+DUPLICATE_KIND = "already_present_under_a_later_symbol"
 
 #: The three ways a company-month put back by the survivorship test can be flawed, in the words the
 #: page uses; the keys are the measurement's (research/measurements/2026-12-04-extended-second-read.py).
@@ -224,11 +229,39 @@ def second_read_sentence(r: dict | None) -> str:
     parts = [f'<span class="num">{r[k]["rows"]:,}</span> {words}' for k, words in SECOND_READ_FLAWS
              if (r.get(k) or {}).get("rows")]
     return (f' A second reading of the rows put back found <span class="num">{r["flawed_rows"]:,}</span> of them '
-            f'flawed ({", ".join(parts)}). The test was not run again without them, because the rule that '
-            f"admits a company was fixed before the result.")
+            f'flawed ({", ".join(parts)}).{resolved_duplicates_sentence(r)} The test was not run again without '
+            f"them, because the rule that admits a company was fixed before the result.")
 
 
-def universe_sentence(v: dict | None, added: int | None = None, reread: dict | None = None) -> str:
+def resolved_duplicates_sentence(r: dict, here: Path | None = None) -> str:
+    """What became of the duplicates an earlier reading counted and this one does not (2026-12-08).
+
+    The rows were never dropped: the *current* months stopped scoring the later symbol on the departed
+    company's filings (the registrant rule), so the put-back row is the only one left for that company.
+    Read from the two committed readings; empty when there is no earlier one or nothing changed."""
+    name = r.get("earlier_reading")
+    if not name:
+        return ""
+    try:
+        e = json.loads(((here or SECOND_READ.parent) / name).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    before = (e.get(DUPLICATE_KIND) or {}).get("symbols") or {}
+    now = (r.get(DUPLICATE_KIND) or {}).get("symbols") or {}
+    gone = {s: d for s, d in before.items() if s not in now}
+    n = sum(d["rows"] for d in gone.values())
+    if not n:
+        return ""
+    later = " and ".join(sorted(d["as"] for d in gone.values()))
+    put_back = " and ".join(sorted(gone))
+    return (f' An earlier reading also counted <span class="num">{n:,}</span> rows of {put_back} as duplicates of '
+            f"{later}; they stopped being duplicates on {r.get('as_of', 'a later date')}, when the months the test "
+            f"is compared with stopped scoring {later} on the filings of {put_back} for the months before the index "
+            f"list carried registrant numbers.")
+
+
+def universe_sentence(v: dict | None, added: int | None = None, reread: dict | None = None,
+                      first: tuple | None = None) -> str:
     """What the registered survivorship test found, in the one-sided words fixed before it was built
     (2026-12-03). ``v`` is ``v2_experiments.universe_verdict``'s reading of the ledger's row; with no
     row yet, the sentence says the rebuild is still to come. A fall is never called a confirmation.
@@ -255,8 +288,44 @@ def universe_sentence(v: dict | None, added: int | None = None, reread: dict | N
         lo, hi = pred["predicted"]
         out += (f' The prediction written beforehand, a difference between <span class="num">{num(lo)}</span> and '
                 f'<span class="num">{num(hi)}</span>, ' + ("held." if v.get("prediction_held") else "was wrong."))
-    return (out + second_read_sentence(reread)
+    return (out + first_run_sentence(v, first) + second_read_sentence(reread)
             + " Companies that were acquired or went bankrupt cannot be put back from free data.")
+
+
+def first_run(test_id: str, ledger: Path | None = None) -> dict | None:
+    """The ledger's earliest row of a universe test: the result as first recorded (2026-12-08)."""
+    import v2_experiments as X
+    try:
+        lines = (ledger or X.LEDGER).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return None
+    for line in lines:
+        if line.strip():
+            r = json.loads(line)
+            if r.get("id") == test_id:
+                return r
+    return None
+
+
+def first_run_sentence(v: dict, first: tuple | None) -> str:
+    """The figures the test printed when it was first run, beside the latest (2026-12-08).
+
+    A rebuild of the months reruns the test (the 2026-12-04 sector labels, the 2026-12-08 registrant
+    rule), and the page shows the latest row. The registrant note (section 5) asks for a re-run to be
+    reported beside the first result, not in place of it. ``first`` is (that run's verdict, its date,
+    the latest row's date); nothing is said when the two agree at the printed precision."""
+    if not first:
+        return ""
+    fv, first_at, latest_at = first
+    if not fv or not fv.get("ran"):
+        return ""
+    if num(fv["lead_current"]) == num(v["lead_current"]) and num(fv["lead_extended"]) == num(v["lead_extended"]):
+        return ""
+    same = fv.get("outcome") == v.get("outcome")
+    return (f' When it was first run, on {str(first_at)[:10]}, the two figures were '
+            f'<span class="num">{num(fv["lead_current"])}</span> and <span class="num">{num(fv["lead_extended"])}</span>; '
+            f"the ones above are from the months as rebuilt since, most recently on {str(latest_at)[:10]}, "
+            + ("and the reading is the same." if same else f'and the reading then was "{fv.get("outcome")}".'))
 
 
 def size_paragraph(row: dict, rel: dict | None, bar: float, universe: str | None = None) -> str:
@@ -919,8 +988,11 @@ def build(reg: list, latest: dict, summary: dict, detectable, evaluations: list)
     size_test = next((u for u in X.load_universe_tests() if u.get("experiment") == "only-size"), None)
     size_row = latest.get(size_test["id"]) if size_test else None
     size_added = (size_row.get("only_rows_were_added") or {}).get("added_rows") if size_row else None
+    size_first = first_run(size_test["id"]) if size_row else None
     size_said = universe_sentence(X.universe_verdict(size_test, size_row, latest), size_added,
-                                  second_read(size_test["id"], size_added)) \
+                                  second_read(size_test["id"], size_added),
+                                  (X.universe_verdict(size_test, size_first), size_first.get("run_at"),
+                                   size_row.get("run_at")) if size_first else None) \
         if size_row else None
     size_html = size_paragraph(rows[0], size_coverage_relation(latest, coverage), bar_p, size_said) \
         if rows and rows[0]["id"] == "only-size" else ""

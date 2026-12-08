@@ -289,15 +289,55 @@ def _with_extended(daily: pd.DataFrame, splits: pd.DataFrame, facts: pd.DataFram
     return out[0], out[1], out[2]
 
 
+def carry_first_ciks_back(month_ciks: dict, months: list, members: dict) -> dict:
+    """The months before the first revision with a CIK column, given that revision's numbers
+    (research/2026-12-08-registrant-before-the-cik-column.md, ACCEPTED 2026-12-08).
+
+    The constituents list carries a CIK column only from 2014-05-31, so for the 28 months before it
+    ``build_month`` had no registrant "at the time" and scored every symbol on today's record - CB on
+    ACE's filings, JCI on Tyco's, IR on Gardner Denver's. The rule: a symbol's registrant in such a
+    month is the one the first revision gives it, **if the symbol was a member in every month from
+    that month to the first revision**; otherwise the month carries nothing for it, as before.
+    Tested on 120 pretend gaps where the truth is known: 0 decisions invented (note section 4).
+
+    ``months`` is every month-end to consider, ``members`` month -> set of member symbols. Returns a
+    new dict; a month that already has numbers, and every month after the first, is untouched."""
+    if not month_ciks:
+        return dict(month_ciks)
+    first = min(month_ciks)
+    out = dict(month_ciks)
+    span = sorted(m for m in months if m <= first)
+    if first not in span or first not in members:
+        return out
+    kept = set(members[first])
+    for m in reversed(span[:-1]):           # walk back from the first revision, narrowing
+        if m in month_ciks or m not in members:
+            break
+        kept &= set(members[m])
+        carried = {s: month_ciks[first][s] for s in kept if s in month_ciks[first]}
+        if carried:
+            out[m] = carried
+    return out
+
+
 def _load_month_ciks(root: Path) -> dict:
-    """``data/universe_history/ciks_by_month.json`` (2026-10-15): each month's own symbol -> CIK."""
+    """``data/universe_history/ciks_by_month.json`` (2026-10-15): each month's own symbol -> CIK,
+    with the first revision's numbers carried back over the months before it (``carry_first_ciks_back``)."""
     import json as _json
     p = root / "data" / "universe_history" / "ciks_by_month.json"
     try:
         raw = _json.loads(p.read_text(encoding="utf-8"))
-        return {m: {k: int(v) for k, v in d["ciks"].items()} for m, d in raw.items() if d.get("ciks")}
+        known = {m: {k: int(v) for k, v in d["ciks"].items()} for m, d in raw.items() if d.get("ciks")}
     except (OSError, KeyError, ValueError, TypeError, AttributeError):
         return {}
+    if not known:
+        return known
+    first = min(known)
+    months = sorted(m for m in raw if m <= first)
+    # no fallback: build_month reads the same membership, and a build that silently skipped the
+    # rule would differ from one that applied it by exactly the rows the rule exists to correct
+    members = {m: set(uh.members_on(m, allow_network=False).tickers) for m in months}
+    return carry_first_ciks_back(known, months, members)
 
 
 def _load_ciks(root: Path) -> dict:

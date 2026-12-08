@@ -884,10 +884,12 @@ lead went **+0.030 -> +0.003** (change -0.027, t -4.67) - by the reading fixed b
 "consistent with survivorship, **not confirming**", and its registered prediction was wrong. **Do not
 quote that lead as a finding either way, do not call the fall a confirmation, and do not re-run the
 test under another admission rule or threshold** - **not even to drop the 96 of its 5,653 added rows a
-second read found flawed on 2026-12-04** (note section 11; the page states them, and the current
-months' mislabelled CB, JCI and IR rows for 2012-01..2014-04 ride with the next rebuild, by the rule
-ACCEPTED 2026-12-08 in `research/2026-12-08-registrant-before-the-cik-column.md` - its base run is kept
-at `%LOCALAPPDATA%\ScreenerRebuildBase\ee8d481c489c`) (`tests/test_extended_universe.py`; the extended
+second read found flawed on 2026-12-04** (note section 11; the page states them). **The current
+months' CB, JCI and IR rows for 2012-01..2014-04 are FIXED** (2026-12-08, 13:00: the registrant rule,
+`backtest_v2.carry_first_ciks_back`, all five pre-written criteria met -
+`research/2026-12-08-registrant-before-the-cik-column.md` section 9), which took 56 of those 96 off the
+flawed count without dropping a row: the page now says **40**, says what became of the 56, and prints
+the test's first-run figures beside the rerun's (+0.031 -> +0.005, same reading) (`tests/test_extended_universe.py`; the extended
 months live in `cache/v2_metrics_extended`, built by `python scripts/rebuild_months.py extended`, never
 in the default rebuild; a universe test is registered under `universe_tests:` before its months exist
 and runs last in `scripts/rerun_experiments.py`). **A rebuild of the current months must be followed by

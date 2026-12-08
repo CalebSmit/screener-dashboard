@@ -1096,6 +1096,28 @@ def test_the_survivorship_test_is_reported_in_its_registered_one_sided_words():
         assert "cannot be put back from free data" in s and "queued" not in s
 
 
+def test_a_rerun_on_rebuilt_months_is_reported_beside_the_first_result_not_in_place_of_it(tmp_path):
+    """research/2026-12-08-registrant-before-the-cik-column.md section 5: the survivorship test's result
+    of 2026-12-03 keeps its reading, and a re-run after a rebuild is reported beside it. The page shows
+    the latest row; when the first row's figures differ at the printed precision it states them, with
+    both dates, and whether the reading is the same. Nothing is added when they agree."""
+    first, now = _verdict(0.00327, -0.02716), _verdict(0.00448, -0.02677, lead_current=0.03126)
+    said = rp.first_run_sentence(now, (first, "2026-12-03T23:17:23", "2026-12-08T14:30:00"))
+    assert ('first run, on 2026-12-03, the two figures were <span class="num">+0.030</span> and '
+            '<span class="num">+0.003</span>') in said.replace(rp.num(0.03043), "+0.030").replace(rp.num(0.00327), "+0.003")
+    assert "most recently on 2026-12-08" in said and said.endswith("the reading is the same.")
+    assert rp.first_run_sentence(now, (now, "2026-12-03", "2026-12-08")) == ""      # nothing moved
+    assert rp.first_run_sentence(now, None) == ""
+    other = rp.first_run_sentence(now, (_verdict(0.025, -0.005), "2026-12-03", "2026-12-08"))
+    assert 'the reading then was "falsified"' in other
+    assert said in rp.universe_sentence(now, 5653, None, (first, "2026-12-03T23:17:23", "2026-12-08T14:30:00"))
+    # the ledger's earliest row of the test, not its latest
+    led = tmp_path / "ledger.jsonl"
+    led.write_text("\n".join(json.dumps(r) for r in (
+        {"id": "x", "run_at": "1"}, {"id": "t", "run_at": "2"}, {"id": "t", "run_at": "3"})), encoding="utf-8")
+    assert rp.first_run("t", led)["run_at"] == "2" and rp.first_run("nope", led) is None
+
+
 def test_the_committed_page_prints_the_ledgers_own_survivorship_reading():
     latest = _latest()
     row = latest.get("only-size-extended")
@@ -1103,7 +1125,9 @@ def test_the_committed_page_prints_the_ledgers_own_survivorship_reading():
         pytest.skip("MISSING DATA: the registered universe test has no ledger row yet")
     e = next(u for u in X.load_universe_tests() if u["id"] == "only-size-extended")
     added = row["only_rows_were_added"]["added_rows"]
-    said = rp.universe_sentence(X.universe_verdict(e, row, latest), added, rp.second_read(e["id"], added))
+    first = rp.first_run(e["id"])
+    said = rp.universe_sentence(X.universe_verdict(e, row, latest), added, rp.second_read(e["id"], added),
+                                (X.universe_verdict(e, first), first["run_at"], row["run_at"]))
     page = rp.PAGE.read_text(encoding="utf-8")
     reg = X.load_registry()
     built = rp.build(reg, latest, X.summary_for_page(reg, latest), X.detectable, X.load_evaluations())
@@ -1126,7 +1150,8 @@ def test_the_second_reading_of_the_rows_put_back_is_stated_beside_the_result():
     said = rp.second_read_sentence(r)
     assert f'found <span class="num">{r["flawed_rows"]:,}</span> of them flawed' in said
     for k, words in rp.SECOND_READ_FLAWS:
-        assert f'<span class="num">{r[k]["rows"]:,}</span> {words}' in said
+        if r[k]["rows"]:      # a kind the build no longer has is left out (see the test below)
+            assert f'<span class="num">{r[k]["rows"]:,}</span> {words}' in said
     assert "was not run again without them" in said and "fixed before the result" in said
     # nothing to say: no reading, or a reading that found nothing
     assert rp.second_read_sentence(None) == "" and rp.second_read_sentence({**r, "flawed_rows": 0}) == ""
@@ -1141,6 +1166,28 @@ def test_the_second_reading_of_the_rows_put_back_is_stated_beside_the_result():
     with_it = rp.universe_sentence(v, r["added_rows"], r)
     assert said in with_it and with_it.index(said) < with_it.index("cannot be put back from free data")
     assert said not in rp.universe_sentence(v, r["added_rows"])
+
+
+def test_duplicates_an_earlier_reading_counted_are_accounted_for_not_dropped(tmp_path):
+    """2026-12-08: the registrant rule stopped the current months scoring CB and JCI on ACE's and
+    Tyco's filings, so the 56 put-back rows the 2026-12-04 reading called duplicates are not any more.
+    The page says so from the two committed readings, rather than letting the count fall silently."""
+    earlier = {DUP: {"rows": 56, "symbols": {"ACE": {"as": "CB", "rows": 28}, "TYC": {"as": "JCI", "rows": 28}}}}
+    (tmp_path / "e.json").write_text(json.dumps(earlier), encoding="utf-8")
+    now = {"as_of": "2026-12-08", "earlier_reading": "e.json", DUP: {"rows": 0, "symbols": {}}}
+    said = rp.resolved_duplicates_sentence(now, tmp_path)
+    assert '<span class="num">56</span> rows of ACE and TYC as duplicates of CB and JCI' in said
+    assert "stopped being duplicates on 2026-12-08" in said
+    assert rp.resolved_duplicates_sentence({**now, DUP: earlier[DUP]}, tmp_path) == ""   # nothing changed
+    assert rp.resolved_duplicates_sentence({DUP: {"rows": 0, "symbols": {}}}, tmp_path) == ""  # no earlier one
+    # the committed reading: whatever the earlier one counted and this one does not is stated on the page
+    r = json.loads(rp.SECOND_READ.read_text(encoding="utf-8"))
+    e = json.loads((rp.SECOND_READ.parent / r["earlier_reading"]).read_text(encoding="utf-8"))
+    gone = sum(d["rows"] for s, d in e[DUP]["symbols"].items() if s not in r[DUP]["symbols"])
+    assert (f'<span class="num">{gone:,}</span> rows' in rp.second_read_sentence(r)) == bool(gone)
+
+
+DUP = "already_present_under_a_later_symbol"
 
 
 def test_the_second_reading_is_of_the_ledgers_own_row():
