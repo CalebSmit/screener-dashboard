@@ -1,9 +1,10 @@
 # Whose filings a ticker meant before the membership list carried a registrant number (2026-12-08)
 
-**Proposal status: OPEN** - carry the first registrant number a membership revision gives a ticker
-back to the earlier months it was continuously a member, in `backtest_v2.build_month`, as part of
-the next rebuild of the research engine's months. Measured, not built. Section 5 is the criteria a
-build has to meet, written before any build exists.
+**Proposal status: ACCEPTED 2026-12-08 (06:00 session, second reader; section 8)** - carry the first
+registrant number a membership revision gives a ticker back to the earlier months it was continuously
+a member, in `backtest_v2.build_month`, as part of the next rebuild of the research engine's months.
+Not yet built: it rides with that rebuild, after the `--base-run` passthrough (section 6). Section 5 is
+the criteria a build has to meet, written before any build exists.
 
 *Owner-run session, 2026-12-08 (night). This is the "mislabelled CB and JCI rows for
 2012-01..2014-04" that `CLAUDE.md` priority 3 says "ride with the next rebuild"
@@ -143,3 +144,44 @@ one shard of 48 on unchanged code; a full isolated rebuild was not run.
 
 One change at a time still applies: each rider has its own pre-written criteria in its own note, and
 a rebuild that carries more than one has to be able to show each separately.
+
+## 8. Second reader - ACCEPTED (2026-12-08, 06:00 code session)
+
+Read by a session that did not write sections 1-7. What was checked, not assumed:
+
+- **The three cases are real.** The registrant numbers in section 3 are the right companies: 20171 is
+  The Chubb Corporation (acquired by ACE in 2016, which took the name and the symbol), 896159 ACE
+  Limited, 53669 Johnson Controls, Inc. and 833444 Tyco International (the 2016 inversion kept Tyco's
+  registrant under the JCI symbol), 1466258 Ingersoll-Rand plc (renamed Trane Technologies in 2020,
+  same registrant) and 1699150 Gardner Denver (renamed Ingersoll Rand Inc. the same year). In
+  2012-2014 the member under each symbol was the first company of each pair, so each changed decision
+  is a correction, and Trane's record for those years is Ingersoll-Rand plc's filings as filed - the
+  member's own.
+- **The measurement tests the code it claims to.** `decisions()` in the script is
+  `build_month`'s branch (`backtest_v2.py`, the `cik_then != cik_now` block) line for line, including
+  the order in which a rename claims a symbol. The JSON's figures are the note's: 120 windows,
+  1,694,045 decisions, 1,692,942 alike, `invented_by_the_rule` empty, the 1,103 misses all "left as
+  own".
+- **Why "0 invented" holds even where the carried number is wrong** (0.51% of ticker-months, e.g. GOOG
+  and WBA across their holding-company reorganisations): a wrong carried number changes a decision
+  only if it differs from today's *and* names a company that is a member under another symbol or
+  trades today under another symbol. The branch's third case (a reorganisation: today's symbol stands)
+  absorbs the rest, which is why the validation never saw an invention. The rule can only be wrong
+  for a ticker that changed hands twice, once inside the gap; the real gap's effect is exactly the
+  three tickers above, each checked by hand.
+
+**Accepted as written, with two amendments:**
+
+1. **The measurement read today's numbers from run `d6b47dd892a7`; the criteria pin `ee8d481c489c`.**
+   Today's registrant for a symbol does not move between those runs for these three, so the result
+   stands, but criterion 4's re-run is to use `ee8d481c489c`, the build's own base, so the two are
+   compared on one input.
+2. **The base run is now kept outside the prune.** `runs/ee8d481c489c` is the sixth-newest of the
+   twenty runs the data loop keeps, so it would have been deleted around 2026-12-24. It was copied
+   on 2026-12-08 to `%LOCALAPPDATA%\ScreenerRebuildBase\ee8d481c489c` (20 files, 14.6 MB, compared
+   byte for byte with the original). A rebuild after the prune reads it from there.
+
+The build order does not change: `--base-run` in `scripts/rebuild_months.py` first (section 6), then
+the rebuild with this rule alone, criteria 1-5, then `rebuild_months.py extended`, the 32-row rerun
+and `report`. It needs a whole session and is not this one's: the data loop is refused today for a
+source outage (`research/2026-12-08-yahoo-stopped-returning-total-revenue.md`), and that outranks it.
