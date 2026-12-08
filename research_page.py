@@ -260,7 +260,8 @@ def resolved_duplicates_sentence(r: dict, here: Path | None = None) -> str:
             f"list carried registrant numbers.")
 
 
-def universe_sentence(v: dict | None, added: int | None = None, reread: dict | None = None) -> str:
+def universe_sentence(v: dict | None, added: int | None = None, reread: dict | None = None,
+                      first: tuple | None = None) -> str:
     """What the registered survivorship test found, in the one-sided words fixed before it was built
     (2026-12-03). ``v`` is ``v2_experiments.universe_verdict``'s reading of the ledger's row; with no
     row yet, the sentence says the rebuild is still to come. A fall is never called a confirmation.
@@ -287,8 +288,44 @@ def universe_sentence(v: dict | None, added: int | None = None, reread: dict | N
         lo, hi = pred["predicted"]
         out += (f' The prediction written beforehand, a difference between <span class="num">{num(lo)}</span> and '
                 f'<span class="num">{num(hi)}</span>, ' + ("held." if v.get("prediction_held") else "was wrong."))
-    return (out + second_read_sentence(reread)
+    return (out + first_run_sentence(v, first) + second_read_sentence(reread)
             + " Companies that were acquired or went bankrupt cannot be put back from free data.")
+
+
+def first_run(test_id: str, ledger: Path | None = None) -> dict | None:
+    """The ledger's earliest row of a universe test: the result as first recorded (2026-12-08)."""
+    import v2_experiments as X
+    try:
+        lines = (ledger or X.LEDGER).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return None
+    for line in lines:
+        if line.strip():
+            r = json.loads(line)
+            if r.get("id") == test_id:
+                return r
+    return None
+
+
+def first_run_sentence(v: dict, first: tuple | None) -> str:
+    """The figures the test printed when it was first run, beside the latest (2026-12-08).
+
+    A rebuild of the months reruns the test (the 2026-12-04 sector labels, the 2026-12-08 registrant
+    rule), and the page shows the latest row. The registrant note (section 5) asks for a re-run to be
+    reported beside the first result, not in place of it. ``first`` is (that run's verdict, its date,
+    the latest row's date); nothing is said when the two agree at the printed precision."""
+    if not first:
+        return ""
+    fv, first_at, latest_at = first
+    if not fv or not fv.get("ran"):
+        return ""
+    if num(fv["lead_current"]) == num(v["lead_current"]) and num(fv["lead_extended"]) == num(v["lead_extended"]):
+        return ""
+    same = fv.get("outcome") == v.get("outcome")
+    return (f' When it was first run, on {str(first_at)[:10]}, the two figures were '
+            f'<span class="num">{num(fv["lead_current"])}</span> and <span class="num">{num(fv["lead_extended"])}</span>; '
+            f"the ones above are from the months as rebuilt since, most recently on {str(latest_at)[:10]}, "
+            + ("and the reading is the same." if same else f'and the reading then was "{fv.get("outcome")}".'))
 
 
 def size_paragraph(row: dict, rel: dict | None, bar: float, universe: str | None = None) -> str:
@@ -951,8 +988,11 @@ def build(reg: list, latest: dict, summary: dict, detectable, evaluations: list)
     size_test = next((u for u in X.load_universe_tests() if u.get("experiment") == "only-size"), None)
     size_row = latest.get(size_test["id"]) if size_test else None
     size_added = (size_row.get("only_rows_were_added") or {}).get("added_rows") if size_row else None
+    size_first = first_run(size_test["id"]) if size_row else None
     size_said = universe_sentence(X.universe_verdict(size_test, size_row, latest), size_added,
-                                  second_read(size_test["id"], size_added)) \
+                                  second_read(size_test["id"], size_added),
+                                  (X.universe_verdict(size_test, size_first), size_first.get("run_at"),
+                                   size_row.get("run_at")) if size_first else None) \
         if size_row else None
     size_html = size_paragraph(rows[0], size_coverage_relation(latest, coverage), bar_p, size_said) \
         if rows and rows[0]["id"] == "only-size" else ""

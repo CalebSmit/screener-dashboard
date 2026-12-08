@@ -828,6 +828,12 @@ RESEARCH_PAGE_SENTENCES: dict[str, str] = {
     "{resolved_duplicates_sentence(r)} The test was not run again without them, because the rule that "
     "admits a company was fixed before the result.":
         "claim:research.size_sentence",
+    # 2026-12-08: the test's first ledger row beside the latest, when they differ at the printed precision
+    # (tests/test_research_page.py::test_a_rerun_on_rebuilt_months_is_reported_beside_the_first_result_not_in_place_of_it)
+    "When it was first run, on {str(first_at)[:10]}, the two figures were {num(fv['lead_current'])} and "
+    "{num(fv['lead_extended'])} ; the ones above are from the months as rebuilt since, most recently on "
+    "{str(latest_at)[:10]},":
+        "claim:research.size_sentence",
     # 2026-12-08: the duplicates the earlier reading counted, from the two committed readings
     # (tests/test_research_page.py::test_duplicates_an_earlier_reading_counted_are_accounted_for_not_dropped)
     "An earlier reading also counted {n} rows of {put_back} as duplicates of {later}; they stopped being "
