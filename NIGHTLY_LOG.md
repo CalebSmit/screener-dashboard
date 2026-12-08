@@ -13230,5 +13230,5 @@ entry instead.
 - Gate 2: DRY-RUN PASSED.
 - Gate 3: `index.html` 1,005,438 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`; none of the four differs from `origin/main`.
 - Gate 4: clean after the final commit.
-- Gate 5: `rehearse_publish.py --changed-since origin/main` on the commit - result in the commit that follows this entry's first line of the merge (see the merge message).
+- Gate 5: `rehearse_publish.py --changed-since origin/main` on the commit - REHEARSAL PASSED (page tests, claims gate, files restored byte for byte). No `ENGINE CHANGED` note: no scoring file changed.
 
