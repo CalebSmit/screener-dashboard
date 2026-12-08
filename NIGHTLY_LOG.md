@@ -13485,3 +13485,10 @@ None. No scoring file, no `RESULT_PATHS` file, no ledger row. `METHODOLOGY_CHANG
    rule, then the note's criteria 1-5, `extended`, the 32-row rerun and `report`.
 3. Monday 2026-12-14: the form of profitability - or, if Yahoo is still empty, the filings-revenue
    research the owner's option (b) needs.
+
+### Ship gates
+- Gate 1: **4,749 passed, 1 skipped** (parallel, 4:17) - the baseline 4,745 plus the four new tests.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: `index.html` 1,005,438 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js`, `dashboard_detail.js` (none changed by this branch).
+- Gate 4: clean after the final commit.
+- Gate 5: `rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests, claims gate, files restored byte for byte).
