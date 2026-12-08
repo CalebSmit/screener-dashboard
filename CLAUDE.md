@@ -638,6 +638,16 @@ at 375px taps first (`tests/phone.py`). **A ranking row on a phone is rank, tick
 composite** (2026-11-23; "Show the 8 scores" restores the rest, and a list sorted by a category shows
 that score) - do not add a figure to the compact row without taking one off.
 
+**A row of like things may scroll sideways on a phone** - owner direction, 2026-12-08: *"consider making
+things scrollable to the right and left, so it reduces how long everything is."* First used on
+`research.html` (the contents strip, the trading-rule tables under a pinned first column) and `lab.html`
+(the experiment cards, two rows). What binds: **the page itself never scrolls sideways**; the row scrolls
+inside its own box and an item cut off at the right edge is the sign there is more; **a caveat never goes
+sideways** - a figure that qualifies another, a disclaimer, "Read with care", "What this means" stay in
+the column, because a caveat a reader has to swipe to is a caveat hidden; print and wide screens lay
+everything out; each item keeps its own height so the per-item bounds in the tests still measure an item.
+`tests/test_research_phone.py`, `tests/test_lab_phone.py`, `tests/test_lab_reading_and_access.py` (last test).
+
 **Every number on the page must be checkable from the page** - owner direction,
 2026-10-06: *"we can see how things score, but we don't actually see the numbers
 going into any calculations... This will add trust to the screener."* Writing the plan
@@ -912,6 +922,14 @@ Time-series valuation (north-star gap 3) **SHIPPED 2026-10-09** as context:
 assumed** - 0 across 9,036 ticker-fetches over 18 logs to 2026-09-25, against a
 "10-25%" figure that was stale for months. Re-verify periodically and update the
 record here in either direction.
+
+**Revenue is read from Yahoo's "Total Revenue" row, and "Operating Revenue" is not a stand-in for it**
+(2026-12-08). That night Yahoo served no Total Revenue series at all, four weighted metrics were empty
+for every stock and `check_run_health` rightly refused the run. The fallback was measured against a
+criterion written first (98% of stocks within 0.5%) and **refused: 86%** - Marriott's Operating Revenue
+is 0.27 of its Total Revenue, Moderna's 1.72. Do not build it, and do not loosen the gate to publish
+without the four metrics. `research/2026-12-08-yahoo-stopped-returning-total-revenue.md` section 5 says
+what is known about the other routes (the `.info` trailing figure; filed revenue, 91% agreement).
 
 **6. Investor profile selector - M1-M3 SHIPPED 2026-10-09 (owner-run).** A Weighting selector on
 the rankings table; profiles from `presets.py`, composites computed at build time by the engine with

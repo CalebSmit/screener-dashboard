@@ -13138,8 +13138,10 @@ None. Wording on the methodology page only - no weight, metric, threshold or rul
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-07_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-07_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 10 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
 
-Owner-run, 00:43 to about 02:40 CST, with `logs/.owner-session` held throughout and removed at the
-end. Everything was merged and the tree clean on `main` before the 02:00 data run.
+Owner-run, 00:43 to about 03:15 CST, with `logs/.owner-session` held throughout and removed at the
+end. The chart work and the proposal were merged and the tree clean on `main` before the 02:00 data
+run; the phone pass waited on a branch while it ran and was merged after it. **That run was refused
+- see "The 02:00 data run was refused" below, and read this entry's last Next, not its first.**
 
 ### Did
 
@@ -13240,3 +13242,106 @@ entry instead.
 - Gate 4: clean after the final commit.
 - Gate 5: `rehearse_publish.py --changed-since origin/main` on the commit - REHEARSAL PASSED (page tests, claims gate, files restored byte for byte). It printed `ENGINE CHANGED` for `run_screener.py`: that is the 12-07 13:00 commit already on `main` (the overview generator), newer than the run it rehearsed from - not this branch, which touches no scoring file. The 02:00 run of 12-08 is that change's first pass through the claims gate.
 - Second pass (the interval plots' label column, the small print's measure): gate 1 **4,740 passed, 1 skipped** (4:33) on the staged tree; gate 2 DRY-RUN PASSED; gate 3 as above; gate 5 REHEARSAL PASSED on its commit.
+
+### Later the same night: the phone pass (owner, mid-session: "also i need the whole thing to look better on the phone, consider making things scrollable to the right and left, so it reduces how long everything is")
+
+Merged separately (tag `good/2026-12-08-owner-phone-sideways`). Measured all three pages at 375 px
+first, then changed the two where a long part is a **row of like things**.
+
+| Page at 375 px | Before | After | What changed |
+|---|---|---|---|
+| Tested page, on load | 3,516 px | 3,140 px | the contents list is one strip of links that scrolls sideways (467 -> 91 px) |
+| Tested page, every section open | 20,423 px | 18,762 px | the two trading-rule tables stay tables under a pinned Period column (736 -> 263 px each); each group of three statistic tiles is three short rows, figure left (337 -> 226 px) |
+| Factor Lab overview | 6,040 px | 3,449 px | the 20 experiment cards are two rows that scroll sideways (2,895 -> 456 px) |
+| Dashboard home | 6,145 px | 6,145 px | not changed - see below |
+| Dashboard, a stock's sheet (EXPE) | 3,407 px | 3,407 px | not changed |
+
+**The rule used, and now in `CLAUDE.md` beside the fold rule:** a row of like things - a table's
+columns, a set of cards, a list of links - may scroll sideways inside its own box; the page itself
+never does; an item cut off at the right edge is the sign there is more; **a caveat never goes
+sideways** (a caveat a reader has to swipe to is a caveat hidden), so "What this means", "Limits of
+the test", the lab's qualifying sentences and every paragraph stay in the column; print and wide
+screens lay everything out. That is why the tested page's three statistic tiles became short rows
+and not a strip: in "0.21 / 0.69 / 0.68" the second and third figures are what qualifies the first.
+
+**What I saw.** Tested page: the Period column stays put while five columns of figures move under
+it, the third column is cut off and faded at the right edge on arrival, and at the far end the last
+column ("Turnover a year") sits whole inside the screen. The contents strip reads "1 How it was
+tested | 2 Each alternative..." with the second link cut off. Lab: two cards and the left edges of
+the next two; opening "What it found" grows that card in place; the last pair (19, 20) lands whole
+at the far end. At 320 px neither page scrolls sideways.
+
+**The lab's 2026-11-22 phone contract changed in one place, deliberately.** "What it found" sat
+beside the count from 372 px, to save a line on each of twenty cards in a list. A card in a sideways
+row is 84% of the screen and the two no longer fit on a line, so the button is under the count at
+every phone width (as it always was below 372 px) and the rule is retired with its reason beside it
+in `lab.html`. `tests/test_lab_phone.py` holds the new statement: per-card bound 215 px at both
+widths (the narrow layout's own bound), the scrolling box bounded at two rows, the button under the
+count and never on it at five widths. First full run on the branch: 2 failed - exactly these two
+tests, which is how the contract was found.
+
+**The dashboard was measured and left alone, with reasons.** It already has two sideways rows (the
+leaders, the sheet's tabs). Of the home page's 6,145 px, 2,900 are the ranking's first fifty rows
+(58 px each, the 2026-11-23 compact row), 561 the introduction, 361 four tiles in a 2 x 2 grid that
+carry the track record's "cannot yet tell skill from luck" and so stay in view, and 643 the seven
+section openers. The openers are the one row of like things left, but each opens **in place**, and a
+card that opens inside a sideways strip has nowhere to go; that is a change to how the home page
+works, with fifteen phone tests around it, not a stylesheet pass. The largest single cut available
+is showing 25 rows before "Show the next 50" on a phone (-1,450 px) - a choice about the ranking,
+left for the owner.
+
+**Not done on the tested page:** the 28-row chart (1,690 px open) and the "Every alternative, both
+periods" table (5,596 px behind its own tap). A chart whose values need a swipe reads worse than a
+long one; the table's length is its per-row notes, which would need a per-row "read more", not a
+sideways row.
+
+#### Tests
+- `tests/test_research_phone.py::test_on_a_phone_a_row_of_like_things_scrolls_sideways_and_no_caveat_does`
+  (new): the strip is one line of 44 px links; the table is a table again, its first column pinned,
+  its last column reachable whole; tiles are figure-left and on screen; nothing inside the two
+  caveat sections scrolls sideways; print and 1280 px are untouched.
+- `tests/test_lab_reading_and_access.py::test_on_a_phone_the_cards_are_two_rows_that_scroll_sideways_and_every_one_can_be_reached`
+  (new).
+- `tests/test_lab_phone.py`: two tests restated as above.
+- `research.html` is byte-identical outside its `<style>` block; `lab.html` changed only inside
+  `<style>`.
+
+#### Ship gates (the phone pass)
+PHONE_GATES_PLACEHOLDER
+
+### The 02:00 data run was refused, correctly: Yahoo stopped returning "Total Revenue"
+
+**Health, as it stands at 02:30:** data loop published? **no** - `logs/datarun-2026-12-08_020001.log`
+ends "Run discarded by health check - the live dashboard is unchanged" (HEALTH: FAIL, 4 problems). The
+live site is the page of 2026-12-07. The 18:00 retry reruns it today.
+
+`revenue_growth`, `revenue_cagr_3yr`, `ev_sales` and `beneish_m_score` were available for 0 of 497
+stocks. Cause, found in the run's own raw fetch and then at the source: Yahoo's statement endpoint
+returned **no points** for `annualTotalRevenue`, `quarterlyTotalRevenue` and `trailingTotalRevenue`
+(asked directly for Apple at 02:24), while "Operating Revenue", gross profit and everything else
+arrived. All 503 tickers had an Operating Revenue row and none a Total Revenue row. Nothing of ours
+changed in the fetch.
+
+**The obvious repair was measured and REFUSED** - `research/2026-12-08-yahoo-stopped-returning-total-revenue.md`,
+`research/measurements/2026-12-08-operating-revenue-against-total.py`. The criterion was written into
+the script before the first comparison: Operating Revenue within 0.5% of yesterday's Total Revenue for
+at least 98% of stocks on the latest year, the year before, three years before and the trailing twelve
+months. Result: **86.5%, 85.7%, 86.2%, 81.3%**; nine of eleven sectors under the 90% floor. Marriott's
+Operating Revenue is 0.27 of its Total Revenue, Hilton's 0.39, Moderna's 1.72. A fallback would have
+published a ranking in which one stock in seven had a different revenue from the day before. No
+fallback was built, no engine file was touched, and `CLAUDE.md` now says not to build it.
+
+What is known about the other routes is in the note's section 5 (the trailing figure in `.info`
+survives and would restore `ev_sales` alone; filed revenue agreed with Yahoo's Total Revenue for 408
+of 448 stocks on 12-07, closer and still not a drop-in). None was built: a change of where revenue
+comes from is a change of input definition, and it should not be made at 03:00 on a fault that is
+one run old.
+
+### Next (this replaces the list above)
+1. **Read `logs/datarun-2026-12-08_18*.log` first.** If the 18:00 retry published, Yahoo's series is
+   back and the revenue note is the record of a one-day fault. If it was refused for the same four
+   metrics, this is the data loop's top problem and outranks the rotation: start from the note's
+   section 5, write the criterion before measuring, and do not loosen `check_run_health`.
+2. A second reader for `research/2026-12-08-registrant-before-the-cik-column.md`.
+3. Owner's call, in `OWNER_FOCUS.md`: 25 rows before "Show the next 50" on a phone.
+4. Monday 2026-12-14: the form of profitability. Friday 2026-12-11: the lab or the retrospective.

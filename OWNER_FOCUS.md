@@ -272,6 +272,17 @@ Add items below. Anything under this heading is unclaimed work.
 
 Completed items, newest first.
 
+- **2026-12-08 - "i need the whole thing to look better on the phone, consider making things
+  scrollable to the right and left, so it reduces how long everything is" - DONE for the tested page
+  and the Factor Lab 2026-12-08 (owner-run, night); the dashboard measured and left, one choice for
+  you below.** At 375 px: the Factor Lab's overview 6,040 -> 3,449 px (the 20 experiment cards are two
+  rows that scroll sideways); the tested page 3,516 -> 3,140 px on load and 20,423 -> 18,762 px fully
+  open (the contents list is a strip of links, the two trading-rule tables scroll sideways under a
+  pinned Period column, statistic tiles are short rows). Nothing removed, no word or figure changed,
+  no caveat put where it needs a swipe. The dashboard already scrolls its leaders and its sheet tabs
+  sideways; what is left of its 6,145 px is mostly the ranking's first fifty rows (2,900 px).
+  **Your call:** show 25 rows before "Show the next 50" on a phone (-1,450 px)? Say so and it is a
+  small change. `NIGHTLY_LOG.md` 2026-12-08 (owner-run, night), "Later the same night".
 - **2026-12-08 - "please do visual improvements as well ... the words are not centered or
   something, doesnt look professional" (the alternatives chart on the tested page) - DONE 2026-12-08
   (owner-run, night).** Measured first: 8 of 28 labels wrapped to two lines, the value and its
