@@ -1,4 +1,4 @@
-# Morning Brief - Tuesday 08 December 2026, 06:38
+# Morning Brief - Tuesday 08 December 2026, 14:53
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 497/499 |
 | Top 5 | EXPE, HST, VLO, APA, EG |
 | Ranking's lean on growth | -0.013 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 12 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 14 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 456/456 within 0.5%; operating cash flow 442/443 within 0.5%; net income 430/454 within 0.5%; market value 448/483 within 5%; 26 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 4 days ago |
@@ -41,69 +41,69 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `a7ce6d4 NIGHTLY_LOG 2026-12-08 (13:00): the registrant rule built, five criteria met, research page corrected`
+- `0a979e1 Docs: the registrant rule is built (CLAUDE.md priority 3, plan/backtest-v2.md, OWNER_FOCUS progress)`
+- `46f1064 Registrant rule built: presample and extended months rebuilt, all 34 ledger rows rerun, five criteria met`
+- `6fd55ca wip: research engine rerun on the rebuilt presample months (32 of 34 rows)`
+- `fcf5c6a wip: research page states the survivorship test's first result beside a rerun on rebuilt months`
+- `3d069d9 wip: research page reads the second reading of the rebuilt months and accounts for the duplicates it no longer has`
+- `2711906 wip: registrant rule criteria 1-4 checked on the rebuilt presample months (all pass)`
+- `4fb63b5 backtest_v2: carry the first revision's registrant back over unbroken membership (registrant note, ACCEPTED 2026-12-08)`
+- `12aec65 brief: code session 2026-12-08`
 - `37bfaf7 NIGHTLY_LOG 2026-12-08 (06:00): ship gates`
 - `4cf21cd NIGHTLY_LOG 2026-12-08 (06:00): the revenue outage's third stand-in refused and the owner's choice dated; the registrant rule accepted; rebuild_months --base-run`
 - `3362964 rebuild_months.py --base-run: every shard on one named live run, a pruned run restored from the kept copy, a missing one refused before any shard starts`
 - `4c25927 Registrant-number rule for the 2012-2014 gap: ACCEPTED by a second reader, two amendments; its base run copied outside the prune`
 - `7fc7a5a Total Revenue outage, 06:00: still missing on both hosts; quoteSummary measured and refused (82.5%/79.6%/76.9%/73.0% vs 98%); what publishing without the four would cost; owner decision dated 2026-12-14`
 - `fcdf7d4 Measurement, criterion first: is quoteSummary's totalRevenue the Total Revenue Yahoo stopped serving?`
-- `8e463ab NIGHTLY_LOG 2026-12-08: the session ended at 03:00, not 03:50`
-- `ad8b283 NIGHTLY_LOG, CLAUDE.md 2026-12-08: gate 5's run choice, why it changed, and the gates for the phone pass`
-- `65f52e7 Gate 5 rehearses from the newest run a data run could publish, not from one the source emptied`
-- `bd77765 The refused 02:00 run: Yahoo served no Total Revenue; the Operating Revenue fallback measured and refused. Phone pass logged`
-- `517773b brief: data run 2026-12-08`
-- `abbeef3 Factor Lab on a phone: 'What it found' under the count at every width; the phone contract brought level`
-- `2a0d601 tests: on a phone a row of like things scrolls sideways and no caveat does (tested page)`
-- `3fc6f54 Factor Lab on a phone: the overview's cards are two rows that scroll sideways`
-- `14e12af Tested page on a phone: sideways rows where the content is a row of like things`
 
 ## The session's own account
 
-> 2026-12-08 - PRODUCT, THROUGH THE NUMBERS (given way to the stalled data loop, then the open proposal). Yahoo still serves no "Total Revenue": a third stand-in (quoteSummary) measured and refused by the unchanged criterion, what publishing without the four would cost measured, and the owner's choice dated 2026-12-14. The registrant-number rule ACCEPTED by its second reader; its prerequisite, `rebuild_months.py --base-run`, built
+> 2026-12-08 (13:00) - QUEUE. The morning's Next 2, the ACCEPTED registrant rule, built end to end: presample and extended months rebuilt, all 34 ledger rows rerun, all five pre-written criteria met; the research page's flawed-row count falls from 96 to 40 with the reason stated, and the survivorship test's first result is printed beside its rerun
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-07_130001-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-08_020001.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 13 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-> (The health line printed mid-session also named this branch as "held back by the gates" - that is this session's own pushed, not-yet-merged branch, not an earlier session's work.)
-> **Tests:** before 4,745 passed, 1 skipped (parallel, 4:12); after - see Ship gates.
-> **Owner queue / rotation:** no auto-rescue stash. The data loop is stalled (02:00 refused, the source still empty at 06:10), which outranks everything, so it came first; then the one OPEN proposal (the prompt makes deciding it the first job after that); then the top owner item's next prerequisite (the instrument). Tuesday's product focus was reduced to its correctness half: three drilldowns checked (below). Nothing in `OWNER_FOCUS.md` was deferred silently - see Set aside.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-08_060002.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-08_020001.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 14 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Tests:** before 4,749 passed, 1 skipped (the morning's gate 1 on this tree's base); after **4,753 passed, 1 skipped** (parallel, 4:29) - four new tests.
+> **Owner queue / rotation:** no stash. The data loop's refusal is a source outage the morning session already worked and dated for the owner (2026-12-14); nothing new to do before the 18:00 retry (morning Next 1). No OPEN proposal (`write_brief.open_proposals()` empty). So the morning's Next 2: the registrant rule, the next step of the owner's top instrument item ("fix the measuring instrument first").
 > 
 > ### Did
+> - **The rule** (`backtest_v2.carry_first_ciks_back`, applied in `_load_month_ciks`): before the first
+>   revision with a CIK column (2014-05-31), a symbol takes that revision's registrant if it was a member
+>   in every month between. `build_month`'s branch is untouched. No fallback (a build skipping the rule
+>   silently would differ by exactly the rows it corrects). Two tests in `tests/test_backtest_v2.py`.
+> - **Only the months it can reach were rebuilt**: `rebuild_months.py presample extended --base-run
+>   ee8d481c489c --name registrant` (presample 30 min, extended 46 min beside the rerun); `main` and
+>   `lookahead` start in 2020 and read the same registrants by construction. The cached months were
+>   copied aside first (`logs/registrant-before/`, gitignored) for criterion 3.
+> - **All five criteria, as written** (`research/measurements/2026-12-08-registrant-rule-criteria.py`/`.json`,
+>   note section 9): (1) CB and JCI out of all 28 gap months, counted `symbol_reused`; (2) IR renamed to TT
+>   in 28 of 28; (3) metrics identical in every cell in the 68 later months, and each gap month differs by
+>   exactly CB, JCI out and TT in; (4) on the **built** code (`build_month` itself deciding, base run
+>   `ee8d481c489c`): 120 windows, 1,694,045 decisions, **0 invented**, misses 616/406/81 exactly as the
+>   note; (5) 0 gap months hold ACE+CB or TYC+JCI (56 pair-months before).
+> - **Two corrections to the note, found by the build** (section 9): IR was not scored on Gardner
+>   Denver's filings before - it was **not scored at all** (`no_price`), so the rule adds 28 member-months;
+>   and inside the gap other stocks' scores move with their peer groups (median 0.01 composite points,
+>   max 1.01). Outside the gap scores are identical against a control (the kept metrics ranked by today's
+>   code) - the kept scores file predates the 12-04 sector-ranking change and differs everywhere for that.
+> - **All 34 ledger rows rerun** (`rerun_experiments.py --jobs 3 --limit 32` beside the extended build,
+>   safe because the universe test waits for everything else; then the control and the universe test) and
+>   `report`. *Backtest observation, not decision-grade (rule 5):* pooled IC -0.00213 -> -0.00218, 0 of 28
+>   better or worse, control t 5.69 unchanged, survivorship lead +0.031 -> +0.005 (first run +0.030 ->
+>   +0.003), same reading.
+> - **The research page** (reader-visible): the second reading of the survivorship rows was redone on the
+>   rebuilt months by the 12-04 script unchanged (`2026-12-08-extended-second-read-after-registrant.py`):
+>   **40 flawed of 5,653**, not 96. The page says what became of the other 56 (no longer duplicates, and
+>   why) instead of letting the count fall silently, and - as the note's section 5 required - prints the
+>   test's **first-run figures and date beside the latest** (it had been replacing them silently since the
+>   12-04 sector rebuild moved them +0.030 -> +0.031). Two tests, two registered sentences, claim
+>   `research.size_sentence` widened. Docs: `CLAUDE.md` priority 3, `plan/backtest-v2.md`, `OWNER_FOCUS.md`.
 > 
-> **1. The data loop: Yahoo still serves no "Total Revenue", and no Yahoo stand-in meets the bar.**
-> At 06:10 `financials` / `quarterly_financials` for AAPL, MAR, MRNA, JPM have "Operating Revenue" and no
-> "Total Revenue"; the timeseries types `annualTotalRevenue`, `quarterlyTotalRevenue`,
-> `trailingTotalRevenue` return 0 points from **both** `query1` and `query2`. A route the night session
-> had not measured: Yahoo's quoteSummary modules `incomeStatementHistory(Quarterly)` still carry a
-> `totalRevenue`, and for Apple it equals the missing series to the dollar. Judged by the night's
-> criterion **unchanged**, committed in the script header before the universe comparison ran
-> (`research/measurements/2026-12-08-quotesummary-total-revenue.py`, commit before its `.json`):
-> latest year **82.5%**, the year before **79.6%**, three years before **76.9%**, trailing twelve months
-> **73.0%**, against 98%; every sector under 90%. Worse than Operating Revenue (86%). Apollo $4.5bn vs
-> $32.0bn, Amcor $15.0bn vs $23.5bn - a different dataset. **Refused, nothing built.** It would also have
-> cost 496 of 503 stocks their same-quarter revenue growth (four quarters only).
-> - **The filings route is weaker than the night's 91% suggests**: `sec_crosscheck` picks, per company,
->   the filed revenue line *nearest Yahoo's own figure* (`near=`). With Yahoo gone there is nothing to
->   pick with. It is a research question (which line, for which companies), not a bridge.
-> - **What publishing without the four would do, measured on the refused run's own scores** (scratch
->   script over `runs/*/05_final_scored.parquet`): against 12-07, Spearman **0.980**, **5** new top-25
->   names, median rank move **15**, 90th percentile **45**; the five ordinary days before: 0.993-0.9995,
->   0-2, 1-7, 6-26. About 9.2 of the composite's 100 points are in the four metrics.
-> - **What waiting costs**: little evidence - effective `1m` observations are non-overlapping windows,
->   so a refused week loses close to none - but the page and `signals.json` stay at 12-07 (the page's own
->   stale notice, `runStaleness`, appears after two missed runs; checked in the generator).
-> - **Decision put to the owner, with a date** (`OWNER_FOCUS.md` 2026-12-08 item; `write_brief.COMING_UP`
->   2026-12-14): if the 02:00 run of Monday 2026-12-14 is still refused for this, publish without the four
->   (page states it, changelog entry, methodology-version bump so the bot can tell) or keep waiting while
->   a Monday researches the filings route. `CLAUDE.md` forbids loosening the gate for it, so no session
->   does that on its own. Written up as section 6 of
->   `research/2026-12-08-yahoo-stopped-returning-total-revenue.md`.
+> ### Evidence / research
+> - The note's own pre-written criteria (section 5), all met; no return or IC used to decide anything.
 > 
-> **2. `research/2026-12-08-registrant-before-the-cik-column.md` - ACCEPTED by a second reader**, with two
-> amendments (note section 8). Checked rather than assumed: the six registrant numbers are the companies
-> the table says (Chubb Corp 20171 / ACE 896159; Johnson Controls Inc 53669 / Tyco 833444;
-> Ingersoll-Rand plc 1466258 = Trane / Gardner Denver 1699150), so each of the three changed decisions
-> is a correction; the script's `decisions()` is `build_month`'s branch line for line; the JSON's figures
-> are the note's (120 windows, 0 invented, 1,103 missed, all "left as own"). Amendments: criterion 4's
-> re-run uses `ee8d481c489c` (the measurement read today's numbers from `d6b47dd892a7`); and the base
+> ### Methodology changed
+> - None for the live screener. The research engine's instrument changed (recorded in the note, the plan
+>   and `OWNER_FOCUS.md`, as for the 12-02/12-03 instrument builds); `METHODOLOGY_CHANGELOG.md` untouched.
 > ...
 
 ---
