@@ -13138,7 +13138,7 @@ None. Wording on the methodology page only - no weight, metric, threshold or rul
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-07_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-07_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 10 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
 
-Owner-run, 00:43 to about 03:50 CST, with `logs/.owner-session` held throughout and removed at the
+Owner-run, 00:43 to 03:00 CST, with `logs/.owner-session` held throughout and removed at the
 end. The chart work and the proposal were merged and the tree clean on `main` before the 02:00 data
 run; the phone pass waited on a branch while it ran and was merged after it. **That run was refused
 - see "The 02:00 data run was refused" below, and read this entry's last Next, not its first.**
