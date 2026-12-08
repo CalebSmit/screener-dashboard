@@ -245,6 +245,43 @@ section[id], #top { scroll-margin-top: calc(var(--bar-h) + 16px); }
   main > section.fold > .sec-body { padding: 6px 0 32px; }
   main > section.fold + section:not(.fold) { margin-top: 0; }
 }
+/* phone reading, 2026-12-08 (owner: "consider making things scrollable to the right and left, so it reduces
+   how long everything is"). A row of like things scrolls sideways under a pinned first column or as a
+   strip, and its cut-off right edge is the sign there is more. Never a caveat: "What this means",
+   "Limits of the test" and every paragraph stay in the column. Screen only; print lays everything out. */
+@media screen and (max-width: 760px) {
+  .toc { padding: 12px 0 10px 16px; overflow: hidden; }
+  .toc h2 { margin-bottom: 6px; }
+  .toc ol { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
+      padding: 2px 28px 2px 0; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .toc ol::-webkit-scrollbar { display: none; }
+  .toc li { flex: none; scroll-snap-align: start; }
+  .toc a { align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--border-bright); border-radius: 999px;
+      white-space: nowrap; font-size: 13.5px; }
+}
+@media screen and (max-width: 599px) {
+  table.bot { display: table; width: max-content; min-width: 100%; }
+  table.bot thead { display: table-header-group; }
+  table.bot tbody { display: table-row-group; }
+  table.bot tr { display: table-row; padding: 0; border: 0; }
+  table.bot th, table.bot td { display: table-cell; padding: 10px 18px 10px 0; text-align: right; border-bottom: 1px solid var(--border); }
+  table.bot th { max-width: 9.5em; border-bottom-color: var(--border-bright); }
+  table.bot td[data-l]::before { content: none; }
+  table.bot td .t { display: inline; }
+  table.bot td div.t { display: block; }
+  table.bot td.num { white-space: nowrap; }
+  table.bot th:first-child, table.bot td.per { position: sticky; left: 0; z-index: 1; text-align: left; padding-right: 14px;
+      background: var(--bg-deep); box-shadow: 1px 0 0 var(--border); }
+  .tw:has(> table.bot) { margin-right: -16px; padding-right: 28px; overscroll-behavior-x: contain; scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .tw:has(> table.bot)::-webkit-scrollbar { display: none; }
+  .stats { grid-template-columns: 1fr; gap: 8px; }
+  .stat { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); align-items: center; gap: 14px; padding: 12px 16px; }
+  .stat .v { font-size: 24px; }
+  .stat .k { margin-top: 0; }
+}
 @media print {
   main > section.fold.shut > .sec-body, .ans-more[hidden] { display: block !important; }
   .ans-t, .sec-t::after { display: none !important; }
