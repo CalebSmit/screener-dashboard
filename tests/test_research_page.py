@@ -1126,7 +1126,8 @@ def test_the_second_reading_of_the_rows_put_back_is_stated_beside_the_result():
     said = rp.second_read_sentence(r)
     assert f'found <span class="num">{r["flawed_rows"]:,}</span> of them flawed' in said
     for k, words in rp.SECOND_READ_FLAWS:
-        assert f'<span class="num">{r[k]["rows"]:,}</span> {words}' in said
+        if r[k]["rows"]:      # a kind the build no longer has is left out (see the test below)
+            assert f'<span class="num">{r[k]["rows"]:,}</span> {words}' in said
     assert "was not run again without them" in said and "fixed before the result" in said
     # nothing to say: no reading, or a reading that found nothing
     assert rp.second_read_sentence(None) == "" and rp.second_read_sentence({**r, "flawed_rows": 0}) == ""
@@ -1141,6 +1142,28 @@ def test_the_second_reading_of_the_rows_put_back_is_stated_beside_the_result():
     with_it = rp.universe_sentence(v, r["added_rows"], r)
     assert said in with_it and with_it.index(said) < with_it.index("cannot be put back from free data")
     assert said not in rp.universe_sentence(v, r["added_rows"])
+
+
+def test_duplicates_an_earlier_reading_counted_are_accounted_for_not_dropped(tmp_path):
+    """2026-12-08: the registrant rule stopped the current months scoring CB and JCI on ACE's and
+    Tyco's filings, so the 56 put-back rows the 2026-12-04 reading called duplicates are not any more.
+    The page says so from the two committed readings, rather than letting the count fall silently."""
+    earlier = {DUP: {"rows": 56, "symbols": {"ACE": {"as": "CB", "rows": 28}, "TYC": {"as": "JCI", "rows": 28}}}}
+    (tmp_path / "e.json").write_text(json.dumps(earlier), encoding="utf-8")
+    now = {"as_of": "2026-12-08", "earlier_reading": "e.json", DUP: {"rows": 0, "symbols": {}}}
+    said = rp.resolved_duplicates_sentence(now, tmp_path)
+    assert '<span class="num">56</span> rows of ACE and TYC as duplicates of CB and JCI' in said
+    assert "stopped being duplicates on 2026-12-08" in said
+    assert rp.resolved_duplicates_sentence({**now, DUP: earlier[DUP]}, tmp_path) == ""   # nothing changed
+    assert rp.resolved_duplicates_sentence({DUP: {"rows": 0, "symbols": {}}}, tmp_path) == ""  # no earlier one
+    # the committed reading: whatever the earlier one counted and this one does not is stated on the page
+    r = json.loads(rp.SECOND_READ.read_text(encoding="utf-8"))
+    e = json.loads((rp.SECOND_READ.parent / r["earlier_reading"]).read_text(encoding="utf-8"))
+    gone = sum(d["rows"] for s, d in e[DUP]["symbols"].items() if s not in r[DUP]["symbols"])
+    assert (f'<span class="num">{gone:,}</span> rows' in rp.second_read_sentence(r)) == bool(gone)
+
+
+DUP = "already_present_under_a_later_symbol"
 
 
 def test_the_second_reading_is_of_the_ledgers_own_row():

@@ -196,7 +196,12 @@ def size_coverage_relation(latest: dict, coverage: dict) -> dict | None:
             "last_year": years[-1], "last_cov": year_cov(years[-1])}
 
 
-SECOND_READ = Path(__file__).resolve().parent / "research" / "measurements" / "2026-12-04-extended-second-read.json"
+#: The reading of the build the ledger's row ran on. 2026-12-08: the 2026-12-04 script rerun on the months
+#: rebuilt under the registrant rule (its own JSON stays as the record of what was read then, and is the
+#: reading's ``earlier_reading``).
+SECOND_READ = Path(__file__).resolve().parent / "research" / "measurements" / \
+    "2026-12-08-extended-second-read-after-registrant.json"
+DUPLICATE_KIND = "already_present_under_a_later_symbol"
 
 #: The three ways a company-month put back by the survivorship test can be flawed, in the words the
 #: page uses; the keys are the measurement's (research/measurements/2026-12-04-extended-second-read.py).
@@ -224,8 +229,35 @@ def second_read_sentence(r: dict | None) -> str:
     parts = [f'<span class="num">{r[k]["rows"]:,}</span> {words}' for k, words in SECOND_READ_FLAWS
              if (r.get(k) or {}).get("rows")]
     return (f' A second reading of the rows put back found <span class="num">{r["flawed_rows"]:,}</span> of them '
-            f'flawed ({", ".join(parts)}). The test was not run again without them, because the rule that '
-            f"admits a company was fixed before the result.")
+            f'flawed ({", ".join(parts)}).{resolved_duplicates_sentence(r)} The test was not run again without '
+            f"them, because the rule that admits a company was fixed before the result.")
+
+
+def resolved_duplicates_sentence(r: dict, here: Path | None = None) -> str:
+    """What became of the duplicates an earlier reading counted and this one does not (2026-12-08).
+
+    The rows were never dropped: the *current* months stopped scoring the later symbol on the departed
+    company's filings (the registrant rule), so the put-back row is the only one left for that company.
+    Read from the two committed readings; empty when there is no earlier one or nothing changed."""
+    name = r.get("earlier_reading")
+    if not name:
+        return ""
+    try:
+        e = json.loads(((here or SECOND_READ.parent) / name).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    before = (e.get(DUPLICATE_KIND) or {}).get("symbols") or {}
+    now = (r.get(DUPLICATE_KIND) or {}).get("symbols") or {}
+    gone = {s: d for s, d in before.items() if s not in now}
+    n = sum(d["rows"] for d in gone.values())
+    if not n:
+        return ""
+    later = " and ".join(sorted(d["as"] for d in gone.values()))
+    put_back = " and ".join(sorted(gone))
+    return (f' An earlier reading also counted <span class="num">{n:,}</span> rows of {put_back} as duplicates of '
+            f"{later}; they stopped being duplicates on {r.get('as_of', 'a later date')}, when the months the test "
+            f"is compared with stopped scoring {later} on {put_back}'s filings for the months before the index "
+            f"list carried registrant numbers.")
 
 
 def universe_sentence(v: dict | None, added: int | None = None, reread: dict | None = None) -> str:
