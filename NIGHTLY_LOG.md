@@ -13389,3 +13389,99 @@ publish" - nothing else depends on it.
 2. A second reader for `research/2026-12-08-registrant-before-the-cik-column.md`.
 3. Owner's call, in `OWNER_FOCUS.md`: 25 rows before "Show the next 50" on a phone.
 4. Monday 2026-12-14: the form of profitability. Friday 2026-12-11: the lab or the retrospective.
+
+
+## 2026-12-08 - PRODUCT, THROUGH THE NUMBERS (given way to the stalled data loop, then the open proposal). Yahoo still serves no "Total Revenue": a third stand-in (quoteSummary) measured and refused by the unchanged criterion, what publishing without the four would cost measured, and the owner's choice dated 2026-12-14. The registrant-number rule ACCEPTED by its second reader; its prerequisite, `rebuild_months.py --base-run`, built
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-07_130001-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-08_020001.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 13 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+(The health line printed mid-session also named this branch as "held back by the gates" - that is this session's own pushed, not-yet-merged branch, not an earlier session's work.)
+**Tests:** before 4,745 passed, 1 skipped (parallel, 4:12); after - see Ship gates.
+**Owner queue / rotation:** no auto-rescue stash. The data loop is stalled (02:00 refused, the source still empty at 06:10), which outranks everything, so it came first; then the one OPEN proposal (the prompt makes deciding it the first job after that); then the top owner item's next prerequisite (the instrument). Tuesday's product focus was reduced to its correctness half: three drilldowns checked (below). Nothing in `OWNER_FOCUS.md` was deferred silently - see Set aside.
+
+### Did
+
+**1. The data loop: Yahoo still serves no "Total Revenue", and no Yahoo stand-in meets the bar.**
+At 06:10 `financials` / `quarterly_financials` for AAPL, MAR, MRNA, JPM have "Operating Revenue" and no
+"Total Revenue"; the timeseries types `annualTotalRevenue`, `quarterlyTotalRevenue`,
+`trailingTotalRevenue` return 0 points from **both** `query1` and `query2`. A route the night session
+had not measured: Yahoo's quoteSummary modules `incomeStatementHistory(Quarterly)` still carry a
+`totalRevenue`, and for Apple it equals the missing series to the dollar. Judged by the night's
+criterion **unchanged**, committed in the script header before the universe comparison ran
+(`research/measurements/2026-12-08-quotesummary-total-revenue.py`, commit before its `.json`):
+latest year **82.5%**, the year before **79.6%**, three years before **76.9%**, trailing twelve months
+**73.0%**, against 98%; every sector under 90%. Worse than Operating Revenue (86%). Apollo $4.5bn vs
+$32.0bn, Amcor $15.0bn vs $23.5bn - a different dataset. **Refused, nothing built.** It would also have
+cost 496 of 503 stocks their same-quarter revenue growth (four quarters only).
+- **The filings route is weaker than the night's 91% suggests**: `sec_crosscheck` picks, per company,
+  the filed revenue line *nearest Yahoo's own figure* (`near=`). With Yahoo gone there is nothing to
+  pick with. It is a research question (which line, for which companies), not a bridge.
+- **What publishing without the four would do, measured on the refused run's own scores** (scratch
+  script over `runs/*/05_final_scored.parquet`): against 12-07, Spearman **0.980**, **5** new top-25
+  names, median rank move **15**, 90th percentile **45**; the five ordinary days before: 0.993-0.9995,
+  0-2, 1-7, 6-26. About 9.2 of the composite's 100 points are in the four metrics.
+- **What waiting costs**: little evidence - effective `1m` observations are non-overlapping windows,
+  so a refused week loses close to none - but the page and `signals.json` stay at 12-07 (the page's own
+  stale notice, `runStaleness`, appears after two missed runs; checked in the generator).
+- **Decision put to the owner, with a date** (`OWNER_FOCUS.md` 2026-12-08 item; `write_brief.COMING_UP`
+  2026-12-14): if the 02:00 run of Monday 2026-12-14 is still refused for this, publish without the four
+  (page states it, changelog entry, methodology-version bump so the bot can tell) or keep waiting while
+  a Monday researches the filings route. `CLAUDE.md` forbids loosening the gate for it, so no session
+  does that on its own. Written up as section 6 of
+  `research/2026-12-08-yahoo-stopped-returning-total-revenue.md`.
+
+**2. `research/2026-12-08-registrant-before-the-cik-column.md` - ACCEPTED by a second reader**, with two
+amendments (note section 8). Checked rather than assumed: the six registrant numbers are the companies
+the table says (Chubb Corp 20171 / ACE 896159; Johnson Controls Inc 53669 / Tyco 833444;
+Ingersoll-Rand plc 1466258 = Trane / Gardner Denver 1699150), so each of the three changed decisions
+is a correction; the script's `decisions()` is `build_month`'s branch line for line; the JSON's figures
+are the note's (120 windows, 0 invented, 1,103 missed, all "left as own"). Amendments: criterion 4's
+re-run uses `ee8d481c489c` (the measurement read today's numbers from `d6b47dd892a7`); and the base
+run is now **kept outside the prune** - copied to `%LOCALAPPDATA%\ScreenerRebuildBase\ee8d481c489c`
+(20 files, 14.6 MB, compared byte for byte), since it is sixth-newest of the twenty runs the data loop
+keeps and would have gone about 2026-12-24 (rule 11: done and verified here). `CLAUDE.md` priority 3's
+sentence now names IR as well as CB and JCI and points at the rule.
+
+**3. `scripts/rebuild_months.py --base-run <id>` - the build's prerequisite (note section 6).** Every
+shard gets `--base-run` (backtest_v2's own flag; `shard_command()`); a run the prune removed is put back
+into `runs/` from the kept copy with its file times (backtest_v2's default is the newest raw fetch *by
+mtime*, so a restored old run must never become it); a run that exists in neither place stops the
+rebuild before any shard starts. Not a `RESULT_PATHS` file - no ledger row stales. Four new tests in
+`tests/test_rebuild_months.py`; checked on the real repo (`ee8d481c489c` present, nothing restored;
+the kept copy found). No month was built.
+
+**4. Three drilldowns reproduce the engine** (the live page, run of 2026-12-07): EXPE (rank 1) 73.16,
+JPM (a bank, rank 407) 42.40, DPZ (a category missing, scored at 50) 55.44 - each equals the
+weighted sum of its published category scores exactly, and each `contrib` sums to it.
+
+### Evidence / research
+- The two measurements above, criteria written first; no return and no IC computed.
+
+### Methodology changed
+None. No scoring file, no `RESULT_PATHS` file, no ledger row. `METHODOLOGY_CHANGELOG.md` untouched.
+
+### Tried and rejected
+- quoteSummary `totalRevenue` as a stand-in - refused by the criterion (82.5/79.6/76.9/73.0%).
+- Running the registrant-rule rebuild today - it edits `backtest_v2.py` (stales all 32 ledger rows),
+  then 68 min of months, the extended months and the rerun; with the data loop refused and the
+  session's clock unreliable (it read 06:17 after all of the above), not started. The prerequisite
+  and the base run's safety are done instead.
+
+### Set aside
+- Night entry's Next 1 (read the 18:00 retry log): not yet run at this hour. The probe at 06:10-06:35
+  says it will be refused unless Yahoo restores the series before 18:00.
+- Night entry's Next 3 (owner's call: 25 rows before "Show the next 50" on a phone): no item was
+  found in `OWNER_FOCUS.md` for it; it is a presentation choice and today is not a design day. Left as
+  the night entry wrote it.
+- Night entry's Next 4 (Monday's profitability note; Friday's lab or retrospective): not due.
+- The ACCEPTED registrant rule's build: waits for a whole session (see Tried and rejected).
+- Dated re-measurements (2026-12-15, 2026-12-28): not yet due.
+
+### Next
+1. **Read `logs/datarun-2026-12-08_18*.log`.** If it published, Yahoo is back: close the 2026-12-08
+   item in `OWNER_FOCUS.md` and the `COMING_UP` line. If refused for the same four metrics, nothing
+   to do but wait until the owner's date unless he decides sooner - do not loosen `check_run_health`.
+2. The registrant rule's build, in a session with the whole budget: `python scripts/rebuild_months.py
+   presample main --base-run ee8d481c489c --name registrant` on a tree where `build_month` carries the
+   rule, then the note's criteria 1-5, `extended`, the 32-row rerun and `report`.
+3. Monday 2026-12-14: the form of profitability - or, if Yahoo is still empty, the filings-revenue
+   research the owner's option (b) needs.
