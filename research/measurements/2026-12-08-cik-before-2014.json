@@ -1,0 +1,2858 @@
+{
+ "as_of": "2026-12-08",
+ "rule": "carry the first revision's CIK back to every earlier month the symbol was continuously a member",
+ "first_revision_with_ciks": "2014-05-31",
+ "gap_months": [
+  "2012-01-31",
+  "2014-04-30"
+ ],
+ "base_run": "d6b47dd892a7",
+ "effect": {
+  "share_of_members_given_a_cik": {
+   "min": 0.904,
+   "max": 0.996
+  },
+  "symbols_whose_decision_changes": 3,
+  "member_months_changed": 84,
+  "by_symbol": {
+   "CB": {
+    "member_months": 28,
+    "first": "2012-01-31",
+    "last": "2014-04-30",
+    "from": {
+     "own": 28
+    },
+    "to": {
+     "symbol_reused": 28
+    },
+    "cik_first_revision": 20171,
+    "cik_today": 896159
+   },
+   "IR": {
+    "member_months": 28,
+    "first": "2012-01-31",
+    "last": "2014-04-30",
+    "from": {
+     "own": 28
+    },
+    "to": {
+     "renamed:TT": 28
+    },
+    "cik_first_revision": 1466258,
+    "cik_today": 1699150
+   },
+   "JCI": {
+    "member_months": 28,
+    "first": "2012-01-31",
+    "last": "2014-04-30",
+    "from": {
+     "own": 28
+    },
+    "to": {
+     "symbol_reused": 28
+    },
+    "cik_first_revision": 53669,
+    "cik_today": 833444
+   }
+  }
+ },
+ "validation": {
+  "windows": 120,
+  "first_pretend_start": "2016-09-30",
+  "last_pretend_start": "2026-08-31",
+  "symbol_months_compared": 1597226,
+  "cik_agrees": 1589055,
+  "cik_agreement": 0.99488,
+  "decisions": 1694045,
+  "decision_agrees": 1692942,
+  "decision_agreement": 0.99935,
+  "invented_by_the_rule": {},
+  "missed_by_the_rule": {
+   "symbol_reused -> own": 616,
+   "renamed:TT -> own": 406,
+   "renamed:IQV -> own": 81
+  },
+  "worst_window": {
+   "pretend_first": "2016-09-30",
+   "gap": [
+    "2014-05-31",
+    "2016-08-31"
+   ],
+   "decisions": 14081,
+   "decision_agrees": 14033,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 48
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  "note": "The windows overlap (each start month is one window), so the totals count a symbol-month once per window it falls in. They are a rate, not a count of independent tests."
+ },
+ "every_window": [
+  {
+   "pretend_first": "2016-09-30",
+   "gap": [
+    "2014-05-31",
+    "2016-08-31"
+   ],
+   "symbol_months_compared": 13019,
+   "cik_agrees": 12910,
+   "cik_disagrees_by_symbol": {
+    "GOOG": 25,
+    "GOOGL": 25,
+    "CB": 20,
+    "WBA": 13,
+    "NAVI": 11,
+    "URI": 7,
+    "WRK": 7,
+    "HBI": 1
+   },
+   "decisions": 14081,
+   "decision_agrees": 14033,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 48
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2016-10-31",
+   "gap": [
+    "2014-06-30",
+    "2016-09-30"
+   ],
+   "symbol_months_compared": 13088,
+   "cik_agrees": 12955,
+   "cik_disagrees_by_symbol": {
+    "JCI": 28,
+    "GOOG": 24,
+    "GOOGL": 24,
+    "CB": 19,
+    "WBA": 13,
+    "NAVI": 10,
+    "URI": 7,
+    "WRK": 7,
+    "HBI": 1
+   },
+   "decisions": 14085,
+   "decision_agrees": 14039,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 46
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2016-11-30",
+   "gap": [
+    "2014-07-31",
+    "2016-10-31"
+   ],
+   "symbol_months_compared": 13127,
+   "cik_agrees": 12999,
+   "cik_disagrees_by_symbol": {
+    "JCI": 27,
+    "GOOG": 23,
+    "GOOGL": 23,
+    "CB": 18,
+    "WBA": 13,
+    "NAVI": 9,
+    "URI": 7,
+    "WRK": 7,
+    "HBI": 1
+   },
+   "decisions": 14089,
+   "decision_agrees": 14045,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 44
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2016-12-31",
+   "gap": [
+    "2014-08-31",
+    "2016-11-30"
+   ],
+   "symbol_months_compared": 13134,
+   "cik_agrees": 13011,
+   "cik_disagrees_by_symbol": {
+    "JCI": 26,
+    "GOOG": 22,
+    "GOOGL": 22,
+    "CB": 17,
+    "WBA": 13,
+    "NAVI": 8,
+    "URI": 7,
+    "WRK": 7,
+    "HBI": 1
+   },
+   "decisions": 14093,
+   "decision_agrees": 14051,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 42
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2017-01-31",
+   "gap": [
+    "2014-09-30",
+    "2016-12-31"
+   ],
+   "symbol_months_compared": 13174,
+   "cik_agrees": 13056,
+   "cik_disagrees_by_symbol": {
+    "JCI": 25,
+    "GOOG": 21,
+    "GOOGL": 21,
+    "CB": 16,
+    "WBA": 13,
+    "NAVI": 7,
+    "URI": 7,
+    "WRK": 7,
+    "HBI": 1
+   },
+   "decisions": 14096,
+   "decision_agrees": 14056,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 40
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2017-02-28",
+   "gap": [
+    "2014-10-31",
+    "2017-01-31"
+   ],
+   "symbol_months_compared": 13184,
+   "cik_agrees": 13072,
+   "cik_disagrees_by_symbol": {
+    "JCI": 24,
+    "GOOG": 20,
+    "GOOGL": 20,
+    "CB": 15,
+    "WBA": 13,
+    "WRK": 7,
+    "NAVI": 6,
+    "URI": 6,
+    "HBI": 1
+   },
+   "decisions": 14099,
+   "decision_agrees": 14061,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 38
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2017-03-31",
+   "gap": [
+    "2014-11-30",
+    "2017-02-28"
+   ],
+   "symbol_months_compared": 13086,
+   "cik_agrees": 12980,
+   "cik_disagrees_by_symbol": {
+    "JCI": 23,
+    "GOOG": 19,
+    "GOOGL": 19,
+    "CB": 14,
+    "WBA": 13,
+    "WRK": 7,
+    "NAVI": 5,
+    "URI": 5,
+    "HBI": 1
+   },
+   "decisions": 14102,
+   "decision_agrees": 14066,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 36
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2017-04-30",
+   "gap": [
+    "2014-12-31",
+    "2017-03-31"
+   ],
+   "symbol_months_compared": 13102,
+   "cik_agrees": 12953,
+   "cik_disagrees_by_symbol": {
+    "FTI": 28,
+    "JCI": 22,
+    "KHC": 21,
+    "GOOG": 18,
+    "GOOGL": 18,
+    "CB": 13,
+    "WBA": 13,
+    "WRK": 7,
+    "NAVI": 4,
+    "URI": 4,
+    "HBI": 1
+   },
+   "decisions": 14105,
+   "decision_agrees": 14071,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 34
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2017-05-31",
+   "gap": [
+    "2015-01-31",
+    "2017-04-30"
+   ],
+   "symbol_months_compared": 13174,
+   "cik_agrees": 13032,
+   "cik_disagrees_by_symbol": {
+    "FTI": 27,
+    "JCI": 21,
+    "KHC": 21,
+    "GOOG": 17,
+    "GOOGL": 17,
+    "WBA": 13,
+    "CB": 12,
+    "WRK": 7,
+    "NAVI": 3,
+    "URI": 3,
+    "HBI": 1
+   },
+   "decisions": 14108,
+   "decision_agrees": 14076,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 32
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2017-06-30",
+   "gap": [
+    "2015-02-28",
+    "2017-05-31"
+   ],
+   "symbol_months_compared": 13108,
+   "cik_agrees": 12974,
+   "cik_disagrees_by_symbol": {
+    "FTI": 26,
+    "KHC": 21,
+    "JCI": 20,
+    "GOOG": 16,
+    "GOOGL": 16,
+    "WBA": 12,
+    "CB": 11,
+    "WRK": 7,
+    "NAVI": 2,
+    "URI": 2,
+    "HBI": 1
+   },
+   "decisions": 14111,
+   "decision_agrees": 14081,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 30
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2017-07-31",
+   "gap": [
+    "2015-03-31",
+    "2017-06-30"
+   ],
+   "symbol_months_compared": 13013,
+   "cik_agrees": 12887,
+   "cik_disagrees_by_symbol": {
+    "FTI": 25,
+    "KHC": 21,
+    "JCI": 19,
+    "GOOG": 15,
+    "GOOGL": 15,
+    "WBA": 11,
+    "CB": 10,
+    "WRK": 7,
+    "NAVI": 1,
+    "URI": 1,
+    "HBI": 1
+   },
+   "decisions": 14114,
+   "decision_agrees": 14086,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 28
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2017-08-31",
+   "gap": [
+    "2015-04-30",
+    "2017-07-31"
+   ],
+   "symbol_months_compared": 13002,
+   "cik_agrees": 12885,
+   "cik_disagrees_by_symbol": {
+    "FTI": 24,
+    "KHC": 21,
+    "JCI": 18,
+    "GOOG": 14,
+    "GOOGL": 14,
+    "WBA": 10,
+    "CB": 9,
+    "WRK": 7
+   },
+   "decisions": 14117,
+   "decision_agrees": 14091,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 26
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2017-09-30",
+   "gap": [
+    "2015-05-31",
+    "2017-08-31"
+   ],
+   "symbol_months_compared": 12993,
+   "cik_agrees": 12882,
+   "cik_disagrees_by_symbol": {
+    "FTI": 23,
+    "KHC": 21,
+    "JCI": 17,
+    "GOOG": 13,
+    "GOOGL": 13,
+    "WBA": 9,
+    "CB": 8,
+    "WRK": 7
+   },
+   "decisions": 14120,
+   "decision_agrees": 14096,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 24
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2017-10-31",
+   "gap": [
+    "2015-06-30",
+    "2017-09-30"
+   ],
+   "symbol_months_compared": 13015,
+   "cik_agrees": 12910,
+   "cik_disagrees_by_symbol": {
+    "FTI": 22,
+    "KHC": 21,
+    "JCI": 16,
+    "GOOG": 12,
+    "GOOGL": 12,
+    "WBA": 8,
+    "CB": 7,
+    "WRK": 7
+   },
+   "decisions": 14123,
+   "decision_agrees": 14101,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 22
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI"
+   ]
+  },
+  {
+   "pretend_first": "2017-11-30",
+   "gap": [
+    "2015-07-31",
+    "2017-10-31"
+   ],
+   "symbol_months_compared": 13089,
+   "cik_agrees": 12990,
+   "cik_disagrees_by_symbol": {
+    "KHC": 21,
+    "FTI": 21,
+    "JCI": 15,
+    "GOOG": 11,
+    "GOOGL": 11,
+    "WRK": 7,
+    "WBA": 7,
+    "CB": 6
+   },
+   "decisions": 14126,
+   "decision_agrees": 14103,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 20,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2017-12-31",
+   "gap": [
+    "2015-08-31",
+    "2017-11-30"
+   ],
+   "symbol_months_compared": 13132,
+   "cik_agrees": 13041,
+   "cik_disagrees_by_symbol": {
+    "KHC": 20,
+    "FTI": 20,
+    "JCI": 14,
+    "GOOG": 10,
+    "GOOGL": 10,
+    "WRK": 6,
+    "WBA": 6,
+    "CB": 5
+   },
+   "decisions": 14129,
+   "decision_agrees": 14108,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 18,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-01-31",
+   "gap": [
+    "2015-09-30",
+    "2017-12-31"
+   ],
+   "symbol_months_compared": 13176,
+   "cik_agrees": 13093,
+   "cik_disagrees_by_symbol": {
+    "KHC": 19,
+    "FTI": 19,
+    "JCI": 13,
+    "GOOG": 9,
+    "GOOGL": 9,
+    "WRK": 5,
+    "WBA": 5,
+    "CB": 4
+   },
+   "decisions": 14132,
+   "decision_agrees": 14113,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 16,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-02-28",
+   "gap": [
+    "2015-10-31",
+    "2018-01-31"
+   ],
+   "symbol_months_compared": 13189,
+   "cik_agrees": 13114,
+   "cik_disagrees_by_symbol": {
+    "KHC": 18,
+    "FTI": 18,
+    "JCI": 12,
+    "GOOG": 8,
+    "GOOGL": 8,
+    "WRK": 4,
+    "WBA": 4,
+    "CB": 3
+   },
+   "decisions": 14132,
+   "decision_agrees": 14115,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 14,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-03-31",
+   "gap": [
+    "2015-11-30",
+    "2018-02-28"
+   ],
+   "symbol_months_compared": 13119,
+   "cik_agrees": 12996,
+   "cik_disagrees_by_symbol": {
+    "GGP": 28,
+    "AGN": 28,
+    "KHC": 17,
+    "FTI": 17,
+    "JCI": 11,
+    "GOOG": 7,
+    "GOOGL": 7,
+    "WRK": 3,
+    "WBA": 3,
+    "CB": 2
+   },
+   "decisions": 14132,
+   "decision_agrees": 14117,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 12,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-04-30",
+   "gap": [
+    "2015-12-31",
+    "2018-03-31"
+   ],
+   "symbol_months_compared": 13163,
+   "cik_agrees": 13050,
+   "cik_disagrees_by_symbol": {
+    "GGP": 27,
+    "AGN": 27,
+    "KHC": 16,
+    "FTI": 16,
+    "JCI": 10,
+    "GOOG": 6,
+    "GOOGL": 6,
+    "WRK": 2,
+    "WBA": 2,
+    "CB": 1
+   },
+   "decisions": 14132,
+   "decision_agrees": 14119,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 10,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "CB",
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-05-31",
+   "gap": [
+    "2016-01-31",
+    "2018-04-30"
+   ],
+   "symbol_months_compared": 13178,
+   "cik_agrees": 13075,
+   "cik_disagrees_by_symbol": {
+    "GGP": 26,
+    "AGN": 26,
+    "KHC": 15,
+    "FTI": 15,
+    "JCI": 9,
+    "GOOG": 5,
+    "GOOGL": 5,
+    "WRK": 1,
+    "WBA": 1
+   },
+   "decisions": 14133,
+   "decision_agrees": 14122,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 8,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-06-30",
+   "gap": [
+    "2016-02-29",
+    "2018-05-31"
+   ],
+   "symbol_months_compared": 13110,
+   "cik_agrees": 13016,
+   "cik_disagrees_by_symbol": {
+    "GGP": 25,
+    "AGN": 25,
+    "KHC": 14,
+    "FTI": 14,
+    "JCI": 8,
+    "GOOG": 4,
+    "GOOGL": 4
+   },
+   "decisions": 14134,
+   "decision_agrees": 14124,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 7,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-07-31",
+   "gap": [
+    "2016-03-31",
+    "2018-06-30"
+   ],
+   "symbol_months_compared": 13154,
+   "cik_agrees": 13067,
+   "cik_disagrees_by_symbol": {
+    "GGP": 24,
+    "AGN": 24,
+    "KHC": 13,
+    "FTI": 13,
+    "JCI": 7,
+    "GOOG": 3,
+    "GOOGL": 3
+   },
+   "decisions": 14135,
+   "decision_agrees": 14126,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 6,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-08-31",
+   "gap": [
+    "2016-04-30",
+    "2018-07-31"
+   ],
+   "symbol_months_compared": 13195,
+   "cik_agrees": 13138,
+   "cik_disagrees_by_symbol": {
+    "AGN": 23,
+    "KHC": 12,
+    "FTI": 12,
+    "JCI": 6,
+    "GOOG": 2,
+    "GOOGL": 2
+   },
+   "decisions": 14136,
+   "decision_agrees": 14128,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 5,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-09-30",
+   "gap": [
+    "2016-05-31",
+    "2018-08-31"
+   ],
+   "symbol_months_compared": 13234,
+   "cik_agrees": 13183,
+   "cik_disagrees_by_symbol": {
+    "AGN": 22,
+    "KHC": 11,
+    "FTI": 11,
+    "JCI": 5,
+    "GOOG": 1,
+    "GOOGL": 1
+   },
+   "decisions": 14137,
+   "decision_agrees": 14130,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 4,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-10-31",
+   "gap": [
+    "2016-06-30",
+    "2018-09-30"
+   ],
+   "symbol_months_compared": 13261,
+   "cik_agrees": 13216,
+   "cik_disagrees_by_symbol": {
+    "AGN": 21,
+    "KHC": 10,
+    "FTI": 10,
+    "JCI": 4
+   },
+   "decisions": 14138,
+   "decision_agrees": 14132,
+   "decision_differs_by_kind": {
+    "symbol_reused -> own": 3,
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-11-30",
+   "gap": [
+    "2016-07-31",
+    "2018-10-31"
+   ],
+   "symbol_months_compared": 13238,
+   "cik_agrees": 13197,
+   "cik_disagrees_by_symbol": {
+    "AGN": 20,
+    "KHC": 9,
+    "FTI": 9,
+    "JCI": 3
+   },
+   "decisions": 14139,
+   "decision_agrees": 14134,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3,
+    "symbol_reused -> own": 2
+   },
+   "decision_differs_symbols": [
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2018-12-31",
+   "gap": [
+    "2016-08-31",
+    "2018-11-30"
+   ],
+   "symbol_months_compared": 13187,
+   "cik_agrees": 13150,
+   "cik_disagrees_by_symbol": {
+    "AGN": 19,
+    "KHC": 8,
+    "FTI": 8,
+    "JCI": 2
+   },
+   "decisions": 14140,
+   "decision_agrees": 14136,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3,
+    "symbol_reused -> own": 1
+   },
+   "decision_differs_symbols": [
+    "JCI",
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-01-31",
+   "gap": [
+    "2016-09-30",
+    "2018-12-31"
+   ],
+   "symbol_months_compared": 13168,
+   "cik_agrees": 13135,
+   "cik_disagrees_by_symbol": {
+    "AGN": 18,
+    "KHC": 7,
+    "FTI": 7,
+    "JCI": 1
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-02-28",
+   "gap": [
+    "2016-10-31",
+    "2019-01-31"
+   ],
+   "symbol_months_compared": 13176,
+   "cik_agrees": 13147,
+   "cik_disagrees_by_symbol": {
+    "AGN": 17,
+    "KHC": 6,
+    "FTI": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-03-31",
+   "gap": [
+    "2016-11-30",
+    "2019-02-28"
+   ],
+   "symbol_months_compared": 13242,
+   "cik_agrees": 13216,
+   "cik_disagrees_by_symbol": {
+    "AGN": 16,
+    "KHC": 5,
+    "FTI": 5
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-04-30",
+   "gap": [
+    "2016-12-31",
+    "2019-03-31"
+   ],
+   "symbol_months_compared": 13287,
+   "cik_agrees": 13264,
+   "cik_disagrees_by_symbol": {
+    "AGN": 15,
+    "KHC": 4,
+    "FTI": 4
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-05-31",
+   "gap": [
+    "2017-01-31",
+    "2019-04-30"
+   ],
+   "symbol_months_compared": 13350,
+   "cik_agrees": 13212,
+   "cik_disagrees_by_symbol": {
+    "MDT": 28,
+    "MYL": 28,
+    "LLL": 28,
+    "AVGO": 28,
+    "AGN": 14,
+    "JKHY": 6,
+    "KHC": 3,
+    "FTI": 3
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-06-30",
+   "gap": [
+    "2017-02-28",
+    "2019-05-31"
+   ],
+   "symbol_months_compared": 13335,
+   "cik_agrees": 13204,
+   "cik_disagrees_by_symbol": {
+    "MDT": 27,
+    "MYL": 27,
+    "LLL": 27,
+    "AVGO": 27,
+    "AGN": 13,
+    "JKHY": 6,
+    "KHC": 2,
+    "FTI": 2
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-07-31",
+   "gap": [
+    "2017-03-31",
+    "2019-06-30"
+   ],
+   "symbol_months_compared": 13313,
+   "cik_agrees": 13215,
+   "cik_disagrees_by_symbol": {
+    "MDT": 26,
+    "MYL": 26,
+    "AVGO": 26,
+    "AGN": 12,
+    "JKHY": 6,
+    "KHC": 1,
+    "FTI": 1
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-08-31",
+   "gap": [
+    "2017-04-30",
+    "2019-07-31"
+   ],
+   "symbol_months_compared": 13288,
+   "cik_agrees": 13196,
+   "cik_disagrees_by_symbol": {
+    "MDT": 25,
+    "MYL": 25,
+    "AVGO": 25,
+    "AGN": 11,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-09-30",
+   "gap": [
+    "2017-05-31",
+    "2019-08-31"
+   ],
+   "symbol_months_compared": 13304,
+   "cik_agrees": 13216,
+   "cik_disagrees_by_symbol": {
+    "MDT": 24,
+    "MYL": 24,
+    "AVGO": 24,
+    "AGN": 10,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-10-31",
+   "gap": [
+    "2017-06-30",
+    "2019-09-30"
+   ],
+   "symbol_months_compared": 13319,
+   "cik_agrees": 13235,
+   "cik_disagrees_by_symbol": {
+    "MDT": 23,
+    "MYL": 23,
+    "AVGO": 23,
+    "AGN": 9,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-11-30",
+   "gap": [
+    "2017-07-31",
+    "2019-10-31"
+   ],
+   "symbol_months_compared": 13291,
+   "cik_agrees": 13211,
+   "cik_disagrees_by_symbol": {
+    "MDT": 22,
+    "MYL": 22,
+    "AVGO": 22,
+    "AGN": 8,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2019-12-31",
+   "gap": [
+    "2017-08-31",
+    "2019-11-30"
+   ],
+   "symbol_months_compared": 13121,
+   "cik_agrees": 13045,
+   "cik_disagrees_by_symbol": {
+    "MDT": 21,
+    "MYL": 21,
+    "AVGO": 21,
+    "AGN": 7,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 3
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2020-01-31",
+   "gap": [
+    "2017-09-30",
+    "2019-12-31"
+   ],
+   "symbol_months_compared": 13167,
+   "cik_agrees": 13095,
+   "cik_disagrees_by_symbol": {
+    "MDT": 20,
+    "MYL": 20,
+    "AVGO": 20,
+    "AGN": 6,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14138,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 2
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2020-02-29",
+   "gap": [
+    "2017-10-31",
+    "2020-01-31"
+   ],
+   "symbol_months_compared": 13227,
+   "cik_agrees": 13159,
+   "cik_disagrees_by_symbol": {
+    "MDT": 19,
+    "MYL": 19,
+    "AVGO": 19,
+    "JKHY": 6,
+    "AGN": 5
+   },
+   "decisions": 14140,
+   "decision_agrees": 14139,
+   "decision_differs_by_kind": {
+    "renamed:IQV -> own": 1
+   },
+   "decision_differs_symbols": [
+    "Q"
+   ]
+  },
+  {
+   "pretend_first": "2020-03-31",
+   "gap": [
+    "2017-11-30",
+    "2020-02-29"
+   ],
+   "symbol_months_compared": 13257,
+   "cik_agrees": 13165,
+   "cik_disagrees_by_symbol": {
+    "IR": 28,
+    "MDT": 18,
+    "MYL": 18,
+    "AVGO": 18,
+    "JKHY": 6,
+    "AGN": 4
+   },
+   "decisions": 14140,
+   "decision_agrees": 14112,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 28
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2020-04-30",
+   "gap": [
+    "2017-12-31",
+    "2020-03-31"
+   ],
+   "symbol_months_compared": 13203,
+   "cik_agrees": 13116,
+   "cik_disagrees_by_symbol": {
+    "IR": 27,
+    "MDT": 17,
+    "MYL": 17,
+    "AVGO": 17,
+    "JKHY": 6,
+    "AGN": 3
+   },
+   "decisions": 14140,
+   "decision_agrees": 14113,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 27
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2020-05-31",
+   "gap": [
+    "2018-01-31",
+    "2020-04-30"
+   ],
+   "symbol_months_compared": 13192,
+   "cik_agrees": 13112,
+   "cik_disagrees_by_symbol": {
+    "IR": 26,
+    "MDT": 16,
+    "MYL": 16,
+    "AVGO": 16,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14114,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 26
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2020-06-30",
+   "gap": [
+    "2018-02-28",
+    "2020-05-31"
+   ],
+   "symbol_months_compared": 13254,
+   "cik_agrees": 13178,
+   "cik_disagrees_by_symbol": {
+    "IR": 25,
+    "MDT": 15,
+    "MYL": 15,
+    "AVGO": 15,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14115,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 25
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2020-07-31",
+   "gap": [
+    "2018-03-31",
+    "2020-06-30"
+   ],
+   "symbol_months_compared": 13230,
+   "cik_agrees": 13158,
+   "cik_disagrees_by_symbol": {
+    "IR": 24,
+    "MDT": 14,
+    "MYL": 14,
+    "AVGO": 14,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14116,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 24
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2020-08-31",
+   "gap": [
+    "2018-04-30",
+    "2020-07-31"
+   ],
+   "symbol_months_compared": 13289,
+   "cik_agrees": 13221,
+   "cik_disagrees_by_symbol": {
+    "IR": 23,
+    "MDT": 13,
+    "MYL": 13,
+    "AVGO": 13,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14117,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 23
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2020-09-30",
+   "gap": [
+    "2018-05-31",
+    "2020-08-31"
+   ],
+   "symbol_months_compared": 13319,
+   "cik_agrees": 13078,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 28,
+    "XRX": 28,
+    "WRK": 28,
+    "CI": 28,
+    "DIS": 28,
+    "FOX": 28,
+    "IR": 22,
+    "MDT": 12,
+    "MYL": 12,
+    "AVGO": 12,
+    "VIAC": 9,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14118,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 22
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2020-10-31",
+   "gap": [
+    "2018-06-30",
+    "2020-09-30"
+   ],
+   "symbol_months_compared": 13237,
+   "cik_agrees": 13006,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 27,
+    "XRX": 27,
+    "WRK": 27,
+    "CI": 27,
+    "DIS": 27,
+    "FOX": 27,
+    "IR": 21,
+    "MDT": 11,
+    "MYL": 11,
+    "AVGO": 11,
+    "VIAC": 9,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14119,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 21
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2020-11-30",
+   "gap": [
+    "2018-07-31",
+    "2020-10-31"
+   ],
+   "symbol_months_compared": 13267,
+   "cik_agrees": 13056,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 26,
+    "XRX": 26,
+    "WRK": 26,
+    "CI": 26,
+    "DIS": 26,
+    "FOX": 26,
+    "IR": 20,
+    "MDT": 10,
+    "AVGO": 10,
+    "VIAC": 9,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14120,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 20
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2020-12-31",
+   "gap": [
+    "2018-08-31",
+    "2020-11-30"
+   ],
+   "symbol_months_compared": 13297,
+   "cik_agrees": 13095,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 25,
+    "XRX": 25,
+    "WRK": 25,
+    "CI": 25,
+    "DIS": 25,
+    "FOX": 25,
+    "IR": 19,
+    "MDT": 9,
+    "AVGO": 9,
+    "VIAC": 9,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14121,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 19
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-01-31",
+   "gap": [
+    "2018-09-30",
+    "2020-12-31"
+   ],
+   "symbol_months_compared": 13299,
+   "cik_agrees": 13106,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 24,
+    "XRX": 24,
+    "WRK": 24,
+    "CI": 24,
+    "DIS": 24,
+    "FOX": 24,
+    "IR": 18,
+    "VIAC": 9,
+    "MDT": 8,
+    "AVGO": 8,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14122,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 18
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-02-28",
+   "gap": [
+    "2018-10-31",
+    "2021-01-31"
+   ],
+   "symbol_months_compared": 13331,
+   "cik_agrees": 13147,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 23,
+    "XRX": 23,
+    "WRK": 23,
+    "CI": 23,
+    "DIS": 23,
+    "FOX": 23,
+    "IR": 17,
+    "VIAC": 9,
+    "MDT": 7,
+    "AVGO": 7,
+    "JKHY": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14123,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 17
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-03-31",
+   "gap": [
+    "2018-11-30",
+    "2021-02-28"
+   ],
+   "symbol_months_compared": 13301,
+   "cik_agrees": 13148,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 22,
+    "WRK": 22,
+    "CI": 22,
+    "DIS": 22,
+    "FOX": 22,
+    "IR": 16,
+    "VIAC": 9,
+    "JKHY": 6,
+    "MDT": 6,
+    "AVGO": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14124,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 16
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-04-30",
+   "gap": [
+    "2018-12-31",
+    "2021-03-31"
+   ],
+   "symbol_months_compared": 13332,
+   "cik_agrees": 13188,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 21,
+    "WRK": 21,
+    "CI": 21,
+    "DIS": 21,
+    "FOX": 21,
+    "IR": 15,
+    "VIAC": 9,
+    "JKHY": 5,
+    "MDT": 5,
+    "AVGO": 5
+   },
+   "decisions": 14140,
+   "decision_agrees": 14125,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 15
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-05-31",
+   "gap": [
+    "2019-01-31",
+    "2021-04-30"
+   ],
+   "symbol_months_compared": 13360,
+   "cik_agrees": 13225,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 20,
+    "WRK": 20,
+    "CI": 20,
+    "DIS": 20,
+    "FOX": 20,
+    "IR": 14,
+    "VIAC": 9,
+    "JKHY": 4,
+    "MDT": 4,
+    "AVGO": 4
+   },
+   "decisions": 14140,
+   "decision_agrees": 14126,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 14
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-06-30",
+   "gap": [
+    "2019-02-28",
+    "2021-05-31"
+   ],
+   "symbol_months_compared": 13387,
+   "cik_agrees": 13261,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 19,
+    "WRK": 19,
+    "CI": 19,
+    "DIS": 19,
+    "FOX": 19,
+    "IR": 13,
+    "VIAC": 9,
+    "JKHY": 3,
+    "MDT": 3,
+    "AVGO": 3
+   },
+   "decisions": 14140,
+   "decision_agrees": 14127,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 13
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-07-31",
+   "gap": [
+    "2019-03-31",
+    "2021-06-30"
+   ],
+   "symbol_months_compared": 13413,
+   "cik_agrees": 13296,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 18,
+    "WRK": 18,
+    "CI": 18,
+    "DIS": 18,
+    "FOX": 18,
+    "IR": 12,
+    "VIAC": 9,
+    "JKHY": 2,
+    "MDT": 2,
+    "AVGO": 2
+   },
+   "decisions": 14140,
+   "decision_agrees": 14128,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 12
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-08-31",
+   "gap": [
+    "2019-04-30",
+    "2021-07-31"
+   ],
+   "symbol_months_compared": 13412,
+   "cik_agrees": 13304,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 17,
+    "WRK": 17,
+    "CI": 17,
+    "DIS": 17,
+    "FOX": 17,
+    "IR": 11,
+    "VIAC": 9,
+    "JKHY": 1,
+    "MDT": 1,
+    "AVGO": 1
+   },
+   "decisions": 14140,
+   "decision_agrees": 14129,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 11
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-09-30",
+   "gap": [
+    "2019-05-31",
+    "2021-08-31"
+   ],
+   "symbol_months_compared": 13384,
+   "cik_agrees": 13285,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 16,
+    "WRK": 16,
+    "CI": 16,
+    "DIS": 16,
+    "FOX": 16,
+    "IR": 10,
+    "VIAC": 9
+   },
+   "decisions": 14140,
+   "decision_agrees": 14130,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 10
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-10-31",
+   "gap": [
+    "2019-06-30",
+    "2021-09-30"
+   ],
+   "symbol_months_compared": 13415,
+   "cik_agrees": 13322,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 15,
+    "WRK": 15,
+    "CI": 15,
+    "DIS": 15,
+    "FOX": 15,
+    "IR": 9,
+    "VIAC": 9
+   },
+   "decisions": 14140,
+   "decision_agrees": 14131,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 9
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-11-30",
+   "gap": [
+    "2019-07-31",
+    "2021-10-31"
+   ],
+   "symbol_months_compared": 13472,
+   "cik_agrees": 13385,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 14,
+    "WRK": 14,
+    "CI": 14,
+    "DIS": 14,
+    "FOX": 14,
+    "VIAC": 9,
+    "IR": 8
+   },
+   "decisions": 14140,
+   "decision_agrees": 14132,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 8
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2021-12-31",
+   "gap": [
+    "2019-08-31",
+    "2021-11-30"
+   ],
+   "symbol_months_compared": 13414,
+   "cik_agrees": 13333,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 13,
+    "WRK": 13,
+    "CI": 13,
+    "DIS": 13,
+    "FOX": 13,
+    "VIAC": 9,
+    "IR": 7
+   },
+   "decisions": 14140,
+   "decision_agrees": 14133,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 7
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2022-01-31",
+   "gap": [
+    "2019-09-30",
+    "2021-12-31"
+   ],
+   "symbol_months_compared": 13441,
+   "cik_agrees": 13366,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 12,
+    "WRK": 12,
+    "CI": 12,
+    "DIS": 12,
+    "FOX": 12,
+    "VIAC": 9,
+    "IR": 6
+   },
+   "decisions": 14140,
+   "decision_agrees": 14134,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 6
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2022-02-28",
+   "gap": [
+    "2019-10-31",
+    "2022-01-31"
+   ],
+   "symbol_months_compared": 13413,
+   "cik_agrees": 13353,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 11,
+    "WRK": 11,
+    "CI": 11,
+    "DIS": 11,
+    "FOX": 11,
+    "IR": 5
+   },
+   "decisions": 14140,
+   "decision_agrees": 14135,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 5
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2022-03-31",
+   "gap": [
+    "2019-11-30",
+    "2022-02-28"
+   ],
+   "symbol_months_compared": 13439,
+   "cik_agrees": 13385,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 10,
+    "WRK": 10,
+    "CI": 10,
+    "DIS": 10,
+    "FOX": 10,
+    "IR": 4
+   },
+   "decisions": 14140,
+   "decision_agrees": 14136,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 4
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2022-04-30",
+   "gap": [
+    "2019-12-31",
+    "2022-03-31"
+   ],
+   "symbol_months_compared": 13407,
+   "cik_agrees": 13359,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 9,
+    "WRK": 9,
+    "CI": 9,
+    "DIS": 9,
+    "FOX": 9,
+    "IR": 3
+   },
+   "decisions": 14140,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 3
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2022-05-31",
+   "gap": [
+    "2020-01-31",
+    "2022-04-30"
+   ],
+   "symbol_months_compared": 13426,
+   "cik_agrees": 13384,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 8,
+    "WRK": 8,
+    "CI": 8,
+    "DIS": 8,
+    "FOX": 8,
+    "IR": 2
+   },
+   "decisions": 14139,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 2
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2022-06-30",
+   "gap": [
+    "2020-02-29",
+    "2022-05-31"
+   ],
+   "symbol_months_compared": 13305,
+   "cik_agrees": 13269,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 7,
+    "WRK": 7,
+    "CI": 7,
+    "DIS": 7,
+    "FOX": 7,
+    "IR": 1
+   },
+   "decisions": 14138,
+   "decision_agrees": 14137,
+   "decision_differs_by_kind": {
+    "renamed:TT -> own": 1
+   },
+   "decision_differs_symbols": [
+    "IR"
+   ]
+  },
+  {
+   "pretend_first": "2022-07-31",
+   "gap": [
+    "2020-03-31",
+    "2022-06-30"
+   ],
+   "symbol_months_compared": 13357,
+   "cik_agrees": 13327,
+   "cik_disagrees_by_symbol": {
+    "FOXA": 6,
+    "WRK": 6,
+    "CI": 6,
+    "DIS": 6,
+    "FOX": 6
+   },
+   "decisions": 14136,
+   "decision_agrees": 14136,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2022-08-31",
+   "gap": [
+    "2020-04-30",
+    "2022-07-31"
+   ],
+   "symbol_months_compared": 13408,
+   "cik_agrees": 13355,
+   "cik_disagrees_by_symbol": {
+    "APA": 28,
+    "FOXA": 5,
+    "WRK": 5,
+    "CI": 5,
+    "DIS": 5,
+    "FOX": 5
+   },
+   "decisions": 14134,
+   "decision_agrees": 14134,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2022-09-30",
+   "gap": [
+    "2020-05-31",
+    "2022-08-31"
+   ],
+   "symbol_months_compared": 13409,
+   "cik_agrees": 13362,
+   "cik_disagrees_by_symbol": {
+    "APA": 27,
+    "FOXA": 4,
+    "WRK": 4,
+    "CI": 4,
+    "DIS": 4,
+    "FOX": 4
+   },
+   "decisions": 14132,
+   "decision_agrees": 14132,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2022-10-31",
+   "gap": [
+    "2020-06-30",
+    "2022-09-30"
+   ],
+   "symbol_months_compared": 13342,
+   "cik_agrees": 13301,
+   "cik_disagrees_by_symbol": {
+    "APA": 26,
+    "FOXA": 3,
+    "WRK": 3,
+    "CI": 3,
+    "DIS": 3,
+    "FOX": 3
+   },
+   "decisions": 14130,
+   "decision_agrees": 14130,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2022-11-30",
+   "gap": [
+    "2020-07-31",
+    "2022-10-31"
+   ],
+   "symbol_months_compared": 13362,
+   "cik_agrees": 13327,
+   "cik_disagrees_by_symbol": {
+    "APA": 25,
+    "FOXA": 2,
+    "WRK": 2,
+    "CI": 2,
+    "DIS": 2,
+    "FOX": 2
+   },
+   "decisions": 14127,
+   "decision_agrees": 14127,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2022-12-31",
+   "gap": [
+    "2020-08-31",
+    "2022-11-30"
+   ],
+   "symbol_months_compared": 13353,
+   "cik_agrees": 13324,
+   "cik_disagrees_by_symbol": {
+    "APA": 24,
+    "FOXA": 1,
+    "WRK": 1,
+    "CI": 1,
+    "DIS": 1,
+    "FOX": 1
+   },
+   "decisions": 14125,
+   "decision_agrees": 14125,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-01-31",
+   "gap": [
+    "2020-09-30",
+    "2022-12-31"
+   ],
+   "symbol_months_compared": 13374,
+   "cik_agrees": 13351,
+   "cik_disagrees_by_symbol": {
+    "APA": 23
+   },
+   "decisions": 14123,
+   "decision_agrees": 14123,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-02-28",
+   "gap": [
+    "2020-10-31",
+    "2023-01-31"
+   ],
+   "symbol_months_compared": 13423,
+   "cik_agrees": 13401,
+   "cik_disagrees_by_symbol": {
+    "APA": 22
+   },
+   "decisions": 14121,
+   "decision_agrees": 14121,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-03-31",
+   "gap": [
+    "2020-11-30",
+    "2023-02-28"
+   ],
+   "symbol_months_compared": 13397,
+   "cik_agrees": 13376,
+   "cik_disagrees_by_symbol": {
+    "APA": 21
+   },
+   "decisions": 14119,
+   "decision_agrees": 14119,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-04-30",
+   "gap": [
+    "2020-12-31",
+    "2023-03-31"
+   ],
+   "symbol_months_compared": 13443,
+   "cik_agrees": 13423,
+   "cik_disagrees_by_symbol": {
+    "APA": 20
+   },
+   "decisions": 14117,
+   "decision_agrees": 14117,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-05-31",
+   "gap": [
+    "2021-01-31",
+    "2023-04-30"
+   ],
+   "symbol_months_compared": 13432,
+   "cik_agrees": 13413,
+   "cik_disagrees_by_symbol": {
+    "APA": 19
+   },
+   "decisions": 14115,
+   "decision_agrees": 14115,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-06-30",
+   "gap": [
+    "2021-02-28",
+    "2023-05-31"
+   ],
+   "symbol_months_compared": 13421,
+   "cik_agrees": 13403,
+   "cik_disagrees_by_symbol": {
+    "APA": 18
+   },
+   "decisions": 14113,
+   "decision_agrees": 14113,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-07-31",
+   "gap": [
+    "2021-03-31",
+    "2023-06-30"
+   ],
+   "symbol_months_compared": 13439,
+   "cik_agrees": 13422,
+   "cik_disagrees_by_symbol": {
+    "APA": 17
+   },
+   "decisions": 14111,
+   "decision_agrees": 14111,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-08-31",
+   "gap": [
+    "2021-04-30",
+    "2023-07-31"
+   ],
+   "symbol_months_compared": 13455,
+   "cik_agrees": 13439,
+   "cik_disagrees_by_symbol": {
+    "APA": 16
+   },
+   "decisions": 14109,
+   "decision_agrees": 14109,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-09-30",
+   "gap": [
+    "2021-05-31",
+    "2023-08-31"
+   ],
+   "symbol_months_compared": 13415,
+   "cik_agrees": 13400,
+   "cik_disagrees_by_symbol": {
+    "APA": 15
+   },
+   "decisions": 14107,
+   "decision_agrees": 14107,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-10-31",
+   "gap": [
+    "2021-06-30",
+    "2023-09-30"
+   ],
+   "symbol_months_compared": 13377,
+   "cik_agrees": 13363,
+   "cik_disagrees_by_symbol": {
+    "APA": 14
+   },
+   "decisions": 14105,
+   "decision_agrees": 14105,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-11-30",
+   "gap": [
+    "2021-07-31",
+    "2023-10-31"
+   ],
+   "symbol_months_compared": 13425,
+   "cik_agrees": 13404,
+   "cik_disagrees_by_symbol": {
+    "APA": 13,
+    "BG": 8
+   },
+   "decisions": 14103,
+   "decision_agrees": 14103,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2023-12-31",
+   "gap": [
+    "2021-08-31",
+    "2023-11-30"
+   ],
+   "symbol_months_compared": 13392,
+   "cik_agrees": 13372,
+   "cik_disagrees_by_symbol": {
+    "APA": 12,
+    "BG": 8
+   },
+   "decisions": 14101,
+   "decision_agrees": 14101,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-01-31",
+   "gap": [
+    "2021-09-30",
+    "2023-12-31"
+   ],
+   "symbol_months_compared": 13439,
+   "cik_agrees": 13420,
+   "cik_disagrees_by_symbol": {
+    "APA": 11,
+    "BG": 8
+   },
+   "decisions": 14099,
+   "decision_agrees": 14099,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-02-29",
+   "gap": [
+    "2021-10-31",
+    "2024-01-31"
+   ],
+   "symbol_months_compared": 13455,
+   "cik_agrees": 13437,
+   "cik_disagrees_by_symbol": {
+    "APA": 10,
+    "BG": 8
+   },
+   "decisions": 14097,
+   "decision_agrees": 14097,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-03-31",
+   "gap": [
+    "2021-11-30",
+    "2024-02-29"
+   ],
+   "symbol_months_compared": 13387,
+   "cik_agrees": 13370,
+   "cik_disagrees_by_symbol": {
+    "APA": 9,
+    "BG": 8
+   },
+   "decisions": 14095,
+   "decision_agrees": 14095,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-04-30",
+   "gap": [
+    "2021-12-31",
+    "2024-03-31"
+   ],
+   "symbol_months_compared": 13379,
+   "cik_agrees": 13363,
+   "cik_disagrees_by_symbol": {
+    "APA": 8,
+    "BG": 8
+   },
+   "decisions": 14093,
+   "decision_agrees": 14093,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-05-31",
+   "gap": [
+    "2022-01-31",
+    "2024-04-30"
+   ],
+   "symbol_months_compared": 13399,
+   "cik_agrees": 13384,
+   "cik_disagrees_by_symbol": {
+    "BG": 8,
+    "APA": 7
+   },
+   "decisions": 14091,
+   "decision_agrees": 14091,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-06-30",
+   "gap": [
+    "2022-02-28",
+    "2024-05-31"
+   ],
+   "symbol_months_compared": 13363,
+   "cik_agrees": 13349,
+   "cik_disagrees_by_symbol": {
+    "BG": 8,
+    "APA": 6
+   },
+   "decisions": 14089,
+   "decision_agrees": 14089,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-07-31",
+   "gap": [
+    "2022-03-31",
+    "2024-06-30"
+   ],
+   "symbol_months_compared": 13383,
+   "cik_agrees": 13370,
+   "cik_disagrees_by_symbol": {
+    "BG": 8,
+    "APA": 5
+   },
+   "decisions": 14087,
+   "decision_agrees": 14087,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-08-31",
+   "gap": [
+    "2022-04-30",
+    "2024-07-31"
+   ],
+   "symbol_months_compared": 13431,
+   "cik_agrees": 13419,
+   "cik_disagrees_by_symbol": {
+    "BG": 8,
+    "APA": 4
+   },
+   "decisions": 14085,
+   "decision_agrees": 14085,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-09-30",
+   "gap": [
+    "2022-05-31",
+    "2024-08-31"
+   ],
+   "symbol_months_compared": 13365,
+   "cik_agrees": 13354,
+   "cik_disagrees_by_symbol": {
+    "BG": 8,
+    "APA": 3
+   },
+   "decisions": 14084,
+   "decision_agrees": 14084,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-10-31",
+   "gap": [
+    "2022-06-30",
+    "2024-09-30"
+   ],
+   "symbol_months_compared": 13414,
+   "cik_agrees": 13376,
+   "cik_disagrees_by_symbol": {
+    "BLK": 28,
+    "BG": 8,
+    "APA": 2
+   },
+   "decisions": 14083,
+   "decision_agrees": 14083,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-11-30",
+   "gap": [
+    "2022-07-31",
+    "2024-10-31"
+   ],
+   "symbol_months_compared": 13430,
+   "cik_agrees": 13394,
+   "cik_disagrees_by_symbol": {
+    "BLK": 27,
+    "BG": 8,
+    "APA": 1
+   },
+   "decisions": 14083,
+   "decision_agrees": 14083,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2024-12-31",
+   "gap": [
+    "2022-08-31",
+    "2024-11-30"
+   ],
+   "symbol_months_compared": 13416,
+   "cik_agrees": 13382,
+   "cik_disagrees_by_symbol": {
+    "BLK": 26,
+    "BG": 8
+   },
+   "decisions": 14083,
+   "decision_agrees": 14083,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-01-31",
+   "gap": [
+    "2022-09-30",
+    "2024-12-31"
+   ],
+   "symbol_months_compared": 13463,
+   "cik_agrees": 13430,
+   "cik_disagrees_by_symbol": {
+    "BLK": 25,
+    "BG": 8
+   },
+   "decisions": 14083,
+   "decision_agrees": 14083,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-02-28",
+   "gap": [
+    "2022-10-31",
+    "2025-01-31"
+   ],
+   "symbol_months_compared": 13508,
+   "cik_agrees": 13476,
+   "cik_disagrees_by_symbol": {
+    "BLK": 24,
+    "BG": 8
+   },
+   "decisions": 14083,
+   "decision_agrees": 14083,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-03-31",
+   "gap": [
+    "2022-11-30",
+    "2025-02-28"
+   ],
+   "symbol_months_compared": 13438,
+   "cik_agrees": 13407,
+   "cik_disagrees_by_symbol": {
+    "BLK": 23,
+    "BG": 8
+   },
+   "decisions": 14084,
+   "decision_agrees": 14084,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-04-30",
+   "gap": [
+    "2022-12-31",
+    "2025-03-31"
+   ],
+   "symbol_months_compared": 13482,
+   "cik_agrees": 13452,
+   "cik_disagrees_by_symbol": {
+    "BLK": 22,
+    "BG": 8
+   },
+   "decisions": 14084,
+   "decision_agrees": 14084,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-05-31",
+   "gap": [
+    "2023-01-31",
+    "2025-04-30"
+   ],
+   "symbol_months_compared": 13496,
+   "cik_agrees": 13467,
+   "cik_disagrees_by_symbol": {
+    "BLK": 21,
+    "BG": 8
+   },
+   "decisions": 14084,
+   "decision_agrees": 14084,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-06-30",
+   "gap": [
+    "2023-02-28",
+    "2025-05-31"
+   ],
+   "symbol_months_compared": 13538,
+   "cik_agrees": 13510,
+   "cik_disagrees_by_symbol": {
+    "BLK": 20,
+    "BG": 8
+   },
+   "decisions": 14084,
+   "decision_agrees": 14084,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-07-31",
+   "gap": [
+    "2023-03-31",
+    "2025-06-30"
+   ],
+   "symbol_months_compared": 13496,
+   "cik_agrees": 13469,
+   "cik_disagrees_by_symbol": {
+    "BLK": 19,
+    "BG": 8
+   },
+   "decisions": 14084,
+   "decision_agrees": 14084,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-08-31",
+   "gap": [
+    "2023-04-30",
+    "2025-07-31"
+   ],
+   "symbol_months_compared": 13482,
+   "cik_agrees": 13457,
+   "cik_disagrees_by_symbol": {
+    "BLK": 18,
+    "BG": 7
+   },
+   "decisions": 14084,
+   "decision_agrees": 14084,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-09-30",
+   "gap": [
+    "2023-05-31",
+    "2025-08-31"
+   ],
+   "symbol_months_compared": 13442,
+   "cik_agrees": 13419,
+   "cik_disagrees_by_symbol": {
+    "BLK": 17,
+    "BG": 6
+   },
+   "decisions": 14084,
+   "decision_agrees": 14084,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-10-31",
+   "gap": [
+    "2023-06-30",
+    "2025-09-30"
+   ],
+   "symbol_months_compared": 13459,
+   "cik_agrees": 13438,
+   "cik_disagrees_by_symbol": {
+    "BLK": 16,
+    "BG": 5
+   },
+   "decisions": 14084,
+   "decision_agrees": 14084,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-11-30",
+   "gap": [
+    "2023-07-31",
+    "2025-10-31"
+   ],
+   "symbol_months_compared": 13418,
+   "cik_agrees": 13399,
+   "cik_disagrees_by_symbol": {
+    "BLK": 15,
+    "BG": 4
+   },
+   "decisions": 14084,
+   "decision_agrees": 14084,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2025-12-31",
+   "gap": [
+    "2023-08-31",
+    "2025-11-30"
+   ],
+   "symbol_months_compared": 13379,
+   "cik_agrees": 13362,
+   "cik_disagrees_by_symbol": {
+    "BLK": 14,
+    "BG": 3
+   },
+   "decisions": 14083,
+   "decision_agrees": 14083,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2026-01-31",
+   "gap": [
+    "2023-09-30",
+    "2025-12-31"
+   ],
+   "symbol_months_compared": 13395,
+   "cik_agrees": 13380,
+   "cik_disagrees_by_symbol": {
+    "BLK": 13,
+    "BG": 2
+   },
+   "decisions": 14081,
+   "decision_agrees": 14081,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2026-02-28",
+   "gap": [
+    "2023-10-31",
+    "2026-01-31"
+   ],
+   "symbol_months_compared": 13417,
+   "cik_agrees": 13404,
+   "cik_disagrees_by_symbol": {
+    "BLK": 12,
+    "BG": 1
+   },
+   "decisions": 14081,
+   "decision_agrees": 14081,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2026-03-31",
+   "gap": [
+    "2023-11-30",
+    "2026-02-28"
+   ],
+   "symbol_months_compared": 13348,
+   "cik_agrees": 13337,
+   "cik_disagrees_by_symbol": {
+    "BLK": 11
+   },
+   "decisions": 14081,
+   "decision_agrees": 14081,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2026-04-30",
+   "gap": [
+    "2023-12-31",
+    "2026-03-31"
+   ],
+   "symbol_months_compared": 13367,
+   "cik_agrees": 13357,
+   "cik_disagrees_by_symbol": {
+    "BLK": 10
+   },
+   "decisions": 14081,
+   "decision_agrees": 14081,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2026-05-31",
+   "gap": [
+    "2024-01-31",
+    "2026-04-30"
+   ],
+   "symbol_months_compared": 13356,
+   "cik_agrees": 13347,
+   "cik_disagrees_by_symbol": {
+    "BLK": 9
+   },
+   "decisions": 14081,
+   "decision_agrees": 14081,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2026-06-30",
+   "gap": [
+    "2024-02-29",
+    "2026-05-31"
+   ],
+   "symbol_months_compared": 13288,
+   "cik_agrees": 13280,
+   "cik_disagrees_by_symbol": {
+    "BLK": 8
+   },
+   "decisions": 14081,
+   "decision_agrees": 14081,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2026-07-31",
+   "gap": [
+    "2024-03-31",
+    "2026-06-30"
+   ],
+   "symbol_months_compared": 13339,
+   "cik_agrees": 13332,
+   "cik_disagrees_by_symbol": {
+    "BLK": 7
+   },
+   "decisions": 14081,
+   "decision_agrees": 14081,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  },
+  {
+   "pretend_first": "2026-08-31",
+   "gap": [
+    "2024-04-30",
+    "2026-07-31"
+   ],
+   "symbol_months_compared": 13302,
+   "cik_agrees": 13268,
+   "cik_disagrees_by_symbol": {
+    "XOM": 28,
+    "BLK": 6
+   },
+   "decisions": 14081,
+   "decision_agrees": 14081,
+   "decision_differs_by_kind": {},
+   "decision_differs_symbols": []
+  }
+ ]
+}

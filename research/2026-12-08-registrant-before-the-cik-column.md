@@ -1,0 +1,145 @@
+# Whose filings a ticker meant before the membership list carried a registrant number (2026-12-08)
+
+**Proposal status: OPEN** - carry the first registrant number a membership revision gives a ticker
+back to the earlier months it was continuously a member, in `backtest_v2.build_month`, as part of
+the next rebuild of the research engine's months. Measured, not built. Section 5 is the criteria a
+build has to meet, written before any build exists.
+
+*Owner-run session, 2026-12-08 (night). This is the "mislabelled CB and JCI rows for
+2012-01..2014-04" that `CLAUDE.md` priority 3 says "ride with the next rebuild"
+(`research/2026-10-20-free-survivorship-sources.md` section 11). That sentence named the rows and not
+the rule that removes them. This note supplies the rule and measures it.*
+
+Measurement: `research/measurements/2026-12-08-cik-before-2014.py`, output in the `.json` beside it.
+It computes **no return and no information coefficient**. Nothing here is an outcome of any
+experiment and nothing here is a *Backtest observation* about returns (rule 5): it measures how the
+instrument is built.
+
+## 1. The defect
+
+For each month, `backtest_v2.build_month` decides whose filings a member's ticker means. It compares
+the registrant number (SEC CIK) the S&P 500 list gave that ticker **at the time** with the one the
+ticker has **today**:
+
+- the same number: the ticker's own record;
+- a different number that today trades under another ticker: that record, under the old name
+  (`renamed:<ticker>`);
+- a different number with no record today: the ticker has been reused by another company, and the
+  member is not scoreable from current data (`symbol_reused`).
+
+The membership history is rebuilt from Wikipedia's revisions of the S&P 500 list, and **the list
+carries a CIK column only from the revision of 2014-05-31**. For the 28 months 2012-01-31 to
+2014-04-30 there is no number "at the time", the comparison cannot be made, and every ticker falls
+through to "own record". A ticker that has changed hands since is then scored on the filings of a
+company that was not the member.
+
+## 2. The rule measured
+
+> In a month before the first revision with a CIK column, a ticker's registrant is the one that first
+> revision gives it, **if the ticker was a member in every month from that month to the first
+> revision**. Otherwise the month is left as it is today.
+
+The condition is what makes it safe: a ticker that sat in the index without a break is, with rare
+exceptions, the same company throughout. A ticker that left and came back gets nothing carried.
+
+## 3. What it changes
+
+Three tickers, 84 member-months, all 28 gap months each. Between 90.4% and 99.6% of each gap
+month's members receive a number; for all but these three it is the number they have today and the
+decision does not move.
+
+| Ticker | Number in the 2014-05-31 list | Number today | Decision now | Decision under the rule |
+|---|---|---|---|---|
+| CB | 20171 (The Chubb Corporation) | 896159 (the former ACE Limited) | own record | `symbol_reused` |
+| JCI | 53669 (Johnson Controls, Inc.) | 833444 (the former Tyco International) | own record | `symbol_reused` |
+| IR | 1466258 (Ingersoll-Rand plc, now Trane Technologies) | 1699150 (the former Gardner Denver) | own record | `renamed:TT` |
+
+CB and JCI are the two the second reading found on 2026-12-04. **IR is a third it did not find**:
+for those 28 months the engine scores "Ingersoll Rand" on the filings of the compressor company that
+took the name in 2020, when the member was the company now called Trane Technologies. The rule sends
+it to Trane's record.
+
+## 4. Does the rule invent anything? A test on the months where the answer is known
+
+From 2014-05-31 on, the real number is known. So the rule can be tried where it can be marked:
+pretend the CIK column began later, hide 28 months of real numbers behind that pretend start, apply
+the rule, and compare with the truth. Every pretend start that leaves 28 real months behind it was
+tried: **120 windows**, 2016-09-30 to 2026-08-31.
+
+| | |
+|---|---|
+| Ticker-months where the rule gave a number | 1,597,226 |
+| ... and it was the real one | 1,589,055 (99.488%) |
+| Decisions compared (`build_month`'s branch, copied line for line) | 1,694,045 |
+| ... the same as with the real numbers | 1,692,942 (99.935%) |
+| **Decisions the rule invented** (a rename or a reuse that was not one) | **0** |
+| Decisions the rule missed (left as "own" where the truth was otherwise) | 1,103 |
+
+Every one of the 1,103 disagreements runs the same way: the truth was a reuse (616) or a rename
+(406 to TT, 81 to IQV) and the rule left the ticker on its own record - which is what the engine
+does today for every ticker in the gap. **In 120 windows the rule never made a month worse than it
+is now.** It is a partial repair, and the note does not claim more: a ticker that changed hands
+*and* broke its membership inside the gap would still be mislabelled, and this measurement cannot
+say whether one exists in 2012-2014.
+
+## 5. Criteria for the build, written before it exists
+
+With the **same base run** as the cached months (`ee8d481c489c`, `cache/v2_metrics/_build.json`):
+
+1. CB and JCI are absent from each of the 28 months 2012-01-31..2014-04-30 and counted under
+   `symbol_reused` in those months' census.
+2. IR is present in those months and scored from Trane Technologies' record.
+3. **No other row is added, removed or changed** in any of the 176 months, `_stmt_age_days` apart
+   (it is the wall clock at build time - `v2_experiments.UNIVERSE_IGNORED_COLUMNS`).
+4. The validation in section 4, re-run against the built code path instead of the script's copy of
+   it, still shows 0 invented decisions.
+5. After `rebuild_months.py extended`, no gap month holds both ACE and CB, or both TYC and JCI.
+
+If 3 fails, the change is not this rule and does not ship as it.
+
+**On criterion 5 and the survivorship test.** The 56 duplicate rows of the 96 the second reading
+found flawed are ACE and TYC put back beside a CB and a JCI that were already (wrongly) there. The
+fix is to the *current* months and removes the wrong half of each pair; the admission rule of
+`only-size-extended` is untouched. Rebuilding the extended months afterwards is what `CLAUDE.md`
+already requires after any rebuild of the current ones. **The result recorded on 2026-12-03 keeps
+its reading** - "consistent with survivorship, not confirming" - whatever the re-run after a rebuild
+prints, and the re-run is reported beside it, not in place of it.
+
+## 6. Why it was not built tonight, and what a rebuild needs first
+
+A rebuild edits `backtest_v2.py`, which stales every ledger row (nine `RESULT_PATHS` files), and
+then needs the months rebuilt (176 months took 68 minutes on 2026-12-02), the extended months, and
+the 32-row rerun. That is one session's whole budget, it builds **in place** under `cache/`, and a
+half-built cache leaves `tests/test_ledger_is_level_with_the_code.py` red for whichever session
+starts next. Between a 02:00 data run and a 06:00 code session there was no window that could not
+overrun. Two things found while preparing it:
+
+- **`scripts/rebuild_months.py` does not pass `--base-run` for the `presample` and `main` eras.** A
+  rebuild today would read the newest run's prices and current records, not `ee8d481c489c`'s, and
+  criterion 3 could not be told apart from ordinary data movement. The rebuild needs that
+  passthrough (or the criterion needs a second, unchanged build beside it as the control).
+- **`runs/ee8d481c489c` is an ordinary run directory.** It exists today (27 directories under
+  `runs/`); whether the data loop's prune will keep it was not established. Copy it somewhere the
+  prune does not reach before relying on it.
+
+**A rebuild can be rehearsed outside the live checkout.** Tested tonight: a detached worktree
+outside OneDrive (`git worktree add --detach`), with `cache/`, `runs/`, `data/sec`,
+`data/universe_history` and `data/survivorship` copied in with `cp -rp` (1.1 GB), ran
+`backtest_v2.py --shard 0/48 --base-run ee8d481c489c` on the unchanged code. The two months that
+shard builds (2012-01-31 and 2016-01-31, 289 and 337 rows) came back **identical to the cached
+months in every cell except `_stmt_age_days`**, in about two and a half minutes. What was tested is
+one shard of 48 on unchanged code; a full isolated rebuild was not run.
+
+## 7. The other two riders, for whoever runs the rebuild
+
+- **Dividends from `PaymentsOfOrdinaryDividends`** - `research/2026-12-03-v2-free-points-and-tag-gaps.md`
+  section 7. Needs the tag added to `sec_fundamentals.FACT_CONCEPTS`, a forced refresh of
+  `companyfacts`, and the tag appended **after** the existing family in `pit_record`. About 0.07
+  weight-points.
+- **The bank rule and Beneish on the sector of the time** - `research/2026-12-04-pit-sector-labels.md`
+  section 5. Both read today's GICS inside `compute_metrics`. The committed label file carries
+  sectors; the bank rule needs a sub-industry of the time, and no source for one has been found.
+  Without it this rider is not ready.
+
+One change at a time still applies: each rider has its own pre-written criteria in its own note, and
+a rebuild that carries more than one has to be able to show each separately.
