@@ -153,6 +153,16 @@ Two things still outrank this file, and neither is negotiable:
   before the result, and dropping rows after seeing the answer is exactly what that is meant to
   stop. The research page now says all of this beside the result. The reading stands as it was -
   "consistent with, not proof of".
+  **2026-12-08 (13:00): two of those flaws fixed at the root, in the test itself.** For 2012 to April
+  2014 the index list it is built from carries no company ID numbers, so the test had been reading
+  "CB" and "JCI" as the companies that hold those tickers today (ACE and Tyco) rather than Chubb and
+  Johnson Controls, and could not score Ingersoll-Rand at all. A rule written and checked the night
+  before (it never got a single case wrong in 120 trial runs where the right answer was known) now
+  carries each ticker's ID number back over the months it stayed in the index. Rebuilt and every test
+  rerun; all five pass/fail checks written in advance were met. The flawed rows on the research page
+  fall from 96 to 40, and the page says why rather than letting the number drop quietly. **The
+  engine's answer did not move** (a *Backtest observation*, never evidence - rule 5): the current
+  weighting's correlation with next month's returns is still about zero, and nothing beats it.
   **Also decided in the same message, recorded so no session guesses:**
   **(1) The universe waits.** *"i plan to widen the universe in a few months i think. once i am
   fully happy with how this is going."* Phase 2 onward (the shadow run, anything published) does not

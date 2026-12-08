@@ -429,6 +429,12 @@ puts every shard on one named live run, so a rebuild made to test one change dif
 months only by that change; name the cached months' own (`cache/v2_metrics/_build.json`). A run kept
 for that purpose lives outside the prune in `%LOCALAPPDATA%\ScreenerRebuildBase` and is put back into
 `runs/` if pruned (`ee8d481c489c` is kept there; `research/2026-12-08-registrant-before-the-cik-column.md`).
+**First used 2026-12-08 (13:00): the registrant rule** (`backtest_v2.carry_first_ciks_back` - before the
+2014-05-31 revision a symbol takes that revision's registrant if it was a member without a break) was
+built and only `presample` and `extended` rebuilt, because the rule cannot reach a month after 2014-04;
+`main` and `lookahead` were left as cached. All five criteria met (note section 9). The other two riders
+that note names (dividends from `PaymentsOfOrdinaryDividends`; the bank rule and Beneish on the sector of
+the time) did **not** ride with it - each still has its own criteria and waits for a rebuild of its own.
 
 *The record as it stood before the build:*
 
