@@ -105,3 +105,72 @@ def test_a_newer_run_that_fetched_is_still_chosen(tmp_path):
     _run(tmp_path, "older", fetched=True, mtime=1_000_000)
     _run(tmp_path, "newer", fetched=True, mtime=2_000_000)
     assert rp.newest_full_run(tmp_path).name == "newer"
+
+
+# --------------------------------------------------------------------------- a source outage (2026-12-08)
+# That night Yahoo served no "Total Revenue" series. The 02:00 run was refused by the health check,
+# and as the newest folder in runs/ it then failed gate 5 for any branch at all.
+def _scored_run(root: Path, name: str, mtime: float, columns: dict, config: bool = True) -> Path:
+    """A full run whose scored frame carries the given metric columns, with the repo's own
+    config as its snapshot - so "carries weight" is read the way a real run's would be."""
+    d = root / name
+    d.mkdir()
+    n = rp.MIN_UNIVERSE
+    frame = {"Ticker": [f"T{i}" for i in range(n)]}
+    for col, filled in columns.items():
+        frame[col] = [1.0] * filled + [float("nan")] * (n - filled)
+    scored = d / "05_final_scored.parquet"
+    pd.DataFrame(frame).to_parquet(scored)
+    (d / "effective_weights.json").write_text("{}")
+    (d / "00_raw_fetch.parquet").write_bytes(b"")
+    if config:
+        (d / "config.yaml").write_bytes((ROOT / "config.yaml").read_bytes())
+    os.utime(scored, (mtime, mtime))
+    return d
+
+
+def _a_weighted_and_an_unweighted_metric() -> tuple[str, str]:
+    import factor_engine as F
+    gen, bank = F.weighted_metric_sets(F.load_config(ROOT / "config.yaml"))
+    weighted = sorted(gen & bank)
+    unweighted = sorted(set(F.METRIC_COLS) - gen - bank)
+    assert weighted and unweighted, "this test needs one metric with weight and one without"
+    return weighted[0], unweighted[0]
+
+
+def test_the_rehearsal_passes_over_a_run_the_source_emptied_a_weighted_metric_in(tmp_path, capsys):
+    w, _ = _a_weighted_and_an_unweighted_metric()
+    _scored_run(tmp_path, "good", 1_000_000, {w: rp.MIN_UNIVERSE})
+    _scored_run(tmp_path, "outage", 2_000_000, {w: 0})
+    assert rp.emptied_weighted_metrics(tmp_path / "outage") == [w]
+    assert rp.newest_full_run(tmp_path).name == "good"
+    said = capsys.readouterr().out
+    assert "NOT REHEARSING FROM run outage" in said and w in said, "a run passed over is always named"
+
+
+def test_only_an_empty_weighted_metric_counts_as_an_outage(tmp_path, capsys):
+    """Thin is not empty (return on equity has ~45 values, the banks); a metric with no weight
+    moves no score; a metric with no column is an older run; and where the run kept no config the
+    answer is 'cannot tell', which is never 'emptied'."""
+    w, u = _a_weighted_and_an_unweighted_metric()
+    _scored_run(tmp_path, "older", 1_000_000, {w: rp.MIN_UNIVERSE})
+    for name, cols, cfg in (("thin", {w: 1}, True), ("unweighted", {w: 5, u: 0}, True),
+                            ("no_column", {}, True), ("no_config", {w: 0}, False)):
+        d = _scored_run(tmp_path, name, 2_000_000, cols, config=cfg)
+        assert rp.emptied_weighted_metrics(d) == [], name
+        assert rp.newest_full_run(tmp_path).name == name
+        assert "NOT REHEARSING" not in capsys.readouterr().out
+        os.utime(d / "05_final_scored.parquet", (500_000, 500_000))    # now older than "older"
+
+
+def test_when_every_run_is_an_outage_there_is_nothing_to_rehearse_from(tmp_path, monkeypatch, capsys):
+    """No run a data loop could publish is the no-run case: a warning (exit 3), not a verdict on
+    the branch and not a pass."""
+    w, _ = _a_weighted_and_an_unweighted_metric()
+    _scored_run(tmp_path, "outage_1", 1_000_000, {w: 0})
+    _scored_run(tmp_path, "outage_2", 2_000_000, {w: 0})
+    with pytest.raises(SystemExit):
+        rp.newest_full_run(tmp_path)
+    monkeypatch.setattr(rp, "newest_full_run", lambda _runs, real=rp.newest_full_run: real(tmp_path))
+    assert rp.main([]) == rp.NO_RUN
+    assert "REHEARSAL SKIPPED" in capsys.readouterr().out

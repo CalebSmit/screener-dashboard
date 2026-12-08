@@ -13,7 +13,10 @@ all evening and was never looking at that evening's page. It was found by doing 
 this script does.
 
 What it does:
-1. copies the newest full run to a scratch folder (`logs/rehearse-publish/`, gitignored);
+1. copies the newest full run to a scratch folder (`logs/rehearse-publish/`, gitignored) -
+   the newest one a data run could publish: not a `--tickers` trial, not a run that fetched
+   nothing, and not a run in which the source emptied a weighted metric (it says so when it
+   passes one over);
 2. regenerates the dashboard from that copy with the working tree's code;
 3. installs the regenerated page and payload over the published files;
 4. runs the tests that read them, and `scripts/check_published_claims.py`;
@@ -138,10 +141,48 @@ def changed_since(base: str) -> list[str]:
     return [p for p in out.stdout.splitlines() if p.strip()]
 
 
-def newest_full_run(runs: Path) -> Path:
-    """The most recent run that fetched and scored the whole universe.
+def emptied_weighted_metrics(run: Path) -> list[str]:
+    """The weighted metrics that have a value for **no stock** in this run - a source outage.
 
-    Two kinds of run do not count. A ``--tickers`` trial scores too few stocks. And a run that
+    2026-12-08: Yahoo served no "Total Revenue" series, so the 02:00 run scored 497 stocks with
+    ``revenue_growth``, ``revenue_cagr_3yr``, ``ev_sales`` and ``beneish_m_score`` empty for every
+    one. ``check_run_health`` refused it, correctly, and the live site kept the day before's page.
+    But as the newest folder under ``runs/`` it was what this rehearsal regenerated from, and the
+    page tests fail on such a page whatever the branch holds ("no stock has a published value to
+    test") - so gate 5 would have kept every code session's work off ``main`` until a good run
+    arrived, the fix for the fault itself included, and put the pressure of a red gate behind
+    whatever made revenue reappear. The same jam as the 2026-11-06 run below.
+
+    The rule is the narrowest that names it, and reads only the run's own files: a metric that
+    carries weight **in the run's own config snapshot** and has a column in the run's scored frame
+    with not one value in it. A metric that is merely thin is not this (return on equity has ~45
+    values, the banks); a metric with no column is not this (an older run from before the metric
+    existed); and where the weights or the frame cannot be read the answer is "none found", so the
+    run is rehearsed from as it always was. Replayed against the 21 full runs on disk that night:
+    it names the refused run and no other (``NIGHTLY_LOG.md`` 2026-12-08).
+
+    Nothing a branch does can empty a metric in a run already scored, so passing such a run over
+    hides nothing about the branch: the page code is still regenerated, tested and put through the
+    claims gate, on the newest run the data loop could have published."""
+    import pandas as pd
+    try:
+        import factor_engine as F
+        gen, bank = F.weighted_metric_sets(F.load_config(run / "config.yaml"))
+        df = pd.read_parquet(run / "05_final_scored.parquet")
+    except Exception:  # noqa: BLE001 - cannot tell is not "emptied"
+        return []
+    return sorted(m for m in set(gen) | set(bank) if m in df.columns and not df[m].notna().any())
+
+
+def newest_full_run(runs: Path) -> Path:
+    """The most recent run that fetched and scored the whole universe, and that a data run
+    could have published.
+
+    A run in which the source emptied a weighted metric does not count
+    (``emptied_weighted_metrics``, 2026-12-08); each one passed over is printed, never skipped
+    in silence.
+
+    Two more kinds of run do not count. A ``--tickers`` trial scores too few stocks. And a run that
     reused the day's scored cache (``[CACHE HIT]``) fetched nothing: it has no
     ``00_raw_fetch.parquet``, and the cache keeps none of the internal columns the page rebuilds
     its scores from, so no data run could ever publish what it holds. On 2026-11-06 the 16:00
@@ -158,7 +199,16 @@ def newest_full_run(runs: Path) -> Path:
             full.append(d)
     if not full:
         raise SystemExit("no full run under runs/ to regenerate from; run the screener once first")
-    return max(full, key=lambda d: (d / "05_final_scored.parquet").stat().st_mtime)
+    full.sort(key=lambda d: (d / "05_final_scored.parquet").stat().st_mtime, reverse=True)
+    for d in full:
+        empty = emptied_weighted_metrics(d)
+        if not empty:
+            return d
+        print(f"NOT REHEARSING FROM run {d.name}: no stock has a value for {', '.join(empty)} "
+              f"({len(empty)} weighted metric(s)) - a source outage the data loop's health check "
+              "refuses, so no data run could publish it. Trying the run before it.")
+    raise SystemExit(f"no publishable full run under runs/: each of the {len(full)} has a weighted "
+                     "metric with no value for any stock (a source outage)")
 
 
 WRITE_ATTEMPTS = 6       # a synced folder can refuse a write for a moment (OneDrive, 2026-10-15)
