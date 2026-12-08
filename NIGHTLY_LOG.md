@@ -13230,5 +13230,5 @@ entry instead.
 - Gate 2: DRY-RUN PASSED.
 - Gate 3: `index.html` 1,005,438 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`; none of the four differs from `origin/main`.
 - Gate 4: clean after the final commit.
-- Gate 5: `rehearse_publish.py --changed-since origin/main` on the commit - REHEARSAL PASSED (page tests, claims gate, files restored byte for byte). No `ENGINE CHANGED` note: no scoring file changed.
+- Gate 5: `rehearse_publish.py --changed-since origin/main` on the commit - REHEARSAL PASSED (page tests, claims gate, files restored byte for byte). It printed `ENGINE CHANGED` for `run_screener.py`: that is the 12-07 13:00 commit already on `main` (the overview generator), newer than the run it rehearsed from - not this branch, which touches no scoring file. The 02:00 run of 12-08 is that change's first pass through the claims gate.
 
