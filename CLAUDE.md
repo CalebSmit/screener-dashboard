@@ -283,6 +283,11 @@ files byte for byte; "no full run" (exit 3) is a warning. Run it yourself too.
 the branch, so a new rule in the engine reaches the claims gate first at 02:00 - it prints
 `ENGINE CHANGED` when that is the case; `prompts/nightly.md` section 4 says what to do.
 `tests/test_rehearse_publish.py`.
+**And it rehearses from the newest run a data run could publish** (2026-12-08): the 02:00 run the
+health check refused that night (Yahoo served no Total Revenue) was the newest folder in `runs/`, so
+gate 5 failed for any branch at all. A run in which a metric weighted in the run's own config has no
+value for any stock is passed over and named (`rehearse_publish.emptied_weighted_metrics`, with the
+2026-11-06 run that fetched nothing); do not widen that rule to "thin" - `tests/test_same_day_rerun.py`.
 The fix that night is a constraint too: **the Methodology dialog is filled on first open**
 (`hydrateMethodology`); `.methodology-body` is empty before that by design.
 

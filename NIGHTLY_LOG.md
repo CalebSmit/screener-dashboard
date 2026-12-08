@@ -13138,7 +13138,7 @@ None. Wording on the methodology page only - no weight, metric, threshold or rul
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-07_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-07_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 10 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
 
-Owner-run, 00:43 to about 03:15 CST, with `logs/.owner-session` held throughout and removed at the
+Owner-run, 00:43 to about 03:50 CST, with `logs/.owner-session` held throughout and removed at the
 end. The chart work and the proposal were merged and the tree clean on `main` before the 02:00 data
 run; the phone pass waited on a branch while it ran and was merged after it. **That run was refused
 - see "The 02:00 data run was refused" below, and read this entry's last Next, not its first.**
@@ -13307,7 +13307,11 @@ sideways row.
   `<style>`.
 
 #### Ship gates (the phone pass)
-PHONE_GATES_PLACEHOLDER
+- Gate 1: **4,742 passed, 1 skipped** (4:23) on the tree with the phone pass, the revenue note and this entry; and again after the gate 5 change and its three tests, **4,745 passed, 1 skipped** (4:14), on the tree merged but for this line.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: `index.html` 1,005,438 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`. None of the four is changed by this branch.
+- Gate 4: clean after the final commit.
+- Gate 5: **FAILED first** (13 tests, all "revenue is missing", rehearsing from the refused run `920a82ef32fd`), then, after the change described under "Gate 5 could not pass for any branch" below, **REHEARSAL PASSED** on the commit from run `d6b47dd892a7`: page tests 381 passed, claims gate 2,481 passed, published files restored byte for byte. It printed `NOT REHEARSING FROM run 920a82ef32fd` with the four metrics, and `ENGINE CHANGED` for `run_screener.py` - `main`'s 12-07 13:00 commit, as before.
 
 ### The 02:00 data run was refused, correctly: Yahoo stopped returning "Total Revenue"
 
@@ -13336,6 +13340,46 @@ survives and would restore `ev_sales` alone; filed revenue agreed with Yahoo's T
 of 448 stocks on 12-07, closer and still not a drop-in). None was built: a change of where revenue
 comes from is a change of input definition, and it should not be made at 03:00 on a fault that is
 one run old.
+
+### Gate 5 could not pass for any branch while the refused run was the newest - changed, and said plainly
+
+I changed a ship gate in the session whose own merge it was holding, so here is exactly what and why.
+
+`scripts/rehearse_publish.py` regenerates the page from the newest full run under `runs/`. After
+02:13 that was the refused run, `920a82ef32fd`. The rehearsal on this branch **FAILED**: 13 tests, 9
+of them in `tests/test_metric_lineage.py`, every one a statement that revenue was missing
+("totalRevenue is published for only 0 of 497 stocks", "ev_sales: no stock has a published value to
+test"). Nothing in this branch touches the dashboard's generator; the same 13 would fail for a
+branch that changed one comment in a `.py` file. So as it stood, gate 5 would have kept the 06:00
+and 13:00 sessions' work off `main` today and every day until a good run arrived - **the repair for
+the fault included**, since a fix is rehearsed on the run scored before it - and it would have put a
+red gate behind whatever made revenue reappear, which is the pressure the refused fallback should
+not have behind it.
+
+This is the 2026-11-06 jam (a run that fetched nothing, newest in the folder, failing every
+rehearsal) with a different cause, and the fix is that fix one rule further:
+`rehearse_publish.emptied_weighted_metrics(run)`. A run is passed over when a metric that carries
+weight **in the run's own config snapshot** has a column in its scored frame with **no value for any
+stock**. Every run passed over is printed (`NOT REHEARSING FROM run ...`), and if every run is one,
+that is the existing no-run case (exit 3, a warning), never a pass.
+
+Why this is not a weaker gate: nothing a branch does can empty a metric in a run that is already
+scored, so passing such a run over hides nothing about the branch. The page code is still
+regenerated, still put through the 381 page tests and the claims gate (2,481 tests), on the newest
+run the data loop could have published - `d6b47dd892a7`, the page the live site is serving. What it
+stops doing is failing every branch for the weather.
+
+The rule was chosen to be the narrowest that names the case, and **replayed before it was used**
+(scratch script, 21 full runs on disk, 2026-11-10 to 2026-12-08): it names `920a82ef32fd` and no
+other. Thin is not empty - `roe` and `roa` have 45-46 values in every run (the banks) and are not
+flagged; a metric with no column is an older run and is not flagged (`residual_momentum` before
+2026-11-24); a run with no config snapshot is "cannot tell" and is rehearsed from as before.
+`tests/test_same_day_rerun.py`, three new tests. **Do not widen it to "mostly missing"**: that is
+the health gate's judgment, made against a baseline, and it belongs there.
+
+**For the owner, since no one else reviews this:** if you would rather a refused run did block code
+merges until the data is back, revert commit "Gate 5 rehearses from the newest run a data run could
+publish" - nothing else depends on it.
 
 ### Next (this replaces the list above)
 1. **Read `logs/datarun-2026-12-08_18*.log` first.** If the 18:00 retry published, Yahoo's series is
