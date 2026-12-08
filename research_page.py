@@ -1065,7 +1065,7 @@ strong {{ color: var(--text-primary); }}
 /* the headline, drawn: the ranking's average with its 95% interval, era by era, and the positive control beside it */
 .fp {{ margin: 20px 0 0; padding: 22px 24px 18px; background: var(--bg-card); border: 1px solid var(--border-bright); border-radius: 14px; box-shadow: var(--hairline-hi); }}
 .fp figcaption {{ margin: 0 0 14px; font-size: 13.5px; color: var(--text-secondary); max-width: 70ch; }}
-.fp-row, .fp-axis {{ display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr) 11em; gap: 16px; align-items: center; }}
+.fp-row, .fp-axis {{ display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 11em; gap: 16px; align-items: center; }}
 .fp-row {{ padding-block: 8px; }}
 .fp-name {{ font-size: 14px; color: var(--text-primary); font-weight: 500; }}
 .fp-name > span {{ display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); }}
@@ -1148,6 +1148,7 @@ code {{ font-family: var(--font-mono); font-size: .9em; }}
 @media (prefers-reduced-motion: reduce) {{ * {{ transition-duration: 0s !important; }} }}
 .foot {{ margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }}
 .src {{ overflow-wrap: anywhere; }}
+section > .src {{ max-width: var(--measure); }}
 /* second pass, 2026-10-27 (plan/ui-elevation.md): a contents list under the answer, every section
    addressable, a way on at the foot, 44 px controls on a phone, and a page that prints as ink on paper */
 section[id], #top {{ scroll-margin-top: calc(var(--bar-h) + 16px); }}

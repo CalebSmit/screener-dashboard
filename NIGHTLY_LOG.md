@@ -13170,6 +13170,14 @@ reads as label / plot / value rows with no wrapping. **Heights at 375 px:** the 
 for byte outside its `<style>` block (checked by stripping the block from both), and the markup the
 tests pin (`tests/test_research_page.py` line 795) is untouched.
 
+**A second pass, same page, merged separately (tag `good/2026-12-08-owner-research-page-2`).**
+Reading the rest of the page after the first merge: the two interval plots' label column was
+180 px, so "given today's filings for every past month; its lead over the real one" stood on
+three lines beside a one-line row (now 225 px, two lines), and the stop-loss section's small
+print ran the full 896 px at 12 px type, about 170 characters a line (now on the shared 680 px
+measure). Stylesheet only again; the page is byte-identical outside `<style>`; 1440 px page
+height 9,114 -> 9,132, 375 px unchanged at 3,516. Its gates: see the end of this entry.
+
 **2. The rule behind "the mislabelled CB and JCI rows ride with the next rebuild" - measured,
 proposed, not built.** `research/2026-12-08-registrant-before-the-cik-column.md` (**Proposal status:
 OPEN**), `research/measurements/2026-12-08-cik-before-2014.py`. The S&P 500 list's revisions carry a
@@ -13231,4 +13239,4 @@ entry instead.
 - Gate 3: `index.html` 1,005,438 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`; none of the four differs from `origin/main`.
 - Gate 4: clean after the final commit.
 - Gate 5: `rehearse_publish.py --changed-since origin/main` on the commit - REHEARSAL PASSED (page tests, claims gate, files restored byte for byte). It printed `ENGINE CHANGED` for `run_screener.py`: that is the 12-07 13:00 commit already on `main` (the overview generator), newer than the run it rehearsed from - not this branch, which touches no scoring file. The 02:00 run of 12-08 is that change's first pass through the claims gate.
-
+- Second pass (the interval plots' label column, the small print's measure): gate 1 **4,740 passed, 1 skipped** (4:33) on the staged tree; gate 2 DRY-RUN PASSED; gate 3 as above; gate 5 REHEARSAL PASSED on its commit.
