@@ -293,3 +293,46 @@ def test_a_reused_symbol_is_never_scored_as_todays_company(monkeypatch):
     same = _inputs(("AAA",), ciks={"AAA": 7}, month_ciks={"2024-06-28": {"AAA": 7}})
     _, census = v2.build_month("2024-06-28", same, v2.v2_config(CFG))
     assert census["built"] == 1 and census["renamed"] == {}
+
+
+def test_the_first_revisions_registrant_is_carried_back_only_over_unbroken_membership():
+    """2026-12-08 (research/2026-12-08-registrant-before-the-cik-column.md, ACCEPTED): before the
+    first revision with a CIK column a symbol takes that revision's number only if it was a member in
+    every month from then to the first revision. A symbol that left and came back gets nothing; a
+    month that has numbers, and every month after the first, is never touched."""
+    months = ["2014-02-28", "2014-03-31", "2014-04-30", "2014-05-31", "2014-06-30"]
+    known = {"2014-05-31": {"CB": 20171, "GAP": 5, "NEW": 6}, "2014-06-30": {"CB": 896159}}
+    members = {"2014-02-28": {"CB", "GAP"}, "2014-03-31": {"CB"}, "2014-04-30": {"CB", "GAP", "NEW"},
+               "2014-05-31": {"CB", "GAP", "NEW"}, "2014-06-30": {"CB"}}
+    out = v2.carry_first_ciks_back(known, months, members)
+    assert out["2014-04-30"] == {"CB": 20171, "GAP": 5, "NEW": 6}
+    assert out["2014-03-31"] == {"CB": 20171}                 # GAP and NEW were not members
+    assert out["2014-02-28"] == {"CB": 20171}                 # GAP's break in March forfeits February
+    assert out["2014-05-31"] is known["2014-05-31"] and out["2014-06-30"] is known["2014-06-30"]
+    assert "2014-05-31" in known and "2014-04-30" not in known  # the input is not mutated
+    assert v2.carry_first_ciks_back({}, months, members) == {}
+
+
+def test_the_carried_registrant_sends_a_reused_symbol_out_of_a_gap_month(monkeypatch):
+    """The decision the rule exists for: CB in 2013 was The Chubb Corporation (20171), and today's CB
+    is the former ACE (896159), itself a member that month as ACE. With the carried number the month
+    counts CB as ``symbol_reused`` instead of scoring Chubb on ACE's filings."""
+    class Snap:
+        tickers = ("CB", "ACE")
+        n_members = 2
+        staleness_days = 0
+    monkeypatch.setattr(v2.uh, "members_on", lambda as_of, allow_network=False: Snap)
+    monkeypatch.setattr(v2, "metrics_month", lambda recs, cfg, mr, rf, mc=None: pd.DataFrame(
+        {"Ticker": [r["Ticker"] for r in recs]}))
+    monkeypatch.setattr(v2, "rank_month", lambda m, cfg, st: m.assign(Composite=50.0, Rank=1))
+    monkeypatch.setattr(v2, "save_metrics", lambda *a, **k: None)
+    first = {"CB": 20171, "ACE": 896159}
+    carried = v2.carry_first_ciks_back({"2014-05-31": first}, ["2013-06-28", "2014-05-31"],
+                                       {"2013-06-28": {"CB", "ACE"}, "2014-05-31": {"CB", "ACE"}})
+    inp = _inputs(("CB", "ACE"), ciks={"CB": 896159, "ACE": 896159}, month_ciks=carried)
+    _, census = v2.build_month("2013-06-28", inp, v2.v2_config(CFG))
+    assert census["not_scoreable"].get("symbol_reused") == ["CB"]
+    # without the carried number (the engine before the rule) CB fell through to today's record
+    inp = _inputs(("CB", "ACE"), ciks={"CB": 896159, "ACE": 896159}, month_ciks={"2014-05-31": first})
+    _, census = v2.build_month("2013-06-28", inp, v2.v2_config(CFG))
+    assert "symbol_reused" not in census["not_scoreable"]
