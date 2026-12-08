@@ -256,7 +256,7 @@ def resolved_duplicates_sentence(r: dict, here: Path | None = None) -> str:
     put_back = " and ".join(sorted(gone))
     return (f' An earlier reading also counted <span class="num">{n:,}</span> rows of {put_back} as duplicates of '
             f"{later}; they stopped being duplicates on {r.get('as_of', 'a later date')}, when the months the test "
-            f"is compared with stopped scoring {later} on {put_back}'s filings for the months before the index "
+            f"is compared with stopped scoring {later} on the filings of {put_back} for the months before the index "
             f"list carried registrant numbers.")
 
 

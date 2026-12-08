@@ -838,7 +838,7 @@ RESEARCH_PAGE_SENTENCES: dict[str, str] = {
     # (tests/test_research_page.py::test_duplicates_an_earlier_reading_counted_are_accounted_for_not_dropped)
     "An earlier reading also counted {n} rows of {put_back} as duplicates of {later}; they stopped being "
     "duplicates on {r.get('as_of', 'a later date')}, when the months the test is compared with stopped "
-    "scoring {later} on {put_back}'s filings for the months before the index list carried registrant numbers.":
+    "scoring {later} on the filings of {put_back} for the months before the index list carried registrant numbers.":
         "claim:research.size_sentence",
     "The share of each month's members the test could include rose steadily, from "
     "{rel['first_cov'] * 100}% in {rel['first_year']} to {rel['last_cov'] * 100}% in "

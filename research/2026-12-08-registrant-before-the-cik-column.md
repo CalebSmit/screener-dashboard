@@ -1,10 +1,10 @@
 # Whose filings a ticker meant before the membership list carried a registrant number (2026-12-08)
 
-**Proposal status: ACCEPTED 2026-12-08 (06:00 session, second reader; section 8)** - carry the first
-registrant number a membership revision gives a ticker back to the earlier months it was continuously
-a member, in `backtest_v2.build_month`, as part of the next rebuild of the research engine's months.
-Not yet built: it rides with that rebuild, after the `--base-run` passthrough (section 6). Section 5 is
-the criteria a build has to meet, written before any build exists.
+**Proposal status: ACCEPTED 2026-12-08 (06:00 session, second reader; section 8) - BUILT 2026-12-08
+(13:00 session; section 9).** The first registrant number a membership revision gives a ticker is
+carried back to the earlier months it was continuously a member (`backtest_v2.carry_first_ciks_back`,
+applied as the month registrants load). Section 5 is the criteria, written before the build; section 9
+reports them.
 
 *Owner-run session, 2026-12-08 (night). This is the "mislabelled CB and JCI rows for
 2012-01..2014-04" that `CLAUDE.md` priority 3 says "ride with the next rebuild"
@@ -189,3 +189,62 @@ the run exists in neither place (`tests/test_rebuild_months.py`, four tests) - t
 this rule alone, criteria 1-5, then `rebuild_months.py extended`, the 32-row rerun
 and `report`. It needs a whole session and is not this one's: the data loop is refused today for a
 source outage (`research/2026-12-08-yahoo-stopped-returning-total-revenue.md`), and that outranks it.
+
+## 9. Built - and the five criteria as written (2026-12-08, 13:00 code session)
+
+**What was built.** `backtest_v2.carry_first_ciks_back(month_ciks, months, members)` is section 2's rule
+as a pure function: walking back from the first revision with numbers, a symbol keeps that revision's
+number while it was a member in every month between. `_load_month_ciks` applies it as the month
+registrants load, so `build_month`'s three-way branch is untouched and reads a number where it had
+none. It has no fallback: a build that silently skipped the rule would differ from one that applied it
+by exactly the rows the rule exists to correct. Two tests in `tests/test_backtest_v2.py` (the
+unbroken-membership condition; CB counted `symbol_reused` in a gap month with the carried number and
+not without it). On the real data: 452 of 2012-01's members get a number, and CB, JCI and IR get 20171,
+53669 and 1466258 in all 28 months.
+
+**What was rebuilt, and why only that.** The rule can only change months before 2014-05-31, so only
+the `presample` era (96 months, 30 minutes) and then `extended` (96 months) were rebuilt, both on
+`--base-run ee8d481c489c`; `main` (2020 onward) reads the same registrants as before by construction
+and was not rebuilt. The cached months were copied aside first (`logs/registrant-before/`, gitignored)
+so criterion 3 compares the build with what it replaced. Script and output:
+`research/measurements/2026-12-08-registrant-rule-criteria.py` / `.json`.
+
+| # | Criterion (section 5, unchanged) | Result |
+|---|---|---|
+| 1 | CB and JCI absent from all 28 months, counted `symbol_reused` | **met** - 28 of 28 |
+| 2 | IR present and scored from Trane's record | **met** - `renamed: IR -> TT` in 28 of 28; the row is labelled `TT`, as every renamed member's row is (WLP -> ELV, and so on) |
+| 3 | No other row added, removed or changed, `_stmt_age_days` apart | **met** on the cached metrics: the 68 months from 2014-05 are identical in every cell; each of the 28 gap months differs by exactly CB and JCI removed and TT added |
+| 4 | Section 4's validation on the built code path: 0 invented | **met** - `carry_first_ciks_back` carried and `build_month` itself decided (record building stubbed, its branch untouched), on `ee8d481c489c`: 120 windows, 1,694,045 decisions, 1,692,942 alike, **0 invented**, the misses the same 616 / 406 / 81 as section 4 |
+| 5 | After `extended`, no gap month holds both ACE and CB, or TYC and JCI | **met** - 0 pair-months, against 56 before |
+
+**Two corrections to sections 1-3, found by the build.**
+
+- **IR was not scored on Gardner Denver's filings before; it was not scored at all.** Its census
+  reason in all 28 months was `no_price`: today's IR is the compressor company, listed in 2017, so
+  there was no price for the symbol in 2012-2014. The rule turns 28 missing member-months into 28
+  scored ones (on Trane's record, the member's own). Criterion 2 is met as written; the "decision now"
+  column in section 3 described what the branch would decide, not what the month ended up with.
+- **Criterion 3 read on the ranks rather than the figures** cannot hold inside the gap, and was never
+  going to: when two members leave a sector's peer group and one joins, the others' percentiles move.
+  In the 28 gap months 230-265 stocks' scores differ, by a median 0.01 composite points (largest 1.01,
+  median rank move 1, in 2013-06), in Financials, Consumer Discretionary and Industrials and what
+  spills from them. **Outside the gap the scores are identical** - checked against the kept months'
+  metrics ranked by today's code, because the scores file kept from before was merged on 2026-12-03,
+  a day before the build began ranking within each month's own GICS sector, and differs from today's
+  everywhere for that reason alone. The research engine re-ranks from the metrics, never from that file.
+
+**What it did to the research engine** - a *Backtest observation*, not decision-grade (rule 5). All 34
+ledger rows were rerun on the rebuilt months. The current weighting's pooled IC moved from -0.00213 to
+-0.00218; 0 of 28 alternatives better or worse, as before. The survivorship test and the look-ahead
+control: see the next paragraph. Nothing about the live ranking changed.
+
+**What it did to the survivorship test's stated flaws.** The 2026-12-04 second reading counted 56 of
+the 5,653 put-back rows as duplicates - ACE and TYC beside a CB and a JCI that were the same
+registrants. Those rows are unchanged; the CB and JCI rows they duplicated are gone, so the 2026-12-04
+script, rerun unchanged on the rebuilt months
+(`research/measurements/2026-12-08-extended-second-read-after-registrant.py`), finds **40** flawed rows
+of the same 5,653 (36 FTI after its merger, 4 UA-C priced as UAA). The research page prints that, and
+says what became of the other 56 rather than letting the count fall silently. The test's admission rule
+and the reading "consistent with survivorship, not confirming" are untouched. Per section 5, the
+re-run is reported **beside** the 2026-12-03 result: the page now prints the test's first-run figures
+and date next to the latest whenever they differ at the printed precision.

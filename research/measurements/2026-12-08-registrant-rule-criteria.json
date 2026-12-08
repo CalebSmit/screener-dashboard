@@ -200,5 +200,10 @@
     "changed": 265
    }
   }
+ },
+ "5_no_gap_month_holds_both": {
+  "pairs_both_present_after": [],
+  "pairs_both_present_before": 56,
+  "pass": true
  }
 }

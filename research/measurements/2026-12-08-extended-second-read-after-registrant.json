@@ -1,0 +1,42 @@
+{
+ "as_of": "2026-12-08",
+ "experiment": "only-size-extended",
+ "months": 96,
+ "added_rows": 5653,
+ "already_present_under_a_later_symbol": {
+  "rows": 0,
+  "symbols": {}
+ },
+ "scored_on_a_predecessor_after_a_merger": {
+  "rows": 36,
+  "symbols": {
+   "FTI": {
+    "rows": 36,
+    "first": "2017-01-31",
+    "last": "2019-12-31",
+    "revision_cik_differs": 33,
+    "no_market_value": 24,
+    "built_from_cik": 1135152,
+    "last_periodic_filing": "2016-10-27"
+   }
+  }
+ },
+ "priced_on_another_share_class": {
+  "rows": 4,
+  "symbols": {
+   "UA-C": {
+    "priced_as": "UAA",
+    "rows": 4,
+    "first": "2016-08-31",
+    "last": "2016-11-30"
+   }
+  }
+ },
+ "flawed_rows": 40,
+ "flawed_symbols": 2,
+ "share_of_added": 0.0071,
+ "rerun_without_them": false,
+ "why_not": "The rule that admits a company was registered before the result. Dropping rows after seeing it would be a second admission rule, which CLAUDE.md priority 3 forbids.",
+ "reading_of": "the extended months rebuilt 2026-12-08 under the registrant rule, by the 2026-12-04 script unchanged",
+ "earlier_reading": "2026-12-04-extended-second-read.json"
+}

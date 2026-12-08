@@ -31,5 +31,16 @@
  "pooled_t": -0.27,
  "pooled_detectable": 0.0307,
  "method_version": 2,
- "control": null
+ "control": {
+  "id": "lookahead-filings",
+  "sees": true,
+  "period": "all",
+  "months": 80,
+  "ic_vs_baseline": 0.05394,
+  "t": 5.69,
+  "detectable": 0.0387,
+  "in_band": true,
+  "arm_ic": 0.05251,
+  "baseline_ic_on_common": -0.00143
+ }
 }
