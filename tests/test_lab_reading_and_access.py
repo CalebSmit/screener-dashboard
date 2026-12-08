@@ -422,6 +422,11 @@ def test_on_a_phone_the_overview_scans_as_a_list_with_every_experiment_on_it(bro
     2026-10-27 pass's - a collapsed card is a row a phone can scroll, not the ~412 px a card it
     was before that pass - so the bound is set between the two and the chrome is bounded on its
     own, where an average over a growing list of cards would otherwise hide it.
+
+    2026-12-08: the cards are no longer one under another on a phone - they are two rows that
+    scroll sideways (the last test in this module). Every figure this test reads is per card and
+    still means what it meant; "no experiment is hidden" now means none is removed and each can
+    be brought into view, which that test checks.
     """
     ctx, page, errors = _page(browser)
     try:
@@ -957,3 +962,46 @@ def test_the_formatters_sign_the_printed_figure_not_the_raw_value(browser):
     assert got[0] == ["0.00", "0.00", "0.00", "\u22120.01", "1.23", "\u22121.23"]
     assert got[1] == ["0.00", "0.00", "0.00", "\u22120.01", "+1.23", "\u22121.23"]
     assert not any(SIGNED_ZERO.search(s) for s in got[0] + got[1])
+
+
+# --------------------------------------------------------------------------- sideways cards, 2026-12-08
+def test_on_a_phone_the_cards_are_two_rows_that_scroll_sideways_and_every_one_can_be_reached(browser):
+    """Owner, 2026-12-08: "consider making things scrollable to the right and left, so it reduces how
+    long everything is." At 375 px the twenty cards were a 2,895 px list in a 6,040 px page. They are
+    now two rows that scroll sideways inside their own box (about 460 px; the page 3,449 px).
+
+    What has to stay true: the page itself never scrolls sideways; a card is cut off at the right
+    edge on arrival, which is the only sign there is more; every card, the last included, can be
+    brought fully into view; each card keeps its own height (the bound in the tests above reads
+    it); and a wide screen and paper lay the list out as before.
+    """
+    ctx, page, errors = _page(browser, touch=True)
+    try:
+        _goto(page, "overview")
+        n = len(fl.EXPERIMENTS)
+        box = _settled(page, """(() => { const c = document.querySelector('#o-exp ~ .cards'), k = [...c.children];
+            return [c.scrollWidth, c.clientWidth, c.offsetHeight, k.length, Math.max(...k.map(x => x.offsetHeight)),
+                    k.filter(x => x.getBoundingClientRect().left < innerWidth && x.getBoundingClientRect().right > innerWidth).length]; })()""")
+        scroll_w, client_w, height, kids, tallest, cut = box
+        assert kids == n
+        assert scroll_w > client_w * 2, box                      # it scrolls, and by more than a card
+        assert height <= 2 * tallest + 40, box                   # two rows, not a list
+        assert cut >= 1, box                                     # a card is cut off at the right edge
+        assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+        last = page.evaluate("""() => { const k = document.querySelector('#o-exp ~ .cards').lastElementChild;
+            k.scrollIntoView({ block: 'nearest', inline: 'nearest' }); const r = k.getBoundingClientRect();
+            return [r.left, r.right, innerWidth]; }""")
+        assert last[0] >= 0 and last[1] <= last[2] + 0.5, last
+        assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
+        page.emulate_media(media="print")
+        assert page.evaluate("(() => { const c = document.querySelector('#o-exp ~ .cards'); return c.scrollWidth <= c.clientWidth + 1; })()")
+        assert errors == []
+    finally:
+        ctx.close()
+    ctx, page, errors = _page(browser, width=1200)
+    try:
+        _goto(page, "overview")
+        assert page.evaluate("(() => { const c = document.querySelector('#o-exp ~ .cards'); return c.scrollWidth <= c.clientWidth + 1; })()")
+        assert errors == []
+    finally:
+        ctx.close()

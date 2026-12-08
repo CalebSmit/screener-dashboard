@@ -497,6 +497,20 @@ h2[tabindex="-1"]:focus { outline: none; }
 }
 /* beside the count where both fit on one line; under it on the narrowest phones */
 @media (min-width: 372px) and (max-width: 719px) { .card:not(.open) .card-more { align-self: flex-end; margin-top: -36px; } }
+/* 2026-12-08, owner: "consider making things scrollable to the right and left, so it reduces how long
+   everything is". On a phone the overview's cards are two rows that scroll sideways (2,895 px of list at
+   375 px before). The card cut off at the right edge is the sign there is more, and the Experiments menu
+   above still lists every one. Screen only: print lays the list out in full. */
+@media screen and (max-width: 719px) {
+    #o-exp ~ .cards { grid-template-columns: none; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 84%;
+        overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: none;
+        margin: 0 -16px; padding: 2px 16px 4px; scroll-padding-left: 16px; align-items: start; }
+    #o-exp ~ .cards::-webkit-scrollbar { display: none; }
+    #o-exp ~ .cards .card { scroll-snap-align: start; }
+    /* each card keeps its own height; the upper row sits on the lower one, so the slack is outside the pair */
+    #o-exp ~ .cards .card:nth-child(odd) { align-self: end; }
+    #o-exp ~ .cards .card:not(.open) .card-more { align-self: flex-start; margin-top: 0; }
+}
 @media print { .exp > section.fold.shut > .sec-body { display: block !important; } .sec-t::after { display: none !important; } }
 /* Printed (a club handing round one experiment): ink on paper, the page's own controls left off. */
 @media print {
