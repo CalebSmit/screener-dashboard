@@ -13625,4 +13625,8 @@ the page is long enough to have a middle. The behaviour it tests did not change.
 3. Friday 2026-12-11: the lab or the retrospective.
 
 ### Ship gates
-GATES_25_PLACEHOLDER
+- Gate 1: first full run **4,749 passed, 1 skipped, 4 errors** - all four the 1280px fixture of `tests/test_track_open_period.py` timing out on its 30 s wait for the Inter web font (a network wait; this branch touches nothing at 1280px). Alone it errored once more, then passed 8 of 8 with the tree unchanged; the full suite again: **4,753 passed, 1 skipped** (4:17). A flake by the rule in `CLAUDE.md`, and named here because it cost a rerun.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: `index.html` 1,005,764 bytes (+326, the script lines above); `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`, none changed by this branch.
+- Gate 4: clean after the final commit.
+- Gate 5: REHEARSAL PASSED on the commit, from run `d6b47dd892a7` (page tests 381 passed, claims gate 2,483 passed, files restored byte for byte). It printed `NOT REHEARSING FROM` for both of the day's refused runs (`23476df70f5a`, `920a82ef32fd`) and `ENGINE CHANGED` for `run_screener.py` (`main`'s 12-07 commit), as the morning's did.
