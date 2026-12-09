@@ -14046,3 +14046,12 @@ a number.
 - Gate 3: `index.html` 1,008,576 bytes; `node --check` exit 0 on all three payload files.
 - Gate 4: clean after the final commit.
 - Gate 5: **REHEARSAL PASSED** (from run `d6b47dd892a7`): all five regenerated files **unchanged** from the committed ones - the committed payload is exactly what the generator builds from the published run; page tests 381 passed; claims gate 2,536 passed; restored byte for byte. ENGINE CHANGED named `run_screener.py` and `track_record.py`, both from earlier sessions.
+
+### After the merge, the same session (12:30)
+- Merged as `71ee729`, tagged `good/2026-12-09-owner-why-it-ranks-shorter`; marker removed 12:27, so
+  the 13:00 session has a clean `main`.
+- **Verified on the live site at 12:30, 375px, no page errors:** the served `dashboard_detail.js` has
+  the new sentences on all 499 stocks and "reweighted to fill" on none (it was on 5). Domino's lead
+  ends "The one category it could not be scored on counts at 50, the sector median." and its Read
+  with care line "Investment could not be scored for this stock and counts at 50, the sector
+  median." So Next 3 above is a re-check after the next data run, not an open question.
