@@ -3296,7 +3296,7 @@
         .rp-none { color: var(--text-muted); }
         .rp-ins { color: var(--text-secondary); }
         .rp-empty { color: var(--text-muted); margin: 8px 0 4px; }
-        .rp-note { margin-top: 14px; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); max-width: 72ch; }
+        .rp-note, .rp-legend { margin-top: 14px; font-size: 12.5px; line-height: 1.55; color: var(--text-muted); max-width: 72ch; }
         .rp-m { display: none; }
         @media (max-width: 640px) {
             .rp-co { display: block; font-size: 12px; }
@@ -5173,7 +5173,7 @@
             </div>
             <div class="section-body" id="sec-top5-body">
                 <div class="top5-row" id="top5-row"><div class="top5-card sk sk-card"></div><div class="top5-card sk sk-card"></div><div class="top5-card sk sk-card"></div><div class="top5-card sk sk-card"></div><div class="top5-card sk sk-card"></div></div>
-                <p class="t5-key"><span class="t5-key-a"><i aria-hidden="true"></i>Each bar is a category score from 0 to 100; the tick marks 50, near the sector median.</span><span class="t5-key-runs"><b aria-hidden="true"></b>The columns are its rank in each recent run: the taller, the higher it ranked; the line marks #25.</span><span class="t5-key-tr"><em aria-hidden="true"></em>Stands out and Trails name its categories scoring 70 or more and 30 or less against its sector, in words.</span></p>
+                <p class="t5-key"><span class="t5-key-a"><i aria-hidden="true"></i>Each bar is a category score, 0&ndash;100; the tick marks 50, near the sector median.</span><span class="t5-key-runs"><b aria-hidden="true"></b>The columns are its rank in each recent run; the line marks #25.</span><span class="t5-key-tr"><em aria-hidden="true"></em>Stands out and Trails name its categories scoring 70 or more and 30 or less against its sector.</span></p>
             </div>
         </section>
 
@@ -5194,7 +5194,7 @@
                 <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </div>
             <div class="section-body" id="sec-holdings-body">
-                <p class="section-desc">Add the names you own or follow. Each run shows where every one of them ranks, what moved and which category moved it. The list stays in this browser, and no purchase price is asked for.</p>
+                <p class="section-desc">Add the names you own or follow. Each run shows where each ranks, what moved and which category moved it. Saved in this browser; no purchase price is asked for.</p>
                 <div class="holdings-add-bar">
                     <div class="holdings-search-wrap">
                         <input type="text" id="holdings-search-input"
@@ -5301,7 +5301,7 @@
                                 <button class="toggle-btn" id="btn-mean" onclick="setSectorStat('mean')">Average</button>
                             </div>
                         </div>
-                        <p class="chart-note">The score of the typical stock in each sector, 0&ndash;100. Shading is relative within each column, so it shows where a sector stands out on that factor rather than an absolute level. The Composite column is why most sectors look alike overall: the differences are in the factors. Select a sector to list its stocks.</p>
+                        <p class="chart-note">The typical stock&rsquo;s score in each sector, 0&ndash;100. Shading is relative within each column, so it shows where a sector stands out on that factor. Select a sector to list its stocks.</p>
                         <div id="sector-matrix" class="sector-matrix" role="region" aria-label="Sector by factor scores"></div>
                     </div>
                     <div class="chart-container" style="flex:0.5">
@@ -5335,7 +5335,7 @@
                 <div class="defensibility-row">
                     <div class="chart-container" style="flex:1">
                         <h3 class="chart-title">How stable is the ranking?</h3>
-                        <p class="chart-desc">Each factor&rsquo;s weight moved 5 percentage points up and down, one at a time, the others rescaled to keep the total at 100, and the top 20 compared with the published list by Jaccard similarity, where 1.0 is identical. Above 0.85 the list barely changes; below 0.70 it is sensitive to that weight.</p>
+                        <p class="chart-desc">Each factor&rsquo;s weight moved 5 percentage points up and down, one at a time, the others rescaled to total 100, and the top 20 compared with the published list by Jaccard similarity (1.0 is identical). Above 0.85 the list barely changes; below 0.70 it is sensitive to that weight.</p>
                         <div id="sensitivity-table"></div>
                     </div>
                     <div class="chart-container" style="flex:1">
@@ -6832,7 +6832,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         const kind = currentTrapType === 'gt' ? 'growth-trap' : 'value-trap';
         const note = document.getElementById('trap-note');
         if (note) note.textContent = 'Share of each sector carrying a ' + kind + ' flag. ' + flagged + ' of ' + total +
-            ' stocks overall. A flag is a caveat shown beside the score; see Methodology for the rules. Select a sector to list the flagged names.';
+            ' stocks overall. Select a sector to list the flagged names.';
         host.innerHTML = sectors.map(s => {
             const d = src[s];
             return '<div class="trap-row" role="listitem" data-sector="' + escapeHtml(s) + '" tabindex="0" title="Show these stocks in the rankings">' +
@@ -11780,8 +11780,8 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
             });
             h += '</tbody></table></div>';
         }
-        h += '<p class="rp-note">Sorted by date, then rank. A report is when the inputs to Valuation, Quality and Growth are replaced; between reports they barely move (in the largest one-month change measured, Quality moved materially for one stock in 500). ' +
-             '<b>est. date</b>: the data provider\'s estimate, not a date the company has announced. <b>Options imply</b>: the at-the-money call plus put on the first expiry after the report, divided by the price. It is the size of move the market is pricing, in either direction; blank when quotes were stale or no expiry spans the report. <b>Last quarter</b>: the latest reported quarter&rsquo;s EPS against the analysts&rsquo; estimate. <b>Insiders</b>: officers and directors who made open-market purchases in the last 90 days. Select a row for the full detail.</p>';
+        h += '<p class="rp-note">Sorted by date, then rank. A report replaces the inputs to Valuation, Quality and Growth; between reports they barely move. Select a row for the full detail.</p>' +
+             '<details class="why-panel rp-key"><summary>What the columns mean</summary><p class="rp-legend"><b>est. date</b>: the data provider\'s estimate, not a date the company has announced. <b>Options imply</b>: the at-the-money call plus put on the first expiry after the report, divided by the price: the move the market is pricing, in either direction; blank when quotes were stale or no expiry spans the report. <b>Last quarter</b>: the latest quarter&rsquo;s EPS against the analysts&rsquo; estimate. <b>Insiders</b>: officers and directors with open-market purchases in the last 90 days.</p></details>';
         host.innerHTML = h;
     }
     (function wrapReporting() {
@@ -12240,12 +12240,15 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         if (!cap) { cap = document.createElement('p'); cap.id = 'print-caption'; cap.className = 'print-caption'; table.parentNode.insertBefore(cap, table); }
         cap.textContent = printCaption();
         document.documentElement.classList.add('print-page');
+        // paper lays out a legend the screen folds (the Reporting table's "What the columns mean")
+        document.querySelectorAll('details.rp-key:not([open])').forEach(d => { d.open = true; d.setAttribute('data-print-opened', '1'); });
         window.PRINT_PAGE_ON = true;
     }
     function restorePagePrint() {
         if (!window.PRINT_PAGE_ON) return;
         window.PRINT_PAGE_ON = false;
         document.documentElement.classList.remove('print-page');
+        document.querySelectorAll('details.rp-key[data-print-opened]').forEach(d => { d.open = false; d.removeAttribute('data-print-opened'); });
         renderWindow(true);
     }
     if (window.addEventListener) {

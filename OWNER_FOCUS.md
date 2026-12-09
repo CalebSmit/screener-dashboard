@@ -24,6 +24,27 @@ Two things still outrank this file, and neither is negotiable:
 
 ## Open
 
+- **2026-12-09 - Fewer words, everywhere.** Owner, in chat: *"there is just way too many words
+  everywhere. everything needs to be consise and to the point."* Measured that morning at 1440px, words a
+  reader meets: home page as loaded **1,656**; one stock's sheet **2,225**; Market backdrop opened
+  **1,241**; the tested page **3,202**; the Factor Lab's front page **4,638**; the Methodology **15,993**.
+  **First pass shipped the same day (owner-run):** the prose the page writes itself - the hero's
+  sub-line, the first-visit guide (132 -> 95 words), the stale notice, the sheet's notes, the footer, nine
+  section notes; the Reporting table's 107-word legend now opens from "What the columns mean". Home
+  1,656 -> 1,590, sheet 2,225 -> 2,154: **a start, not the job** - most of the words are in four places
+  the first pass did not touch. `tests/test_fewer_words.py` holds every explanatory note to 50 words.
+  **The queue, in order, one a session:**
+  1. **"Why it ranks here"** (`stock_summary.py`, 13 sentence templates, about 290 words a stock, read
+     on every stock anyone opens). Rewrite to about half. Each is a registered claim with its own tests,
+     so sentence, claim and test move together; it shows on the site with the next published run.
+  2. **Market backdrop**: the reading first, one line each; the research paragraph behind a heading that
+     opens. The `context.*` claims must still be checked by behaviour.
+  3. **A stock's "Before you decide"**: the research paragraphs are clamped to a few lines already;
+     shorten the text itself.
+  4. **The tested page, the lab's front page, then the Methodology's opening summary.**
+  **What a word count may never do:** shorten a caveat until it stops saying the thing. "Read with
+  care", the hero's tested line, "too short to judge" and the disclaimers are edited by reading them.
+
 - **2026-12-08 - Yahoo stopped serving companies' "Total Revenue": one decision for you if it does not
   come back.** *Opened by the 06:00 session, not by the owner.* Since the 02:00 run of 2026-12-08
   Yahoo's statements carry no "Total Revenue" line, so four inputs (revenue growth, 3-year revenue
