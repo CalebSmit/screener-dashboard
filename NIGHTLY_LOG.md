@@ -14041,4 +14041,8 @@ a number.
    Read with care should both say "50, the sector median".
 
 ### Ship gates
-GATES_SUMMARY_PLACEHOLDER
+- Gate 1: **4,786 passed, 1 skipped** (4:57) on the committed tree. The first full run found one test pinned to the old target wording (`test_case_against`, "below the current price"), re-pointed; a second run was cut off mid-output with no summary (the silent stop again) and passed when repeated.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: `index.html` 1,008,576 bytes; `node --check` exit 0 on all three payload files.
+- Gate 4: clean after the final commit.
+- Gate 5: **REHEARSAL PASSED** (from run `d6b47dd892a7`): all five regenerated files **unchanged** from the committed ones - the committed payload is exactly what the generator builds from the published run; page tests 381 passed; claims gate 2,536 passed; restored byte for byte. ENGINE CHANGED named `run_screener.py` and `track_record.py`, both from earlier sessions.
