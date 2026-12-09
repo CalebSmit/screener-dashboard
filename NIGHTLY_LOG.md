@@ -13834,3 +13834,10 @@ so rather than investigate afresh.
 2. If Yahoo's "Total Revenue" returns first: close the `OWNER_FOCUS.md` item and its `COMING_UP` line;
    the proposal stays a ready answer for the next outage.
 3. Friday 2026-12-11: the lab or the retrospective.
+
+### Ship gates
+- Gate 1: **4,754 passed, 1 skipped** (5:56) on the committed tree but for this section - the baseline's one red test fixed, one test added.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: the branch changes no payload file and not `index.html` (1,005,764 bytes; `git diff origin/main` empty for all four); `node --check` needs an approval this session lacks, and the runner runs it.
+- Gate 4: clean after the final commit.
+- Gate 5: **REHEARSAL PASSED** (from run `d6b47dd892a7`; all five published files unchanged; page tests 381 passed; claims gate 2,483 passed; restored byte for byte). It printed ENGINE CHANGED for `track_record.py`: the change skips a snapshot without `price_at_scoring` and adds no payload field or sentence, so no browser test has a field to set.
