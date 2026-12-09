@@ -1,4 +1,4 @@
-# Morning Brief - Tuesday 08 December 2026, 14:53
+# Morning Brief - Tuesday 08 December 2026, 18:24
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -18,9 +18,9 @@ history is in `NIGHTLY_LOG.md`.
 | Shipped to readers | 14 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 456/456 within 0.5%; operating cash flow 442/443 within 0.5%; net income 430/454 within 0.5%; market value 448/483 within 5%; 26 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 4 days ago |
-| Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); EXPE (#3: equity 6.2% of assets); PSX (#8: net income 1.28x after-tax operating income); DXCM (#10: operating cash flow 36% off the filing); NTAP (#11: a period behind its filings); TPR (#12: equity 5.2% of assets); BBY (#13: a period behind its filings); CF (#17: net income 15% off the filing); ES (#18: a period behind its filings) |
-| Data run timing | **20 min** total; slowest `fetch.tickers` 561 s, `snapshot` 299 s, `context.sec_insider` 174 s; 0 tickers rate-limited |
+| Inputs vs SEC filings | total assets 456/456 within 0.5%; operating cash flow 442/443 within 0.5%; net income 430/454 within 0.5%; market value 448/483 within 5%; 26 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 5 days ago |
+| Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); EXPE (#4: equity 6.2% of assets); PSX (#8: net income 1.28x after-tax operating income); NTAP (#10: a period behind its filings); BBY (#11: a period behind its filings); TPR (#12: equity 5.2% of assets); DXCM (#13: operating cash flow 36% off the filing); CF (#14: net income 15% off the filing); ES (#24: a period behind its filings) |
+| Data run timing | **24 min** total; slowest `fetch.tickers` 674 s, `snapshot` 198 s, `context.options_pass` 183 s; **34 tickers rate-limited** |
 | Code-session login | 2026-12-30 20:32 (22 days) |
 | Context coverage | options usable 422/499 (77 quotes-closed) - insider from SEC 499/499 - earnings variability 438 |
 
@@ -41,6 +41,7 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `0fa54e3 brief: code session 2026-12-08-midday`
 - `a7ce6d4 NIGHTLY_LOG 2026-12-08 (13:00): the registrant rule built, five criteria met, research page corrected`
 - `0a979e1 Docs: the registrant rule is built (CLAUDE.md priority 3, plan/backtest-v2.md, OWNER_FOCUS progress)`
 - `46f1064 Registrant rule built: presample and extended months rebuilt, all 34 ledger rows rerun, five criteria met`
@@ -55,7 +56,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `3362964 rebuild_months.py --base-run: every shard on one named live run, a pruned run restored from the kept copy, a missing one refused before any shard starts`
 - `4c25927 Registrant-number rule for the 2012-2014 gap: ACCEPTED by a second reader, two amendments; its base run copied outside the prune`
 - `7fc7a5a Total Revenue outage, 06:00: still missing on both hosts; quoteSummary measured and refused (82.5%/79.6%/76.9%/73.0% vs 98%); what publishing without the four would cost; owner decision dated 2026-12-14`
-- `fcdf7d4 Measurement, criterion first: is quoteSummary's totalRevenue the Total Revenue Yahoo stopped serving?`
 
 ## The session's own account
 
