@@ -376,6 +376,39 @@ changelog and a full research-ledger rerun, since `factor_engine.py` is a `RESUL
 
 Steps 2 and 3 ship together (row 0.8c: a scoring change ships with its frontend).
 
+**Progress (13:00 session, 2026-12-09).**
+
+- **Step 1 DONE** - `filed_revenue.py`, unwired. Against `pit_record.statement_fields` on all 503
+  stocks of the 2026-12-07 run: **5,533 field comparisons, 0 differ**, on the production cache and on
+  the backtest's predecessor-joined one alike; about 8x faster (22 s against 169 s for the universe).
+  `tests/test_filed_revenue.py` (11) pins the reader on a sample, the guard's constants to the
+  measurement's, its four failures on that run, and the import ban.
+- **Step 2's switch written, not wired** - `filed_revenue.switch_state` (more than half the universe
+  without Yahoo revenue -> every stock from the filings) and `apply_filed` (a guarded or unfiled stock
+  has every revenue field emptied, never Yahoo's left in place). **Rehearsed on the run it exists for**,
+  the refused 02:00 run of 2026-12-09 with no Yahoo revenue at all, against a criterion committed
+  before it ran (`research/measurements/2026-12-09-filed-revenue-switch-on-the-outage-run.py`, `4ecf554`):
+
+  | | Result | Needed |
+  |---|---|---|
+  | S1: switch on the outage run / off on 12-07 | on (503 of 503 missing) / off (0) | on / off |
+  | S2: coverage against 12-07 | growth 96.8%, 3-yr 96.0%, EV/sales 97.3%, Beneish 97.4% | >= 95% |
+  | S3: the bot's continuity gate against the page the site shows | Spearman 0.990; 4 new top-25 (CAH, CF, EOG, ES); 0 below #40 | 0.90; 8; 3 |
+  | S4: guarded stocks | CPT, HBAN, IBKR, MTB | no others |
+
+  **All four pass.** Against the published page the median stock moves 9 places (p90 30) - this spans a
+  new price session as well as the switch; published *without* revenue the same run moves it 15
+  (p90 49). RKT and SN have no filings in the cache and are left empty, as designed.
+- **Still to do, steps 2 and 3 together, in one branch:** call `switch_state` / `revenue_for` /
+  `apply_filed` in `run_screener.py` between saving `00_raw_fetch` (keep that as fetched: the bot's
+  `raw_sha256` names Yahoo's file) and `compute_metrics` (~line 2088); record the state and the guarded
+  and unfiled tickers in the run's `meta.json` and `kpis`; move `kpis.methodology_version` when the switch
+  is on (it is `RunContext.config_hash`, so fold the state into it - changing `config.yaml` would also
+  stale the research ledger); the page's revenue rows and Growth panel name the filing and period, the
+  footer and Data Provenance say so, claims registered; changelog entry with
+  `scripts/exposure_shift.py`; then a throwaway full run read through `check_run_health` before pushing,
+  because gate 5 cannot see an engine change.
+
 ### 9.4 Synthesis: what filed revenue does to the rest of the screener
 
 Wednesday's subject is whatever has changed the methodology since the last synthesis (2026-11-25).

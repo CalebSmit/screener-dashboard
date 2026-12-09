@@ -84,7 +84,10 @@ Two things still outrank this file, and neither is negotiable:
   **13:00 session, 2026-12-09: (c) ACCEPTED.** The corrected guard passed the same bar: it catches
   Camden, M&T and Huntington and wrongly catches nobody, and the ranking still moves only an ordinary
   day's amount (median stock 2 places, 2 new top-25 names). The build is in three steps (note section
-  9.5); the first, the filings reader, started that session. **If steps 2 and 3 ship before the
+  9.5). The first, the filings reader, is done, and the switch is written and was rehearsed on that
+  morning's refused run: it fires, covers 96-97% of stocks, and passes the trading bot's continuity
+  check against the page you see (median stock 9 places; 15 if published without revenue). What is
+  left is wiring it into the run and making the page name its source. **If steps 2 and 3 ship before the
   02:00 run of the 14th, you have nothing to decide**; if not, (a) and (b) are still the choice that
   morning, and the log will say how far (c) got.
 
