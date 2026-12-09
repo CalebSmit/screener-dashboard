@@ -166,6 +166,81 @@ def refused_label(lines: list[str]) -> str:
 FINISHED = ("Writing morning brief",)
 
 
+# --- What the site's readers are told about a run that was not published (2026-12-09) ----------
+# The page has said "N weekday runs since then have not [appeared]" since 2026-10-27 and never why.
+# On 2026-12-08..09 three runs in a row were refused because the data source served no revenue
+# figures, and a reader saw a ranking going stale with no account of it. The brief is already
+# published after every run and already served by Pages beside the page, so it is the channel: its
+# last line is one machine-readable comment the page reads when it finds itself behind
+# (generate_dashboard.py, `showHeldBack`). It carries a date, a verdict, a kind from the fixed list
+# below and metric keys - never a sentence. The page writes the sentence, so nothing a log happens
+# to contain can reach a reader.
+RUN_STATUS_MARK = "run-status"
+SCREENER_STARTED = ("Running: python run_screener.py",)
+LOG_DATE = re.compile(r"datarun-(\d{4}-\d{2}-\d{2})_\d{6}\.log$")
+# check_run_health's line for a weighted metric the source stopped serving (its `FAIL` prefix is
+# part of an echoed, indented message).
+INPUT_EMPTIED = re.compile(r"^\s*FAIL ([a-z0-9_]+): available for 0/\d+ stocks, was \d+/\d+ on ")
+HEALTH_FAIL = re.compile(r"^\s*FAIL ")
+STATUS_KINDS = ("inputs_missing", "data_checks", "page_checks", "source", "unfinished")
+
+
+def run_kind(lines: list[str]) -> tuple[str, list[str]]:
+    """Why a data run that started the screener published nothing: a kind and the emptied inputs."""
+    msgs = messages(lines)
+    fails = [m for m in msgs if HEALTH_FAIL.match(m)]
+    emptied = [INPUT_EMPTIED.match(m).group(1) for m in fails if INPUT_EMPTIED.match(m)]
+    stopped = next((m for m in msgs if m.startswith(STOPPED)), "")
+    if "health check" in stopped or "could not verify it was healthy" in stopped:
+        if fails and len(emptied) == len(fails):
+            return "inputs_missing", sorted(emptied)
+        return "data_checks", []
+    if "published-claims" in stopped:
+        return "page_checks", []
+    if "synthetic data" in stopped or "fetch failure rate" in stopped or "no data quality log" in stopped:
+        return "source", []
+    if stopped or said(lines, "Refusing to publish", "Dashboard generation failed"):
+        return "page_checks", []
+    return "unfinished", []
+
+
+def run_status(logs: Path | None = None) -> dict | None:
+    """The newest data run that started the screener: did it publish, and if not, why.
+
+    The newest *informative* log of the newest day, because a day can hold more than one run: on
+    2026-12-09 the 02:00 run was refused by the health check and a 09:21 catch-up died mid-fetch,
+    and "it did not finish" would have hidden the refusal that is the actual account. A published
+    run always wins - once one publishes, nothing earlier that day matters. None when no run can
+    be read, and the page then says only what it always said."""
+    runs = []
+    for path in sorted((logs or LOGS).glob("datarun-*.log"), key=lambda p: p.name, reverse=True)[:12]:
+        when = LOG_DATE.search(path.name)
+        lines = tail(path, 2000)
+        if when and said(lines, *SCREENER_STARTED):
+            runs.append((when.group(1), lines))
+    if not runs:
+        return None
+    day = runs[0][0]
+    todays = [lines for d, lines in runs if d == day]
+    if any(said(lines, *COMPLETED) for lines in todays):
+        return {"v": 1, "date": day, "published": True}
+    kinds = [run_kind(lines) for lines in todays if said(lines, *FINISHED)]
+    if not kinds:
+        return None                       # still running: say nothing yet
+    kind, inputs = next((k for k in kinds if k[0] != "unfinished"), kinds[0])
+    status = {"v": 1, "date": day, "published": False, "kind": kind}
+    if inputs:
+        status["inputs"] = inputs
+    return status
+
+
+def run_status_line(status: dict | None) -> str:
+    """The brief's last line. An HTML comment, so the brief reads the same on GitHub."""
+    if not status:
+        return ""
+    return f"<!-- {RUN_STATUS_MARK} {json.dumps(status, sort_keys=True, separators=(',', ':'))} -->"
+
+
 def newest_session(pattern: str = "nightly-*.log") -> Path | None:
     """The newest log that records a session that actually ran."""
     for path in sorted(LOGS.glob(pattern), key=lambda p: p.stat().st_mtime, reverse=True):
@@ -880,6 +955,12 @@ def main() -> int:
     a("gates working: the live dashboard was left untouched rather than published with bad data.")
     a("`logs/` has the detail, and `ROLLBACK.md` covers undoing anything.")
     a("")
+    try:
+        status_line = run_status_line(run_status())
+    except Exception:  # the brief is written from `finally`; a status it cannot work out is no status
+        status_line = ""
+    if status_line:
+        a(status_line)
 
     BRIEF.write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Wrote {BRIEF.name} ({BRIEF.stat().st_size} bytes)")

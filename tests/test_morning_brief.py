@@ -475,3 +475,89 @@ class TestComingUp:
     def test_the_brief_has_the_section(self):
         src = (ROOT / "scripts" / "write_brief.py").read_text(encoding="utf-8")
         assert '"## Coming up"' in src and "coming_up(now)" in src
+
+
+# ---------------------------------------------------------------------------
+# The status line the site's page reads (2026-12-09)
+# ---------------------------------------------------------------------------
+
+def _log(folder, name, *messages, finished=True):
+    lines = [f"[02:00:{i:02d}] [INFO] {m}" for i, m in enumerate(messages)]
+    if finished:
+        lines.append("[02:30:00] [INFO] Writing morning brief...")
+    (folder / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+STARTED = "Running: python run_screener.py --fresh  (expect this to take a while)"
+EMPTIED = ("    FAIL {m}: available for 0/497 stocks, was 420/499 on 2026-12-07. It carries weight, so every "
+           "composite is computed on a different metric set from the last run - a measurement change, not a ranking change.")
+BY_HEALTH = "Run discarded by health check - the live dashboard is unchanged."
+
+
+class TestRunStatus:
+    """What the page is told about the newest data run. A date, a verdict, a kind, metric keys -
+    never a sentence, so nothing a log contains can reach a reader of the site."""
+
+    def test_a_run_refused_for_emptied_inputs_names_them(self, tmp_path):
+        _log(tmp_path, "datarun-2026-12-09_020001.log", STARTED,
+             "    ok   price coverage 497/497 (100%)",
+             "    ok   operating_margin: available for 0/497 stocks, was 449/499 on 2026-12-07 - carries no weight, so no score moved",
+             EMPTIED.format(m="revenue_growth"), EMPTIED.format(m="ev_sales"),
+             "    HEALTH: FAIL - 2 problem(s). Do not publish.", BY_HEALTH)
+        assert wb.run_status(tmp_path) == {"v": 1, "date": "2026-12-09", "published": False,
+                                           "kind": "inputs_missing", "inputs": ["ev_sales", "revenue_growth"]}
+
+    def test_any_other_health_failure_is_a_data_check_and_names_nothing(self, tmp_path):
+        _log(tmp_path, "datarun-2026-12-09_020001.log", STARTED, EMPTIED.format(m="ev_sales"),
+             "    FAIL price coverage 300/497 (60%)", BY_HEALTH)
+        assert wb.run_status(tmp_path) == {"v": 1, "date": "2026-12-09", "published": False, "kind": "data_checks"}
+
+    @pytest.mark.parametrize("line, kind", [
+        ("Run discarded: published-claims check failed - fix the generator, not the file.", "page_checks"),
+        ("Run discarded: fetch failure rate ~55%.", "source"),
+        ("Run discarded: synthetic data detected. Check connectivity.", "source"),
+        ("Refusing to publish a broken dashboard.", "page_checks"),
+        ("Data run failed - the code loop will see this in logs/ and should treat it as top priority.", "unfinished"),
+    ])
+    def test_each_way_a_run_ends_without_publishing_has_a_kind(self, tmp_path, line, kind):
+        _log(tmp_path, "datarun-2026-12-09_020001.log", STARTED, line)
+        status = wb.run_status(tmp_path)
+        assert status["kind"] == kind and status["kind"] in wb.STATUS_KINDS and status["published"] is False
+
+    def test_a_refusal_is_not_hidden_by_a_later_run_that_died(self, tmp_path):
+        """2026-12-09: refused at 02:00 by the health check, then a 09:21 catch-up exited mid-fetch."""
+        _log(tmp_path, "datarun-2026-12-09_020001.log", STARTED, EMPTIED.format(m="ev_sales"), BY_HEALTH)
+        _log(tmp_path, "datarun-2026-12-09_092127.log", STARTED, "Screener exited 1. Discarding partial output.")
+        assert wb.run_status(tmp_path)["kind"] == "inputs_missing"
+
+    def test_a_published_run_wins_the_day(self, tmp_path):
+        _log(tmp_path, "datarun-2026-12-09_020001.log", STARTED, EMPTIED.format(m="ev_sales"), BY_HEALTH)
+        _log(tmp_path, "datarun-2026-12-09_180001.log", STARTED, "=== Data loop complete ===")
+        assert wb.run_status(tmp_path) == {"v": 1, "date": "2026-12-09", "published": True}
+
+    def test_a_log_that_never_started_the_screener_is_not_a_run(self, tmp_path):
+        """The 18:00 retry on a day that published, a stand-down, no network: none says anything about a run."""
+        _log(tmp_path, "datarun-2026-12-08_020001.log", STARTED, "=== Data loop complete ===")
+        _log(tmp_path, "datarun-2026-12-08_180001.log", "Standing down: the 02:00 run already published today.")
+        assert wb.run_status(tmp_path) == {"v": 1, "date": "2026-12-08", "published": True}
+
+    def test_a_run_still_going_says_nothing_yet(self, tmp_path):
+        _log(tmp_path, "datarun-2026-12-09_020001.log", STARTED, finished=False)
+        assert wb.run_status(tmp_path) is None
+        assert wb.run_status_line(None) == ""
+
+    def test_no_logs_no_status(self, tmp_path):
+        assert wb.run_status(tmp_path) is None
+
+    def test_the_line_is_one_html_comment_holding_json(self, tmp_path):
+        _log(tmp_path, "datarun-2026-12-09_020001.log", STARTED, EMPTIED.format(m="ev_sales"), BY_HEALTH)
+        line = wb.run_status_line(wb.run_status(tmp_path))
+        assert line.startswith("<!-- run-status {") and line.endswith("} -->") and "\n" not in line
+        assert json.loads(line[len("<!-- run-status "):-len(" -->")])["kind"] == "inputs_missing"
+
+    def test_a_marker_quoted_in_echoed_output_is_not_the_runners_own_line(self, tmp_path):
+        """An indented echo - a commit subject, a test name - containing a marker classifies nothing."""
+        _log(tmp_path, "datarun-2026-12-09_020001.log", STARTED,
+             "    abc1234 Run discarded by health check is now explained on the page",
+             "=== Data loop complete ===")
+        assert wb.run_status(tmp_path)["published"] is True

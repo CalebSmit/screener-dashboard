@@ -1264,6 +1264,8 @@ def dashboard_sentences() -> list[str]:
 # Insider card and by the case against), so keys are compared as a set; its verdict has to hold
 # for both printings, and says which one is pinned.
 DASHBOARD_SENTENCES: dict[str, str] = {
+    "${held}${(names.length === 1 ? 'one input' : names.length + ' inputs')} (${names.join(', ')}) came back empty for every company.":
+        'claim:page.held_back',
     "Top-20 overlap when each weight moves 5 points; ${ok} of ${n}${(ok === 1 ? ' reaches' : ' reach')} the dashed ${STAB_LINE.toFixed(2)} line, where the list barely changes":
         'claim:dashboard.stability_tile',
     "${CAT_LABELS[c]} ${fmt(sc[c], 'score')}. A higher ${CAT_LABELS[c]} score means ${(CAT_MEANS[c] || '')}":

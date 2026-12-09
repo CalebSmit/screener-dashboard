@@ -3016,16 +3016,37 @@ CLAIMS: tuple[Claim, ...] = (
         id="page.freshness",
         surface=DRILLDOWN,
         asserts=("When the published figures are older than the schedule allows, the page's hero says "
-                 "'These figures are from the run of <day>. A new run normally appears every weekday "
-                 "morning, and N weekday runs since then have not'. N counts the weekdays after the "
+                 "'These figures are from the run of <day>. N weekday runs since then have not "
+                 "published'. N counts the weekdays after the "
                  "run's date (the date part of kpis.run_timestamp) whose run was due by the reader's "
                  "clock - due from 14:00 UTC that day, six hours after the 02:00 Central start - "
                  "weekends excluded and NYSE holidays included, because the data loop publishes on "
-                 "them; the sentence appears at N >= 2 and never otherwise (round three, 2026-10-27)."),
+                 "them; the sentence appears at N >= 2 and never otherwise (round three, 2026-10-27). "
+                 "Its first half alone also heads the held-back note of claim page.held_back."),
         made_true_by="generate_dashboard:_js_page",
         checked_by=(
             "tests/test_page_shell.py::test_staleness_counts_weekday_runs_and_never_trading_days",
             "tests/test_page_shell.py::test_a_page_two_weekday_runs_behind_says_so_and_a_current_one_says_nothing",
+        ),
+    ),
+    Claim(
+        id="page.held_back",
+        surface=DRILLDOWN,
+        asserts=("When at least one weekday run is overdue and the data loop's brief says its newest run "
+                 "was not published, the hero says why: 'The run of <day> was held back: N inputs "
+                 "(<names>) came back empty for every company', or the sentence for a run its data checks, "
+                 "its page checks or a thin fetch refused, or 'did not finish'. The first is the health "
+                 "gate's own rule - a weighted metric lost by the universe since the last run discards the "
+                 "run. The page writes the sentence from a kind in a fixed list and this payload's metric "
+                 "names; no text from the brief is shown. It says nothing when the brief is missing, "
+                 "unreadable, reports a published run, or reports a run no newer than the page's own or "
+                 "dated after the reader's clock; and a page level with the schedule never asks (2026-12-09)."),
+        made_true_by="generate_dashboard:_js_page",
+        checked_by=(
+            "tests/test_page_shell.py::test_a_run_held_back_for_empty_inputs_is_explained_on_the_stale_page",
+            "tests/test_page_shell.py::test_one_overdue_run_is_explained_as_soon_as_there_is_an_account_of_it",
+            "tests/test_page_shell.py::test_the_page_says_nothing_it_cannot_stand_behind_about_a_missing_run",
+            "tests/test_run_health.py::TestMetricAvailability::test_a_weighted_metric_lost_by_the_universe_discards_the_run",
         ),
     ),
 )

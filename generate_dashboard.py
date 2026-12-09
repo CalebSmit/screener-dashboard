@@ -13181,13 +13181,68 @@ def _js_page() -> str:
         const host = document.getElementById('page-notices');
         const old = document.getElementById('stale-note');
         if (old && old.remove) old.remove();
+        showHeldBack(s, now === undefined ? Date.now() : now);
         if (!s || !s.stale || !host || typeof host.insertAdjacentHTML !== 'function') return s;
-        const day = new Date(s.run).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
+        const day = runDay(s.run);
         host.insertAdjacentHTML('beforeend',
             '<p class="page-notice pn-stale" id="stale-note" role="note"><strong>These figures are from the run of ' + day + '.</strong> ' +
-            'A new run normally appears every weekday morning, and ' + s.missed + ' weekday runs since then have not, ' +
-            'so prices and scores may be behind the market.</p>');
+            s.missed + ' weekday runs since then have not published, so prices and scores may be behind the market.</p>');
         return s;
+    }
+    function runDay(ms) {
+        return new Date(ms).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' });
+    }
+
+    // Why a run was not published (2026-12-09). A run its gates refuse leaves this page on the last
+    // good one - by design - and until now the page only ever said that runs "have not" appeared.
+    // The data loop's brief is published beside the page after every run, and its last line is one
+    // machine-readable comment (scripts/write_brief.py, run_status): a date, whether the newest run
+    // published, a kind from a fixed list, and the keys of any inputs that came back empty. The
+    // sentence is written here, from that kind and this payload's own metric names - no text from
+    // the brief is ever shown. Asked for only when a weekday run is overdue, only over http(s), and
+    // a brief that cannot be read, or says nothing newer than this run, changes nothing.
+    const RUN_STATUS_RE = /<!-- run-status (\{[^\n]*\}) -->/;
+    function heldBackText(st, runMs, now) {
+        if (!st || st.published !== false || !/^\d{4}-\d{2}-\d{2}$/.test(String(st.date || ''))) return '';
+        const when = Date.parse(st.date + 'T00:00:00Z');
+        if (!(when > runMs) || !(when <= now)) return '';
+        const day = runDay(when);
+        const meta = D.metric_meta || {};
+        const names = (Array.isArray(st.inputs) ? st.inputs : [])
+            .filter(m => typeof m === 'string' && /^[a-z0-9_]+$/.test(m) && meta[m] && meta[m].label).map(m => meta[m].label);
+        const held = 'The run of ' + day + ' was held back: ';
+        if (st.kind === 'inputs_missing' && names.length) {
+            return held + (names.length === 1 ? 'one input' : names.length + ' inputs') + ' (' + names.join(', ') + ') came back empty for every company.';
+        }
+        if (st.kind === 'inputs_missing' || st.kind === 'data_checks') return held + 'its data checks found a problem.';
+        if (st.kind === 'page_checks') return held + 'the page built from it failed its own checks.';
+        if (st.kind === 'source') return held + 'too little data came back to score the companies.';
+        if (st.kind === 'unfinished') return 'The run of ' + day + ' did not finish.';
+        return '';
+    }
+    function showHeldBack(s, now) {
+        const host = document.getElementById('page-notices');
+        if (!s || s.missed < 1 || !host || typeof fetch !== 'function' || !/^https?:$/.test(location.protocol)) return Promise.resolve('');
+        return fetch('./MORNING_BRIEF.md', { cache: 'no-store' })
+            .then(r => (r.ok ? r.text() : ''))
+            .then(text => {
+                const m = RUN_STATUS_RE.exec(text || '');
+                let st = null;
+                try { st = m ? JSON.parse(m[1]) : null; } catch (e) { st = null; }
+                const why = heldBackText(st, s.run, now);
+                const old = document.getElementById('stale-why');
+                if (old && old.remove) old.remove();
+                if (!why) return '';
+                let note = document.getElementById('stale-note');
+                if (!note) {          // one run overdue: not yet "stale", but there is an account of it
+                    host.insertAdjacentHTML('beforeend', '<p class="page-notice pn-stale" id="stale-note" role="note">' +
+                        '<strong>These figures are from the run of ' + runDay(s.run) + '.</strong></p>');
+                    note = document.getElementById('stale-note');
+                }
+                note.insertAdjacentHTML('beforeend', ' <span id="stale-why">' + escapeHtml(why) + '</span>');
+                return why;
+            })
+            .catch(() => '');
     }
 
     // The context file (trends, options, insiders, the backdrop, the track record) failing to load is

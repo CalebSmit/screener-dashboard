@@ -302,9 +302,21 @@ def test_a_missing_context_file_is_said_once_with_a_retry_that_works(browser, se
         ctx.close()
 
 
-def _at(page_server, browser, now_iso: str):
+def _at(page_server, browser, now_iso: str, brief: str | None = None):
+    """The page as a reader's clock at ``now_iso`` sees it. ``brief`` is what the site serves as
+    MORNING_BRIEF.md - never the committed one, which every run rewrites (None: there is none)."""
     ctx = _context(browser)
     page, errors = _page(ctx)
+    page.brief_requests = []
+
+    def _brief(route):
+        page.brief_requests.append(route.request.url)
+        if brief is None:
+            route.fulfill(status=404, body="")
+        else:
+            route.fulfill(status=200, content_type="text/markdown; charset=utf-8", body=brief)
+
+    page.route("**/MORNING_BRIEF.md", _brief)
     page.clock.set_fixed_time(datetime.fromisoformat(now_iso))
     page.goto(page_server + "index.html", wait_until="load")
     page.wait_for_function(READY, timeout=30000)
@@ -364,13 +376,147 @@ def test_a_page_two_weekday_runs_behind_says_so_and_a_current_one_says_nothing(b
         text = page.inner_text("#stale-note")
         want_day = run_day.strftime("%A, %b ") + str(run_day.day)
         assert f"These figures are from the run of {want_day}." in text, text
-        assert "2 weekday runs since then have not" in text
+        assert "2 weekday runs since then have not published" in text
+        assert "normally" not in text                    # owner, 2026-12-09: fewer words
         assert page.evaluate("getComputedStyle(document.getElementById('stale-note')).borderLeftColor") == "rgb(250, 178, 25)"
         import stock_summary
         from tests.advice_ban import data_names
         assert stock_summary.advice_terms_in(
             stock_summary.without_data_names(text, data_names(page))) == []
         assert errors == []
+    finally:
+        ctx.close()
+
+
+def _weekdays_after(day: datetime, n: int) -> datetime:
+    d = day
+    while n:
+        d = d.fromordinal(d.toordinal() + 1).replace(tzinfo=timezone.utc)
+        if d.weekday() < 5:
+            n -= 1
+    return d
+
+
+def _status_brief(status: dict) -> str:
+    """A brief as scripts/write_brief.py ends it: prose, then the one machine-readable line."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import write_brief
+    return "# Morning Brief\n\nProse a reader of the site never sees.\n\n" + write_brief.run_status_line(status) + "\n"
+
+
+def _day_words(d: datetime) -> str:
+    return d.strftime("%A, %b ") + str(d.day)
+
+
+def _metric_labels(keys):
+    meta = json.loads(re.search(r'"metric_meta":\s*(\{.*?\}\})', PAYLOAD.read_text(encoding="utf-8"), re.S).group(1))
+    return [meta[k]["label"] for k in keys]
+
+
+@needs_browser
+def test_a_run_held_back_for_empty_inputs_is_explained_on_the_stale_page(browser, server):
+    """2026-12-08..09: three runs refused because the source served no revenue, and the page said only
+    that runs "have not" appeared. The brief's status line names the kind and the inputs; the page
+    writes the sentence, naming the inputs as it names them everywhere else."""
+    run_day = datetime.fromisoformat(_run_timestamp()[:10]).replace(tzinfo=timezone.utc)
+    refused = _weekdays_after(run_day, 2)
+    keys = ["ev_sales", "revenue_growth"]
+    brief = _status_brief({"v": 1, "date": refused.strftime("%Y-%m-%d"), "published": False,
+                           "kind": "inputs_missing", "inputs": keys})
+    ctx, page, errors = _at(server, browser, refused.replace(hour=15).isoformat(), brief=brief)
+    try:
+        page.wait_for_selector("#stale-why", state="visible", timeout=WAIT)
+        text = page.inner_text("#stale-note")
+        assert "2 weekday runs since then have not" in text                    # the old sentence stays
+        why = page.inner_text("#stale-why")
+        assert why == (f"The run of {_day_words(refused)} was held back: 2 inputs "
+                       f"({', '.join(_metric_labels(keys))}) came back empty for every company."), why
+        assert "Prose a reader" not in page.inner_text("#page-notices")         # no text of the brief is shown
+        assert page.locator("#stale-note").count() == 1 and page.locator("#stale-why").count() == 1
+        import stock_summary
+        from tests.advice_ban import data_names
+        assert stock_summary.advice_terms_in(stock_summary.without_data_names(text, data_names(page))) == []
+        assert errors == []
+    finally:
+        ctx.close()
+
+
+@needs_browser
+def test_one_overdue_run_is_explained_as_soon_as_there_is_an_account_of_it(browser, server):
+    """One run overdue is not yet "stale" and says nothing on its own - but when that run is known
+    to have been held back, the page says so the same morning, not a day later."""
+    run_day = datetime.fromisoformat(_run_timestamp()[:10]).replace(tzinfo=timezone.utc)
+    refused = _weekdays_after(run_day, 1)
+    for kind, want in (
+        ("data_checks", "its data checks found a problem."),
+        ("page_checks", "the page built from it failed its own checks."),
+        ("source", "too little data came back to score the companies."),
+    ):
+        brief = _status_brief({"v": 1, "date": refused.strftime("%Y-%m-%d"), "published": False, "kind": kind})
+        ctx, page, errors = _at(server, browser, refused.replace(hour=15).isoformat(), brief=brief)
+        try:
+            page.wait_for_selector("#stale-why", state="visible", timeout=WAIT)
+            text = page.inner_text("#stale-note")
+            assert text == (f"These figures are from the run of {_day_words(run_day)}. "
+                            f"The run of {_day_words(refused)} was held back: {want}"), (kind, text)
+            assert "weekday runs since then" not in text                       # that sentence is for two or more
+            assert errors == []
+        finally:
+            ctx.close()
+    brief = _status_brief({"v": 1, "date": refused.strftime("%Y-%m-%d"), "published": False, "kind": "unfinished"})
+    ctx, page, errors = _at(server, browser, refused.replace(hour=15).isoformat(), brief=brief)
+    try:
+        page.wait_for_selector("#stale-why", state="visible", timeout=WAIT)
+        assert page.inner_text("#stale-why") == f"The run of {_day_words(refused)} did not finish."
+    finally:
+        ctx.close()
+
+
+@needs_browser
+def test_the_page_says_nothing_it_cannot_stand_behind_about_a_missing_run(browser, server):
+    """No brief, a brief with no status, a published run, a refusal older than the page's own run, a
+    date in the reader's future, a kind the page does not know, an input it does not know: each
+    leaves the page exactly as it was. And a page that is level with the schedule never asks."""
+    run_day = datetime.fromisoformat(_run_timestamp()[:10]).replace(tzinfo=timezone.utc)
+    nxt = _weekdays_after(run_day, 1)
+    day = nxt.strftime("%Y-%m-%d")
+    silent = [
+        None,
+        "# Morning Brief\n\nNo status line at all.\n",
+        "<!-- run-status {not json} -->\n",
+        _status_brief({"v": 1, "date": day, "published": True}),
+        _status_brief({"v": 1, "date": run_day.strftime("%Y-%m-%d"), "published": False, "kind": "data_checks"}),
+        _status_brief({"v": 1, "date": _weekdays_after(run_day, 3).strftime("%Y-%m-%d"), "published": False, "kind": "data_checks"}),
+        _status_brief({"v": 1, "date": day, "published": False, "kind": "<img src=x onerror=alert(1)>"}),
+        _status_brief({"v": 1, "date": "<b>" + day, "published": False, "kind": "data_checks"}),
+    ]
+    for brief in silent:
+        ctx, page, errors = _at(server, browser, nxt.replace(hour=15).isoformat(), brief=brief)
+        try:
+            page.wait_for_timeout(400)
+            assert len(page.brief_requests) == 1, brief          # asked once, because one run is overdue
+            assert page.evaluate("document.getElementById('stale-note')") is None, brief
+            assert errors == []
+        finally:
+            ctx.close()
+    # inputs the payload has no name for are never printed: the sentence falls back to the general one
+    brief = _status_brief({"v": 1, "date": day, "published": False, "kind": "inputs_missing",
+                           "inputs": ["<img src=x onerror=alert(1)>", "no_such_metric", 7]})
+    ctx, page, errors = _at(server, browser, nxt.replace(hour=15).isoformat(), brief=brief)
+    try:
+        page.wait_for_selector("#stale-why", state="visible", timeout=WAIT)
+        assert page.inner_text("#stale-why").endswith("was held back: its data checks found a problem.")
+        assert page.locator("#stale-note img").count() == 0
+    finally:
+        ctx.close()
+    # level with the schedule: the brief is not even requested
+    ctx, page, errors = _at(server, browser, run_day.replace(hour=15).isoformat(),
+                            brief=_status_brief({"v": 1, "date": day, "published": False, "kind": "data_checks"}))
+    try:
+        page.wait_for_timeout(400)
+        assert page.brief_requests == []
+        assert page.evaluate("document.getElementById('stale-note')") is None
     finally:
         ctx.close()
 
