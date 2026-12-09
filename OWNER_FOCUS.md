@@ -41,6 +41,14 @@ Two things still outrank this file, and neither is negotiable:
   Until then nothing changes and no session will loosen the check. The numbers:
   `research/2026-12-08-yahoo-stopped-returning-total-revenue.md` section 6. If Yahoo's series returns,
   a session closes this item.
+  **A third option, measured 2026-12-08 late evening (owner-run):** (c) **read revenue from the
+  companies' SEC filings** for every stock while Yahoo has none. On the 12-07 ranking that moves the
+  median stock **2** places with 2 new top-25 names (publishing without revenue: 13 places, 3 names),
+  and it is the only one of the three that still works if Yahoo's figure never returns. It is a
+  proposal, not a build: for a few stocks the filed figure is not the company's revenue (Camden's reads
+  0.8% of it), and that needs a guard written and tested first. A second reader decides it; if it is
+  accepted and built before the 14th, (a) and (b) fall away.
+  `research/2026-12-08-revenue-from-the-filings.md`.
 
 - **2026-12-01 - Fix the measuring instrument first: the back-test's share counts.** Owner, in chat,
   after asking what would make the tool better at picking stocks and being given four things in

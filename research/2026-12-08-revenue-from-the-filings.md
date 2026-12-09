@@ -1,0 +1,251 @@
+# Revenue from the companies' filings while Yahoo serves none: measured on the ranking (2026-12-08)
+
+**Proposal status: OPEN** - read every stock's revenue from its SEC filings while Yahoo serves no "Total Revenue" for the universe; all three criteria written before the comparison are met, and section 6 lists three things a build must settle first, each with its own criterion written before it is measured. Not built.
+
+*Owner-run session, 2026-12-08 (late evening). The fourth route for the revenue outage, and the first
+that is not a stand-in from Yahoo. It is the research option (b) of the owner's 2026-12-14 decision
+names (`OWNER_FOCUS.md`, 2026-12-08 item); it turns out to be a third option, not a way of waiting.
+Read `research/2026-12-08-yahoo-stopped-returning-total-revenue.md` first: this note continues it.*
+
+## 1. The question, and why it is not the question the first three routes were asked
+
+Yahoo's statements have carried no "Total Revenue" row since the 02:00 run of 2026-12-08; it was
+still absent at 22:29 CST that evening (`financials` and `quarterly_financials` for AAPL, MAR, JPM,
+MRNA), and both the 02:00 and the 18:00 data runs were refused. Three other figures Yahoo still
+serves were each asked one question - *is this yesterday's number?* - and judged by one bar, 98% of
+stocks within 0.5% on four horizons. Operating Revenue: 86%. The quoteSummary modules: 73-83%.
+Refused, correctly: a stand-in that is a different number for one stock in seven is not a stand-in.
+
+One more fact from tonight belongs with those. **`info["totalRevenue"]` is no longer the old figure
+either**: for Marriott it reads $7.58bn, which is the Operating Revenue (0.27 of the $26bn total),
+not the trailing Total Revenue the first note took it for from Apple alone. So that route would not
+have restored `ev_sales` cleanly, and it is closed too.
+
+The filings cannot pass the stand-in bar and were never going to: a rebuild from SEC XBRL agreed
+with Yahoo's revenue within 0.5% for 88.5% of companies when it was first measured
+(`research/2026-10-14-yahoo-vs-sec.md`), for definitional reasons that note lists. The first revenue
+note said what follows from that (section 5): scoring revenue from filings "is a change of input
+definition ... needs its own note with a criterion written first". **So the question here is
+different: not "is it yesterday's number" but "if the screener read revenue from the filings, would
+the ranking be the ranking?"** Three of the four revenue metrics are growth rates and index ratios,
+in which a consistent difference of definition cancels; only EV/sales reads the level.
+
+## 2. What was measured
+
+`research/measurements/2026-12-08-filed-revenue-rescored.py`, output in the `.json` beside it.
+
+**The rule - nothing chosen tonight.** `pit_record.statement_fields(facts, ticker, "2026-12-07")` as
+it stands on `main`: the research engine's reading of the filings, written in October and used for
+176 months. For revenue it takes, per period, the largest of six us-gaap revenue tags. Its nine
+revenue fields replace the same-named fields of the published 2026-12-07 run's raw fetch
+(`runs/d6b47dd892a7`); the two Beneish revenue fields take its fiscal-year figures, as the live fetch
+fills them. A field the filings do not give is left empty, never filled from Yahoo. Everything else
+in every record - prices, every other statement line, analyst data - is the run's own.
+
+**The comparison - one day, one thing changed.** Three rankings of the same day:
+
+- `base`: the run's own metrics;
+- `filed`: the same, with every metric that reads revenue recomputed from the swapped records;
+- `none`: the same, with the revenue fields empty - what the two refused runs scored.
+
+Eight metrics read a revenue field (found by emptying the fields and seeing what moved): the four
+the health check named, plus `roic`, `piotroski_f_score`, and the unweighted `operating_leverage` and
+`operating_margin`.
+
+**Controls, both exact.** K1: `compute_metrics` on the run's unmodified raw records reproduces the
+run's own `01_raw_metrics` on all eight - 0 rows differing. K2: the research engine's `rank_month`
+on the run's metrics reproduces the run's `05_final_scored` - 499 ranked, largest composite
+difference 0.0, 0 ranks differing. (K2 as first written failed, 502 ranked against 499, before any
+comparison had run: the live run sets aside the second share-class lines FOX, GOOG and NWS, and the
+control now does what the run did, from the run's own `share_classes.json`.)
+
+**The criterion** was committed with the script (`198799a`, 22:33 CST) before the comparison ran.
+Filed revenue is worth proposing only if all three hold for `filed` against `base`:
+
+- **C1, coverage**: each of the four weighted revenue metrics has a value for at least 95% as many
+  stocks as before.
+- **C2, the ranking moves no more than an ordinary day does** - the five day-to-day changes of
+  12-01..12-07 the 06:00 session measured: Spearman >= 0.993, new top-25 names <= 2, top-25 names
+  falling below 40: none, median rank move <= 7, 90th percentile <= 26.
+- **C3, no sector is hit harder than the alternative hits everyone**: median rank move <= 15 in each
+  of the eleven sectors (publishing without the four moved the median stock 15 places).
+
+Failing any meant REFUSED, with no threshold revisited and no second rule for choosing the revenue
+line tried as a near miss.
+
+## 3. Result: all three hold
+
+| | `filed` against `base` | Needed | `none` against `base` |
+|---|---|---|---|
+| Spearman of composites | **0.9989** | >= 0.993 | 0.9838 |
+| New names in the top 25 | **2** (EOG, ES) | <= 2 | 3 (EOG, GDDY, NUE) |
+| Top-25 names now below 40 | **0** | 0 | 0 |
+| Median rank move | **2** | <= 7 | 13 |
+| 90th percentile rank move | **6** | <= 26 | 43 |
+| Largest single move | 60 (TFC) | - | 95 (SBUX) |
+| Worst sector's median move | **4** (Consumer Staples) | <= 15 | 22 (Utilities) |
+
+| C1, coverage | Before | With filed revenue | Share |
+|---|---|---|---|
+| `revenue_growth` | 499 | 489 | 98.0% |
+| `revenue_cagr_3yr` | 498 | 483 | 97.0% |
+| `ev_sales` | 451 | 442 | 98.0% |
+| `beneish_m_score` | 420 | 412 | 98.1% |
+
+**C2 passes at its bound on one of five parts**: two new top-25 names, where two is the most an
+ordinary day brought. Every other part passes with room. Read it as "inside an ordinary day", not
+"indistinguishable from no change".
+
+The `none` column is the same-day version of the 06:00 session's measurement (which compared across
+a day of prices and found 0.980, 5 names, median 15): publishing without revenue reshuffles the
+ranking about **six times** as much as reading it from the filings, by the median move.
+
+**And as a stand-in it fails, as expected** - reported with the bar unchanged so the four routes can
+be read side by side:
+
+| Within 0.5% of Yahoo's Total Revenue | Yahoo had | Filings have | Within 0.5% | Share | Over 10% |
+|---|---|---|---|---|---|
+| Latest fiscal year | 503 | 489 | 442 | **87.9%** | 14 |
+| The year before | 503 | 490 | 439 | **87.3%** | 13 |
+| Three years before | 501 | 488 | 437 | **87.2%** | 18 |
+| Trailing twelve months | 502 | 485 | 384 | **76.5%** | 23 |
+
+Five sectors are under the 90% floor on every horizon: Financials (57-71%), Energy (62-67%),
+Utilities (47-77%), Real Estate (66-87%) and Consumer Staples (63-88%). So the levels disagree about as often as Operating Revenue's did - and the ranking
+does not care, because where a company's filed revenue is a wider or narrower line than Yahoo's it
+is the same wider or narrower line in every period, and three of the four metrics are ratios of one
+period to another.
+
+## 4. What the ranking-level result hides: per-stock figures that are wrong
+
+The criteria were about the ranking. The page prints each stock's own numbers and shows the
+equation behind every metric (`CLAUDE.md` rows 0.8 and 0.8c), so a build is held to a second
+standard the criteria did not test. Three kinds of stock fail it, all counted in the `.json`.
+
+**(a) A filed figure that is not the company's revenue at all.** The six tags do not always contain
+the top line, and "the largest of what is there" then returns a fragment:
+
+| | Filed / Yahoo, latest fiscal year | |
+|---|---|---|
+| Camden Property (CPT) | 0.008 | the only one of the six it files is a $13m contract-revenue line; its $1.57bn of rental income is tagged outside them |
+| M&T Bank (MTB) | 0.172 | contract (fee) revenue, $1.66bn; its `Revenues` tag stops at 2023 |
+| Huntington (HBAN) | 0.192 | contract (fee) revenue, $1.56bn, the only one of the six it files |
+| Fifth Third (FITB) | 0.073, three years back only | not looked at |
+| Interactive Brokers (IBKR) | 0.607 | `RevenuesNetOfInterestExpense`, $6.2bn; Yahoo's $10.2bn is before interest expense |
+
+(Checked in the cached facts for each, latest fiscal year.) Camden's EV/sales on such a figure would
+be more than 100 times its real one, printed on its page.
+
+**(b) A wider or narrower line, consistently** - 33 stocks differ from Yahoo by more than 10% on at
+least one horizon; beside the five above, most sit at 1.1-1.4 times in every period: Brown-Forman
+1.27-1.29 and Altria 1.14-1.21 (the filed line includes excise taxes, Yahoo's is net of them),
+Williams 1.20-1.62 (Yahoo's figure is the filing's `Revenues` to the dollar and "the largest" picks
+the bigger contract-revenue tag), Republic Services 1.14-1.16 and Hasbro 1.14-1.15 (the reverse:
+Yahoo's is the contract-revenue line and `Revenues` is their gross figure) - all four explained on
+2026-10-15 in `research/2026-10-14-yahoo-vs-sec.md` - and Blackstone 1.16-1.21, Raymond James
+1.17-1.27. For these the growth metrics are sound and EV/sales is 12-30% low. Which line is *right*
+for each is the question that note left partly open; nothing here settles it.
+
+**(c) Revenue for a different period from the rest of the statement.** The filings cache is
+refreshed weekly, and companies file on their own calendar:
+
+| Filed revenue quarter against the quarter Yahoo's statement was for | Stocks |
+|---|---|
+| The same quarter | 444 |
+| The filings are a quarter **ahead** (Yahoo had not yet picked up the 10-Q: WMT, TGT, CRM, ADI ...) | 32 |
+| The filings are a quarter **behind** (ES, PEP, PCG, WMB ...) | 12 |
+| Further behind (Citigroup, 273 days) | 1 |
+| No filed revenue quarter with its year-ago pair (COST, TFC, XEL, AZO ...) | 12 |
+| No filed record (RKT, SN) | 2 |
+
+For 45 stocks, then, revenue and the other statement lines would describe different quarters. The
+revenue-only metrics are unharmed (growth is growth, a quarter fresher or staler); Beneish mixes a
+revenue year with another year's receivables and costs for the handful whose fiscal year turned over
+between the two sources (Analog Devices' "latest fiscal year" reads 1.377 times Yahoo's, most likely
+the next fiscal year's figure; not checked further).
+
+None of (a)-(c) moved the ranking outside an ordinary day. All three would put a number on some
+stock's page that a reader checking it against the company's report would find wrong or mismatched.
+
+## 5. The two earlier refusals this has to answer
+
+**`research/2026-10-14-yahoo-vs-sec.md` section 3c (2026-10-15)** refused a *stock-by-stock*
+fallback to the filings for stocks whose Yahoo statement was a quarter behind: the definitions cost
+(20.5 places, median, for the stocks swapped) was as large as the freshness gain, and "mixing two
+sources inside one cross-sectional ranking also breaks what a percentile means". It named the
+coherent alternative itself: "one source for every stock (a far larger decision, which the filings
+could support)". This proposal is that alternative for one field: **every** stock's revenue from the
+filings, or none - never Yahoo for some and filings for others. The 20.5 places was the cost of
+swapping a whole statement for 30 stocks while 470 stayed put; swapping one field for all 499 costs
+a median of 2, because every stock's percentile is then taken among figures defined the same way.
+
+**`research/2026-11-30-a-hole-in-the-quarterly-series.md` section 10** refused patching a hole with
+the source's trailing statement because the replacement was a different thing from what it replaced
+on several lines, and the criterion had not said which line. Here one line is replaced, the
+criterion named the metrics it reads, and the comparison is on the ranking those metrics produce.
+
+**What it does mix, and should be said plainly:** sources *within* a stock. EV/sales would divide
+Yahoo's enterprise value by filed revenue; Beneish would set filed revenue beside Yahoo's
+receivables, cost of sales and gross profit. For the (b) stocks that makes a margin-based index a
+ratio of unlike things in both years at once, which is why the index survives and the level does not.
+
+## 6. What a build has to settle first - each with its criterion written before it is measured
+
+The rule as measured is not shippable as it stands, for the reasons in section 4. It is proposed
+with three conditions. None was designed tonight: after a result, a guard chosen by the same hand
+the same night is a second rule tried as a near miss.
+
+1. **One switch, for the whole universe.** Filed revenue is read when Yahoo serves no Total Revenue
+   for most of the universe (the health check's own "more than half", `history.universe_wide_changes`),
+   for every stock; when the row is there, Yahoo's is read for every stock, as today. The builder says
+   in advance what happens on the day it returns (a second small reshuffle, measured the same way),
+   and the methodology version moves on each switch so the bot's continuity gate can tell
+   (`CLAUDE.md` row 0.5/0.7).
+2. **A guard for section 4(a), written before it is tested**: some rule, reading only what the run
+   has, that leaves a stock's revenue metrics *empty and explained* rather than computed on a
+   fragment. It must catch CPT, MTB and HBAN at least, and C1-C3 must be re-measured with it in
+   place and still hold. If no such rule can be written without Yahoo's old figure to compare with,
+   that is a finding, and the proposal fails on it.
+3. **The page says what it is showing.** Each revenue row names the filing as its source and the
+   period the figure is for; where that period is not the rest of the statement's (section 4(c)) it
+   says so, in the manner of `srcn` (a caveat names the statement and the field, never the company).
+   The footer's "prices and filings from Yahoo Finance" and Data Provenance are made true in the same
+   commit. The reading lives in production code beside `sec_fundamentals.roe_history` - production
+   already reads these same `companyfacts` for two inputs - and **must not import `pit_record` or
+   `backtest_v2`**; a test holds it to this measurement's nine fields on the 2026-12-07 raw fetch.
+
+A `METHODOLOGY_CHANGELOG.md` entry before it ships, as for any input definition (`DECISIONS.md`
+"0.14, the three input definitions settled against the filings" is the precedent to read first).
+`factor_engine.py` is one of the research ledger's `RESULT_PATHS` files, so the build carries a full
+ledger rerun.
+
+## 7. What this means for the decision dated 2026-12-14
+
+The owner's choice was framed as (a) publish without the four revenue inputs or (b) keep waiting
+while a session researches the filings. This is that research, and it adds a third:
+
+| | Ranking against 12-07, same day | Site | Needs |
+|---|---|---|---|
+| (a) Publish without revenue | median stock moves **13**, 3 new top-25 names, twice (out and back) | current | a decision to publish on a smaller metric set; page and changelog say so |
+| (b) Keep waiting | no change | stays at 2026-12-07 | nothing |
+| (c) Revenue from the filings | median stock moves **2**, 2 new top-25 names | current | a second reader, the three conditions above, a build of perhaps two sessions |
+
+(c) is the smallest disturbance that brings the site back, and it is the only one of the three that
+is more than a stopgap: it is also the answer if Yahoo's series never returns. It is not ready -
+section 6 - and a session that builds it without meeting condition 2 would be publishing Camden's
+EV/sales on a fee line.
+
+**Evidence class** (`CLAUDE.md`, "Your mandate"): a documented failure (the source outage, two
+refused runs) and a measured result on the screener's own published run. No return, no information
+coefficient and no backtest figure is used anywhere in this note; `pit_record` is used as a reader of
+filings, not as a backtest.
+
+## 8. For the second reader
+
+Re-run the script (about four minutes; `controls` alone takes two) and check: both controls exact;
+the tables in section 3 against the `.json`; that the criterion in the script's header at `198799a`
+is the one judged here (the later commit changes only the descriptive `periods` and
+`over_10pct_on_any_horizon` blocks and the header's timestamp - the verdict, scenarios and levels
+are byte-identical between the two runs, which was checked). Then decide whether section 6's three
+conditions are the right ones. Twice tonight the script exited without output or error after its
+controls and ran clean when repeated unchanged; it did not recur with `python -X faulthandler -u`.

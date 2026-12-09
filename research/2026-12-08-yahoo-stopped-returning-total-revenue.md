@@ -173,3 +173,20 @@ are what it would cost. It is put to him in `OWNER_FOCUS.md` (2026-12-08 item) w
 still serves no Total Revenue on the 02:00 run of **Monday 2026-12-14**, a week of refusals, the choice
 is his - publish without the four (stated on the page, with a changelog entry and a methodology-version
 bump so the bot can see it), or keep waiting while a Monday researches the filings route properly.
+
+## 7. The filings route, measured on the ranking (2026-12-08, late evening)
+
+*Added by an owner-run session.* Still no Total Revenue at 22:29 CST, and the 18:00 retry was refused
+for the same four metrics. Two things since section 6:
+
+- **`info["totalRevenue"]` is not the old figure either.** Section 5 took it for the trailing Total
+  Revenue from Apple alone; for Marriott it reads $7.58bn, the Operating Revenue. That route is closed.
+- **The filings were measured as what section 5 said they are - a change of definition, judged on the
+  ranking and not on the level** - in `research/2026-12-08-revenue-from-the-filings.md` (**OPEN**). The
+  2026-12-07 run rescored with every stock's revenue from its filings and nothing else changed:
+  Spearman 0.9989 against the published ranking, 2 new top-25 names, median stock moves 2 places
+  (without revenue at all, the same day: 0.9838, 3 names, 13 places). All three criteria committed
+  before the comparison hold. As a stand-in it fails like the others (76-88% within 0.5%). It is not
+  ready to build: for a handful of stocks the filed figure is a fragment (Camden's is 0.8% of its
+  revenue) and for 45 it is a different quarter from the rest of the statement - that note's section 6
+  says what a build must settle first.
