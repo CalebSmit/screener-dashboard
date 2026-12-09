@@ -13949,3 +13949,96 @@ today's real status): no sideways overflow, no page errors, payload byte-identic
   (Beneish M-Score, EV/Sales, Revenue CAGR (3Y), Revenue Growth) came back empty for every company."
   So **Next 2 above is done**; the "first reaches readers with the next brief" line in Did is
   superseded by this.
+
+## 2026-12-09 (owner-run, midday) - "Yes, rewrite them": "Why it ranks here" is a third shorter, and one of its sentences was false for five stocks
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_093826.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 18 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+Owner-run, 11:52 to about 12:45 CST, `logs/.owner-session` held and removed at the end. The third
+session of the day. The owner answered the late-morning entry's question ("Rewrite the 'Why it ranks
+here' sentences to about half their length next?") with "Yes, rewrite them". Item 1 of
+`OWNER_FOCUS.md`'s 2026-12-09 queue.
+
+### Did
+
+**1. The sentences** (`stock_summary.py`). Measured on the published run: **median 268 words a stock
+-> 192 (-28%)**; mean 269 -> 193; longest 391 -> 312. Expedia's block, labels included: 303 -> 220
+words; at 375px with its fold open 1,226px -> 1,035px; at 1440px 795px -> 649px. One stock's whole
+sheet at 1440px: 2,154 -> 2,071 words. Not the half I said I would aim for - what is left is figures,
+and qualifiers that have tests of their own.
+- Lead: "Ranks 1st of 499, ahead of 100% of the other 498 stocks. Composite 73.2 out of 100, not a
+  percentile." It no longer says "built from its 8 category scores and their weights" (How it adds up
+  prints every one), so it states no count of scores to get wrong. Where a category has no score and
+  still carries points it says so: "The one category it could not be scored on counts at 50, the
+  sector median."
+- "Top contributors: Valuation (score 89, 19.6 points) and Quality (score 88, 19.3 points), 38.9 of
+  its 73.2 points." **The old opening, "Most of that composite comes from", was not true for the
+  median stock**: JPMorgan's two largest supply 18.2 of 42.4.
+- "Lowest category score: Risk at 17 out of 100 (1.7 points); 50 is the sector median." The Size,
+  Risk and Investment glosses stay (the misreading they guard is the club-readiness finding); Risk's
+  lost its parenthesis and still names the three measures.
+- "Inside Valuation: 99th sector percentile on ... and 91st on ..."; "Lowest-ranked weighted input:
+  ..., 5th sector percentile."; "Since Nov 6, 2026 (31 days ago): moved up 1 place, composite down
+  0.8."; "Last price $258.23; analyst target $332.03, 28.6% above, the mean of 33 analyst
+  estimates."; "Ranks 1st of 6 with the 5 closest Consumer Discretionary names by market cap." (the
+  best peer left it: the peer table lists every one); "Reports earnings on ...".
+- **Untouched:** the flags sentence, the metric count, the stale-statement and EPS caveats, and the
+  input-churn caution - all under "Read with care" or a caveat by design.
+
+**2. A false sentence, found by reading the block whole.** For a stock with a category it could not
+be scored on, the lead said the category "counted at 50, the sector median" and, a few lines down,
+"Read with care" said "the remaining categories were reweighted to fill the gap" - the rule row 0.8m
+replaced on 2026-11-19. Five stocks on the 2026-12-07 run (DPZ, BRK-B, ERIE, FDXF, HONA; Domino's
+Investment contributes 2.5 = 50 x 5%). It now reads "Investment could not be scored for this stock and
+counts at 50, the sector median."; "reweighted" is kept only for a category with no score **and** no
+points. One helper (`_filled_categories`) feeds both sentences, so they cannot part again. Three tests,
+one of them over every published stock; claim `summary.confidence` reworded and pointed at them.
+
+**3. The published payload was regenerated from the run already on the site, so this is live now.**
+With Yahoo still serving no revenue, the next data run to publish is not in sight. I ran
+`rehearse_publish.regenerate` on run `d6b47dd892a7` (the 2026-12-07 run the site shows) with this
+branch's code and compared the result with the committed payload **leaf by leaf, all three files
+folded**: 4,989 `summary[].t` strings and 1,498 `hsum[].t` strings differ and **nothing else** - no
+score, rank, price, `kpis` field or context value. `dashboard_context.js` is byte-identical.
+`signals.json` is untouched and pins nothing these bytes change (run id, timestamp, top 40). The
+generator, not a hand, wrote every byte (rule 10); `rebuild_page.py` then reported the page level with
+the payload. This is the code path publishing a payload, which settled row "bot" already allows for
+and which the bot's `signals.json` check exists to make safe; I would not have done it for a change to
+a number.
+
+### Tests
+- `tests/test_stock_summary.py`: 3 tests re-pointed at the new wording, +1
+  (`test_the_whole_account_stays_short`: the fixture's eleven sentences, 255 words before, 184 now,
+  ceiling 190). `tests/test_missing_category_neutral.py`: 2 re-pointed, +3.
+- Read, not just updated: two tests said why a clause existed and I put both clauses back - what a
+  moved category **now contributes** ("a 22-point fall in a category worth 3.8 points is a different
+  fact from the same fall in one worth 21") and "not yet confirmed by the company".
+
+### Evidence / research
+- Owner direction (2026-12-09) and a documented failure (the contradiction above, on the live site
+  since 2026-11-19). No methodology change; no return or backtest figure.
+
+### Methodology changed
+- None. Wording only; `kpis.methodology_version` unchanged.
+
+### Tried and rejected
+- Dropping "ahead of X% of the other N stocks": it is the registered replacement for the
+  composite-as-percentile defect, with a browser test and a payload-wide check.
+- Dropping the Size / Risk / Investment gloss: 107 of 501 stocks once read "weakest: Size at 2" as a
+  business weakness.
+- Waiting for a data run to carry the sentences: see Did 3.
+
+### Set aside
+- **The 09:38 session's Next 1 (section 9.3's revised guard): still not run, still not mine to run.**
+  It is the 13:00 session's if this one is off the tree in time, otherwise tomorrow's 06:00.
+- The late-morning entry's Next 3 was this. Next 4 (Friday) not due.
+
+### Next
+1. Section 9.3's revised guard (as above).
+2. `OWNER_FOCUS.md` 2026-12-09 "Fewer words", item 2: Market backdrop - the reading first, the
+   research paragraph behind a heading that opens.
+3. When a data run next publishes, read one stock with a gap (DPZ) on the live site: the lead and
+   Read with care should both say "50, the sector median".
+
+### Ship gates
+GATES_SUMMARY_PLACEHOLDER

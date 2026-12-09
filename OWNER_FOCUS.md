@@ -34,9 +34,13 @@ Two things still outrank this file, and neither is negotiable:
   1,656 -> 1,590, sheet 2,225 -> 2,154: **a start, not the job** - most of the words are in four places
   the first pass did not touch. `tests/test_fewer_words.py` holds every explanatory note to 50 words.
   **The queue, in order, one a session:**
-  1. **"Why it ranks here"** (`stock_summary.py`, 13 sentence templates, about 290 words a stock, read
-     on every stock anyone opens). Rewrite to about half. Each is a registered claim with its own tests,
-     so sentence, claim and test move together; it shows on the site with the next published run.
+  1. **"Why it ranks here" - DONE 2026-12-09 (owner-run, midday), and live.** Median stock 268 -> 192
+     words (-28%, not the half aimed for: what is left is figures and qualifiers with tests of their
+     own). Expedia's block on a phone 1,226px -> 1,035px. Two cuts were put back on reading their tests:
+     what a moved category now contributes, and "not yet confirmed by the company". **It also fixed a
+     false sentence:** for 5 stocks "Read with care" said a category the stock could not be scored on
+     had been "reweighted", while the lead said, correctly, that it counts at 50.
+     `tests/test_stock_summary.py::test_the_whole_account_stays_short` holds the length.
   2. **Market backdrop**: the reading first, one line each; the research paragraph behind a heading that
      opens. The `context.*` claims must still be checked by behaviour.
   3. **A stock's "Before you decide"**: the research paragraphs are clamped to a few lines already;

@@ -146,8 +146,8 @@ def test_advice_detector_catches_recommendation_language(phrase):
 
 @pytest.mark.parametrize("phrase", [
     "Ranks 1st of 502.",
-    "Its weakest scored category is Risk at 38 out of 100.",
-    "Inside Valuation it sits in the 97th sector percentile on EV/EBITDA (8.99).",
+    "Lowest category score: Risk at 38 out of 100 (3.8 points); 50 is the sector median.",
+    "Inside Valuation: 97th sector percentile on EV/EBITDA (8.99).",
     "The score rests on 18 of 18 metrics.",
 ])
 def test_advice_detector_does_not_fire_on_explanation(phrase):
@@ -255,12 +255,29 @@ def test_category_count_in_the_rank_sentence_is_this_stocks_own_count():
     """Measured 2026-10-07: 500 of 502 stocks have eight scored categories, one
     has six and one has five (FDXF, PSKY - both sparse financials). A
     hard-coded "eight" would have been a *new* false claim for those two.
+
+    Since 2026-12-09 (owner: fewer words) the sentence states no count of scored categories at
+    all, so there is none to get wrong; the one count left is of the categories that could not
+    be scored and count at 50, and it is this stock's own.
     """
-    assert "its 8 category scores" in _fact(_build(), "rank")
+    full = _fact(_build(), "rank")
+    assert "category" not in full and "categories" not in full
 
     thin = _detail(cat_scores={"valuation": 50.0, "quality": 60.0,
                                "risk": 40.0, "size": 55.0, "investment": 45.0})
-    assert "its 5 category scores" in _fact(_build(thin), "rank")
+    # three with no score that still carry points: counted, and the count is this stock's own
+    assert "The 3 categories it could not be scored on count at 50" in _fact(_build(thin), "rank")
+
+    one = _detail()
+    one["cat_scores"] = {**one["cat_scores"], "risk": None}
+    one["contrib"] = {**one["contrib"], "risk": 5.0}
+    assert ("The one category it could not be scored on counts at 50, the sector median."
+            in _fact(_build(one), "rank"))
+    two = _detail()
+    two["cat_scores"] = {**two["cat_scores"], "risk": None, "momentum": None}
+    two["contrib"] = {**two["contrib"], "risk": 5.0, "momentum": 6.5}
+    assert ("The 2 categories it could not be scored on count at 50, the sector median."
+            in _fact(_build(two), "rank"))
 
 
 def test_rank_sentence_survives_a_one_stock_universe():
@@ -460,7 +477,8 @@ def test_peer_sentence_places_it_in_the_market_cap_neighbourhood():
     fact = _fact(_build(), "peers")
     assert "3 closest Information Technology names" in fact
     assert "1st of 4" in fact                   # 74.65 beats 57.4, 51.1, 44.0
-    assert "BBB at 57.4" in fact
+    # the best peer left the sentence 2026-12-09 (fewer words): the peer table lists every one
+    assert fact == "Ranks 1st of 4 with the 3 closest Information Technology names by market cap."
 
 
 def test_peer_sentence_counts_stocks_that_outrank_it():
@@ -755,7 +773,7 @@ def test_change_driver_states_what_that_category_now_contributes():
     same fall in one worth 21."""
     fact = _fact(_build(history_delta=DRIVER_DELTA, history_compare=COMPARE),
                  "change_driver")
-    assert "Risk now contributes 3.8 of its 74.7 composite points" in fact
+    assert "; it now contributes 3.8 of its 74.7 points." in fact and "Risk" in fact
 
 
 def test_change_driver_omitted_when_no_category_moved():
@@ -944,3 +962,14 @@ def test_every_published_bank_names_only_inputs_its_own_table_weights():
             assert not named, (t, kind, named, txt)
         checked += 1
     assert checked, "no stock in the payload is scored on a non-generic table"
+
+
+def test_the_whole_account_stays_short():
+    """Owner, 2026-12-09: "there is just way too many words everywhere." The eleven sentences of
+    this module's own fixture came to 255 words before that day's rewrite and 184 after. A new
+    clause has to take one off: the ceiling is the fixture's count, not a round number above it.
+    A fixed fixture, so the verdict moves only with a commit."""
+    full = _build(history_delta=DRIVER_DELTA, history_compare=COMPARE)
+    words = sum(len(f["t"].split()) for f in full)
+    assert len(full) == 11, _kinds(full)
+    assert words <= 190, (words, [(f["k"], len(f["t"].split())) for f in full])
