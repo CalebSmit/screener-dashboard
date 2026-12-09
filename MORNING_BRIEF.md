@@ -1,4 +1,4 @@
-# Morning Brief - Wednesday 09 December 2026, 09:27
+# Morning Brief - Wednesday 09 December 2026, 10:33
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -41,10 +41,18 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 - Screener exited 1. Discarding partial output.
 - Data run failed - the code loop will see this in logs/ and should treat it as top priority.
-- GATE 5 note: ENGINE CHANGED since run d6b47dd892a7 was scored (run_screener.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
+- BASELINE could not be taken (python/pytest exited 1 with no FAILED lines) - gate 1 is unlabelled today.
+- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-12-09_093826.baseline.txt
+- GATE 5 note: ENGINE CHANGED since run d6b47dd892a7 was scored (run_screener.py, track_record.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `03870a9 NIGHTLY_LOG 2026-12-09: ship gates`
+- `f098691 NIGHTLY_LOG 2026-12-09: filed revenue second-read, guard refused by its criterion, synthesis; baseline fix`
+- `73df197 Fix: a missing parquet column is checked for, not assumed to raise (pyarrow 23 drops it; test_per_band_gates red on the 12-09 baseline)`
+- `5e84656 Filed revenue, second reader: route and conditions 1 and 3 accepted; condition 2's first guard failed its pre-written criterion (10 false alarms, a period mismatch); one revision specified in advance; synthesis across the categories`
+- `6224e8f Filed revenue, condition 2: the second reader's fragment guard and its criterion, committed before it is run`
+- `8d4d7fb brief: data run 2026-12-09`
 - `d7209fa brief: data run 2026-12-09`
 - `2e3421d NIGHTLY_LOG 2026-12-08 (late evening): the follow-up's gate 1`
 - `4dd33be CLAUDE.md priority 1: the revenue routes as they stand tonight; NIGHTLY_LOG: after the merge`
@@ -54,60 +62,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `c22103b NIGHTLY_LOG 2026-12-08 (evening): ship gates`
 - `0f2e667 Phone ranking opens on 25 rows, then fifty at a time (owner, 2026-12-08: "Yes, 25 rows")`
 - `b27ea2f brief: data run 2026-12-08`
-- `0fa54e3 brief: code session 2026-12-08-midday`
-- `a7ce6d4 NIGHTLY_LOG 2026-12-08 (13:00): the registrant rule built, five criteria met, research page corrected`
-- `0a979e1 Docs: the registrant rule is built (CLAUDE.md priority 3, plan/backtest-v2.md, OWNER_FOCUS progress)`
-- `46f1064 Registrant rule built: presample and extended months rebuilt, all 34 ledger rows rerun, five criteria met`
-- `6fd55ca wip: research engine rerun on the rebuilt presample months (32 of 34 rows)`
-- `fcf5c6a wip: research page states the survivorship test's first result beside a rerun on rebuilt months`
 
 ## The session's own account
 
-> 2026-12-08 (owner-run, late evening) - "keep making improvements tonight before the next session": the data loop is the stalled thing, so the filings route for revenue was measured on the ranking. All three pre-written criteria hold; proposed, not built
+> 2026-12-09 - SYNTHESIS (given way to the stalled data loop, then taken through it). The filed-revenue proposal second-read: route and conditions 1 and 3 accepted, condition 2's first guard failed its own pre-written criterion; one revision specified in advance; what filed revenue would do to each category. A red baseline fixed (pyarrow drops a missing column)
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-08_130000-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-08_180001.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 14 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-08_130000-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 15 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
 > 
-> Owner-run, 22:29 to about 23:20 CST, `logs/.owner-session` held and removed at the end. The fourth
-> session of the day; it reverses nothing the others decided. **Yahoo still served no "Total Revenue"
-> at 22:29** (AAPL, MAR, JPM, MRNA), so the 02:00 run of 2026-12-09 will be refused again unless that
-> changes overnight. A stalled data loop outranks everything else (`CLAUDE.md`, "The two loops"), and
-> the one route nobody had measured was the one the owner's option (b) depends on.
+> **Tests:** before **4,752 passed, 1 failed, 1 skipped** (my baseline, 6:40; the runner's own baseline
+> was cut off at 90% with no verdict - see below); after: see Ship gates.
+> **Owner queue / rotation:** no stash. The data loop is stalled (third refused run on the same four
+> revenue metrics), which outranks the focus; the one OPEN proposal is that loop's fix, so deciding it
+> was the first job, and it is also the only methodology change on the table, so it was the synthesis
+> subject too. The `OWNER_FOCUS.md` revenue item stays open (the owner's 12-14 decision); a paragraph
+> was added to it.
+> 
+> **The data loop, read.** 02:00: refused by the health check, `beneish_m_score`, `ev_sales`,
+> `revenue_cagr_3yr`, `revenue_growth` 0/497 (as 12-08 02:00 and 18:00). 09:21: a logon catch-up run,
+> **exit 1 at fetch batch 5 of 17 with no traceback** - it would have been refused anyway. Yahoo still
+> served no "Total Revenue" at ~09:50 (AAPL, MAR, JPM, MRNA, annual and quarterly; Operating Revenue
+> present). **The `1m` evidence date is 35 days old and will pass 40 on 2026-12-14 if no run publishes
+> before then** - the cause is this outage, already known; the session that sees it past 40 should say
+> so rather than investigate afresh.
 > 
 > ### Did
 > 
-> **`research/2026-12-08-revenue-from-the-filings.md` - Proposal status OPEN.** The first three routes
-> were stand-ins and were asked "is this yesterday's number?" (98% within 0.5%). The filings cannot
-> pass that and were never going to (88.5% on 2026-10-14), and the first revenue note said what
-> follows: a change of input definition, "with a criterion written first". So the question measured
-> was the ranking: the published 2026-12-07 run, rescored with every stock's nine revenue fields taken
-> from `pit_record.statement_fields` (the research engine's reading of the filings, untouched tonight)
-> and **nothing else changed** - same day, same prices, same code.
-> 
-> - **Controls, both exact, before the comparison:** recomputing the run's own raw records reproduces
->   its eight revenue-reading metrics (0 rows differ), and `rank_month` reproduces its final scores (499
->   ranked, 0 composites or ranks differ). The second control failed as first written (502 ranked: the
->   run sets aside FOX, GOOG and NWS) and was corrected before any comparison ran.
-> - **The criterion was committed with the script first** (`198799a`, 22:33): coverage of each of the
->   four metrics at 95% of before; the ranking inside the five ordinary day-to-day moves the 06:00
->   session measured (Spearman >= 0.993, <= 2 new top-25 names, none below 40, median move <= 7, 90th
->   percentile <= 26); no sector's median move over 15.
-> - **Result - all three hold:** Spearman **0.9989**, **2** new top-25 names (EOG, ES - at the bound),
->   0 below 40, median move **2**, 90th percentile **6**, worst sector 4; coverage 97.0-98.1%. The same
->   day with no revenue at all: 0.9838, 3 names, median 13, 90th percentile 43, worst sector 22.
-> - **As a stand-in it fails like the others**, reported with the bar unchanged: within 0.5% of
->   Yahoo's Total Revenue for 87.9%, 87.3%, 87.2% and 76.5% of stocks on the four horizons.
-> - **What the ranking result hides, counted in the note's section 4:** a filed figure that is a
->   fragment (Camden 0.008 of its revenue, M&T 0.17, Huntington 0.19 - checked in the cached facts: the
->   only one of the six tags they file is a contract-revenue line); 33 stocks over 10% from Yahoo on some
->   horizon, most a consistently wider line (excise taxes, a gross tag); and revenue for a different
->   quarter from the rest of the statement for 45 stocks (32 where the filings are a quarter ahead of
->   Yahoo, 13 behind), with 12 more having no filed revenue quarter at all.
-> - **So it is proposed with three conditions and not built** (section 6): one switch for the whole
->   universe, never stock by stock; a guard for the fragments, its criterion written before it is
->   measured, with C1-C3 re-measured under it; the page naming the filing and the period, and the
->   reading living in production code that does not import the research engine.
-> 
-> Also recorded in the first revenue note (new section 7): `info["totalRevenue"]` is **not** the old
+> - **Second read of `research/2026-12-08-revenue-from-the-filings.md` (new section 9).** Re-ran the
+>   measurement unchanged: both controls exact and the rewritten `.json` **byte-identical** to the
+>   committed one; confirmed from the diff that the criterion judged is the one at `198799a`.
+>   - **Condition 1 (one switch for every stock) and condition 3 (the page names its source; no
+>     `pit_record` import) ACCEPTED**, with one addition: the switch's state goes in `kpis` too, and the
+>     switch back is measured before it flips.
+>   - **Condition 2 NOT MET.** I wrote a fragment guard and its criterion and committed both before
+>     running it (`6224e8f`): revenue cannot be smaller than the company's own gross profit, operating,
+>     pretax or net income (Yahoo still serves all of those lines in the outage, counts checked on the
+>     refused 12-09 run before writing). Criterion: G1 catches CPT, MTB, HBAN; G2 at most 5 false alarms;
+>     G3 the note's C1-C3 unchanged. **Result: G1 passed, G2 failed (10 false alarms), C1 failed
+>     (`revenue_cagr_3yr` 94.2% < 95%).** All ten false alarms - APP, INCY, LLY, NVDA, PLTR, RDDT, REGN,
+>     SNDK, TPL, VICI - fire only on fiscal-year revenue against a *trailing-twelve-month* profit line
+>     (NVIDIA's trailing gross profit $229.7bn > its last fiscal year's revenue $215.9bn); no
+>     fiscal-year line fired. A period mismatch in the guard, not evidence against refereeing by
+>     profit lines.
+>   - **No second guard was run** (the criterion said so). Instead section 9.3 **specifies the one
+>     permitted revision in full** - fiscal-year revenue against fiscal-year lines only, no trailing
+>     comparison - to be run by another session against G1-G3 unchanged; if it fails, the proposal is
+>     REFUSED with no third guard. Status line rewritten; it stays OPEN, so the brief keeps listing it.
+> - **Synthesis (section 9.4)**: the subject since the last synthesis (2026-11-25) - the changelog's only
+>   entry since is 11-26's options panel, context only, so the revenue switch is it. Revenue carries
+>   **9.16** composite points directly (Growth 5.2 of its 13, Valuation's EV/sales 2.2, Beneish 1.76)
 > ...
 
 ---
