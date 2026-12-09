@@ -81,6 +81,15 @@ Two things still outrank this file, and neither is negotiable:
   year's revenue with the *trailing* year's profit. One corrected version is written down in advance
   for the next session to run against the same bar; if it fails, (c) is refused. Yahoo still had no
   Total Revenue at 09:50 on the 9th. Nothing about (a) or (b) has changed.
+  **13:00 session, 2026-12-09: (c) ACCEPTED.** The corrected guard passed the same bar: it catches
+  Camden, M&T and Huntington and wrongly catches nobody, and the ranking still moves only an ordinary
+  day's amount (median stock 2 places, 2 new top-25 names). The build is in three steps (note section
+  9.5). The first, the filings reader, is done, and the switch is written and was rehearsed on that
+  morning's refused run: it fires, covers 96-97% of stocks, and passes the trading bot's continuity
+  check against the page you see (median stock 9 places; 15 if published without revenue). What is
+  left is wiring it into the run and making the page name its source. **If steps 2 and 3 ship before the
+  02:00 run of the 14th, you have nothing to decide**; if not, (a) and (b) are still the choice that
+  morning, and the log will say how far (c) got.
 
 - **2026-12-01 - Fix the measuring instrument first: the back-test's share counts.** Owner, in chat,
   after asking what would make the tool better at picking stocks and being given four things in

@@ -1,6 +1,6 @@
 # Revenue from the companies' filings while Yahoo serves none: measured on the ranking (2026-12-08)
 
-**Proposal status: OPEN** - read every stock's revenue from its SEC filings while Yahoo serves no "Total Revenue" for the universe. **Second reader, 2026-12-09 (section 9): the route and conditions 1 and 3 ACCEPTED; condition 2 NOT MET - the first guard written for it failed its own pre-written criterion (10 false alarms against a limit of 5, all one construction error in the guard).** What remains is one fully specified revision of that guard (section 9.3), to be run by another session against the same criterion, unchanged. Not built.
+**Proposal status: ACCEPTED 2026-12-09 (13:00 session, section 9.5)** - read every stock's revenue from its SEC filings while Yahoo serves no "Total Revenue" for the universe. Conditions 1 and 3 accepted by the second reader (section 9); condition 2 met by section 9.3's one revised guard, run unchanged by a third session: G1, G2 and G3 all pass (CPT, MTB, HBAN caught; 0 false alarms; C1-C3 hold). **Build in progress** - section 9.5 lists its steps and which are done.
 
 *Owner-run session, 2026-12-08 (late evening). The fourth route for the revenue outage, and the first
 that is not a stand-in from Yahoo. It is the research option (b) of the owner's 2026-12-14 decision
@@ -329,6 +329,85 @@ horizons `guard_fails` reads change). If it fails, the proposal fails condition 
 no third guard. If it passes, condition 2 is met and the build may start - the note's author, this
 reader and the guard's runner then being three different sessions. Whether the revision catches the
 fragments is not known here; that is the measurement's job.
+
+### 9.5 The revised guard, run (13:00 scheduled session, 2026-12-09): condition 2 MET
+
+*A third session: neither the note's author nor the second reader.* Section 9.3's revision was
+copied to `research/measurements/2026-12-09-filed-revenue-fragment-guard-fiscal-year.py` with only
+`NOW_LINES`, `PRIOR_LINES` and the trailing comparison changed, and **committed before it ran**
+(`6fc3ab7`). Result (`...-fiscal-year.json`, committed as written):
+
+| | Result | Needed |
+|---|---|---|
+| G1: CPT, MTB, HBAN failed | **all three** | all three |
+| G2: false alarms | **0** | <= 5 |
+| G3/C1: coverage, worst metric | `revenue_cagr_3yr` **96.2%** (growth 97.2%, EV/sales 97.8%, Beneish 97.9%) | >= 95% |
+| G3/C2: Spearman; new top-25; top-25 below 40; median / p90 move | 0.9988; 2 (EOG, ES); 0; 2 / 7 | 0.993; 2; 0; 7 / 26 |
+| G3/C3: worst sector's median move | 4 (Consumer Staples) | <= 15 |
+
+**PASSED on all three.** The guard fails four stocks: the three fragments, and Interactive Brokers,
+whose filed line is net of interest expense (0.61 of Yahoo's; section 4a called it definitional) - so
+IBKR's revenue metrics would be empty and explained rather than computed on a net line, which is the
+guard doing what it says. NVIDIA and the nine other fast growers are no longer caught: no fiscal-year
+profit line exceeded fiscal-year revenue for any of them, as section 9.2 found. **It still cannot see
+Fifth Third's three-years-ago fragment** (0.073 of Yahoo's; no fiscal-year line three years back to
+referee it): FITB's `revenue_cagr_3yr` would be computed on a fragment and read as very fast growth.
+That is a known residual, and no further guard is added for it here: one designed after seeing this
+result would be the near-miss variation the rules forbid. **The build states it instead** - the Growth
+panel names the source and period of each revenue figure - and the session that reads the switch's
+first published run checks FITB's `revenue_cagr_3yr` row by hand and writes what it found here. 29 of the
+33 stocks over 10% on some horizon pass the guard, as section 4(b)'s consistently wider or narrower
+lines were meant to.
+
+**The decision: ACCEPTED, build in steps.** With conditions 1-3 met, section 9.3 lets the build
+start. It does not fit one session (a production reader, the switch, the guard, the page, the
+changelog and a full research-ledger rerun, since `factor_engine.py` is a `RESULT_PATHS` file), so:
+
+1. **The production reader** - revenue's nine fields from `data/sec/pit/facts.parquet` in a module
+   beside `sec_fundamentals`, importing neither `pit_record` nor `backtest_v2`, pinned by a test to
+   `pit_record.statement_fields` on the 2026-12-07 run; plus the fiscal-year guard as a function. Not
+   wired into scoring, so it moves nothing on the page.
+2. **The switch** (condition 1): in the fetch, when more than half the universe has no Yahoo Total
+   Revenue, every stock's nine fields (and Beneish's two) come from the reader, a guard failure leaves
+   them empty; the state goes in `kpis` and the methodology version. Changelog entry first; ledger
+   rerun in the same branch.
+3. **The page** (condition 3): each revenue row and the Growth panel name the filing and its period;
+   footer and Data Provenance true in the same commit; claims registered.
+
+Steps 2 and 3 ship together (row 0.8c: a scoring change ships with its frontend).
+
+**Progress (13:00 session, 2026-12-09).**
+
+- **Step 1 DONE** - `filed_revenue.py`, unwired. Against `pit_record.statement_fields` on all 503
+  stocks of the 2026-12-07 run: **5,533 field comparisons, 0 differ**, on the production cache and on
+  the backtest's predecessor-joined one alike; about 8x faster (22 s against 169 s for the universe).
+  `tests/test_filed_revenue.py` (11) pins the reader on a sample, the guard's constants to the
+  measurement's, its four failures on that run, and the import ban.
+- **Step 2's switch written, not wired** - `filed_revenue.switch_state` (more than half the universe
+  without Yahoo revenue -> every stock from the filings) and `apply_filed` (a guarded or unfiled stock
+  has every revenue field emptied, never Yahoo's left in place). **Rehearsed on the run it exists for**,
+  the refused 02:00 run of 2026-12-09 with no Yahoo revenue at all, against a criterion committed
+  before it ran (`research/measurements/2026-12-09-filed-revenue-switch-on-the-outage-run.py`, `4ecf554`):
+
+  | | Result | Needed |
+  |---|---|---|
+  | S1: switch on the outage run / off on 12-07 | on (503 of 503 missing) / off (0) | on / off |
+  | S2: coverage against 12-07 | growth 96.8%, 3-yr 96.0%, EV/sales 97.3%, Beneish 97.4% | >= 95% |
+  | S3: the bot's continuity gate against the page the site shows | Spearman 0.990; 4 new top-25 (CAH, CF, EOG, ES); 0 below #40 | 0.90; 8; 3 |
+  | S4: guarded stocks | CPT, HBAN, IBKR, MTB | no others |
+
+  **All four pass.** Against the published page the median stock moves 9 places (p90 30) - this spans a
+  new price session as well as the switch; published *without* revenue the same run moves it 15
+  (p90 49). RKT and SN have no filings in the cache and are left empty, as designed.
+- **Still to do, steps 2 and 3 together, in one branch:** call `switch_state` / `revenue_for` /
+  `apply_filed` in `run_screener.py` between saving `00_raw_fetch` (keep that as fetched: the bot's
+  `raw_sha256` names Yahoo's file) and `compute_metrics` (~line 2088); record the state and the guarded
+  and unfiled tickers in the run's `meta.json` and `kpis`; move `kpis.methodology_version` when the switch
+  is on (it is `RunContext.config_hash`, so fold the state into it - changing `config.yaml` would also
+  stale the research ledger); the page's revenue rows and Growth panel name the filing and period, the
+  footer and Data Provenance say so, claims registered; changelog entry with
+  `scripts/exposure_shift.py`; then a throwaway full run read through `check_run_health` before pushing,
+  because gate 5 cannot see an engine change.
 
 ### 9.4 Synthesis: what filed revenue does to the rest of the screener
 

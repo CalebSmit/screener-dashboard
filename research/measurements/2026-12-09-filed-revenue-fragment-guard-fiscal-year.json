@@ -1,0 +1,425 @@
+{
+ "run": "d6b47dd892a7",
+ "as_of": "2026-12-07",
+ "verdict": {
+  "G1_caught": {
+   "CPT": true,
+   "MTB": true,
+   "HBAN": true
+  },
+  "G1_pass": true,
+  "G2_false_alarms": [],
+  "G2_pass": true,
+  "C1_coverage": {
+   "revenue_growth": 0.9719,
+   "revenue_cagr_3yr": 0.9618,
+   "ev_sales": 0.9778,
+   "beneish_m_score": 0.9786
+  },
+  "C1_pass": true,
+  "C2_pass": true,
+  "C3_worst_sector": [
+   "Consumer Staples",
+   4.0
+  ],
+  "C3_pass": true,
+  "G3_pass": true,
+  "all_pass": true
+ },
+ "moves_guarded_vs_base": {
+  "ranked_base": 499,
+  "ranked": 498,
+  "common": 498,
+  "spearman": 0.9988,
+  "new_top25": [
+   "EOG",
+   "ES"
+  ],
+  "top25_below_40": [],
+  "median_move": 2.0,
+  "p90_move": 7.0,
+  "max_move": 60.0,
+  "sector_median_move": {
+   "Consumer Staples": 4.0,
+   "Utilities": 2.5,
+   "Energy": 2.0,
+   "Real Estate": 2.0,
+   "Financials": 2.0,
+   "Materials": 2.0,
+   "Industrials": 1.5,
+   "Consumer Discretionary": 1.0,
+   "Communication Services": 1.0,
+   "Health Care": 1.0,
+   "Information Technology": 1.0
+  },
+  "largest_moves": [
+   {
+    "ticker": "TFC",
+    "sector": "Financials",
+    "from": 296,
+    "to": 236
+   },
+   {
+    "ticker": "MDT",
+    "sector": "Health Care",
+    "from": 188,
+    "to": 248
+   },
+   {
+    "ticker": "CPT",
+    "sector": "Real Estate",
+    "from": 287,
+    "to": 333
+   },
+   {
+    "ticker": "DTE",
+    "sector": "Utilities",
+    "from": 341,
+    "to": 303
+   },
+   {
+    "ticker": "COR",
+    "sector": "Health Care",
+    "from": 235,
+    "to": 273
+   },
+   {
+    "ticker": "LHX",
+    "sector": "Industrials",
+    "from": 275,
+    "to": 311
+   },
+   {
+    "ticker": "HBAN",
+    "sector": "Financials",
+    "from": 333,
+    "to": 369
+   },
+   {
+    "ticker": "PM",
+    "sector": "Consumer Staples",
+    "from": 104,
+    "to": 139
+   },
+   {
+    "ticker": "BF-B",
+    "sector": "Consumer Staples",
+    "from": 194,
+    "to": 164
+   },
+   {
+    "ticker": "AEE",
+    "sector": "Utilities",
+    "from": 280,
+    "to": 305
+   },
+   {
+    "ticker": "BRK-B",
+    "sector": "Financials",
+    "from": 203,
+    "to": 178
+   },
+   {
+    "ticker": "FDXF",
+    "sector": "Industrials",
+    "from": 398,
+    "to": 373
+   },
+   {
+    "ticker": "CB",
+    "sector": "Financials",
+    "from": 65,
+    "to": 80
+   },
+   {
+    "ticker": "BDX",
+    "sector": "Health Care",
+    "from": 342,
+    "to": 356
+   },
+   {
+    "ticker": "CMS",
+    "sector": "Utilities",
+    "from": 438,
+    "to": 451
+   }
+  ]
+ },
+ "coverage": {
+  "ev_sales": {
+   "base": 451,
+   "now": 441
+  },
+  "roic": {
+   "base": 450,
+   "now": 450
+  },
+  "operating_leverage": {
+   "base": 408,
+   "now": 396
+  },
+  "piotroski_f_score": {
+   "base": 496,
+   "now": 496
+  },
+  "beneish_m_score": {
+   "base": 420,
+   "now": 411
+  },
+  "revenue_growth": {
+   "base": 499,
+   "now": 485
+  },
+  "revenue_cagr_3yr": {
+   "base": 498,
+   "now": 479
+  },
+  "operating_margin": {
+   "base": 449,
+   "now": 439
+  }
+ },
+ "failed_the_guard": {
+  "CPT": {
+   "why": [
+    "latest fiscal year: filed 12,967,000 < profit line 966,308,000",
+    "the year before: filed 7,137,000 < profit line 944,506,000"
+   ],
+   "ratios": {
+    "latest fiscal year": 0.008,
+    "the year before": 0.005,
+    "three years before": 0.004,
+    "trailing twelve months": 0.009
+   }
+  },
+  "HBAN": {
+   "why": [
+    "latest fiscal year: filed 1,562,000,000 < profit line 2,211,000,000",
+    "the year before: filed 1,468,000,000 < profit line 1,940,000,000"
+   ],
+   "ratios": {
+    "latest fiscal year": 0.192,
+    "the year before": 0.199,
+    "three years before": 0.182,
+    "trailing twelve months": 0.18
+   }
+  },
+  "IBKR": {
+   "why": [
+    "latest fiscal year: filed 6,205,000,000 < profit line 9,176,000,000",
+    "the year before: filed 5,185,000,000 < profit line 8,295,000,000"
+   ],
+   "ratios": {
+    "latest fiscal year": 0.607,
+    "the year before": 0.557,
+    "three years before": 0.732,
+    "trailing twelve months": 0.619
+   }
+  },
+  "MTB": {
+   "why": [
+    "latest fiscal year: filed 1,657,000,000 < profit line 2,851,000,000",
+    "the year before: filed 1,541,000,000 < profit line 2,588,000,000"
+   ],
+   "ratios": {
+    "latest fiscal year": 0.172,
+    "the year before": 0.167,
+    "three years before": 1.021,
+    "trailing twelve months": 0.175
+   }
+  }
+ },
+ "over_10pct_caught": [
+  "CPT",
+  "HBAN",
+  "IBKR",
+  "MTB"
+ ],
+ "over_10pct_let_through": {
+  "ADI": {
+   "latest fiscal year": 1.377,
+   "the year before": 1.169,
+   "three years before": 1.024,
+   "trailing twelve months": 1.093
+  },
+  "AMZN": {
+   "trailing twelve months": 1.112
+  },
+  "APH": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.0,
+   "trailing twelve months": 1.431
+  },
+  "APTV": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.0,
+   "trailing twelve months": 1.232
+  },
+  "BDX": {
+   "latest fiscal year": 0.891,
+   "the year before": 0.919,
+   "three years before": 1.027,
+   "trailing twelve months": 0.934
+  },
+  "BF-B": {
+   "latest fiscal year": 1.294,
+   "the year before": 1.272,
+   "three years before": 1.271,
+   "trailing twelve months": 1.287
+  },
+  "BRK-B": {
+   "latest fiscal year": 0.905,
+   "the year before": 0.876,
+   "three years before": 1.29,
+   "trailing twelve months": 0.901
+  },
+  "BX": {
+   "latest fiscal year": 1.164,
+   "the year before": 1.21,
+   "three years before": 1.194,
+   "trailing twelve months": 1.167
+  },
+  "CHRW": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.0,
+   "trailing twelve months": 1.122
+  },
+  "DLR": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.0,
+   "trailing twelve months": 1.161
+  },
+  "EOG": {
+   "latest fiscal year": 1.002,
+   "the year before": 1.014,
+   "three years before": 0.871,
+   "trailing twelve months": 1.022
+  },
+  "FITB": {
+   "three years before": 0.073
+  },
+  "FLEX": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.0,
+   "trailing twelve months": 1.109
+  },
+  "HAS": {
+   "latest fiscal year": 1.141,
+   "the year before": 1.148,
+   "three years before": 1.138,
+   "trailing twelve months": 1.0
+  },
+  "HON": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.0,
+   "trailing twelve months": 1.229
+  },
+  "IFF": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.0,
+   "trailing twelve months": 1.176
+  },
+  "J": {
+   "latest fiscal year": 1.311,
+   "the year before": 1.046,
+   "three years before": 1.109,
+   "trailing twelve months": 1.11
+  },
+  "MO": {
+   "latest fiscal year": 1.156,
+   "the year before": 1.175,
+   "three years before": 1.213,
+   "trailing twelve months": 1.14
+  },
+  "MRVL": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.0,
+   "trailing twelve months": 1.114
+  },
+  "OXY": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.031,
+   "three years before": 1.0,
+   "trailing twelve months": 1.155
+  },
+  "PEG": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.146,
+   "trailing twelve months": 1.059
+  },
+  "PM": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 2.54,
+   "trailing twelve months": 1.0
+  },
+  "RJF": {
+   "latest fiscal year": 1.267,
+   "the year before": 1.259,
+   "three years before": 1.197,
+   "trailing twelve months": 1.169
+  },
+  "RSG": {
+   "latest fiscal year": 1.147,
+   "the year before": 1.149,
+   "three years before": 1.158,
+   "trailing twelve months": 1.143
+  },
+  "SNPS": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.101,
+   "trailing twelve months": 1.0
+  },
+  "TER": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.0,
+   "trailing twelve months": 1.12
+  },
+  "VST": {
+   "latest fiscal year": 1.0,
+   "the year before": 1.0,
+   "three years before": 1.139,
+   "trailing twelve months": 1.0
+  },
+  "WELL": {
+   "latest fiscal year": 1.016,
+   "the year before": 1.018,
+   "three years before": 1.015,
+   "trailing twelve months": 1.293
+  },
+  "WMB": {
+   "latest fiscal year": 1.247,
+   "the year before": 1.203,
+   "three years before": 1.621,
+   "trailing twelve months": 1.234
+  }
+ },
+ "named": {
+  "FITB": {
+   "failed": false,
+   "ratios": {
+    "three years before": 0.073
+   }
+  },
+  "IBKR": {
+   "failed": true,
+   "ratios": {
+    "latest fiscal year": 0.607,
+    "the year before": 0.557,
+    "three years before": 0.732,
+    "trailing twelve months": 0.619
+   }
+  }
+ }
+}

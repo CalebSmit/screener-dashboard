@@ -950,10 +950,12 @@ is 0.27 of its Total Revenue, Moderna's 1.72. Do not build it, and do not loosen
 without the four metrics. `research/2026-12-08-yahoo-stopped-returning-total-revenue.md` has the three
 Yahoo routes, all refused (the `.info` trailing figure is not the old number either - section 7).
 **The filings are the one route that held up, and as a change of definition, not a stand-in**
-(`research/2026-12-08-revenue-from-the-filings.md`, OPEN): the 12-07 run rescored on filed revenue moves
-the median stock 2 places (13 with no revenue). **Do not build it before that note's section 6 is met** -
-for a few stocks the filed figure is a fragment (Camden's is 0.8% of its revenue), and the guard for
-that needs its criterion written before it is measured.
+(`research/2026-12-08-revenue-from-the-filings.md`, **ACCEPTED 2026-12-09**): the 12-07 run rescored on
+filed revenue moves the median stock 2 places (13 with no revenue). All three of section 6's conditions
+are met (section 9.5: the fiscal-year fragment guard catches Camden, M&T and Huntington with no false
+alarms). **Build it in the three steps of section 9.5, in order; the guard is the one in
+`research/measurements/2026-12-09-filed-revenue-fragment-guard-fiscal-year.py` and is not re-tuned**;
+production reads the filings without importing `pit_record` or `backtest_v2`.
 
 **6. Investor profile selector - M1-M3 SHIPPED 2026-10-09 (owner-run).** A Weighting selector on
 the rankings table; profiles from `presets.py`, composites computed at build time by the engine with
