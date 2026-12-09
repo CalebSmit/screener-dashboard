@@ -195,57 +195,83 @@ def band_state(k: str, x: float) -> str:
     return b["states"][i]
 
 
+# The state each reading's research is about. At that state the page shows the research open
+# beside the figure; at any other it sits behind "What the research says" (2026-12-09).
+OPEN_WHEN = {"curve": "inverted", "credit": "wide", "vol": "elevated", "jobs": "triggered"}
+
+
+def _reading(k: str, state: str, title: str, now: str, why: str = "") -> dict:
+    """One reading: ``now`` is today's figure, ``why`` the rule or source behind the word.
+
+    ``text`` is the two joined, word for word what the page printed as one paragraph until
+    2026-12-09 (owner: "way too many words everywhere"). The research was not shortened - every
+    clause in it corrects something once printed wrong and has a test - it was moved behind a
+    heading. The page prints ``now`` and folds ``why``; ``text`` is what the claims are read from.
+    """
+    d = {"k": k, "state": state, "title": title, "now": now, "why": why,
+         "text": f"{now} {why}".strip()}
+    if why and OPEN_WHEN.get(k) == state:
+        d["open"] = True
+    return d
+
+
 def readings(summ: dict, sahm: float | None, sahm_basis: str | None = "revised") -> list[dict]:
     """One descriptive sentence per theme, with the rule or source behind the word it uses."""
     out = []
     c = summ.get("T10Y3M")
     if c:
         state = band_state("curve", c["last"])
-        out.append({"k": "curve", "state": state, "title": "Yield curve",
-                    "text": f"The 10-year yield is {abs(c['last']):.2f}pp {'below' if c['last'] < 0 else 'above'} the 3-month. "
-                            "An inverted curve (10-year below 3-month) has preceded all eight US recessions since 1968, "
-                            "by 6 to 17 months, and the New York Fed reports no false signals on monthly averages over that "
-                            "period (Estrella & Trubin 2006; the one clear false alarm, 1966-67, is just before it). "
-                            "The 2022-24 inversion - the longest on record - is the open case: no recession has been dated "
-                            "since it ended. It describes the cycle rather than timing it."})
+        out.append(_reading(
+            "curve", state, "Yield curve",
+            f"The 10-year yield is {abs(c['last']):.2f}pp {'below' if c['last'] < 0 else 'above'} the 3-month.",
+            "An inverted curve (10-year below 3-month) has preceded all eight US recessions since 1968, "
+            "by 6 to 17 months, and the New York Fed reports no false signals on monthly averages over that "
+            "period (Estrella & Trubin 2006; the one clear false alarm, 1966-67, is just before it). "
+            "The 2022-24 inversion - the longest on record - is the open case: no recession has been dated "
+            "since it ended. It describes the cycle rather than timing it."))
     b = summ.get("BAA10Y")
     if b and "pct_10y" in b:
         p = b["pct_10y"]
         state = band_state("credit", p)
-        out.append({"k": "credit", "state": state, "title": "Credit spreads",
-                    "text": f"Lower-grade corporate bonds yield {b['last']:.2f}pp over Treasuries, higher than {p:.0f}% of the last ten years. "
-                            "A wider spread is partly compensation for expected defaults and partly the premium lenders charge "
-                            "above that; Gilchrist & Zakrajsek (2012) find it is the second part that has predicted economic "
-                            "activity. Wide spreads have coincided with stress for indebted companies."})
+        out.append(_reading(
+            "credit", state, "Credit spreads",
+            f"Lower-grade corporate bonds yield {b['last']:.2f}pp over Treasuries, higher than {p:.0f}% of the last ten years.",
+            "A wider spread is partly compensation for expected defaults and partly the premium lenders charge "
+            "above that; Gilchrist & Zakrajsek (2012) find it is the second part that has predicted economic "
+            "activity. Wide spreads have coincided with stress for indebted companies."))
     v = summ.get("VIXCLS")
     if v:
         state = band_state("vol", v["last"])
-        out.append({"k": "vol", "state": state, "title": "Volatility",
-                    "text": f"The VIX is {v['last']:.1f}, against a ten-year median of {v.get('median_10y', float('nan')):.1f}. "
-                            "It is the S&P 500 options market's price for the next 30 days' swings. "
-                            "Momentum strategies have historically suffered their sharpest losses in rebounds after high-volatility "
-                            "declines (Daniel & Moskowitz 2016). This screener cuts momentum's weight in their panic state, when the "
-                            "index is down over two years and volatile, and never raises it."})
+        out.append(_reading(
+            "vol", state, "Volatility",
+            f"The VIX is {v['last']:.1f}, against a ten-year median of {v.get('median_10y', float('nan')):.1f}. "
+            "It is the S&P 500 options market's price for the next 30 days' swings.",
+            "Momentum strategies have historically suffered their sharpest losses in rebounds after high-volatility "
+            "declines (Daniel & Moskowitz 2016). This screener cuts momentum's weight in their panic state, when the "
+            "index is down over two years and volatile, and never raises it."))
     i = summ.get("CPIAUCSL")
     if i:
         state = band_state("inflation", i["last"])
-        out.append({"k": "inflation", "state": state, "title": "Inflation",
-                    "text": f"Consumer prices are {i['last']:.1f}% higher than a year earlier, against the Federal Reserve's 2% goal "
-                            f"(measured there on a different index, PCE). Latest reading: {_month_name(i['date'])}."})
+        out.append(_reading(
+            "inflation", state, "Inflation",
+            f"Consumer prices are {i['last']:.1f}% higher than a year earlier, against the Federal Reserve's 2% goal "
+            f"(measured there on a different index, PCE). Latest reading: {_month_name(i['date'])}."))
     if sahm is not None:
         state = band_state("jobs", sahm)
         u = summ.get("UNRATE") or {}
         # The real-time Sahm series can arrive while the UNRATE fetch failed (review, 2026-10-09).
         lead = f"Unemployment is {u['last']:.1f}%. " if u.get("last") is not None else ""
-        out.append({"k": "jobs", "state": state, "title": "Labor market",
-                    "text": lead + f"The Sahm indicator (the 3-month average against "
-                            f"its 12-month low) reads {sahm:+.2f}pp. It has reached +0.50pp around the start of every US "
-                            "recession since 1970 - usually in the first months of one rather than before it, since "
-                            "unemployment lags the cycle - and twice, in 1976 and 2024, without a recession following "
-                            "(Sahm 2019, who proposed it as a trigger for automatic stimulus, not as a forecast). "
-                            + ("Computed on unemployment as first published (FRED's real-time series), as the rule is defined."
-                               if sahm_basis == "real-time" else
-                               "Computed here on today's revised unemployment history; the rule is defined on the figures as first published.")})
+        out.append(_reading(
+            "jobs", state, "Labor market",
+            lead + f"The Sahm indicator (the 3-month average against "
+            f"its 12-month low) reads {sahm:+.2f}pp.",
+            "It has reached +0.50pp around the start of every US "
+            "recession since 1970 - usually in the first months of one rather than before it, since "
+            "unemployment lags the cycle - and twice, in 1976 and 2024, without a recession following "
+            "(Sahm 2019, who proposed it as a trigger for automatic stimulus, not as a forecast). "
+            + ("Computed on unemployment as first published (FRED's real-time series), as the rule is defined."
+               if sahm_basis == "real-time" else
+               "Computed here on today's revised unemployment history; the rule is defined on the figures as first published.")))
     return out
 
 

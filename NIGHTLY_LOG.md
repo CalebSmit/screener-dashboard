@@ -14141,3 +14141,76 @@ date is 35 days old and passes 40 on 2026-12-14 if nothing publishes - the cause
 - Gate 3: no payload file and not `index.html` changed (`git diff origin/main` empty for all four; `index.html` 1,008,576 bytes). `node --check` needs an approval this session lacks; the runner runs it.
 - Gate 4: clean after the final commit.
 - Gate 5: **REHEARSAL PASSED** (from run `d6b47dd892a7`; all five regenerated files unchanged; page tests 381 passed; claims gate 2,536 passed; restored byte for byte). ENGINE CHANGED named `run_screener.py` and `track_record.py`, both from earlier sessions; `filed_revenue.py` is imported by nothing the run executes.
+
+## 2026-12-09 (owner-run, afternoon) - "Yes, Market backdrop": each reading shows its figure, the research opens from a heading
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_130002-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 19 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+Owner-run, 14:20 to about 15:30 CST, `logs/.owner-session` held and removed at the end. The fourth
+owner session of the day, after the 13:00 scheduled session (filed revenue ACCEPTED, step 1 built -
+its entry is above and nothing here touches it). Item 2 of `OWNER_FOCUS.md`'s 2026-12-09 "Fewer
+words" queue.
+
+### Did
+
+**Market backdrop: the figure first, the research behind a heading that opens.**
+- Before, each of the five readings was one paragraph of 26-85 words: today's figure, then the
+  research behind the word on its label. Now the card prints the figure ("The 10-year yield is 0.67pp
+  above the 3-month.") and the research sits under **"What the research says"**. "How this connects
+  to the factors" (146 words) opens from its heading too.
+- **The research was not shortened.** I read its tests first: every clause corrects something once
+  printed wrong ("6 to 17 months", the 1966-67 false alarm, "around the start", "not as a forecast",
+  the two Sahm false alarms). `market_context.readings` now returns `now` and `why`, and `text` is
+  still the two joined **word for word** - checked against the published payload, all five - so every
+  existing claim test reads what it read before.
+- **Open when it matters:** the research renders open when the reading is in the state it is about
+  (`OPEN_WHEN`: an inverted curve, wide spreads, elevated volatility, a triggered Sahm rule). None is
+  today.
+- The phone's three-line clamp and "Read more" button are gone - the paragraph they clamped is one or
+  two sentences now. The Sahm gloss moved in with the research it explains. Print opens everything.
+- Three chart-group descriptions trimmed (68 -> 40 words).
+- **Measured, section opened:** 1440px 1,187 -> 763 words, 2,558px -> 2,223px; 375px 831 -> 431
+  words, 3,403px -> 2,757px. No sideways overflow, no page errors; looked at both widths, closed and
+  with a reading opened.
+- `generate_dashboard._market_block` now rebuilds the readings' words from the stored numbers with
+  the function that wrote them (only when key and state match the stored ones), so wording follows
+  the code rather than the file `data/market_context.json` froze at fetch time, and the payload
+  carries `now` + `why` once instead of `text`.
+
+**Published the same way as midday:** regenerated from run `d6b47dd892a7` and compared leaf by leaf -
+the only differences are the five readings' `text` -> `now` + `why`; `dashboard_data.js` and
+`dashboard_detail.js` are byte-identical; `signals.json` untouched.
+
+### Tests
+- `tests/test_fewer_words.py` +4 (the split is word for word; open at the alert state and only
+  there; the page folds and print unfolds; the payload carries each reading once).
+- `tests/test_phone_pass.py`: the Market test re-written for the new shape (every reading whole, a
+  40px "What the research says" row per reading with research, tapping it shows that reading's own
+  research). `tests/test_club_readiness.py`: the Sahm gloss must be **on screen** after the tap - the
+  old assertion passed on a hidden node.
+
+### Evidence / research
+- Owner direction (2026-12-09). No methodology change, no new claim, no return or backtest figure.
+
+### Methodology changed
+- None.
+
+### Tried and rejected
+- Shortening the research paragraphs: each is a registered claim whose clauses have tests.
+- One line of meaning in the visible part ("an inverted curve has preceded past recessions"): it puts
+  back a claim without its qualifiers. Opening the research at the alert state does the job instead.
+
+### Set aside
+- The 13:00 entry's Next (filed revenue, steps 2 and 3 of section 9.5): not this session's; the next
+  scheduled session's.
+- `OWNER_FOCUS.md` "Fewer words" items 3 and 4 (a stock's "Before you decide"; the tested page, the
+  lab, the Methodology summary): next.
+
+### Next
+1. Filed revenue, section 9.5 step 2 (the 13:00 entry's Next 1).
+2. "Fewer words" item 3: a stock's "Before you decide" research paragraphs - same treatment as here
+   (figure first, research folded), since those are `context.*` claims too.
+3. Friday 2026-12-11: the lab or the retrospective.
+
+### Ship gates
+GATES_MARKET_PLACEHOLDER

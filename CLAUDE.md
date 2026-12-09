@@ -650,8 +650,10 @@ the rest goes behind a heading that opens, or it goes. **A new sentence on any p
 place, and a session that adds one should look for one to take off.** Count the words before and after
 a change to a reading surface and write both in the log. **What a word count may never do is shorten a
 caveat until it stops saying the thing** - "Read with care", the hero's tested line, the disclaimers and
-a registered claim are edited by reading them, with their tests. The queue is `OWNER_FOCUS.md`'s
-2026-12-09 item.
+a registered claim are edited by reading them, with their tests. **Research with tests of its own is
+moved behind a heading, not shortened** (Market backdrop: `market_context.readings` gives `now`, the
+figure the page prints, and `why`, folded under "What the research says"; `text` is the two joined and
+is what the claims read). The queue is `OWNER_FOCUS.md`'s 2026-12-09 item.
 
 **A row of like things may scroll sideways on a phone** - owner direction, 2026-12-08: *"consider making
 things scrollable to the right and left, so it reduces how long everything is."* First used on

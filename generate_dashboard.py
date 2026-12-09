@@ -813,6 +813,19 @@ def _market_block(stock_detail: dict) -> dict | None:
         m = None
     if not m:
         return None
+    # The words are rebuilt from the stored numbers by the function that wrote them (2026-12-09),
+    # so a change of wording reaches the page without a FRED fetch and the stored file cannot
+    # hold an older sentence than the code. Numbers, states and titles are the stored ones'.
+    # The page prints `now` and folds `why`; `text` is their join and is not shipped twice.
+    try:
+        rebuilt = market_context.readings(m.get("series") or {}, m.get("sahm"),
+                                          m.get("sahm_basis") or "revised")
+        stored = [(r.get("k"), r.get("state")) for r in (m.get("readings") or [])]
+        if rebuilt and [(r["k"], r["state"]) for r in rebuilt] == stored:
+            m["readings"] = [{k: v for k, v in r.items() if k != "text"} for r in rebuilt]
+        m["factor_notes"] = market_context.FACTOR_NOTES
+    except Exception:  # noqa: BLE001 - the stored words are still a backdrop
+        pass
     by_sector: dict[str, list] = {}
     for s in stock_detail.values():
         rb = (s.get("ctx") or {}).get("rb")
@@ -11858,9 +11871,9 @@ def _js_context() -> str:
     }
     // The cards in three groups, each with what it measures in plain words.
     const MK_GROUPS = [
-        ['Interest rates', 'The overnight rate the Fed targets, what the Treasury pays to borrow for 2 and 10 years, and the gap between long and short rates.', ['DFF', 'DGS2', 'DGS10', 'T10Y3M', 'T10Y2Y']],
-        ['Risk appetite', 'The extra yield lower-grade companies pay over the Treasury, and the options market\'s price for the next month\'s stock-market swings.', ['BAA10Y', 'VIXCLS']],
-        ['The economy', 'Prices, and the job market two ways: the monthly unemployment rate and the weekly count of new jobless claims.', ['CPIAUCSL', 'UNRATE', 'ICSA']],
+        ['Interest rates', 'The Fed\'s overnight rate, 2- and 10-year Treasury yields, and the gap between long and short rates.', ['DFF', 'DGS2', 'DGS10', 'T10Y3M', 'T10Y2Y']],
+        ['Risk appetite', 'The extra yield lower-grade companies pay over Treasuries, and the options market\'s price for next month\'s swings.', ['BAA10Y', 'VIXCLS']],
+        ['The economy', 'Prices, monthly unemployment and weekly new jobless claims.', ['CPIAUCSL', 'UNRATE', 'ICSA']],
     ];
     function mkVal(sr) {
         const u = sr.unit;
@@ -11899,9 +11912,15 @@ def _js_context() -> str:
         // Its definition is market_context.sahm_indicator's (claim context.sahm).
         const MK_GLOSS = {jobs: 'In plain terms, the indicator measures how far unemployment, averaged over three months, has risen above its lowest three-month average of the past year. The rule triggers at a rise of 0.50 percentage points.'};
         h += '<p class="mk-howto">Each bar shows the zones behind its label, today (the white line) and the ten-year median (the tick beneath).</p>';
-        h += '<div class="mk-readings">' + (M.readings || []).map(r =>
-            '<div class="mk-reading"><div class="mk-r-h"><span>' + escapeHtml(r.title) + '</span><span class="mk-state mk-' + escapeHtml(r.state.replace(/\s+/g, '-')) + '">' + escapeHtml(r.state) + '</span></div>' + mkGauge(r, M) + '<p>' + escapeHtml(r.text) + '</p>' +
-            (MK_GLOSS[r.k] && /Sahm/.test(r.text) ? '<p class="mk-gloss">' + MK_GLOSS[r.k] + '</p>' : '') + '</div>').join('') + '</div>';
+        // Today's figure, then the research behind a heading (owner, 2026-12-09: fewer words). It is
+        // open already when the reading is in the state the research is about (`r.open`). A payload
+        // from before the split carries one paragraph (`text`) and is printed as it was.
+        h += '<div class="mk-readings">' + (M.readings || []).map(r => {
+            const now = r.now || r.text || '', why = r.now ? (r.why || '') : '';
+            const gloss = MK_GLOSS[r.k] && /Sahm/.test(now + ' ' + why) ? '<p class="mk-gloss">' + MK_GLOSS[r.k] + '</p>' : '';
+            return '<div class="mk-reading"><div class="mk-r-h"><span>' + escapeHtml(r.title) + '</span><span class="mk-state mk-' + escapeHtml(r.state.replace(/\s+/g, '-')) + '">' + escapeHtml(r.state) + '</span></div>' + mkGauge(r, M) + '<p>' + escapeHtml(now) + '</p>' +
+                (why ? '<details class="why-panel mk-why"' + (r.open ? ' open' : '') + '><summary>What the research says</summary><p>' + escapeHtml(why) + '</p>' + gloss + '</details>' : gloss) + '</div>';
+        }).join('') + '</div>';
         const seen = {};
         const groups = MK_GROUPS.map(g => [g[0], g[1], g[2].filter(k => S[k] && (seen[k] = 1))]);
         const rest = Object.keys(S).filter(k => !seen[k] && S[k] && S[k].label);
@@ -11928,7 +11947,7 @@ def _js_context() -> str:
                 ks.map(k => { const v = sr[k].median, w = Math.abs(v) / mx * 50;
                     return '<div class="mk-rate-row" title="' + escapeHtml(k) + ': median of ' + sr[k].n + ' stocks"><span class="mk-rate-n">' + escapeHtml(k) + '</span><span class="mk-rate-track"><i class="' + (v >= 0 ? 'pos' : 'neg') + '" style="width:' + w.toFixed(1) + '%"></i></span><span class="mk-rate-v">' + cPct(v * RATE_STEP, 2) + '</span></div>'; }).join('') + '</div>';
         }
-        h += '<h3 class="chart-title mk-h3">How this connects to the factors</h3><div class="mk-notes">' + (M.factor_notes || []).map(n => '<div class="mk-note"><b>' + escapeHtml(n.title) + '.</b> ' + escapeHtml(n.text) + '</div>').join('') + '</div>';
+        h += '<details class="why-panel mk-factors"><summary>How this connects to the factors</summary><div class="mk-notes">' + (M.factor_notes || []).map(n => '<div class="mk-note"><b>' + escapeHtml(n.title) + '.</b> ' + escapeHtml(n.text) + '</div>').join('') + '</div></details>';
         if (!host.dataset.mkHover) {
             host.dataset.mkHover = '1';
             host.addEventListener('pointermove', mkHover);
@@ -12910,6 +12929,10 @@ def _css_context() -> str:
         .mk-inverted, .mk-wide, .mk-elevated, .mk-triggered, .mk-above-target { color: var(--amber); border-color: rgba(250,178,25,.4); }
         .mk-reading p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--text-secondary); }
         .mk-reading p.mk-gloss { margin-top: 8px; font-size: 12.5px; color: var(--text-muted); }
+        .mk-reading .mk-why { margin-top: 6px; padding-top: 0; border-top: 0; }
+        .mk-reading .mk-why > p:first-of-type { margin-top: 6px; }
+        .mk-factors { margin-top: 24px; }
+        .mk-factors > .mk-notes { margin-top: 12px; }
         .mk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
         .mk-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); padding: 12px 14px; }
         .mk-label { font-size: 12px; color: var(--text-muted); min-height: 32px; }
@@ -13305,7 +13328,7 @@ def _js_page() -> str:
         cap.textContent = printCaption();
         document.documentElement.classList.add('print-page');
         // paper lays out a legend the screen folds (the Reporting table's "What the columns mean")
-        document.querySelectorAll('details.rp-key:not([open])').forEach(d => { d.open = true; d.setAttribute('data-print-opened', '1'); });
+        document.querySelectorAll('details.rp-key:not([open]), details.mk-why:not([open]), details.mk-factors:not([open])').forEach(d => { d.open = true; d.setAttribute('data-print-opened', '1'); });
         window.PRINT_PAGE_ON = true;
     }
     function restorePagePrint() {
@@ -15589,16 +15612,8 @@ _CSS_PHONE = """
 
             /* ---- Market backdrop: each reading keeps its label, gauge and three lines; the ten
                charts sit under their three group headings (the section opened to 6,760px) ---- */
-            .m-more {
-                display: inline-flex; align-items: center; min-height: 40px; padding: 0; background: none; border: 0;
-                cursor: pointer; color: var(--accent-text, var(--accent)); font: 500 13px/1.3 var(--font-body, inherit);
-            }
-            .m-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
-            .mk-reading.m-clamped:not(.m-open) > p:not(.mk-gloss) {
-                display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
-            }
-            .mk-reading.m-clamped:not(.m-open) > p.mk-gloss { display: none; }
-            .mk-reading.m-clamped { padding-bottom: 6px; }
+            .mk-reading .mk-why { margin-top: 2px; }
+            .mk-reading { padding-bottom: 8px; }
             .mk-group.m-foldable { margin-top: 0; border-top: 1px solid var(--border); }
             .mk-group.m-foldable:last-of-type { border-bottom: 1px solid var(--border); }
             .mk-group.m-foldable > .mk-group-h {
@@ -15761,17 +15776,7 @@ def _js_phone() -> str:
         if (!isPhone()) return;
         const host = document.getElementById('sec-market');
         if (!host || !host.querySelectorAll) return;
-        host.querySelectorAll('.mk-reading:not(.m-clamped)').forEach(r => {
-            r.classList.add('m-clamped');
-            const b = document.createElement('button');
-            b.type = 'button'; b.className = 'm-more'; b.setAttribute('aria-expanded', 'false'); b.textContent = 'Read more';
-            b.addEventListener('click', () => {
-                const open = r.classList.toggle('m-open');
-                b.setAttribute('aria-expanded', open ? 'true' : 'false');
-                b.textContent = open ? 'Show less' : 'Read more';
-            });
-            r.appendChild(b);
-        });
+        // (a reading's research is a <details> at every width since 2026-12-09; nothing to clamp)
         host.querySelectorAll('.mk-group:not(.m-foldable)').forEach(g => {
             const h = g.querySelector(':scope > .mk-group-h');
             if (!h) return;
