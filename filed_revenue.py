@@ -223,6 +223,41 @@ def fragment_guard(rec: dict, filed: dict) -> list[str]:
     return why
 
 
+def switch_state(records) -> dict:
+    """Condition 1: filed revenue is read for **every** stock when Yahoo serves no Total Revenue for
+    more than half the universe (the health check's own "most of the universe" line,
+    ``history.universe_wide_changes``), and for none otherwise - so every percentile compares figures
+    defined one way. Reads only the fetch's own records."""
+    n = len(records)
+    missing = sum(1 for r in records if _num(r.get("totalRevenue")) is None
+                  and _num(r.get("totalRevenue_annual")) is None)
+    return {"active": n > 0 and missing > n / 2, "yahoo_missing": missing, "universe": n}
+
+
+def apply_filed(records, filed: dict) -> tuple[list[dict], dict]:
+    """Every record with its revenue fields replaced by the filings' (``filed``: ``revenue_for``).
+
+    A stock the guard fails, or with no filings in the cache, has every revenue field emptied - never
+    left with Yahoo's (there is none in the case this exists for) and never partly filled. Returns
+    the new records and ``{"guarded": {ticker: reasons}, "no_filing": [tickers]}``."""
+    out, guarded, none = [], {}, []
+    for rec in records:
+        t = rec.get("Ticker")
+        src = filed.get(t) or {}
+        if not src:
+            none.append(t)
+        why = fragment_guard(rec, src) if src else []
+        if why:
+            guarded[t] = why
+            src = {}
+        r = dict(rec)
+        for k in FIELDS + tuple(BENEISH):
+            v = src.get(k)
+            r[k] = v if v is not None else (None if k.endswith("_date") else np.nan)
+        out.append(r)
+    return out, {"guarded": dict(sorted(guarded.items())), "no_filing": sorted(none)}
+
+
 def load_facts(path: Path = FACTS_PATH) -> pd.DataFrame | None:
     return pd.read_parquet(path) if Path(path).exists() else None
 
