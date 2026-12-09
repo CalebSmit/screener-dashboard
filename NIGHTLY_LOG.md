@@ -13846,7 +13846,7 @@ so rather than investigate afresh.
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_093826.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 17 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
 
-Owner-run, 10:36 to about 11:50 CST, `logs/.owner-session` held and removed at the end. The second
+Owner-run, 10:36 to about 11:30 CST, `logs/.owner-session` held and removed at the end. The second
 session of the day, after the 09:38 catch-up of the 06:00 slot (the machine had restarted). It reverses
 nothing that session decided and **did not run section 9.3's revised guard**: the second reader wrote
 that the note's author, the reader and the guard's runner should be three sessions, and this session is
@@ -13933,4 +13933,8 @@ today's real status): no sideways overflow, no page errors, payload byte-identic
 4. Friday 2026-12-11: the lab or the retrospective.
 
 ### Ship gates
-GATES_WORDS_PLACEHOLDER
+- Gate 1: **4,782 passed, 1 skipped** (6:39) on the committed tree, this entry included but for these lines. An earlier full run in the session found two tests pinned to wording that had been cut (the guide naming My holdings; "not the whole index"); both phrases were put back.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: `index.html` 1,008,576 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`; no payload file changed (`rebuild_page.py`: byte-identical).
+- Gate 4: clean after the final commit.
+- Gate 5: **REHEARSAL PASSED** first time (from run `d6b47dd892a7`, passing over three emptied runs; all five regenerated files unchanged from the committed ones; page tests 381 passed; claims gate 2,532 passed; restored byte for byte). ENGINE CHANGED named `run_screener.py` and `track_record.py`, both from earlier sessions; this branch changes no scoring code.
