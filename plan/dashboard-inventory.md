@@ -1,5 +1,18 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-12-09 (owner-run, fewer words; and the page says why a run was held back):**
+- **The hero's notice explains a missing run.** When a weekday run is overdue the page fetches
+  `MORNING_BRIEF.md` (served beside it; `showHeldBack`) and reads its last line, a machine-readable comment
+  written by `scripts/write_brief.py` (`run_status`): date, published or not, a kind from a fixed list,
+  emptied input keys. The page writes the sentence - "The run of Wednesday, Dec 9 was held back: 4 inputs
+  (...) came back empty for every company." - and shows no text from the brief. One overdue run with an
+  account is explained the same morning; the "N weekday runs" sentence still needs two. Only over http(s),
+  so a browser test stubs the route (`tests/test_page_shell._at(brief=...)`). Claim `page.held_back`.
+- **Fewer words (owner).** The stale sentence lost "A new run normally appears every weekday morning";
+  the guide is under 100 words (was under 140); the Reporting table's legend is `details.rp-key` ("What
+  the columns mean"), opened for print by `preparePagePrint`; its inner paragraph is `.rp-legend`.
+  `tests/test_fewer_words.py` is the tripwire. 375px home page as loaded: 4,777px -> 4,755px.
+
 **2026-12-08 (owner-run, evening, the phone ranking's first page):** owner - *"Yes, 25 rows"*. Below 760px
 the ranking opens on **25** rows, then "Show the next 50" (`PHONE_FIRST = 25`, `PHONE_STEP = 50`, so the
 bar counts 25, 75, 125 ...). At 375px the table is 2,901 -> 1,450px and the home page 6,124 -> 4,673px

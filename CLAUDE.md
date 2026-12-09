@@ -643,6 +643,16 @@ at 375px taps first (`tests/phone.py`). **A ranking row on a phone is rank, tick
 composite** (2026-11-23; "Show the 8 scores" restores the rest, and a list sorted by a category shows
 that score) - do not add a figure to the compact row without taking one off.
 
+**Fewer words** - owner direction, 2026-12-09: *"there is just way too many words everywhere. everything
+needs to be consise and to the point."* A note under a heading says one thing in a few lines
+(`tests/test_fewer_words.py`: 50 words, with tighter budgets where a pass has cut); when it needs more,
+the rest goes behind a heading that opens, or it goes. **A new sentence on any page has to earn its
+place, and a session that adds one should look for one to take off.** Count the words before and after
+a change to a reading surface and write both in the log. **What a word count may never do is shorten a
+caveat until it stops saying the thing** - "Read with care", the hero's tested line, the disclaimers and
+a registered claim are edited by reading them, with their tests. The queue is `OWNER_FOCUS.md`'s
+2026-12-09 item.
+
 **A row of like things may scroll sideways on a phone** - owner direction, 2026-12-08: *"consider making
 things scrollable to the right and left, so it reduces how long everything is."* First used on
 `research.html` (the contents strip, the trading-rule tables under a pinned first column) and `lab.html`

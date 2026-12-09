@@ -13841,3 +13841,100 @@ so rather than investigate afresh.
 - Gate 3: the branch changes no payload file and not `index.html` (1,005,764 bytes; `git diff origin/main` empty for all four); `node --check` needs an approval this session lacks, and the runner runs it.
 - Gate 4: clean after the final commit.
 - Gate 5: **REHEARSAL PASSED** (from run `d6b47dd892a7`; all five published files unchanged; page tests 381 passed; claims gate 2,483 passed; restored byte for byte). It printed ENGINE CHANGED for `track_record.py`: the change skips a snapshot without `price_at_scoring` and adds no payload field or sentence, so no browser test has a field to set.
+
+## 2026-12-09 (owner-run, late morning) - "keep finding improvements to everything - be creative", then "way too many words everywhere": the page now says why a run was held back, and a first words pass with a tripwire
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_093826.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 17 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+Owner-run, 10:36 to about 11:30 CST, `logs/.owner-session` held and removed at the end. The second
+session of the day, after the 09:38 catch-up of the 06:00 slot (the machine had restarted). It reverses
+nothing that session decided and **did not run section 9.3's revised guard**: the second reader wrote
+that the note's author, the reader and the guard's runner should be three sessions, and this session is
+the author. It is still the 13:00 session's Next 1.
+
+### Did
+
+**1. The page says why a run was held back** (my choice, from last night's Set aside). The site has
+shown the Dec 7 run for three days and said only that runs "have not" appeared.
+- `scripts/write_brief.py` `run_status`: the brief's last line is one machine-readable HTML comment -
+  the newest data run's date, whether it published, a kind from a fixed list (`inputs_missing`,
+  `data_checks`, `page_checks`, `source`, `unfinished`) and the keys of inputs that came back empty.
+  Written inside a `try`: the brief is written from `finally`, and a status it cannot work out is no
+  status. A refusal is not hidden by a later run that died the same day (today's 02:00 and 09:21); a
+  published run wins the day; a log that never started the screener is not a run.
+- `generate_dashboard.py` `showHeldBack`: when at least one weekday run is overdue, over http(s) only,
+  the page fetches `MORNING_BRIEF.md` (Pages already serves it, 200 `text/markdown`, checked) and writes
+  the sentence itself from the kind and this payload's metric names. **No text of the brief is shown**;
+  an unknown kind, an unknown input, a date not after the page's run or after the reader's clock, a
+  published run, a 404 - each leaves the page as it was.
+- **No publish path changed.** The brief was already a single-file commit after every run.
+- Today's real line renders as: "The run of Wednesday, Dec 9 was held back: 4 inputs (Beneish M-Score,
+  EV/Sales, Revenue CAGR (3Y), Revenue Growth) came back empty for every company."
+- It first reaches readers with the next brief the loops publish (13:00 today or 18:00), since the
+  committed brief has no status line until then.
+
+**2. Fewer words** (owner, mid-session: *"there is just way too many words everywhere. everything needs
+to be consise and to the point."*). Measured first, 1440px, words a reader meets: home as loaded 1,656;
+one stock's sheet 2,225; Market backdrop 1,241; the tested page 3,202; the lab's front page 4,638; the
+Methodology 15,993.
+- Cut, all prose the page writes itself: the hero's sub-line (29 -> 20), the first-visit guide (132 ->
+  95, its test's budget moved from under 140 to under 100), the stale notice (-11 words), the sheet's
+  score note, traits foot, summary source, case intro and "How it adds up" note, the context note, the
+  footer, the leaders key, My holdings' intro, two Analytics notes, Diagnostics' stability note, four
+  Market backdrop how-to lines.
+- The Reporting table's 107-word legend: one line stays, the definitions open from "What the columns
+  mean" (`details.rp-key`), opened for print.
+- **After: home 1,590 words (-66), sheet 2,154 (-71); 375px home 4,777px -> 4,755px.** Small against
+  the totals, and said so in `OWNER_FOCUS.md`: most of the words are in "Why it ranks here"
+  (`stock_summary.py`, baked into the payload, so a rewrite shows only with a published run), the
+  Market backdrop's research paragraphs, the tested page and the lab. That item carries the queue.
+- `tests/test_fewer_words.py` (11): no explanatory note over 50 words, tighter budgets on six that
+  were cut, the legend behind its heading. `CLAUDE.md` carries the standing rule.
+- **Nothing that is a caveat was shortened by count**: the hero's tested line, "too short to judge",
+  "Read with care" and the review-cadence note are untouched. Two cuts were put back when a test showed
+  they were constraints, not padding: "Percentiles compare a stock with its own sector, not the whole
+  index" and the guide's naming of "My holdings".
+
+Looked at 1440px and 375px before and after (home, the Reporting section, a sheet, the notice with
+today's real status): no sideways overflow, no page errors, payload byte-identical (`rebuild_page.py`).
+
+### Tests
+- `tests/test_page_shell.py` +3 (the notice, by behaviour, with the brief stubbed - never the committed
+  one, which every run rewrites), `tests/test_morning_brief.py` +14, `tests/test_fewer_words.py` +11,
+  one verdict in `DASHBOARD_SENTENCES`. Claim `page.held_back` added, `page.freshness` reworded.
+
+### Evidence / research
+- A documented failure (a public page stale for three days with no account of why) and the owner's
+  direction. No methodology change, no return or backtest figure.
+
+### Methodology changed
+- None.
+
+### Tried and rejected
+- A status file of its own, published with the brief: it would have changed the single-file brief
+  commit (settled row, `tests/test_brief_publish_safety.py`). The brief itself is the channel.
+- The notice's first wording, 293px tall at 375px: cut twice, to 167px with the reason and 104px
+  without (the old notice was 125px).
+- Rewriting `stock_summary.py`'s sentences today: 13 registered claims and 71 tests of their own, and
+  nothing to show for it until a run publishes. Queued first.
+
+### Set aside
+- The 09:38 session's Next 1 (run section 9.3's revised guard): left for the 13:00 session on purpose
+  (above). Next 2 (Yahoo returns): it has not. Next 3 (Friday): not due.
+- A silent stop again: one pytest run was cut off mid-module with no summary at 10:43 and passed when
+  repeated to a file.
+
+### Next
+1. **13:00: section 9.3's revised guard**, exactly as the 09:38 entry's Next 1 specifies.
+2. Read whether the held-back sentence shows on the live site after the next brief publishes
+   (`https://calebsmit.github.io/screener-dashboard/`): the hero's amber notice should end with the
+   reason. If the page shows nothing new, check `MORNING_BRIEF.md`'s last line first.
+3. `OWNER_FOCUS.md` 2026-12-09 "Fewer words": item 1, "Why it ranks here".
+4. Friday 2026-12-11: the lab or the retrospective.
+
+### Ship gates
+- Gate 1: **4,782 passed, 1 skipped** (6:39) on the committed tree, this entry included but for these lines. An earlier full run in the session found two tests pinned to wording that had been cut (the guide naming My holdings; "not the whole index"); both phrases were put back.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: `index.html` 1,008,576 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`; no payload file changed (`rebuild_page.py`: byte-identical).
+- Gate 4: clean after the final commit.
+- Gate 5: **REHEARSAL PASSED** first time (from run `d6b47dd892a7`, passing over three emptied runs; all five regenerated files unchanged from the committed ones; page tests 381 passed; claims gate 2,532 passed; restored byte for byte). ENGINE CHANGED named `run_screener.py` and `track_record.py`, both from earlier sessions; this branch changes no scoring code.
