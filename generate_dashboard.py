@@ -2570,7 +2570,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
             <div class="hero-text">
                 <p class="hero-eyebrow" id="hero-eyebrow">S&amp;P 500 &middot; daily run</p>
                 <h2 class="hero-title" id="hero-title">The S&amp;P&nbsp;500, ranked on eight factors</h2>
-                <p class="hero-sub">Every company is scored against its own sector on eight factors, from valuation and profitability to analyst revisions. Each score traces back to its inputs, weights and formulas.</p>
+                <p class="hero-sub">Every company scored against its own sector on eight factors. Each score traces back to its inputs, weights and formulas.</p>
                 <p class="hero-note">For research and education. Not investment advice.</p>
                 <p class="hero-note hero-tested" id="hero-tested">{hero_tested_line()} <a href="research.html">See the test</a></p>
                 <!-- What the page has to say about its own loading (round three, 2026-10-27): data that
@@ -2614,9 +2614,9 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
         <section class="guide" id="guide" aria-label="How to read this screener">
             <button type="button" class="guide-open-m" id="guide-open-m" aria-expanded="false" aria-controls="guide-steps" onclick="toggleGuidePhone()"><span>New here? How to read this page</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
             <ol class="guide-steps" id="guide-steps">
-                <li><span class="guide-n">1</span><div><strong>Start with the ranking.</strong> S&amp;P 500 companies sorted by a composite score from 0 to 100, built from eight category scores. Each compares a company with its sector, where about 50 is the median, and higher always adds more, so a high Risk score means a calmer price. <a href="#score-key" onclick="openScoreKey();return false">What each column means</a></div></li>
-                <li><span class="guide-n">2</span><div><strong>Open a stock.</strong> Select a row. Why it ranks here gives the reasons, and The workings shows each figure, its sector percentile, its weight and its points. A trap flag is a prompt to read on and changes neither the score nor the rank.</div></li>
-                <li><span class="guide-n">3</span><div><strong>Compare and follow.</strong> In a stock&rsquo;s sheet, Compare sets it beside another, and Holdings adds it to My holdings to follow run to run, saved in this browser. <a href="#" onclick="openMethodology();return false">Methodology</a> starts with a short summary and the screener&rsquo;s limits.</div></li>
+                <li><span class="guide-n">1</span><div><strong>Start with the ranking.</strong> A 0&ndash;100 composite of eight scores against each company&rsquo;s sector. About 50 is the median; higher always adds more, so a high Risk score means a calmer price. <a href="#score-key" onclick="openScoreKey();return false">What each column means</a></div></li>
+                <li><span class="guide-n">2</span><div><strong>Open a stock.</strong> Why it ranks here gives the reasons; The workings shows each figure, its weight and its points. A trap flag changes neither the score nor the rank.</div></li>
+                <li><span class="guide-n">3</span><div><strong>Compare and follow.</strong> In a stock&rsquo;s sheet, Compare sets it beside another and Holdings adds it to My holdings, saved in this browser. <a href="#" onclick="openMethodology();return false">Methodology</a> opens on a summary.</div></li>
             </ol>
             <div class="guide-foot">
                 <span></span>
@@ -2963,7 +2963,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                         </div>
                         <div class="summary-body" id="modal-summary-body"></div>
                         <button type="button" class="summary-more-m" id="summary-more-m" aria-expanded="false" aria-controls="modal-summary-body" onclick="toggleSummaryPhone()" hidden>Show what changed and context</button>
-                        <div class="summary-source">Generated from this run&rsquo;s data by a fixed template; every figure appears in the detail below. It describes where the stock ranks and why, and never says whether to buy, sell or hold.</div>
+                        <div class="summary-source">Generated from this run&rsquo;s data by a fixed template. It never says whether to buy, sell or hold.</div>
                     </div>
 
                     <!-- One line pointing at Before you decide (context, not scored) -->
@@ -2974,7 +2974,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                          place. Built from the payload by renderCaseAgainst; claim drilldown.case_against. -->
                     <section class="case-block" id="modal-case" aria-labelledby="case-title" hidden>
                         <h3 class="case-title" id="case-title">The case against</h3>
-                        <p class="case-intro">What this page shows against this stock, or that makes its rank less certain, gathered from the sections below. Each line opens the section that shows it in full; nothing here is a new figure or a verdict.</p>
+                        <p class="case-intro">What counts against this stock or makes its rank less certain. Each line opens its section; none is a new figure or a verdict.</p>
                         <div class="case-list" id="modal-case-list"></div>
                     </section>
 
@@ -3000,7 +3000,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                         </h3>
                         <div class="collapsible-body">
                             <div class="modal-chart-section">
-                                <p class="modal-chart-desc">Points are each category score (0&ndash;100) times the weight <strong>actually multiplied by</strong> for this stock, and they sum to the composite. Where a weight differs from the Methodology default, the reason is shown below. Select a row for its build-up.</p>
+                                <p class="modal-chart-desc">Points are each category score times the weight <strong>actually multiplied by</strong> for this stock; they sum to the composite. Select a row for its build-up.</p>
                                 <div id="contrib-visual"></div>
                                 <div class="contrib-total-row" id="contrib-total"></div>
                             </div>
@@ -3174,7 +3174,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                 <a href="#" onclick="openShortcuts();return false;">Keyboard shortcuts</a>
                 <a href="#" onclick="showGuide();return false;">How to read this</a>
             </nav>
-            <p class="footer-disclaimer">A screening tool for research and education, not investment advice. Data comes from free sources and there is no covariance risk model; Methodology lists every limitation.</p>
+            <p class="footer-disclaimer">For research and education, not investment advice. Free data sources and no covariance risk model; Methodology lists every limitation.</p>
         </footer>
     </div>
 
@@ -4910,7 +4910,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
         }});
         // How to read the eight numbers above, said once where they are first met (club readiness,
         // 2026-10-19): a reader on a phone never sees the table's header tooltips.
-        scoreHtml += '<p class="msr-note">Each score is 0&ndash;100 against the stock&rsquo;s sector, where about 50 is the sector median. A higher score adds more points on all eight: a high Risk score means a calmer price, a high Size score a smaller company and a high Investment score slower asset growth.</p>';
+        scoreHtml += '<p class="msr-note">Each score is 0&ndash;100 against the stock&rsquo;s sector; about 50 is the median. Higher always adds points: a high Risk score means a calmer price, a high Size score a smaller company, a high Investment score slower asset growth.</p>';
         document.getElementById('modal-score-row').innerHTML = scoreHtml;
 
         // Analyst price targets
@@ -5520,7 +5520,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
         return '<div class="traits' + (full ? ' traits-full' : '') + '">' +
             (t.hi.length ? row('Stands out', t.hi, 'hi') : '<p class="tr-none">No category scores ' + TRAIT_HI + ' or more against its sector.</p>') +
             (t.lo.length ? row('Trails', t.lo, 'lo') : '') +
-            (full ? '<p class="tr-foot">Against its sector: a category scoring ' + TRAIT_HI + ' or more stands out, ' + TRAIT_LO + ' or less trails. Select a score below for its workings.</p>' : '') +
+            (full ? '<p class="tr-foot">Against its sector: a category scoring ' + TRAIT_HI + ' or more stands out, ' + TRAIT_LO + ' or less trails.</p>' : '') +
             '</div>';
     }}
 {_js_workings()}
@@ -11447,7 +11447,7 @@ def _js_context() -> str:
     // score only through research and METHODOLOGY_CHANGELOG.md.
     // =====================================================================
     const RATE_STEP = 0.10;   // show rate sensitivity per +0.10pp in the 10-year yield
-    const CTX_NOTE = 'Context only; none of these readings enters the score. Each is logged every run so its predictive value can be measured.';
+    const CTX_NOTE = 'Context only; none of these readings enters the score.';
 
     // Both of these take the page's one near-zero rule (`pctNearZero`, 2026-11-03). `cPlain` has
     // held that rule privately since 2026-10-29; `cPct` did not, and printed an **unsigned**
@@ -11894,11 +11894,11 @@ def _js_context() -> str:
             if (S.CPIAUCSL) bits.push('inflation ' + Number(S.CPIAUCSL.last).toFixed(1) + '%');
             meta.textContent = bits.join(' · ');
         }
-        let h = '<p class="section-desc">The macro backdrop for this run, from FRED, the St. Louis Fed&rsquo;s public economic database. Shown for context only; none of it enters a score. A pp is a percentage point: a yield that moves from 4.0% to 4.5% has risen 0.5pp.</p>';
+        let h = '<p class="section-desc">The macro backdrop for this run, from FRED, the St. Louis Fed&rsquo;s database. Context only; none of it enters a score. A pp is a percentage point: 4.0% to 4.5% is a rise of 0.5pp.</p>';
         // The Sahm indicator in plain words, under the reading that names it (club readiness, 2026-10-19).
         // Its definition is market_context.sahm_indicator's (claim context.sahm).
         const MK_GLOSS = {jobs: 'In plain terms, the indicator measures how far unemployment, averaged over three months, has risen above its lowest three-month average of the past year. The rule triggers at a rise of 0.50 percentage points.'};
-        h += '<p class="mk-howto">Each reading&rsquo;s bar shows the rule behind its label: the zones, where today sits on them (the white line), and the ten-year median (the tick beneath).</p>';
+        h += '<p class="mk-howto">Each bar shows the zones behind its label, today (the white line) and the ten-year median (the tick beneath).</p>';
         h += '<div class="mk-readings">' + (M.readings || []).map(r =>
             '<div class="mk-reading"><div class="mk-r-h"><span>' + escapeHtml(r.title) + '</span><span class="mk-state mk-' + escapeHtml(r.state.replace(/\s+/g, '-')) + '">' + escapeHtml(r.state) + '</span></div>' + mkGauge(r, M) + '<p>' + escapeHtml(r.text) + '</p>' +
             (MK_GLOSS[r.k] && /Sahm/.test(r.text) ? '<p class="mk-gloss">' + MK_GLOSS[r.k] + '</p>' : '') + '</div>').join('') + '</div>';
@@ -11906,7 +11906,7 @@ def _js_context() -> str:
         const groups = MK_GROUPS.map(g => [g[0], g[1], g[2].filter(k => S[k] && (seen[k] = 1))]);
         const rest = Object.keys(S).filter(k => !seen[k] && S[k] && S[k].label);
         if (rest.length) groups[groups.length - 1][2].push(...rest);
-        h += '<h3 class="chart-title mk-h3">The ten readings behind it</h3><p class="chart-note">Each chart is the last three years; hover or drag across it to read any point. The dashed line is the ten-year median. The bar beneath runs from the lowest reading of the last ten years to the highest, with today placed by the share of those readings below it, so the middle of the bar is the median.</p>';
+        h += '<h3 class="chart-title mk-h3">The ten readings behind it</h3><p class="chart-note">Each chart is the last three years; hover or drag to read any point. The dashed line is the ten-year median. The bar beneath runs from the ten-year low to the ten-year high, with today placed by the share of readings below it.</p>';
         groups.filter(g => g[2].length).forEach(g => {
             h += '<div class="mk-group"><div class="mk-group-h"><h4>' + g[0] + '</h4><p>' + g[1] + '</p></div><div class="mk-grid">' + g[2].map(k => {
                 const sr = S[k];
@@ -11924,7 +11924,7 @@ def _js_context() -> str:
         const ks = Object.keys(sr).sort((a, b) => sr[a].median - sr[b].median);
         if (ks.length) {
             const mx = Math.max(...ks.map(k => Math.abs(sr[k].median)), 0.0001);
-            h += '<h3 class="chart-title mk-h3">How each sector has moved with the 10-year yield</h3><p class="chart-note">The typical move for each +0.10 percentage point rise in the 10-year Treasury yield, from the past ~13 months of daily moves: the median across the sector\'s stocks. Each stock\'s own figure is in its drilldown under Before you decide.</p><div class="mk-rates"><div class="mk-rate-row mk-rate-head"><span></span><span class="mk-rate-axis"><em>&larr; falls when yields rise</em><em>rises &rarr;</em></span><span></span></div>' +
+            h += '<h3 class="chart-title mk-h3">How each sector has moved with the 10-year yield</h3><p class="chart-note">The typical move for each +0.10 percentage point rise in the 10-year Treasury yield, from the past ~13 months of daily moves: the median across the sector\'s stocks.</p><div class="mk-rates"><div class="mk-rate-row mk-rate-head"><span></span><span class="mk-rate-axis"><em>&larr; falls when yields rise</em><em>rises &rarr;</em></span><span></span></div>' +
                 ks.map(k => { const v = sr[k].median, w = Math.abs(v) / mx * 50;
                     return '<div class="mk-rate-row" title="' + escapeHtml(k) + ': median of ' + sr[k].n + ' stocks"><span class="mk-rate-n">' + escapeHtml(k) + '</span><span class="mk-rate-track"><i class="' + (v >= 0 ? 'pos' : 'neg') + '" style="width:' + w.toFixed(1) + '%"></i></span><span class="mk-rate-v">' + cPct(v * RATE_STEP, 2) + '</span></div>'; }).join('') + '</div>';
         }
