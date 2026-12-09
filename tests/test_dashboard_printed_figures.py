@@ -2088,8 +2088,10 @@ def test_the_phone_table_states_each_next_page_and_reaches_every_row(browser, da
         pg.wait_for_function("typeof updateTableMore === 'function' && typeof D !== 'undefined' && "
                              "!document.getElementById('table-more').hidden", timeout=60000)
         n = len([r for r in data["table_data"]])
-        step = pg.evaluate("PHONE_STEP")
-        k, seen = step, 0
+        # the first page is shorter than the ones after it (25, then 50 at a time; owner, 2026-12-08)
+        first, step = pg.evaluate("PHONE_FIRST"), pg.evaluate("PHONE_STEP")
+        assert (first, step) == (25, 50)
+        k, seen = first, 0
         while k < n:
             got = pg.evaluate("""() => { const b = document.getElementById('table-more');
                 return [b.querySelector('.tm-count').textContent, b.querySelector('.tm-next').textContent,
@@ -2101,7 +2103,7 @@ def test_the_phone_table_states_each_next_page_and_reaches_every_row(browser, da
             k += nxt
             seen += 1
         assert pg.evaluate("document.getElementById('table-more').hidden") is True
-        assert pg.evaluate("shownRows()") == n and seen == -(-(n - step) // step)
+        assert pg.evaluate("shownRows()") == n and seen == -(-(n - first) // step)
     finally:
         pg.close()
 

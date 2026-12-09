@@ -6771,14 +6771,18 @@ def _js_table() -> str:
     let activeTicker = null;
     const WIN_OVERSCAN = 12;
 
-    // On a phone the list shows the first PHONE_STEP rows of whatever the filters and sort produce,
+    // On a phone the list shows the first PHONE_FIRST rows of whatever the filters and sort produce,
     // then "Show the next 50" / "Show all" (ui-elevation fourth pass, 2026-10-27). All 498 cards at
     // 80px made the page ~46,000px tall with the footer at the end of it. Nothing is withheld: the
     // filters, the search, the sort, the sheet's stepping and deep links all read the full list, and
     // the count above the table still says how many match. Desktop rows are 40px and unchanged.
+    // The first page is 25 and every later one 50 (owner, 2026-12-08: "Yes, 25 rows"): at 58px a row
+    // the first fifty were 2,900 of the home page's 6,145px at 375px, and everything under the
+    // ranking sat below them. So the counts run 25, 75, 125 ...
+    const PHONE_FIRST = 25;
     const PHONE_STEP = 50;
     const TABLE_MQ = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
-    let phoneLimit = PHONE_STEP;
+    let phoneLimit = PHONE_FIRST;
     // One tab stop for the whole list (the grid pattern's roving tabindex, fourth pass 2026-10-27).
     // Every row was tabindex 0, so a keyboard reader had ~500 Tab presses between the filters and the
     // footer; the arrow keys, Page keys, Home and End already walk the rows (focusTableRow).
@@ -6913,7 +6917,7 @@ def _js_table() -> str:
     function focusTableRow(j) {
         const rows = tableState.filtered;
         if (!rows[j]) return;
-        if (j >= shownRows()) { phoneLimit = Math.ceil((j + 1) / PHONE_STEP) * PHONE_STEP; updateTableMore(); }
+        if (j >= shownRows()) { phoneLimit = PHONE_FIRST + Math.ceil((j + 1 - PHONE_FIRST) / PHONE_STEP) * PHONE_STEP; updateTableMore(); }
         const table = document.getElementById('universe-table');
         const H = rowHeight();
         const headH = table.tHead.offsetParent ? table.tHead.offsetHeight : 0;
@@ -6962,7 +6966,7 @@ def _js_table() -> str:
     }
 
     function sortTable(col, toggle = true) {
-        phoneLimit = PHONE_STEP;
+        phoneLimit = PHONE_FIRST;
         rovingT = null;
         if (toggle) {
             if (tableState.sortCol === col) {
