@@ -28,7 +28,7 @@ THE COMPARISON - same day, same prices, same code, one thing changed
         and failed - 502 ranked against the run's 499 - before any comparison had been run; the
         live run scores a company once and the research engine's months never carry two lines.)
 
-THE CRITERION - written 2026-12-08 22:55 CST, committed before the comparison was run
+THE CRITERION - written 2026-12-08, committed (198799a, 22:33 CST) before the comparison was run
     Filed revenue is worth proposing as the screener's revenue while Yahoo serves none only if
     ALL of these hold for `filed` against `base`:
     C1  coverage: revenue_growth, revenue_cagr_3yr, ev_sales and beneish_m_score each have a
@@ -204,10 +204,13 @@ def main() -> int:
         print("A control failed: the comparison is not run.")
         return 1
 
+    print('controls pass; reading the filings', file=sys.stderr, flush=True)
     facts = b2._load_facts(ROOT)
     filed_fields = {r["Ticker"]: pit_record.statement_fields(facts, r["Ticker"], AS_OF) for r in recs}
     swapped = [with_revenue(r, filed_fields[r["Ticker"]]) for r in recs]
+    print('filed fields read; recomputing metrics', file=sys.stderr, flush=True)
     m_filed = metrics(swapped, cfg)
+    print('metrics recomputed; ranking', file=sys.stderr, flush=True)
 
     def scenario(m: pd.DataFrame) -> pd.DataFrame:
         x = run_metrics.copy()
@@ -216,6 +219,7 @@ def main() -> int:
         return b2.rank_month(x.reset_index(drop=True), cfg, state)
 
     ranked = {"filed": scenario(m_filed), "none": scenario(m_none)}
+    print('ranked; comparing', file=sys.stderr, flush=True)
     sector = dict(zip(base["Ticker"], base["Sector"]))
     out = {"run": RUN.name, "as_of": str(AS_OF.date()), "facts_newest_filed": str(facts["filed"].max())[:10],
            "controls": controls, "scenarios": {}}
@@ -224,13 +228,34 @@ def main() -> int:
         cov = {c: {"base": int(run_metrics[c].notna().sum()), "now": int(m[c].reindex(run_metrics.index).notna().sum())}
                for c in reads_revenue}
         out["scenarios"][name] = {"coverage": cov, "moves": moves(base, r)}
-    q_yahoo = {r["Ticker"]: r.get("_stmt_date_financials") for r in recs}
-    q_filed = {t: v.get("_stmt_date_financials") for t, v in filed_fields.items()}
-    out["periods"] = {"no_filed_record": sorted(t for t, v in filed_fields.items() if not v),
-                      "latest_quarter_differs": sorted(t for t in q_yahoo if q_filed.get(t) and q_yahoo[t]
-                                                       and str(q_filed[t])[:10] != str(q_yahoo[t])[:10])}
+    # Descriptive, added after the first result and changing nothing the criterion reads: how old
+    # is the filed revenue quarter beside the quarter Yahoo's statement was for? (Yahoo rounds a
+    # period end to the month end, so ten days apart is the same quarter.) And which stocks' filed
+    # figure is more than 10% from Yahoo's on any horizon.
+    def _days(t):
+        y = next((r.get("_rev_q0_date") or r.get("_stmt_date_financials") for r in recs if r["Ticker"] == t), None)
+        f = filed_fields[t].get("_rev_q0_date")
+        if not y or not f:
+            return None
+        return int((pd.Timestamp(str(y)[:10]) - pd.Timestamp(str(f)[:10])).days)
+    lag = {t: _days(t) for t in filed_fields}
+    out["periods"] = {
+        "no_filed_record": sorted(t for t, v in filed_fields.items() if not v),
+        "no_filed_revenue_quarter": sorted(t for t, v in filed_fields.items() if v and not v.get("_rev_q0_date")),
+        "same_quarter": sum(1 for d in lag.values() if d is not None and abs(d) <= 10),
+        "filed_one_quarter_behind": sorted(t for t, d in lag.items() if d is not None and 10 < d <= 110),
+        "filed_further_behind": {t: d for t, d in sorted(lag.items()) if d is not None and d > 110},
+        "filed_ahead": {t: d for t, d in sorted(lag.items()) if d is not None and d < -10},
+    }
     out["levels_filed_vs_yahoo"] = levels(recs, swapped, sector)
 
+    far = {}
+    for name, field in HORIZONS.items():
+        for a, b in zip(recs, swapped):
+            y, f = a.get(field), b.get(field)
+            if y is not None and f is not None and np.isfinite(y) and np.isfinite(f) and y != 0 and abs(f / y - 1) > 0.10:
+                far.setdefault(a["Ticker"], {"sector": sector.get(a["Ticker"], "?")})[name] = round(float(f / y), 3)
+    out["over_10pct_on_any_horizon"] = dict(sorted(far.items()))
     fm, cov = out["scenarios"]["filed"]["moves"], out["scenarios"]["filed"]["coverage"]
     c1 = {c: round(cov[c]["now"] / cov[c]["base"], 4) for c in FOUR}
     verdict = {

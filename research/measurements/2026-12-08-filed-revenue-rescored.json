@@ -1,0 +1,944 @@
+{
+ "run": "d6b47dd892a7",
+ "as_of": "2026-12-07",
+ "facts_newest_filed": "2026-12-03",
+ "controls": {
+  "reads_revenue": [
+   "ev_sales",
+   "roic",
+   "operating_leverage",
+   "piotroski_f_score",
+   "beneish_m_score",
+   "revenue_growth",
+   "revenue_cagr_3yr",
+   "operating_margin"
+  ],
+  "K1_rows_differing_from_the_run": {
+   "ev_sales": 0,
+   "roic": 0,
+   "operating_leverage": 0,
+   "piotroski_f_score": 0,
+   "beneish_m_score": 0,
+   "revenue_growth": 0,
+   "revenue_cagr_3yr": 0,
+   "operating_margin": 0
+  },
+  "K2": {
+   "ranked_by_run": 499,
+   "ranked_here": 499,
+   "max_composite_diff": 0.0,
+   "ranks_differing": 0
+  },
+  "share_class_lines_set_aside": [
+   "FOX",
+   "GOOG",
+   "NWS"
+  ],
+  "K1_pass": true,
+  "K2_pass": true
+ },
+ "scenarios": {
+  "filed": {
+   "coverage": {
+    "ev_sales": {
+     "base": 451,
+     "now": 442
+    },
+    "roic": {
+     "base": 450,
+     "now": 450
+    },
+    "operating_leverage": {
+     "base": 408,
+     "now": 397
+    },
+    "piotroski_f_score": {
+     "base": 496,
+     "now": 496
+    },
+    "beneish_m_score": {
+     "base": 420,
+     "now": 412
+    },
+    "revenue_growth": {
+     "base": 499,
+     "now": 489
+    },
+    "revenue_cagr_3yr": {
+     "base": 498,
+     "now": 483
+    },
+    "operating_margin": {
+     "base": 449,
+     "now": 440
+    }
+   },
+   "moves": {
+    "ranked_base": 499,
+    "ranked": 498,
+    "common": 498,
+    "spearman": 0.9989,
+    "new_top25": [
+     "EOG",
+     "ES"
+    ],
+    "top25_below_40": [],
+    "median_move": 2.0,
+    "p90_move": 6.0,
+    "max_move": 60.0,
+    "sector_median_move": {
+     "Consumer Staples": 4.0,
+     "Utilities": 2.5,
+     "Energy": 2.0,
+     "Real Estate": 2.0,
+     "Financials": 2.0,
+     "Materials": 2.0,
+     "Communication Services": 1.0,
+     "Consumer Discretionary": 1.0,
+     "Health Care": 1.0,
+     "Industrials": 1.0,
+     "Information Technology": 1.0
+    },
+    "largest_moves": [
+     {
+      "ticker": "TFC",
+      "sector": "Financials",
+      "from": 296,
+      "to": 236
+     },
+     {
+      "ticker": "MDT",
+      "sector": "Health Care",
+      "from": 188,
+      "to": 247
+     },
+     {
+      "ticker": "COR",
+      "sector": "Health Care",
+      "from": 235,
+      "to": 273
+     },
+     {
+      "ticker": "LHX",
+      "sector": "Industrials",
+      "from": 275,
+      "to": 312
+     },
+     {
+      "ticker": "DTE",
+      "sector": "Utilities",
+      "from": 341,
+      "to": 305
+     },
+     {
+      "ticker": "PM",
+      "sector": "Consumer Staples",
+      "from": 104,
+      "to": 139
+     },
+     {
+      "ticker": "BF-B",
+      "sector": "Consumer Staples",
+      "from": 194,
+      "to": 164
+     },
+     {
+      "ticker": "HBAN",
+      "sector": "Financials",
+      "from": 333,
+      "to": 360
+     },
+     {
+      "ticker": "AEE",
+      "sector": "Utilities",
+      "from": 280,
+      "to": 306
+     },
+     {
+      "ticker": "CPT",
+      "sector": "Real Estate",
+      "from": 287,
+      "to": 261
+     },
+     {
+      "ticker": "FDXF",
+      "sector": "Industrials",
+      "from": 398,
+      "to": 373
+     },
+     {
+      "ticker": "BRK-B",
+      "sector": "Financials",
+      "from": 203,
+      "to": 179
+     },
+     {
+      "ticker": "CB",
+      "sector": "Financials",
+      "from": 65,
+      "to": 80
+     },
+     {
+      "ticker": "BDX",
+      "sector": "Health Care",
+      "from": 342,
+      "to": 356
+     },
+     {
+      "ticker": "CMS",
+      "sector": "Utilities",
+      "from": 438,
+      "to": 451
+     }
+    ]
+   }
+  },
+  "none": {
+   "coverage": {
+    "ev_sales": {
+     "base": 451,
+     "now": 0
+    },
+    "roic": {
+     "base": 450,
+     "now": 450
+    },
+    "operating_leverage": {
+     "base": 408,
+     "now": 0
+    },
+    "piotroski_f_score": {
+     "base": 496,
+     "now": 492
+    },
+    "beneish_m_score": {
+     "base": 420,
+     "now": 0
+    },
+    "revenue_growth": {
+     "base": 499,
+     "now": 0
+    },
+    "revenue_cagr_3yr": {
+     "base": 498,
+     "now": 0
+    },
+    "operating_margin": {
+     "base": 449,
+     "now": 0
+    }
+   },
+   "moves": {
+    "ranked_base": 499,
+    "ranked": 497,
+    "common": 497,
+    "spearman": 0.9838,
+    "new_top25": [
+     "EOG",
+     "GDDY",
+     "NUE"
+    ],
+    "top25_below_40": [],
+    "median_move": 13.0,
+    "p90_move": 43.400000000000034,
+    "max_move": 95.0,
+    "sector_median_move": {
+     "Utilities": 22.0,
+     "Real Estate": 19.0,
+     "Materials": 18.0,
+     "Health Care": 17.0,
+     "Communication Services": 15.0,
+     "Consumer Staples": 14.5,
+     "Energy": 14.0,
+     "Industrials": 12.0,
+     "Financials": 11.0,
+     "Consumer Discretionary": 8.0,
+     "Information Technology": 8.0
+    },
+    "largest_moves": [
+     {
+      "ticker": "SBUX",
+      "sector": "Consumer Discretionary",
+      "from": 247,
+      "to": 152
+     },
+     {
+      "ticker": "DOC",
+      "sector": "Real Estate",
+      "from": 212,
+      "to": 307
+     },
+     {
+      "ticker": "DG",
+      "sector": "Consumer Staples",
+      "from": 183,
+      "to": 278
+     },
+     {
+      "ticker": "FICO",
+      "sector": "Information Technology",
+      "from": 206,
+      "to": 297
+     },
+     {
+      "ticker": "ILMN",
+      "sector": "Health Care",
+      "from": 250,
+      "to": 163
+     },
+     {
+      "ticker": "HCA",
+      "sector": "Health Care",
+      "from": 156,
+      "to": 242
+     },
+     {
+      "ticker": "CCI",
+      "sector": "Real Estate",
+      "from": 208,
+      "to": 126
+     },
+     {
+      "ticker": "SBAC",
+      "sector": "Real Estate",
+      "from": 282,
+      "to": 200
+     },
+     {
+      "ticker": "MTD",
+      "sector": "Health Care",
+      "from": 234,
+      "to": 154
+     },
+     {
+      "ticker": "TFC",
+      "sector": "Financials",
+      "from": 296,
+      "to": 219
+     },
+     {
+      "ticker": "BEN",
+      "sector": "Financials",
+      "from": 180,
+      "to": 249
+     },
+     {
+      "ticker": "FCX",
+      "sector": "Materials",
+      "from": 211,
+      "to": 144
+     },
+     {
+      "ticker": "J",
+      "sector": "Industrials",
+      "from": 351,
+      "to": 415
+     },
+     {
+      "ticker": "ALB",
+      "sector": "Materials",
+      "from": 236,
+      "to": 299
+     },
+     {
+      "ticker": "PPL",
+      "sector": "Utilities",
+      "from": 178,
+      "to": 240
+     }
+    ]
+   }
+  }
+ },
+ "periods": {
+  "no_filed_record": [
+   "RKT",
+   "SN"
+  ],
+  "no_filed_revenue_quarter": [
+   "APA",
+   "AZO",
+   "BNY",
+   "COST",
+   "DTE",
+   "FITB",
+   "RF",
+   "SKYD",
+   "SYF",
+   "TFC",
+   "VMRK",
+   "XEL"
+  ],
+  "same_quarter": 444,
+  "filed_one_quarter_behind": [
+   "AEE",
+   "BXP",
+   "CEG",
+   "CMS",
+   "DPZ",
+   "ES",
+   "ESS",
+   "KIM",
+   "PCG",
+   "PEG",
+   "PEP",
+   "WMB"
+  ],
+  "filed_further_behind": {
+   "C": 273
+  },
+  "filed_ahead": {
+   "ADI": -92,
+   "ADSK": -92,
+   "BBY": -92,
+   "BDX": -92,
+   "BF-B": -92,
+   "COR": -92,
+   "CRM": -92,
+   "CRWD": -92,
+   "DD": -273,
+   "DG": -91,
+   "DLTR": -92,
+   "FDX": -122,
+   "FERG": -426,
+   "HRL": -86,
+   "J": -94,
+   "KR": -15,
+   "LOW": -91,
+   "MDT": -91,
+   "MRVL": -92,
+   "NI": -92,
+   "NTAP": -91,
+   "OKTA": -92,
+   "RJF": -92,
+   "SJM": -92,
+   "TER": -89,
+   "TGT": -92,
+   "TJX": -92,
+   "ULTA": -92,
+   "VYLR": -273,
+   "WDAY": -92,
+   "WMT": -92,
+   "WSM": -93
+  }
+ },
+ "levels_filed_vs_yahoo": {
+  "latest fiscal year": {
+   "yahoo_had": 503,
+   "filed_has": 489,
+   "within_0.5pct": 442,
+   "share": 0.8787,
+   "over_10pct": 14,
+   "sector_share": {
+    "Financials": 0.662,
+    "Energy": 0.667,
+    "?": 0.75,
+    "Utilities": 0.767,
+    "Real Estate": 0.867,
+    "Consumer Staples": 0.875,
+    "Consumer Discretionary": 0.938,
+    "Industrials": 0.94,
+    "Health Care": 0.949,
+    "Information Technology": 0.987,
+    "Communication Services": 1.0,
+    "Materials": 1.0
+   },
+   "furthest": [
+    {
+     "ticker": "CPT",
+     "sector": "Real Estate",
+     "ratio": 0.008
+    },
+    {
+     "ticker": "MTB",
+     "sector": "Financials",
+     "ratio": 0.172
+    },
+    {
+     "ticker": "HBAN",
+     "sector": "Financials",
+     "ratio": 0.192
+    },
+    {
+     "ticker": "IBKR",
+     "sector": "Financials",
+     "ratio": 0.607
+    },
+    {
+     "ticker": "ADI",
+     "sector": "Information Technology",
+     "ratio": 1.377
+    },
+    {
+     "ticker": "J",
+     "sector": "Industrials",
+     "ratio": 1.311
+    },
+    {
+     "ticker": "BF-B",
+     "sector": "Consumer Staples",
+     "ratio": 1.294
+    },
+    {
+     "ticker": "RJF",
+     "sector": "Financials",
+     "ratio": 1.267
+    },
+    {
+     "ticker": "WMB",
+     "sector": "Energy",
+     "ratio": 1.247
+    },
+    {
+     "ticker": "BX",
+     "sector": "Financials",
+     "ratio": 1.164
+    },
+    {
+     "ticker": "MO",
+     "sector": "Consumer Staples",
+     "ratio": 1.156
+    },
+    {
+     "ticker": "RSG",
+     "sector": "Industrials",
+     "ratio": 1.147
+    }
+   ]
+  },
+  "the year before": {
+   "yahoo_had": 503,
+   "filed_has": 490,
+   "within_0.5pct": 439,
+   "share": 0.8728,
+   "over_10pct": 13,
+   "sector_share": {
+    "Financials": 0.623,
+    "Energy": 0.667,
+    "Utilities": 0.733,
+    "?": 0.75,
+    "Real Estate": 0.867,
+    "Consumer Staples": 0.875,
+    "Consumer Discretionary": 0.938,
+    "Health Care": 0.949,
+    "Industrials": 0.952,
+    "Information Technology": 0.987,
+    "Communication Services": 1.0,
+    "Materials": 1.0
+   },
+   "furthest": [
+    {
+     "ticker": "CPT",
+     "sector": "Real Estate",
+     "ratio": 0.005
+    },
+    {
+     "ticker": "MTB",
+     "sector": "Financials",
+     "ratio": 0.167
+    },
+    {
+     "ticker": "HBAN",
+     "sector": "Financials",
+     "ratio": 0.199
+    },
+    {
+     "ticker": "IBKR",
+     "sector": "Financials",
+     "ratio": 0.557
+    },
+    {
+     "ticker": "BF-B",
+     "sector": "Consumer Staples",
+     "ratio": 1.272
+    },
+    {
+     "ticker": "RJF",
+     "sector": "Financials",
+     "ratio": 1.259
+    },
+    {
+     "ticker": "BX",
+     "sector": "Financials",
+     "ratio": 1.21
+    },
+    {
+     "ticker": "WMB",
+     "sector": "Energy",
+     "ratio": 1.203
+    },
+    {
+     "ticker": "MO",
+     "sector": "Consumer Staples",
+     "ratio": 1.175
+    },
+    {
+     "ticker": "ADI",
+     "sector": "Information Technology",
+     "ratio": 1.169
+    },
+    {
+     "ticker": "RSG",
+     "sector": "Industrials",
+     "ratio": 1.149
+    },
+    {
+     "ticker": "HAS",
+     "sector": "Consumer Discretionary",
+     "ratio": 1.148
+    }
+   ]
+  },
+  "three years before": {
+   "yahoo_had": 501,
+   "filed_has": 488,
+   "within_0.5pct": 437,
+   "share": 0.8723,
+   "over_10pct": 18,
+   "sector_share": {
+    "Energy": 0.619,
+    "Financials": 0.714,
+    "Utilities": 0.733,
+    "Consumer Staples": 0.812,
+    "Real Estate": 0.867,
+    "Health Care": 0.932,
+    "Consumer Discretionary": 0.938,
+    "Communication Services": 0.947,
+    "Industrials": 0.951,
+    "Materials": 0.958,
+    "Information Technology": 0.961,
+    "?": 1.0
+   },
+   "furthest": [
+    {
+     "ticker": "PM",
+     "sector": "Consumer Staples",
+     "ratio": 2.54
+    },
+    {
+     "ticker": "CPT",
+     "sector": "Real Estate",
+     "ratio": 0.004
+    },
+    {
+     "ticker": "FITB",
+     "sector": "Financials",
+     "ratio": 0.073
+    },
+    {
+     "ticker": "HBAN",
+     "sector": "Financials",
+     "ratio": 0.182
+    },
+    {
+     "ticker": "WMB",
+     "sector": "Energy",
+     "ratio": 1.621
+    },
+    {
+     "ticker": "BRK-B",
+     "sector": "Financials",
+     "ratio": 1.29
+    },
+    {
+     "ticker": "BF-B",
+     "sector": "Consumer Staples",
+     "ratio": 1.271
+    },
+    {
+     "ticker": "IBKR",
+     "sector": "Financials",
+     "ratio": 0.732
+    },
+    {
+     "ticker": "MO",
+     "sector": "Consumer Staples",
+     "ratio": 1.213
+    },
+    {
+     "ticker": "RJF",
+     "sector": "Financials",
+     "ratio": 1.197
+    },
+    {
+     "ticker": "BX",
+     "sector": "Financials",
+     "ratio": 1.194
+    },
+    {
+     "ticker": "RSG",
+     "sector": "Industrials",
+     "ratio": 1.158
+    }
+   ]
+  },
+  "trailing twelve months": {
+   "yahoo_had": 502,
+   "filed_has": 485,
+   "within_0.5pct": 384,
+   "share": 0.7649,
+   "over_10pct": 23,
+   "sector_share": {
+    "Utilities": 0.467,
+    "Financials": 0.571,
+    "Energy": 0.619,
+    "Consumer Staples": 0.625,
+    "Real Estate": 0.655,
+    "?": 0.75,
+    "Consumer Discretionary": 0.833,
+    "Information Technology": 0.855,
+    "Industrials": 0.855,
+    "Health Care": 0.915,
+    "Communication Services": 0.947,
+    "Materials": 0.958
+   },
+   "furthest": [
+    {
+     "ticker": "CPT",
+     "sector": "Real Estate",
+     "ratio": 0.009
+    },
+    {
+     "ticker": "MTB",
+     "sector": "Financials",
+     "ratio": 0.175
+    },
+    {
+     "ticker": "HBAN",
+     "sector": "Financials",
+     "ratio": 0.18
+    },
+    {
+     "ticker": "APH",
+     "sector": "Information Technology",
+     "ratio": 1.431
+    },
+    {
+     "ticker": "IBKR",
+     "sector": "Financials",
+     "ratio": 0.619
+    },
+    {
+     "ticker": "WELL",
+     "sector": "Real Estate",
+     "ratio": 1.293
+    },
+    {
+     "ticker": "BF-B",
+     "sector": "Consumer Staples",
+     "ratio": 1.287
+    },
+    {
+     "ticker": "WMB",
+     "sector": "Energy",
+     "ratio": 1.234
+    },
+    {
+     "ticker": "APTV",
+     "sector": "Consumer Discretionary",
+     "ratio": 1.232
+    },
+    {
+     "ticker": "HON",
+     "sector": "Industrials",
+     "ratio": 1.229
+    },
+    {
+     "ticker": "IFF",
+     "sector": "Materials",
+     "ratio": 1.176
+    },
+    {
+     "ticker": "RJF",
+     "sector": "Financials",
+     "ratio": 1.169
+    }
+   ]
+  }
+ },
+ "over_10pct_on_any_horizon": {
+  "ADI": {
+   "sector": "Information Technology",
+   "latest fiscal year": 1.377,
+   "the year before": 1.169
+  },
+  "AMZN": {
+   "sector": "Consumer Discretionary",
+   "trailing twelve months": 1.112
+  },
+  "APH": {
+   "sector": "Information Technology",
+   "trailing twelve months": 1.431
+  },
+  "APTV": {
+   "sector": "Consumer Discretionary",
+   "trailing twelve months": 1.232
+  },
+  "BDX": {
+   "sector": "Health Care",
+   "latest fiscal year": 0.891
+  },
+  "BF-B": {
+   "sector": "Consumer Staples",
+   "latest fiscal year": 1.294,
+   "the year before": 1.272,
+   "three years before": 1.271,
+   "trailing twelve months": 1.287
+  },
+  "BRK-B": {
+   "sector": "Financials",
+   "the year before": 0.876,
+   "three years before": 1.29
+  },
+  "BX": {
+   "sector": "Financials",
+   "latest fiscal year": 1.164,
+   "the year before": 1.21,
+   "three years before": 1.194,
+   "trailing twelve months": 1.167
+  },
+  "CHRW": {
+   "sector": "Industrials",
+   "trailing twelve months": 1.122
+  },
+  "CPT": {
+   "sector": "Real Estate",
+   "latest fiscal year": 0.008,
+   "the year before": 0.005,
+   "three years before": 0.004,
+   "trailing twelve months": 0.009
+  },
+  "DLR": {
+   "sector": "Real Estate",
+   "trailing twelve months": 1.161
+  },
+  "EOG": {
+   "sector": "Energy",
+   "three years before": 0.871
+  },
+  "FITB": {
+   "sector": "Financials",
+   "three years before": 0.073
+  },
+  "FLEX": {
+   "sector": "Information Technology",
+   "trailing twelve months": 1.109
+  },
+  "HAS": {
+   "sector": "Consumer Discretionary",
+   "latest fiscal year": 1.141,
+   "the year before": 1.148,
+   "three years before": 1.138
+  },
+  "HBAN": {
+   "sector": "Financials",
+   "latest fiscal year": 0.192,
+   "the year before": 0.199,
+   "three years before": 0.182,
+   "trailing twelve months": 0.18
+  },
+  "HON": {
+   "sector": "Industrials",
+   "trailing twelve months": 1.229
+  },
+  "IBKR": {
+   "sector": "Financials",
+   "latest fiscal year": 0.607,
+   "the year before": 0.557,
+   "three years before": 0.732,
+   "trailing twelve months": 0.619
+  },
+  "IFF": {
+   "sector": "Materials",
+   "trailing twelve months": 1.176
+  },
+  "J": {
+   "sector": "Industrials",
+   "latest fiscal year": 1.311,
+   "three years before": 1.109,
+   "trailing twelve months": 1.11
+  },
+  "MO": {
+   "sector": "Consumer Staples",
+   "latest fiscal year": 1.156,
+   "the year before": 1.175,
+   "three years before": 1.213,
+   "trailing twelve months": 1.14
+  },
+  "MRVL": {
+   "sector": "Information Technology",
+   "trailing twelve months": 1.114
+  },
+  "MTB": {
+   "sector": "Financials",
+   "latest fiscal year": 0.172,
+   "the year before": 0.167,
+   "trailing twelve months": 0.175
+  },
+  "OXY": {
+   "sector": "Energy",
+   "trailing twelve months": 1.155
+  },
+  "PEG": {
+   "sector": "Utilities",
+   "three years before": 1.146
+  },
+  "PM": {
+   "sector": "Consumer Staples",
+   "three years before": 2.54
+  },
+  "RJF": {
+   "sector": "Financials",
+   "latest fiscal year": 1.267,
+   "the year before": 1.259,
+   "three years before": 1.197,
+   "trailing twelve months": 1.169
+  },
+  "RSG": {
+   "sector": "Industrials",
+   "latest fiscal year": 1.147,
+   "the year before": 1.149,
+   "three years before": 1.158,
+   "trailing twelve months": 1.143
+  },
+  "SNPS": {
+   "sector": "Information Technology",
+   "three years before": 1.101
+  },
+  "TER": {
+   "sector": "Information Technology",
+   "trailing twelve months": 1.12
+  },
+  "VST": {
+   "sector": "Utilities",
+   "three years before": 1.139
+  },
+  "WELL": {
+   "sector": "Real Estate",
+   "trailing twelve months": 1.293
+  },
+  "WMB": {
+   "sector": "Energy",
+   "latest fiscal year": 1.247,
+   "the year before": 1.203,
+   "three years before": 1.621,
+   "trailing twelve months": 1.234
+  }
+ },
+ "verdict": {
+  "C1_coverage": {
+   "revenue_growth": 0.98,
+   "revenue_cagr_3yr": 0.9699,
+   "ev_sales": 0.98,
+   "beneish_m_score": 0.981
+  },
+  "C1_pass": true,
+  "C2_pass": true,
+  "C3_worst_sector": [
+   "Consumer Staples",
+   4.0
+  ],
+  "C3_pass": true,
+  "all_pass": true
+ }
+}

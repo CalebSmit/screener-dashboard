@@ -13630,3 +13630,93 @@ the page is long enough to have a middle. The behaviour it tests did not change.
 - Gate 3: `index.html` 1,005,764 bytes (+326, the script lines above); `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`, none changed by this branch.
 - Gate 4: clean after the final commit.
 - Gate 5: REHEARSAL PASSED on the commit, from run `d6b47dd892a7` (page tests 381 passed, claims gate 2,483 passed, files restored byte for byte). It printed `NOT REHEARSING FROM` for both of the day's refused runs (`23476df70f5a`, `920a82ef32fd`) and `ENGINE CHANGED` for `run_screener.py` (`main`'s 12-07 commit), as the morning's did.
+
+## 2026-12-08 (owner-run, late evening) - "keep making improvements tonight before the next session": the data loop is the stalled thing, so the filings route for revenue was measured on the ranking. All three pre-written criteria hold; proposed, not built
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-08_130000-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-08_180001.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 14 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+Owner-run, 22:29 to about 23:45 CST, `logs/.owner-session` held and removed at the end. The fourth
+session of the day; it reverses nothing the others decided. **Yahoo still served no "Total Revenue"
+at 22:29** (AAPL, MAR, JPM, MRNA), so the 02:00 run of 2026-12-09 will be refused again unless that
+changes overnight. A stalled data loop outranks everything else (`CLAUDE.md`, "The two loops"), and
+the one route nobody had measured was the one the owner's option (b) depends on.
+
+### Did
+
+**`research/2026-12-08-revenue-from-the-filings.md` - Proposal status OPEN.** The first three routes
+were stand-ins and were asked "is this yesterday's number?" (98% within 0.5%). The filings cannot
+pass that and were never going to (88.5% on 2026-10-14), and the first revenue note said what
+follows: a change of input definition, "with a criterion written first". So the question measured
+was the ranking: the published 2026-12-07 run, rescored with every stock's nine revenue fields taken
+from `pit_record.statement_fields` (the research engine's reading of the filings, untouched tonight)
+and **nothing else changed** - same day, same prices, same code.
+
+- **Controls, both exact, before the comparison:** recomputing the run's own raw records reproduces
+  its eight revenue-reading metrics (0 rows differ), and `rank_month` reproduces its final scores (499
+  ranked, 0 composites or ranks differ). The second control failed as first written (502 ranked: the
+  run sets aside FOX, GOOG and NWS) and was corrected before any comparison ran.
+- **The criterion was committed with the script first** (`198799a`, 22:33): coverage of each of the
+  four metrics at 95% of before; the ranking inside the five ordinary day-to-day moves the 06:00
+  session measured (Spearman >= 0.993, <= 2 new top-25 names, none below 40, median move <= 7, 90th
+  percentile <= 26); no sector's median move over 15.
+- **Result - all three hold:** Spearman **0.9989**, **2** new top-25 names (EOG, ES - at the bound),
+  0 below 40, median move **2**, 90th percentile **6**, worst sector 4; coverage 97.0-98.1%. The same
+  day with no revenue at all: 0.9838, 3 names, median 13, 90th percentile 43, worst sector 22.
+- **As a stand-in it fails like the others**, reported with the bar unchanged: within 0.5% of
+  Yahoo's Total Revenue for 87.9%, 87.3%, 87.2% and 76.5% of stocks on the four horizons.
+- **What the ranking result hides, counted in the note's section 4:** a filed figure that is a
+  fragment (Camden 0.008 of its revenue, M&T 0.17, Huntington 0.19 - checked in the cached facts: the
+  only one of the six tags they file is a contract-revenue line); 33 stocks over 10% from Yahoo on some
+  horizon, most a consistently wider line (excise taxes, a gross tag); and revenue for a different
+  quarter from the rest of the statement for 45 stocks (32 where the filings are a quarter ahead of
+  Yahoo, 13 behind), with 12 more having no filed revenue quarter at all.
+- **So it is proposed with three conditions and not built** (section 6): one switch for the whole
+  universe, never stock by stock; a guard for the fragments, its criterion written before it is
+  measured, with C1-C3 re-measured under it; the page naming the filing and the period, and the
+  reading living in production code that does not import the research engine.
+
+Also recorded in the first revenue note (new section 7): `info["totalRevenue"]` is **not** the old
+trailing figure - Marriott's reads $7.58bn, its Operating Revenue - so that route is closed too.
+
+`OWNER_FOCUS.md`: the 2026-12-08 revenue item now carries the third option beside the two the 06:00
+session put to the owner.
+
+### Tests
+- None added: no production code changed. The measurement's own controls are in the script.
+
+### Evidence / research
+- A documented failure (two refused runs, the source checked four times today) and a measured result
+  on the screener's own published run. No return, IC or backtest figure used; `pit_record` is used as
+  a reader of filings.
+
+### Methodology changed
+- None. A change is proposed.
+
+### Tried and rejected
+- Nothing was tuned after the result. The script was edited once after it: a descriptive block (which
+  quarter each filed figure is for; which stocks are over 10%) and the header's timestamp. The
+  verdict, the scenarios and the level tables are identical between the two runs (compared), and the
+  criterion is the one at `198799a`.
+- Designing the fragment guard tonight: a guard chosen after the result by the hand that measured it
+  is a second rule tried as a near miss. Its criterion is the second reader's or builder's to write.
+
+### Set aside
+- Evening Next 1 (read the 02:00 run of 2026-12-09): not yet run.
+- Evening Next 2 and 3 (Wednesday's synthesis; Friday): not due.
+- An odd thing, not chased: the measurement script exited twice without output or error after its
+  controls, and ran clean when repeated unchanged. `python -X faulthandler -u` did not reproduce it.
+
+### Next
+1. **Read the 02:00 run of 2026-12-09.** Published: Yahoo's series is back; close the `OWNER_FOCUS.md`
+   revenue item, its `COMING_UP` line, and mark the filings proposal as no longer urgent (it stays a
+   sound thing to have ready). Refused: **second-read `research/2026-12-08-revenue-from-the-filings.md`**
+   (its section 8 says how; about four minutes to re-run) - that is the data loop's top problem and it
+   outranks Wednesday's synthesis. Accept, refuse or amend it; do not build before condition 2 has a
+   criterion in writing.
+2. If accepted: the guard first (measure, with C1-C3 under it), then the build with its frontend in
+   the same commit (`CLAUDE.md` row 0.8c), a changelog entry, and the ledger rerun `factor_engine.py`
+   will need.
+3. Friday 2026-12-11: the lab or the retrospective.
+
+### Ship gates
+GATES_FILED_PLACEHOLDER
