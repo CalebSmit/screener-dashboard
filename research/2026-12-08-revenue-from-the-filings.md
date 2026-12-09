@@ -1,6 +1,6 @@
 # Revenue from the companies' filings while Yahoo serves none: measured on the ranking (2026-12-08)
 
-**Proposal status: OPEN** - read every stock's revenue from its SEC filings while Yahoo serves no "Total Revenue" for the universe; all three criteria written before the comparison are met, and section 6 lists three things a build must settle first, each with its own criterion written before it is measured. Not built.
+**Proposal status: OPEN** - read every stock's revenue from its SEC filings while Yahoo serves no "Total Revenue" for the universe. **Second reader, 2026-12-09 (section 9): the route and conditions 1 and 3 ACCEPTED; condition 2 NOT MET - the first guard written for it failed its own pre-written criterion (10 false alarms against a limit of 5, all one construction error in the guard).** What remains is one fully specified revision of that guard (section 9.3), to be run by another session against the same criterion, unchanged. Not built.
 
 *Owner-run session, 2026-12-08 (late evening). The fourth route for the revenue outage, and the first
 that is not a stand-in from Yahoo. It is the research option (b) of the owner's 2026-12-14 decision
@@ -249,3 +249,129 @@ is the one judged here (the later commit changes only the descriptive `periods` 
 are byte-identical between the two runs, which was checked). Then decide whether section 6's three
 conditions are the right ones. Twice tonight the script exited without output or error after its
 controls and ran clean when repeated unchanged; it did not recur with `python -X faulthandler -u`.
+
+## 9. Second reader (scheduled session, 2026-12-09): the route accepted, condition 2 not met
+
+*A different reader from the one who measured sections 2-4. Yahoo still served no "Total Revenue" at
+about 09:50 CST on 2026-12-09 (AAPL, MAR, JPM, MRNA, annual and quarterly; Operating Revenue still
+served), and the 02:00 run was refused on the same four metrics - the third refusal.*
+
+### 9.1 The re-run
+
+`research/measurements/2026-12-08-filed-revenue-rescored.py` was re-run unchanged. Both controls
+exact (K1: 0 rows differ on all eight revenue-reading metrics; K2: 499 ranked, 0 ranks differ), and
+the rewritten `.json` is **byte-identical** to the committed one (`git status` clean after the run),
+so every table in section 3 stands as printed. The criterion in the script is the one at `198799a`;
+the later commit `13ee426` changes only the header's timestamp, three progress lines to stderr and
+the two descriptive blocks, as section 8 says (read in the diff).
+
+### 9.2 The decision on section 6
+
+- **Condition 1 (one switch, every stock) - ACCEPTED as written.** It is what answers the refusal of
+  2026-10-15 (section 5): a percentile means something only among figures defined one way. One
+  addition: the switch's state belongs in `kpis` as well as in the methodology version, so the page
+  and the bot read the same fact; and the day Yahoo's series returns, the switch back is measured the
+  way section 3 was, against a bound the builder writes first (section 3's C2 is the natural one).
+- **Condition 3 (the page says what it shows; no `pit_record` import) - ACCEPTED as written.** A
+  revenue row naming a source its number did not come from would break the rule that every number on
+  the page is checkable from the page (owner, 2026-10-06).
+- **Condition 2 (a guard for fragments) - NOT MET.** The guard below was written by this reader and
+  committed with its criterion before it ran (`6224e8f`), and it failed.
+
+**The guard as written.** Revenue is the top line, so no company's revenue is smaller than its gross
+profit, operating income, pretax income or net income. A stock failed if its filed fiscal-year or
+trailing-twelve-month revenue was below the largest of Yahoo's `grossProfit`, `_gp_a0`, `ebit`,
+`ebit_annual`, `pretaxIncome`, `netIncome`, `_ni_a0`, or its filed prior-year revenue below the
+largest of the prior-year lines; a failing stock has all its revenue fields left empty. Every one of
+those Yahoo lines is still served in the outage - checked on the refused 02:00 run of 12-09 before
+the guard was written (the same count for every line as on 12-07; totalRevenue 0).
+
+**Criterion:** G1 it fails CPT, MTB and HBAN; G2 at most 5 false alarms (stocks failed whose filed
+figure is within 10% of Yahoo's on every horizon); G3 section 3's C1-C3 still hold, thresholds
+unchanged. Result (`research/measurements/2026-12-09-filed-revenue-fragment-guard.json`):
+
+| | Result | Needed |
+|---|---|---|
+| G1: CPT, MTB, HBAN failed | **all three** | all three |
+| G2: false alarms | **10** - APP, INCY, LLY, NVDA, PLTR, RDDT, REGN, SNDK, TPL, VICI | <= 5 |
+| G3/C1: coverage, worst metric | `revenue_cagr_3yr` **94.2%** | >= 95% |
+| G3/C2: Spearman; new top-25; median / p90 move | 0.9986; 2 (EOG, ES); 2 / 8 | as section 3 |
+| G3/C3: worst sector's median move | 4 | <= 15 |
+
+**FAILED on G2 and on C1.** It also failed IBKR, whose filed line is net of interest expense (section
+4a) - not a fragment, and counted neither way by G2 because it is more than 10% from Yahoo's figure.
+It cannot see Fifth Third's three-years-ago fragment (no referee for that year), and it lets through
+every consistently wider or narrower line of section 4(b), as intended.
+
+**Why it failed, read from the output, not tuned.** All ten false alarms fire on the
+*latest-fiscal-year* comparison and on **trailing-twelve-month** profit lines only - `grossProfit`,
+`ebit`, `pretaxIncome` (the record's unsuffixed lines are trailing; `factor_engine.py` ~1500-1615).
+These are fast growers: NVIDIA's trailing gross profit ($229.7bn) exceeds its last fiscal year's
+revenue ($215.9bn); Palantir's is 1.38 times it. No fiscal-year line (`_gp_a0`, `ebit_annual`,
+`_ni_a0`) exceeded fiscal-year revenue for any of the ten. The guard compared two different
+twelve-month periods: a construction error in the guard, not evidence that revenue cannot be
+refereed by the profit lines.
+
+### 9.3 What remains: one revision, specified here so nobody chooses it after seeing its result
+
+This session's rule holds - no second guard was run today. Because the failure is a period mismatch,
+the next session may run **exactly one** revised guard, defined now:
+
+- filed **latest fiscal year** revenue against the largest positive of `_gp_a0`, `ebit_annual`,
+  `_ni_a0` (the fiscal-year lines);
+- filed **prior fiscal year** revenue against the largest positive of `_gp_a1`, `ebit_prior`,
+  `_ni_a1` (`ebit_prior` is the annual statement's column 1, `factor_engine.py` ~1594);
+- **no** trailing-twelve-month comparison, and nothing else changed: a stock failing either
+  comparison has all its revenue fields left empty, as before.
+
+Judged by **G1-G3 unchanged** (the script's constants; only `NOW_LINES`, `PRIOR_LINES` and the
+horizons `guard_fails` reads change). If it fails, the proposal fails condition 2 and is REFUSED, with
+no third guard. If it passes, condition 2 is met and the build may start - the note's author, this
+reader and the guard's runner then being three different sessions. Whether the revision catches the
+fragments is not known here; that is the measurement's job.
+
+### 9.4 Synthesis: what filed revenue does to the rest of the screener
+
+Wednesday's subject is whatever has changed the methodology since the last synthesis (2026-11-25).
+The changelog holds one entry since then (2026-11-26, the options panel's own implied volatilities:
+context only, scored nowhere), so the one change on the table - this proposal - is the subject.
+
+**Where revenue sits in the composite** (`config.yaml` weights on 2026-12-09):
+
+| Metric | Category, weight in it | Composite points | What filed revenue does to it |
+|---|---|---|---|
+| `revenue_growth` | Growth, 25% | 3.25 | a ratio of one period to another: a consistent difference of line cancels (section 3) |
+| `revenue_cagr_3yr` | Growth, 15% | 1.95 | the same over three years - and the one horizon no guard here referees (FITB) |
+| `ev_sales` | Valuation, 10% | 2.2 | the only level: Yahoo's EV over a filed figure, so section 4(b)'s 1.1-1.4x stocks read 12-30% cheap |
+| `beneish_m_score` | Quality, 8% | 1.76 | its sales and gross-margin indexes are year-on-year ratios; banks already excluded |
+| `piotroski_f_score` | Quality, 16% | part of 3.52 | two of nine signals (gross margin, asset turnover), both year on year: Yahoo's gross profit over filed revenue, which cancels where the line is consistent |
+| `operating_leverage`, `operating_margin` | weight 0 | 0 | shown on the page only |
+
+That is **9.16** of 100 points directly, plus two of Piotroski's nine signals. Three findings:
+
+1. **Growth is the category this decides.** 5.2 of Growth's 13 points are revenue; the other 7.8 are
+   forward EPS growth (analysts, via Yahoo) and sustainable growth (Yahoo's ROE and payout). Under the
+   switch Growth mixes a filed top line with Yahoo's bottom line and analysts' estimates in one score.
+   That is acceptable for section 3's reason - every stock is mixed the same way, and each growth rate
+   is a ratio within one source - but for the 45 stocks of section 4(c) it changes what the category
+   says: their revenue growth would describe a quarter fresher or staler than their earnings. **The
+   build's condition 3 therefore reaches the Growth panel, not only the revenue rows.**
+2. **EV/sales is the one place the source difference is a level, not a ratio**, and it is
+   Valuation's only revenue metric (10% of 22). The stocks whose filed line is wider (excise taxes:
+   MO, BF-B; gross of pass-through: WMB - `research/2026-10-14-yahoo-vs-sec.md`) are exactly the ones
+   whose EV/sales would flatter them. Valuation keeps EV/EBITDA (25%), FCF yield (45%) and earnings
+   yield (20%) unchanged, so the distortion is bounded by EV/sales' 2.2 points and confined to roughly
+   the 33 stocks section 4(b) counts. That is not an argument against the switch; it says EV/sales is
+   the first row to check the day it flips, and the build's test should pin one such stock's row to
+   its source.
+3. **Nothing becomes redundant and no overlap grows.** The switch changes an input's source, not what
+   a metric measures or how categories combine, so the factor-correlation and weight-sensitivity
+   surfaces need no change, and section 3 already shows the composite moving inside an ordinary day.
+   Momentum, Risk, Revisions, Size and Investment read no revenue (`asset_growth` reads total assets).
+
+**One property of the screener the outage has made visible.** Since 2026-11-19 a *category* a stock
+cannot be scored on counts at 50; but four *metrics* missing for every stock have their weight shared
+within their categories, which is why the health gate refuses the run rather than letting 9 points
+move unannounced. The gate and this route are two halves of one design - the gate stops a
+measurement change publishing unannounced, and the filings route, once guarded, is the announced
+one. Neither should be loosened to make the other unnecessary.
