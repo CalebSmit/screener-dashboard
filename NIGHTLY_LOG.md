@@ -14134,3 +14134,10 @@ date is 35 days old and passes 40 on 2026-12-14 if nothing publishes - the cause
 2. When a run first publishes on filed revenue: check FITB's `revenue_cagr_3yr` row by hand (the
    residual the guard cannot see) and write it into the note's section 9.5.
 3. `OWNER_FOCUS.md` "Fewer words" item 2 (Market backdrop) when the revenue build is in.
+
+### Ship gates
+- Gate 1: **4,797 passed, 1 skipped** (5:06) - the baseline's 4,786 plus this session's 11; run on the committed tree but for this section.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: no payload file and not `index.html` changed (`git diff origin/main` empty for all four; `index.html` 1,008,576 bytes). `node --check` needs an approval this session lacks; the runner runs it.
+- Gate 4: clean after the final commit.
+- Gate 5: **REHEARSAL PASSED** (from run `d6b47dd892a7`; all five regenerated files unchanged; page tests 381 passed; claims gate 2,536 passed; restored byte for byte). ENGINE CHANGED named `run_screener.py` and `track_record.py`, both from earlier sessions; `filed_revenue.py` is imported by nothing the run executes.
