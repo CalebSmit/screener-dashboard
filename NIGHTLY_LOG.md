@@ -13724,3 +13724,18 @@ session put to the owner.
 - Gate 3: `index.html` 1,005,764 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`; none changed by this branch.
 - Gate 4: clean after the final commit.
 - Gate 5: **REHEARSAL PASSED on the third run** (from run `d6b47dd892a7`; all five regenerated files unchanged from the published ones; page tests 381 passed; claims gate 2,483 passed; restored byte for byte). **The first two runs were stopped without a verdict** - exit 1, no traceback, at 23:00 and 23:03, about 60 and 118 tests into the page tests - the same silent stop that hit the measurement script twice at 22:34-22:40, and the pattern of 2026-12-02 and 12-03 around the same hour (cause outside the project, not found). The tree was clean after each. The third run used `> file 2> file` with no pipe, the form that has survived before.
+
+### After the merge, the same session (to about 23:35)
+- **`CLAUDE.md`, priority 1's revenue paragraph brought level** (rule 9): it still pointed at "the
+  `.info` trailing figure" and "filed revenue, 91% agreement" as the routes left. It now says the
+  three Yahoo routes are refused, the `.info` figure is not the old number, and the filings route is
+  OPEN in its own note - **not to be built before that note's section 6 is met.** Merged on its own;
+  prose only, so gate 5 was not needed (`REHEARSAL NOT NEEDED`); gate 1 **4,753 passed, 1 skipped** (5:44) on the tree merged but for this figure.
+- **Looked at the phone pages after the day's sessions** (the 13:00 one changed `research.html`):
+  no sideways overflow and nothing wider than the screen outside a scroller at 375 or 320px on
+  `research.html` or `lab.html`; `research.html` 3,048px on load at 375px, the lab's overview 3,385px;
+  the dashboard home reads in order at 4,673px. Nothing to fix.
+- **The page's own stale notice was read and left as it is**: "These figures are from the run of
+  Monday, Dec 7 ... N weekday runs since then have not [appeared]" is true and enough. Saying *why*
+  would need a channel from the data loop to the page (a published status file), which is a change
+  to `data-run.ps1` and not one to make at midnight.

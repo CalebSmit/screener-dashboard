@@ -937,8 +937,13 @@ record here in either direction.
 for every stock and `check_run_health` rightly refused the run. The fallback was measured against a
 criterion written first (98% of stocks within 0.5%) and **refused: 86%** - Marriott's Operating Revenue
 is 0.27 of its Total Revenue, Moderna's 1.72. Do not build it, and do not loosen the gate to publish
-without the four metrics. `research/2026-12-08-yahoo-stopped-returning-total-revenue.md` section 5 says
-what is known about the other routes (the `.info` trailing figure; filed revenue, 91% agreement).
+without the four metrics. `research/2026-12-08-yahoo-stopped-returning-total-revenue.md` has the three
+Yahoo routes, all refused (the `.info` trailing figure is not the old number either - section 7).
+**The filings are the one route that held up, and as a change of definition, not a stand-in**
+(`research/2026-12-08-revenue-from-the-filings.md`, OPEN): the 12-07 run rescored on filed revenue moves
+the median stock 2 places (13 with no revenue). **Do not build it before that note's section 6 is met** -
+for a few stocks the filed figure is a fragment (Camden's is 0.8% of its revenue), and the guard for
+that needs its criterion written before it is measured.
 
 **6. Investor profile selector - M1-M3 SHIPPED 2026-10-09 (owner-run).** A Weighting selector on
 the rankings table; profiles from `presets.py`, composites computed at build time by the engine with
