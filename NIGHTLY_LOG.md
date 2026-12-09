@@ -13938,3 +13938,14 @@ today's real status): no sideways overflow, no page errors, payload byte-identic
 - Gate 3: `index.html` 1,008,576 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`; no payload file changed (`rebuild_page.py`: byte-identical).
 - Gate 4: clean after the final commit.
 - Gate 5: **REHEARSAL PASSED** first time (from run `d6b47dd892a7`, passing over three emptied runs; all five regenerated files unchanged from the committed ones; page tests 381 passed; claims gate 2,532 passed; restored byte for byte). ENGINE CHANGED named `run_screener.py` and `track_record.py`, both from earlier sessions; this branch changes no scoring code.
+
+### After the merge, the same session (11:20)
+- Merged as `6a3fe58`, tagged `good/2026-12-09-owner-held-back-fewer-words`. The brief was then
+  regenerated with its own generator (`python scripts/write_brief.py`) and pushed as a single-file
+  commit, `a7b4ae8`, so the status line did not have to wait for the 13:00 session.
+- **Verified on the live site at 11:21, desktop and 375px, no page errors.** The hero's notice reads:
+  "These figures are from the run of Monday, Dec 7. 2 weekday runs since then have not published, so
+  prices and scores may be behind the market. The run of Wednesday, Dec 9 was held back: 4 inputs
+  (Beneish M-Score, EV/Sales, Revenue CAGR (3Y), Revenue Growth) came back empty for every company."
+  So **Next 2 above is done**; the "first reaches readers with the next brief" line in Did is
+  superseded by this.
