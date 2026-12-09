@@ -92,3 +92,65 @@ def test_no_budget_covers_a_caveat():
     """The budgets are for explanation. A caveat is cut by an editor reading it, never by a word count."""
     for cls in NOTE_CLASSES:
         assert not re.search(r"caveat|disclaimer-strong|tr-caveats|hero-tested|kpi-caveat", cls) or cls == "footer-disclaimer"
+
+
+# ---------------------------------------------------------------- Market backdrop (2026-12-09)
+def test_a_market_reading_is_todays_figure_and_its_research_word_for_word():
+    """The research under each reading was moved behind a heading, not shortened: every clause in it
+    corrects something once printed wrong and has a test of its own. `text`, which those tests read,
+    is still the two parts joined - so nothing they check can have left the page."""
+    import market_context as mc
+    summ = {"T10Y3M": {"last": -0.2}, "BAA10Y": {"last": 3.1, "pct_10y": 80.0},
+            "VIXCLS": {"last": 31.0, "median_10y": 17.0}, "CPIAUCSL": {"last": 3.0, "date": "2026-10-01"},
+            "UNRATE": {"last": 4.6}}
+    rs = {r["k"]: r for r in mc.readings(summ, 0.6, "real-time")}
+    assert set(rs) == {"curve", "credit", "vol", "inflation", "jobs"}
+    for k, r in rs.items():
+        assert r["text"] == (r["now"] + " " + r["why"]).strip(), k
+        assert len(r["now"].split()) <= 30, (k, r["now"])          # today's figure is one or two lines
+        assert ("(" not in r["now"]) or k in ("inflation", "jobs"), (k, r["now"])   # no citation in it
+    assert rs["inflation"]["why"] == ""                             # nothing folded where nothing is cited
+    for k in ("curve", "credit", "vol", "jobs"):
+        assert len(rs[k]["why"].split()) >= 30, k
+
+
+def test_the_research_is_open_when_the_reading_is_in_the_state_it_is_about():
+    """Folded by default; at the state the research describes (an inverted curve, wide spreads,
+    elevated volatility, a triggered Sahm rule) it is laid out beside the figure."""
+    import market_context as mc
+    calm = {"T10Y3M": {"last": 1.2}, "BAA10Y": {"last": 1.5, "pct_10y": 10.0},
+            "VIXCLS": {"last": 14.0, "median_10y": 17.0}, "UNRATE": {"last": 4.0}}
+    assert not [r["k"] for r in mc.readings(calm, 0.0, "real-time") if r.get("open")]
+    alarm = {"T10Y3M": {"last": -0.2}, "BAA10Y": {"last": 3.1, "pct_10y": 80.0},
+             "VIXCLS": {"last": 31.0, "median_10y": 17.0}, "UNRATE": {"last": 4.6}}
+    assert {r["k"] for r in mc.readings(alarm, 0.6, "real-time") if r.get("open")} == {"curve", "credit", "vol", "jobs"}
+    for k, state in mc.OPEN_WHEN.items():
+        assert state in mc.READING_BANDS[k]["states"], (k, state)
+
+
+def test_the_page_prints_the_figure_and_folds_the_research(page):
+    js = page
+    assert "<summary>What the research says</summary>" in js
+    assert "'<p>' + escapeHtml(now) + '</p>'" in js
+    assert "(r.open ? ' open' : '')" in js
+    assert '<details class="why-panel mk-factors"><summary>How this connects to the factors</summary>' in js
+    # paper lays out what the screen folds
+    assert "details.mk-why:not([open]), details.mk-factors:not([open])" in js
+    # and the three-line clamp it replaces is gone
+    assert "m-clamped" not in js and "Read more" not in js
+
+
+def test_the_payload_carries_each_reading_once():
+    """`_market_block` rebuilds the words from the stored numbers with the function that wrote them
+    and ships `now` and `why`, not a third copy joined."""
+    import generate_dashboard as G
+    import market_context as mc
+    stored = mc.load()
+    if not stored or not stored.get("readings"):
+        pytest.skip("MISSING DATA: no stored market backdrop")
+    block = G._market_block({})
+    assert [(r["k"], r["state"], r["title"]) for r in block["readings"]] == \
+           [(r["k"], r["state"], r["title"]) for r in stored["readings"]]
+    for r in block["readings"]:
+        assert "text" not in r and r["now"], r
+    assert block["factor_notes"] == mc.FACTOR_NOTES

@@ -311,20 +311,31 @@ def test_on_a_phone_market_backdrop_opens_to_labels_and_gauges(browser):
             pytest.skip("MISSING DATA: this run published no market backdrop")
         page.evaluate("if (document.getElementById('sec-market').classList.contains('collapsed')) toggleSection('sec-market')")
         page.wait_for_function("document.querySelectorAll('#sec-market .mk-reading').length > 0", timeout=20000)
-        page.wait_for_function("document.querySelectorAll('#sec-market .mk-reading.m-clamped .m-more').length > 0", timeout=5000)
+        # Since 2026-12-09 a reading is its label, its gauge and today's figure in full; the research
+        # behind it is a heading that opens, at every width (it was a three-line clamp on a phone).
         got = page.evaluate("""() => { const host = document.getElementById('sec-market');
             const rs = [...host.querySelectorAll('.mk-reading')], gs = [...host.querySelectorAll('.mk-group')];
-            const p = rs[0].querySelector('p:not(.mk-gloss)');
-            return { readings: rs.length, buttons: host.querySelectorAll('.mk-reading > .m-more').length,
+            const M = window.SCREENER_CONTEXT.market.readings;
+            return { readings: rs.length, withWhy: M.filter(r => r.why).length, alert: M.filter(r => r.open).length,
+                     details: host.querySelectorAll('.mk-reading > details.mk-why').length,
+                     open: host.querySelectorAll('.mk-reading > details.mk-why[open]').length,
+                     heads1: [...new Set([...host.querySelectorAll('details.mk-why > summary')].map(s => s.textContent.trim()))],
                      gauges: rs.filter(r => r.querySelector('.mk-r-h').getClientRects().length > 0).length,
-                     clipped: p.scrollHeight > p.clientHeight + 2, groups: gs.length,
+                     whole: rs.filter(r => { const p = r.querySelector(':scope > p'); return p && p.scrollHeight <= p.clientHeight + 2; }).length,
+                     figures: rs.map((r, i) => r.querySelector(':scope > p').textContent === M[i].now).filter(Boolean).length,
+                     tap: Math.min(...[...host.querySelectorAll('details.mk-why > summary')].map(s => s.getBoundingClientRect().height)),
+                     groups: gs.length,
                      grids: gs.filter(g => g.querySelector('.mk-grid').getClientRects().length > 0).length,
                      heads: gs.filter(g => g.querySelector('.mk-group-h').getAttribute('aria-expanded') === 'false').length }; }""")
-        assert got["buttons"] == got["readings"] == got["gauges"], got
+        assert got["readings"] == got["gauges"] == got["whole"] == got["figures"], got
+        assert got["details"] == got["withWhy"] >= 1 and got["open"] == got["alert"], got
+        assert got["heads1"] == ["What the research says"] and got["tap"] >= 40, got
         assert got["groups"] >= 1 and got["grids"] == 0 and got["heads"] == got["groups"], got
-        page.click("#sec-market .mk-reading .m-more")
-        assert page.evaluate("""() => { const r = document.querySelector('#sec-market .mk-reading'), p = r.querySelector('p:not(.mk-gloss)');
-            return r.classList.contains('m-open') && p.scrollHeight <= p.clientHeight + 2 && r.querySelector('.m-more').textContent === 'Show less'; }""")
+        page.evaluate("document.querySelector('#sec-market details.mk-why:not([open]) > summary').scrollIntoView({block: 'center'})")
+        page.click("#sec-market details.mk-why:not([open]) > summary")
+        assert page.evaluate("""() => { const d = [...document.querySelectorAll('#sec-market details.mk-why')].find(x => x.open);
+            const p = d && d.querySelector('p'); const M = window.SCREENER_CONTEXT.market.readings;
+            return !!p && p.getClientRects().length > 0 && M.some(r => r.why === p.textContent); }""")
         page.click("#sec-market .mk-group .mk-group-h")
         assert page.evaluate("""() => { const g = document.querySelector('#sec-market .mk-group');
             return g.querySelector('.mk-grid').getClientRects().length > 0 && g.querySelector('.mk-group-h').getAttribute('aria-expanded') === 'true'; }""")

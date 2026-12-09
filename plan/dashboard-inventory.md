@@ -20,6 +20,14 @@
   "Reports earnings on ..."). The best peer left the sentence (the peer table has it). "Read with care"
   now says a category with no score "counts at 50, the sector median" where it carries points, and
   "reweighted" only where it carries none. Median 268 -> 192 words a stock.
+- **Market backdrop shows the figure and folds the research (afternoon).** A reading card is title, state,
+  gauge and `now` (one or two sentences); `details.why-panel.mk-why` "What the research says" holds `why`
+  and, for the labor market, the Sahm gloss; it renders `open` when the reading is in the state the
+  research is about (`market_context.OPEN_WHEN`: inverted, wide, elevated, triggered). "How this connects
+  to the factors" is `details.mk-factors`. Print opens both. The phone's three-line clamp and its "Read
+  more" button are gone. `generate_dashboard._market_block` rebuilds the words from the stored numbers
+  with `market_context.readings`, so wording follows the code, and ships `now` + `why` (no `text`).
+  `tests/test_fewer_words.py` (last four), `tests/test_phone_pass.py`.
 
 **2026-12-08 (owner-run, evening, the phone ranking's first page):** owner - *"Yes, 25 rows"*. Below 760px
 the ranking opens on **25** rows, then "Show the next 50" (`PHONE_FIRST = 25`, `PHONE_STEP = 50`, so the

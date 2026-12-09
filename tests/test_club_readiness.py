@@ -667,6 +667,10 @@ def test_the_glosses_render_on_a_phone(browser):
         assert "Implied volatility is" in text and "Put skew is" in text and "Rule 10b5-1 plan is" in text
         page.evaluate("closeModal(); goToSection('sec-market')")
         page.wait_for_selector(".mk-gloss", state="attached", timeout=15000)
+        # since 2026-12-09 the gloss sits with the research it explains, behind the reading's
+        # "What the research says"; tap that heading and it has to be on screen, not just in the DOM
+        page.evaluate("document.querySelector('.mk-gloss').closest('details').querySelector('summary').click()")
+        page.wait_for_function("document.querySelector('.mk-gloss').getClientRects().length > 0", timeout=5000)
         assert "averaged over three months" in page.inner_text(".mk-gloss")
         assert _no_sideways_scroll(page)
         assert errors == []

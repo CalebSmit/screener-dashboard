@@ -41,8 +41,11 @@ Two things still outrank this file, and neither is negotiable:
      false sentence:** for 5 stocks "Read with care" said a category the stock could not be scored on
      had been "reweighted", while the lead said, correctly, that it counts at 50.
      `tests/test_stock_summary.py::test_the_whole_account_stays_short` holds the length.
-  2. **Market backdrop**: the reading first, one line each; the research paragraph behind a heading that
-     opens. The `context.*` claims must still be checked by behaviour.
+  2. **Market backdrop - DONE 2026-12-09 (owner-run, afternoon), and live.** Each reading is today's
+     figure; its research is behind "What the research says" (open by itself when the reading is in the
+     state the research is about); "How this connects to the factors" opens too. Opened section at
+     1440px: 1,187 -> 763 words; on a phone 831 -> 431 words and 3,403px -> 2,757px. **The research was
+     moved, not shortened** - every clause in it has a test.
   3. **A stock's "Before you decide"**: the research paragraphs are clamped to a few lines already;
      shorten the text itself.
   4. **The tested page, the lab's front page, then the Methodology's opening summary.**
