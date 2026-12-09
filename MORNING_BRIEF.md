@@ -1,4 +1,4 @@
-# Morning Brief - Wednesday 09 December 2026, 02:23
+# Morning Brief - Wednesday 09 December 2026, 09:27
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -7,7 +7,7 @@ history is in `NIGHTLY_LOG.md`.
 
 | | |
 |---|---|
-| Data run (2 AM) | **refused by its publish gates (health check)** - last ran today |
+| Data run (2 AM) | **failed** - last ran today |
 | Code session (latest) | **completed** - last ran today |
 | Dashboard data from | 2026-12-07 02:00 |
 | Stocks scored | 499 |
@@ -18,9 +18,6 @@ history is in `NIGHTLY_LOG.md`.
 | Shipped to readers | 15 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 456/456 within 0.5%; operating cash flow 442/443 within 0.5%; net income 430/454 within 0.5%; market value 448/483 within 5%; 26 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 5 days ago |
-| Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); EXPE (#4: equity 6.2% of assets); PSX (#8: net income 1.28x after-tax operating income); NTAP (#10: a period behind its filings); TPR (#11: equity 5.2% of assets); BBY (#12: a period behind its filings); DXCM (#13: operating cash flow 36% off the filing); CF (#14: net income 15% off the filing); ES (#24: a period behind its filings) |
-| Data run timing | **23 min** total; slowest `fetch.tickers` 600 s, `snapshot` 348 s, `fetch.retry` 159 s; **45 tickers rate-limited** |
 | Code-session login | 2026-12-30 20:32 (21 days) |
 | Context coverage | options usable 422/499 (77 quotes-closed) - insider from SEC 499/499 - earnings variability 438 |
 
@@ -42,12 +39,13 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## Things that needed attention
 
-- Run is DEGRADED. Refusing to publish.
-- Run discarded by health check - the live dashboard is unchanged.
+- Screener exited 1. Discarding partial output.
+- Data run failed - the code loop will see this in logs/ and should treat it as top priority.
 - GATE 5 note: ENGINE CHANGED since run d6b47dd892a7 was scored (run_screener.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `d7209fa brief: data run 2026-12-09`
 - `2e3421d NIGHTLY_LOG 2026-12-08 (late evening): the follow-up's gate 1`
 - `4dd33be CLAUDE.md priority 1: the revenue routes as they stand tonight; NIGHTLY_LOG: after the merge`
 - `4b3d08b NIGHTLY_LOG 2026-12-08 (late evening): ship gates`
@@ -62,7 +60,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `46f1064 Registrant rule built: presample and extended months rebuilt, all 34 ledger rows rerun, five criteria met`
 - `6fd55ca wip: research engine rerun on the rebuilt presample months (32 of 34 rows)`
 - `fcf5c6a wip: research page states the survivorship test's first result beside a rerun on rebuilt months`
-- `3d069d9 wip: research page reads the second reading of the rebuilt months and accounts for the duplicates it no longer has`
 
 ## The session's own account
 
