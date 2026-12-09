@@ -117,7 +117,7 @@ def test_the_rank_sentence_says_a_gap_counted_at_50():
               "contrib": {c: (6.5 if c == "momentum" else 5.0 if c == "risk" else 10.0)
                           for c in CATS}}
     s = stock_summary._sentence_rank(detail, 499)
-    assert "its 6 category scores, with the 2 it could not be scored on counted at 50" in s
+    assert "The 2 categories it could not be scored on count at 50, the sector median." in s
     assert not stock_summary.advice_terms_in(s)
 
 
@@ -125,7 +125,7 @@ def test_the_rank_sentence_is_unchanged_for_a_fully_scored_stock():
     detail = {"rank": 1, "composite": 73.4, "cat_scores": {c: 60.0 for c in CATS},
               "contrib": {c: 1.0 for c in CATS}}
     s = stock_summary._sentence_rank(detail, 499)
-    assert "counted at 50" not in s and "its 8 category scores" in s
+    assert "at 50" not in s and "could not be scored" not in s
 
 
 def test_the_methodology_page_states_the_rule_and_not_the_old_one():
@@ -155,3 +155,57 @@ def test_the_checker_refuses_a_payload_that_states_a_different_constant():
     weights = {"factor_weights": dict(FW), "missing_category_score": 40.0}
     with pytest.raises(ValueError):
         calc_trace.composite_trace(weights, {"cat_scores": {c: 50.0 for c in CATS}})
+
+
+def test_read_with_care_says_a_gap_counts_at_50_and_not_that_it_was_reweighted():
+    """Until 2026-12-09 the sheet contradicted itself for every stock with a gap: its lead said the
+    category "counted at 50, the sector median" and its Read with care line said "the remaining
+    categories were reweighted to fill the gap" - the rule row 0.8m replaced on 2026-11-19. Five
+    stocks on the 2026-12-07 run (Domino's Investment contribution: 2.5 = 50 x 5%)."""
+    detail = {"rank": 3, "composite": 72.36, "metric_count": 16, "metric_total": 27,
+              "cat_scores": {c: (None if c in ("momentum", "risk") else 80.0) for c in CATS},
+              "contrib": {c: (6.5 if c == "momentum" else 5.0 if c == "risk" else 10.0)
+                          for c in CATS}}
+    s = stock_summary._sentence_confidence(detail)
+    assert ("Momentum and Risk could not be scored for this stock and count at 50, "
+            "the sector median.") in s
+    assert "reweighted" not in s
+
+    one = dict(detail, cat_scores={c: (None if c == "investment" else 80.0) for c in CATS},
+               contrib={c: (2.5 if c == "investment" else 10.0) for c in CATS})
+    s1 = stock_summary._sentence_confidence(one)
+    assert "Investment could not be scored for this stock and counts at 50, the sector median." in s1
+
+
+def test_a_category_that_carries_no_points_is_still_called_reweighted():
+    """The other case stays as it was: no score and no contribution is a category whose weight
+    went to the others (a run from before the rule, or a category switched off)."""
+    detail = {"rank": 3, "composite": 60.0, "metric_count": 20, "metric_total": 27,
+              "cat_scores": {c: (None if c == "risk" else 80.0) for c in CATS},
+              "contrib": {c: (None if c == "risk" else 10.0) for c in CATS}}
+    s = stock_summary._sentence_confidence(detail)
+    assert "Risk could not be scored" in s and "reweighted" in s and "at 50" not in s
+
+
+def test_the_lead_and_read_with_care_agree_on_every_published_stock():
+    """Premise-checked against the payload: wherever the lead says a category counts at 50, Read
+    with care names that category and says the same, and never that it was reweighted."""
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / "scripts"))
+    import check_run_health
+    payload = check_run_health.load_payload(root)
+    if not payload:
+        pytest.skip("MISSING DATA: no published payload")
+    labels = stock_summary.CAT_LABELS
+    for t, d in (payload.get("stock_detail") or {}).items():
+        filled = stock_summary._filled_categories(d)
+        conf = stock_summary._sentence_confidence(d) or ""
+        lead = stock_summary._sentence_rank(d, 499) or ""
+        assert ("could not be scored on" in lead) == bool(filled), t
+        for c in filled:
+            assert labels[c] in conf and "at 50, the sector median" in conf, (t, conf)
+        if filled and not [c for c in CATS if d.get("cat_scores", {}).get(c) is None
+                           and c not in filled]:
+            assert "reweighted" not in conf, (t, conf)

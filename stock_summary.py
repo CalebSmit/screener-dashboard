@@ -166,6 +166,11 @@ def _pctile_phrase(p: float) -> str:
     return f"the {_ordinal(n)}"
 
 
+def _pctile_short(p: float) -> str:
+    """``_pctile_phrase`` without its article: "97th", "lowest", "highest"."""
+    return _pctile_phrase(p)[len("the "):]
+
+
 def _fmt_metric(value, fmt: str) -> str:
     """Mirror of ``fmtMetric`` in the emitted JS, so prose and table agree."""
     if value is None:
@@ -299,24 +304,27 @@ def _sentence_rank(detail: dict, universe_size: int) -> str | None:
         # can check the division.
         share = (n - rank) / (n - 1) * 100
         sentence += f", ahead of {_share_text(share, rank, n)}% of the other {n - 1} stocks"
-    n_cats = len(_scored_categories(detail))
-    cat_phrase = (
-        f"its {n_cats} category scores" if n_cats else "its category scores"
-    )
-    # Since 2026-11-19 a category the stock could not be scored on still counts, at the sector
-    # median (factor_engine.MISSING_CATEGORY_SCORE): it is the one with no score and a positive
-    # contribution. Said here so "its 6 category scores" is not read as "6 of 8 weighted".
-    _contrib = detail.get("contrib") or {}
-    _scores = detail.get("cat_scores") or {}
-    n_filled = sum(1 for c in CATEGORIES
-                   if _num(_scores.get(c)) is None and (_num(_contrib.get(c)) or 0) > 0)
-    if n_cats and n_filled:
-        cat_phrase += (f", with the {'one' if n_filled == 1 else n_filled} it could not be "
-                       f"scored on counted at 50, the sector median,")
-    return (
-        f"{sentence}. Its composite of {composite:.1f} is a 0–100 score "
-        f"built from {cat_phrase} and their weights, not a percentile."
-    )
+    # Shortened 2026-12-09 (owner: fewer words). The sentence no longer counts the stock's
+    # category scores - "How it adds up" prints every one - so it cannot miscount them either
+    # (the 2026-10-07 hazard). What it keeps is the caveat: since 2026-11-19 a category the
+    # stock could not be scored on still counts, at the sector median
+    # (factor_engine.MISSING_CATEGORY_SCORE) - the one with no score and a positive contribution.
+    filled = _filled_categories(detail)
+    gap = ""
+    if filled:
+        gap = (" The one category it could not be scored on counts at 50, the sector median."
+               if len(filled) == 1 else
+               f" The {len(filled)} categories it could not be scored on count at 50, "
+               f"the sector median.")
+    return f"{sentence}. Composite {composite:.1f} out of 100, not a percentile.{gap}"
+
+
+def _filled_categories(detail: dict) -> list[str]:
+    """The categories with no score that still count, at 50 (a positive contribution)."""
+    contrib = detail.get("contrib") or {}
+    scores = detail.get("cat_scores") or {}
+    return [c for c in CATEGORIES
+            if _num(scores.get(c)) is None and (_num(contrib.get(c)) or 0) > 0]
 
 
 def _sentence_drivers(detail: dict) -> str | None:
@@ -334,13 +342,15 @@ def _sentence_drivers(detail: dict) -> str | None:
     live.sort(key=lambda t: t[1], reverse=True)
     top = live[:2]
     parts = [
-        f"{CAT_LABELS[c]} (category score {s:.0f}, {k:.1f} points)"
+        f"{CAT_LABELS[c]} (score {s:.0f}, {k:.1f} points)"
         for c, k, s in top
     ]
     total = sum(k for _, k, _ in top)
+    # "Top contributors", not "most of that composite": the two largest supplied under half
+    # of it for the median stock (2026-12-09).
     return (
-        f"Most of that composite comes from {_join(parts)}, "
-        f"which supply {total:.1f} of its {composite:.1f} points."
+        f"Top contributors: {_join(parts)}, "
+        f"{total:.1f} of its {composite:.1f} points."
     )
 
 
@@ -355,9 +365,8 @@ def _sentence_drivers(detail: dict) -> str | None:
 # by `tests/test_stock_summary.py::test_a_low_score_in_an_inverted_category_says_what_it_means`.
 LOW_SCORE_MEANS = {
     "size": "A higher Size score means a smaller company, so a score of {n} makes it {what}.",
-    "risk": ("A higher Risk score means a calmer price (lower volatility, lower beta and smaller "
-             "drawdowns), so a score of {n} puts it on the more volatile side of its sector on "
-             "those three measures taken together."),
+    "risk": ("A higher Risk score means a calmer price, so a score of {n} puts it on the more "
+             "volatile side of its sector on volatility, beta and drawdown together."),
     "investment": ("A higher Investment score means slower growth in total assets, so a score of "
                    "{n} means its total assets grew faster than most of its sector's."),
 }
@@ -386,11 +395,11 @@ def _sentence_weakest(detail: dict) -> str | None:
         return None
     live.sort(key=lambda t: t[1])
     cat, score, points = live[0]
-    tail = f", contributing {points:.1f} points" if points is not None else ""
+    tail = f" ({points:.1f} points)" if points is not None else ""
     means = _low_score_means(cat, score)
     return (
-        f"Its weakest scored category is {CAT_LABELS[cat]} at {score:.0f} "
-        f"out of 100{tail}. A category score near 50 is the sector median."
+        f"Lowest category score: {CAT_LABELS[cat]} at {score:.0f} "
+        f"out of 100{tail}; 50 is the sector median."
         + (f" {means}" if means else "")
     )
 
@@ -453,15 +462,15 @@ def _sentence_best_inputs(detail: dict, metric_meta: dict,
         return None
     metrics.sort(key=lambda t: t[1], reverse=True)
     best = metrics[:2]
-    # "the 97th sector percentile on X and the 91st on Y" - the qualifier is
+    # "97th sector percentile on X and 91st on Y" - the qualifier is
     # stated once and carried, so the sentence does not read as boilerplate.
     parts = [
-        _pctile_phrase(p)
+        _pctile_short(p)
         + (" sector percentile" if i == 0 else "")
         + f" on {_label_and_value(m, r, metric_meta)}"
         for i, (m, p, r) in enumerate(best)
     ]
-    return f"Inside {CAT_LABELS[lead]} it sits in {_join(parts)}."
+    return f"Inside {CAT_LABELS[lead]}: {_join(parts)}."
 
 
 def _sentence_worst_input(detail: dict, metric_meta: dict,
@@ -474,18 +483,25 @@ def _sentence_worst_input(detail: dict, metric_meta: dict,
         return None
     metric, p, raw = min(metrics, key=lambda t: t[1])
     return (
-        f"Its lowest-ranked weighted input is "
-        f"{_label_and_value(metric, raw, metric_meta)}, in "
-        f"{_pctile_phrase(p)} sector percentile."
+        f"Lowest-ranked weighted input: "
+        f"{_label_and_value(metric, raw, metric_meta)}, "
+        f"{_pctile_short(p)} sector percentile."
     )
 
 
-def _baseline_phrase(compare: dict | None, key: str) -> str:
-    """"the run of 2026-08-14 (32 days ago)", or a generic fallback."""
+def _baseline_phrase(compare: dict | None, key: str, *, short: bool = False,
+                     age: bool = True) -> str:
+    """"the run of Aug 14, 2026 (32 days ago)", or a generic fallback.
+
+    ``short`` drops "the run of" ("Aug 14, 2026 (32 days ago)"); ``age=False`` drops the
+    days, for a sentence that follows one which has just given them.
+    """
     base = (compare or {}).get(key) or {}
     date, gap = base.get("date"), base.get("gap_days")
-    when = f"the run of {_fmt_iso(date)}" if date else "the last comparable run"
-    if gap:
+    if not date:
+        return "the last comparable run"
+    when = _fmt_iso(date) if short else f"the run of {_fmt_iso(date)}"
+    if gap and age:
         when += f" ({int(gap)} day{'s' if int(gap) != 1 else ''} ago)"
     return when
 
@@ -538,8 +554,8 @@ def _sentence_change(delta: dict | None, compare: dict | None) -> str | None:
     tail = ""
     if dc is not None and abs(dc) >= 0.05:
         direction = "up" if dc > 0 else "down"
-        tail = f", with the composite {direction} {abs(dc):.1f}"
-    return f"Since {when} it has {move}{tail}."
+        tail = f", composite {direction} {abs(dc):.1f}"
+    return f"Since {_baseline_phrase(compare, key, short=True)}: {move}{tail}."
 
 
 def _sentence_change_driver(detail: dict, delta: dict | None,
@@ -579,14 +595,16 @@ def _sentence_change_driver(detail: dict, delta: dict | None,
     label = CAT_LABELS[cat]
     direction = "up" if move > 0 else "down"
     sentence = (
-        f"Its largest category move since {_baseline_phrase(compare, key)} is "
-        f"{label}, with that score {direction} {abs(move):.1f} points"
+        f"Largest category move since "
+        f"{_baseline_phrase(compare, key, short=True, age=False)}: "
+        f"{label}, that score {direction} {abs(move):.1f} points"
     )
+    # Kept through the 2026-12-09 shortening: a 22-point fall in a category worth 3.8 points is
+    # a different fact from the same fall in one worth 21.
     contrib = _num((detail.get("contrib") or {}).get(cat))
     composite = _num(detail.get("composite"))
     if contrib is not None and composite is not None:
-        sentence += (f"; {label} now contributes {contrib:.1f} of its "
-                     f"{composite:.1f} composite points")
+        sentence += f"; it now contributes {contrib:.1f} of its {composite:.1f} points"
     return sentence + "."
 
 
@@ -662,9 +680,8 @@ def _sentence_target(detail: dict) -> str | None:
         if analysts < THIN_ANALYST_COUNT:
             who += ", a thin basis"
     return (
-        f"It last traded at {_fmt_money(price)} against an analyst price "
-        f"target of {_fmt_money(target)}, {abs(gap):.1f}% {direction} the "
-        f"current price{who}."
+        f"Last price {_fmt_money(price)}; analyst target "
+        f"{_fmt_money(target)}, {abs(gap):.1f}% {direction}{who}."
     )
 
 
@@ -679,11 +696,11 @@ def _sentence_peers(detail: dict) -> str | None:
         return None
     better = sum(1 for _, c in scored if c > composite)
     group = len(scored) + 1
-    best_ticker, best_score = max(scored, key=lambda t: t[1])
+    # The best peer left the sentence 2026-12-09 (owner: fewer words); the sheet's peer table
+    # lists every one with its composite.
     return (
-        f"Among the {len(scored)} closest {sector} names by market cap plus "
-        f"itself, it ranks {_ordinal(better + 1)} of {group} on composite "
-        f"(best peer: {best_ticker} at {best_score:.1f})."
+        f"Ranks {_ordinal(better + 1)} of {group} with the {len(scored)} closest "
+        f"{sector} names by market cap."
     )
 
 
@@ -770,9 +787,10 @@ def _sentence_earnings(detail: dict, run_date: str | None) -> str | None:
     else:
         horizon = f"{days} days after this run"
 
+    # The caveat is not shortened (2026-12-09): "unconfirmed" alone does not say by whom.
     tail = (" (a provider estimate, not yet confirmed by the company)"
             if earn.get("est") else "")
-    return f"It is scheduled to report earnings {window}, {horizon}{tail}."
+    return f"Reports earnings {window}, {horizon}{tail}."
 
 
 def _fmt_day(value: date) -> str:
@@ -795,8 +813,13 @@ def _sentence_confidence(detail: dict) -> str | None:
     count = _num(detail.get("metric_count"))
     total = _num(detail.get("metric_total"))
     flags = detail.get("flags") or {}
+    # Since 2026-11-19 a category with no score still counts, at 50 (row 0.8m); until
+    # 2026-12-09 this sentence went on saying its weight had been shared out, on the same sheet
+    # whose lead said it counted at 50 (5 stocks on the 2026-12-07 run).
+    _filled = set(_filled_categories(detail))
+    filled = [CAT_LABELS[c] for c in CATEGORIES if c in _filled]
     missing = [CAT_LABELS[c] for c in CATEGORIES
-               if _num((detail.get("cat_scores") or {}).get(c)) is None]
+               if _num((detail.get("cat_scores") or {}).get(c)) is None and c not in _filled]
     # Each caveat is its own sentence. `_join` is wrong here: the category-list
     # caveat already contains commas and an "and", so comma-joining these
     # produced one unreadable run-on for the stocks that need the caveats most
@@ -804,6 +827,11 @@ def _sentence_confidence(detail: dict) -> str | None:
     bits = []
     if count is not None and total:
         bits.append(f"The score rests on {int(count)} of {int(total)} metrics.")
+    if filled:
+        bits.append(
+            f"{_join(filled)} could not be scored for this stock and "
+            f"{'counts' if len(filled) == 1 else 'count'} at 50, the sector median."
+        )
     if missing:
         bits.append(
             f"{_join(missing)} could not be scored for this stock, so the "

@@ -12,6 +12,14 @@
   the guide is under 100 words (was under 140); the Reporting table's legend is `details.rp-key` ("What
   the columns mean"), opened for print by `preparePagePrint`; its inner paragraph is `.rp-legend`.
   `tests/test_fewer_words.py` is the tripwire. 375px home page as loaded: 4,777px -> 4,755px.
+- **"Why it ranks here" is shorter (midday).** `stock_summary.py`: the lead is "Ranks Nth of N, ahead of
+  X% of the other N stocks. Composite C out of 100, not a percentile." and names a count only of
+  categories that could not be scored and count at 50; the rest are label-and-figure lines ("Top
+  contributors:", "Lowest category score:", "Inside Valuation:", "Since Nov 6, 2026 (31 days ago):",
+  "Last price ...; analyst target ...", "Ranks 1st of 6 with the 5 closest ... names by market cap.",
+  "Reports earnings on ..."). The best peer left the sentence (the peer table has it). "Read with care"
+  now says a category with no score "counts at 50, the sector median" where it carries points, and
+  "reweighted" only where it carries none. Median 268 -> 192 words a stock.
 
 **2026-12-08 (owner-run, evening, the phone ranking's first page):** owner - *"Yes, 25 rows"*. Below 760px
 the ranking opens on **25** rows, then "Show the next 50" (`PHONE_FIRST = 25`, `PHONE_STEP = 50`, so the

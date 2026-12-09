@@ -125,9 +125,10 @@ CLAIMS: tuple[Claim, ...] = (
             "The stock's rank, the share of the *other* stocks it is ahead of as "
             "(N - rank) / (N - 1) - in whole percent, with one decimal where whole percent would "
             "print 100 or 0 and that is not true (the 3rd of 499 is ahead of 99.6%, not 100%) - "
-            "and that the composite is a 0-100 score built "
-            "from this stock's own category scores and their weights - explicitly "
-            "NOT a percentile."
+            "and that the composite is points out of 100 - explicitly "
+            "NOT a percentile. It states no count of scored categories (2026-12-09), so there "
+            "is none to get wrong; where a category has no score and still carries points, it "
+            "says how many such categories there are and that each counts at 50, the sector median."
         ),
         made_true_by="stock_summary:_sentence_rank",
         checked_by=(
@@ -307,7 +308,7 @@ CLAIMS: tuple[Claim, ...] = (
         surface=SUMMARY,
         asserts=(
             "Its rank on composite among the nearest sector names by market cap "
-            "plus itself, and the best peer's composite."
+            "plus itself (the best peer left the sentence 2026-12-09; the peer table lists it)."
         ),
         made_true_by="stock_summary:_sentence_peers",
         checked_by=(
@@ -332,8 +333,10 @@ CLAIMS: tuple[Claim, ...] = (
         asserts=(
             "How many of the stock's applicable metrics it has values for (35 for a "
             "bank-like stock, 41 otherwise - the same count the composite's coverage "
-            "discount reads), which categories could not be scored and were "
-            "reweighted away, whether the income statement the score read is flagged "
+            "discount reads), which categories could not be scored - and of each, the rule the "
+            "engine applied: it counts at 50, the sector median, where it still carries points "
+            "(since 2026-11-19; the sentence said 'reweighted' of these until 2026-12-09), or its "
+            "weight was shared out where it carries none - whether the income statement the score read is flagged "
             "stale and how old it is - said of that statement and never of the company's "
             "filings, and, where the fetch read the last fiscal year because the source's "
             "quarters could not be summed, naming that as the cause - and "
@@ -342,6 +345,9 @@ CLAIMS: tuple[Claim, ...] = (
         made_true_by="stock_summary:_sentence_confidence",
         checked_by=(
             "tests/test_stock_summary.py::test_metric_coverage_is_stated",
+            "tests/test_missing_category_neutral.py::test_read_with_care_says_a_gap_counts_at_50_and_not_that_it_was_reweighted",
+            "tests/test_missing_category_neutral.py::test_a_category_that_carries_no_points_is_still_called_reweighted",
+            "tests/test_missing_category_neutral.py::test_the_lead_and_read_with_care_agree_on_every_published_stock",
             "tests/test_stock_summary.py::test_staleness_is_said_of_the_statement_the_score_read_never_of_the_filings",
             "tests/test_stock_summary.py::test_a_stock_read_from_its_annual_statement_is_told_why_it_is_old",
             "tests/test_stock_summary.py::test_the_fallback_is_named_only_where_it_is_the_cause_of_the_age",

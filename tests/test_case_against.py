@@ -191,7 +191,8 @@ def test_every_line_is_the_payloads_own_fact_for_every_stock(data, ctx, cases):
         below = _num(s.get("price")) and s["price"] > 0 and _num(s.get("pt_mean")) and s["pt_mean"] < s["price"]
         assert ("target" in got) == bool(below), t
         if below:
-            assert got["target"]["text"] == sm["target"] and "below the current price" in sm["target"], t
+            # "5.5% below", after "Last price ...; analyst target ...," since 2026-12-09 (fewer words)
+            assert got["target"]["text"] == sm["target"] and "% below, " in sm["target"], t
 
         # 4. the close below its 200-day average: the Trend card's figure
         c = ctx.get(t) or {}
