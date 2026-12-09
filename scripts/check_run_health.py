@@ -298,6 +298,10 @@ def run_size_bands(run_dir: Path) -> dict[str, str] | None:
         df = pd.read_parquet(path, columns=["Ticker", universe.SIZE_BAND_COL])
     except (OSError, ValueError, KeyError, ImportError):
         return None
+    # Asking for a column the file does not have raises on some pyarrow builds and on others
+    # returns the frame without it (pyarrow 23.0.0 on 2026-12-09) - so ask, never rely on a raise.
+    if universe.SIZE_BAND_COL not in df.columns:
+        return None
     col = df[universe.SIZE_BAND_COL].astype(str).str.strip()
     ok = col.notna() & ~col.isin(("", "nan", "None"))
     if not ok.any():
