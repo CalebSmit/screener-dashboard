@@ -309,8 +309,9 @@ Completed items, newest first.
   pinned Period column, statistic tiles are short rows). Nothing removed, no word or figure changed,
   no caveat put where it needs a swipe. The dashboard already scrolls its leaders and its sheet tabs
   sideways; what is left of its 6,145 px is mostly the ranking's first fifty rows (2,900 px).
-  **Your call:** show 25 rows before "Show the next 50" on a phone (-1,450 px)? Say so and it is a
-  small change. `NIGHTLY_LOG.md` 2026-12-08 (owner-run, night), "Later the same night".
+  **Your call, answered 2026-12-08 evening ("Yes, 25 rows") and built:** the phone ranking opens on 25
+  rows, then "Show the next 50"; the home page is 6,124 -> 4,673 px at 375 px. `NIGHTLY_LOG.md`
+  2026-12-08 (owner-run, night), "Later the same night", and 2026-12-08 (owner-run, evening).
 - **2026-12-08 - "please do visual improvements as well ... the words are not centered or
   something, doesnt look professional" (the alternatives chart on the tested page) - DONE 2026-12-08
   (owner-run, night).** Measured first: 8 of 28 labels wrapped to two lines, the value and its

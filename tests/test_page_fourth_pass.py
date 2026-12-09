@@ -199,9 +199,11 @@ def test_the_dot_picture_is_operable_from_the_keyboard(browser):
         ctx.close()
 
 
-# --- 5. The phone rankings, fifty at a time ----------------------------------------------------------
+# --- 5. The phone rankings: twenty-five, then fifty at a time ----------------------------------------
+# The first page was fifty until 2026-12-08 (owner: "Yes, 25 rows"): fifty 58px rows were 2,900 of the
+# home page's 6,145px at 375px. Every later page is still fifty.
 
-def test_phone_rankings_show_fifty_then_more_then_all(browser):
+def test_phone_rankings_show_twenty_five_then_fifty_more_then_all(browser):
     ctx, page, errors = _open(browser, 375, 812, touch=True)
     try:
         n = page.evaluate("D.table_data.length")
@@ -210,20 +212,22 @@ def test_phone_rankings_show_fifty_then_more_then_all(browser):
                      count: b.querySelector('.tm-count').textContent, h: t.getBoundingClientRect().height,
                      doc: document.documentElement.scrollHeight }; }"""
         s0 = page.evaluate(state)
-        assert s0["rows"] == 50 and s0["more"] and s0["count"] == f"Showing 50 of {n}", s0
+        assert s0["rows"] == 25 and s0["more"] and s0["count"] == f"Showing 25 of {n}", s0
+        assert page.inner_text("#table-more .tm-next") == "Show the next 50"
         assert s0["doc"] < 20000, s0                                       # was ~46,000px
         page.click("#table-more .tm-next")
-        page.wait_for_function("Number(document.getElementById('universe-table').getAttribute('aria-rowcount')) === 101", timeout=8000)
+        page.wait_for_function("Number(document.getElementById('universe-table').getAttribute('aria-rowcount')) === 76", timeout=8000)
+        assert page.inner_text("#table-more .tm-count") == f"Showing 75 of {n}"
         page.click("#table-more .tm-all")
         page.wait_for_function(f"Number(document.getElementById('universe-table').getAttribute('aria-rowcount')) === {n + 1}", timeout=8000)
         assert page.evaluate("document.getElementById('table-more').hidden")
-        # a new filter starts again from the top, and still reaches past the first fifty
+        # a new filter starts again from the first page, and still reaches past it
         last = page.evaluate("D.table_data.slice().sort((a, b) => b.Rank - a.Rank)[0]")
         page.fill("#filter-search", last["Ticker"])
         page.wait_for_function(f"tableState.filtered.some(r => r.Ticker === {last['Ticker']!r})".replace("'", '"'), timeout=8000)
         page.wait_for_function(f"!!document.querySelector('#universe-tbody tr[data-t=\"{last['Ticker']}\"]')", timeout=8000)
         page.fill("#filter-search", "")
-        page.wait_for_function("Number(document.getElementById('universe-table').getAttribute('aria-rowcount')) === 51", timeout=8000)
+        page.wait_for_function("Number(document.getElementById('universe-table').getAttribute('aria-rowcount')) === 26", timeout=8000)
         assert errors == []
     finally:
         ctx.close()
@@ -353,11 +357,18 @@ def test_phone_flag_never_shares_the_name_s_line_and_both_flags_fit(browser):
 def test_phone_menu_steps_aside_while_scrolling_down_and_returns_on_the_way_up(browser):
     ctx, page, errors = _open(browser, 375, 812, touch=True)
     try:
-        page.evaluate("window.scrollTo(0, 3000)")
+        # Three stops in the middle of the page, placed from the page's own height and never as fixed
+        # offsets: the stops were 3000 / 4200 / 3600 until 2026-12-08, when the phone ranking's first
+        # page went from 50 rows to 25 and 4200 became the end of the page - where the button is
+        # meant to be showing. The button appears one screen down and stays out of the last 160px.
+        vh, end = page.evaluate("[innerHeight, document.documentElement.scrollHeight - innerHeight - 160]")
+        first, down, back = vh + 300, vh + 1300, vh + 800
+        assert down + 200 < end, f"the home page is too short on a phone to scroll through its middle ({end + vh + 160}px)"
+        page.evaluate(f"window.scrollTo(0, {first})")
         page.wait_for_function("!document.getElementById('m-nav-btn').hidden", timeout=8000)
-        page.evaluate("window.scrollTo(0, 4200)")
+        page.evaluate(f"window.scrollTo(0, {down})")
         page.wait_for_function("getComputedStyle(document.getElementById('m-nav-btn')).visibility === 'hidden'", timeout=8000)
-        page.evaluate("window.scrollTo(0, 3600)")
+        page.evaluate(f"window.scrollTo(0, {back})")
         page.wait_for_function("getComputedStyle(document.getElementById('m-nav-btn')).visibility === 'visible'", timeout=8000)
         # at the end of the page it is there, and it covers no footer link
         page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")

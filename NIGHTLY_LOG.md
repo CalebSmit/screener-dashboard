@@ -13561,3 +13561,72 @@ None. No scoring file, no `RESULT_PATHS` file, no ledger row. `METHODOLOGY_CHANG
 - Gate 1: 4,753 passed, 1 skipped. Gate 2: DRY-RUN PASSED. Gate 3: `index.html` 1,005,438 bytes; `node
   --check` exit 0 on all three payload files (unchanged by this branch). Gate 4: clean after the final
   commit. Gate 5: REHEARSAL PASSED (page tests, claims gate, files restored byte for byte).
+
+## 2026-12-08 (owner-run, evening) - "Yes, 25 rows": the phone ranking opens on 25 rows, then fifty at a time
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-08_130000-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-08_180001.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 14 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+Owner-run, 21:48 to about 22:30 CST, `logs/.owner-session` held and removed at the end. The third
+session of the day after the 06:00 and 13:00 ones; nothing they decided is touched. The owner also
+asked how the day's runs went: 02:00 refused, 06:00 and 13:00 shipped, **18:00 retry refused for the
+same four revenue metrics** (`logs/datarun-2026-12-08_180001.log`, 0 of 497), 20:00 option quotes
+fine (442 of 503 kept). Yahoo still serves no "Total Revenue"; the owner's choice stays dated
+2026-12-14 as the 06:00 session left it. Told him so.
+
+### Did
+
+**The answer to the night entry's Next 3.** Below 760px the ranking showed fifty rows before "Show
+the next 50"; it now shows **25** (`generate_dashboard.py`: `PHONE_FIRST = 25`, `PHONE_STEP` still
+50, so the bar counts 25, 75, 125 ...; a new filter or sort returns to 25; walking past the shown
+rows with the keyboard extends along the same sequence). Measured from the committed page before and
+the rebuilt page after, at 375px: the table **2,901 -> 1,450px**, the home page **6,124 -> 4,673px**
+(320px: 6,568 -> 5,117); 1440px 23,334 both times, the table uncapped. Looked at it at 375px: row 25
+(Tapestry) is the last, then "Showing 25 of 499", "Show the next 50" and "Show all 499", then the
+footer - no gap, no clipped row. Rebuilt with `scripts/rebuild_page.py`: payload byte-identical, and
+the page differs from the committed one by these lines of script alone.
+
+**A test that the shorter page broke, for its own reason.** The phone Menu button's test scrolled to
+3000, 4200 and 3600px. With the page 4,673px tall, 4200 is the end of the page, where the button is
+meant to show - so the test waited for a state the design never produces. Its stops are now placed
+from the page's own height (one screen down plus 300 / 1300 / 800px) and it asserts its premise, that
+the page is long enough to have a middle. The behaviour it tests did not change.
+
+### Tests
+- `tests/test_page_fourth_pass.py::test_phone_rankings_show_twenty_five_then_fifty_more_then_all`
+  (renamed from `..._show_fifty_then_more_then_all`): 25 rows, "Showing 25 of N", "Show the next 50",
+  then 75, then all; a cleared filter returns to 25.
+- `tests/test_dashboard_printed_figures.py::test_the_phone_table_states_each_next_page_and_reaches_every_row`
+  steps from `PHONE_FIRST` and pins (25, 50); claim `dashboard.phone_table_pages` says so.
+- The Menu button's test, as above.
+
+### Evidence / research
+- Owner direction (a product choice, his to make); the measurement above. No methodology involved.
+
+### Methodology changed
+- None.
+
+### Tried and rejected
+- Considered, not built: making every page 25 ("Show the next 25"). The owner was asked about the
+  first page only, and reaching row 200 would take seven taps where 25-then-fifties takes four.
+
+### Set aside
+- 13:00 Next 1 (read the 18:00 retry log): read - still refused, same four metrics. Nothing to close;
+  the `OWNER_FOCUS.md` item and its `COMING_UP` line stand until 2026-12-14 or until the series returns.
+- 13:00 Next 2 (the instrument's next step; a Monday's research): not this session's request.
+- Dated re-measurements (2026-12-15, 2026-12-28): not yet due.
+
+### Next
+1. **Read the 02:00 run of 2026-12-09 first.** Published: Yahoo's series is back - close the
+   2026-12-08 `OWNER_FOCUS.md` revenue item and its `COMING_UP` line. Refused for the same four: nothing
+   to build, the owner's date (2026-12-14) stands; do not loosen `check_run_health` and do not read
+   revenue from another Yahoo row (`CLAUDE.md`, priority 1).
+2. Wednesday 2026-12-09 is synthesis: the methodology has not changed since the last one, so its
+   subject is thin - the 13:00 entry's Next 2 names what a research session could take instead.
+3. Friday 2026-12-11: the lab or the retrospective.
+
+### Ship gates
+- Gate 1: first full run **4,749 passed, 1 skipped, 4 errors** - all four the 1280px fixture of `tests/test_track_open_period.py` timing out on its 30 s wait for the Inter web font (a network wait; this branch touches nothing at 1280px). Alone it errored once more, then passed 8 of 8 with the tree unchanged; the full suite again: **4,753 passed, 1 skipped** (4:17). A flake by the rule in `CLAUDE.md`, and named here because it cost a rerun.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: `index.html` 1,005,764 bytes (+326, the script lines above); `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`, none changed by this branch.
+- Gate 4: clean after the final commit.
+- Gate 5: REHEARSAL PASSED on the commit, from run `d6b47dd892a7` (page tests 381 passed, claims gate 2,483 passed, files restored byte for byte). It printed `NOT REHEARSING FROM` for both of the day's refused runs (`23476df70f5a`, `920a82ef32fd`) and `ENGINE CHANGED` for `run_screener.py` (`main`'s 12-07 commit), as the morning's did.

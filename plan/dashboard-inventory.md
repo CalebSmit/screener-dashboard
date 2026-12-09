@@ -1,5 +1,12 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-12-08 (owner-run, evening, the phone ranking's first page):** owner - *"Yes, 25 rows"*. Below 760px
+the ranking opens on **25** rows, then "Show the next 50" (`PHONE_FIRST = 25`, `PHONE_STEP = 50`, so the
+bar counts 25, 75, 125 ...). At 375px the table is 2,901 -> 1,450px and the home page 6,124 -> 4,673px
+(5,117 at 320px); 1440px is unchanged. Nothing else about paging moved. **The home page is now short
+enough that a fixed scroll offset in a phone test can be past its end** - place a stop from the page's
+own height (`tests/test_page_fourth_pass.py`, the Menu button's test, which broke on exactly that).
+
 **2026-12-01 (13:00, a price history that stops early):** a stock whose daily history ends before the day most
 stocks' does carries `stock_detail[t].hend` = `{end, mkt, m}` (first paint; 1 stock that day, SNDK; usually none) and
 says so, with both days, through one function (`histEnd(s)`): on the eight metric rows measured over the history
@@ -319,8 +326,8 @@ Presentation only (payload byte-identical). What a later session must know befor
 ## The page, fourth pass, 2026-10-27 (owner-run) - `plan/ui-elevation.md`, `tests/test_page_fourth_pass.py`
 
 Presentation only. What a later session must know before touching these:
-- **Phone rankings are paged**: below 760 px the table shows `PHONE_STEP` (50) rows of `tableState.filtered`,
-  then `#table-more` ("Show the next 50" / "Show all N"). `shownRows()` is the count the window renders and
+- **Phone rankings are paged**: below 760 px the table shows `PHONE_FIRST` (25, since 2026-12-08; it was 50)
+  rows of `tableState.filtered`, then `#table-more` ("Show the next 50" / "Show all N", `PHONE_STEP`). `shownRows()` is the count the window renders and
   `aria-rowcount` reports; `sortTable` resets it (so every filter, sort and Weighting change does);
   `focusTableRow` extends it when the arrow keys walk past it. **`tableState.filtered` is still the full
   list** - the sheet's stepping, deep links and the analytics links read it. Desktop is unchanged.

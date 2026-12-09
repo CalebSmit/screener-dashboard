@@ -1618,7 +1618,8 @@ CLAIMS: tuple[Claim, ...] = (
         id="dashboard.phone_table_pages",
         surface=DRILLDOWN,
         asserts=(
-            "On a phone the rankings table shows its rows a page at a time: the bar says how many of "
+            "On a phone the rankings table shows its rows a page at a time - the first 25, then 50 at a "
+            "time (2026-12-08): the bar says how many of "
             "how many are shown, 'Show the next N' adds exactly N (a full page, or what is left), "
             "'Show all' disappears when the next page is the last, and stepping through reaches every "
             "row (2026-11-03)."
