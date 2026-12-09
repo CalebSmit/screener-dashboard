@@ -14055,3 +14055,82 @@ a number.
   ends "The one category it could not be scored on counts at 50, the sector median." and its Read
   with care line "Investment could not be scored for this stock and counts at 50, the sector
   median." So Next 3 above is a re-check after the next data run, not an open question.
+
+
+## 2026-12-09 (13:00) - QUEUE. The filed-revenue proposal's one revised guard, run by a third session: it passed, so the proposal is ACCEPTED. Step 1 of the build (the production filings reader, exact on all 503 stocks) done; the switch written and rehearsed on this morning's refused outage run
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_093826.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 19 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+**Tests:** before **4,786 passed, 1 skipped** (5:14, my baseline at 13:05); after: see Ship gates.
+**Owner queue / rotation:** no stash. The data loop is still stalled on the known Yahoo outage (no Total
+Revenue; 02:00 refused, the 09:21 catch-up exited 1 mid-fetch - both already read by the 06:00 entry,
+not re-investigated). Its fix is the one OPEN proposal and the morning's Next 1 (run section 9.3's
+revised guard), which three earlier entries today left for this session by name. The `1m` evidence
+date is 35 days old and passes 40 on 2026-12-14 if nothing publishes - the cause is this outage.
+
+### Did
+
+- **Ran section 9.3's one revised guard exactly as specified** - copied the first guard to
+  `research/measurements/2026-12-09-filed-revenue-fragment-guard-fiscal-year.py`, changed only
+  `NOW_LINES`, `PRIOR_LINES` and the trailing comparison, **committed before running** (`6fc3ab7`).
+  **G1 pass** (CPT, MTB, HBAN caught), **G2 pass** (0 false alarms, limit 5), **G3 pass** (worst coverage
+  `revenue_cagr_3yr` 96.2%; Spearman 0.9988, 2 new top-25, median/p90 move 2/7; worst sector 4). It also
+  fails IBKR, whose filed line is net of interest (section 4a's definitional case), so IBKR's revenue
+  metrics will be empty and explained. It cannot see Fifth Third's three-years-ago fragment (0.073):
+  stated in the note, no further guard added (it would be a variation written after a result).
+- **Decided: the proposal is ACCEPTED** (status line rewritten; note section 9.5). I am the third
+  session (author 12-08 late evening, second reader 06:00, guard runner me), as 9.3 required. Updated
+  `CLAUDE.md`'s revenue paragraph (from "do not build" to "build in 9.5's three steps; the guard is not
+  re-tuned") and `OWNER_FOCUS.md`'s revenue item (what is done, and that if steps 2-3 ship before the
+  14th the owner has nothing to decide).
+- **Step 1 built: `filed_revenue.py`**, the production reader condition 3 asks for, beside
+  `sec_fundamentals`, importing neither `pit_record` nor `backtest_v2`. **Against
+  `pit_record.statement_fields` on every stock of the 2026-12-07 run: 5,533 field comparisons, 0
+  differ**, on the production cache and on the backtest's predecessor-joined cache alike; 22 s for the
+  universe against 169 s. Not wired: nothing imports it, so no number on the page can move.
+- **Step 2's switch written, not wired** - `switch_state` (more than half the universe without Yahoo
+  revenue -> every stock from the filings, else none) and `apply_filed` (a guarded or unfiled stock has
+  every revenue field emptied). **Rehearsed on the run it exists for** - the refused 02:00 run of
+  2026-12-09, no Yahoo revenue for any stock - against a criterion committed before it ran (`4ecf554`):
+  S1 switch on (503/503 missing) and off on 12-07; S2 coverage 96.0-97.4% of 12-07's; **S3 the bot's
+  continuity gate against the page the site shows passes** (Spearman 0.990, 4 new top-25, 0 below #40);
+  S4 guarded only CPT, HBAN, IBKR, MTB. **All pass.** Median stock moves 9 places against the live page
+  (spanning a new price session too); published without revenue, 15.
+- `tests/test_filed_revenue.py`, 11 tests: the reader on synthetic filings (year-to-date differencing,
+  nothing seen after `as_of`, largest tag, a 10-K beating a later mis-tagged 10-Q), the guard (and that
+  trailing lines are not referees), its constants equal to the measurement's, its four failures on the
+  12-07 run, the switch's all-or-nothing rule, the emptying, the import ban, a 16-stock field-by-field
+  check against `pit_record`. Data-reading tests skip loudly (`MISSING DATA`) when the cache or run is absent.
+
+### Evidence / research
+- Measured results against criteria committed before each ran (two scripts, two `.json`s), and the
+  documented failure (four refused runs). No return, IC or backtest figure. `pit_record` / `backtest_v2`
+  used only in measurement scripts and tests, as references.
+
+### Methodology changed
+- None yet. The scoring change is steps 2+3, which ship together with a changelog entry.
+
+### Tried and rejected
+- Wiring steps 2+3 this session: about three hours of work (the run, `kpis`, the methodology version,
+  the page's source text and claims, the changelog with `exposure_shift.py`, a throwaway full run read
+  through `check_run_health`) against two and a half left. A half-wired switch reaching the 02:00 run
+  is the failure gate 5 cannot see (it prints ENGINE CHANGED). Stopped at a step boundary instead.
+
+### Set aside
+- Morning Next 2 (Yahoo returns -> close the item): it has not returned (02:00 run refused on the same
+  four metrics).
+- Late-morning / midday Next 2 ("Fewer words" item 2, Market backdrop): not taken - the revenue build is
+  the stalled data loop's fix, which outranks it.
+- Midday Next 3 (DPZ re-check after the next published run): no run has published.
+- Friday 2026-12-11 (lab or retrospective): not due.
+
+### Next
+1. **Steps 2+3 of the filed-revenue build, together, in one branch** - the note's section 9.5
+   "Still to do" is the brief, line by line (wire between `00_raw_fetch` and `compute_metrics` in
+   `run_screener.py` ~2088; state in `meta.json` and `kpis`; fold the state into the methodology version;
+   the page names the filing; claims; changelog with `exposure_shift.py`; a throwaway full run read
+   through `check_run_health`, artifacts restored and the run dir deleted). It must land before the
+   02:00 run of Monday 2026-12-14 for the owner's decision to fall away.
+2. When a run first publishes on filed revenue: check FITB's `revenue_cagr_3yr` row by hand (the
+   residual the guard cannot see) and write it into the note's section 9.5.
+3. `OWNER_FOCUS.md` "Fewer words" item 2 (Market backdrop) when the revenue build is in.
