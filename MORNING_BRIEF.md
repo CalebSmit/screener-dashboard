@@ -1,4 +1,4 @@
-# Morning Brief - Wednesday 09 December 2026, 10:33
+# Morning Brief - Wednesday 09 December 2026, 11:19
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 497/499 |
 | Top 5 | EXPE, HST, VLO, APA, EG |
 | Ranking's lean on growth | -0.013 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 15 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 18 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Code-session login | 2026-12-30 20:32 (21 days) |
@@ -47,6 +47,11 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `781d006 NIGHTLY_LOG 2026-12-09 (owner-run, late morning): ship gates`
+- `7a98f1f Fewer words, second batch and the tripwire; docs and log`
+- `536d1aa Fewer words: the guide, the hero's sub-line, the sheet's notes, the footer and the Market backdrop's how-to lines (owner, 2026-12-09)`
+- `216dffb The page says why a run was held back; the stale notice loses 11 words`
+- `ce6072d brief: code session 2026-12-09`
 - `03870a9 NIGHTLY_LOG 2026-12-09: ship gates`
 - `f098691 NIGHTLY_LOG 2026-12-09: filed revenue second-read, guard refused by its criterion, synthesis; baseline fix`
 - `73df197 Fix: a missing parquet column is checked for, not assumed to raise (pyarrow 23 drops it; test_per_band_gates red on the 12-09 baseline)`
@@ -57,59 +62,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `2e3421d NIGHTLY_LOG 2026-12-08 (late evening): the follow-up's gate 1`
 - `4dd33be CLAUDE.md priority 1: the revenue routes as they stand tonight; NIGHTLY_LOG: after the merge`
 - `4b3d08b NIGHTLY_LOG 2026-12-08 (late evening): ship gates`
-- `13ee426 Revenue from the filings, measured on the ranking: all three pre-written criteria hold; proposed with three conditions, not built`
-- `198799a Filed revenue, rescored: the rule, the controls and the criterion, committed before the comparison is run`
-- `c22103b NIGHTLY_LOG 2026-12-08 (evening): ship gates`
-- `0f2e667 Phone ranking opens on 25 rows, then fifty at a time (owner, 2026-12-08: "Yes, 25 rows")`
-- `b27ea2f brief: data run 2026-12-08`
 
 ## The session's own account
 
-> 2026-12-09 - SYNTHESIS (given way to the stalled data loop, then taken through it). The filed-revenue proposal second-read: route and conditions 1 and 3 accepted, condition 2's first guard failed its own pre-written criterion; one revision specified in advance; what filed revenue would do to each category. A red baseline fixed (pyarrow drops a missing column)
+> 2026-12-09 (owner-run, late morning) - "keep finding improvements to everything - be creative", then "way too many words everywhere": the page now says why a run was held back, and a first words pass with a tripwire
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-08_130000-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 15 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_093826.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 17 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
 > 
-> **Tests:** before **4,752 passed, 1 failed, 1 skipped** (my baseline, 6:40; the runner's own baseline
-> was cut off at 90% with no verdict - see below); after: see Ship gates.
-> **Owner queue / rotation:** no stash. The data loop is stalled (third refused run on the same four
-> revenue metrics), which outranks the focus; the one OPEN proposal is that loop's fix, so deciding it
-> was the first job, and it is also the only methodology change on the table, so it was the synthesis
-> subject too. The `OWNER_FOCUS.md` revenue item stays open (the owner's 12-14 decision); a paragraph
-> was added to it.
-> 
-> **The data loop, read.** 02:00: refused by the health check, `beneish_m_score`, `ev_sales`,
-> `revenue_cagr_3yr`, `revenue_growth` 0/497 (as 12-08 02:00 and 18:00). 09:21: a logon catch-up run,
-> **exit 1 at fetch batch 5 of 17 with no traceback** - it would have been refused anyway. Yahoo still
-> served no "Total Revenue" at ~09:50 (AAPL, MAR, JPM, MRNA, annual and quarterly; Operating Revenue
-> present). **The `1m` evidence date is 35 days old and will pass 40 on 2026-12-14 if no run publishes
-> before then** - the cause is this outage, already known; the session that sees it past 40 should say
-> so rather than investigate afresh.
+> Owner-run, 10:36 to about 11:30 CST, `logs/.owner-session` held and removed at the end. The second
+> session of the day, after the 09:38 catch-up of the 06:00 slot (the machine had restarted). It reverses
+> nothing that session decided and **did not run section 9.3's revised guard**: the second reader wrote
+> that the note's author, the reader and the guard's runner should be three sessions, and this session is
+> the author. It is still the 13:00 session's Next 1.
 > 
 > ### Did
 > 
-> - **Second read of `research/2026-12-08-revenue-from-the-filings.md` (new section 9).** Re-ran the
->   measurement unchanged: both controls exact and the rewritten `.json` **byte-identical** to the
->   committed one; confirmed from the diff that the criterion judged is the one at `198799a`.
->   - **Condition 1 (one switch for every stock) and condition 3 (the page names its source; no
->     `pit_record` import) ACCEPTED**, with one addition: the switch's state goes in `kpis` too, and the
->     switch back is measured before it flips.
->   - **Condition 2 NOT MET.** I wrote a fragment guard and its criterion and committed both before
->     running it (`6224e8f`): revenue cannot be smaller than the company's own gross profit, operating,
->     pretax or net income (Yahoo still serves all of those lines in the outage, counts checked on the
->     refused 12-09 run before writing). Criterion: G1 catches CPT, MTB, HBAN; G2 at most 5 false alarms;
->     G3 the note's C1-C3 unchanged. **Result: G1 passed, G2 failed (10 false alarms), C1 failed
->     (`revenue_cagr_3yr` 94.2% < 95%).** All ten false alarms - APP, INCY, LLY, NVDA, PLTR, RDDT, REGN,
->     SNDK, TPL, VICI - fire only on fiscal-year revenue against a *trailing-twelve-month* profit line
->     (NVIDIA's trailing gross profit $229.7bn > its last fiscal year's revenue $215.9bn); no
->     fiscal-year line fired. A period mismatch in the guard, not evidence against refereeing by
->     profit lines.
->   - **No second guard was run** (the criterion said so). Instead section 9.3 **specifies the one
->     permitted revision in full** - fiscal-year revenue against fiscal-year lines only, no trailing
->     comparison - to be run by another session against G1-G3 unchanged; if it fails, the proposal is
->     REFUSED with no third guard. Status line rewritten; it stays OPEN, so the brief keeps listing it.
-> - **Synthesis (section 9.4)**: the subject since the last synthesis (2026-11-25) - the changelog's only
->   entry since is 11-26's options panel, context only, so the revenue switch is it. Revenue carries
->   **9.16** composite points directly (Growth 5.2 of its 13, Valuation's EV/sales 2.2, Beneish 1.76)
+> **1. The page says why a run was held back** (my choice, from last night's Set aside). The site has
+> shown the Dec 7 run for three days and said only that runs "have not" appeared.
+> - `scripts/write_brief.py` `run_status`: the brief's last line is one machine-readable HTML comment -
+>   the newest data run's date, whether it published, a kind from a fixed list (`inputs_missing`,
+>   `data_checks`, `page_checks`, `source`, `unfinished`) and the keys of inputs that came back empty.
+>   Written inside a `try`: the brief is written from `finally`, and a status it cannot work out is no
+>   status. A refusal is not hidden by a later run that died the same day (today's 02:00 and 09:21); a
+>   published run wins the day; a log that never started the screener is not a run.
+> - `generate_dashboard.py` `showHeldBack`: when at least one weekday run is overdue, over http(s) only,
+>   the page fetches `MORNING_BRIEF.md` (Pages already serves it, 200 `text/markdown`, checked) and writes
+>   the sentence itself from the kind and this payload's metric names. **No text of the brief is shown**;
+>   an unknown kind, an unknown input, a date not after the page's run or after the reader's clock, a
+>   published run, a 404 - each leaves the page as it was.
+> - **No publish path changed.** The brief was already a single-file commit after every run.
+> - Today's real line renders as: "The run of Wednesday, Dec 9 was held back: 4 inputs (Beneish M-Score,
+>   EV/Sales, Revenue CAGR (3Y), Revenue Growth) came back empty for every company."
+> - It first reaches readers with the next brief the loops publish (13:00 today or 18:00), since the
+>   committed brief has no status line until then.
+> 
+> **2. Fewer words** (owner, mid-session: *"there is just way too many words everywhere. everything needs
+> to be consise and to the point."*). Measured first, 1440px, words a reader meets: home as loaded 1,656;
+> one stock's sheet 2,225; Market backdrop 1,241; the tested page 3,202; the lab's front page 4,638; the
+> Methodology 15,993.
+> - Cut, all prose the page writes itself: the hero's sub-line (29 -> 20), the first-visit guide (132 ->
+>   95, its test's budget moved from under 140 to under 100), the stale notice (-11 words), the sheet's
+>   score note, traits foot, summary source, case intro and "How it adds up" note, the context note, the
+>   footer, the leaders key, My holdings' intro, two Analytics notes, Diagnostics' stability note, four
+>   Market backdrop how-to lines.
+> - The Reporting table's 107-word legend: one line stays, the definitions open from "What the columns
+>   mean" (`details.rp-key`), opened for print.
+> - **After: home 1,590 words (-66), sheet 2,154 (-71); 375px home 4,777px -> 4,755px.** Small against
+>   the totals, and said so in `OWNER_FOCUS.md`: most of the words are in "Why it ranks here"
+>   (`stock_summary.py`, baked into the payload, so a rewrite shows only with a published run), the
 > ...
 
 ---
@@ -118,3 +118,4 @@ If a run says **refused by its publish gates** or **held back by its gates**, th
 gates working: the live dashboard was left untouched rather than published with bad data.
 `logs/` has the detail, and `ROLLBACK.md` covers undoing anything.
 
+<!-- run-status {"date":"2026-12-09","inputs":["beneish_m_score","ev_sales","revenue_cagr_3yr","revenue_growth"],"kind":"inputs_missing","published":false,"v":1} -->
