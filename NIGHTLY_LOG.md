@@ -13635,7 +13635,7 @@ the page is long enough to have a middle. The behaviour it tests did not change.
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-08_130000-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-08_180001.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **57 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 55d. Shipped to readers: 14 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
 
-Owner-run, 22:29 to about 23:45 CST, `logs/.owner-session` held and removed at the end. The fourth
+Owner-run, 22:29 to about 23:20 CST, `logs/.owner-session` held and removed at the end. The fourth
 session of the day; it reverses nothing the others decided. **Yahoo still served no "Total Revenue"
 at 22:29** (AAPL, MAR, JPM, MRNA), so the 02:00 run of 2026-12-09 will be refused again unless that
 changes overnight. A stalled data loop outranks everything else (`CLAUDE.md`, "The two loops"), and
@@ -13719,4 +13719,8 @@ session put to the owner.
 3. Friday 2026-12-11: the lab or the retrospective.
 
 ### Ship gates
-GATES_FILED_PLACEHOLDER
+- Gate 1: **4,753 passed, 1 skipped** (6:11) on the committed tree, this entry included but for these lines.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: `index.html` 1,005,764 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`; none changed by this branch.
+- Gate 4: clean after the final commit.
+- Gate 5: **REHEARSAL PASSED on the third run** (from run `d6b47dd892a7`; all five regenerated files unchanged from the published ones; page tests 381 passed; claims gate 2,483 passed; restored byte for byte). **The first two runs were stopped without a verdict** - exit 1, no traceback, at 23:00 and 23:03, about 60 and 118 tests into the page tests - the same silent stop that hit the measurement script twice at 22:34-22:40, and the pattern of 2026-12-02 and 12-03 around the same hour (cause outside the project, not found). The tree was clean after each. The third run used `> file 2> file` with no pipe, the form that has survived before.
