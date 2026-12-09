@@ -14146,7 +14146,7 @@ date is 35 days old and passes 40 on 2026-12-14 if nothing publishes - the cause
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_130002-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 19 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
 
-Owner-run, 14:20 to about 15:30 CST, `logs/.owner-session` held and removed at the end. The fourth
+Owner-run, 14:20 to 14:50 CST, `logs/.owner-session` held and removed at the end. The fourth
 owner session of the day, after the 13:00 scheduled session (filed revenue ACCEPTED, step 1 built -
 its entry is above and nothing here touches it). Item 2 of `OWNER_FOCUS.md`'s 2026-12-09 "Fewer
 words" queue.
@@ -14218,3 +14218,11 @@ the only differences are the five readings' `text` -> `now` + `why`; `dashboard_
 - Gate 3: `index.html` 1,008,274 bytes; `node --check` passes on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`.
 - Gate 4: `git status --porcelain` empty.
 - Gate 5: `python scripts/rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests 381 passed; PUBLISHED CLAIMS: PASS, 2536 passed; published files restored byte for byte).
+
+### After the merge
+- Merged to `main` as 54f938e, pushed, tagged `good/2026-12-09-owner-market-backdrop`; branch deleted;
+  marker removed at 14:43, well before the 18:00 data retry.
+- **Live site checked** (38 s after the push): `index.html` carries "What the research says" and no
+  `m-clamped`; `dashboard_context.js` carries `now` and `why`. Opened in a browser at both widths:
+  1440px 763 words, 2,223px; 375px 431 words, 2,757px; four research headings, none open; no sideways
+  overflow, no page errors - the same numbers as the local build.
