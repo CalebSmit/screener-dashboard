@@ -14213,4 +14213,8 @@ the only differences are the five readings' `text` -> `now` + `why`; `dashboard_
 3. Friday 2026-12-11: the lab or the retrospective.
 
 ### Ship gates
-GATES_MARKET_PLACEHOLDER
+- Gate 1: `python scripts/run_tests.py tests/ test_screener.py -q` - 4801 passed, 1 skipped (379.8 s), on the committed tree (80f1e8e).
+- Gate 2: `python run_screener.py --dry-run` - DRY-RUN PASSED.
+- Gate 3: `index.html` 1,008,274 bytes; `node --check` passes on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`.
+- Gate 4: `git status --porcelain` empty.
+- Gate 5: `python scripts/rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests 381 passed; PUBLISHED CLAIMS: PASS, 2536 passed; published files restored byte for byte).
