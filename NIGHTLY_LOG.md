@@ -13739,3 +13739,105 @@ session put to the owner.
   Monday, Dec 7 ... N weekday runs since then have not [appeared]" is true and enough. Saying *why*
   would need a channel from the data loop to the page (a published status file), which is a change
   to `data-run.ps1` and not one to make at midnight.
+
+## 2026-12-09 - SYNTHESIS (given way to the stalled data loop, then taken through it). The filed-revenue proposal second-read: route and conditions 1 and 3 accepted, condition 2's first guard failed its own pre-written criterion; one revision specified in advance; what filed revenue would do to each category. A red baseline fixed (pyarrow drops a missing column)
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-08_130000-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 15 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+
+**Tests:** before **4,752 passed, 1 failed, 1 skipped** (my baseline, 6:40; the runner's own baseline
+was cut off at 90% with no verdict - see below); after: see Ship gates.
+**Owner queue / rotation:** no stash. The data loop is stalled (third refused run on the same four
+revenue metrics), which outranks the focus; the one OPEN proposal is that loop's fix, so deciding it
+was the first job, and it is also the only methodology change on the table, so it was the synthesis
+subject too. The `OWNER_FOCUS.md` revenue item stays open (the owner's 12-14 decision); a paragraph
+was added to it.
+
+**The data loop, read.** 02:00: refused by the health check, `beneish_m_score`, `ev_sales`,
+`revenue_cagr_3yr`, `revenue_growth` 0/497 (as 12-08 02:00 and 18:00). 09:21: a logon catch-up run,
+**exit 1 at fetch batch 5 of 17 with no traceback** - it would have been refused anyway. Yahoo still
+served no "Total Revenue" at ~09:50 (AAPL, MAR, JPM, MRNA, annual and quarterly; Operating Revenue
+present). **The `1m` evidence date is 35 days old and will pass 40 on 2026-12-14 if no run publishes
+before then** - the cause is this outage, already known; the session that sees it past 40 should say
+so rather than investigate afresh.
+
+### Did
+
+- **Second read of `research/2026-12-08-revenue-from-the-filings.md` (new section 9).** Re-ran the
+  measurement unchanged: both controls exact and the rewritten `.json` **byte-identical** to the
+  committed one; confirmed from the diff that the criterion judged is the one at `198799a`.
+  - **Condition 1 (one switch for every stock) and condition 3 (the page names its source; no
+    `pit_record` import) ACCEPTED**, with one addition: the switch's state goes in `kpis` too, and the
+    switch back is measured before it flips.
+  - **Condition 2 NOT MET.** I wrote a fragment guard and its criterion and committed both before
+    running it (`6224e8f`): revenue cannot be smaller than the company's own gross profit, operating,
+    pretax or net income (Yahoo still serves all of those lines in the outage, counts checked on the
+    refused 12-09 run before writing). Criterion: G1 catches CPT, MTB, HBAN; G2 at most 5 false alarms;
+    G3 the note's C1-C3 unchanged. **Result: G1 passed, G2 failed (10 false alarms), C1 failed
+    (`revenue_cagr_3yr` 94.2% < 95%).** All ten false alarms - APP, INCY, LLY, NVDA, PLTR, RDDT, REGN,
+    SNDK, TPL, VICI - fire only on fiscal-year revenue against a *trailing-twelve-month* profit line
+    (NVIDIA's trailing gross profit $229.7bn > its last fiscal year's revenue $215.9bn); no
+    fiscal-year line fired. A period mismatch in the guard, not evidence against refereeing by
+    profit lines.
+  - **No second guard was run** (the criterion said so). Instead section 9.3 **specifies the one
+    permitted revision in full** - fiscal-year revenue against fiscal-year lines only, no trailing
+    comparison - to be run by another session against G1-G3 unchanged; if it fails, the proposal is
+    REFUSED with no third guard. Status line rewritten; it stays OPEN, so the brief keeps listing it.
+- **Synthesis (section 9.4)**: the subject since the last synthesis (2026-11-25) - the changelog's only
+  entry since is 11-26's options panel, context only, so the revenue switch is it. Revenue carries
+  **9.16** composite points directly (Growth 5.2 of its 13, Valuation's EV/sales 2.2, Beneish 1.76)
+  plus two of Piotroski's nine signals. Findings: Growth is the category the switch decides, and for
+  section 4(c)'s 45 stocks revenue growth would describe a different quarter from EPS growth, so
+  condition 3 reaches the Growth panel; EV/sales is the one place the source difference is a level
+  (the wider filed lines - MO, BF-B, WMB - read cheap), bounded at 2.2 points; nothing becomes
+  redundant and no category overlap changes. The health gate and the filings route are two halves of
+  one design and neither should be loosened to spare the other.
+- **Red baseline fixed - `tests/test_per_band_gates.py::...reads_as_unknown`.**
+  `check_run_health.run_size_bands` asked parquet for a column the file lacks and relied on that
+  raising; pyarrow 23.0.0 here returns the frame without it, so the next line raised `KeyError`
+  outside the `try`. No code or package changed since the green 14:48 gate of 12-08 (site-packages:
+  only `imageio_ffmpeg`, 22:55 12-08) and I could not establish why it passed then; the fix is right
+  either way - **ask for the column, never rely on the raise.** The same reliance at
+  `track_record.recorded_closes` fixed too, with `tests/test_parquet_missing_column.py` (fails without
+  the fix, passes with it). No published number can change: every current run has both columns.
+
+### Evidence / research
+- Measured results on the screener's own published run (the guard, re-run controls) and a documented
+  failure (three refused runs). No return, IC or backtest figure. `pit_record` used as a filings reader
+  in a measurement script only.
+
+### Methodology changed
+- None. A proposal second-read and left OPEN pending one specified measurement.
+
+### Tried and rejected
+- The fragment guard as first written (above): refused by its own criterion.
+- Running the corrected guard in the same session: refused by the same criterion's rule; the revision
+  is specified in advance so the next session has nothing to choose.
+
+### Set aside
+- Late-evening Next 1 (read the 02:00 run; second-read the proposal): done.
+- Late-evening Next 2 (if accepted: the guard first, then the build): the guard was tried and failed;
+  the build waits on the revision.
+- Late-evening Next 3 (Friday 2026-12-11): not due.
+- **Silent exits, not chased further (out of reach):** three today - the 09:21 data run (exit 1 at
+  09:27, fetch batch 5), the runner's baseline (cut at 90%, ~09:44), and a four-line Yahoo probe of
+  mine (~09:47, no output; ran clean when repeated). Same signature as 12-01..12-03 and 12-08: exit 1,
+  no traceback. Exit 1 with nothing on stderr looks like a process ended from outside, not a Python
+  error. The Windows event log would say; reading it needs an approval this session does not have.
+
+### Next
+1. **Run section 9.3's revised guard** (copy `research/measurements/2026-12-09-filed-revenue-fragment-guard.py`
+   to a new dated file; change only `NOW_LINES` to `("_gp_a0", "ebit_annual", "_ni_a0")`,
+   `PRIOR_LINES` to `("_gp_a1", "ebit_prior", "_ni_a1")` and drop the trailing-twelve-month comparison
+   in `guard_fails`; commit before running; G1-G3 unchanged). Pass: condition 2 met, start the build
+   (production reader beside `sec_fundamentals`, the switch, the page, changelog, ledger rerun).
+   Fail: rewrite the status line REFUSED and tell the owner in `OWNER_FOCUS.md` that (a) and (b) remain.
+2. If Yahoo's "Total Revenue" returns first: close the `OWNER_FOCUS.md` item and its `COMING_UP` line;
+   the proposal stays a ready answer for the next outage.
+3. Friday 2026-12-11: the lab or the retrospective.
+
+### Ship gates
+- Gate 1: **4,754 passed, 1 skipped** (5:56) on the committed tree but for this section - the baseline's one red test fixed, one test added.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: the branch changes no payload file and not `index.html` (1,005,764 bytes; `git diff origin/main` empty for all four); `node --check` needs an approval this session lacks, and the runner runs it.
+- Gate 4: clean after the final commit.
+- Gate 5: **REHEARSAL PASSED** (from run `d6b47dd892a7`; all five published files unchanged; page tests 381 passed; claims gate 2,483 passed; restored byte for byte). It printed ENGINE CHANGED for `track_record.py`: the change skips a snapshot without `price_at_scoring` and adds no payload field or sentence, so no browser test has a field to set.

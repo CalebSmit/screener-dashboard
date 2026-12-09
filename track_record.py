@@ -176,6 +176,8 @@ def recorded_closes(tickers, snap_dir: Path = SNAPSHOT_DIR) -> pd.DataFrame:
             df = pd.read_parquet(p, columns=["Ticker", "price_at_scoring"])
         except (OSError, ValueError, KeyError):
             continue
+        if "price_at_scoring" not in df.columns:  # some pyarrow builds drop a missing column, not raise
+            continue
         for t, v in zip(df["Ticker"], df["price_at_scoring"]):
             if t in want and pd.notna(v) and v > 0:
                 rows.setdefault(t, {})[day] = float(v)
