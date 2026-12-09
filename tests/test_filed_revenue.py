@@ -84,6 +84,32 @@ def test_the_guard_is_the_one_that_passed():
     assert consts == {"NOW_LINES": fr.GUARD_NOW, "PRIOR_LINES": fr.GUARD_PRIOR}
 
 
+def test_the_switch_is_all_or_nothing():
+    """Condition 1: every stock from the filings when most of the universe has no Yahoo revenue."""
+    have, none = {"totalRevenue": 5.0, "totalRevenue_annual": 5.0}, {"totalRevenue": np.nan}
+    assert fr.switch_state([have, none, none])["active"]
+    assert not fr.switch_state([have, have, none])["active"]
+    assert not fr.switch_state([have, none])["active"]          # exactly half is not "most"
+    assert not fr.switch_state([])["active"]
+
+
+def test_apply_filed_empties_a_guarded_or_missing_stock_and_never_keeps_yahoos():
+    recs = [{"Ticker": "OK", "totalRevenue": 7.0, "_gp_a0": 10.0},
+            {"Ticker": "FRAG", "totalRevenue": 7.0, "_gp_a0": 10.0},
+            {"Ticker": "GONE", "totalRevenue": 7.0, "totalRevenue_annual": 7.0}]
+    filed = {"OK": {"totalRevenue": 100.0, "totalRevenue_annual": 100.0, "_beneish_revenue": 100.0,
+                    "_rev_q0_date": "2026-09-30"},
+             "FRAG": {"totalRevenue": 1.0, "totalRevenue_annual": 1.0}}
+    out, rep = fr.apply_filed(recs, filed)
+    ok, frag, gone = out
+    assert ok["totalRevenue"] == 100.0 and ok["_beneish_revenue"] == 100.0 and ok["_rev_q0_date"] == "2026-09-30"
+    assert np.isnan(ok["_rev_q0"]) and ok["_rev_q4_date"] is None
+    assert list(rep["guarded"]) == ["FRAG"] and rep["no_filing"] == ["GONE"]
+    for r in (frag, gone):
+        assert all(np.isnan(r[k]) for k in fr.FIELDS + tuple(fr.BENEISH) if not k.endswith("_date"))
+    assert recs[0]["totalRevenue"] == 7.0                       # the input records are not mutated
+
+
 def test_reader_imports_no_backtest_code():
     tree = ast.parse((ROOT / "filed_revenue.py").read_text(encoding="utf-8"))
     names = {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}

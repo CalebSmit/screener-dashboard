@@ -1,0 +1,222 @@
+{
+ "outage_run": "0f4dd9121b4d",
+ "published_run": "d6b47dd892a7",
+ "as_of": "2026-12-09",
+ "verdict": {
+  "S1_state": {
+   "outage": {
+    "active": true,
+    "yahoo_missing": 503,
+    "universe": 503
+   },
+   "published": {
+    "active": false,
+    "yahoo_missing": 0,
+    "universe": 503
+   }
+  },
+  "S1_pass": true,
+  "S2_coverage": {
+   "revenue_growth": 0.9679,
+   "revenue_cagr_3yr": 0.9598,
+   "ev_sales": 0.9734,
+   "beneish_m_score": 0.9738
+  },
+  "S2_pass": true,
+  "S3_pass": true,
+  "S4_guarded": [
+   "CPT",
+   "HBAN",
+   "IBKR",
+   "MTB"
+  ],
+  "S4_pass": true,
+  "all_pass": true
+ },
+ "coverage": {
+  "revenue_growth": {
+   "published": 499,
+   "switched": 483,
+   "refused_run": 0
+  },
+  "revenue_cagr_3yr": {
+   "published": 498,
+   "switched": 478,
+   "refused_run": 0
+  },
+  "ev_sales": {
+   "published": 451,
+   "switched": 439,
+   "refused_run": 0
+  },
+  "beneish_m_score": {
+   "published": 420,
+   "switched": 409,
+   "refused_run": 0
+  }
+ },
+ "guard": {
+  "guarded": {
+   "CPT": [
+    "latest fiscal year: filed revenue 12,967,000 is below a profit line of 966,308,000",
+    "the year before: filed revenue 7,137,000 is below a profit line of 944,506,000"
+   ],
+   "HBAN": [
+    "latest fiscal year: filed revenue 1,562,000,000 is below a profit line of 2,211,000,000",
+    "the year before: filed revenue 1,468,000,000 is below a profit line of 1,940,000,000"
+   ],
+   "IBKR": [
+    "latest fiscal year: filed revenue 6,205,000,000 is below a profit line of 9,176,000,000",
+    "the year before: filed revenue 5,185,000,000 is below a profit line of 8,295,000,000"
+   ],
+   "MTB": [
+    "latest fiscal year: filed revenue 1,657,000,000 is below a profit line of 2,851,000,000",
+    "the year before: filed revenue 1,541,000,000 is below a profit line of 2,588,000,000"
+   ]
+  },
+  "no_filing": [
+   "RKT",
+   "SN"
+  ]
+ },
+ "moves_switched_vs_published": {
+  "ranked_base": 499,
+  "ranked": 497,
+  "common": 497,
+  "spearman": 0.9899,
+  "new_top25": [
+   "CAH",
+   "CF",
+   "EOG",
+   "ES"
+  ],
+  "top25_below_40": [],
+  "median_move": 9.0,
+  "p90_move": 30.0,
+  "max_move": 125.0,
+  "sector_median_move": {
+   "Consumer Staples": 15.0,
+   "Communication Services": 13.0,
+   "Real Estate": 11.5,
+   "Consumer Discretionary": 11.0,
+   "Health Care": 11.0,
+   "Utilities": 11.0,
+   "Industrials": 8.0,
+   "Materials": 8.0,
+   "Financials": 7.0,
+   "Information Technology": 7.0,
+   "Energy": 6.0
+  },
+  "largest_moves": [
+   {
+    "ticker": "TFC",
+    "sector": "Financials",
+    "from": 296,
+    "to": 171
+   },
+   {
+    "ticker": "DD",
+    "sector": "Industrials",
+    "from": 340,
+    "to": 450
+   },
+   {
+    "ticker": "ZTS",
+    "sector": "Health Care",
+    "from": 202,
+    "to": 281
+   },
+   {
+    "ticker": "CSCO",
+    "sector": "Information Technology",
+    "from": 195,
+    "to": 269
+   },
+   {
+    "ticker": "IVZ",
+    "sector": "Financials",
+    "from": 276,
+    "to": 348
+   },
+   {
+    "ticker": "COR",
+    "sector": "Health Care",
+    "from": 235,
+    "to": 305
+   },
+   {
+    "ticker": "WRB",
+    "sector": "Financials",
+    "from": 217,
+    "to": 150
+   },
+   {
+    "ticker": "ROK",
+    "sector": "Industrials",
+    "from": 229,
+    "to": 294
+   },
+   {
+    "ticker": "VZ",
+    "sector": "Communication Services",
+    "from": 231,
+    "to": 169
+   },
+   {
+    "ticker": "IRM",
+    "sector": "Real Estate",
+    "from": 249,
+    "to": 311
+   },
+   {
+    "ticker": "DG",
+    "sector": "Consumer Staples",
+    "from": 183,
+    "to": 240
+   },
+   {
+    "ticker": "PM",
+    "sector": "Consumer Staples",
+    "from": 104,
+    "to": 161
+   },
+   {
+    "ticker": "SPG",
+    "sector": "Real Estate",
+    "from": 108,
+    "to": 55
+   },
+   {
+    "ticker": "CCI",
+    "sector": "Real Estate",
+    "from": 208,
+    "to": 261
+   },
+   {
+    "ticker": "PTC",
+    "sector": "Information Technology",
+    "from": 207,
+    "to": 156
+   }
+  ]
+ },
+ "for_comparison_moves_without_revenue_vs_published": {
+  "spearman": 0.9795,
+  "new_top25": [
+   "CAH",
+   "CF",
+   "ES",
+   "GDDY"
+  ],
+  "top25_below_40": [],
+  "median_move": 15.0,
+  "p90_move": 49.400000000000034
+ },
+ "ordinary_day_bounds_reported_not_judged": {
+  "spearman_min": 0.993,
+  "new_top25_max": 2,
+  "top25_below_40_max": 0,
+  "median_move_max": 7,
+  "p90_move_max": 26
+ }
+}
