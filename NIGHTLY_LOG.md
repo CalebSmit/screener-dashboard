@@ -13730,7 +13730,7 @@ session put to the owner.
   `.info` trailing figure" and "filed revenue, 91% agreement" as the routes left. It now says the
   three Yahoo routes are refused, the `.info` figure is not the old number, and the filings route is
   OPEN in its own note - **not to be built before that note's section 6 is met.** Merged on its own;
-  prose only, so gate 5 was not needed (`REHEARSAL NOT NEEDED`); gate 1 **GATE1_AFTER**.
+  prose only, so gate 5 was not needed (`REHEARSAL NOT NEEDED`); gate 1 **4,753 passed, 1 skipped** (5:44) on the tree merged but for this figure.
 - **Looked at the phone pages after the day's sessions** (the 13:00 one changed `research.html`):
   no sideways overflow and nothing wider than the screen outside a scroller at 375 or 320px on
   `research.html` or `lab.html`; `research.html` 3,048px on load at 375px, the lab's overview 3,385px;
