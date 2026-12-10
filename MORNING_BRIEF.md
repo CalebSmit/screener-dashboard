@@ -1,4 +1,4 @@
-# Morning Brief - Wednesday 09 December 2026, 18:23
+# Morning Brief - Thursday 10 December 2026, 02:21
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -16,12 +16,12 @@ history is in `NIGHTLY_LOG.md`.
 | Top 5 | EXPE, HST, VLO, APA, EG |
 | Ranking's lean on growth | -0.013 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
 | Shipped to readers | 20 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40) |
+| Evidence for weight changes | 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (36 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 456/456 within 0.5%; operating cash flow 442/443 within 0.5%; net income 430/454 within 0.5%; market value 447/483 within 5%; 26 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 6 days ago |
-| Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); EXPE (#4: equity 6.2% of assets); PSX (#8: net income 1.28x after-tax operating income); NTAP (#10: a period behind its filings); BBY (#11: a period behind its filings); DXCM (#12: operating cash flow 36% off the filing); TPR (#14: equity 5.2% of assets); CF (#23: net income 15% off the filing) |
-| Data run timing | **23 min** total; slowest `fetch.tickers` 637 s, `snapshot` 204 s, `context.options_pass` 183 s; **51 tickers rate-limited** |
-| Code-session login | 2026-12-30 20:32 (21 days) |
+| Inputs vs SEC filings | total assets 456/456 within 0.5%; operating cash flow 442/443 within 0.5%; net income 430/454 within 0.5%; market value 447/483 within 5%; 27 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 6 days ago |
+| Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); EXPE (#4: equity 6.2% of assets); BBY (#9: a period behind its filings); PSX (#10: net income 1.28x after-tax operating income); NTAP (#11: a period behind its filings); DXCM (#13: operating cash flow 36% off the filing); TPR (#14: equity 5.2% of assets); CF (#25: net income 15% off the filing) |
+| Data run timing | **21 min** total; slowest `fetch.tickers` 656 s, `snapshot` 260 s, `fetch.retry` 133 s; **41 tickers rate-limited** |
+| Code-session login | 2026-12-30 20:32 (20 days) |
 | Context coverage | options usable 422/499 (77 quotes-closed) - insider from SEC 499/499 - earnings variability 438 |
 
 ## Coming up
@@ -29,9 +29,9 @@ history is in `NIGHTLY_LOG.md`.
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-14 (in 5 days) - If the 02:00 run is still refused because Yahoo serves no "Total Revenue", the owner's choice falls due: publish without the four revenue inputs, or keep waiting (OWNER_FOCUS.md 2026-12-08 item). If the series came back, close that item instead. `research/2026-12-08-yahoo-stopped-returning-total-revenue.md`
-- 2026-12-15 (in 6 days) - Decide the year-to-date-column proposal (score a stock on the filed twelve months when its operating cash flow provably counts part of a year twice): re-run `research/measurements/2026-11-17-ytd-signature-history.py`; section 7's four conditions were written before any further page was read. Its status line reads WAITING, not OPEN, until then. `research/2026-11-17-ytd-in-a-quarterly-column.md`
-- 2026-12-15 (in 6 days) - Re-run the filing cross-check's range table over the runs from 2026-11-18 (`research/measurements/2026-11-17-filing-crosscheck-range.py`); promote total assets, equity and operating cash flow to a gate at 25 only if each stayed <= 5 on every one. The 2026-11-16 re-run was NOT met (operating cash flow 10; section 6). Read section 7 first: the check cannot see 20 companies whose filings the SEC's record stopped carrying, and the rule is unchanged by that. `research/2026-10-14-yahoo-vs-sec.md`
+- 2026-12-14 (in 4 days) - If the 02:00 run is still refused because Yahoo serves no "Total Revenue", the owner's choice falls due: publish without the four revenue inputs, or keep waiting (OWNER_FOCUS.md 2026-12-08 item). If the series came back, close that item instead. `research/2026-12-08-yahoo-stopped-returning-total-revenue.md`
+- 2026-12-15 (in 5 days) - Decide the year-to-date-column proposal (score a stock on the filed twelve months when its operating cash flow provably counts part of a year twice): re-run `research/measurements/2026-11-17-ytd-signature-history.py`; section 7's four conditions were written before any further page was read. Its status line reads WAITING, not OPEN, until then. `research/2026-11-17-ytd-in-a-quarterly-column.md`
+- 2026-12-15 (in 5 days) - Re-run the filing cross-check's range table over the runs from 2026-11-18 (`research/measurements/2026-11-17-filing-crosscheck-range.py`); promote total assets, equity and operating cash flow to a gate at 25 only if each stayed <= 5 on every one. The 2026-11-16 re-run was NOT met (operating cash flow 10; section 6). Read section 7 first: the check cannot see 20 companies whose filings the SEC's record stopped carrying, and the rule is unchanged by that. `research/2026-10-14-yahoo-vs-sec.md`
 
 ## Things that needed attention
 
@@ -41,6 +41,7 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `9974540 brief: data run 2026-12-09`
 - `acf99f2 NIGHTLY_LOG 2026-12-09 (owner-run, afternoon): after the merge`
 - `a9a7c01 NIGHTLY_LOG 2026-12-09 (owner-run, afternoon): ship gates`
 - `80f1e8e Market backdrop: each reading prints its figure; the research opens from a heading`
@@ -55,7 +56,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `8dbba42 research: the revised guard's result - G1, G2, G3 all pass`
 - `6fc3ab7 research: section 9.3's one revised fragment guard (fiscal-year lines only), committed before it runs`
 - `12abaf0 NIGHTLY_LOG 2026-12-09 (owner-run, midday): after the merge - the sentences verified on the live site`
-- `d3696c1 NIGHTLY_LOG 2026-12-09 (owner-run, midday): ship gates`
 
 ## The session's own account
 
@@ -112,4 +112,4 @@ If a run says **refused by its publish gates** or **held back by its gates**, th
 gates working: the live dashboard was left untouched rather than published with bad data.
 `logs/` has the detail, and `ROLLBACK.md` covers undoing anything.
 
-<!-- run-status {"date":"2026-12-09","inputs":["beneish_m_score","ev_sales","revenue_cagr_3yr","revenue_growth"],"kind":"inputs_missing","published":false,"v":1} -->
+<!-- run-status {"date":"2026-12-10","inputs":["beneish_m_score","ev_sales","revenue_cagr_3yr","revenue_growth"],"kind":"inputs_missing","published":false,"v":1} -->
