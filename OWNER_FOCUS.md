@@ -46,8 +46,13 @@ Two things still outrank this file, and neither is negotiable:
      state the research is about); "How this connects to the factors" opens too. Opened section at
      1440px: 1,187 -> 763 words; on a phone 831 -> 431 words and 3,403px -> 2,757px. **The research was
      moved, not shortened** - every clause in it has a test.
-  3. **A stock's "Before you decide"**: the research paragraphs are clamped to a few lines already;
-     shorten the text itself.
+  3. **A stock's "Before you decide" - DONE 2026-12-10 (13:00).** The research paragraphs under Trend,
+     Recent move, the five-year card and Insider trades rewritten shorter, every source kept: section
+     median over 499 stocks **833 -> 747 words** (research text 428 -> 343, -20%). The options card
+     barely moved - nearly every clause in it is pinned by a test of its own (the effect sizes, the
+     window, the decay figure, the divisor). Height at 375px unchanged (2,849px for Expedia): the
+     paragraphs were already clamped to three lines. `tests/test_fewer_words.py` holds the new lengths;
+     `research/measurements/2026-12-10-before-you-decide-words.py` re-measures.
   4. **The tested page, the lab's front page, then the Methodology's opening summary.**
   **What a word count may never do:** shorten a caveat until it stops saying the thing. "Read with
   care", the hero's tested line, "too short to judge" and the disclaimers are edited by reading them.
