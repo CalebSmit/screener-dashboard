@@ -14278,6 +14278,15 @@ days old and passes 40 on 2026-12-14 if nothing publishes; this is the cause.
   checked); `plan/dashboard-inventory.md`.
 - **No research-ledger rerun was needed**: no `RESULT_PATHS` file was edited (the note had assumed the
   switch would live in `factor_engine.py`).
+- **A gate-5 defect found and fixed** (`scripts/rehearse_publish.py`): the final rehearsal, from the
+  ordinary 12-07 run, failed 7 metric-lineage tests and the claims gate - APA's revenue growth with no
+  inputs, EG's a different figure. Cause: `regenerate` copies the run into a reused scratch folder with
+  `copytree(dirs_exist_ok=True)`, which overwrites but never deletes, so my earlier rehearsal of the
+  switched run had left its `00_filed_revenue.parquet` there and the generator overlaid that run's
+  revenue on 12-07's page. The runner's gate 5 uses the same scratch path on this machine, so it would
+  have refused this branch for a page no data run publishes. `_drop_stale` now deletes every scratch
+  file the run does not have (files only - the synced folder may refuse a directory);
+  `tests/test_rehearse_publish.py` +1, which fails with the call removed (checked) and passes with it.
 
 ### Evidence / research
 - The documented failure (five refused runs) and the three sessions' pre-registered measurements in
