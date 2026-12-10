@@ -197,7 +197,8 @@ READ = """([s, rs, t, metrics]) => {
     const text = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
     D.kpis.revenue_source = rs;
     WK_CURRENT = { ticker: t, s: s };
-    renderProvenance(s, t);
+    PROV_TICKER = t;
+    renderProvenance(s);
     const prov = document.getElementById('modal-provenance').textContent;
     return { prov: prov, rows: Object.fromEntries(metrics.map(m => [m, text(metricDetailHtml(m, s, null))])) };
 }"""

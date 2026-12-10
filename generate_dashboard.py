@@ -4961,7 +4961,8 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
         renderStockHistory(ticker);
 
         // Data provenance
-        renderProvenance(s, ticker);
+        PROV_TICKER = ticker;
+        renderProvenance(s);
 
         // Contribution breakdown visual
         renderContribVisual(s, cats);
@@ -5963,7 +5964,10 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
         `;
     }}
 
-    function renderProvenance(s, ticker) {{
+    // The stock the provenance panel is drawn for (its revenue note is per stock; 2026-12-10).
+    let PROV_TICKER = null;
+    function renderProvenance(s) {{
+        const ticker = PROV_TICKER;
         const container = document.getElementById('modal-provenance');
         if (!container) return;
         if (s.metric_count === null && s.metric_count === undefined && !s.eps_mismatch) {{
@@ -12354,7 +12358,7 @@ def _js_context() -> str:
                 if (typeof renderPeerComparison === 'function') renderPeerComparison(UX.current, s);
                 // `inp` (2026-11-22): the provenance panel's recomputed-EV pair and any metric
                 // row the reader has open. A closed row is built on open, so it needs nothing.
-                if (typeof renderProvenance === 'function') renderProvenance(s, UX.current);
+                if (typeof renderProvenance === 'function') renderProvenance(s);
                 // `pct` (2026-11-26, 13:00): the unscored tiles' reasons and the category workings,
                 // which were drawn saying they are loading. Before the open metric rows, which it
                 // may redraw.

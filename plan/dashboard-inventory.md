@@ -1,5 +1,17 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-12-10 (06:00 session; revenue from the filings):**
+- **`kpis.revenue_source`** (`filed_revenue.page_state`): `{"source": "yahoo"}` normally; when the run read
+  revenue from the SEC filings because Yahoo served none, `source: "sec"`, `as_of`, `note` (the row
+  sentence), `metrics` (the six rows that read revenue) and `left_out` (ticker -> why its revenue is
+  empty: the fragment guard, or no filing). The page writes none of these sentences itself.
+- With `source: "sec"`: every revenue row's workings carry `.wk-caveat-revenue` "Revenue from the
+  filings." (plus the stock's `left_out` sentence); Data provenance carries `#provenance-revenue`; the
+  footer's `#foot-src` reads "prices and filings from Yahoo Finance, revenue from SEC filings".
+  `renderProvenance` reads the stock from `PROV_TICKER`, set by `renderSheet` (its signature is anchored by five tests). The page's revenue *inputs* come from the run's
+  `00_filed_revenue.parquet` (`filed_revenue.overlay`); `00_raw_fetch` stays as Yahoo served it.
+  `tests/test_filed_revenue_wiring.py`; claims `drilldown.filed_revenue`, `drilldown.filed_revenue_guarded`.
+
 **2026-12-09 (owner-run, fewer words; and the page says why a run was held back):**
 - **The hero's notice explains a missing run.** When a weekday run is overdue the page fetches
   `MORNING_BRIEF.md` (served beside it; `showHeldBack`) and reads its last line, a machine-readable comment
