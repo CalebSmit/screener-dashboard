@@ -640,6 +640,41 @@ CLAIMS: tuple[Claim, ...] = (
         ),
     ),
     Claim(
+        id="drilldown.filed_revenue",
+        surface=DRILLDOWN,
+        asserts=(
+            "When the data source serves no revenue for more than half the universe, every stock's "
+            "revenue is read from its own 10-K and 10-Q filings with the SEC, and every row that reads "
+            "revenue, Data provenance and the footer say so; when the source serves it, no stock's is "
+            "read from the filings and nothing says so. The run's methodology version moves with it."
+        ),
+        made_true_by="filed_revenue:wire",
+        checked_by=(
+            "tests/test_filed_revenue_wiring.py::test_off_when_yahoo_serves_revenue_for_half_or_more_and_records_untouched",
+            "tests/test_filed_revenue_wiring.py::test_on_reads_every_stock_from_the_filings_and_states_who_is_left_out",
+            "tests/test_filed_revenue_wiring.py::test_the_methodology_version_moves_only_with_the_switch_on",
+            "tests/test_filed_revenue_wiring.py::test_the_run_switches_after_saving_yahoos_raw_fetch_and_before_scoring",
+            "tests/test_filed_revenue_wiring.py::test_every_revenue_row_and_no_other_names_the_filings",
+            "tests/test_filed_revenue_wiring.py::test_a_run_on_yahoos_revenue_says_nothing",
+            "tests/test_filed_revenue_wiring.py::test_the_footer_names_the_filings_only_when_the_run_read_them",
+            "tests/test_filed_revenue_wiring.py::test_the_published_page_states_a_source_its_run_used",
+        ),
+    ),
+    Claim(
+        id="drilldown.filed_revenue_guarded",
+        surface=DRILLDOWN,
+        asserts=(
+            "A stock whose filed fiscal-year revenue is smaller than its own gross profit, operating "
+            "income or net income for the same fiscal year has all its revenue figures left empty, "
+            "and its rows and Data provenance say why; so does a stock with no filing in the cache."
+        ),
+        made_true_by="filed_revenue:apply_filed",
+        checked_by=(
+            "tests/test_filed_revenue_wiring.py::test_on_reads_every_stock_from_the_filings_and_states_who_is_left_out",
+            "tests/test_filed_revenue_wiring.py::test_a_stock_left_out_says_why_on_its_rows_and_in_provenance",
+        ),
+    ),
+    Claim(
         id="drilldown.annual_instead",
         surface=DRILLDOWN,
         asserts=(
