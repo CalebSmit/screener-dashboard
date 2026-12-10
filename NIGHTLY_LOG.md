@@ -14269,7 +14269,7 @@ days old and passes 40 on 2026-12-14 if nothing publishes; this is the cause.
   reason; footer names SEC filings; no page errors. Not measured: the 375px page height before/after -
   with Yahoo's revenue (today's published page) nothing renders differently; with the switch on, one
   footer clause and a note inside rows and a panel that are closed by default.
-- **Words:** the row note is 39 words, the guard reason 33; both appear only while the switch is on.
+- **Words:** the row note is 39 words, the guard reason 36; both appear only while the switch is on.
   Nothing taken off to balance it - the note is what condition 3 requires, and it is a caveat.
 - `tests/test_filed_revenue_wiring.py` (13; four in the browser, each stating its own stock and
   `revenue_source`); `METHODOLOGY_CHANGELOG.md` 2026-12-10 (with `exposure_shift.py` and the switch-back's
