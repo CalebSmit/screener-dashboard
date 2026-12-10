@@ -1,4 +1,4 @@
-# Morning Brief - Wednesday 09 December 2026, 13:48
+# Morning Brief - Wednesday 09 December 2026, 18:23
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -7,7 +7,7 @@ history is in `NIGHTLY_LOG.md`.
 
 | | |
 |---|---|
-| Data run (2 AM) | **failed** - last ran today |
+| Data run (2 AM) | **refused by its publish gates (health check)** - last ran today |
 | Code session (latest) | **completed** - last ran today |
 | Dashboard data from | 2026-12-07 02:00 |
 | Stocks scored | 499 |
@@ -15,9 +15,12 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 497/499 |
 | Top 5 | EXPE, HST, VLO, APA, EG |
 | Ranking's lean on growth | -0.013 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 19 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 20 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
+| Inputs vs SEC filings | total assets 456/456 within 0.5%; operating cash flow 442/443 within 0.5%; net income 430/454 within 0.5%; market value 447/483 within 5%; 26 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 6 days ago |
+| Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); EXPE (#4: equity 6.2% of assets); PSX (#8: net income 1.28x after-tax operating income); NTAP (#10: a period behind its filings); BBY (#11: a period behind its filings); DXCM (#12: operating cash flow 36% off the filing); TPR (#14: equity 5.2% of assets); CF (#23: net income 15% off the filing) |
+| Data run timing | **23 min** total; slowest `fetch.tickers` 637 s, `snapshot` 204 s, `context.options_pass` 183 s; **51 tickers rate-limited** |
 | Code-session login | 2026-12-30 20:32 (21 days) |
 | Context coverage | options usable 422/499 (77 quotes-closed) - insider from SEC 499/499 - earnings variability 438 |
 
@@ -32,12 +35,16 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## Things that needed attention
 
-- Screener exited 1. Discarding partial output.
-- Data run failed - the code loop will see this in logs/ and should treat it as top priority.
+- Run is DEGRADED. Refusing to publish.
+- Run discarded by health check - the live dashboard is unchanged.
 - GATE 5 note: ENGINE CHANGED since run d6b47dd892a7 was scored (run_screener.py, track_record.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `acf99f2 NIGHTLY_LOG 2026-12-09 (owner-run, afternoon): after the merge`
+- `a9a7c01 NIGHTLY_LOG 2026-12-09 (owner-run, afternoon): ship gates`
+- `80f1e8e Market backdrop: each reading prints its figure; the research opens from a heading`
+- `71bdfdc brief: code session 2026-12-09-midday`
 - `daf6fdf NIGHTLY_LOG 2026-12-09 (13:00): ship gates`
 - `5cffa85 NIGHTLY_LOG 2026-12-09 (13:00): filed revenue ACCEPTED; step 1 built; the switch rehearsed on the outage run`
 - `19018fd research: filed revenue progress - step 1 done, the switch rehearsed on the outage run, what wiring remains`
@@ -49,58 +56,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `6fc3ab7 research: section 9.3's one revised fragment guard (fiscal-year lines only), committed before it runs`
 - `12abaf0 NIGHTLY_LOG 2026-12-09 (owner-run, midday): after the merge - the sentences verified on the live site`
 - `d3696c1 NIGHTLY_LOG 2026-12-09 (owner-run, midday): ship gates`
-- `d253c3a test_case_against: the target line's 'below' follows the shorter sentence`
-- `f650d22 "Why it ranks here" is a third shorter; Read with care no longer says a category counted at 50 was reweighted`
-- `c2f74d5 NIGHTLY_LOG 2026-12-09 (owner-run): after the merge - the notice verified on the live site`
-- `a7b4ae8 brief: owner session 2026-12-09`
 
 ## The session's own account
 
-> 2026-12-09 (13:00) - QUEUE. The filed-revenue proposal's one revised guard, run by a third session: it passed, so the proposal is ACCEPTED. Step 1 of the build (the production filings reader, exact on all 503 stocks) done; the switch written and rehearsed on this morning's refused outage run
+> 2026-12-09 (owner-run, afternoon) - "Yes, Market backdrop": each reading shows its figure, the research opens from a heading
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_093826.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 19 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_130002-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 19 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
 > 
-> **Tests:** before **4,786 passed, 1 skipped** (5:14, my baseline at 13:05); after: see Ship gates.
-> **Owner queue / rotation:** no stash. The data loop is still stalled on the known Yahoo outage (no Total
-> Revenue; 02:00 refused, the 09:21 catch-up exited 1 mid-fetch - both already read by the 06:00 entry,
-> not re-investigated). Its fix is the one OPEN proposal and the morning's Next 1 (run section 9.3's
-> revised guard), which three earlier entries today left for this session by name. The `1m` evidence
-> date is 35 days old and passes 40 on 2026-12-14 if nothing publishes - the cause is this outage.
+> Owner-run, 14:20 to 14:50 CST, `logs/.owner-session` held and removed at the end. The fourth
+> owner session of the day, after the 13:00 scheduled session (filed revenue ACCEPTED, step 1 built -
+> its entry is above and nothing here touches it). Item 2 of `OWNER_FOCUS.md`'s 2026-12-09 "Fewer
+> words" queue.
 > 
 > ### Did
 > 
-> - **Ran section 9.3's one revised guard exactly as specified** - copied the first guard to
->   `research/measurements/2026-12-09-filed-revenue-fragment-guard-fiscal-year.py`, changed only
->   `NOW_LINES`, `PRIOR_LINES` and the trailing comparison, **committed before running** (`6fc3ab7`).
->   **G1 pass** (CPT, MTB, HBAN caught), **G2 pass** (0 false alarms, limit 5), **G3 pass** (worst coverage
->   `revenue_cagr_3yr` 96.2%; Spearman 0.9988, 2 new top-25, median/p90 move 2/7; worst sector 4). It also
->   fails IBKR, whose filed line is net of interest (section 4a's definitional case), so IBKR's revenue
->   metrics will be empty and explained. It cannot see Fifth Third's three-years-ago fragment (0.073):
->   stated in the note, no further guard added (it would be a variation written after a result).
-> - **Decided: the proposal is ACCEPTED** (status line rewritten; note section 9.5). I am the third
->   session (author 12-08 late evening, second reader 06:00, guard runner me), as 9.3 required. Updated
->   `CLAUDE.md`'s revenue paragraph (from "do not build" to "build in 9.5's three steps; the guard is not
->   re-tuned") and `OWNER_FOCUS.md`'s revenue item (what is done, and that if steps 2-3 ship before the
->   14th the owner has nothing to decide).
-> - **Step 1 built: `filed_revenue.py`**, the production reader condition 3 asks for, beside
->   `sec_fundamentals`, importing neither `pit_record` nor `backtest_v2`. **Against
->   `pit_record.statement_fields` on every stock of the 2026-12-07 run: 5,533 field comparisons, 0
->   differ**, on the production cache and on the backtest's predecessor-joined cache alike; 22 s for the
->   universe against 169 s. Not wired: nothing imports it, so no number on the page can move.
-> - **Step 2's switch written, not wired** - `switch_state` (more than half the universe without Yahoo
->   revenue -> every stock from the filings, else none) and `apply_filed` (a guarded or unfiled stock has
->   every revenue field emptied). **Rehearsed on the run it exists for** - the refused 02:00 run of
->   2026-12-09, no Yahoo revenue for any stock - against a criterion committed before it ran (`4ecf554`):
->   S1 switch on (503/503 missing) and off on 12-07; S2 coverage 96.0-97.4% of 12-07's; **S3 the bot's
->   continuity gate against the page the site shows passes** (Spearman 0.990, 4 new top-25, 0 below #40);
->   S4 guarded only CPT, HBAN, IBKR, MTB. **All pass.** Median stock moves 9 places against the live page
->   (spanning a new price session too); published without revenue, 15.
-> - `tests/test_filed_revenue.py`, 11 tests: the reader on synthetic filings (year-to-date differencing,
->   nothing seen after `as_of`, largest tag, a 10-K beating a later mis-tagged 10-Q), the guard (and that
->   trailing lines are not referees), its constants equal to the measurement's, its four failures on the
->   12-07 run, the switch's all-or-nothing rule, the emptying, the import ban, a 16-stock field-by-field
->   check against `pit_record`. Data-reading tests skip loudly (`MISSING DATA`) when the cache or run is absent.
+> **Market backdrop: the figure first, the research behind a heading that opens.**
+> - Before, each of the five readings was one paragraph of 26-85 words: today's figure, then the
+>   research behind the word on its label. Now the card prints the figure ("The 10-year yield is 0.67pp
+>   above the 3-month.") and the research sits under **"What the research says"**. "How this connects
+>   to the factors" (146 words) opens from its heading too.
+> - **The research was not shortened.** I read its tests first: every clause corrects something once
+>   printed wrong ("6 to 17 months", the 1966-67 false alarm, "around the start", "not as a forecast",
+>   the two Sahm false alarms). `market_context.readings` now returns `now` and `why`, and `text` is
+>   still the two joined **word for word** - checked against the published payload, all five - so every
+>   existing claim test reads what it read before.
+> - **Open when it matters:** the research renders open when the reading is in the state it is about
+>   (`OPEN_WHEN`: an inverted curve, wide spreads, elevated volatility, a triggered Sahm rule). None is
+>   today.
+> - The phone's three-line clamp and "Read more" button are gone - the paragraph they clamped is one or
+>   two sentences now. The Sahm gloss moved in with the research it explains. Print opens everything.
+> - Three chart-group descriptions trimmed (68 -> 40 words).
+> - **Measured, section opened:** 1440px 1,187 -> 763 words, 2,558px -> 2,223px; 375px 831 -> 431
+>   words, 3,403px -> 2,757px. No sideways overflow, no page errors; looked at both widths, closed and
+>   with a reading opened.
+> - `generate_dashboard._market_block` now rebuilds the readings' words from the stored numbers with
+>   the function that wrote them (only when key and state match the stored ones), so wording follows
+>   the code rather than the file `data/market_context.json` froze at fetch time, and the payload
+>   carries `now` + `why` once instead of `text`.
 > 
+> **Published the same way as midday:** regenerated from run `d6b47dd892a7` and compared leaf by leaf -
+> the only differences are the five readings' `text` -> `now` + `why`; `dashboard_data.js` and
+> `dashboard_detail.js` are byte-identical; `signals.json` untouched.
+> 
+> ### Tests
+> - `tests/test_fewer_words.py` +4 (the split is word for word; open at the alert state and only
+>   there; the page folds and print unfolds; the payload carries each reading once).
+> - `tests/test_phone_pass.py`: the Market test re-written for the new shape (every reading whole, a
+>   40px "What the research says" row per reading with research, tapping it shows that reading's own
+>   research). `tests/test_club_readiness.py`: the Sahm gloss must be **on screen** after the tap - the
 > ...
 
 ---
