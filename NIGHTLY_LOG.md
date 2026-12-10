@@ -14320,3 +14320,10 @@ days old and passes 40 on 2026-12-14 if nothing publishes; this is the cause.
    read its health line and `kpis.revenue_source`; open FITB's 3-year revenue growth row by hand and
    write what it shows into note section 9.5; then close or keep `OWNER_FOCUS.md`'s revenue item.
 2. `OWNER_FOCUS.md` "Fewer words" item 3: a stock's "Before you decide".
+
+### Ship gates
+- Gate 1: **4,814 passed, 2 skipped** (4:57), on the committed tree at `9542b20` (this section added after). The second skip is `test_the_published_page_states_a_source_its_run_used`, waiting for a published page that carries `kpis.revenue_source`.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: payload files byte-identical to `origin/main`; `index.html` 1,009,962 bytes, rebuilt with `scripts/rebuild_page.py` (payload byte-identical). `node --check` needs an approval this session lacks; the runner runs it.
+- Gate 4: clean after the final commit.
+- Gate 5: **REHEARSAL PASSED** from run `d6b47dd892a7` (page tests PASS; claims 2,549 passed; restored byte for byte), after the scratch fix above. ENGINE CHANGED named `filed_revenue.py`, `run_screener.py` (this session) and `market_context.py`, `track_record.py` (earlier) - the engine side was exercised by the throwaway full run, whose HEALTH: PASS and rehearsal are under Did.
