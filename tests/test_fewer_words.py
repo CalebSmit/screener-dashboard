@@ -154,3 +154,42 @@ def test_the_payload_carries_each_reading_once():
     for r in block["readings"]:
         assert "text" not in r and r["now"], r
     assert block["factor_notes"] == mc.FACTOR_NOTES
+
+
+# ---------------------------------------------------------------- Before you decide (2026-12-10)
+# The research under each reading, as the 13:00 session left it (words): the five-year card's first
+# paragraph 82 -> 70, Trend 76 -> 60, Recent move 112 -> 96. Section median over every stock 833 ->
+# 747 words (research/measurements/2026-12-10-before-you-decide-words.py). The options and insider
+# paragraphs are concatenated with the reading's own figures and their clauses have tests of their own.
+CTX_WHY_BUDGETS = {"The score compares this stock with its sector": 70,
+                   "The 200-day average is the trend line": 60,
+                   "Short-term winners and losers": 96}
+
+
+def _static_why() -> dict:
+    js = gd._js_context()
+    out = {}
+    for m in re.finditer(r'<p class="ctx-why">(.*?)</p>', js, re.S):
+        t = m.group(1)
+        if "' +" in t or "+ '" in t:
+            continue
+        out[t] = len(re.sub(r"<[^>]+>", " ", html_lib.unescape(t)).split())
+    return out
+
+
+@pytest.mark.parametrize("opening, budget", sorted(CTX_WHY_BUDGETS.items()))
+def test_the_research_under_a_context_reading_stays_short(opening, budget):
+    found = {t: n for t, n in _static_why().items() if t.startswith(opening)}
+    assert len(found) == 1, ("the paragraph is gone or reworded - update the budget with it", opening)
+    (t, n), = found.items()
+    assert n <= budget, (n, t)
+
+
+def test_the_cut_kept_what_the_research_says():
+    """Shorter, not emptier: each paragraph keeps its sources and its 'not scored'."""
+    js = gd._js_context()
+    for cite in ("Cohen, Polk &amp; Vuolteenaho (2003)", "Faber 2007", "Avramov, Kaplanski &amp; Subrahmanyam 2021",
+                 "Jegadeesh 1990", "Lehmann 1990", "Nagel 2012", "Da, Liu &amp; Schaumburg 2014",
+                 "Lakonishok &amp; Lee 2001", "Cohen, Malloy &amp; Pomorski 2012", "about to fall"):
+        assert cite in js, cite
+    assert js.count("Recorded every run to test") == 2

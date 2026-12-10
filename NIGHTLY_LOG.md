@@ -14327,3 +14327,64 @@ days old and passes 40 on 2026-12-14 if nothing publishes; this is the cause.
 - Gate 3: payload files byte-identical to `origin/main`; `index.html` 1,009,962 bytes, rebuilt with `scripts/rebuild_page.py` (payload byte-identical). `node --check` needs an approval this session lacks; the runner runs it.
 - Gate 4: clean after the final commit.
 - Gate 5: **REHEARSAL PASSED** from run `d6b47dd892a7` (page tests PASS; claims 2,549 passed; restored byte for byte), after the scratch fix above. ENGINE CHANGED named `filed_revenue.py`, `run_screener.py` (this session) and `market_context.py`, `track_record.py` (earlier) - the engine side was exercised by the throwaway full run, whose HEALTH: PASS and rehearsal are under Did.
+
+
+## 2026-12-10 (13:00) - QUEUE: "Fewer words" item 3, a stock's "Before you decide"
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-10_060001.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-10_020000.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (36 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **59 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 57d. Shipped to readers: 24 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+**Tests:** before 4,814 passed, 2 skipped (the 06:00 session's gate 1 on the tree now on `main`); after **4,818 passed, 2 skipped** (+4, the new budget tests).
+**Owner queue / rotation:** no stash, no open proposal (`write_brief.open_proposals()` is empty). The
+data loop is still refused, but its fix (filed revenue) merged at 07:19 as `good/2026-12-10`; the first run
+that can publish under it is today's 18:00 retry, so there was nothing more to do on the loop until then.
+The morning's Next 1 waits on that run; took its Next 2, `OWNER_FOCUS.md` "Fewer words" item 3.
+
+### Did
+- **Before you decide, the research under each reading, shortened** (`generate_dashboard._js_context`):
+  the five-year card's first paragraph 82 -> 70 words and its method note tightened; Trend 76 -> 60;
+  Recent move 112 -> 96; Insider trades' research and the 10%-holders line; one clause of the options
+  decay sentence. **Every source stays** (Cohen-Polk-Vuolteenaho, Faber, Avramov et al., Jegadeesh,
+  Lehmann, Nagel, Da-Liu-Schaumburg, Lakonishok-Lee, Cohen-Malloy-Pomorski), and so does every caveat
+  ("can sit high because earnings are about to fall", the unit-error bound, "not scored").
+- **Measured** (`research/measurements/2026-12-10-before-you-decide-words.py`, every stock's section
+  rendered in Chromium): median words **833 -> 747** (max 1,110 -> 998); research text median **428 ->
+  343** (-20%). Expedia's section at 375px: **2,849px before and after** - the paragraphs were already
+  clamped to three lines, so the cut shows when a reader opens "Read the research", not in the height.
+- **What was not cut, and why:** the options card's research - nearly every clause there has its own
+  test (10.9%/6.5%, "10 to 60 days", 58% over 97 predictors and "upper bound", the divisor, quote times);
+  per the 12-09 rule, research with tests is moved or left, not shortened. The Rates card and the
+  "No expected move" lines are pinned too.
+- `tests/test_fewer_words.py` +4: the three static paragraphs hold their new lengths, and the cut kept
+  every citation. `OWNER_FOCUS.md` item 3 marked DONE with the numbers.
+- First full suite caught one real defect of mine: "executives **sell** to diversify" tripped the advice
+  ban (`test_new_copy_carries_no_advice_language`); back to "dispose of shares".
+
+### Evidence / research
+- None needed: a wording change under the owner's 2026-12-09 direction, measured before and after.
+
+### Methodology changed
+- None. Page text only; payload byte-identical (`scripts/rebuild_page.py`).
+
+### Tried and rejected
+- Dropping "The number is left out rather than built from a quote that would not stand up" (it appears
+  twice on the options card): `tests/test_context_cards_printed.py` pins it.
+
+### Set aside
+- 06:00 Next 1 (read the first switched run's health line, FITB's 3-year revenue row, close the revenue
+  owner item): needs the 18:00 retry's published run, which has not happened yet. Next session.
+
+### Next
+1. 06:00's Next 1, unchanged: after the first switched run publishes (18:00 retry, else 02:00 Friday),
+   read its health line and `kpis.revenue_source`, open FITB's 3-year revenue growth row and record it in
+   note section 9.5, then close or keep `OWNER_FOCUS.md`'s revenue item.
+2. Friday 2026-12-11: lab or retrospective per the rotation. After that, "Fewer words" item 4 (the tested
+   page, the lab's front page, the Methodology's opening summary).
+
+### Ship gates
+- Gate 1: **4,818 passed, 2 skipped** (4:44) on the final code commit.
+- Gate 2: dry run passed.
+- Gate 3: payload byte-identical; `index.html` rebuilt by `scripts/rebuild_page.py` (971 KB).
+- Gate 4: clean after the final commit.
+- Gate 5: first rehearsal failed one test, `test_lab_reading_and_access.py::test_a_bar_reading_stays_after_a_tap_on_a_touch_screen`
+  - a lab page this branch does not touch; it passed twice alone (1.0 s each), a flake under the parallel
+  load. Rerun: **REHEARSAL PASSED** (claims 2,549 passed; restored byte for byte).
