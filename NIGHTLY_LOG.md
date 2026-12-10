@@ -14226,3 +14226,104 @@ the only differences are the five readings' `text` -> `now` + `why`; `dashboard_
   `m-clamped`; `dashboard_context.js` carries `now` and `why`. Opened in a browser at both widths:
   1440px 763 words, 2,223px; 375px 431 words, 2,757px; four research headings, none open; no sideways
   overflow, no page errors - the same numbers as the local build.
+
+## 2026-12-10 - BUILD (given to the stalled data loop, which is the same work): revenue from the filings, steps 2 and 3 - wired, on the page, and a throwaway full run under it passes the publish gate
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_130002-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-10_020000.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (36 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **59 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 57d. Shipped to readers: 22 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+**Tests:** before **4,801 passed, 1 skipped** (the runner's baseline, GREEN on arrival); after: see Ship gates.
+**Owner queue / rotation:** no stash. The data loop is stalled - five refused runs since 12-08 on Yahoo's
+missing Total Revenue (today's 02:00: the same four metrics, 0/497) - and its fix is the ACCEPTED
+filed-revenue build, which is also Thursday's "implement what the week justified" and the 12-09 13:00
+entry's Next 1. So the focus and the stalled loop were one piece of work. The `1m` evidence date is 36
+days old and passes 40 on 2026-12-14 if nothing publishes; this is the cause.
+
+### Did
+- **Step 2, the switch, wired** (`run_screener.run_factor_engine`, after `00_raw_fetch` is saved and
+  before `compute_metrics`): `filed_revenue.wire` - off (records untouched) unless Yahoo serves no revenue
+  for more than half the universe; on, every stock's nine revenue fields and Beneish's two from its
+  filings, a guarded or unfiled stock emptied. State -> `meta.json` (`factor_engine_stats.filed_revenue`);
+  `kpis.methodology_version` and the scored-cache key move while on (`filed_revenue.versioned`).
+  **`00_raw_fetch` stays as Yahoo served it** (the bot's `raw_sha256` names it); the filed figures are
+  the run's own `00_filed_revenue.parquet`, and the generator overlays them on the page's revenue inputs
+  (`filed_revenue.overlay`) - found while wiring: the page's `_in_*` inputs are read from `00_raw_fetch`,
+  so without this every revenue row would have shown Yahoo's empty inputs beside a filed score.
+- **Step 3, the page:** `kpis.revenue_source` (`filed_revenue.page_state`: source, date, the row sentence,
+  the six metrics, `left_out` with each empty stock's reason); a "Revenue from the filings." caveat on
+  every revenue row; `#provenance-revenue` in Data provenance; the footer's `#foot-src` reads "...,
+  revenue from SEC filings". All sentences are Python constants; the page writes none. Claims
+  `drilldown.filed_revenue` and `drilldown.filed_revenue_guarded`.
+- **A throwaway full run under the change** (`run_screener.py --fresh`, 06:09-06:31, run `b05e08decaaa`):
+  the switch fired (503/503 without Yahoo revenue; 481 filled; CPT, HBAN, IBKR, MTB guarded; RKT, SN
+  unfiled - the 12-09 rehearsal's population exactly); `[CALC] Reproduced 3979 category scores and 498
+  composites`; **`check_run_health.py`: HEALTH: PASS** - continuity against the live page Spearman 0.990,
+  2 new top-25, 0 below #40. `check_published_claims.py` on it first failed 5 tests: each slices the page
+  source on the literal `function renderProvenance(s)`, which I had changed to take a ticker. Kept the
+  signature (the ticker is `PROV_TICKER`, set by `renderSheet`) rather than edit five tests' anchors;
+  then **`rehearse_publish.py` on that run with the final code: PASS** (page tests and claims gate).
+  Then every artifact restored with git, the 11 files it added deleted (all stamped 06:30), the run
+  directory emptied and removed.
+- **Looked at it** (that run's page, 1440 and 375px): MSFT's revenue-growth row shows the filed quarters
+  ($92.3B against $77.7B, quarters ended 2026-09-30 / 2025-09-30), "Rebuilt from the inputs above: the
+  same 18.8% that was scored", then the source note; CPT's row and Data provenance give the guard's
+  reason; footer names SEC filings; no page errors. Not measured: the 375px page height before/after -
+  with Yahoo's revenue (today's published page) nothing renders differently; with the switch on, one
+  footer clause and a note inside rows and a panel that are closed by default.
+- **Words:** the row note is 39 words, the guard reason 36; both appear only while the switch is on.
+  Nothing taken off to balance it - the note is what condition 3 requires, and it is a caveat.
+- `tests/test_filed_revenue_wiring.py` (13; four in the browser, each stating its own stock and
+  `revenue_source`); `METHODOLOGY_CHANGELOG.md` 2026-12-10 (with `exposure_shift.py` and the switch-back's
+  bound written in advance); note section 9.5 progress; `CLAUDE.md`'s revenue paragraph is now the
+  constraint; `OWNER_FOCUS.md` item updated (left open until a switched run has published and been
+  checked); `plan/dashboard-inventory.md`.
+- **No research-ledger rerun was needed**: no `RESULT_PATHS` file was edited (the note had assumed the
+  switch would live in `factor_engine.py`).
+- **A gate-5 defect found and fixed** (`scripts/rehearse_publish.py`): the final rehearsal, from the
+  ordinary 12-07 run, failed 7 metric-lineage tests and the claims gate - APA's revenue growth with no
+  inputs, EG's a different figure. Cause: `regenerate` copies the run into a reused scratch folder with
+  `copytree(dirs_exist_ok=True)`, which overwrites but never deletes, so my earlier rehearsal of the
+  switched run had left its `00_filed_revenue.parquet` there and the generator overlaid that run's
+  revenue on 12-07's page. The runner's gate 5 uses the same scratch path on this machine, so it would
+  have refused this branch for a page no data run publishes. `_drop_stale` now deletes every scratch
+  file the run does not have (files only - the synced folder may refuse a directory);
+  `tests/test_rehearse_publish.py` +1, which fails with the call removed (checked) and passes with it.
+
+### Evidence / research
+- The documented failure (five refused runs) and the three sessions' pre-registered measurements in
+  `research/2026-12-08-revenue-from-the-filings.md` sections 3, 9.2 and 9.5; this session added the full
+  run through the data loop's own gate. No return, IC or backtest figure.
+- Exposures (`scripts/exposure_shift.py`): against this morning's refused run (same Dec 9 session, no
+  revenue) the composite's growth lean goes +0.102 -> +0.001; against the live page (Yahoo's revenue,
+  Dec 4 session) -0.013 -> +0.001. Filed revenue restores the lean Yahoo's revenue gave; publishing
+  without revenue would have stepped it.
+
+### Methodology changed
+- `METHODOLOGY_CHANGELOG.md` 2026-12-10 - revenue from the companies' SEC filings when Yahoo serves none.
+
+### Tried and rejected
+- Changing `renderProvenance`'s signature (see Did) - five claims tests anchor on it.
+- A caveat on the claim for FITB's three-years-back fragment: the register requires a caveat to name the
+  stage that closes it, and none will (a guard designed after the result is forbidden). It is in the
+  changelog and the note instead.
+
+### Set aside
+- 12-09 13:00 Next 2 (FITB's `revenue_cagr_3yr` row by hand): needs a *published* switched run; the
+  throwaway's numbers were deleted with it by design. The next session after the first switched publish.
+- 12-09 13:00 / afternoon Next 3 ("Fewer words" item 3, a stock's "Before you decide"): not taken - the
+  stalled loop's fix came first. Next.
+- 12-09 afternoon Next 3 (Friday 2026-12-11, lab or retrospective): tomorrow's.
+- `sec_crosscheck`'s revenue line will compare a filed figure with a filed figure while the switch is on
+  (the throwaway read 389/442 within 0.5%, because the check uses its own definition); not a gate, left.
+
+### Next
+1. **After the first switched run publishes (today's 18:00 retry, if this merges, else 02:00 Friday):**
+   read its health line and `kpis.revenue_source`; open FITB's 3-year revenue growth row by hand and
+   write what it shows into note section 9.5; then close or keep `OWNER_FOCUS.md`'s revenue item.
+2. `OWNER_FOCUS.md` "Fewer words" item 3: a stock's "Before you decide".
+
+### Ship gates
+- Gate 1: **4,814 passed, 2 skipped** (4:57), on the committed tree at `9542b20` (this section added after). The second skip is `test_the_published_page_states_a_source_its_run_used`, waiting for a published page that carries `kpis.revenue_source`.
+- Gate 2: DRY-RUN PASSED.
+- Gate 3: payload files byte-identical to `origin/main`; `index.html` 1,009,962 bytes, rebuilt with `scripts/rebuild_page.py` (payload byte-identical). `node --check` needs an approval this session lacks; the runner runs it.
+- Gate 4: clean after the final commit.
+- Gate 5: **REHEARSAL PASSED** from run `d6b47dd892a7` (page tests PASS; claims 2,549 passed; restored byte for byte), after the scratch fix above. ENGINE CHANGED named `filed_revenue.py`, `run_screener.py` (this session) and `market_context.py`, `track_record.py` (earlier) - the engine side was exercised by the throwaway full run, whose HEALTH: PASS and rehearsal are under Did.

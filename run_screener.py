@@ -2058,6 +2058,31 @@ def run_factor_engine(cfg, args, ctx=None):
             ctx.save_artifact("00_raw_fetch", raw_df)
         _clock.lap("artifact.raw_fetch")
 
+        # Revenue from the companies' filings when Yahoo serves none (2026-12-10; ACCEPTED
+        # 2026-12-09, research/2026-12-08-revenue-from-the-filings.md section 9.5). One switch for
+        # the whole universe: off, nothing changes; on, every stock's revenue fields come from its
+        # own 10-K/10-Q (filed_revenue.wire), a stock whose filed line fails the fragment guard is
+        # left empty. After 00_raw_fetch on purpose - that artifact stays as Yahoo served it, since
+        # kpis.raw_sha256 names it. The state goes to meta.json (factor_engine_stats) and the page.
+        try:
+            import filed_revenue as _fr
+            raw, _rev_state = _fr.wire(raw, pd.Timestamp.now().normalize())  # clock: the run's own date
+        except Exception as e:  # noqa: BLE001 - off is today's behaviour; the health check judges the rest
+            _rev_state = {"active": None, "source": "yahoo", "error": f"{type(e).__name__}: {e}"}
+            print(f"  WARNING: filed-revenue switch not evaluated: {_rev_state['error']}")
+        stats["filed_revenue"] = _rev_state
+        if _rev_state.get("source") == "sec":
+            cfg_hash = _fr.versioned(cfg_hash, _rev_state)   # a scored table cached under one source
+            if ctx is not None:
+                ctx.save_artifact(_fr.ARTIFACT, _fr.artifact_frame(raw))
+            print(f"  Revenue: Yahoo served none for {_rev_state['yahoo_missing']}/{_rev_state['universe']}"
+                  f" stocks - read from SEC filings for {_rev_state['filled']}; left empty for"
+                  f" {len(_rev_state['guarded'])} the fragment guard failed and"
+                  f" {len(_rev_state['no_filing'])} with no filing")
+        elif _rev_state.get("active"):
+            print("  WARNING: Yahoo served no revenue and the SEC facts cache is missing - revenue left empty")
+        _clock.lap("filed_revenue")
+
         # Identify failures and log per-ticker timing
         fetch_times = []
         for rec in raw:
@@ -3251,6 +3276,11 @@ def main():
     # ---- 3. Factor engine ----
     df, fe_stats = run_factor_engine(cfg, args, ctx=ctx)
     clock = ctx.phases
+    # The revenue switch is part of the methodology (filed_revenue.versioned; 2026-12-10): a run
+    # scored on filed revenue publishes a different version, so the continuity gate can tell.
+    if (fe_stats or {}).get("filed_revenue", {}).get("source") == "sec":
+        import filed_revenue as _fr
+        methodology_version = _fr.versioned(methodology_version, fe_stats["filed_revenue"])
 
     # ---- 4. Portfolio construction ----
     port = None

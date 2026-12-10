@@ -37,6 +37,30 @@ def test_the_published_files_come_back_even_when_the_tests_blow_up(tmp_path):
     assert not fresh.exists()                                       # a file that was not there is gone again
 
 
+def test_a_file_an_earlier_rehearsal_left_in_the_scratch_run_is_not_read_as_this_runs(tmp_path, monkeypatch):
+    """2026-12-10: the scratch copy is reused, and `copytree(dirs_exist_ok=True)` never deletes - so
+    a switched run's `00_filed_revenue.parquet` was overlaid on the next, ordinary run's page."""
+    earlier, now = tmp_path / "runs" / "a", tmp_path / "runs" / "b"
+    for d, files in ((earlier, ("05_final_scored.parquet", "00_filed_revenue.parquet", "sub/x.txt")),
+                     (now, ("05_final_scored.parquet", "sub/y.txt"))):
+        for f in files:
+            (d / f).parent.mkdir(parents=True, exist_ok=True)
+            (d / f).write_text(f"{d.name}:{f}")
+    seen = []
+
+    class FakeGD:
+        @staticmethod
+        def generate_dashboard(run, out):
+            seen.append(sorted(str(p.relative_to(run)).replace("\\", "/") for p in run.rglob("*") if p.is_file()))
+            out.write_bytes(b"page")
+    monkeypatch.setitem(sys.modules, "generate_dashboard", FakeGD)
+    scratch = tmp_path / "scratch"
+    rp.regenerate(earlier, scratch)
+    rp.regenerate(now, scratch)
+    assert seen[1] == ["05_final_scored.parquet", "sub/y.txt"]
+    assert (scratch / "run" / "05_final_scored.parquet").read_text() == "b:05_final_scored.parquet"
+
+
 def test_a_clean_rehearsal_reports_that_everything_was_restored(tmp_path):
     page = tmp_path / "index.html"
     page.write_bytes(b"published")

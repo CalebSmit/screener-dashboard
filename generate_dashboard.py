@@ -202,6 +202,13 @@ def load_run_data(run_dir: Path) -> dict:
         # some of these columns away.
         try:
             raw_full = pd.read_parquet(raw_path)
+            # The revenue the run scored with, where it read the filings (filed_revenue.py,
+            # 2026-12-10): 00_raw_fetch keeps Yahoo's empty fields, the scored inputs are here.
+            try:
+                import filed_revenue as _fr
+                raw_full = _fr.overlay(raw_full, run_dir)
+            except (OSError, ValueError, ImportError):
+                pass
             in_cols = [k for k in tuple(INPUT_KEYS) + PROVENANCE_KEYS if k in raw_full.columns]
             if in_cols:
                 df = df.merge(raw_full[["Ticker"] + in_cols].rename(
@@ -1103,6 +1110,16 @@ def _track_block() -> dict | None:
         return None
 
 
+def _revenue_source(meta: dict) -> dict:
+    """``kpis.revenue_source``: the run's revenue switch as ``meta.json`` recorded it.
+
+    ``{"source": "yahoo"}`` for a run made before the switch existed or with it off; with it on,
+    the source, the date the filings were read as of, and the stocks left without revenue - the
+    guard's failures and those with no filing - so the page can say why their rows are empty."""
+    import filed_revenue
+    return filed_revenue.page_state(((meta or {}).get("factor_engine_stats") or {}).get("filed_revenue"))
+
+
 def _stock_inputs(row) -> dict:
     """The reported figures behind this stock's metrics, as the scorer used them."""
     inp = {}
@@ -1827,6 +1844,9 @@ def prepare_dashboard_data(run_data: dict) -> str:
         "run_id": meta.get("run_id"),
         "git_sha": meta.get("git_sha"),
         "raw_sha256": meta.get("raw_sha256"),
+        # Where this run's revenue came from (filed_revenue.py, 2026-12-10): "yahoo", or "sec" when
+        # Yahoo served none for most of the universe and every stock's was read from its filings.
+        "revenue_source": _revenue_source(meta),
     }
 
     # Metric display metadata
@@ -3177,7 +3197,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                 <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="bm-bg"/><rect x="7" y="17" width="4" height="8" rx="1.5" class="bm-1"/><rect x="14" y="12" width="4" height="13" rx="1.5" class="bm-2"/><rect x="21" y="7" width="4" height="18" rx="1.5" class="bm-3"/></svg>
                 <div>
                     <div class="footer-name">Multi-Factor Screener</div>
-                    <div class="footer-meta">Data as of <span id="gen-time">{data_timestamp}</span> &middot; prices and filings from Yahoo Finance</div>
+                    <div class="footer-meta">Data as of <span id="gen-time">{data_timestamp}</span> &middot; <span id="foot-src">prices and filings from Yahoo Finance</span></div>
                 </div>
             </div>
             <nav class="footer-links" aria-label="Footer">
@@ -3337,6 +3357,10 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
         // Only set gen-time via JS if it wasn't already embedded as a static value
         const genEl = document.getElementById('gen-time');
         if (genEl && ts) genEl.textContent = `${{fmtDate}}, ${{fmtTime}}` + (pxs ? ', ' + pxs : '');
+        // Revenue read from the companies' SEC filings on this run (filed_revenue.py, 2026-12-10).
+        const footSrc = document.getElementById('foot-src');
+        if (footSrc && ((D.kpis || {{}}).revenue_source || {{}}).source === 'sec')
+            footSrc.textContent = 'prices and filings from Yahoo Finance, revenue from SEC filings';
     }}
 
     // The score key's two run-specific lines: the median composite (the engine's own
@@ -4937,6 +4961,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
         renderStockHistory(ticker);
 
         // Data provenance
+        PROV_TICKER = ticker;
         renderProvenance(s);
 
         // Contribution breakdown visual
@@ -5939,7 +5964,10 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
         `;
     }}
 
+    // The stock the provenance panel is drawn for (its revenue note is per stock; 2026-12-10).
+    let PROV_TICKER = null;
     function renderProvenance(s) {{
+        const ticker = PROV_TICKER;
         const container = document.getElementById('modal-provenance');
         if (!container) return;
         if (s.metric_count === null && s.metric_count === undefined && !s.eps_mismatch) {{
@@ -5987,6 +6015,13 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
             ? 'Income and cash-flow figures cover the last twelve months, built for this company as described below.'
             : 'Income and cash-flow figures are the sum of the last four reported quarters when the quarterly source is used, and the latest annual statement otherwise.';
         html += '<p class="provenance-line">' + ltmLead + ' Prices are the last close at the time of the run' + (D.kpis && D.kpis.run_timestamp ? ' (' + fmtD(String(D.kpis.run_timestamp).slice(0, 10)) + ')' : '') + '.</p>';
+        // Revenue's own source when the run read it from the filings (filed_revenue.py, 2026-12-10).
+        const revSrc = (D.kpis || {{}}).revenue_source || {{}};
+        if (revSrc.source === 'sec') {{
+            const revWhy = ticker ? (revSrc.left_out || {{}})[ticker] : null;
+            html += '<p class="provenance-line provenance-limit" id="provenance-revenue"><strong>Revenue from the filings.</strong> ' +
+                escapeHtml(revSrc.note || '') + (revWhy ? ' ' + escapeHtml(revWhy) : '') + '</p>';
+        }}
         if (s.hend) {{
             html += '<p class="provenance-line provenance-limit" id="provenance-hend"><strong>Price history stops early.</strong> ' + escapeHtml(histEnd(s)) +
                 ' Its momentum returns, volatility, beta and drawdown are measured to that earlier day' +
@@ -6578,6 +6613,13 @@ def _js_workings() -> str:
         }
 
         if (info.cav) h += `<div class="wk-caveat"><strong>Worth knowing.</strong> ${escapeHtml(info.cav)}</div>`;
+        // Revenue read from the filings because the usual source served none (filed_revenue.py,
+        // 2026-12-10): the run's own sentence, on every row that reads revenue.
+        const rs = (D.kpis || {}).revenue_source || {};
+        if (rs.source === 'sec' && (rs.metrics || []).indexOf(m) >= 0) {
+            const why = WK_CURRENT && (rs.left_out || {})[WK_CURRENT.ticker];
+            h += `<div class="wk-caveat wk-caveat-source wk-caveat-revenue"><strong>Revenue from the filings.</strong> ${escapeHtml(rs.note || '')}${why ? ' ' + escapeHtml(why) : ''}</div>`;
+        }
         // What this stock's own figures contain, where the filings say something the generic
         // caveat cannot (today: a captive finance arm's lease purchases inside capex -
         // research/2026-10-14-capex-definition.md section 5). Prose built at run time from

@@ -262,6 +262,102 @@ def load_facts(path: Path = FACTS_PATH) -> pd.DataFrame | None:
     return pd.read_parquet(path) if Path(path).exists() else None
 
 
+# The suffix folded into the run's methodology version (``kpis.methodology_version``) while the
+# switch is on, so the bot's continuity gate and the health check can tell a ranking scored on
+# filed revenue from one scored on Yahoo's (condition 1; ``CLAUDE.md`` row 0.5/0.7). Moving it
+# moves the version, which is the point: change it only with a changelog entry.
+VERSION_TAG = "revenue:sec-filings"
+
+# The metrics whose inputs this module replaces (note section 9.4's table; the weight-0
+# ``operating_leverage`` / ``operating_margin`` read revenue too and are shown, never scored).
+REVENUE_METRICS = ("revenue_growth", "revenue_cagr_3yr", "ev_sales", "beneish_m_score",
+                   "operating_leverage", "operating_margin")
+
+
+# The run artifact holding the figures the switch put in place of Yahoo's. ``00_raw_fetch`` stays as
+# Yahoo served it (``kpis.raw_sha256`` hashes it), so the page reads its revenue inputs from here.
+ARTIFACT = "00_filed_revenue"
+
+
+def artifact_frame(records) -> pd.DataFrame:
+    """The revenue fields of the switched records, one row per ticker, for ``ARTIFACT``."""
+    cols = ("Ticker",) + FIELDS + tuple(BENEISH)
+    return pd.DataFrame([{c: r.get(c) for c in cols} for r in records], columns=list(cols))
+
+
+def overlay(raw: pd.DataFrame, run_dir) -> pd.DataFrame:
+    """``raw`` with the run's filed revenue fields in place of Yahoo's, when the run switched.
+
+    Unchanged when ``run_dir`` has no ``ARTIFACT`` (the switch was off). Every field the artifact
+    carries replaces Yahoo's whole column, so a guarded stock's empty fields read empty, as scored."""
+    path = Path(run_dir) / f"{ARTIFACT}.parquet"
+    if raw is None or not path.exists() or "Ticker" not in raw.columns:
+        return raw
+    filed = pd.read_parquet(path)
+    cols = [c for c in filed.columns if c != "Ticker"]
+    out = raw.drop(columns=[c for c in cols if c in raw.columns])
+    return out.merge(filed, on="Ticker", how="left")
+
+
+#: What the page says on every revenue row while the switch is on (claim ``drilldown.filed_revenue``).
+SOURCE_NOTE = ("On this run revenue is the company's own, from its 10-K and 10-Q filings with the SEC: "
+               "the usual source served none, so every stock's is read this way. Quarters are dated "
+               "above; annual figures are its fiscal years.")
+#: A stock the fragment guard failed (claim ``drilldown.filed_revenue_guarded``).
+GUARDED_NOTE = ("Its filed revenue line is smaller than its own profit for the same fiscal year, so it "
+                "is part of its revenue, not all of it. Revenue is left empty rather than scored on a part.")
+#: A stock with no filing in the cache the run reads.
+NO_FILING_NOTE = "No 10-K or 10-Q for it is in the SEC filings the run reads, so revenue is left empty."
+
+
+def page_state(state: dict | None) -> dict:
+    """``kpis.revenue_source``, from the state ``wire`` recorded in ``meta.json``.
+
+    ``{"source": "yahoo"}`` with the switch off or for a run made before it existed. On: the source,
+    the date, the row note, and ``left_out`` - each stock without revenue and the sentence why."""
+    st = state or {}
+    if st.get("source") != "sec":
+        return {"source": "yahoo"}
+    left = {t: GUARDED_NOTE for t in (st.get("guarded") or {})}
+    left.update({t: NO_FILING_NOTE for t in (st.get("no_filing") or []) if t not in left})
+    return {"source": "sec", "as_of": st.get("as_of"), "note": SOURCE_NOTE,
+            "metrics": list(REVENUE_METRICS), "left_out": dict(sorted(left.items()))}
+
+
+def versioned(methodology_version: str | None, state: dict | None) -> str | None:
+    """The run's methodology version with the switch folded in - unchanged when it is off."""
+    if not methodology_version or not (state or {}).get("active"):
+        return methodology_version
+    import hashlib
+    return hashlib.sha256(f"{methodology_version}|{VERSION_TAG}".encode()).hexdigest()[:len(methodology_version)]
+
+
+def wire(raw: list[dict], as_of, facts: pd.DataFrame | None = None) -> tuple[list[dict], dict]:
+    """Step 2: the switch, applied to the fetch's records before ``compute_metrics``.
+
+    Off (Yahoo serves revenue for at least half the universe): ``raw`` is returned untouched and the
+    state says so. On: every record's revenue fields come from the filings, a guarded or unfiled
+    stock's are emptied (``apply_filed``). The state is what the run records in ``meta.json`` and the
+    page publishes as ``kpis.revenue_source``: ``source`` ("yahoo" / "sec"), the counts, and the
+    guarded and unfiled tickers. With the switch on and no facts cache at all, the records are left
+    as fetched (no revenue) and the state says ``no_cache`` - the health check then refuses the run,
+    as it did before this module existed."""
+    state = switch_state(raw)
+    state.update(source="yahoo", as_of=str(pd.Timestamp(as_of).date()))
+    if not state["active"]:
+        return raw, state
+    facts = load_facts() if facts is None else facts
+    if facts is None:
+        state["no_cache"] = True
+        return raw, state
+    tickers = [r.get("Ticker") for r in raw if r.get("Ticker")]
+    filed = revenue_for(tickers, as_of, facts)
+    out, info = apply_filed(raw, filed)
+    state.update(source="sec", guarded=info["guarded"], no_filing=info["no_filing"],
+                 filled=sum(1 for r in out if _num(r.get("totalRevenue")) is not None))
+    return out, state
+
+
 def revenue_for(tickers, as_of, facts: pd.DataFrame | None = None) -> dict:
     """``{ticker: revenue_fields}`` for every ticker the cache has (absent ones are left out)."""
     facts = load_facts() if facts is None else facts

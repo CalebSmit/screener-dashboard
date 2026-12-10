@@ -261,12 +261,27 @@ def with_installed(new_files: dict[Path, bytes], action):
     return result, restored
 
 
+def _drop_stale(run: Path, copy: Path) -> None:
+    """Delete every file in the scratch ``copy`` that ``run`` does not have.
+
+    ``copytree(..., dirs_exist_ok=True)`` overwrites but never deletes, so a file an earlier rehearsal
+    left behind is read as this run's own (2026-12-10: a rehearsal of a run scored on filed revenue
+    left its ``00_filed_revenue.parquet``, and the next rehearsal of an ordinary run overlaid that
+    run's revenue on it - 7 metric-lineage tests and the claims gate failed on a page no data run
+    would publish). Files only: the synced folder may refuse to remove a directory, never a file."""
+    have = {p.relative_to(run) for p in run.rglob("*") if p.is_file()}
+    for p in [p for p in copy.rglob("*") if p.is_file()]:
+        if p.relative_to(copy) not in have:
+            p.unlink()
+
+
 def regenerate(run: Path, scratch: Path = SCRATCH) -> dict[str, bytes]:
     """Every published file as the working tree's generator would write them."""
     sys.path.insert(0, str(ROOT))
     import generate_dashboard as gd
     copy = scratch / "run"
     shutil.copytree(run, copy, dirs_exist_ok=True)       # a synced folder can refuse removal; overwrite
+    _drop_stale(run, copy)
     site = scratch / "site"
     site.mkdir(parents=True, exist_ok=True)
     gd.generate_dashboard(copy, site / "dashboard.html")

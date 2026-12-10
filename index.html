@@ -6499,7 +6499,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
                 <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="bm-bg"/><rect x="7" y="17" width="4" height="8" rx="1.5" class="bm-1"/><rect x="14" y="12" width="4" height="13" rx="1.5" class="bm-2"/><rect x="21" y="7" width="4" height="18" rx="1.5" class="bm-3"/></svg>
                 <div>
                     <div class="footer-name">Multi-Factor Screener</div>
-                    <div class="footer-meta">Data as of <span id="gen-time">2026-12-07 08:00 UTC</span> &middot; prices and filings from Yahoo Finance</div>
+                    <div class="footer-meta">Data as of <span id="gen-time">2026-12-07 08:00 UTC</span> &middot; <span id="foot-src">prices and filings from Yahoo Finance</span></div>
                 </div>
             </div>
             <nav class="footer-links" aria-label="Footer">
@@ -6659,6 +6659,10 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         // Only set gen-time via JS if it wasn't already embedded as a static value
         const genEl = document.getElementById('gen-time');
         if (genEl && ts) genEl.textContent = `${fmtDate}, ${fmtTime}` + (pxs ? ', ' + pxs : '');
+        // Revenue read from the companies' SEC filings on this run (filed_revenue.py, 2026-12-10).
+        const footSrc = document.getElementById('foot-src');
+        if (footSrc && ((D.kpis || {}).revenue_source || {}).source === 'sec')
+            footSrc.textContent = 'prices and filings from Yahoo Finance, revenue from SEC filings';
     }
 
     // The score key's two run-specific lines: the median composite (the engine's own
@@ -8712,6 +8716,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         renderStockHistory(ticker);
 
         // Data provenance
+        PROV_TICKER = ticker;
         renderProvenance(s);
 
         // Contribution breakdown visual
@@ -9743,6 +9748,13 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         }
 
         if (info.cav) h += `<div class="wk-caveat"><strong>Worth knowing.</strong> ${escapeHtml(info.cav)}</div>`;
+        // Revenue read from the filings because the usual source served none (filed_revenue.py,
+        // 2026-12-10): the run's own sentence, on every row that reads revenue.
+        const rs = (D.kpis || {}).revenue_source || {};
+        if (rs.source === 'sec' && (rs.metrics || []).indexOf(m) >= 0) {
+            const why = WK_CURRENT && (rs.left_out || {})[WK_CURRENT.ticker];
+            h += `<div class="wk-caveat wk-caveat-source wk-caveat-revenue"><strong>Revenue from the filings.</strong> ${escapeHtml(rs.note || '')}${why ? ' ' + escapeHtml(why) : ''}</div>`;
+        }
         // What this stock's own figures contain, where the filings say something the generic
         // caveat cannot (today: a captive finance arm's lease purchases inside capex -
         // research/2026-10-14-capex-definition.md section 5). Prose built at run time from
@@ -13837,7 +13849,10 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         `;
     }
 
+    // The stock the provenance panel is drawn for (its revenue note is per stock; 2026-12-10).
+    let PROV_TICKER = null;
     function renderProvenance(s) {
+        const ticker = PROV_TICKER;
         const container = document.getElementById('modal-provenance');
         if (!container) return;
         if (s.metric_count === null && s.metric_count === undefined && !s.eps_mismatch) {
@@ -13885,6 +13900,13 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
             ? 'Income and cash-flow figures cover the last twelve months, built for this company as described below.'
             : 'Income and cash-flow figures are the sum of the last four reported quarters when the quarterly source is used, and the latest annual statement otherwise.';
         html += '<p class="provenance-line">' + ltmLead + ' Prices are the last close at the time of the run' + (D.kpis && D.kpis.run_timestamp ? ' (' + fmtD(String(D.kpis.run_timestamp).slice(0, 10)) + ')' : '') + '.</p>';
+        // Revenue's own source when the run read it from the filings (filed_revenue.py, 2026-12-10).
+        const revSrc = (D.kpis || {}).revenue_source || {};
+        if (revSrc.source === 'sec') {
+            const revWhy = ticker ? (revSrc.left_out || {})[ticker] : null;
+            html += '<p class="provenance-line provenance-limit" id="provenance-revenue"><strong>Revenue from the filings.</strong> ' +
+                escapeHtml(revSrc.note || '') + (revWhy ? ' ' + escapeHtml(revWhy) : '') + '</p>';
+        }
         if (s.hend) {
             html += '<p class="provenance-line provenance-limit" id="provenance-hend"><strong>Price history stops early.</strong> ' + escapeHtml(histEnd(s)) +
                 ' Its momentum returns, volatility, beta and drawdown are measured to that earlier day' +
