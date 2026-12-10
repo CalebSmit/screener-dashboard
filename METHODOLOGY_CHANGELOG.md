@@ -6008,3 +6008,79 @@ rehearsal.
 
 **Applied by:** 06:00 session, 2026-11-26. **Rollback:** set the constant back to `source` - cached
 readings re-select the source's ATM figure, and no skew (its legs are not kept in the pair).
+
+## 2026-12-10 - Revenue is read from the companies' SEC filings when Yahoo serves none (one switch, every stock)
+**Area:** input definition / data source (revenue: `revenue_growth`, `revenue_cagr_3yr`, `ev_sales`,
+`beneish_m_score`; Piotroski's gross-margin and asset-turnover signals; the weight-0
+`operating_leverage` and `operating_margin`)
+
+**Changed:** after the fetch and before `compute_metrics`, `filed_revenue.wire` reads the run's own
+records. When Yahoo serves no "Total Revenue" for **more than half** the universe (the health check's
+own "most of the universe" line), **every** stock's nine revenue fields and Beneish's two are read
+from its own 10-K and 10-Q filings (`data/sec/pit/facts.parquet`, the cache production already reads
+for ROE history), by the rule `research/2026-12-08-revenue-from-the-filings.md` measured. A stock whose
+filed fiscal-year revenue is below its own fiscal-year gross profit, operating income or net income
+(the fragment guard, section 9.3, run once and not re-tuned) or that has no filing has **all** its
+revenue fields left empty. When Yahoo serves revenue, nothing changes: no stock's revenue is read from
+the filings. No weight, formula or category changed.
+
+The run records the state in `meta.json` (`factor_engine_stats.filed_revenue`), the page publishes it
+as `kpis.revenue_source`, and the **methodology version moves while the switch is on**
+(`filed_revenue.versioned`, folded into `kpis.methodology_version`; the scored-table cache key moves
+with it). `00_raw_fetch.parquet` stays exactly as Yahoo served it, since `kpis.raw_sha256` names it;
+the filed figures go to the run's own `00_filed_revenue.parquet`, which the page reads its revenue
+inputs from. The page names the filings on every revenue row, in Data provenance and in the footer,
+and says why a stock's revenue is empty (claims `drilldown.filed_revenue`, `..._guarded`).
+
+**Evidence:** a documented failure - since 2026-12-08 Yahoo's statements carry no Total Revenue for
+any stock, four weighted metrics (about 9 of 100 composite points) were empty for every stock and the
+health check refused every run since (12-08 02:00 and 18:00, 12-09 02:00 and 18:00, 12-10 02:00; a
+12-09 09:21 catch-up exited mid-fetch); the site has shown the 2026-12-07 page since. And measured results against criteria
+committed before each ran, by three different sessions (note sections 3, 9.2, 9.5): on the 12-07 run
+filed revenue moves the ranking less than an ordinary day (Spearman 0.9988, 2 new top-25, median
+move 2, worst sector 4 - with the guard) where publishing without revenue moves it about six times as
+much; the guard catches the three known fragments (CPT, MTB, HBAN) with no false alarm; and on the
+outage run of 12-09 the bot's continuity gate against the live page passes (Spearman 0.990, 4 new
+top-25, 0 below #40). Documented practice: the companies' filed statements are the primary source
+every data vendor restates (`research/2026-10-14-yahoo-vs-sec.md`). No return, IC or backtest
+figure is used.
+
+**Expected effect:** while the outage lasts, the run publishes again. Revenue coverage on today's
+throwaway run (below): 481 of 503 stocks filled; CPT, HBAN, IBKR (a net-of-interest line) and MTB left
+empty by the guard, RKT and SN by having no filing. Where a company's filed line is consistently wider
+or narrower than Yahoo's (about 33 stocks, note section 4b), the growth rates are unaffected and
+EV/sales reads 12-30% cheaper or dearer - bounded by EV/sales' 2.2 points (note section 9.4).
+**Known residual:** the guard cannot see a fragment three fiscal years back (Fifth Third, 0.073 of
+Yahoo's figure), so FITB's 3-year revenue growth would be computed on it; the first session to read a
+published switched run checks that row by hand.
+
+**Factor exposures** (`scripts/exposure_shift.py`, composite against each category, Spearman). Against
+this morning's refused run (the same Dec 9 session, scored with no revenue): growth **+0.102 ->
++0.001**, quality +0.623 -> +0.599, momentum +0.369 -> +0.392, every other category within 0.02; pairs
+growth~investment -0.284 -> -0.439, growth~size -0.234 -> -0.296. Against the live page (Yahoo's
+revenue, the Dec 4 session - so it mixes three sessions of prices): growth -0.013 -> +0.001, momentum
+-0.030, investment -0.021, every other within 0.015. Read together: filed revenue puts the ranking's
+lean on growth back where Yahoo's revenue had it; publishing without revenue would have stepped it
++0.10, which the brief's daily lean series would later read as drift.
+
+**Validated by:** a throwaway full run under the change (`python run_screener.py --fresh`, 06:09-06:31,
+run `b05e08decaaa`, artifacts restored and the run deleted): the switch fired (503/503 without Yahoo
+revenue), `[CALC] Reproduced 3979 category scores and 498 composites`, and **`check_run_health.py`:
+HEALTH: PASS** - no metric changed availability against 12-07, rank continuity against the live page
+Spearman 0.990 with 2 new top-25 and 0 below #40, 498 ranked. `scripts/rehearse_publish.py` on that run
+with the final code: page tests and `check_published_claims` PASS. On the page at 1440 and 375px:
+MSFT's revenue-growth row shows the filed quarters ($92.3B against $77.7B, quarters ended 2026-09-30 and
+2025-09-30), "Rebuilt from the inputs above: the same 18.8% that was scored", and the source note;
+CPT's row and Data provenance say why its revenue is empty; the footer names SEC filings; no page
+errors. `tests/test_filed_revenue_wiring.py` (13, four in the browser), `tests/test_filed_revenue.py`
+(11, the reader against `pit_record` on every stock).
+
+**The switch back, bound written now (note section 9.2):** the first run on which Yahoo serves revenue
+again is judged by the health check's continuity gate as it stands, and its section 3 C2 parts
+against the last switched page (Spearman, new top-25, top-25 below 40, median and p90 move) are
+recorded under this entry, read against C2's same-day bounds (0.993, 2, 0, 7, 26) with the caveat that
+the two pages are at least a session apart. The methodology version moves back on that run.
+
+**Applied by:** 06:00 session, 2026-12-10 (steps 2 and 3 of note section 9.5). **Rollback:** revert
+the commit that wired `filed_revenue.wire` into `run_screener.py`; with Yahoo still out, the run is
+then refused as before, which is the safe failure.
