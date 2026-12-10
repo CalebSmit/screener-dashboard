@@ -1,4 +1,4 @@
-# Morning Brief - Thursday 10 December 2026, 07:19
+# Morning Brief - Thursday 10 December 2026, 13:42
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 497/499 |
 | Top 5 | EXPE, HST, VLO, APA, EG |
 | Ranking's lean on growth | -0.013 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 22 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
+| Shipped to readers | 24 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (36 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 456/456 within 0.5%; operating cash flow 442/443 within 0.5%; net income 430/454 within 0.5%; market value 447/483 within 5%; 27 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 6 days ago |
@@ -41,6 +41,11 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `2a0fa26 NIGHTLY_LOG 2026-12-10 (13:00): Before you decide shortened; owner item 3 done`
+- `4564b0f Before you decide: 'dispose of shares', not 'sell' (the advice ban)`
+- `59bb88a test: Before you decide research paragraphs hold their budgets and keep their sources`
+- `0665168 wip: Before you decide - the research paragraphs shortened (median section 833 -> 747 words)`
+- `ceffe14 brief: code session 2026-12-10`
 - `8dac4b7 NIGHTLY_LOG 2026-12-10: ship gates`
 - `9542b20 NIGHTLY_LOG: the rehearsal scratch defect`
 - `21caf8e rehearse_publish: drop files an earlier rehearsal left in the scratch run`
@@ -51,59 +56,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `a9aef30 METHODOLOGY_CHANGELOG: revenue from the filings when Yahoo serves none`
 - `112fa4b wip: filed revenue - provenance keeps its signature (PROV_TICKER); inventory`
 - `8ad3c29 wip: filed revenue - claims registered, wiring and page tests`
-- `98feeab wip: filed revenue switch wired into the run (meta, kpis, version), page notes`
-- `94ef721 brief: data run 2026-12-10`
-- `9974540 brief: data run 2026-12-09`
-- `acf99f2 NIGHTLY_LOG 2026-12-09 (owner-run, afternoon): after the merge`
-- `a9a7c01 NIGHTLY_LOG 2026-12-09 (owner-run, afternoon): ship gates`
 
 ## The session's own account
 
-> 2026-12-10 - BUILD (given to the stalled data loop, which is the same work): revenue from the filings, steps 2 and 3 - wired, on the page, and a throwaway full run under it passes the publish gate
+> 2026-12-10 (13:00) - QUEUE: "Fewer words" item 3, a stock's "Before you decide"
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_130002-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-10_020000.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (36 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **59 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 57d. Shipped to readers: 22 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-10_060001.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-10_020000.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (36 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **59 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 57d. Shipped to readers: 24 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
 > 
-> **Tests:** before **4,801 passed, 1 skipped** (the runner's baseline, GREEN on arrival); after: see Ship gates.
-> **Owner queue / rotation:** no stash. The data loop is stalled - five refused runs since 12-08 on Yahoo's
-> missing Total Revenue (today's 02:00: the same four metrics, 0/497) - and its fix is the ACCEPTED
-> filed-revenue build, which is also Thursday's "implement what the week justified" and the 12-09 13:00
-> entry's Next 1. So the focus and the stalled loop were one piece of work. The `1m` evidence date is 36
-> days old and passes 40 on 2026-12-14 if nothing publishes; this is the cause.
+> **Tests:** before 4,814 passed, 2 skipped (the 06:00 session's gate 1 on the tree now on `main`); after **4,818 passed, 2 skipped** (+4, the new budget tests).
+> **Owner queue / rotation:** no stash, no open proposal (`write_brief.open_proposals()` is empty). The
+> data loop is still refused, but its fix (filed revenue) merged at 07:19 as `good/2026-12-10`; the first run
+> that can publish under it is today's 18:00 retry, so there was nothing more to do on the loop until then.
+> The morning's Next 1 waits on that run; took its Next 2, `OWNER_FOCUS.md` "Fewer words" item 3.
 > 
 > ### Did
-> - **Step 2, the switch, wired** (`run_screener.run_factor_engine`, after `00_raw_fetch` is saved and
->   before `compute_metrics`): `filed_revenue.wire` - off (records untouched) unless Yahoo serves no revenue
->   for more than half the universe; on, every stock's nine revenue fields and Beneish's two from its
->   filings, a guarded or unfiled stock emptied. State -> `meta.json` (`factor_engine_stats.filed_revenue`);
->   `kpis.methodology_version` and the scored-cache key move while on (`filed_revenue.versioned`).
->   **`00_raw_fetch` stays as Yahoo served it** (the bot's `raw_sha256` names it); the filed figures are
->   the run's own `00_filed_revenue.parquet`, and the generator overlays them on the page's revenue inputs
->   (`filed_revenue.overlay`) - found while wiring: the page's `_in_*` inputs are read from `00_raw_fetch`,
->   so without this every revenue row would have shown Yahoo's empty inputs beside a filed score.
-> - **Step 3, the page:** `kpis.revenue_source` (`filed_revenue.page_state`: source, date, the row sentence,
->   the six metrics, `left_out` with each empty stock's reason); a "Revenue from the filings." caveat on
->   every revenue row; `#provenance-revenue` in Data provenance; the footer's `#foot-src` reads "...,
->   revenue from SEC filings". All sentences are Python constants; the page writes none. Claims
->   `drilldown.filed_revenue` and `drilldown.filed_revenue_guarded`.
-> - **A throwaway full run under the change** (`run_screener.py --fresh`, 06:09-06:31, run `b05e08decaaa`):
->   the switch fired (503/503 without Yahoo revenue; 481 filled; CPT, HBAN, IBKR, MTB guarded; RKT, SN
->   unfiled - the 12-09 rehearsal's population exactly); `[CALC] Reproduced 3979 category scores and 498
->   composites`; **`check_run_health.py`: HEALTH: PASS** - continuity against the live page Spearman 0.990,
->   2 new top-25, 0 below #40. `check_published_claims.py` on it first failed 5 tests: each slices the page
->   source on the literal `function renderProvenance(s)`, which I had changed to take a ticker. Kept the
->   signature (the ticker is `PROV_TICKER`, set by `renderSheet`) rather than edit five tests' anchors;
->   then **`rehearse_publish.py` on that run with the final code: PASS** (page tests and claims gate).
->   Then every artifact restored with git, the 11 files it added deleted (all stamped 06:30), the run
->   directory emptied and removed.
-> - **Looked at it** (that run's page, 1440 and 375px): MSFT's revenue-growth row shows the filed quarters
->   ($92.3B against $77.7B, quarters ended 2026-09-30 / 2025-09-30), "Rebuilt from the inputs above: the
->   same 18.8% that was scored", then the source note; CPT's row and Data provenance give the guard's
->   reason; footer names SEC filings; no page errors. Not measured: the 375px page height before/after -
->   with Yahoo's revenue (today's published page) nothing renders differently; with the switch on, one
->   footer clause and a note inside rows and a panel that are closed by default.
-> - **Words:** the row note is 39 words, the guard reason 36; both appear only while the switch is on.
->   Nothing taken off to balance it - the note is what condition 3 requires, and it is a caveat.
-> - `tests/test_filed_revenue_wiring.py` (13; four in the browser, each stating its own stock and
+> - **Before you decide, the research under each reading, shortened** (`generate_dashboard._js_context`):
+>   the five-year card's first paragraph 82 -> 70 words and its method note tightened; Trend 76 -> 60;
+>   Recent move 112 -> 96; Insider trades' research and the 10%-holders line; one clause of the options
+>   decay sentence. **Every source stays** (Cohen-Polk-Vuolteenaho, Faber, Avramov et al., Jegadeesh,
+>   Lehmann, Nagel, Da-Liu-Schaumburg, Lakonishok-Lee, Cohen-Malloy-Pomorski), and so does every caveat
+>   ("can sit high because earnings are about to fall", the unit-error bound, "not scored").
+> - **Measured** (`research/measurements/2026-12-10-before-you-decide-words.py`, every stock's section
+>   rendered in Chromium): median words **833 -> 747** (max 1,110 -> 998); research text median **428 ->
+>   343** (-20%). Expedia's section at 375px: **2,849px before and after** - the paragraphs were already
+>   clamped to three lines, so the cut shows when a reader opens "Read the research", not in the height.
+> - **What was not cut, and why:** the options card's research - nearly every clause there has its own
+>   test (10.9%/6.5%, "10 to 60 days", 58% over 97 predictors and "upper bound", the divisor, quote times);
+>   per the 12-09 rule, research with tests is moved or left, not shortened. The Rates card and the
+>   "No expected move" lines are pinned too.
+> - `tests/test_fewer_words.py` +4: the three static paragraphs hold their new lengths, and the cut kept
+>   every citation. `OWNER_FOCUS.md` item 3 marked DONE with the numbers.
+> - First full suite caught one real defect of mine: "executives **sell** to diversify" tripped the advice
+>   ban (`test_new_copy_carries_no_advice_language`); back to "dispose of shares".
+> 
+> ### Evidence / research
+> - None needed: a wording change under the owner's 2026-12-09 direction, measured before and after.
+> 
+> ### Methodology changed
+> - None. Page text only; payload byte-identical (`scripts/rebuild_page.py`).
+> 
+> ### Tried and rejected
+> - Dropping "The number is left out rather than built from a quote that would not stand up" (it appears
+>   twice on the options card): `tests/test_context_cards_printed.py` pins it.
+> 
+> ### Set aside
+> - 06:00 Next 1 (read the first switched run's health line, FITB's 3-year revenue row, close the revenue
+>   owner item): needs the 18:00 retry's published run, which has not happened yet. Next session.
+> 
+> ### Next
 > ...
 
 ---
