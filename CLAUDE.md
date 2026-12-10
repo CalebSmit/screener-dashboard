@@ -955,9 +955,15 @@ Yahoo routes, all refused (the `.info` trailing figure is not the old number eit
 (`research/2026-12-08-revenue-from-the-filings.md`, **ACCEPTED 2026-12-09**): the 12-07 run rescored on
 filed revenue moves the median stock 2 places (13 with no revenue). All three of section 6's conditions
 are met (section 9.5: the fiscal-year fragment guard catches Camden, M&T and Huntington with no false
-alarms). **Build it in the three steps of section 9.5, in order; the guard is the one in
-`research/measurements/2026-12-09-filed-revenue-fragment-guard-fiscal-year.py` and is not re-tuned**;
-production reads the filings without importing `pit_record` or `backtest_v2`.
+alarms). **BUILT 2026-12-10** (`filed_revenue.wire`, called in `run_factor_engine` after `00_raw_fetch`
+is saved): one switch for every stock - on only when Yahoo serves no revenue for more than half the
+universe; a stock the guard fails, or with no filing, has all its revenue left empty. The guard is the one in
+`research/measurements/2026-12-09-filed-revenue-fragment-guard-fiscal-year.py` and **is not re-tuned**;
+production reads the filings without importing `pit_record` or `backtest_v2`. What binds: **`00_raw_fetch`
+stays as Yahoo served it** (`kpis.raw_sha256` hashes it) and the filed figures go to the run's
+`00_filed_revenue.parquet`; the switch moves `kpis.methodology_version` (`filed_revenue.versioned`); the page
+states it from `kpis.revenue_source` and writes none of its sentences itself. The switch-back's bound is in the
+changelog entry. `tests/test_filed_revenue_wiring.py`, `tests/test_filed_revenue.py`.
 
 **6. Investor profile selector - M1-M3 SHIPPED 2026-10-09 (owner-run).** A Weighting selector on
 the rankings table; profiles from `presets.py`, composites computed at build time by the engine with

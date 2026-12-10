@@ -409,6 +409,20 @@ Steps 2 and 3 ship together (row 0.8c: a scoring change ships with its frontend)
   `scripts/exposure_shift.py`; then a throwaway full run read through `check_run_health` before pushing,
   because gate 5 cannot see an engine change.
 
+**Progress (06:00 session, 2026-12-10): steps 2 and 3 DONE, in one branch.** Wired in
+`run_screener.run_factor_engine` after `00_raw_fetch` is saved (that file stays as Yahoo served it) and
+before `compute_metrics`; the state is in `meta.json` and `kpis.revenue_source`; the methodology
+version and the scored-cache key move while the switch is on (`filed_revenue.versioned`); the filed
+figures are the run's `00_filed_revenue.parquet`, which the page reads its revenue inputs from; every
+revenue row, Data provenance and the footer name the filings, and a guarded or unfiled stock's rows say
+why they are empty (claims `drilldown.filed_revenue`, `drilldown.filed_revenue_guarded`). No
+`RESULT_PATHS` file was edited, so no ledger rerun was needed (the note's section 6 expected one,
+assuming the switch would live in `factor_engine.py`). **A throwaway full run under the change passed
+`check_run_health.py`** (Spearman 0.990 against the live page, 2 new top-25, 0 below #40; the switch
+fired, 481 filled, the same four guarded and two unfiled as the rehearsal) and gate 5's rehearsal on it.
+Changelog 2026-12-10, which also writes down the switch-back's bound. **Still to do:** when a switched
+run first publishes, check FITB's `revenue_cagr_3yr` row by hand and write it here.
+
 ### 9.4 Synthesis: what filed revenue does to the rest of the screener
 
 Wednesday's subject is whatever has changed the methodology since the last synthesis (2026-11-25).

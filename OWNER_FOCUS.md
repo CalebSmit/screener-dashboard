@@ -93,6 +93,14 @@ Two things still outrank this file, and neither is negotiable:
   left is wiring it into the run and making the page name its source. **If steps 2 and 3 ship before the
   02:00 run of the 14th, you have nothing to decide**; if not, (a) and (b) are still the choice that
   morning, and the log will say how far (c) got.
+  **06:00 session, 2026-12-10: (c) BUILT - steps 2 and 3 shipped together.** While Yahoo serves no
+  revenue, the run reads every company's from its own filings; the page says so on each revenue row,
+  in Data provenance and in the footer, and says why 6 stocks have none (4 whose filed line is only part
+  of their revenue, 2 with no filing). A full test run this morning passed the publish check the 02:00
+  run uses (ranking against the page you see: correlation 0.990, 2 new top-25 names). **So today's 18:00 retry
+  (or, failing that, the 02:00 run of 2026-12-11) should publish, and you have nothing to decide on the 14th.** The item stays open until a
+  switched run has actually published and been checked; when Yahoo's revenue returns, the run switches
+  back on its own.
 
 - **2026-12-01 - Fix the measuring instrument first: the back-test's share counts.** Owner, in chat,
   after asking what would make the tool better at picking stocks and being given four things in
