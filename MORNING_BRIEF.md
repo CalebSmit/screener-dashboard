@@ -1,4 +1,4 @@
-# Morning Brief - Thursday 10 December 2026, 02:21
+# Morning Brief - Thursday 10 December 2026, 07:19
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 497/499 |
 | Top 5 | EXPE, HST, VLO, APA, EG |
 | Ranking's lean on growth | -0.013 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 20 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 22 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (36 days ago, bound 40) |
 | Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 456/456 within 0.5%; operating cash flow 442/443 within 0.5%; net income 430/454 within 0.5%; market value 447/483 within 5%; 27 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 6 days ago |
@@ -37,73 +37,73 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 - Run is DEGRADED. Refusing to publish.
 - Run discarded by health check - the live dashboard is unchanged.
-- GATE 5 note: ENGINE CHANGED since run d6b47dd892a7 was scored (run_screener.py, track_record.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
+- GATE 5 note: ENGINE CHANGED since run d6b47dd892a7 was scored (filed_revenue.py, market_context.py, run_screener.py, track_record.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `8dac4b7 NIGHTLY_LOG 2026-12-10: ship gates`
+- `9542b20 NIGHTLY_LOG: the rehearsal scratch defect`
+- `21caf8e rehearse_publish: drop files an earlier rehearsal left in the scratch run`
+- `10aea66 NIGHTLY_LOG: word count corrected`
+- `c18aa75 NIGHTLY_LOG 2026-12-10: filed revenue wired and on the page`
+- `38d7f75 rebuild page: revenue-source footer span and notes (payload byte-identical)`
+- `c58f528 docs: filed revenue built - note progress, CLAUDE.md constraint, owner item`
+- `a9aef30 METHODOLOGY_CHANGELOG: revenue from the filings when Yahoo serves none`
+- `112fa4b wip: filed revenue - provenance keeps its signature (PROV_TICKER); inventory`
+- `8ad3c29 wip: filed revenue - claims registered, wiring and page tests`
+- `98feeab wip: filed revenue switch wired into the run (meta, kpis, version), page notes`
+- `94ef721 brief: data run 2026-12-10`
 - `9974540 brief: data run 2026-12-09`
 - `acf99f2 NIGHTLY_LOG 2026-12-09 (owner-run, afternoon): after the merge`
 - `a9a7c01 NIGHTLY_LOG 2026-12-09 (owner-run, afternoon): ship gates`
-- `80f1e8e Market backdrop: each reading prints its figure; the research opens from a heading`
-- `71bdfdc brief: code session 2026-12-09-midday`
-- `daf6fdf NIGHTLY_LOG 2026-12-09 (13:00): ship gates`
-- `5cffa85 NIGHTLY_LOG 2026-12-09 (13:00): filed revenue ACCEPTED; step 1 built; the switch rehearsed on the outage run`
-- `19018fd research: filed revenue progress - step 1 done, the switch rehearsed on the outage run, what wiring remains`
-- `d76656b filed_revenue: the switch rehearsed on the refused 12-09 run - S1-S4 pass; switch tests`
-- `4ecf554 filed_revenue: switch_state and apply_filed (step 2's switch, not wired); the outage-run rehearsal and its criterion, committed before it runs`
-- `bc944f9 filed_revenue.py: the production reader for revenue from the filings (step 1 of 3, not wired)`
-- `2308c2f research: filed revenue ACCEPTED - section 9.3's guard passed G1-G3; the build in three steps`
-- `8dbba42 research: the revised guard's result - G1, G2, G3 all pass`
-- `6fc3ab7 research: section 9.3's one revised fragment guard (fiscal-year lines only), committed before it runs`
-- `12abaf0 NIGHTLY_LOG 2026-12-09 (owner-run, midday): after the merge - the sentences verified on the live site`
 
 ## The session's own account
 
-> 2026-12-09 (owner-run, afternoon) - "Yes, Market backdrop": each reading shows its figure, the research opens from a heading
+> 2026-12-10 - BUILD (given to the stalled data loop, which is the same work): revenue from the filings, steps 2 and 3 - wired, on the page, and a throwaway full run under it passes the publish gate
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_130002-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-09_092127.log` (failed; no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (35 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **58 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 56d. Shipped to readers: 19 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-09_130002-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-10_020000.log` (refused by its publish gates (health check); no HEALTH: PASS line). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (36 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **59 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 57d. Shipped to readers: 22 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
 > 
-> Owner-run, 14:20 to 14:50 CST, `logs/.owner-session` held and removed at the end. The fourth
-> owner session of the day, after the 13:00 scheduled session (filed revenue ACCEPTED, step 1 built -
-> its entry is above and nothing here touches it). Item 2 of `OWNER_FOCUS.md`'s 2026-12-09 "Fewer
-> words" queue.
+> **Tests:** before **4,801 passed, 1 skipped** (the runner's baseline, GREEN on arrival); after: see Ship gates.
+> **Owner queue / rotation:** no stash. The data loop is stalled - five refused runs since 12-08 on Yahoo's
+> missing Total Revenue (today's 02:00: the same four metrics, 0/497) - and its fix is the ACCEPTED
+> filed-revenue build, which is also Thursday's "implement what the week justified" and the 12-09 13:00
+> entry's Next 1. So the focus and the stalled loop were one piece of work. The `1m` evidence date is 36
+> days old and passes 40 on 2026-12-14 if nothing publishes; this is the cause.
 > 
 > ### Did
-> 
-> **Market backdrop: the figure first, the research behind a heading that opens.**
-> - Before, each of the five readings was one paragraph of 26-85 words: today's figure, then the
->   research behind the word on its label. Now the card prints the figure ("The 10-year yield is 0.67pp
->   above the 3-month.") and the research sits under **"What the research says"**. "How this connects
->   to the factors" (146 words) opens from its heading too.
-> - **The research was not shortened.** I read its tests first: every clause corrects something once
->   printed wrong ("6 to 17 months", the 1966-67 false alarm, "around the start", "not as a forecast",
->   the two Sahm false alarms). `market_context.readings` now returns `now` and `why`, and `text` is
->   still the two joined **word for word** - checked against the published payload, all five - so every
->   existing claim test reads what it read before.
-> - **Open when it matters:** the research renders open when the reading is in the state it is about
->   (`OPEN_WHEN`: an inverted curve, wide spreads, elevated volatility, a triggered Sahm rule). None is
->   today.
-> - The phone's three-line clamp and "Read more" button are gone - the paragraph they clamped is one or
->   two sentences now. The Sahm gloss moved in with the research it explains. Print opens everything.
-> - Three chart-group descriptions trimmed (68 -> 40 words).
-> - **Measured, section opened:** 1440px 1,187 -> 763 words, 2,558px -> 2,223px; 375px 831 -> 431
->   words, 3,403px -> 2,757px. No sideways overflow, no page errors; looked at both widths, closed and
->   with a reading opened.
-> - `generate_dashboard._market_block` now rebuilds the readings' words from the stored numbers with
->   the function that wrote them (only when key and state match the stored ones), so wording follows
->   the code rather than the file `data/market_context.json` froze at fetch time, and the payload
->   carries `now` + `why` once instead of `text`.
-> 
-> **Published the same way as midday:** regenerated from run `d6b47dd892a7` and compared leaf by leaf -
-> the only differences are the five readings' `text` -> `now` + `why`; `dashboard_data.js` and
-> `dashboard_detail.js` are byte-identical; `signals.json` untouched.
-> 
-> ### Tests
-> - `tests/test_fewer_words.py` +4 (the split is word for word; open at the alert state and only
->   there; the page folds and print unfolds; the payload carries each reading once).
-> - `tests/test_phone_pass.py`: the Market test re-written for the new shape (every reading whole, a
->   40px "What the research says" row per reading with research, tapping it shows that reading's own
->   research). `tests/test_club_readiness.py`: the Sahm gloss must be **on screen** after the tap - the
+> - **Step 2, the switch, wired** (`run_screener.run_factor_engine`, after `00_raw_fetch` is saved and
+>   before `compute_metrics`): `filed_revenue.wire` - off (records untouched) unless Yahoo serves no revenue
+>   for more than half the universe; on, every stock's nine revenue fields and Beneish's two from its
+>   filings, a guarded or unfiled stock emptied. State -> `meta.json` (`factor_engine_stats.filed_revenue`);
+>   `kpis.methodology_version` and the scored-cache key move while on (`filed_revenue.versioned`).
+>   **`00_raw_fetch` stays as Yahoo served it** (the bot's `raw_sha256` names it); the filed figures are
+>   the run's own `00_filed_revenue.parquet`, and the generator overlays them on the page's revenue inputs
+>   (`filed_revenue.overlay`) - found while wiring: the page's `_in_*` inputs are read from `00_raw_fetch`,
+>   so without this every revenue row would have shown Yahoo's empty inputs beside a filed score.
+> - **Step 3, the page:** `kpis.revenue_source` (`filed_revenue.page_state`: source, date, the row sentence,
+>   the six metrics, `left_out` with each empty stock's reason); a "Revenue from the filings." caveat on
+>   every revenue row; `#provenance-revenue` in Data provenance; the footer's `#foot-src` reads "...,
+>   revenue from SEC filings". All sentences are Python constants; the page writes none. Claims
+>   `drilldown.filed_revenue` and `drilldown.filed_revenue_guarded`.
+> - **A throwaway full run under the change** (`run_screener.py --fresh`, 06:09-06:31, run `b05e08decaaa`):
+>   the switch fired (503/503 without Yahoo revenue; 481 filled; CPT, HBAN, IBKR, MTB guarded; RKT, SN
+>   unfiled - the 12-09 rehearsal's population exactly); `[CALC] Reproduced 3979 category scores and 498
+>   composites`; **`check_run_health.py`: HEALTH: PASS** - continuity against the live page Spearman 0.990,
+>   2 new top-25, 0 below #40. `check_published_claims.py` on it first failed 5 tests: each slices the page
+>   source on the literal `function renderProvenance(s)`, which I had changed to take a ticker. Kept the
+>   signature (the ticker is `PROV_TICKER`, set by `renderSheet`) rather than edit five tests' anchors;
+>   then **`rehearse_publish.py` on that run with the final code: PASS** (page tests and claims gate).
+>   Then every artifact restored with git, the 11 files it added deleted (all stamped 06:30), the run
+>   directory emptied and removed.
+> - **Looked at it** (that run's page, 1440 and 375px): MSFT's revenue-growth row shows the filed quarters
+>   ($92.3B against $77.7B, quarters ended 2026-09-30 / 2025-09-30), "Rebuilt from the inputs above: the
+>   same 18.8% that was scored", then the source note; CPT's row and Data provenance give the guard's
+>   reason; footer names SEC filings; no page errors. Not measured: the 375px page height before/after -
+>   with Yahoo's revenue (today's published page) nothing renders differently; with the switch on, one
+>   footer clause and a note inside rows and a panel that are closed by default.
+> - **Words:** the row note is 39 words, the guard reason 36; both appear only while the switch is on.
+>   Nothing taken off to balance it - the note is what condition 3 requires, and it is a caveat.
+> - `tests/test_filed_revenue_wiring.py` (13; four in the browser, each stating its own stock and
 > ...
 
 ---
