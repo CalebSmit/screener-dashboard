@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "horizon": "1m",
- "log_dates": 39,
+ "log_dates": 40,
  "first_log": "2026-10-08",
  "gate_effective_observations": 8,
  "method": "Spearman IC between each context signal and the total return to the session of the first log 30-40 days later, both closes from one adjusted download; effective observations are non-overlapping one-month windows. Reporting only - nothing here moves a score.",
@@ -43,7 +43,7 @@
    "positive_ic_means": "last week's winners kept winning (negative = reversal)",
    "daily_observations": 21,
    "effective_observations": 2,
-   "mean_ic_all_days": 0.0997,
+   "mean_ic_all_days": 0.0998,
    "meets_gate": false
   },
   "return_1m_vs_sector": {
@@ -83,7 +83,7 @@
    "positive_ic_means": "a bigger implied move preceded better returns",
    "daily_observations": 4,
    "effective_observations": 1,
-   "mean_ic_all_days": -0.1208,
+   "mean_ic_all_days": -0.121,
    "meets_gate": false
   },
   "options_put_skew": {
@@ -99,7 +99,7 @@
    "positive_ic_means": "more put open interest preceded better returns",
    "daily_observations": 21,
    "effective_observations": 2,
-   "mean_ic_all_days": -0.0873,
+   "mean_ic_all_days": -0.0874,
    "meets_gate": false
   },
   "options_atm_iv": {
@@ -123,7 +123,7 @@
    "positive_ic_means": "larger insider purchases preceded better returns",
    "daily_observations": 21,
    "effective_observations": 2,
-   "mean_ic_all_days": -0.0096,
+   "mean_ic_all_days": -0.0095,
    "meets_gate": false
   },
   "rate_sensitivity": {
@@ -131,7 +131,7 @@
    "positive_ic_means": "rate-sensitive stocks did better",
    "daily_observations": 21,
    "effective_observations": 2,
-   "mean_ic_all_days": -0.0516,
+   "mean_ic_all_days": -0.0517,
    "meets_gate": false
   },
   "earnings_yield_vs_own_history": {
@@ -147,7 +147,7 @@
    "positive_ic_means": "stocks whose FCF yield sat higher in their own range did better",
    "daily_observations": 20,
    "effective_observations": 2,
-   "mean_ic_all_days": 0.2025,
+   "mean_ic_all_days": 0.2024,
    "meets_gate": false
   }
  },
