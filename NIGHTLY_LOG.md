@@ -14795,3 +14795,189 @@ phase 2" to `plan/methodology-fewer-words.md`. Presentation only.
   paragraphs behind their leads; an opened Quality 530 words, Growth 253, Investment 165; as it opens
   950 words at 1440px and 904 at 375px; "Open all sections" lays out the whole document (15,950
   words); no sideways overflow, no page errors - the local build's numbers.
+
+
+## 2026-12-11 - RETROSPECTIVE. The watchdog judged each day an hour before the retry that could still publish it; a panel sweep that never read the detail file; the detail-file race closed as a class; the lab's clock counted upkeep
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-10_130001-midday.log`
+(completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS; the
+filed-revenue switch on, 503 of 503 stocks without Yahoo revenue). Evidence base at `1m`: **67 rows, newest
+`run_date` 2026-11-10 (31 days ago, bound 40), 6 effective** of 8. Priority 0: `allow_auto_apply` **false**.
+Top open roadmap item: **0.13, the Factor Lab** (opened 2026-10-12, **age 60 days**; a standing programme,
+last advanced **16 days** ago by the corrected count below, bound 21); also open 0.14 (58 d). Shipped to
+readers: 27 commits, 1 methodology change in the last 7 days.
+**Tests:** runner baseline **4832 passed / 1 skipped** (green). Final-tree figures under "Gates".
+**Started 01:50, not 06:00:** the PC restarted at about 01:30, the logon triggers fired the data run at
+01:33 and this session at 01:50, and the session waited on the repo lock until the data run finished at
+02:06, as designed. No owner-session marker; no stash.
+
+### Retrospective findings
+
+- **Sessions reviewed: 38 log entries, 2026-11-27 13:00 to 2026-12-10 (near midnight) - 21 scheduled,
+  17 owner-run.** **6 of 27 scheduled slots never started**: 11-29 06:00 and 13:00 stood down for a day
+  after the 11-28 13:00 session hit the 5-hour limit, and all four weekend slots of 12-05/06 found no
+  DNS. The PC had restarted at about 02:00 Saturday, and the network did not come back until Sunday
+  night. **3 held back by their gates**: 11-30 13:00 (gate 1, the detail-file race) and both 12-02
+  sessions (Smart App Control blocked pyarrow, 150 red).
+- **Genuinely valuable: 21 of 21 scheduled, 17 of 17 owner-run | Churn: 0 | Failed gates: 3** (above).
+  **Red baselines: 7 of 21 sessions**: 11-28 (a true defect, "−0.00%"), 11-30 06:00 (the health line's
+  live-log tests, true), 11-30 13:00 and 12-01 (the detail-file race, plus two true track-record
+  defects), 12-02 x2 (Smart App Control), 12-09 (unlabelled; a true pyarrow defect). Every session noticed
+  and fixed its red baseline first.
+- **Data loop: 4 of 10 weekday 02:00 runs refused.** On 12-03 the page was right and the test was wrong:
+  `test_club_readiness` needed a flagged stock in the top 50, and the data moved (no code change exposed
+  it, the `premise->red` row again, in a test older than the row). The owner fixed it overnight and the
+  18:00 retry published. On **12-08, 12-09 and 12-10 the refusals were correct**: Yahoo stopped serving
+  Total Revenue and four weighted metrics were empty for every stock. The site stayed on the 12-07 page
+  for about 2.5 days. Three stand-ins were refused by criteria written before each measurement, and the
+  filings route went from measured (12-08, owner) to second-read (12-09 06:00) to accepted (12-09 13:00)
+  to built and published (12-10 06:00, retry 18:29). The gates held under a real source outage, and the
+  fix came through the evidence route with no criterion moved.
+
+**1. What fraction produced something valuable?** All of it. The best scheduled work: the Track record was
+wrong three ways (12-01: a split booked as an 86% loss, a day lost per rebalance, a list with no return
+counted as one), the Quality note (12-07, 8 DOIs, decided and built by 13:00), and the revenue outage
+handled end to end in three days. Universe-expansion phase 1 took first paint from 693 to 427 KB. The
+owner's 17 sessions shipped most of what a reader sees: "Fewer words" across four surfaces, 25 phone rows,
+the survivorship test. **One honest qualification:** seven scheduled sessions (12-02..12-08) went to the
+owner's "fix the measuring instrument" item (share counts, class shares, tag gaps, point-in-time GICS,
+the registrant rule). Each was done to the standard, and **after every rebuild the answer did not move**.
+That item was the owner's call and it outranks the rotation. Its marginal value is now low; flagged below.
+
+**2. Which rotation day earns its place?** Monday is back: notes on 11-30 and 12-07, after four Mondays
+lost to machine faults. Tuesday (12-01) found the Track record defects; 12-08 rightly went to the stalled
+loop. **Wednesday gave way both times** (12-02 Smart App Control; 12-09 the stalled loop, though its
+second read did the synthesis's job for filed revenue). Thursday built both weeks. **Friday: the lab has
+not had a Friday since 11-20.** 11-27 and today were retrospectives, and 12-04 went to the owner's item.
+Its last experiment was 11-25, at 13:00. No rotation change: each loss had a cause that outranks the
+day. But the lab's clock hid the gap (finding 6, fixed).
+
+**3. Is the evidence standard holding?** Yes. There was one methodology change (filed revenue, changelog
+12-10): a documented failure, three criteria committed before each measurement and met, a practice
+reference, exposures measured, and the switch-back's bound written in advance. Every proposal was
+decided by a different session from the one that wrote it (11-30, 12-03, 12-04, 12-07, 12-08/09). Being
+harsh on `research/`: of eight new notes, **one is a literature note** (Quality, 8 DOIs) and one is partly
+literature (11-30, 3 DOIs). The other six are measurement notes on data and the instrument, with
+pre-written criteria and no citations. That is correct for their questions (which tag, which registrant,
+which revenue line) and is not filler. But it means **the fortnight added one new piece of published
+evidence to the methodology.**
+
+**4. What keeps going wrong?**
+- **The detail-file race, three times in six days** (11-26 13:00 gate 1, 11-30 13:00 gate 1, the 12-01
+  baseline). Each was fixed in the test that failed. The 11-27 retrospective named exactly that habit
+  ("a test fix scoped to the test that failed") and it recurred anyway. A sentence in a prompt did not
+  hold, so it is a tripwire now (process change 2).
+- **The machine.** It caused 6 of the 9 lost or held sessions: the usage stand-down, a weekend with no
+  DNS after a ~02:00 restart, and Smart App Control. Restarts near 02:00 happened on 12-05 and 12-11; both
+  times the logon triggers ran the loops at odd hours, and on 12-11 the lock serialised them correctly.
+  Reading Windows' restart history is refused in these sessions, so the cause is flagged rather than found.
+- **A test's premise in today's data** (12-03). Same row as ever; this test predates the rule.
+
+**5. Closer to the place you'd look before buying or selling?** Yes, measurably. The Track record now tells
+the truth (top 25 +10.7%, RSP +7.9%, with the correction stated). The page stayed truthful through a
+source outage and now says where its revenue came from. The Methodology opens to 950 words instead of
+15,947. A phone opens on 25 rows. The honest blocker is unchanged and stated on the page: no measured
+edge (0.15: a teaching tool). The next product step, phase 2's wider universe, waits on the owner's word
+(12-01 conversation).
+
+**6. What is the routine blind to?**
+- **The hour an observer reads at.** The watchdog ran at 23:00 UTC = 17:00 CST. The 18:00 retry, added
+  11-10, can still publish that day, so on 12-10 it reported "3 in a row" for a day published at 18:29.
+  Nothing re-checked the watchdog when the retry was added. Score-table row 8, fixed (change 1).
+- **A sweep whose coverage silently shrank.** `test_every_panel_reads_clean` opens all 498 sheets in one
+  synchronous evaluate, so the detail file never loaded and it never read the metric rows, "Why it ranks
+  here" or the reported figures: **2,210 characters a sheet against 3,605**
+  (`research/measurements/2026-12-11-panel-sweep-reads-the-detail-file.py`, 3 trials each way). With the
+  wait it still finds 0 broken values, so no hidden defect, but it had been checking 61% of what it
+  claimed since 11-08. Nothing checks what a sweep actually read. Fixed (change 2); the general case stays
+  a blind spot.
+- **Upkeep counted as progress.** The lab read "last advanced 7 days ago" off the 12-04 library refresh,
+  whose bullet says "a refresh and not an experiment". Fixed (change 3): it reads 16 now.
+
+**Runner enumeration (step 1).** Neither runner changed since 11-27 except the retrospective rule, and
+`$DataArtifacts` gained nothing. `retro_artifact_coverage.py` shows no artifact newly unguarded; the
+filed-revenue route writes `00_filed_revenue.parquet` into the run folder, which is not staged, and its
+effect on the page goes through the same health check, `calc_trace` and claims gate as any input. The
+claims gate is still derived from `claims.py`. The hole this time was in the observer, not the runners.
+**12-04's check:** the runner logged "7 days ago - not due this Friday" at 06:00 and 13:00, as 11-27 asked.
+The session then gave the lab day to the owner's item, which outranks it.
+
+### Process changes made
+
+1. **The watchdog runs after the 18:00 retry** (`.github/workflows/loop-watchdog.yml`: `0 2 * * 2-6` =
+   20:00 CST / 21:00 CDT, Mon-Fri local). `tests/test_loop_watchdog.py` now **derives** the bound from the
+   retry's own trigger in `scripts/register-tasks.ps1`, checks both UTC offsets and the local weekdays,
+   and fails three mutations (the old 23:00, 23:00 Tue-Sat, 00:30). Settled row -1 says it. This makes no
+   alarm faster. A stall is reported about three hours later than before, and no longer on a day the
+   retry rescues. **Takes effect at the first scheduled run after the merge (Friday 20:00 CST)**; the
+   next session can confirm it with `gh run list --workflow loop-watchdog.yml`.
+2. **The detail-file race is closed as a class.** A new sweep in `tests/test_sheet_warm_is_settled.py`
+   requires every browser module that opens a sheet (`openStockDetail(` or `#stock=`) to wait for
+   `dashboard_detail.js` (`detail_loaded`, `dataset.detail`, `DETAIL_LOADED`, `ensureDetail`) **or carry a
+   `# detail:` note saying why nothing it reads needs it**. This is the `# clock:` rule's shape. I read
+   what each of seven unguarded modules opens a sheet for, and each got a note: navigation, the score
+   row, context glosses, the peer header, the target bar, a deep link's ticker, a 404 link. A self-test
+   shows the sweep names a bare module. The panel sweep now waits and asserts the file loaded. CLAUDE.md's
+   `dashboard_detail.js` bullet states the rule.
+3. **The lab's clock counts experiments, not upkeep** (`health_numbers.last_advanced`: a Progress bullet
+   whose first line says "not an experiment" does not reset it; test added; CLAUDE.md 0.13 says to write
+   it). This makes the check stricter.
+4. **CLAUDE.md 1076 -> 1032.** It had grown 112 lines in a fortnight. Item 3 carried 55 lines of narrative
+   from the December v2 builds; four constraint bullets stay and the record moved verbatim to
+   `DECISIONS.md` "3. Backtest v2, the December builds". The revenue paragraph described a finished build
+   under Open, so its constraints moved under Closed and the record to `DECISIONS.md`. "Fewer words" was
+   tightened with every rule, selector and test kept. Nothing above `### Closed` now describes finished
+   work, except item 3's step-status heading, whose later steps are open.
+5. **`prompts/retrospective.md`**: the running slot/refusal record, an eighth score-table row and its
+   lesson ("a new step in one loop's schedule moves what every observer of it should wait for"), the
+   baseline question ("was the same class of test red before?"), the length series and the split.
+   `prompts/nightly.md` is unchanged: the 11-27 rule it carries would have been the third prose
+   instruction for this race, and a test replaced it.
+
+### Methodology changed
+
+- none.
+
+### Tried and rejected
+
+- **Adding `detail_loaded` to every module's page fixture.** Some fixtures block or hold
+  `dashboard_context.js` on purpose (`test_dashboard_interaction`), and the detail file loads after it, so
+  a fixture-wide wait would have failed tests that were right. A per-module premise is the safer rule.
+- **Moving the watchdog's data deadline to 19:00 instead of moving the cron.** At a 17:00 run that would
+  leave each day unjudged until the next evening, so a two-day outage would surface a day later.
+- **Changing the rotation for the lab.** Each lost Friday had a cause that outranks it (two retrospectives
+  owed, one owner item). The fix is the honest clock, so a starving lab shows as late.
+
+### Set aside
+
+- 12-10 Next 1 / 13:00 Next 1 (read the first switched run, FITB's 3-year revenue growth row, close or
+  keep the revenue owner item): not done. A retrospective does not work on the screener. I confirmed only
+  that the 12-11 run published with the switch on (`meta.json` `filed_revenue.active: true`, 503/503).
+  Next 1 below.
+- 12-10 owner Next 3 (Methodology fewer-words phase 3) and 4 (the options card's quote time): QUEUE work,
+  next session.
+
+### Next
+
+1. **13:00 today:** the 12-10 Next 1 above. Read the published `kpis.revenue_source`, open FITB's 3-year
+   revenue growth row by hand and record it in `research/2026-12-08-revenue-from-the-filings.md` section
+   9.5, then close or keep `OWNER_FOCUS.md`'s 2026-12-08 item.
+2. **After tonight's 20:00 CST watchdog run:** `gh run list --workflow loop-watchdog.yml` shows a run at
+   ~02:00 UTC Saturday, not 23:00 UTC Friday.
+3. **Friday 2026-12-18 is a lab Friday** (7 days after this retrospective). The queued experiment is
+   EarningsSurprise (`plan/factor-lab.md`). If the owner item still outranks it, say so in the log; the
+   lab's clock reads late from 12-17.
+
+### Flagged for the owner
+
+- **The PC restarted at about 02:00 on 12-05 and about 01:30 today**, and after the first restart it had no
+  DNS until Sunday night (6 sessions and a Saturday data run lost). These sessions cannot read Windows'
+  event log. Worth checking Windows Update's restart time (Settings > Windows Update > Active hours /
+  scheduled restart) and why the network did not come back. Smart App Control still reads "enforcing".
+- **"Fix the measuring instrument first" (OWNER_FOCUS 2026-12-01) has had seven scheduled sessions.**
+  Share counts, class shares, tag gaps, point-in-time GICS and the registrant rule are all built, and
+  after every rebuild the research engine's answer did not move. Nothing in backtest v2 decides anything
+  before 2027-02-11. My suggestion: call the item done, so the Friday lab and the product queue get their
+  days back. Your call; I have left it open.
+- Nothing to decide on the watchdog. Its 12-09 alarm was right; its 12-10 update was a day early, and it
+  is fixed.
