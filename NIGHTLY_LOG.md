@@ -14443,4 +14443,8 @@ above) had already shortened the research text; this folds it. Nothing it decide
    taken" - with `tests/test_context_cards_printed.py` read first.
 
 ### Ship gates
-GATES_BYD_PLACEHOLDER
+- Gate 1: `python scripts/run_tests.py tests/ test_screener.py -q` - 4822 passed, 1 skipped (293.5 s), on the committed tree (5b699db).
+- Gate 2: `python run_screener.py --dry-run` - DRY-RUN PASSED.
+- Gate 3: `index.html` 1,009,711 bytes; `node --check` passes on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`.
+- Gate 4: `git status --porcelain` empty.
+- Gate 5: `python scripts/rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests 381 passed; PUBLISHED CLAIMS: PASS, 2549 passed; published files restored byte for byte).
