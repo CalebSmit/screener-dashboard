@@ -190,8 +190,90 @@ def test_on_a_wide_screen_nothing_is_folded_by_the_phone_pass(browser):
         row = page.evaluate("""() => { const r = document.querySelector('#universe-tbody tr[data-t]');
             return { h: r.getBoundingClientRect().height, sc: [...r.querySelectorAll('td.sc')].filter(c => c.getClientRects().length > 0).length }; }""")
         assert row == {"h": 40, "sc": 8}, f"the wide table's row changed: {row}"
-        page.evaluate("closeModal(); openMethodology()")
-        assert page.evaluate("document.querySelectorAll('#methodology-modal .m-folded, #methodology-modal h2.m-acc').length") == 0
+        # (the Methodology is not in this list any more: its sections fold at every width since
+        # 2026-12-10 - test_the_methodology_opens_to_its_headings_at_every_width)
+        assert not errors, errors
+    finally:
+        ctx.close()
+
+
+METH_OPEN_WORDS = 1100       # words on screen when the Methodology opens: 15,947 at 1440px before 2026-12-10, 950 after
+METH_JS = """() => { const b = document.querySelector('#methodology-modal .methodology-body');
+    const W = t => (t.trim().match(/\\S+/g) || []).length, on = e => e.getClientRects().length > 0;
+    const hs = [...b.children].filter(e => e.tagName === 'H2'), cs = [...b.querySelectorAll('h3.m-acc3')];
+    return { n: hs.length, expanded: hs.map(h => h.getAttribute('aria-expanded')), headsOn: hs.filter(on).length,
+             words: W(b.innerText), all: W(b.textContent),
+             cats: cs.length, catsOn: cs.filter(on).length, catsOpen: cs.filter(h => h.getAttribute('aria-expanded') === 'true').length,
+             catSec: cs.length ? cs[0].dataset.msec : null,
+             inCats: [...b.querySelectorAll('[data-msub]')].filter(on).length,
+             folded: b.querySelectorAll('.m-folded, .m-folded3').length,
+             all_label: (b.querySelector('.method-all') || {}).textContent }; }"""
+
+
+@needs_browser
+@pytest.mark.parametrize("width, height", [(1440, 900), (375, 812)])
+def test_the_methodology_opens_to_its_headings_at_every_width(browser, width, height):
+    """Owner, 2026-12-09: "there is just way too many words everywhere." On a wide screen the
+    Methodology opened to 15,947 words down 39,653px; a phone had folded it since 2026-11-22. Now
+    both open to the Overview and a heading per section, and each of the eight categories is a
+    heading of its own inside its section (plan/methodology-fewer-words.md, phase 1). Nothing is
+    removed: a heading, the contents rail, a link in the text and "Open all sections" open what they
+    name, and paper shows everything."""
+    ctx, page, errors = _open(browser, width, height)
+    try:
+        page.evaluate("openMethodology()")
+        page.wait_for_function("document.querySelectorAll('#methodology-modal .methodology-body h2.m-acc').length > 0", timeout=15000)
+        got = page.evaluate(METH_JS)
+        if got["n"] < 4 or not got["cats"]:
+            pytest.skip("MISSING DATA: the methodology has fewer than four sections or no numbered categories; nothing to fold")
+        n, cats, sec = got["n"], got["cats"], got["catSec"]
+        assert got["expanded"] == ["true"] + ["false"] * (n - 1) and got["headsOn"] == n
+        assert got["words"] <= METH_OPEN_WORDS, got["words"]
+        assert got["all"] > 5 * got["words"], "the document is all still there, behind its headings"
+        assert got["catsOn"] == 0 and got["inCats"] == 0
+        # its section opened, the categories are a list of headings and none of their text
+        page.click(f"#methodology-modal .methodology-body h2[data-msec-head='{sec}']")
+        got = page.evaluate(METH_JS)
+        assert got["catsOn"] == cats and got["catsOpen"] == 0 and got["inCats"] == 0, got
+        # a category opens from its heading, by pointer and by keyboard, and only that one
+        page.evaluate("document.querySelector('#methodology-modal h3[data-msub-head=\"0\"]').click()")
+        shown = page.evaluate("""() => { const b = document.querySelector('#methodology-modal .methodology-body'), on = e => e.getClientRects().length > 0;
+            // (the page never draws the rule between two categories: `hr` is display none in the methodology)
+            return [[...b.querySelectorAll('[data-msub="0"]:not(hr)')].every(on), [...b.querySelectorAll('[data-msub="1"]')].some(on)]; }""")
+        assert shown == [True, False]
+        page.focus("#methodology-modal h3[data-msub-head='1']")
+        page.keyboard.press("Enter")
+        assert page.get_attribute("#methodology-modal h3[data-msub-head='1']", "aria-expanded") == "true"
+        assert _shown(page, "#methodology-modal .methodology-body [data-msub='1']")
+        # Open all sections / Close all sections
+        assert got["all_label"] == "Open all sections"
+        page.evaluate("document.querySelector('#methodology-modal .method-all').click()")
+        got = page.evaluate(METH_JS)
+        assert got["folded"] == 0 and got["catsOpen"] == cats and got["expanded"] == ["true"] * n
+        assert got["all_label"] == "Close all sections" and got["words"] > 0.95 * got["all"]
+        page.evaluate("document.querySelector('#methodology-modal .method-all').click()")
+        got = page.evaluate(METH_JS)
+        assert got["expanded"] == ["true"] + ["false"] * (n - 1) and got["catsOpen"] == 0 and got["words"] <= METH_OPEN_WORDS
+        # a link in the text to a category opens its section and the category
+        target = page.evaluate("""() => { const b = document.querySelector('#methodology-modal .methodology-body');
+            const h = b.querySelector('h3[data-msub-head="2"]');
+            const a = document.createElement('a'); a.href = '#' + methodSlug(h.textContent); a.textContent = 'x';
+            b.querySelector('[data-msec="0"]').appendChild(a); a.click();
+            return [b.querySelector('h2[data-msec-head="' + h.dataset.msec + '"]').getAttribute('aria-expanded'), h.getAttribute('aria-expanded'),
+                    [...b.querySelectorAll('[data-msub="2"]:not(hr)')].every(e => e.getClientRects().length > 0)]; }""")
+        assert target == ["true", "true", True], "a link to a folded category did not open it"
+        if width > 900:                                                         # the contents rail is a wide-screen control
+            last = page.evaluate("""() => { const b = document.querySelector('#methodology-modal .methodology-body');
+                const links = b.querySelectorAll('.method-toc a'); links[links.length - 1].click();
+                const hs = [...b.children].filter(e => e.tagName === 'H2'); return hs[hs.length - 1].getAttribute('aria-expanded'); }""")
+            assert last == "true", "the contents rail did not open the section it names"
+        # paper shows everything, and no chevron
+        page.evaluate("methAll(false)")
+        page.emulate_media(media="print")
+        hidden = page.evaluate("[...document.querySelectorAll('#methodology-modal .m-folded:not(hr), #methodology-modal .m-folded3:not(hr)')].filter(e => getComputedStyle(e).display === 'none').length")
+        assert hidden == 0, f"{hidden} folded parts of the methodology would not print"
+        page.emulate_media(media="screen")
+        assert _no_sideways_scroll(page)
         assert not errors, errors
     finally:
         ctx.close()

@@ -67,8 +67,11 @@ Two things still outrank this file, and neither is negotiable:
      place. A phone is unchanged on both (617 words / 3,140px; 1,124 / 3,449px). The Methodology's
      opening summary is 576 -> 533 words, a light trim: its two long bullets (the trap flags, the line
      on testing) are registered claims and were left word for word.
-  5. **The Methodology's body - PLANNED 2026-12-10 (owner-run, night), not built:
-     `plan/methodology-fewer-words.md`.** Measured: 15,947 words on screen when it opens at 1440px,
+  5. **The Methodology's body - PLANNED 2026-12-10 (owner-run, night); phase 1 BUILT the same night,
+     phases 2 and 3 open: `plan/methodology-fewer-words.md`.** **Phase 1, live:** it opens to **950
+     words at 1440px, from 15,947** (3,463px from 39,653px) - the Overview, then a heading per section,
+     and each of the eight categories its own heading; "Open all sections" lays it all out again. No
+     text changed. Measured before: 15,947 words on screen when it opens at 1440px,
      down 39,653px (a phone opens to 901 words - it already folds); 42 paragraphs over 100 words hold
      7,340 of them; at least 47% of the words are held in place by a test or a registered claim.
      So: **phase 1** folds it on a wide screen as on a phone, each of the eight categories its own

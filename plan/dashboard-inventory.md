@@ -115,6 +115,16 @@ opt-in). **The other two pages got the same rule the same night:** `research.htm
 toggle, six sections fold to their headings, "What this means" and "Limits of the test" never fold;
 `tests/test_research_phone.py`) and `lab.html`'s overview 14,249 -> 5,904px (compact experiment rows,
 the four sections after them fold with their first sentence kept; `tests/test_lab_phone.py`).
+**The Methodology dialog folds at every width since 2026-12-10** (`foldMethodology`, no longer
+`phoneFoldMethodology`): the Overview open, every other `h2` a heading that opens, and inside "The 8
+factor categories" each numbered `h3` is a heading of its own (`h3.m-acc3`, its elements tagged
+`data-msub` and hidden by `.m-folded3`; an element shows only when its section and its category are
+both open). A button before the Overview, `.method-all`, is "Open all sections" / "Close all
+sections" (`methAll(open)`). The contents rail and any in-text link open what they name
+(`methOpenFor` opens the category as well as the section); print lays everything out. Words on
+screen at 1440px 15,947 -> 950. The fold's CSS is beside the Methodology's own rules, **not** in
+`_css_phone` (whose test keeps that sheet to one media block); the phone's sizes and its sticky open
+heading stay there. `tests/test_phone_pass.py::test_the_methodology_opens_to_its_headings_at_every_width`.
 **Since 2026-12-10 both folds are at every width** (owner, 2026-12-09 "fewer words"): on
 `research.html` the six sections are heading rows on a wide screen too (`PHONE_JS`'s `arm()` runs
 always; only the answer's figures, `armAnswer()`, are phone-only), 3,202 -> 778 words on screen at

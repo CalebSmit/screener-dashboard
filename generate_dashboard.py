@@ -9347,6 +9347,47 @@ def _css() -> str:
             .methodology-body > .method-toc { display: none; }
         }
 
+        /* ---- Methodology: a section is a heading that opens, at every width (2026-12-10; on a
+           phone since 2026-11-22). A wide screen opened it to 15,947 words down 39,653px. The
+           Overview stays open; each of the eight categories is a heading of its own inside its
+           section. Nothing is removed: a heading, the contents rail, a link in the text and
+           "Open all sections" open what they name, and paper shows everything.
+           plan/methodology-fewer-words.md, phase 1. ---- */
+        #methodology-modal .methodology-body .m-folded,
+        #methodology-modal .methodology-body .m-folded3 { display: none !important; }
+        #methodology-modal .methodology-body h2.m-acc {
+            position: relative; cursor: pointer; margin: 0; padding: 18px 40px 18px 0; max-width: none;
+            border-top: 1px solid var(--border); font-size: 18px; line-height: 1.3; letter-spacing: -.01em;
+        }
+        #methodology-modal .methodology-body h2.m-acc[aria-expanded="true"] { margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+        #methodology-modal .methodology-body h2.m-acc:last-of-type[aria-expanded="false"] { border-bottom: 1px solid var(--border); }
+        #methodology-modal .methodology-body h3.m-acc3 {
+            position: relative; cursor: pointer; margin: 0; padding: 13px 40px 13px 0; max-width: none;
+            border-top: 1px solid var(--border); font-size: 15px; line-height: 1.35;
+        }
+        #methodology-modal .methodology-body h3.m-acc3[aria-expanded="true"] { margin-bottom: 8px; color: var(--text-primary); }
+        #methodology-modal h2.m-acc::after, #methodology-modal h3.m-acc3::after {
+            content: ''; position: absolute; right: 8px; top: calc(50% - 7px); width: 8px; height: 8px;
+            border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted);
+            transform: rotate(45deg); transition: transform var(--t-fast) ease-out;
+        }
+        #methodology-modal h2.m-acc[aria-expanded="true"]::after,
+        #methodology-modal h3.m-acc3[aria-expanded="true"]::after { transform: translateY(4px) rotate(-135deg); }
+        #methodology-modal h2.m-acc:hover::after, #methodology-modal h3.m-acc3:hover::after { border-color: var(--text-primary); }
+        #methodology-modal h2.m-acc:focus-visible, #methodology-modal h3.m-acc3:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+        .method-tools { margin: 4px 0 14px; }
+        .method-all {
+            display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; background: none; border: 0; cursor: pointer;
+            color: var(--accent-text, var(--accent)); font: 500 13.5px/1.2 var(--font-body, inherit);
+        }
+        .method-all:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+        @media print {
+            /* (not the rule between two categories: the methodology never draws an hr) */
+            #methodology-modal .methodology-body .m-folded:not(hr),
+            #methodology-modal .methodology-body .m-folded3:not(hr) { display: revert !important; }
+            .method-tools, #methodology-modal h2.m-acc::after, #methodology-modal h3.m-acc3::after { display: none !important; }
+        }
+
         /* ---- FEEL ----
            Hover feedback in a dense list should be instant: a 120ms fade on every row
            reads as lag, and costs a transition on every row. Controls keep theirs. */
@@ -15678,20 +15719,19 @@ _CSS_PHONE = """
             .mk-group.m-foldable.m-open > .mk-grid { margin-bottom: 14px; }
 
             /* ---- Methodology: its sections fold under their headings, Overview open (it was one
-               73,000px column on a phone, whose contents rail is hidden below 900px) ---- */
-            #methodology-modal .methodology-body .m-folded { display: none !important; }
+               73,000px column on a phone, whose contents rail is hidden below 900px). The fold
+               itself is at every width since 2026-12-10, above; these are the phone's sizes, and
+               the open section's heading stays in view as the reader scrolls it. ---- */
             #methodology-modal .methodology-body h2.m-acc {
-                position: relative; cursor: pointer; margin: 0; padding: 15px 46px 15px 0; max-width: none;
-                border-top: 1px solid var(--border); font-size: 17px; line-height: 1.3; letter-spacing: -.015em;
+                padding: 15px 46px 15px 0; max-width: none; font-size: 17px; letter-spacing: -.015em;
             }
             #methodology-modal .methodology-body h2.m-acc[aria-expanded="true"] {
                 position: sticky; top: 0; z-index: 2; margin-bottom: 10px; background: var(--bg-primary);
-                border-bottom: 1px solid var(--border);
                 /* the dialog's own top padding sits above a stuck heading: cover it, or text shows through */
                 box-shadow: 0 -26px 0 var(--bg-primary);
             }
-            #methodology-modal h2.m-acc::after { right: 20px; }
-            #methodology-modal .methodology-body h2.m-acc:last-of-type[aria-expanded="false"] { border-bottom: 1px solid var(--border); }
+            #methodology-modal .methodology-body h3.m-acc3 { padding: 13px 46px 13px 0; max-width: none; }
+            #methodology-modal h2.m-acc::after, #methodology-modal h3.m-acc3::after { right: 20px; }
         }
 """
 
@@ -15835,13 +15875,30 @@ def _js_phone() -> str:
         });
     }
 
-    // The methodology on a phone: every second-level section folds under its heading and the
-    // first (Overview) stays open. The text is one flat run of elements, so each element is
-    // tagged with its section's number instead of being wrapped - nothing is moved.
+    // The methodology: every second-level section folds under its heading and the first
+    // (Overview) stays open - on a phone since 2026-11-22, at every width since 2026-12-10
+    // (plan/methodology-fewer-words.md, phase 1). The text is one flat run of elements, so each
+    // element is tagged with its section's number instead of being wrapped - nothing is moved.
+    // Inside "The 8 factor categories" each numbered category is a heading of its own (m-acc3):
+    // an element is on screen only when its section and its category are both open.
     function methSetOpen(body, i, open) {
         const h = body.querySelector('h2[data-msec-head="' + i + '"]');
         if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
         body.querySelectorAll('[data-msec="' + i + '"]').forEach(el => el.classList.toggle('m-folded', !open));
+    }
+    function methSetSub(body, k, open) {
+        const h = body.querySelector('h3[data-msub-head="' + k + '"]');
+        if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
+        body.querySelectorAll('[data-msub="' + k + '"]').forEach(el => el.classList.toggle('m-folded3', !open));
+    }
+    // "Open all sections" - the browser's own find-in-page cannot see a folded section.
+    function methAll(open) {
+        const body = document.querySelector('#methodology-modal .methodology-body');
+        if (!body || !body.dataset.mFold) return;
+        body.querySelectorAll('h2.m-acc').forEach(h => methSetOpen(body, h.dataset.msecHead, open || h.dataset.msecHead === '0'));
+        body.querySelectorAll('h3.m-acc3').forEach(h => methSetSub(body, h.dataset.msubHead, open));
+        const b = body.querySelector('.method-all');
+        if (b) { b.setAttribute('aria-pressed', open ? 'true' : 'false'); b.textContent = open ? 'Close all sections' : 'Open all sections'; }
     }
     // Open the section that holds an element (a heading a link points at), if it is folded.
     function methOpenFor(el) {
@@ -15852,38 +15909,57 @@ def _js_phone() -> str:
         if (!n || !n.dataset) return;
         const i = n.dataset.msecHead !== undefined ? n.dataset.msecHead : n.dataset.msec;
         if (i !== undefined) methSetOpen(body, i, true);
+        const k = n.dataset.msubHead !== undefined ? n.dataset.msubHead : n.dataset.msub;
+        if (k !== undefined) methSetSub(body, k, true);
     }
-    function phoneFoldMethodology() {
-        if (!isPhone()) return;
+    function foldMethodology() {
         const body = document.querySelector('#methodology-modal .methodology-body');
         if (!body || body.dataset.mFold) return;
         const heads = [...body.children].filter(el => el.tagName === 'H2');
         if (heads.length < 4) return;
         body.dataset.mFold = '1';
-        let sec = -1;
+        let sec = -1, sub = -1, inSub = false;
         [...body.children].forEach(el => {
-            if (el.tagName === 'H2') { sec++; el.dataset.msecHead = String(sec); return; }
-            if (sec >= 0) el.dataset.msec = String(sec);
+            if (el.tagName === 'H2') { sec++; inSub = false; el.dataset.msecHead = String(sec); return; }
+            if (sec < 0) return;
+            el.dataset.msec = String(sec);
+            if (el.tagName === 'H3') {
+                // "1. Valuation (22% of final score)" - a numbered category, not "Step 1: ..."
+                inSub = /^\d+\.\s/.test(el.textContent.trim());
+                if (inSub) {
+                    sub++; el.dataset.msubHead = String(sub); el.classList.add('m-acc3');
+                    el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+                }
+                return;
+            }
+            if (inSub) el.dataset.msub = String(sub);
         });
         heads.forEach((h, i) => {
             h.classList.add('m-acc');
             h.setAttribute('role', 'button'); h.setAttribute('tabindex', '0');
             methSetOpen(body, i, i === 0);
         });
+        for (let k = 0; k <= sub; k++) methSetSub(body, k, false);
+        const tools = document.createElement('div');
+        tools.className = 'method-tools';
+        tools.innerHTML = '<button type="button" class="method-all" aria-pressed="false">Open all sections</button>';
+        heads[0].before(tools);
+        tools.firstChild.addEventListener('click', e => methAll(e.currentTarget.getAttribute('aria-pressed') !== 'true'));
         const flip = h => {
             const open = h.getAttribute('aria-expanded') !== 'true';
-            methSetOpen(body, h.dataset.msecHead, open);
+            if (h.tagName === 'H2') methSetOpen(body, h.dataset.msecHead, open);
+            else methSetSub(body, h.dataset.msubHead, open);
             // opened: start reading at its heading; closed from deep inside it: land on the heading
             // rather than wherever the shorter page leaves the reader
             h.scrollIntoView({ block: 'start' });
         };
         body.addEventListener('click', e => {
-            const h = e.target.closest && e.target.closest('h2.m-acc');
+            const h = e.target.closest && e.target.closest('h2.m-acc, h3.m-acc3');
             if (h && h.parentNode === body && !e.target.closest('a')) flip(h);
         });
         body.addEventListener('keydown', e => {
             if (e.key !== 'Enter' && e.key !== ' ') return;
-            const h = e.target.matches && e.target.matches('h2.m-acc') ? e.target : null;
+            const h = e.target.matches && e.target.matches('h2.m-acc, h3.m-acc3') ? e.target : null;
             if (h) { e.preventDefault(); flip(h); }
         });
         // A cross-reference inside the text opens the section it points into first; the page's
@@ -15900,7 +15976,7 @@ def _js_phone() -> str:
     }
     if (typeof openMethodology === 'function') {
         const _baseOpenMethodology = openMethodology;
-        openMethodology = function() { _baseOpenMethodology.apply(this, arguments); phoneFoldMethodology(); };
+        openMethodology = function() { _baseOpenMethodology.apply(this, arguments); foldMethodology(); };
     }
     if (typeof goToMethod === 'function') {
         const _baseGoToMethod = goToMethod;

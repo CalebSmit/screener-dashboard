@@ -14622,3 +14622,73 @@ page changed.
 - Merged to `main` as c5f0eee, pushed, tagged `good/2026-12-10-owner-methodology-plan`; branch
   deleted; marker removed by 22:25, hours before the 02:00 data run. No page changed, so there is nothing on the
   live site to check.
+
+## 2026-12-10 (owner-run, late night) - the Methodology folds at every width (plan phase 1)
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-10_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-10_180001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (66 rows, but overlapping windows are not independent; 174 rows across all horizons), newest 1m run date 2026-11-06 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **59 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 57d. Shipped to readers: 26 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+Owner-run, from 22:21 CST, `logs/.owner-session` held and removed at the end. The owner's "Yes, build
+phase 1" to `plan/methodology-fewer-words.md`, written two hours earlier. Presentation only.
+
+### Did
+- **The Methodology opens to the Overview and a heading per section on a wide screen**, as it has on
+  a phone since 2026-11-22. `phoneFoldMethodology` is `foldMethodology` and no longer asks the width.
+- **Each of the eight categories is a heading of its own** inside "The 8 factor categories", at both
+  widths (`h3.m-acc3`; a numbered `h3`, so "Step 1: ..." and "Sheet 1: ..." are not caught). An
+  element shows only when its section and its category are both open.
+- **"Open all sections" / "Close all sections"** before the Overview: a folded section is not found
+  by the browser's own find-in-page, and this is the way round it.
+- The contents rail, a link in the text (to a section or to a category) and the keyboard (Enter or
+  Space on a heading) all open what they name. Print lays everything out.
+- **No text changed**; payload byte-identical (`scripts/rebuild_page.py`).
+- **Measured, words on screen and the column's height:**
+
+  | | 1440px before | 1440px after | 375px before | 375px after |
+  |---|---|---|---|---|
+  | The Methodology as it opens | 15,947 words, 39,653px | **950 words, 3,463px** | 901, 4,809px | 904, 4,871px |
+  | "The 8 factor categories" opened | 5,733 words | 260 words and eight headings | 5,733 | 260 and eight headings |
+
+  The phone's +3 words and +62px are the "Open all sections" row. Opened whole with that button it
+  is the document as before (15,950 words). Looked at 1440px and 375px: as it opens, with the
+  categories' section open, with Quality open; no sideways overflow, no page errors.
+
+### Tests
+- `tests/test_phone_pass.py`: new `test_the_methodology_opens_to_its_headings_at_every_width` at
+  1440px and 375px (the Overview alone open, at most 1,100 words on screen, the categories a list of
+  headings, one opens by pointer and one by keyboard, Open all / Close all, a link to a folded
+  category opens it, the rail opens the last section, print hides nothing). The wide-screen test no
+  longer asserts the Methodology is unfolded.
+- `tests/test_fewer_words.py` +1 (now 24): the fold is not in the phone stylesheet and the print rule
+  is beside it.
+- First attempt put the every-width CSS in `_css_phone`;
+  `test_every_phone_rule_is_phone_only_and_screen_only` refused it, rightly. It sits with the
+  Methodology's own rules now.
+
+### Evidence / research
+- Owner direction (2026-12-09 "Fewer words"; his yes to this phase). No methodology change.
+
+### Methodology changed
+- None. The page that explains the scoring is laid out differently; not one word of it changed.
+
+### Tried and rejected
+- Keeping the open section's heading stuck to the top on a wide screen, as on a phone: the contents
+  rail already says where the reader is.
+- Folding "Step 1" to "Step 6" and the Excel sheets as sub-headings too: phase 1 named the
+  categories; the rest is phase 2's question.
+- Showing the rule between two categories in print: the methodology never draws an `hr`, so the
+  print rule skips it.
+
+### Set aside
+- 13:00's Next 1 (the first switched run in the filed-revenue note's section 9.5, FITB's 3-year
+  revenue row, close or keep the revenue owner item): the next scheduled session's.
+- The options card's quote time inside its folded paragraph: open.
+
+### Next
+1. 13:00's Next 1 (above).
+2. Friday 2026-12-11: lab or retrospective per the rotation.
+3. **Phase 2 of `plan/methodology-fewer-words.md`**: a long paragraph opens from its own bold lead,
+   caveats on a named keep list. "Rerun the research" (193 words) is the first one a reader meets.
+4. The options card's quote time, lifted into the visible line.
+
+### Ship gates
+GATES
