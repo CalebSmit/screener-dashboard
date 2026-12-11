@@ -654,7 +654,12 @@ a registered claim are edited by reading them, with their tests. **Research with
 moved behind a heading, not shortened** (Market backdrop: `market_context.readings` gives `now`, the
 figure the page prints, and `why`, folded under "What the research says"; `text` is the two joined and
 is what the claims read; a stock's Before you decide: `.ctx-why` folded behind `.ctx-why-more`, and
-`.ctx-hend`, a caveat, never). The queue is `OWNER_FOCUS.md`'s 2026-12-09 item.
+`.ctx-hend`, a caveat, never). **On `research.html` and `lab.html` the folds are at every width since
+2026-12-10** (a wide screen showed 3,202 and 4,638 words): six sections of the tested page and the
+lab's four tables are headings that open, a lab card is its title and count with "What it found" -
+the answer, "What this means", "Limits of the test" and the lab's weights sentence never fold; a link
+opens what it targets and print shows all. Do not put either fold back inside a phone-only rule
+(`tests/test_fewer_words.py`). The queue is `OWNER_FOCUS.md`'s 2026-12-09 item.
 
 **A row of like things may scroll sideways on a phone** - owner direction, 2026-12-08: *"consider making
 things scrollable to the right and left, so it reduces how long everything is."* First used on

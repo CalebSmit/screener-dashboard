@@ -115,6 +115,13 @@ opt-in). **The other two pages got the same rule the same night:** `research.htm
 toggle, six sections fold to their headings, "What this means" and "Limits of the test" never fold;
 `tests/test_research_phone.py`) and `lab.html`'s overview 14,249 -> 5,904px (compact experiment rows,
 the four sections after them fold with their first sentence kept; `tests/test_lab_phone.py`).
+**Since 2026-12-10 both folds are at every width** (owner, 2026-12-09 "fewer words"): on
+`research.html` the six sections are heading rows on a wide screen too (`PHONE_JS`'s `arm()` runs
+always; only the answer's figures, `armAnswer()`, are phone-only), 3,202 -> 778 words on screen at
+1440px; on `lab.html` `foldOverview` no longer reads the width and the cards' "What it found" rule is
+outside the phone query, 4,638 -> 1,219 words. Names kept (`PHONE_CSS`, `PHONE_JS`) though they are no
+longer phone-only. `tests/test_research_phone.py`, `tests/test_lab_phone.py`,
+`tests/test_lab_reading_and_access.py`, `tests/test_fewer_words.py`.
 
 **2026-11-06 (owner-run night, the UI audit):** the **insider list** marks where its 90 days end - a
 "Before the 90 days" divider (or "Latest trades on file, all before the 90 days") and dimmed older

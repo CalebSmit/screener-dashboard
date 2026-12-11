@@ -11,7 +11,8 @@ left in place, the table behind a tap. What these tests hold:
 * the sentences that qualify the lab are on the page without a tap: "not investment advice", how
   many results were weaker after their paper, and that the lab sets no weight;
 * nothing is removed - a tap on a heading, or an address naming it, opens its fold; paper shows all;
-* a wide screen is left as it was written.
+* since 2026-12-10 (owner, 2026-12-09: "there is just way too many words everywhere") **a wide screen
+  folds the same four sections and its cards are as compact** - it showed 4,638 words down 11,550 px.
 
 The bounds are per card and for the page's fixed parts, never one ceiling on a list that grows by an
 experiment at a time (``test_lab_reading_and_access.py`` says why). Every wait is on a condition.
@@ -170,19 +171,35 @@ def test_a_tap_or_an_address_opens_a_fold_and_nothing_is_removed(browser):
         wide_ctx.close()
 
 
-def test_on_a_wide_screen_nothing_is_folded_and_a_widened_window_gets_the_sections_back(browser):
+WIDE_WORDS = 1500            # words on screen at 1440 px on load; 4,638 before 2026-12-10, about 1,220 now
+
+
+def test_on_a_wide_screen_the_same_four_sections_fold_and_open(browser):
+    """Since 2026-12-10 the tables after the cards fold at every width: each heading and the sentence
+    introducing it stay, the table opens from the heading, and a window narrowed and widened again is
+    as it loaded."""
     ctx, page, errors = _open(browser, 1440, 900)
     try:
-        page.wait_for_selector("#t-map tbody tr", timeout=WAIT)
-        assert page.evaluate(PROBE) == 0
-        for tid in ("t-after", "t-score", "t-map"):
+        page.wait_for_function("document.querySelectorAll('section.fold.shut').length === 4", timeout=WAIT)
+        got = page.evaluate("""() => { const W = t => (t.trim().match(/\\S+/g) || []).length;
+            return { words: W(document.body.innerText),
+                     heads: [...document.querySelectorAll('section.fold > h3')].map(h => h.id),
+                     lead: [...document.querySelectorAll('section.fold')].map(s => { const p = s.querySelector(':scope > p'); return !p || p.getClientRects().length > 0; }),
+                     tables: ['t-after', 't-score', 't-map'].map(id => document.getElementById(id).getClientRects().length) }; }""")
+        assert got["words"] <= WIDE_WORDS, got["words"]
+        assert got["heads"] == FOLDS and all(got["lead"]) and got["tables"] == [0, 0, 0], got
+        for hid, tid in (("o-after", "t-after"), ("o-score", "t-score"), ("o-map", "t-map")):
+            page.click(f"#{hid} .sec-t")
             assert page.evaluate(f"document.getElementById('{tid}').offsetHeight") > 200, tid
+            assert page.get_attribute(f"#{hid} .sec-t", "aria-expanded") == "true"
+            page.click(f"#{hid} .sec-t")
         wide_html = page.evaluate("document.getElementById('lab').innerHTML")
         page.set_viewport_size({"width": 375, "height": 812})
-        page.wait_for_function("document.querySelectorAll('section.fold.shut').length === 4", timeout=WAIT)
+        page.wait_for_function("getComputedStyle(document.querySelector('.cards')).gridAutoFlow === 'column'", timeout=WAIT)
         page.set_viewport_size({"width": 1440, "height": 900})
-        page.wait_for_function(PROBE + " === 0", timeout=WAIT)
+        page.wait_for_function("getComputedStyle(document.querySelector('.cards')).gridAutoFlow !== 'column'", timeout=WAIT)
         assert page.evaluate("document.getElementById('lab').innerHTML") == wide_html
+        assert page.evaluate("document.querySelectorAll('section.fold.shut').length") == 4
         assert errors == []
     finally:
         ctx.close()

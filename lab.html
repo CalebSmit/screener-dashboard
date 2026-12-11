@@ -171,19 +171,23 @@ h1 { margin: 12px 0 20px; color: var(--text-primary); font-family: var(--font-di
 .card-a:focus-visible { outline: none; }
 .card:has(.card-a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .card-body { display: flex; flex-direction: column; gap: 6px; }
-.card-more { display: none; }
+/* At every width since 2026-12-10 (owner, 2026-12-09: "there is just way too many words everywhere"):
+   a card is its title and its count, and the authors, the no-effect line and the takeaway open under
+   "What it found". On a wide screen the twenty cards were 1,781 words before the first table. */
+.cards .card { padding-bottom: 8px; }
+.card:not(.open) .card-body { display: none; }
+.card.open .card-body { padding-bottom: 4px; }
+.card-more { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; padding: 0;
+             appearance: none; background: none; border: 0; color: var(--accent-text); font: inherit; font-size: 13.5px; cursor: pointer; }
+.card-more::after { content: ''; width: 7px; height: 7px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+                    transform: rotate(45deg); transition: transform var(--t-fast), margin var(--t-fast); }
+.card-more[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 3px; }
+.card-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 @media (max-width: 719px) {
     .cards { gap: 10px; }
     .cards .card { padding: 14px 16px 6px; gap: 4px; }
     .card strong { font-size: 18px; }
     .card .meter { margin-top: 6px; }
-    .card:not(.open) .card-body { display: none; }
-    .card.open .card-body { padding-bottom: 4px; }
-    .card-more { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; padding: 0;
-                 appearance: none; background: none; border: 0; color: var(--accent-text); font: inherit; font-size: 13.5px; cursor: pointer; }
-    .card-more::after { content: ''; width: 7px; height: 7px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-                        transform: rotate(45deg); transition: transform var(--t-fast), margin var(--t-fast); }
-    .card-more[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 3px; }
 }
 @media print { .card-body { display: flex !important; } .card-more { display: none !important; } }
 .card:active { transform: translateY(1px); }
@@ -471,20 +475,26 @@ h2[tabindex="-1"]:focus { outline: none; }
    a row (since 2026-12-08 the rows scroll sideways in two lines, below); and the tables after
    the cards fold under their headings, each heading and the sentence that introduces it left in
    place. A tap on the heading, a link or an address that names it, and paper all open a fold.
-   Nothing is removed, no word changes, and a wider screen is not touched. */
+   Nothing is removed and no word changes. Since 2026-12-10 the tables fold at every width (owner,
+   2026-12-09: "way too many words everywhere"): on a wide screen they were 2,300 words under the cards. */
 .sec-t { appearance: none; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.exp > section.fold { padding-top: 8px; padding-bottom: 16px; }
+.exp > section.fold > h3 { margin: 0; font-size: 19px; line-height: 1.3; letter-spacing: -.014em; }
+.sec-t { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 12px 2px 12px 0; }
+.sec-t::after { content: ''; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border-right: 1.5px solid var(--text-muted);
+                border-bottom: 1.5px solid var(--text-muted); transform: rotate(45deg); transition: transform var(--t-fast), margin var(--t-fast); }
+.sec-t[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 4px; }
+.sec-t:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.exp > section.fold > p { margin-bottom: 0 !important; }
+.exp > section.fold.shut > .sec-body { display: none; }
+.exp > section.fold > .sec-body { padding-top: 14px; }
 @media (max-width: 760px) {
     .lede { padding-top: 16px; } h1 { margin: 8px 0 12px; font-size: 30px; }
     .lede p { margin-bottom: 8px; font-size: 15px; line-height: 1.55; } .lede p.fine { margin-top: 10px; font-size: 13px; }
     .kpi { padding: 9px 16px; }
     .exp > section.fold { padding-top: 6px; padding-bottom: 14px; }
-    .exp > section.fold > h3 { margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -.012em; text-wrap: wrap; }
-    .sec-t { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 12px 2px 12px 0; }
-    .sec-t::after { content: ''; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border-right: 1.5px solid var(--text-muted);
-                    border-bottom: 1.5px solid var(--text-muted); transform: rotate(45deg); transition: transform var(--t-fast), margin var(--t-fast); }
-    .sec-t[aria-expanded="true"]::after { transform: rotate(-135deg); margin-top: 4px; }
-    .exp > section.fold > p { margin-bottom: 0 !important; font-size: 14px; }
-    .exp > section.fold.shut > .sec-body { display: none; }
+    .exp > section.fold > h3 { font-size: 17px; letter-spacing: -.012em; text-wrap: wrap; }
+    .exp > section.fold > p { font-size: 14px; }
     .exp > section.fold > .sec-body { padding-top: 12px; }
 }
 @media (max-width: 719px) {
@@ -1518,22 +1528,20 @@ h2[tabindex="-1"]:focus { outline: none; }
     }
 
     // ------------------------------------------------------------------ the front page
-    // On a phone the tables after the cards fold under their headings (2026-11-22; the stylesheet's
-    // "Phone reading" note says why). The heading becomes the button that opens its section and the
-    // sentence introducing it stays where it is; everything after that sentence is the fold. On a
-    // wider screen nothing is moved, and a window made wider gets the sections back as they were written.
-    const PHONE = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+    // The tables after the cards fold under their headings (on a phone since 2026-11-22, at every
+    // width since 2026-12-10; the stylesheet's "Phone reading" note says why). The heading becomes the
+    // button that opens its section and the sentence introducing it stays where it is; everything
+    // after that sentence is the fold.
     function openFold(s, open) {
         s.classList.toggle('shut', !open);
         const b = s.querySelector('.sec-t'); if (b) b.setAttribute('aria-expanded', String(open));
     }
     function foldOverview(mount) {
-        const on = !!(PHONE && PHONE.matches);
         [...mount.children].forEach(s => {
             const h = s.querySelector('h3[id^="o-"]');
             if (s.tagName !== 'SECTION' || !h || h.parentNode !== s) return;
-            const b = h.querySelector('.sec-t'), box = s.querySelector('.sec-body');
-            if (on && !b) {
+            const b = h.querySelector('.sec-t');
+            if (!b) {
                 const body = document.createElement('div'), btn = document.createElement('button'), t = document.createElement('span');
                 const lead = h.nextElementSibling && h.nextElementSibling.tagName === 'P' ? h.nextElementSibling : h;
                 body.className = 'sec-body'; body.id = h.id + '-body';
@@ -1544,23 +1552,15 @@ h2[tabindex="-1"]:focus { outline: none; }
                 btn.appendChild(t); h.appendChild(btn);
                 btn.addEventListener('click', () => openFold(s, s.classList.contains('shut')));
                 s.classList.add('fold'); openFold(s, false);
-            } else if (!on && b && box) {
-                const t = b.firstChild;
-                while (t.firstChild) h.insertBefore(t.firstChild, b);
-                h.removeChild(b);
-                while (box.firstChild) s.insertBefore(box.firstChild, box);
-                s.removeChild(box); s.classList.remove('fold', 'shut');
-                if (!s.classList.length) s.removeAttribute('class');
             }
         });
     }
     function overview(mount) {
         const byId = {}; D.experiments.forEach((x, i) => { byId[x.id] = { x: x, n: i + 1 }; });
         const total = D.experiments.reduce((a, x) => a + x.result.total, 0), within = D.experiments.reduce((a, x) => a + x.result.within, 0);
-        // A card is the experiment's title and verdict, the whole card a link to it (2026-10-27). On a
-        // phone the authors, the no-effect line and the takeaway fold under "What it found", so the
-        // seventeen cards scan as a list - every one still shown - rather than run to seven thousand
-        // pixels; on a wider screen all of it shows, as before.
+        // A card is the experiment's title and verdict, the whole card a link to it (2026-10-27). The
+        // authors, the no-effect line and the takeaway fold under "What it found" (on a phone since
+        // 2026-10-27, at every width since 2026-12-10), so the cards scan as a list - every one shown.
         const card = (x, i) => `<article class="card">
             <a class="card-a" href="#${esc(x.id)}"><span class="eyebrow">Experiment ${i + 1} · ${esc(x.topic)}</span>
             <strong>${esc(x.title)}</strong></a>
@@ -2071,8 +2071,6 @@ h2[tabindex="-1"]:focus { outline: none; }
         const above = getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0;
         window.scrollTo(0, Math.max(0, grid.getBoundingClientRect().top + window.scrollY - above - 12));
     }
-    const refold = () => { if (current && current.id === 'overview' && root.firstChild) foldOverview(root.firstChild); };
-    if (PHONE) { if (PHONE.addEventListener) PHONE.addEventListener('change', refold); else if (PHONE.addListener) PHONE.addListener(refold); }
     window.addEventListener('beforeprint', () => document.querySelectorAll('section.fold.shut').forEach(x => openFold(x, true)));   // paper shows every fold
     let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => current && current.redraw(), 120); });
     document.getElementById('foot').innerHTML =

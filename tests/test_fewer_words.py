@@ -224,3 +224,36 @@ def test_a_method_paragraph_is_headed_as_method():
     js = gd._js_context()
     assert '<p class="ctx-why" data-head="How this is worked out">From SEC filings as first reported' in js
     assert '<p class="ctx-why" data-head="Method and research">\' + (mv ? \'Expected move = ' in js
+
+
+# ---------------------------------------------------------------- the tested page and the lab (2026-12-10)
+def test_the_tested_page_and_the_lab_fold_at_every_width():
+    """Item 4 of the owner's queue. No sentence on either page was cut - both are dense with tested
+    caveats - so the words came off the screen the way the research did on the dashboard: behind a
+    heading that opens. The browser tests hold the behaviour; this holds that the fold is not put
+    back inside a phone-only rule."""
+    import research_page as rp
+    css, js = rp.PHONE_CSS, rp.PHONE_JS
+    general = css.split("@media (max-width: 760px)")[0]
+    assert "main > section.fold.shut > .sec-body { display: none; }" in general
+    assert "arm(); onChange(); reveal(location.hash, true);" in js and "function disarm()" not in js
+    assert "KEEP = { 'what-it-means': 1, 'limits': 1 }" in js                 # the caveats are never rows
+    lab = (ROOT / "lab.html").read_text(encoding="utf-8")
+    head = lab.split("@media (max-width: 719px) {\n    .cards { gap: 10px; }")[0]
+    assert ".card:not(.open) .card-body { display: none; }" in head
+    assert "const on = !!(PHONE && PHONE.matches);" not in lab
+    assert "@media print { .card-body { display: flex !important; } .card-more { display: none !important; } }" in lab
+
+
+def test_the_methodologys_opening_summary_stays_short():
+    """"If you read nothing else", "How to use it" and "What it cannot do": 576 words before
+    2026-12-10, 533 after. Read off the generator, never the committed file (rule 10). The two long
+    bullets - the trap flags and the line on testing - are registered claims and were not touched."""
+    import yaml
+    import run_screener as rs
+    text = rs.build_screener_overview(yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8")))
+    front = text[text.index("### If you read nothing else"):text.index("### What it measures")]
+    assert len(front.split()) <= 540, len(front.split())
+    assert "A flag changes neither the score nor the rank." in front
+    assert "It has not been shown to predict returns." in front
+    assert "None of it enters the score." in front

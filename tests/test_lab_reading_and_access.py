@@ -550,12 +550,27 @@ def test_a_web_font_that_lands_late_is_waited_for_and_one_that_cannot_land_is_no
         ctx.close()
 
 
-def test_on_a_wide_screen_every_card_shows_all_of_itself(browser):
+def test_on_a_wide_screen_a_card_is_its_title_and_count_and_opens(browser):
+    """Since 2026-12-10 (owner, 2026-12-09: "way too many words everywhere") a card is as compact on a
+    wide screen as on a phone - the twenty were 1,781 words before the first table. Every card is
+    shown; its authors, no-effect line and takeaway open under "What it found"; paper prints them."""
     ctx, page, errors = _page(browser, width=1200)
     try:
         _goto(page, "overview")
-        assert page.evaluate("[...document.querySelectorAll('.card-body')].filter(e => e.offsetParent).length") == len(fl.EXPERIMENTS)
-        assert page.evaluate("[...document.querySelectorAll('.card-more')].filter(e => e.offsetParent).length") == 0
+        n = len(fl.EXPERIMENTS)
+        assert page.evaluate("[...document.querySelectorAll('.card')].filter(e => e.offsetParent).length") == n
+        assert page.evaluate("[...document.querySelectorAll('.card-body')].filter(e => e.offsetParent).length") == 0
+        mores = page.evaluate("[...document.querySelectorAll('.card-more')].filter(e => e.offsetParent).map(b => [b.textContent, b.getAttribute('aria-expanded'), Math.round(b.getBoundingClientRect().height)])")
+        assert len(mores) == n and all(t == "What it found" and a == "false" and h >= 44 for t, a, h in mores), mores
+        words = page.evaluate("[...document.querySelectorAll('.card')].map(c => (c.innerText.trim().match(/\\S+/g) || []).length)")
+        assert max(words) <= 40, words                                          # per card, never a ceiling on the list
+        page.click(".card-more")
+        assert page.evaluate("(() => { const c = document.querySelector('.card'); return c.classList.contains('open') && !!c.querySelector('.card-body').offsetParent"
+                             " && c.querySelector('.take').textContent.length > 40 && c.querySelector('.card-more').getAttribute('aria-expanded') === 'true'; })()")
+        page.click(".card-more")
+        assert page.evaluate("!document.querySelector('.card .card-body').offsetParent")
+        page.emulate_media(media="print")
+        assert page.evaluate("[...document.querySelectorAll('.card-body')].filter(e => e.getClientRects().length > 0).length") == n
         assert errors == []
     finally:
         ctx.close()
@@ -702,6 +717,9 @@ def test_on_a_wide_screen_the_three_tables_are_unchanged_tables(browser):
     ctx, page, errors = _page(browser, width=1280)
     try:
         _goto(page, "overview")
+        # the tables sit behind their headings at every width since 2026-12-10; opened, they are the same tables
+        page.wait_for_function("document.querySelectorAll('section.fold.shut').length === 4", timeout=WAIT)
+        page.evaluate("document.querySelectorAll('section.fold.shut .sec-t').forEach(b => b.click())")
         for tid in ("t-after", "t-score", "t-map"):
             assert page.evaluate(f"getComputedStyle(document.getElementById('{tid}')).display") == "table"
             assert page.is_visible(f"#{tid} thead")
