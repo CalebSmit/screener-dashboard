@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import generate_dashboard as gd  # noqa: E402
+from tests import sheet_warm  # noqa: E402
 
 try:
     from playwright import sync_api
@@ -79,14 +80,21 @@ def sweep(tmp_path_factory):
         # the context panels are part of what a reader opens, so wait for them to land
         pg.wait_for_function("typeof openStockDetail === 'function' && typeof D !== 'undefined' && "
                              "Object.values(D.stock_detail).some(s => s.ctx)", timeout=60000)
+        # and the detail file, which the loop below cannot wait for: one synchronous evaluate opens
+        # every sheet, so without this the sweep never saw the metric rows, "Why it ranks here" or
+        # the reported figures - 2,210 characters a sheet against 3,605 (2026-12-11 retrospective,
+        # research/measurements/2026-12-11-panel-sweep-reads-the-detail-file.py)
+        detail = sheet_warm.detail_loaded(pg)
         out = pg.evaluate(SWEEP, BROKEN)
         b.close()
     out["page_errors"] = errors
+    out["detail"] = detail
     return out
 
 
 def test_every_published_stock_was_opened(sweep):
     assert sweep["n"] >= __import__("universe").CURRENT.min_ranked, sweep["n"]
+    assert sweep["detail"] == "loaded", "the sweep must read the panels dashboard_detail.js fills"
     assert not sweep["failed"], sweep["failed"][:5]
     assert not sweep["page_errors"], sweep["page_errors"][:5]
 

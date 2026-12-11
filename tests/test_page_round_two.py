@@ -39,6 +39,8 @@ pytestmark = pytest.mark.skipif(not PAGE.exists() or not PAYLOAD.exists(),
 
 READY = "document.querySelectorAll('#universe-tbody tr[data-t]').length > 0"
 WAIT = 8000
+# detail: the one sheet opened here is read for the peer table's header label (.peer-th-action),
+# which first paint draws; no figure dashboard_detail.js carries is read.
 
 
 @pytest.fixture(scope="module")

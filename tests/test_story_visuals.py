@@ -166,6 +166,8 @@ def test_each_marked_cell_is_its_columns_unique_extreme(page):
 
 # --------------------------------------------------------------------------- the analyst-target bar's end labels
 def test_the_target_range_labels_stay_inside_their_bar(page):
+    # detail: the analyst-target bar is drawn from first-paint price targets, and the check is each
+    # label's place inside its own bar, which a later redraw cannot change.
     t = examples.stock("MU")
     page.evaluate("t => openStockDetail(t)", t)
     page.wait_for_timeout(600)

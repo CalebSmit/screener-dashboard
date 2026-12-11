@@ -349,6 +349,33 @@ class TestCommandLine:
 
 
 WORKFLOW = ROOT / ".github" / "workflows" / "loop-watchdog.yml"
+REGISTER = ROOT / "scripts" / "register-tasks.ps1"
+
+
+def _retry_hour() -> int:
+    """The local hour the 'Screener Data Retry' task fires, read from its registration."""
+    import re
+
+    ps = REGISTER.read_text(encoding="utf-8")
+    block = ps[ps.index("Name        = 'Screener Data Retry'"):]
+    m = re.search(r"At\s*=\s*'(\d{1,2}):(\d\d)(AM|PM)'", block)
+    assert m, "the retry task's At time could not be read from register-tasks.ps1"
+    hour = int(m.group(1)) % 12 + (12 if m.group(3) == "PM" else 0)
+    return hour
+
+
+def _cron_days(field: str) -> set[int]:
+    """A cron day-of-week field as a set of 0..6 (0 = Sunday); ranges and lists only."""
+    out: set[int] = set()
+    for part in field.split(","):
+        lo, _, hi = part.partition("-")
+        out.update(range(int(lo), int(hi or lo) + 1))
+    return {x % 7 for x in out}
+
+
+def test_the_retry_hour_is_read_from_the_registration():
+    assert _retry_hour() == 18
+    assert _cron_days("1-5") == {1, 2, 3, 4, 5} and _cron_days("2-6") == {2, 3, 4, 5, 6}
 
 
 @pytest.fixture(scope="module")
@@ -382,13 +409,25 @@ class TestWorkflow:
         assert "workflow_dispatch" in triggers
         crons = [c["cron"] for c in triggers["schedule"]]
         assert crons, "no cron - a watchdog nobody triggers watches nothing"
+        # 2026-12-11: the bound is derived from the 18:00 retry's own trigger. At 23:00 UTC
+        # (17:00 CST) the watchdog judged a day an hour before the retry that could still publish
+        # it, and on 12-10 called a day missed that the retry published at 18:29.
+        retry_hour = _retry_hour()
         for cron in crons:
             minute, hour, _, _, dow = cron.split()
-            assert dow == "1-5", "the loops are Mon-Fri; weekend alarms are noise"
-            # Must land after the latest deadline (16:00 local) even in CST
-            # (UTC-6), i.e. at or after 22:00 UTC. Earlier and it would judge
-            # the code loop before its deadline had passed.
-            assert int(hour) >= 22, f"{cron} runs before the code loop's deadline"
+            utc_days = _cron_days(dow)
+            for offset in (-6, -5):  # CST and CDT: the bound must hold year-round
+                local = int(hour) + offset
+                shift = -1 if local < 0 else 0
+                local %= 24
+                local_days = {(d + shift) % 7 for d in utc_days}
+                assert local_days == {1, 2, 3, 4, 5}, (
+                    f"{cron} at UTC{offset:+d} runs on local days {sorted(local_days)}; the loops "
+                    f"are Mon-Fri and weekend alarms are noise")
+                # after the code loop's deadline (16:00) and after the retry has had an hour
+                assert local >= max(16, retry_hour + 1), (
+                    f"{cron} runs at {local}:00 local (UTC{offset:+d}), before the {retry_hour}:00 "
+                    f"data retry has finished - a day the retry rescues would read as missed")
 
     def test_it_can_open_issues_but_not_write_to_the_repo(self, wf):
         assert wf["permissions"]["issues"] == "write"

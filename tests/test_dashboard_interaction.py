@@ -45,6 +45,8 @@ PAGE = ROOT / "index.html"
 PAYLOAD = ROOT / "dashboard_data.js"
 from tests import examples  # noqa: E402 - the stock a browser test opens (2026-11-04)
 EX = examples.stock("EXPE")  # a stock with every section of the sheet
+# detail: sheets are opened here for navigation only (hash, Back, Esc, focus, the ticker shown);
+# no test reads a figure dashboard_detail.js carries.
 SECTIONS = ["sec-top5", "sec-holdings", "sec-changed", "sec-reporting", "sec-market", "sec-track",
             "sec-analytics", "sec-defensibility", "sec-universe"]
 

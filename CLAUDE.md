@@ -450,9 +450,10 @@ outcome.
   with first-paint sizes: `plan/universe-expansion.md` phase 1 - 1.547 MB gzipped before the first,
   693 KB after `pct`, 494 KB after `raw`, whose volatility stays in first paint as `vol` for My Holdings, 427 KB after `summary`, whose six holdings kinds stay as `hsum` - `FIRST_PAINT_COPIES`). Loaded by the first sheet laid out (on an untouched page, the idle pre-warm),
   after `dashboard_data.js` and `dashboard_context.js`, and merged into `D.stock_detail`. Because
-  `pct` is in it, **no metric row exists until the file lands**: a browser test that reads one calls
-  `tests/sheet_warm.detail_loaded(page)` first, and one that clicks through a sheet's sections waits
-  for it too (its arrival redraws the workings - 2026-11-26's held-back gate 1). A Python reader of the
+  `pct` is in it, **no metric row exists until the file lands**, and its arrival redraws the sheet: **a browser
+  module that opens a sheet calls `tests/sheet_warm.detail_loaded(page)`, or carries a `# detail:`
+  note saying why nothing it reads needs it** (2026-12-11; the race cost gate 1 or a baseline three
+  times in six days, `tests/test_sheet_warm_is_settled.py`). A Python reader of the
   published payload folds it back with `check_run_health.fold_shards`. **Membership rule: every reader
   in the open sheet, and every panel that prints it can say it is waiting** - where a first-paint
   surface reads part of a field, that part stays behind as a copy (`vol`, `hsum`); each field needs its
@@ -645,30 +646,22 @@ that score) - do not add a figure to the compact row without taking one off.
 
 **Fewer words** - owner direction, 2026-12-09: *"there is just way too many words everywhere. everything
 needs to be consise and to the point."* A note under a heading says one thing in a few lines
-(`tests/test_fewer_words.py`: 50 words, with tighter budgets where a pass has cut); when it needs more,
-the rest goes behind a heading that opens, or it goes. **A new sentence on any page has to earn its
-place, and a session that adds one should look for one to take off.** Count the words before and after
-a change to a reading surface and write both in the log. **What a word count may never do is shorten a
-caveat until it stops saying the thing** - "Read with care", the hero's tested line, the disclaimers and
-a registered claim are edited by reading them, with their tests. **Research with tests of its own is
-moved behind a heading, not shortened** (Market backdrop: `market_context.readings` gives `now`, the
-figure the page prints, and `why`, folded under "What the research says"; `text` is the two joined and
-is what the claims read; a stock's Before you decide: `.ctx-why` folded behind `.ctx-why-more`, and
-`.ctx-hend`, a caveat, never). **On `research.html` and `lab.html` the folds are at every width since
-2026-12-10** (a wide screen showed 3,202 and 4,638 words): six sections of the tested page and the
-lab's four tables are headings that open, a lab card is its title and count with "What it found" -
-the answer, "What this means", "Limits of the test" and the lab's weights sentence never fold; a link
-opens what it targets and print shows all. Do not put either fold back inside a phone-only rule
-(`tests/test_fewer_words.py`). **The Methodology dialog folds at every width too** (2026-12-10: it
-opened to 15,947 words on a wide screen, 950 now) - the Overview open, every other section a heading,
-each of the eight categories a heading inside its section (`foldMethodology`, `h3.m-acc3`), "Open all
-sections" for a reader who wants the browser's find; **a browser test that reads a section's text on
-screen opens it first** (`methAll(true)`). **Inside a section a long paragraph opens from its bold
-lead**: `generate_dashboard.METHOD_FOLD` names the ones that fold (with the first sentence kept where
-it is the page's verdict) and `METHOD_KEEP` the ones that stay whole and why; **a paragraph over 100
-words on neither list fails `tests/test_overview_reading_order.py`**, and nothing in the Overview or
-under Limitations folds. Phase 3 is `plan/methodology-fewer-words.md`. The queue is `OWNER_FOCUS.md`'s
-2026-12-09 item.
+(`tests/test_fewer_words.py`: 50 words, tighter where a pass has cut); the rest goes behind a heading
+that opens, or goes. **A new sentence has to earn its place; a session that adds one looks for one to
+take off,** and logs the word count before and after. **A word count never shortens a caveat until it
+stops saying the thing** - "Read with care", the hero's tested line, the disclaimers and a registered
+claim are edited by reading them, with their tests - and **research with tests of its own is folded,
+not shortened** (`market_context.readings`: `now` printed, `why` under "What the research says",
+`text` the two joined and what the claims read; Before you decide: `.ctx-why` behind `.ctx-why-more`,
+`.ctx-hend` never). **`research.html`, `lab.html` and the Methodology dialog fold at every width**
+(2026-12-10) - never move a fold back inside a phone-only rule. What never folds: a lab card's "What
+it found", "What this means", "Limits of the test", the lab's weights sentence, the Methodology's
+Overview and Limitations. A link opens what it targets and print shows all. In the Methodology,
+every section and each category is a heading (`foldMethodology`, `h3.m-acc3`), a browser test that
+reads a section opens it first (`methAll(true)`), and a long paragraph opens from its bold lead:
+`generate_dashboard.METHOD_FOLD` / `METHOD_KEEP`, and **a paragraph over 100 words on neither list
+fails `tests/test_overview_reading_order.py`**. Phase 3: `plan/methodology-fewer-words.md`; the queue
+is `OWNER_FOCUS.md`'s 2026-12-09 item.
 
 **A row of like things may scroll sideways on a phone** - owner direction, 2026-12-08: *"consider making
 things scrollable to the right and left, so it reduces how long everything is."* First used on
@@ -714,7 +707,7 @@ already shipped to the live public site.
 | # | The constraint | Enforced by |
 |---|---|---|
 | -1 | Scheduled-task definitions stay in version control (`scripts/register-tasks.ps1`). The two loops keep **different** logon delays (data `PT3M`, code `PT20M`), and the loser of the shared repo lock **waits** - it must never exit instead. The third task, `Screener Option Quotes` (weekdays 20:00), **publishes nothing**: no repo lock, no mutating git command, writes only the gitignored `data/options/`, no logon trigger - that is what makes a third task safe without gates of its own. **Two extra code sessions (owner, 2026-10-14): `Screener Midday Session` 13:00 daily and `Screener Weekend Session` 06:00 Sat-Sun** - the same runner with `-Slot`, so the same four gates, lock, merge and tag; each slot has its own once-a-day marker; no logon trigger, no late catch-up; **an extra slot never stashes or switches branches** - a dirty tree or one off `main` stands it down untouched; `logs/.owner-session` stands every slot down; a 429 stands the extra slots down for 24h. **`Screener Data Retry` (18:00 Mon-Fri, 2026-11-10) reruns `data-run.ps1 -Retry`** after a refused 02:00 run - three in five weekdays were refused for a test's premise and fixed by 06:00, and the site still waited a day; the success marker makes it a no-op on a day that published, and it **stands down on an owner session, a dirty tree or a branch off `main`** (under the lock, before the stash and checkout the 02:00 run uses, writing no brief). And the code runner **updates the CLI and retries the session once** when the API says it is too old for the model (the 11-10 13:00 session died on it), and **reinstalls a missing CLI once before its tool check aborts** (11-11..16: eleven sessions aborted because an owner session had updated the CLI inside the desktop app's sandboxed AppData - **never install global tools for the loops from a desktop-app session**) | `tests/test_loop_mutual_exclusion.py`, `tests/test_option_quote_refresh_task.py`, `tests/test_extra_sessions.py`, `tests/test_data_retry.py` |
-| -1 | The watchdog runs **outside** the machine it watches, and must not alarm faster than two *consecutive* missed weekdays. A watchdog that cries wolf gets muted, and a muted watchdog still looks like coverage. **Since 2026-11-02 it asks two questions per loop** - did it fire, and did it do its job (a session that actually ran; a data run that published) - from the same commits under the same rule, because four sessions in a row fired and died on a lapsed CLI login with every row green. The CLI login lasts about **30 days** and its end is stored (`refreshTokenExpiresAt`); the 02:00 data loop reads that one field as a note (`scripts/check_cli_login.py` - never `claude auth status`, which may rotate the tokens of a live session) and the brief says "log in" a week ahead, and the glance table how long is left | `tests/test_loop_watchdog.py`, `tests/test_cli_login_check.py` |
+| -1 | The watchdog runs **outside** the machine it watches, and must not alarm faster than two *consecutive* missed weekdays, nor judge a day before its 18:00 retry has run (2026-12-11; the cron's bound is derived from the retry's trigger). A watchdog that cries wolf gets muted, and a muted watchdog still looks like coverage. **Since 2026-11-02 it asks two questions per loop** - did it fire, and did it do its job (a session that actually ran; a data run that published) - from the same commits under the same rule, because four sessions in a row fired and died on a lapsed CLI login with every row green. The CLI login lasts about **30 days** and its end is stored (`refreshTokenExpiresAt`); the 02:00 data loop reads that one field as a note (`scripts/check_cli_login.py` - never `claude auth status`, which may rotate the tokens of a live session) and the brief says "log in" a week ahead, and the glance table how long is left | `tests/test_loop_watchdog.py`, `tests/test_cli_login_check.py` |
 | -1 | The morning brief is published as a single-file commit built on `origin/main`. **Never go back to pushing a local ref** - from `finally`, that publishes work the gates just refused. A brief that **cannot** be published is set aside (`logs/MORNING_BRIEF.unpublished.md`, only where git ignores it) and the file restored, so a failed publish never leaves the tree dirty for the 13:00 slot to stand down on; and the code loop **waits for the network** (10 tries, 30 s apart - the data loop's budget) before skipping the day (2026-11-03: one DNS failure at 06:00:01 would otherwise have cost both of the day's sessions) | `tests/test_brief_publish_safety.py`, `tests/test_code_loop_network_wait.py` |
 | -1 | The `nightly/*` branch sweep keeps its `--merged origin/main` filter, and a failed delete stays non-fatal | `tests/test_branch_sweep.py` |
 | -1 | **A session never ends its reply while a background job runs or the tree is dirty** - under `claude --print` that reply *is* the end, the job dies with the CLI, and "you will be notified" never arrives (2026-10-18 and 10-19 both ended this way mid-rerun, no 429, and failed gates 1 and 4). Waits are foreground (`scripts/wait_for.py`, under the Bash tool's 600 s ceiling); engine reruns resume (`scripts/rerun_experiments.py`); the prompt states a `{{DEADLINE}}` inside the 4-hour task limit. The runner resumes a session that still ends dirty **once**, turn-capped, **before** the gates (`prompts/continuation.md`) - never instead of a gate, never merging, never after a session that did not run | `tests/test_session_ends_clean.py`; `research/2026-10-19-session-ended-on-a-background-job.md` |
@@ -757,7 +750,9 @@ it** (2026-11-17: six sessions in a row logged it "deferred" while it shipped on
 deferral-streak rule was about to make one of them "resolve" a programme that was not late). The
 number to read is the health line's **"last advanced N days ago"**, derived from the newest dated
 bullet under that plan's Progress (`health_numbers.last_advanced`): **past 21 days it is late, and
-then the streak rule applies** - so keep adding a dated Progress bullet when an experiment ships.
+then the streak rule applies** - so keep adding a dated Progress bullet when an experiment ships, and
+**write "not an experiment" in the first line of one that records upkeep** (a refresh, a re-read): it
+does not reset the clock (2026-12-11).
 The per-experiment record is in `DECISIONS.md` (all eight categories have one since 2026-11-06).
 Every new experiment needs a **second reader** before it counts as checked (`OWNER_FOCUS.md`,
 2026-10-20 item 2); 18 and 19 have had theirs. The lab overview's phone budget is **per row**
@@ -878,61 +873,32 @@ before quoting any number here, and remember nothing either produces decides any
   regime** - reading the current run's regime is a third look-ahead vector, inside the weights
   rather than the metrics.
 
-*The engine's share counts - BUILT 2026-12-02 (owner-run; it was 3% of name-months with a wrong
-market value, 473 of them by more than 10x):* `pit_record.share_count` chooses among three filed
-counts with net income / EPS as referee, and `pit_record.Filed` puts each count and EPS on the
-share basis of its own **filing** date. `research/2026-11-19-engine-share-counts.md` section 8.
-**Three of its four pre-written criteria are met and one is not, and none was adjusted** - say
-"three of four" wherever it is described (two until 2026-12-03). What binds: the rule's numbers
-are pinned to the note (`tests/test_share_count_rule.py`) and **are not tuned**; **Visa's and
-Berkshire's count comes from their filings' per-class facts** (section 9f, all seven of its
-criteria met; `tests/test_class_share_count.py`) in a side file, `data/sec/pit/facts_class.parquet`,
-that is **not** in the weekly download - **re-run
-`research/measurements/2026-12-03-class-share-facts.py` before any rebuild that adds months**, or
-both go back to "unknown" when their newest count is 460 days old; it is those two tickers by
-name; Simon Property's January 2012 reads $39.9T and stands (a ceiling would be a fourth version
-written after a result); and **do not guard with the weighted-average share count alone** - it is
-the slipped figure for 56 tickers. A rebuild is `python scripts/rebuild_months.py presample main` (then
-`lookahead`): two-month shards, 176 months in 68 minutes, and a stopped run resumes where it was.
+*The December builds* (share counts 12-02, Visa/Berkshire 12-03, free survivorship 12-03, point-in-time
+GICS 12-04, the registrant rule 12-08; narrative verbatim in `DECISIONS.md` "3. Backtest v2, the December
+builds"). What binds:
 
-*Both halves of the old "Next" were already done* (found 2026-12-03,
-`research/2026-12-03-v2-free-points-and-tag-gaps.md`): `backtest_v2.py` has recomputed the "34.1 free
-points" every month since 2026-10-15 (measured: 33.11 of 34.46, no ticker frozen; the other 1.35,
-`price_target_upside`, needs analyst targets and was never free - `tests/test_backtest_v2.py` pins it),
-and the fundamentals half is `pit_record.py` on `companyfacts` with filed dates. **Do not queue either
-again.** **XBRL tag coverage was measured and REFUSED as a build** (2026-12-03, same note sections
-6-7): of seven candidate tags only `PaymentsOfOrdinaryDividends` agreed with the live figures (~0.07
-of the 5.36 re-mixed weight-points), so it rides with the next rebuild made for another reason,
-appended *after* the existing tags' family; the EBITDA gap is not a missing tag. **Do not re-propose
-the failed candidates as near misses.** **Survivorship's free half is DONE** (2026-12-03, owner-run; note
-`research/2026-10-20-free-survivorship-sources.md` section 10): the registered universe test
-`only-size-extended` put back the 5,675 departed member-months free data covers and Size's 2012-2019
-lead went **+0.030 -> +0.003** (change -0.027, t -4.67) - by the reading fixed beforehand,
-"consistent with survivorship, **not confirming**", and its registered prediction was wrong. **Do not
-quote that lead as a finding either way, do not call the fall a confirmation, and do not re-run the
-test under another admission rule or threshold** - **not even to drop the 96 of its 5,653 added rows a
-second read found flawed on 2026-12-04** (note section 11; the page states them). **The current
-months' CB, JCI and IR rows for 2012-01..2014-04 are FIXED** (2026-12-08, 13:00: the registrant rule,
-`backtest_v2.carry_first_ciks_back`, all five pre-written criteria met -
-`research/2026-12-08-registrant-before-the-cik-column.md` section 9), which took 56 of those 96 off the
-flawed count without dropping a row: the page now says **40**, says what became of the 56, and prints
-the test's first-run figures beside the rerun's (+0.031 -> +0.005, same reading) (`tests/test_extended_universe.py`; the extended
-months live in `cache/v2_metrics_extended`, built by `python scripts/rebuild_months.py extended`, never
-in the default rebuild; a universe test is registered under `universe_tests:` before its months exist
-and runs last in `scripts/rerun_experiments.py`). **A rebuild of the current months must be followed by
-`rebuild_months.py extended`**, or the test's own "only rows were added" check reports the two builds
-apart. **4(e) MEASURED 2026-12-04** (`research/2026-12-04-pit-sector-labels.md`): **v2 ranks within
-Yahoo's sectors, the live engine within GICS**, and v2 also uses today's labels. 7.5% of stock-months
-(11.1% in 2012-2019) are in another peer group than the live engine would have used that month.
-**BUILT the same day** (second reader, 13:00): v2 ranks each month within that month's GICS sector
-(`backtest_v2.PIT_SECTORS`, a committed label file hashed as a source read at run time; all five
-pre-written criteria pass, `tests/test_pit_sectors.py`). **Do not go back to the cached months' own
-`Sector`** for an experiment (`load_months(pit_sectors=False)` exists only to measure the difference).
-The bank rule and Beneish still read today's GICS inside `compute_metrics`; that needs a rebuild and
-rides with the next one. The analyst-estimate metrics (15.85 points with
-`price_target_upside`) stay reportable only as unmeasurable. **Do not buy the
-$199/yr delisted-price feed** - the owner decided 2026-10-15 to use **no paid data**; survivorship
-is narrowed with free sources or stated, never bought.
+- **Share counts** (`pit_record.share_count`): "three of four" pre-written criteria, none adjusted; the
+  rule's numbers are pinned (`tests/test_share_count_rule.py`) and **not tuned**; never guard with the
+  weighted-average count alone (the slipped figure for 56 tickers); Simon Property's January 2012 $39.9T
+  stands. **Visa and Berkshire** read per-class facts from `data/sec/pit/facts_class.parquet`, which is
+  **not** in the weekly download - re-run `research/measurements/2026-12-03-class-share-facts.py` before
+  any rebuild that adds months (`tests/test_class_share_count.py`). A rebuild is `python
+  scripts/rebuild_months.py presample main`, then `lookahead`, **then `extended`** (or the universe
+  test's "only rows were added" check reports the two builds apart).
+- **Do not queue again:** the "34.1 free points" (33.11 recomputed monthly; `price_target_upside` was
+  never free) or the filed fundamentals half. **XBRL tag coverage is REFUSED** - only
+  `PaymentsOfOrdinaryDividends` passed, and it rides with the next rebuild made for another reason;
+  do not re-propose the failed tags as near misses (`research/2026-12-03-v2-free-points-and-tag-gaps.md`).
+- **Survivorship's free half:** Size's 2012-2019 lead +0.030 -> +0.003 is "consistent with
+  survivorship, **not confirming**", and the registered prediction was wrong. Do not quote the lead as a
+  finding, do not call the fall a confirmation, and **do not re-run the test under another admission
+  rule, threshold or row-drop** - the page states its 40 flawed rows (56 of the first 96 fixed by the
+  registrant rule, `backtest_v2.carry_first_ciks_back`). `tests/test_extended_universe.py`.
+- **v2 ranks within that month's GICS sector** (`backtest_v2.PIT_SECTORS`, `tests/test_pit_sectors.py`);
+  do not go back to the cached months' own `Sector`. The bank rule and Beneish still read today's GICS
+  inside `compute_metrics` and ride with the next rebuild. The analyst-estimate metrics (15.85 points)
+  stay reportable only as unmeasurable. **No paid data**, the $199/yr delisted-price feed included
+  (owner, 2026-10-15).
 
 **5's residual: the hold band - settled 2026-09-16 as "not yet", with a date**
 (`research/2026-09-14-sell-discipline-and-hold-bands.md`). A band is warranted - the strict
@@ -959,27 +925,6 @@ assumed** - 0 across 9,036 ticker-fetches over 18 logs to 2026-09-25, against a
 "10-25%" figure that was stale for months. Re-verify periodically and update the
 record here in either direction.
 
-**Revenue is read from Yahoo's "Total Revenue" row, and "Operating Revenue" is not a stand-in for it**
-(2026-12-08). That night Yahoo served no Total Revenue series at all, four weighted metrics were empty
-for every stock and `check_run_health` rightly refused the run. The fallback was measured against a
-criterion written first (98% of stocks within 0.5%) and **refused: 86%** - Marriott's Operating Revenue
-is 0.27 of its Total Revenue, Moderna's 1.72. Do not build it, and do not loosen the gate to publish
-without the four metrics. `research/2026-12-08-yahoo-stopped-returning-total-revenue.md` has the three
-Yahoo routes, all refused (the `.info` trailing figure is not the old number either - section 7).
-**The filings are the one route that held up, and as a change of definition, not a stand-in**
-(`research/2026-12-08-revenue-from-the-filings.md`, **ACCEPTED 2026-12-09**): the 12-07 run rescored on
-filed revenue moves the median stock 2 places (13 with no revenue). All three of section 6's conditions
-are met (section 9.5: the fiscal-year fragment guard catches Camden, M&T and Huntington with no false
-alarms). **BUILT 2026-12-10** (`filed_revenue.wire`, called in `run_factor_engine` after `00_raw_fetch`
-is saved): one switch for every stock - on only when Yahoo serves no revenue for more than half the
-universe; a stock the guard fails, or with no filing, has all its revenue left empty. The guard is the one in
-`research/measurements/2026-12-09-filed-revenue-fragment-guard-fiscal-year.py` and **is not re-tuned**;
-production reads the filings without importing `pit_record` or `backtest_v2`. What binds: **`00_raw_fetch`
-stays as Yahoo served it** (`kpis.raw_sha256` hashes it) and the filed figures go to the run's
-`00_filed_revenue.parquet`; the switch moves `kpis.methodology_version` (`filed_revenue.versioned`); the page
-states it from `kpis.revenue_source` and writes none of its sentences itself. The switch-back's bound is in the
-changelog entry. `tests/test_filed_revenue_wiring.py`, `tests/test_filed_revenue.py`.
-
 **6. Investor profile selector - M1-M3 SHIPPED 2026-10-09 (owner-run).** A Weighting selector on
 the rankings table; profiles from `presets.py`, composites computed at build time by the engine with
 the run's own regime (`apply_momentum_regime`), withheld unless Balanced reproduces the published
@@ -994,6 +939,17 @@ understand what they're looking at?
 ### Closed - the constraints that still bind
 
 Each item's record is in `DECISIONS.md`; what is here is what a session must not undo.
+
+**Revenue when Yahoo serves none - BUILT 2026-12-10** (record: `DECISIONS.md` "Revenue from the
+filings"; changelog 2026-12-10). **"Operating Revenue" is not a stand-in** (refused: 86% against a
+98% criterion), nor is any of the three Yahoo routes, and **do not loosen the health gate to publish
+without the four revenue metrics.** The filings route (`filed_revenue.wire`) is one switch for every
+stock, on only when Yahoo serves no revenue for more than half the universe; the fragment guard
+(`research/measurements/2026-12-09-filed-revenue-fragment-guard-fiscal-year.py`) **is not re-tuned**;
+production never imports `pit_record` or `backtest_v2` for it; **`00_raw_fetch` stays as Yahoo served
+it** and the filed figures go to the run's `00_filed_revenue.parquet`; the switch moves
+`kpis.methodology_version`; the page states it from `kpis.revenue_source`. The switch-back's bound is
+in the changelog entry. `tests/test_filed_revenue_wiring.py`, `tests/test_filed_revenue.py`.
 
 **0.8 and 0.9 are CLOSED** (2026-10-07 and 2026-10-09). Calculation transparency, the premium
 redesign, and the four methodology questions the transparency build surfaced. The record and the

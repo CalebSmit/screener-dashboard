@@ -44,6 +44,8 @@ PAYLOAD = ROOT / "dashboard_data.js"
 from tests import examples  # noqa: E402 - the stock a browser test opens (2026-11-04)
 from tests import phone as phone_taps  # noqa: E402 - what a phone reader taps first (2026-11-22)
 EX = examples.stock("EXPE")  # a stock with every section of the sheet
+# detail: the sheets opened here are read for the score row (.msr-note, the score cards: cat_scores,
+# contrib) and the context glosses, all first paint; nothing read waits on dashboard_detail.js.
 CATS = ["valuation", "quality", "growth", "momentum", "risk", "revisions", "size", "investment"]
 
 

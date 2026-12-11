@@ -262,6 +262,21 @@ def test_a_standing_programme_reports_days_since_its_newest_progress_bullet(tmp_
     assert hn.open_items(STANDING_FIXTURE, today=DAY)[0] == ("0.13", "The Factor Lab", 21)
 
 
+def test_a_bullet_that_says_it_is_not_an_experiment_does_not_reset_the_clock(tmp_path):
+    """2026-12-11 retrospective: the 12-04 library refresh made the lab read 7 days fresh when its
+    last experiment was 16 days old."""
+    (tmp_path / "plan").mkdir()
+    upkeep = PLAN_FIXTURE.replace(
+        "## Progress (update each session)\n",
+        "## Progress (update each session)\n- **2026-11-01 - the monthly refresh, a refresh and Not an "
+        "experiment.**\n")
+    (tmp_path / "plan" / "lab.md").write_text(upkeep, encoding="utf-8")
+    assert hn.last_advanced(STANDING_FIXTURE, today=DAY, root=tmp_path) == {"0.13": ("plan/lab.md", 6)}
+    (tmp_path / "plan" / "lab.md").write_text(upkeep.replace("Not an experiment", "experiment 21"),
+                                              encoding="utf-8")
+    assert hn.last_advanced(STANDING_FIXTURE, today=DAY, root=tmp_path) == {"0.13": ("plan/lab.md", 1)}
+
+
 def test_a_standing_programme_with_no_readable_progress_says_so(tmp_path):
     assert hn.last_advanced(STANDING_FIXTURE, today=DAY, root=tmp_path) == {"0.13": ("plan/lab.md", None)}
 

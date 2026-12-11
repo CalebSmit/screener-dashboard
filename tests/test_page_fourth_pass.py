@@ -237,6 +237,8 @@ def test_phone_deep_link_opens_a_stock_beyond_the_first_fifty(browser):
     ctx0, page0, _ = _open(browser, 375, 812)
     t = page0.evaluate("D.table_data.find(r => r.Rank === 300 || r.Rank > 250).Ticker")
     ctx0.close()
+    # detail: the deep link is checked for opening the right sheet (the ticker shown), which is
+    # first paint; no figure dashboard_detail.js carries is read.
     ctx, page, errors = _open(browser, 375, 812, touch=True, hash_=f"#stock={t}")
     try:
         page.wait_for_selector("#stock-modal .modal-body", state="visible", timeout=8000)

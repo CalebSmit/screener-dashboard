@@ -28,10 +28,15 @@ name: loop-watchdog
 
 on:
   schedule:
-    # 23:00 UTC on weekdays = 18:00 CDT / 17:00 CST, comfortably past both
-    # deadlines in check_loop_health.py (12:00 data, 16:00 code) year-round,
-    # and past the at-logon catch-up window that a same-morning sign-in uses.
-    - cron: '0 23 * * 1-5'
+    # 02:00 UTC Tue-Sat = 20:00 CST / 21:00 CDT on the weekday before, Mon-Fri
+    # local. Past both deadlines in check_loop_health.py (12:00 data, 16:00
+    # code) and past the 18:00 data retry (scripts/register-tasks.ps1), which
+    # takes about 35 minutes. Until 2026-12-11 this was 23:00 UTC = 17:00 CST,
+    # an hour BEFORE the retry: on 2026-12-10 the retry published at 18:29 and
+    # the watchdog, at 17:05, had already called that day missed. A day the
+    # retry rescues is the designed recovery path; judging it before the retry
+    # runs is crying wolf. tests/test_loop_watchdog.py derives the bound.
+    - cron: '0 2 * * 2-6'
   workflow_dispatch:
 
 permissions:
