@@ -9800,7 +9800,10 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         if (info.eq) {
             h += bad
                 ? `<div class="wk-check wk-check-bad">These inputs do <strong>not</strong> rebuild the value shown: at least one figure the scorer used differs from the one listed. The value shown is the one that was scored.</div>`
-                : (shown.length ? `<div class="wk-check wk-check-ok">&#10003; Rebuilt from the inputs above: the same ${fmtMetric(s.raw[m], meta.fmt)} that was scored.</div>` : '');
+                // Only with a scored value to match: an empty one printed "the same — that was
+                // scored" under a lone input (XOM's EV/sales, 2026-12-11, revenue empty).
+                : (shown.length && s.raw[m] !== null && s.raw[m] !== undefined
+                    ? `<div class="wk-check wk-check-ok">&#10003; Rebuilt from the inputs above: the same ${fmtMetric(s.raw[m], meta.fmt)} that was scored.</div>` : '');
         } else if (info.k === 'series') {
             h += `<div class="wk-check">Built from a daily price or analyst history, not from a handful of figures, so no single equation is shown.</div>`;
         } else if (info.k === 'components') {

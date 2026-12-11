@@ -264,6 +264,24 @@ def test_a_stock_left_out_says_why_on_its_rows_and_in_provenance(page):
         assert fr.SOURCE_NOTE in got["prov"]
 
 
+def test_an_empty_value_is_never_called_rebuilt(page):
+    """2026-12-11: XOM's EV/sales row, revenue empty, printed its enterprise value and then "Rebuilt
+    from the inputs above: the same — that was scored". A row with no scored value says no such thing;
+    the same row with one still does (so this test can fail)."""
+    m = "ev_sales"
+    keys = page.evaluate("(m) => (D.lineage[m].in || []).map(x => x[1])", m)
+    assert page.evaluate("(m) => !!D.lineage[m].eq", m), "ev_sales lost its exact equation"
+    inp = {k: 1.0e9 for k in keys}
+    rows = page.evaluate("""([s, m]) => { const d = document.createElement('div');
+        d.innerHTML = metricDetailHtml(m, s, null); return d.textContent; }""",
+                         [{**STOCK, "inp": inp, "raw": {}}, m])
+    assert "Rebuilt from the inputs above" not in rows
+    full = page.evaluate("""([s, m]) => { const d = document.createElement('div');
+        d.innerHTML = metricDetailHtml(m, s, null); return d.textContent; }""",
+                         [{**STOCK, "inp": inp, "raw": {m: 1.0}}, m])
+    assert "Rebuilt from the inputs above" in full
+
+
 def test_a_run_on_yahoos_revenue_says_nothing(page):
     for rs in ({"source": "yahoo"}, None):
         got = _read(page, rs)
