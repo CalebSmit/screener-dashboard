@@ -14542,3 +14542,12 @@ item 4 of his 2026-12-09 queue. Nothing an earlier session decided today is reve
 - Gate 3: `index.html` 1,009,473 bytes; `node --check` passes on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`.
 - Gate 4: `git status --porcelain` empty.
 - Gate 5: `python scripts/rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests 381 passed; PUBLISHED CLAIMS: PASS, 2549 passed; published files restored byte for byte). It printed `ENGINE CHANGED` because `run_screener.py` is on its list; the change there is eight sentences of the overview's prose - no scoring, no payload field. The old wording was grepped in the tests before the edit (none asserted it), and the overview's claim tests read the generator, so they ran on the new text.
+
+### After the merge
+- Merged to `main` as bf8e7ec, pushed, tagged `good/2026-12-10-owner-fewer-words-item4`; branch
+  deleted; marker removed before 22:00, hours before the 02:00 data run.
+- **Live site checked** (61 s after the push), both pages in a browser at both widths:
+  `research.html` 778 words / 3,089px at 1440px and 617 / 3,140px at 375px, six sections shut;
+  `lab.html` 1,219 / 4,498px and 1,124 / 3,449px, four tables shut, no card body on screen. No
+  sideways overflow, no page errors - the local build's numbers. The Methodology's new summary is
+  in the served page.
