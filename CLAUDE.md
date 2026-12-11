@@ -659,7 +659,12 @@ is what the claims read; a stock's Before you decide: `.ctx-why` folded behind `
 lab's four tables are headings that open, a lab card is its title and count with "What it found" -
 the answer, "What this means", "Limits of the test" and the lab's weights sentence never fold; a link
 opens what it targets and print shows all. Do not put either fold back inside a phone-only rule
-(`tests/test_fewer_words.py`). The queue is `OWNER_FOCUS.md`'s 2026-12-09 item.
+(`tests/test_fewer_words.py`). **The Methodology dialog folds at every width too** (2026-12-10: it
+opened to 15,947 words on a wide screen, 950 now) - the Overview open, every other section a heading,
+each of the eight categories a heading inside its section (`foldMethodology`, `h3.m-acc3`), "Open all
+sections" for a reader who wants the browser's find; **a browser test that reads a section's text on
+screen opens it first** (`methAll(true)`). Phases 2 and 3 are `plan/methodology-fewer-words.md`. The
+queue is `OWNER_FOCUS.md`'s 2026-12-09 item.
 
 **A row of like things may scroll sideways on a phone** - owner direction, 2026-12-08: *"consider making
 things scrollable to the right and left, so it reduces how long everything is."* First used on

@@ -163,3 +163,15 @@ dozen registered claims, one at a time, each with its test - two or three sessio
 
 - 2026-12-10: measured and planned. The opening summary was already trimmed that evening (576 -> 533
   words). Nothing else built.
+- **2026-12-10 (owner-run, late night): phase 1 BUILT.** Words on screen when the Methodology opens
+  at 1440px **15,947 -> 950**, the column 39,653px -> 3,463px. A phone is as it was (901 -> 904 words,
+  4,809px -> 4,871px: the "Open all sections" row). "The 8 factor categories" opens to its two lead
+  paragraphs and eight headings (260 words) where it was 5,733; an opened Quality is 1,100.
+  `generate_dashboard`: `foldMethodology` (was `phoneFoldMethodology`), `methSetSub`, `methAll`,
+  `h3.m-acc3`, `.m-folded3`, `.method-all`; the fold's CSS sits with the Methodology's own, outside
+  the phone stylesheet. No text changed; payload byte-identical.
+  `tests/test_phone_pass.py::test_the_methodology_opens_to_its_headings_at_every_width` (both
+  widths), `tests/test_fewer_words.py`.
+  **Left for phase 2, seen while looking:** "Rerun the research" (193 words of links) sits between
+  the categories' heading and the eight category headings; it is the first long paragraph to fold.
+  **Not done from the phase 1 list:** nothing. Limitations is folded on a wide screen, as on a phone.

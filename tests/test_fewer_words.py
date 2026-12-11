@@ -244,3 +244,21 @@ def test_the_tested_page_and_the_lab_fold_at_every_width():
     assert "const on = !!(PHONE && PHONE.matches);" not in lab
     assert "@media print { .card-body { display: flex !important; } .card-more { display: none !important; } }" in lab
 
+
+# ---------------------------------------------------------------- the Methodology (2026-12-10, plan phase 1)
+def test_the_methodologys_fold_is_at_every_width(page):
+    """It opened to 15,947 words on a wide screen. Its sections fold at every width now, each of the
+    eight categories a heading of its own; the browser test is
+    tests/test_phone_pass.py::test_the_methodology_opens_to_its_headings_at_every_width. This holds
+    that the fold does not go back inside the phone pass, and that paper still gets everything."""
+    assert "m-folded" not in gd._css_phone() or "display: none" not in "".join(
+        ln for ln in gd._css_phone().splitlines() if "m-folded" in ln)
+    css = page[:page.rindex("</style>")]
+    rule = css.index("#methodology-modal .methodology-body .m-folded3 { display: none !important; }")
+    assert "@media screen and (max-width: 760px)" not in css[css.rindex("/* ---- Methodology: a section is a heading", 0, rule):rule]
+    block = css[rule:css.index("display: revert !important", rule)]         # the print rule follows, in the same block
+    assert "@media print" in block and "@media screen" not in block
+    assert re.search(r"#methodology-modal \.methodology-body \.m-folded:not\(hr\),\s*"
+                     r"#methodology-modal \.methodology-body \.m-folded3:not\(hr\) \{ display: revert !important; \}", css)
+    assert "foldMethodology(); };" in page and "function phoneFoldMethodology" not in page
+    assert "Open all sections" in page and "Close all sections" in page
