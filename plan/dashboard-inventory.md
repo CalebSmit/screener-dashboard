@@ -751,10 +751,14 @@ Presentation only; payload byte-identical. What a later session must know before
   name's tooltip. Those lines are **definitional only** - the test fails on a digit, a computing verb
   or an advice term; a line that says how a number is computed belongs in `metric_lineage` and needs a
   claim. A new metric needs a `METRIC_PLAIN` line or the suite fails.
-- **The research under a context reading** (`.ctx-why`, clamped to three lines) has a real button after
-  it, "Read the research" / "Show less" (`.ctx-why-more`, `aria-expanded`, `aria-controls`), added by
-  `enhanceWhy` after `renderContext` (wrapped). The paragraph's own click still works and moves the
-  button with it (`syncWhyMore`, called from `_js_context`'s listener).
+- **The research under a context reading** (`.ctx-why`) is **folded** behind a heading that opens
+  (2026-12-10; it was three clamped lines with "Read the research" after it): a real button *before*
+  the paragraph (`.ctx-why-more`, `aria-expanded`, `aria-controls`), reading "What the research says"
+  or the paragraph's own `data-head` ("How this is worked out" on the five-year card's method note,
+  "Method and research" on the options card), added by `enhanceWhy` after `renderContext` (wrapped).
+  The opened paragraph's own click closes it (`syncWhyMore`). **`.ctx-why.ctx-hend` ("Not up to date")
+  is a caveat: always whole, no heading.** Print opens every paragraph. A browser test that reads a
+  research sentence from the section's `innerText` opens its heading first.
 - **Phone workings** label their figures (the column heads are hidden below 760px) with CSS `::after`:
   "27 pctile", "60% weight", "16.30 pts" - text content unchanged. On a coarse pointer the Calculation
   control and the research toggle are 44px.

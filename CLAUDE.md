@@ -653,7 +653,8 @@ caveat until it stops saying the thing** - "Read with care", the hero's tested l
 a registered claim are edited by reading them, with their tests. **Research with tests of its own is
 moved behind a heading, not shortened** (Market backdrop: `market_context.readings` gives `now`, the
 figure the page prints, and `why`, folded under "What the research says"; `text` is the two joined and
-is what the claims read). The queue is `OWNER_FOCUS.md`'s 2026-12-09 item.
+is what the claims read; a stock's Before you decide: `.ctx-why` folded behind `.ctx-why-more`, and
+`.ctx-hend`, a caveat, never). The queue is `OWNER_FOCUS.md`'s 2026-12-09 item.
 
 **A row of like things may scroll sideways on a phone** - owner direction, 2026-12-08: *"consider making
 things scrollable to the right and left, so it reduces how long everything is."* First used on

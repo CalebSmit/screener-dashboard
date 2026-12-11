@@ -11628,7 +11628,7 @@ def _js_context() -> str:
         if (b.ey) h += vhRow(b.ey, b.m0, 'Earnings yield', 'Net income over market value; a higher yield means a lower price for each dollar of earnings.');
         if (b.fy) h += vhRow(b.fy, b.m0, 'Free-cash-flow yield', 'Operating cash flow minus capital spending, over market value.');
         h += '<p class="ctx-why">The score compares this stock with its sector; this compares it with itself. Valuation gaps between companies mostly last: Cohen, Polk &amp; Vuolteenaho (2003) put only 20&ndash;25% of the spread in book-to-market down to temporary differences in expected returns. Whether a yield high <i>for this stock</i> predicts its returns is not established - it can sit high because earnings are about to fall. Recorded every run to test; not scored.</p>' +
-             '<p class="ctx-why">From SEC filings as first reported: trailing-twelve-month figures filed by each month-end, over that month-end&rsquo;s price times diluted shares (split-adjusted). Shown only where today&rsquo;s figures reproduce the market value within 15%; a month whose filed share count is more than 10 times today&rsquo;s or less than a tenth of it is left out, as a unit error in the filing.' + (b.fy ? '' : ' No free-cash-flow yield for banks and insurers, or where the filings lack five years of it.') + '</p></div>';
+             '<p class="ctx-why" data-head="How this is worked out">From SEC filings as first reported: trailing-twelve-month figures filed by each month-end, over that month-end&rsquo;s price times diluted shares (split-adjusted). Shown only where today&rsquo;s figures reproduce the market value within 15%; a month whose filed share count is more than 10 times today&rsquo;s or less than a tenth of it is left out, as a unit error in the filing.' + (b.fy ? '' : ' No free-cash-flow yield for banks and insurers, or where the filings lack five years of it.') + '</p></div>';
         return h;
     }
 
@@ -11738,7 +11738,7 @@ def _js_context() -> str:
             // put of a calm stock is the likeliest to lack (2026-11-26: 128 of the 156 skews ours
             // could not give) - say so rather than leave the row silently missing.
             if (an && c.ois === 'own_mid' && c.oi !== undefined && c.osk === undefined) og.push('No put skew this reading: its two options could not both be worked out from a usable bid&ndash;ask midpoint.');
-            o += '</tbody></table>' + (og.length ? '<p class="ctx-line ctx-gloss">' + og.join(' ') + '</p>' : '') + '<p class="ctx-why">' + (mv ? 'Expected move = at-the-money call + put, divided by ' + cPrice(c.osp) + ', the stock&rsquo;s price when the quotes were taken: a straddle costs about the average absolute move to expiry. ' : '') + (an && c.osk !== undefined ? 'Put skew is Xing, Zhang &amp; Zhao&rsquo;s (2010) measure: the implied volatility of the out-of-the-money put nearest 95% of the price, minus that of the at-the-money call. Steeper skew preceded weaker returns there: over 1996&ndash;2005 the flattest-skew fifth of stocks beat the steepest by 10.9% a year risk-adjusted held for one week, and by 6.5% held for four (their Table 4), on options of 10 to 60 days' + (c.oskw === false ? '. <b>This expiry is ' + c.od + ' days, outside that range</b>, so their figures are background here rather than a reading of this number' : '') + '. Across 97 published predictors, returns averaged 58% lower after publication (McLean &amp; Pontiff 2016), so read those gaps as an upper bound. ' : '') + 'Shown, never scored. ' + (c.oqi && c.oqt && c.oqd ? 'Quotes were taken at <b>' + escapeHtml(c.oqt) + ' ET on ' + escapeHtml(cDate(c.oqd)) + '</b>, while the market was open: a reading from the middle of that session, not its close.' : c.oqd ? 'Quotes are the close of <b>' + escapeHtml(cDate(c.oqd)) + '</b>' + (c.oqt ? ', collected at ' + escapeHtml(c.oqt) + ' ET.' : '; options are not quoted at the hour this run fetches, so quotes collected after that session&rsquo;s close are used.') : 'This run did not record when its option quotes were taken.') + '</p>';
+            o += '</tbody></table>' + (og.length ? '<p class="ctx-line ctx-gloss">' + og.join(' ') + '</p>' : '') + '<p class="ctx-why" data-head="Method and research">' + (mv ? 'Expected move = at-the-money call + put, divided by ' + cPrice(c.osp) + ', the stock&rsquo;s price when the quotes were taken: a straddle costs about the average absolute move to expiry. ' : '') + (an && c.osk !== undefined ? 'Put skew is Xing, Zhang &amp; Zhao&rsquo;s (2010) measure: the implied volatility of the out-of-the-money put nearest 95% of the price, minus that of the at-the-money call. Steeper skew preceded weaker returns there: over 1996&ndash;2005 the flattest-skew fifth of stocks beat the steepest by 10.9% a year risk-adjusted held for one week, and by 6.5% held for four (their Table 4), on options of 10 to 60 days' + (c.oskw === false ? '. <b>This expiry is ' + c.od + ' days, outside that range</b>, so their figures are background here rather than a reading of this number' : '') + '. Across 97 published predictors, returns averaged 58% lower after publication (McLean &amp; Pontiff 2016), so read those gaps as an upper bound. ' : '') + 'Shown, never scored. ' + (c.oqi && c.oqt && c.oqd ? 'Quotes were taken at <b>' + escapeHtml(c.oqt) + ' ET on ' + escapeHtml(cDate(c.oqd)) + '</b>, while the market was open: a reading from the middle of that session, not its close.' : c.oqd ? 'Quotes are the close of <b>' + escapeHtml(cDate(c.oqd)) + '</b>' + (c.oqt ? ', collected at ' + escapeHtml(c.oqt) + ' ET.' : '; options are not quoted at the hour this run fetches, so quotes collected after that session&rsquo;s close are used.') : 'This run did not record when its option quotes were taken.') + '</p>';
         } else if (c.os === 'quotes-closed') {
             o += '<p class="ctx-line">No option quotes for this stock. The run fetches at 2 AM, when the source returns the chain with every bid and ask at zero, so there is nothing to price a straddle from; the quotes it does carry are collected after the close and this stock had none from a recent session.</p>';
         } else {
@@ -12307,7 +12307,7 @@ def _js_context() -> str:
     // The research behind each context reading is kept, clamped to three lines and opened with a
     // select (investor pass, 2026-10-15): the number leads, the citations stay one click away.
     document.addEventListener('click', e => {
-        const p = e.target.closest && e.target.closest('.ctx-why');
+        const p = e.target.closest && e.target.closest('.ctx-why:not(.ctx-hend)');
         if (p && !e.target.closest('a')) {
             p.classList.toggle('open');
             if (typeof syncWhyMore === 'function') syncWhyMore(p);
@@ -12625,11 +12625,11 @@ def _css_investor() -> str:
         @media (max-width: 760px) { .mh-price { display: none; } }
 
         /* the sector heatmap speaks as quietly as the table: ink, not paint */
-        /* context cards: the reading first, the research clamped beneath it */
-        .ctx-why { font-size: 12.5px; line-height: 1.6; color: var(--text-muted); cursor: pointer;
-                   display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-        .ctx-why:hover { color: var(--text-secondary); }
-        .ctx-why.open { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; color: var(--text-secondary); }
+        /* context cards: the reading, then its research behind a heading that opens (2026-12-10; it was
+           three clamped lines). "Not up to date" is a caveat, not research: always whole, never folded */
+        .ctx-why { font-size: 12.5px; line-height: 1.6; color: var(--text-secondary); cursor: pointer; display: none; }
+        .ctx-why.open, .ctx-why.ctx-hend { display: block; }
+        .ctx-why.ctx-hend { cursor: default; }
         .rank-chart .rc-band-label { fill: var(--text-muted); }
         .sm-table td.sm { background: none; font-weight: 500;
             color: color-mix(in srgb, var(--text-primary) calc(25% + var(--t) * 75%), var(--text-muted)); }
@@ -14767,30 +14767,28 @@ def _js_drilldown() -> str:
         openStockDetail = function() { const out = prev.apply(this, arguments); sync(); later(); return out; };
     })();
 
-    // The research under each Before-you-decide reading is clamped to three lines and opened by
-    // clicking the paragraph - which a keyboard could not do and nothing on screen said was
-    // possible. Each clamped paragraph now has a real button after it, and the paragraph's own
-    // click (kept) moves the button's state with it (syncWhyMore, called from _js_context).
+    // The research under each Before-you-decide reading sits behind a heading that opens: a real
+    // button before the paragraph, named for what is inside ("What the research says", or the
+    // paragraph's own data-head where it is method). Until 2026-12-10 the paragraph showed three
+    // clamped lines with "Read the research" after it (owner: fewer words; the Market backdrop's
+    // pattern). The opened paragraph's own click (kept) closes it and moves the button's state.
     function syncWhyMore(p) {
-        const b = p && p.nextElementSibling;
+        const b = p && p.previousElementSibling;
         if (!b || !b.classList.contains('ctx-why-more')) return;
-        const open = p.classList.contains('open');
-        b.setAttribute('aria-expanded', open ? 'true' : 'false');
-        b.textContent = open ? 'Show less' : 'Read the research';
+        b.setAttribute('aria-expanded', p.classList.contains('open') ? 'true' : 'false');
     }
     let WHY_SEQ = 0;
     function enhanceWhy() {
-        document.querySelectorAll('#modal-context .ctx-why').forEach(p => {
+        document.querySelectorAll('#modal-context .ctx-why:not(.ctx-hend)').forEach(p => {
             if (p.dataset.more) return;
             p.dataset.more = '1';
-            // a paragraph that already fits its three lines needs no control (measured only when shown)
-            if (p.clientHeight > 0 && p.scrollHeight <= p.clientHeight + 2) return;
             if (!p.id) p.id = 'ctx-why-' + (++WHY_SEQ);
             const b = document.createElement('button');
             b.type = 'button'; b.className = 'ctx-why-more';
             b.setAttribute('aria-controls', p.id);
+            b.textContent = p.dataset.head || 'What the research says';
             b.addEventListener('click', () => { p.classList.toggle('open'); syncWhyMore(p); });
-            p.after(b);
+            p.before(b);
             syncWhyMore(p);
         });
     }
@@ -15260,12 +15258,19 @@ def _css_drilldown() -> str:
             #stock-modal .mnav-wrap.more-l.more-r .modal-nav { -webkit-mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent); }
         }
 
-        /* the research under a context reading: a real control, not a clickable paragraph */
+        /* the research under a context reading: a heading that opens, in the voice of the page's others */
         #stock-modal .ctx-why-more {
-            display: inline-flex; align-items: center; min-height: 32px; margin: 2px 0 0; padding: 0;
-            background: none; border: 0; color: var(--accent-text); font: 500 12.5px var(--font-body); cursor: pointer;
+            display: flex; align-items: center; gap: 8px; min-height: 32px; margin: 6px 0 0; padding: 0;
+            background: none; border: 0; color: var(--text-secondary); font: 400 12.5px var(--font-body); cursor: pointer;
+            text-align: left;
         }
-        #stock-modal .ctx-why-more:hover { text-decoration: underline; }
+        #stock-modal .ctx-why-more::before {
+            content: ''; width: 12px; height: 12px; flex: none; background: currentColor; transform: rotate(-90deg);
+            -webkit-mask: var(--chev) center / contain no-repeat; mask: var(--chev) center / contain no-repeat;
+        }
+        #stock-modal .ctx-why-more[aria-expanded="true"]::before { transform: none; }
+        #stock-modal .ctx-why-more:hover { color: var(--text-primary); }
+        #stock-modal .ctx-why.open { margin-top: 2px; }
         #stock-modal .ctx-why-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 
         #stock-modal .mt-print { margin-left: 4px; }
