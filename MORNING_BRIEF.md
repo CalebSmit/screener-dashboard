@@ -1,4 +1,4 @@
-# Morning Brief - Friday 11 December 2026, 02:06
+# Morning Brief - Friday 11 December 2026, 02:47
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -8,7 +8,7 @@ history is in `NIGHTLY_LOG.md`.
 | | |
 |---|---|
 | Data run (2 AM) | **completed** - last ran today |
-| Code session (latest) | **failed** - last ran today |
+| Code session (latest) | **completed** - last ran today |
 | Dashboard data from | 2026-12-11 01:35 |
 | Stocks scored | 498 |
 | With a price | 498/498 |
@@ -43,6 +43,13 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `d92faed NIGHTLY_LOG 2026-12-11: gate figures`
+- `78f0cec NIGHTLY_LOG 2026-12-11: retrospective - the watchdog's hour, the detail-file race as a class, the lab's clock, CLAUDE.md trimmed`
+- `741e14a The lab's clock counts experiments, not upkeep; retrospective prompt's running records`
+- `5d9a7e6 CLAUDE.md 1076 -> 1030: item 3's December chronology and the built revenue route move to DECISIONS.md`
+- `ba2fb46 A browser module that opens a sheet waits for the detail file or says why`
+- `806284d Watchdog runs after the 18:00 data retry, not an hour before it`
+- `f940793 brief: data run 2026-12-11`
 - `eb04fd4 data: screener run 2026-12-11 - 498 scored, top: HST APA MPC EG EXPE`
 - `f459744 NIGHTLY_LOG 2026-12-10 (owner-run, near midnight): after the merge`
 - `6165679 NIGHTLY_LOG 2026-12-10 (owner-run, near midnight): ship gates`
@@ -51,61 +58,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `28027cd NIGHTLY_LOG 2026-12-10 (owner-run, late night): ship gates`
 - `5abbfc1 The Methodology folds at every width; each category is its own heading (plan phase 1)`
 - `10c6351 NIGHTLY_LOG 2026-12-10 (owner-run, night): the merge's commit and the marker's time`
-- `75ee5e6 NIGHTLY_LOG 2026-12-10 (owner-run, night): ship gates`
-- `35117e8 Plan: the Methodology in fewer words (owner queue item 5), with its measurement`
-- `5eef664 NIGHTLY_LOG 2026-12-10 (owner-run, late evening): after the merge`
-- `407bac1 NIGHTLY_LOG 2026-12-10 (owner-run, late evening): ship gates`
-- `885ddd7 The summary's word budget moves to the module the publish gate runs`
-- `4411ad2 Fewer words, item 4: the tested page and the lab fold at every width; the Methodology's opening summary trimmed`
-- `24de2ed NIGHTLY_LOG 2026-12-10 (owner-run, evening): the marker's time corrected`
 
 ## The session's own account
 
-> 2026-12-10 (owner-run, near midnight) - the Methodology's long paragraphs open from their leads (plan phase 2)
+> 2026-12-11 - RETROSPECTIVE. The watchdog judged each day an hour before the retry that could still publish it; a panel sweep that never read the detail file; the detail-file race closed as a class; the lab's clock counted upkeep
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-10_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-10_180001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (66 rows, but overlapping windows are not independent; 174 rows across all horizons), newest 1m run date 2026-11-06 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **59 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 57d. Shipped to readers: 27 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-10_130001-midday.log`
+> (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS; the
+> filed-revenue switch on, 503 of 503 stocks without Yahoo revenue). Evidence base at `1m`: **67 rows, newest
+> `run_date` 2026-11-10 (31 days ago, bound 40), 6 effective** of 8. Priority 0: `allow_auto_apply` **false**.
+> Top open roadmap item: **0.13, the Factor Lab** (opened 2026-10-12, **age 60 days**; a standing programme,
+> last advanced **16 days** ago by the corrected count below, bound 21); also open 0.14 (58 d). Shipped to
+> readers: 27 commits, 1 methodology change in the last 7 days.
+> **Tests:** runner baseline **4832 passed / 1 skipped** (green). Final-tree figures under "Gates".
+> **Started 01:50, not 06:00:** the PC restarted at about 01:30, the logon triggers fired the data run at
+> 01:33 and this session at 01:50, and the session waited on the repo lock until the data run finished at
+> 02:06, as designed. No owner-session marker; no stash.
 > 
-> Owner-run, from 22:47 CST, `logs/.owner-session` held and removed at the end. The owner's "Yes, build
-> phase 2" to `plan/methodology-fewer-words.md`. Presentation only.
+> ### Retrospective findings
 > 
-> ### Did
-> - **Inside an opened section, 21 long paragraphs are their bold lead and open from it**; 4,137 words
->   sit behind them. Six keep their first sentence on screen, where that sentence is the page's verdict
->   on a textbook claim cited just above it ("The value premium of the textbooks is mostly a
->   small-company result.").
-> - **Two named lists in the generator**, not a word count: `METHOD_FOLD` and `METHOD_KEEP`. A paragraph
->   over 100 words on neither fails the suite, so the next one written has to be classified.
-> - **Caveats stay whole**: "Known weakness", the Revisions note, every Rationale, everything in the
->   Overview and under Limitations (the script skips those two sections by name as well).
-> - **Defensibility's six sub-headings open like the categories** (`METHOD_SUBHEADS`).
-> - "Open all sections" opens every paragraph; print shows all; a lead opens by pointer or keyboard.
-> - **No text changed**; payload byte-identical (`scripts/rebuild_page.py`).
-> - **Measured, words on screen in an opened part (the same at 1440px and 375px):**
+> - **Sessions reviewed: 38 log entries, 2026-11-27 13:00 to 2026-12-10 (near midnight) - 21 scheduled,
+>   17 owner-run.** **6 of 27 scheduled slots never started**: 11-29 06:00 and 13:00 stood down for a day
+>   after the 11-28 13:00 session hit the 5-hour limit, and all four weekend slots of 12-05/06 found no
+>   DNS. The PC had restarted at about 02:00 Saturday, and the network did not come back until Sunday
+>   night. **3 held back by their gates**: 11-30 13:00 (gate 1, the detail-file race) and both 12-02
+>   sessions (Smart App Control blocked pyarrow, 150 red).
+> - **Genuinely valuable: 21 of 21 scheduled, 17 of 17 owner-run | Churn: 0 | Failed gates: 3** (above).
+>   **Red baselines: 7 of 21 sessions**: 11-28 (a true defect, "−0.00%"), 11-30 06:00 (the health line's
+>   live-log tests, true), 11-30 13:00 and 12-01 (the detail-file race, plus two true track-record
+>   defects), 12-02 x2 (Smart App Control), 12-09 (unlabelled; a true pyarrow defect). Every session noticed
+>   and fixed its red baseline first.
+> - **Data loop: 4 of 10 weekday 02:00 runs refused.** On 12-03 the page was right and the test was wrong:
+>   `test_club_readiness` needed a flagged stock in the top 50, and the data moved (no code change exposed
+>   it, the `premise->red` row again, in a test older than the row). The owner fixed it overnight and the
+>   18:00 retry published. On **12-08, 12-09 and 12-10 the refusals were correct**: Yahoo stopped serving
+>   Total Revenue and four weighted metrics were empty for every stock. The site stayed on the 12-07 page
+>   for about 2.5 days. Three stand-ins were refused by criteria written before each measurement, and the
+>   filings route went from measured (12-08, owner) to second-read (12-09 06:00) to accepted (12-09 13:00)
+>   to built and published (12-10 06:00, retry 18:29). The gates held under a real source outage, and the
+>   fix came through the evidence route with no criterion moved.
 > 
->   | | before | after |
->   |---|---|---|
->   | "The 8 factor categories", before a category is opened | 260 | **70** |
->   | Quality | 1,101 | **530** |
->   | Growth | 804 | **253** |
->   | Investment | 795 | **165** |
->   | Valuation | 663 | **314** |
->   | Momentum | 652 | **447** |
->   | Risk | 514 | **222** |
->   | Defensibility and transparency | 1,000 | **29** and six headings |
->   | How the score is calculated | 1,616 | **1,033** |
->   | Data quality safeguards | 1,042 | **668** |
-> 
->   As it opens the Methodology is unchanged: 950 words, 3,463px at 1440px; 904 words, 4,871px at
->   375px. Looked at both widths: Quality closed and with a paragraph opened, Defensibility, Data
->   quality safeguards. No sideways overflow, no page errors.
-> 
-> ### Tests
-> - `tests/test_overview_reading_order.py` +4 (in the 02:00 publish gate, since they read the
->   document): every long paragraph is on a list; no entry is stale; the sentence a fold keeps is the
->   paragraph's first and only one; a caveat is never behind a lead. Each was run against a wrong list
->   and failed.
-> - `tests/test_phone_pass.py` +1 at two widths: one folded paragraph per rule, what stays on screen,
->   budgets for six categories, pointer and keyboard, Open all, print, a 40px tap target on a phone,
+> **1. What fraction produced something valuable?** All of it. The best scheduled work: the Track record was
+> wrong three ways (12-01: a split booked as an 86% loss, a day lost per rebalance, a list with no return
+> counted as one), the Quality note (12-07, 8 DOIs, decided and built by 13:00), and the revenue outage
+> handled end to end in three days. Universe-expansion phase 1 took first paint from 693 to 427 KB. The
+> owner's 17 sessions shipped most of what a reader sees: "Fewer words" across four surfaces, 25 phone rows,
+> the survivorship test. **One honest qualification:** seven scheduled sessions (12-02..12-08) went to the
+> owner's "fix the measuring instrument" item (share counts, class shares, tag gaps, point-in-time GICS,
+> the registrant rule). Each was done to the standard, and **after every rebuild the answer did not move**.
 > ...
 
 ---
