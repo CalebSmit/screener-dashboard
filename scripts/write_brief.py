@@ -736,10 +736,6 @@ def login_alert(data_lines: list[str], code_lines: list[str], data_is_newer: boo
 # tests/test_morning_brief.py fails if that file stops carrying it - so an entry cannot outlive or
 # contradict its source. When one is done, delete it here in the same commit.
 COMING_UP = (
-    ("2026-12-14", "If the 02:00 run is still refused because Yahoo serves no \"Total Revenue\", the "
-                   "owner's choice falls due: publish without the four revenue inputs, or keep waiting "
-                   "(OWNER_FOCUS.md 2026-12-08 item). If the series came back, close that item instead.",
-     "research/2026-12-08-yahoo-stopped-returning-total-revenue.md"),
     ("2026-12-28", "The ATM implied volatility's and the put skew's first one-month reading under our own "
                    "construction (published 2026-11-26): the record counts own_mid readings only, from "
                    "the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run "

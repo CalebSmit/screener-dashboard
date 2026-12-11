@@ -4,7 +4,9 @@
 - **`kpis.revenue_source`** (`filed_revenue.page_state`): `{"source": "yahoo"}` normally; when the run read
   revenue from the SEC filings because Yahoo served none, `source: "sec"`, `as_of`, `note` (the row
   sentence), `metrics` (the six rows that read revenue) and `left_out` (ticker -> why its revenue is
-  empty: the fragment guard, or no filing). The page writes none of these sentences itself.
+  empty: the fragment guard, no filing, or - since 2026-12-11, read from the run's own `00_filed_revenue`
+  figures - filings with no current revenue in them). The page writes none of these sentences itself.
+  A metric row with no scored value never prints the "Rebuilt from the inputs above" line (2026-12-11).
 - With `source: "sec"`: every revenue row's workings carry `.wk-caveat-revenue` "Revenue from the
   filings." (plus the stock's `left_out` sentence); Data provenance carries `#provenance-revenue`; the
   footer's `#foot-src` reads "prices and filings from Yahoo Finance, revenue from SEC filings".

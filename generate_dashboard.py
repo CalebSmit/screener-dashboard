@@ -304,7 +304,18 @@ def load_run_data(run_dir: Path) -> dict:
         "cfg": run_cfg,
         "share_classes": share_classes,
         "unscored": _run_unscored(run_dir, raw_path),
+        "filed_revenue": _run_filed_revenue(run_dir),
     }
+
+
+def _run_filed_revenue(run_dir: Path):
+    """The run's own filed-revenue figures (``filed_revenue.ARTIFACT``), or None when it read Yahoo's."""
+    try:
+        import filed_revenue as _fr
+        path = run_dir / f"{_fr.ARTIFACT}.parquet"
+        return pd.read_parquet(path) if path.exists() else None
+    except (OSError, ValueError, ImportError):
+        return None
 
 
 def _run_unscored(run_dir: Path, raw_path: Path | None) -> dict:
@@ -1110,14 +1121,16 @@ def _track_block() -> dict | None:
         return None
 
 
-def _revenue_source(meta: dict) -> dict:
+def _revenue_source(meta: dict, filed=None) -> dict:
     """``kpis.revenue_source``: the run's revenue switch as ``meta.json`` recorded it.
 
     ``{"source": "yahoo"}`` for a run made before the switch existed or with it off; with it on,
     the source, the date the filings were read as of, and the stocks left without revenue - the
-    guard's failures and those with no filing - so the page can say why their rows are empty."""
+    guard's failures, those with no filing, and (from ``filed``, the run's own filed figures) those
+    whose filings gave no current figure - so the page can say why their rows are empty."""
     import filed_revenue
-    return filed_revenue.page_state(((meta or {}).get("factor_engine_stats") or {}).get("filed_revenue"))
+    return filed_revenue.page_state(((meta or {}).get("factor_engine_stats") or {}).get("filed_revenue"),
+                                    filed)
 
 
 def _stock_inputs(row) -> dict:
@@ -1846,7 +1859,7 @@ def prepare_dashboard_data(run_data: dict) -> str:
         "raw_sha256": meta.get("raw_sha256"),
         # Where this run's revenue came from (filed_revenue.py, 2026-12-10): "yahoo", or "sec" when
         # Yahoo served none for most of the universe and every stock's was read from its filings.
-        "revenue_source": _revenue_source(meta),
+        "revenue_source": _revenue_source(meta, run_data.get("filed_revenue")),
     }
 
     # Metric display metadata
@@ -6603,7 +6616,10 @@ def _js_workings() -> str:
         if (info.eq) {
             h += bad
                 ? `<div class="wk-check wk-check-bad">These inputs do <strong>not</strong> rebuild the value shown: at least one figure the scorer used differs from the one listed. The value shown is the one that was scored.</div>`
-                : (shown.length ? `<div class="wk-check wk-check-ok">&#10003; Rebuilt from the inputs above: the same ${fmtMetric(s.raw[m], meta.fmt)} that was scored.</div>` : '');
+                // Only with a scored value to match: an empty one printed "the same — that was
+                // scored" under a lone input (XOM's EV/sales, 2026-12-11, revenue empty).
+                : (shown.length && s.raw[m] !== null && s.raw[m] !== undefined
+                    ? `<div class="wk-check wk-check-ok">&#10003; Rebuilt from the inputs above: the same ${fmtMetric(s.raw[m], meta.fmt)} that was scored.</div>` : '');
         } else if (info.k === 'series') {
             h += `<div class="wk-check">Built from a daily price or analyst history, not from a handful of figures, so no single equation is shown.</div>`;
         } else if (info.k === 'components') {

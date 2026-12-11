@@ -423,6 +423,26 @@ fired, 481 filled, the same four guarded and two unfiled as the rehearsal) and g
 Changelog 2026-12-10, which also writes down the switch-back's bound. **Still to do:** when a switched
 run first publishes, check FITB's `revenue_cagr_3yr` row by hand and write it here.
 
+**The first switched runs, read (13:00 scheduled session, 2026-12-11).** The 18:00 retry of 12-10 and
+the 02:00 run of 12-11 (`77fdad0f93a8`) both published on filed revenue (HEALTH: PASS; Spearman 0.999
+between them; `kpis.revenue_source.source` = `"sec"`; 483 of 503 filled, the same four guarded, none
+unfiled - RKT and SN are in the cache now).
+
+- **FITB: the feared residual did not happen.** Its filed record carries only the three-years-back
+  fragment (`totalRevenue_3yr_ago` 589,000,000, 0.07 of Yahoo's) and **no** twelve-month or fiscal-year
+  figure, so `revenue_cagr_3yr` has no numerator and is empty, as are its other revenue metrics. It is
+  not scored as fast growth; it is not scored on revenue at all (coverage 22 of 24). Nothing to correct.
+- **What the read found instead:** FITB is one of **12** stocks (APA, DTE, FITB, HONA, LHX, RF, SYF, TFC,
+  VMRK, VYLR, XEL, XOM) whose filings, as `revenue_fields` reads them, give no current revenue, so
+  EV/sales, Beneish and 3-year growth are empty - and the page gave no reason, because `left_out` named
+  only the guard's failures and the unfiled. **Fixed the same session, display only:**
+  `filed_revenue.page_state` now names them from the run's own `00_filed_revenue` figures
+  (`NO_CURRENT_NOTE`, claim `drilldown.filed_revenue_guarded` widened). The reader is not widened: why
+  XOM's or XEL's fiscal-year revenue is not read is a tag question, and the reader is pinned to
+  `pit_record.statement_fields` (step 1); a session that wants it back researches the tags first. Five
+  more (AMZN, FDXF, Q, SKYD, SN) lack only the three-years-back figure - spin-offs and recent listings,
+  for which a 3-year rate does not exist under either source.
+
 ### 9.4 Synthesis: what filed revenue does to the rest of the screener
 
 Wednesday's subject is whatever has changed the methodology since the last synthesis (2026-11-25).
