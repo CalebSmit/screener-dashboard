@@ -308,18 +308,42 @@ GUARDED_NOTE = ("Its filed revenue line is smaller than its own profit for the s
                 "is part of its revenue, not all of it. Revenue is left empty rather than scored on a part.")
 #: A stock with no filing in the cache the run reads.
 NO_FILING_NOTE = "No 10-K or 10-Q for it is in the SEC filings the run reads, so revenue is left empty."
+#: A stock with filings but no current revenue figure in them as the reader reads them (2026-12-11:
+#: on the first published switched run 12 stocks, among them XOM, DTE, XEL and FITB, whose rows were
+#: empty with no reason given). Its EV/sales, Beneish score and 3-year growth all need one.
+NO_CURRENT_NOTE = ("The run's reading of its filings finds no revenue for its latest twelve months or "
+                   "fiscal year, so every figure that needs one is left empty.")
 
 
-def page_state(state: dict | None) -> dict:
+def without_current(filed) -> list[str]:
+    """Tickers in the run's ``ARTIFACT`` frame with neither a twelve-month nor a fiscal-year revenue.
+
+    Read from the figures the run actually scored with, so the page's sentence is true by
+    construction; empty for ``None`` (switch off, or no artifact)."""
+    if filed is None or len(filed) == 0 or "Ticker" not in filed:
+        return []
+    cur = [c for c in ("totalRevenue", "totalRevenue_annual") if c in filed]
+    if not cur:
+        return []
+    none = pd.to_numeric(filed[cur[0]], errors="coerce").isna()
+    for c in cur[1:]:
+        none &= pd.to_numeric(filed[c], errors="coerce").isna()
+    return sorted(str(t) for t in filed.loc[none, "Ticker"] if t)
+
+
+def page_state(state: dict | None, filed=None) -> dict:
     """``kpis.revenue_source``, from the state ``wire`` recorded in ``meta.json``.
 
     ``{"source": "yahoo"}`` with the switch off or for a run made before it existed. On: the source,
-    the date, the row note, and ``left_out`` - each stock without revenue and the sentence why."""
+    the date, the row note, and ``left_out`` - each stock without revenue and the sentence why.
+    ``filed`` is the run's ``ARTIFACT`` frame, when the caller has it: a stock with filings but no
+    current figure in them (``without_current``) is named too, after the guard and no-filing cases."""
     st = state or {}
     if st.get("source") != "sec":
         return {"source": "yahoo"}
     left = {t: GUARDED_NOTE for t in (st.get("guarded") or {})}
     left.update({t: NO_FILING_NOTE for t in (st.get("no_filing") or []) if t not in left})
+    left.update({t: NO_CURRENT_NOTE for t in without_current(filed) if t not in left})
     return {"source": "sec", "as_of": st.get("as_of"), "note": SOURCE_NOTE,
             "metrics": list(REVENUE_METRICS), "left_out": dict(sorted(left.items()))}
 

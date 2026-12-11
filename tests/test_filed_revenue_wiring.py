@@ -151,7 +151,37 @@ def test_the_published_page_states_a_source_its_run_used():
     assert rs["source"] in ("yahoo", "sec")
     if rs["source"] == "sec":
         assert rs["note"] == fr.SOURCE_NOTE and set(rs["metrics"]) == set(fr.REVENUE_METRICS)
-        assert set(rs["left_out"].values()) <= {fr.GUARDED_NOTE, fr.NO_FILING_NOTE}
+        assert set(rs["left_out"].values()) <= {fr.GUARDED_NOTE, fr.NO_FILING_NOTE, fr.NO_CURRENT_NOTE}
+
+
+def test_a_stock_with_filings_but_no_current_revenue_is_named():
+    """2026-12-11: on the first published switched run 12 stocks (XOM, DTE, XEL, FITB among them) had
+    filings but no twelve-month or fiscal-year revenue in them as the reader reads them, so EV/sales,
+    Beneish and 3-year growth were empty with no reason on the page. Named from the run's own figures."""
+    filed = pd.DataFrame([
+        {"Ticker": "OK", "totalRevenue": 100.0, "totalRevenue_annual": 95.0},
+        {"Ticker": "TTM", "totalRevenue": 100.0, "totalRevenue_annual": np.nan},     # one is enough
+        {"Ticker": "FY", "totalRevenue": np.nan, "totalRevenue_annual": 95.0},
+        # FITB's shape: only a three-years-back figure, which no metric can use alone
+        {"Ticker": "OLD", "totalRevenue": np.nan, "totalRevenue_annual": np.nan, "totalRevenue_3yr_ago": 5.0},
+        {"Ticker": "GRD", "totalRevenue": np.nan, "totalRevenue_annual": np.nan},    # guarded: keeps its own
+        {"Ticker": "NOF", "totalRevenue": np.nan, "totalRevenue_annual": np.nan},    # unfiled: keeps its own
+    ])
+    assert fr.without_current(filed) == ["GRD", "NOF", "OLD"]
+    assert fr.without_current(None) == [] and fr.without_current(pd.DataFrame()) == []
+    st = {"active": True, "source": "sec", "as_of": "2026-12-11", "guarded": {"GRD": ["x"]}, "no_filing": ["NOF"]}
+    ps = fr.page_state(st, filed)
+    assert ps["left_out"] == {"GRD": fr.GUARDED_NOTE, "NOF": fr.NO_FILING_NOTE, "OLD": fr.NO_CURRENT_NOTE}
+    assert fr.page_state(st) == {**ps, "left_out": {"GRD": fr.GUARDED_NOTE, "NOF": fr.NO_FILING_NOTE}}
+    assert fr.page_state({"source": "yahoo"}, filed) == {"source": "yahoo"}
+    assert gd._revenue_source({"factor_engine_stats": {"filed_revenue": st}}, filed) == ps
+
+
+def test_the_generator_reads_the_runs_own_filed_figures(tmp_path):
+    assert gd._run_filed_revenue(tmp_path) is None                      # switch off: no artifact
+    pd.DataFrame([{"Ticker": "OLD", "totalRevenue": np.nan, "totalRevenue_annual": np.nan}]).to_parquet(
+        tmp_path / f"{fr.ARTIFACT}.parquet", index=False)
+    assert fr.without_current(gd._run_filed_revenue(tmp_path)) == ["OLD"]
 
 
 # ---------------------------------------------------------------------------------- the page itself
@@ -212,7 +242,8 @@ def _read(page, rs, ticker="ZZZ"):
 
 
 SEC = fr.page_state({"active": True, "source": "sec", "as_of": "2026-12-10",
-                     "guarded": {"ZZG": ["latest fiscal year: below"]}, "no_filing": ["ZZN"]})
+                     "guarded": {"ZZG": ["latest fiscal year: below"]}, "no_filing": ["ZZN"]},
+                    pd.DataFrame([{"Ticker": "ZZC", "totalRevenue": np.nan, "totalRevenue_annual": np.nan}]))
 
 
 def test_every_revenue_row_and_no_other_names_the_filings(page):
@@ -223,10 +254,11 @@ def test_every_revenue_row_and_no_other_names_the_filings(page):
     for m in said:
         assert fr.SOURCE_NOTE in rows[m]
         assert fr.GUARDED_NOTE not in rows[m] and fr.NO_FILING_NOTE not in rows[m]
+        assert fr.NO_CURRENT_NOTE not in rows[m]
 
 
 def test_a_stock_left_out_says_why_on_its_rows_and_in_provenance(page):
-    for t, why in (("ZZG", fr.GUARDED_NOTE), ("ZZN", fr.NO_FILING_NOTE)):
+    for t, why in (("ZZG", fr.GUARDED_NOTE), ("ZZN", fr.NO_FILING_NOTE), ("ZZC", fr.NO_CURRENT_NOTE)):
         got = _read(page, SEC, ticker=t)
         assert why in got["rows"]["revenue_growth"] and why in got["prov"]
         assert fr.SOURCE_NOTE in got["prov"]

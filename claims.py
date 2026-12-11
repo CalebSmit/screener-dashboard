@@ -666,12 +666,16 @@ CLAIMS: tuple[Claim, ...] = (
         asserts=(
             "A stock whose filed fiscal-year revenue is smaller than its own gross profit, operating "
             "income or net income for the same fiscal year has all its revenue figures left empty, "
-            "and its rows and Data provenance say why; so does a stock with no filing in the cache."
+            "and its rows and Data provenance say why; so does a stock with no filing in the cache, "
+            "and one whose filings, as the run reads them, give no revenue for its latest twelve months "
+            "or fiscal year."
         ),
         made_true_by="filed_revenue:apply_filed",
         checked_by=(
             "tests/test_filed_revenue_wiring.py::test_on_reads_every_stock_from_the_filings_and_states_who_is_left_out",
             "tests/test_filed_revenue_wiring.py::test_a_stock_left_out_says_why_on_its_rows_and_in_provenance",
+            "tests/test_filed_revenue_wiring.py::test_a_stock_with_filings_but_no_current_revenue_is_named",
+            "tests/test_filed_revenue_wiring.py::test_the_generator_reads_the_runs_own_filed_figures",
         ),
     ),
     Claim(
