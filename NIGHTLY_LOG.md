@@ -14696,3 +14696,11 @@ phase 1" to `plan/methodology-fewer-words.md`, written two hours earlier. Presen
 - Gate 3: `index.html` 1,015,295 bytes; `node --check` passes on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`.
 - Gate 4: `git status --porcelain` empty.
 - Gate 5: `python scripts/rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests 381 passed; PUBLISHED CLAIMS: PASS, 2549 passed; published files restored byte for byte).
+
+### After the merge
+- Merged to `main` as 71b56a8, pushed, tagged `good/2026-12-10-owner-methodology-folds`; branch
+  deleted; marker removed by 22:55, hours before the 02:00 data run.
+- **Live site checked** (51 s after the push), the Methodology in a browser at both widths: 950
+  words on screen and 3,463px at 1440px, 904 and 4,871px at 375px; the Overview alone open, 18
+  section headings, 8 category headings; "Open all sections" lays out the whole document (15,950
+  words); no sideways overflow, no page errors - the local build's numbers.
