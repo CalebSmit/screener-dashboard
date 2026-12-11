@@ -14787,3 +14787,11 @@ phase 2" to `plan/methodology-fewer-words.md`. Presentation only.
 - Gate 3: `index.html` 1,022,096 bytes; `node --check` passes on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`.
 - Gate 4: `git status --porcelain` empty.
 - Gate 5: `python scripts/rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests 381 passed; PUBLISHED CLAIMS: PASS, 2553 passed; published files restored byte for byte).
+
+### After the merge
+- Merged to `main` as eeda550, pushed, tagged `good/2026-12-10-owner-methodology-paragraphs`; branch
+  deleted; marker removed by 23:25, hours before the 02:00 data run.
+- **Live site checked** (49 s after the push), the Methodology in a browser at both widths: 21
+  paragraphs behind their leads; an opened Quality 530 words, Growth 253, Investment 165; as it opens
+  950 words at 1440px and 904 at 375px; "Open all sections" lays out the whole document (15,950
+  words); no sideways overflow, no page errors - the local build's numbers.
