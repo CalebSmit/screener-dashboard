@@ -89,56 +89,6 @@ Two things still outrank this file, and neither is negotiable:
   **What a word count may never do:** shorten a caveat until it stops saying the thing. "Read with
   care", the hero's tested line, "too short to judge" and the disclaimers are edited by reading them.
 
-- **2026-12-08 - Yahoo stopped serving companies' "Total Revenue": one decision for you if it does not
-  come back.** *Opened by the 06:00 session, not by the owner.* Since the 02:00 run of 2026-12-08
-  Yahoo's statements carry no "Total Revenue" line, so four inputs (revenue growth, 3-year revenue
-  growth, EV/sales and the Beneish score - about 9 of the composite's 100 points) are empty for every
-  stock, and the publish check refuses the run. The site keeps showing the page of 2026-12-07, dated as
-  such; the trading bot sees a stale file and stands still. Three stand-ins from Yahoo were measured
-  against a bar written before each comparison (the same figure as yesterday within 0.5% for 98% of
-  stocks); none came close (86%, 83% and worse), so none was built. Reading revenue from the companies'
-  filings is a real research question, not a quick fix.
-  **Your decision, only if Yahoo still has no Total Revenue on the 02:00 run of Monday 2026-12-14:**
-  (a) **publish without the four inputs** - measured on the refused run: about three times an ordinary
-  day's reshuffle of the ranking, once (5 new names in the top 25, median stock moves 15 places), and
-  again when the data returns; the page would say so and the methodology version would change so the
-  bot can tell; or (b) **keep waiting** while a Monday session researches revenue from the filings.
-  Until then nothing changes and no session will loosen the check. The numbers:
-  `research/2026-12-08-yahoo-stopped-returning-total-revenue.md` section 6. If Yahoo's series returns,
-  a session closes this item.
-  **A third option, measured 2026-12-08 late evening (owner-run):** (c) **read revenue from the
-  companies' SEC filings** for every stock while Yahoo has none. On the 12-07 ranking that moves the
-  median stock **2** places with 2 new top-25 names (publishing without revenue: 13 places, 3 names),
-  and it is the only one of the three that still works if Yahoo's figure never returns. It is a
-  proposal, not a build: for a few stocks the filed figure is not the company's revenue (Camden's reads
-  0.8% of it), and that needs a guard written and tested first. A second reader decides it; if it is
-  accepted and built before the 14th, (a) and (b) fall away.
-  `research/2026-12-08-revenue-from-the-filings.md`.
-  **Second reader, 2026-12-09 (06:00 session, section 9 of that note):** the route accepted, but not
-  yet buildable. The first guard against fragments (a filed "revenue" smaller than the company's own
-  profit lines is not its revenue) caught Camden, M&T and Huntington, but also wrongly caught 10 fast
-  growers such as NVIDIA, against a limit of 5 written beforehand - because it compared last fiscal
-  year's revenue with the *trailing* year's profit. One corrected version is written down in advance
-  for the next session to run against the same bar; if it fails, (c) is refused. Yahoo still had no
-  Total Revenue at 09:50 on the 9th. Nothing about (a) or (b) has changed.
-  **13:00 session, 2026-12-09: (c) ACCEPTED.** The corrected guard passed the same bar: it catches
-  Camden, M&T and Huntington and wrongly catches nobody, and the ranking still moves only an ordinary
-  day's amount (median stock 2 places, 2 new top-25 names). The build is in three steps (note section
-  9.5). The first, the filings reader, is done, and the switch is written and was rehearsed on that
-  morning's refused run: it fires, covers 96-97% of stocks, and passes the trading bot's continuity
-  check against the page you see (median stock 9 places; 15 if published without revenue). What is
-  left is wiring it into the run and making the page name its source. **If steps 2 and 3 ship before the
-  02:00 run of the 14th, you have nothing to decide**; if not, (a) and (b) are still the choice that
-  morning, and the log will say how far (c) got.
-  **06:00 session, 2026-12-10: (c) BUILT - steps 2 and 3 shipped together.** While Yahoo serves no
-  revenue, the run reads every company's from its own filings; the page says so on each revenue row,
-  in Data provenance and in the footer, and says why 6 stocks have none (4 whose filed line is only part
-  of their revenue, 2 with no filing). A full test run this morning passed the publish check the 02:00
-  run uses (ranking against the page you see: correlation 0.990, 2 new top-25 names). **So today's 18:00 retry
-  (or, failing that, the 02:00 run of 2026-12-11) should publish, and you have nothing to decide on the 14th.** The item stays open until a
-  switched run has actually published and been checked; when Yahoo's revenue returns, the run switches
-  back on its own.
-
 - **2026-12-01 - Fix the measuring instrument first: the back-test's share counts.** Owner, in chat,
   after asking what would make the tool better at picking stocks and being given four things in
   order (fix the back-test, widen the universe, judge over 6-12 months, fewer inputs): *"the fixing
@@ -396,6 +346,62 @@ Add items below. Anything under this heading is unclaimed work.
 ## Done
 
 Completed items, newest first.
+
+- **2026-12-08 - Yahoo stopped serving companies' "Total Revenue": one decision for you if it does not
+  come back.** *Opened by the 06:00 session, not by the owner.* Since the 02:00 run of 2026-12-08
+  Yahoo's statements carry no "Total Revenue" line, so four inputs (revenue growth, 3-year revenue
+  growth, EV/sales and the Beneish score - about 9 of the composite's 100 points) are empty for every
+  stock, and the publish check refuses the run. The site keeps showing the page of 2026-12-07, dated as
+  such; the trading bot sees a stale file and stands still. Three stand-ins from Yahoo were measured
+  against a bar written before each comparison (the same figure as yesterday within 0.5% for 98% of
+  stocks); none came close (86%, 83% and worse), so none was built. Reading revenue from the companies'
+  filings is a real research question, not a quick fix.
+  **Your decision, only if Yahoo still has no Total Revenue on the 02:00 run of Monday 2026-12-14:**
+  (a) **publish without the four inputs** - measured on the refused run: about three times an ordinary
+  day's reshuffle of the ranking, once (5 new names in the top 25, median stock moves 15 places), and
+  again when the data returns; the page would say so and the methodology version would change so the
+  bot can tell; or (b) **keep waiting** while a Monday session researches revenue from the filings.
+  Until then nothing changes and no session will loosen the check. The numbers:
+  `research/2026-12-08-yahoo-stopped-returning-total-revenue.md` section 6. If Yahoo's series returns,
+  a session closes this item.
+  **A third option, measured 2026-12-08 late evening (owner-run):** (c) **read revenue from the
+  companies' SEC filings** for every stock while Yahoo has none. On the 12-07 ranking that moves the
+  median stock **2** places with 2 new top-25 names (publishing without revenue: 13 places, 3 names),
+  and it is the only one of the three that still works if Yahoo's figure never returns. It is a
+  proposal, not a build: for a few stocks the filed figure is not the company's revenue (Camden's reads
+  0.8% of it), and that needs a guard written and tested first. A second reader decides it; if it is
+  accepted and built before the 14th, (a) and (b) fall away.
+  `research/2026-12-08-revenue-from-the-filings.md`.
+  **Second reader, 2026-12-09 (06:00 session, section 9 of that note):** the route accepted, but not
+  yet buildable. The first guard against fragments (a filed "revenue" smaller than the company's own
+  profit lines is not its revenue) caught Camden, M&T and Huntington, but also wrongly caught 10 fast
+  growers such as NVIDIA, against a limit of 5 written beforehand - because it compared last fiscal
+  year's revenue with the *trailing* year's profit. One corrected version is written down in advance
+  for the next session to run against the same bar; if it fails, (c) is refused. Yahoo still had no
+  Total Revenue at 09:50 on the 9th. Nothing about (a) or (b) has changed.
+  **13:00 session, 2026-12-09: (c) ACCEPTED.** The corrected guard passed the same bar: it catches
+  Camden, M&T and Huntington and wrongly catches nobody, and the ranking still moves only an ordinary
+  day's amount (median stock 2 places, 2 new top-25 names). The build is in three steps (note section
+  9.5). The first, the filings reader, is done, and the switch is written and was rehearsed on that
+  morning's refused run: it fires, covers 96-97% of stocks, and passes the trading bot's continuity
+  check against the page you see (median stock 9 places; 15 if published without revenue). What is
+  left is wiring it into the run and making the page name its source. **If steps 2 and 3 ship before the
+  02:00 run of the 14th, you have nothing to decide**; if not, (a) and (b) are still the choice that
+  morning, and the log will say how far (c) got.
+  **06:00 session, 2026-12-10: (c) BUILT - steps 2 and 3 shipped together.** While Yahoo serves no
+  revenue, the run reads every company's from its own filings; the page says so on each revenue row,
+  in Data provenance and in the footer, and says why 6 stocks have none (4 whose filed line is only part
+  of their revenue, 2 with no filing). A full test run this morning passed the publish check the 02:00
+  run uses (ranking against the page you see: correlation 0.990, 2 new top-25 names). **So today's 18:00 retry
+  (or, failing that, the 02:00 run of 2026-12-11) should publish, and you have nothing to decide on the 14th.** The item stays open until a
+  switched run has actually published and been checked; when Yahoo's revenue returns, the run switches
+  back on its own.
+  **CLOSED 2026-12-11 (13:00 session): a switched run published and was checked.** The 18:00 retry of
+  12-10 and the 02:00 run of 12-11 published on filed revenue (HEALTH: PASS). Fifth Third, the one case
+  the guard could not see, is not scored on a fragment: its filings give no current figure, so its
+  revenue rows are empty. The same check found 12 stocks (Exxon, DTE and Xcel among them) with empty
+  revenue rows and no reason given; their rows now say why. You have nothing to decide on the 14th.
+  When Yahoo's revenue returns, the run switches back on its own.
 
 - **2026-12-08 - "i need the whole thing to look better on the phone, consider making things
   scrollable to the right and left, so it reduces how long everything is" - DONE for the tested page
