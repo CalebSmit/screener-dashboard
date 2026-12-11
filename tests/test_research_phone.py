@@ -12,7 +12,9 @@ the statistics and the chart one tap under it, and six of the eight sections fol
 * nothing is removed: every folded part is in the document, and a tap on its heading, a contents
   link, or an address ending in its ``#id`` opens it;
 * paper shows everything;
-* a wide screen is left exactly as the generator wrote it.
+* since 2026-12-10 (owner, 2026-12-09: "there is just way too many words everywhere") **the sections
+  fold at every width** - a wide screen showed 3,202 words down 9,228 px - while the answer's own
+  figures fold on a narrow screen only, and the caveats at no width.
 
 Every wait is on a condition, never a fixed sleep. The page under test is the generator's own output
 written to a temporary file, so a stale committed ``research.html`` is ``test_research_page.py``'s
@@ -193,19 +195,43 @@ def test_paper_shows_every_fold(browser, page_url):
         ctx.close()
 
 
-def test_on_a_wide_screen_nothing_is_folded_or_rearranged(browser, page_url):
-    """At 1440 px the script touches nothing; and a phone turned to a wide window gets the page back."""
-    probe = "document.querySelectorAll('.sec-body, .sec-t, .ans-more, .ans-t, .fold, .shut').length"
+WIDE_WORDS = 1000            # words on screen at 1440 px on load; 3,202 before 2026-12-10, about 780 now
+WIDE_HEIGHT = 4200           # px at 1440; it was 9,228 and is about 3,100
+
+
+def test_on_a_wide_screen_the_sections_fold_and_the_answer_and_the_caveats_do_not(browser, page_url):
+    """Since 2026-12-10 a wide screen reads as the answer, the contents and a row per section. The
+    answer is laid out whole (its figures fold on a narrow screen only), the two caveat sections are
+    never rows, and a window narrowed and widened again comes back as it loaded."""
     ctx, page, errors = _open(browser, page_url, 1440, 900)
     try:
-        assert page.evaluate(probe) == 0
-        heights = page.evaluate("[...document.querySelectorAll('main > section')].map(s => s.getBoundingClientRect().height)")
-        assert len(heights) == len(FOLDED) + len(ALWAYS_OPEN) and min(heights) > 150, heights
+        page.wait_for_function(ARMED, timeout=WAIT)
+        assert _shut(page) == FOLDED
+        assert page.evaluate("document.querySelectorAll('.ans-more, .ans-t').length") == 0      # the answer whole
+        got = page.evaluate("""() => { const W = t => (t.trim().match(/\\S+/g) || []).length;
+            const h = id => document.getElementById(id).getBoundingClientRect().height;
+            return { words: W(document.body.innerText), height: document.documentElement.scrollHeight,
+                     rows: [...document.querySelectorAll('main > section.fold')].map(s => Math.round(s.getBoundingClientRect().height)),
+                     keep: ['what-it-means', 'limits'].map(id => [document.getElementById(id).classList.contains('fold'), h(id) > 150]),
+                     taps: [...document.querySelectorAll('.sec-t')].map(b => [b.getAttribute('aria-expanded'), Math.round(b.getBoundingClientRect().height)]) }; }""")
+        assert got["words"] <= WIDE_WORDS and got["height"] <= WIDE_HEIGHT, (got["words"], got["height"])
+        assert len(got["rows"]) == len(FOLDED) and max(got["rows"]) <= 140, got["rows"]          # a row is a heading
+        assert got["keep"] == [[False, True], [False, True]], got["keep"]
+        assert all(a == "false" and h >= 44 for a, h in got["taps"]), got["taps"]
+        # a heading opens its section in place, and a contents link opens the one it names
+        page.click("#how-tested .sec-t")
+        assert page.is_visible("#how-tested .sec-body") and page.get_attribute("#how-tested .sec-t", "aria-expanded") == "true"
+        page.click(".toc a[href='#trading-rule']")
+        page.wait_for_function("!document.getElementById('trading-rule').classList.contains('shut')", timeout=WAIT)
+        page.click("#how-tested .sec-t")
+        page.click("#trading-rule .sec-t")
+        assert _shut(page) == FOLDED
+        # narrowed and widened again: the answer's fold comes and goes, the sections stay rows
         wide_html = page.evaluate("document.querySelector('main').innerHTML")
         page.set_viewport_size({"width": 375, "height": 812})
-        page.wait_for_function(ARMED, timeout=WAIT)
+        page.wait_for_function("document.querySelectorAll('.ans-t').length === 1", timeout=WAIT)
         page.set_viewport_size({"width": 1440, "height": 900})
-        page.wait_for_function(probe + " === 0", timeout=WAIT)
+        page.wait_for_function("document.querySelectorAll('.ans-more, .ans-t').length === 0", timeout=WAIT)
         assert page.evaluate("document.querySelector('main').innerHTML") == wide_html
         assert errors == []
     finally:

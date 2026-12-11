@@ -8,26 +8,26 @@
 
 ### If you read nothing else
 
-- **What it is.** About 500 companies in the S&P 500 each get 8 category scores – Valuation, Quality, Growth, Momentum, Risk, Revisions, Size and Investment – and one composite score from 0 to 100. The ranking sorts by the composite.
-- **Every score compares a company with its own sector.** A utility is measured against other utilities and a bank against other financial companies, and about 50 is the middle of the sector. On all 8, a higher score adds more to the composite: a high Risk score means a calmer price, and a high Size score a smaller company than its sector peers.
-- **The composite is points out of 100, and it is not a percentile.** A composite of 70 is 70 points, and it does not mean the stock beats 70% of the others.
+- **What it is.** About 500 companies in the S&P 500 each get 8 category scores – Valuation, Quality, Growth, Momentum, Risk, Revisions, Size and Investment – and one composite score from 0 to 100, which sets the rank.
+- **Every score compares a company with its own sector.** A utility is measured against other utilities, and about 50 is the middle of the sector. On all 8, a higher score adds more to the composite: a high Risk score means a calmer price, and a high Size score a smaller company than its sector peers.
+- **The composite is points out of 100, and it is not a percentile.** A composite of 70 is 70 points; it does not mean the stock beats 70% of the others.
 - **A trap flag is a prompt to read the detail.** A value trap scores high on Valuation but is weak on at least two of Quality, Momentum and Revisions; a growth trap scores high on Growth but is weak on Quality or Revisions. A flag changes neither the score nor the rank.
 - **It has not been shown to predict returns.** Rerun on 176 months of 2012-2026 history, rebuilt from the filings as they stood each month (the rebuild lacks the analyst inputs and the companies that have since left the index), the ranking did no better than chance at putting the next month's returns in order, and no alternative weighting tested beside it did better. Limitation 3 gives the numbers, and the ["Has it been tested?"](https://calebsmit.github.io/screener-dashboard/research.html) page has the whole test. Treat the ranking as a structured place to start research, never as a forecast.
-- **Every number can be checked.** Open any stock on the dashboard and "The workings" rebuilds its score from the company's own figures: each metric's value, its sector percentile, the weight it carried and the points it added.
+- **Every number can be checked.** Open any stock and "The workings" rebuilds its score from the company's own figures: each metric's value, sector percentile, weight and points.
 
 ### How to use it
 
 1. **Start with the ranking.** Its key, "What the columns mean", says which way each score runs.
-2. **Open a stock.** "Why it ranks here" gives the reasons in a few sentences, and "The workings" shows the arithmetic behind each one.
-3. **Read the flags and the context.** "Before you decide" shows the price trend, options, insider trades and the market backdrop beside the score. None of it enters the score.
-4. **Compare and follow.** Compare puts up to four stocks side by side. My holdings keeps the names you follow, in your own browser, and shows where each ranks on every run.
+2. **Open a stock.** "Why it ranks here" gives the reasons; "The workings" shows the arithmetic.
+3. **Read the flags and the context.** "Before you decide" shows the price trend, options, insider trades and the market backdrop. None of it enters the score.
+4. **Compare and follow.** Compare puts up to four stocks side by side; My holdings keeps the names you follow, in your own browser.
 5. **Read the limits** at the end of this page before leaning on any number.
 
 ### What it cannot do
 
 - **Tell you what to own, or how much.** The dashboard ranks and explains; it shows no portfolio and no position sizes (Limitation 10).
 - **Promise a return.** See the line on testing above, and Limitation 3.
-- **Compare sectors with each other.** A high Valuation score means low-priced for its sector. It says nothing about whether the sector itself is low-priced.
+- **Compare sectors with each other.** A high Valuation score means low-priced for its sector, not that the sector is low-priced.
 - **See past its data.** Prices, statements and estimates come free from Yahoo Finance (Limitation 1), analysts' estimate history reaches back only 90 days (Limitation 5), and only S&P 500 companies are ranked.
 - **Rely on the recent record of its factors.** Several of the published effects it leans on have earned little since 2014 (Limitation 11).
 

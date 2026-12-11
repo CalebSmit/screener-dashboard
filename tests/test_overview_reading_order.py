@@ -90,6 +90,12 @@ def test_the_summary_is_short_and_carries_no_advice_language(page):
     assert len(glance.split()) < 400, len(glance.split())
     front = glance + _h3_block(overview, "How to use it") + _h3_block(overview, "What it cannot do")
     assert stock_summary.advice_terms_in(front) == [], stock_summary.advice_terms_in(front)
+    # owner, 2026-12-09 "fewer words": the three parts were 576 words and are 533 (2026-12-10). The
+    # trap-flag bullet and the line on testing are registered claims and were left word for word.
+    assert len(front.split()) <= 540, len(front.split())
+    assert "A flag changes neither the score nor the rank." in front
+    assert "It has not been shown to predict returns." in front
+    assert "None of it enters the score." in front
 
 
 def test_the_limitations_are_named_from_the_top_and_open_with_the_three_to_read(page):

@@ -57,7 +57,18 @@ Two things still outrank this file, and neither is negotiable:
      lines are gone; each reading's research is behind "What the research says" (or "How this is worked
      out" / "Method and research") and opens in place. Expedia's section, words on screen: **630 -> 354**
      at 1440px, 636 -> 354 on a phone; height 1,730 -> 1,534px and **2,632 -> 2,368px**. No text changed.
-  4. **The tested page, the lab's front page, then the Methodology's opening summary.**
+  4. **The tested page, the lab's front page, then the Methodology's opening summary - DONE 2026-12-10
+     (owner-run, late evening).** Words on screen at 1440px: the tested page **3,202 -> 778** (9,228px ->
+     3,089px), the lab's front page **4,638 -> 1,219** (11,550px -> 4,498px). **Nothing on either was
+     cut** - both are dense with tested caveats - so a wide screen now reads the way a phone already
+     did: on the tested page six sections are a heading that opens (the answer, "What this means" and
+     "Limits of the test" are never folded); on the lab a card is its title and count with "What it
+     found" under it, and the four tables open from their headings with their first sentence left in
+     place. A phone is unchanged on both (617 words / 3,140px; 1,124 / 3,449px). The Methodology's
+     opening summary is 576 -> 533 words, a light trim: its two long bullets (the trap flags, the line
+     on testing) are registered claims and were left word for word.
+     **Not done, and the largest count left: the Methodology's body, 15,993 words.** It needs its own
+     plan - most of it is registered claims - and is the next item if you want it.
   **What a word count may never do:** shorten a caveat until it stops saying the thing. "Read with
   care", the hero's tested line, "too short to judge" and the disclaimers are edited by reading them.
 

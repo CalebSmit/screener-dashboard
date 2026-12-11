@@ -224,3 +224,23 @@ def test_a_method_paragraph_is_headed_as_method():
     js = gd._js_context()
     assert '<p class="ctx-why" data-head="How this is worked out">From SEC filings as first reported' in js
     assert '<p class="ctx-why" data-head="Method and research">\' + (mv ? \'Expected move = ' in js
+
+
+# ---------------------------------------------------------------- the tested page and the lab (2026-12-10)
+def test_the_tested_page_and_the_lab_fold_at_every_width():
+    """Item 4 of the owner's queue. No sentence on either page was cut - both are dense with tested
+    caveats - so the words came off the screen the way the research did on the dashboard: behind a
+    heading that opens. The browser tests hold the behaviour; this holds that the fold is not put
+    back inside a phone-only rule."""
+    import research_page as rp
+    css, js = rp.PHONE_CSS, rp.PHONE_JS
+    general = css.split("@media (max-width: 760px)")[0]
+    assert "main > section.fold.shut > .sec-body { display: none; }" in general
+    assert "arm(); onChange(); reveal(location.hash, true);" in js and "function disarm()" not in js
+    assert "KEEP = { 'what-it-means': 1, 'limits': 1 }" in js                 # the caveats are never rows
+    lab = (ROOT / "lab.html").read_text(encoding="utf-8")
+    head = lab.split("@media (max-width: 719px) {\n    .cards { gap: 10px; }")[0]
+    assert ".card:not(.open) .card-body { display: none; }" in head
+    assert "const on = !!(PHONE && PHONE.matches);" not in lab
+    assert "@media print { .card-body { display: flex !important; } .card-more { display: none !important; } }" in lab
+
