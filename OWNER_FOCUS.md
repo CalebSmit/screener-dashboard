@@ -67,8 +67,11 @@ Two things still outrank this file, and neither is negotiable:
      place. A phone is unchanged on both (617 words / 3,140px; 1,124 / 3,449px). The Methodology's
      opening summary is 576 -> 533 words, a light trim: its two long bullets (the trap flags, the line
      on testing) are registered claims and were left word for word.
-  5. **The Methodology's body - PLANNED 2026-12-10 (owner-run, night); phase 1 BUILT the same night,
-     phases 2 and 3 open: `plan/methodology-fewer-words.md`.** **Phase 1, live:** it opens to **950
+  5. **The Methodology's body - PLANNED 2026-12-10 (owner-run, night); phases 1 and 2 BUILT the same
+     night, phase 3 (cutting the text itself) open: `plan/methodology-fewer-words.md`.** **Phase 2,
+     live:** inside an opened section 21 long paragraphs open from their bold leads (4,137 words
+     behind them) - an opened Quality is 530 words, from 1,101; Growth 253, from 804; Investment 165,
+     from 795. Caveats and each category's Rationale stay whole. **Phase 1, live:** it opens to **950
      words at 1440px, from 15,947** (3,463px from 39,653px) - the Overview, then a heading per section,
      and each of the eight categories its own heading; "Open all sections" lays it all out again. No
      text changed. Measured before: 15,947 words on screen when it opens at 1440px,

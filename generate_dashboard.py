@@ -9375,6 +9375,19 @@ def _css() -> str:
         #methodology-modal h3.m-acc3[aria-expanded="true"]::after { transform: translateY(4px) rotate(-135deg); }
         #methodology-modal h2.m-acc:hover::after, #methodology-modal h3.m-acc3:hover::after { border-color: var(--text-primary); }
         #methodology-modal h2.m-acc:focus-visible, #methodology-modal h3.m-acc3:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+        /* Phase 2: inside an opened section a long paragraph opens from its own bold lead. The
+           lead's vertical padding is hit area only - an inline box's padding does not move a line. */
+        #methodology-modal .methodology-body .m-para:not(.m-open) > .m-more { display: none; }
+        #methodology-modal .methodology-body .m-lead { cursor: pointer; padding: 12px 0; }
+        #methodology-modal .methodology-body .m-tail { white-space: nowrap; }
+        #methodology-modal .methodology-body .m-tail::after {
+            content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 5px 3px 8px;
+            border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted);
+            transform: rotate(45deg); transition: transform var(--t-fast) ease-out;
+        }
+        #methodology-modal .methodology-body .m-lead[aria-expanded="true"] .m-tail::after { transform: translateY(3px) rotate(-135deg); }
+        #methodology-modal .methodology-body .m-lead:hover .m-tail::after { border-color: var(--text-primary); }
+        #methodology-modal .methodology-body .m-lead:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
         .method-tools { margin: 4px 0 14px; }
         .method-all {
             display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; background: none; border: 0; cursor: pointer;
@@ -9386,6 +9399,8 @@ def _css() -> str:
             #methodology-modal .methodology-body .m-folded:not(hr),
             #methodology-modal .methodology-body .m-folded3:not(hr) { display: revert !important; }
             .method-tools, #methodology-modal h2.m-acc::after, #methodology-modal h3.m-acc3::after { display: none !important; }
+            #methodology-modal .methodology-body .m-para > .m-more { display: inline !important; }
+            #methodology-modal .methodology-body .m-tail::after { display: none !important; }
         }
 
         /* ---- FEEL ----
@@ -15736,6 +15751,64 @@ _CSS_PHONE = """
 """
 
 
+# ---------------------------------------------------------------------------------------------
+# The Methodology's long paragraphs (owner, 2026-12-09 "Fewer words";
+# plan/methodology-fewer-words.md, phase 2). Inside an opened section a long paragraph opens from
+# its own bold lead. No sentence is rewritten: the script wraps what follows in a span.
+#
+# A paragraph over 100 words is on one of these lists or tests/test_overview_reading_order.py
+# fails, so the next long paragraph someone writes has to be classified. A lead is matched by
+# how it starts ("Why the weight stays at" carries the weight, "Momentum regime rule" its state).
+#
+# METHOD_FOLD: (lead, kept). ``kept`` None - only the lead stays on screen. Otherwise the words
+# that end the paragraph's first sentence, which stays too: where the sentence is the page's
+# verdict on a textbook claim cited above it, the verdict stays and the figures behind it open.
+METHOD_FOLD = (
+    # evidence
+    ("Rerun the research.", None),
+    ("Among large companies.", "is mostly a small-company result."),                     # Valuation
+    ("Among large companies.", "as plainly as the Size section does."),                  # Investment
+    ("What Quality is for, among large companies.", "supports them unequally."),
+    ("What the research says, and what this category does.", "no published return premium behind it."),
+    ("So how strong is the tilt?", "which is worth stating plainly."),
+    # how an exception is computed
+    ("How bank P/B is computed.", None),
+    ("How bank ROE and ROA are computed.", None),
+    ("Momentum regime rule", None),
+    ("One company, one line.", None),
+    ("A category a stock cannot be scored on counts at 50", None),
+    ("The composite is cardinal, and it is not a percentile.", None),
+    ("Coverage discount:", "receive a mild composite discount."),
+    ("A quarter the source never published:", None),
+    # why a decision stands
+    ("Why the weight stays at", None),
+    ("Why not Sharpe and Sortino?", None),
+    ("Why not operating leverage?", None),
+    ("Which asset-growth measure, and why it matters.", None),
+    ("What this category does jointly with Growth.", None),
+    ("Why it is its own category", None),
+    ("This is the design, and it is deliberate.", None),
+)
+# METHOD_KEEP: a long paragraph that stays whole, and why. Keyed by its bold lead, or by its
+# opening words where it has none to open from.
+METHOD_KEEP = {
+    "Rationale.": "what the category is for; it stays with the table",
+    "Known weakness.": "a caveat",
+    "Among large companies, and lately.": "a caveat: its first sentence is the favourable figure and what qualifies it follows",
+    "Abbreviations": "a glossary entry, read by looking a word up",
+    "The surprise family": "no lead to open from; the rest of the Rationale above it",
+    "There is no separate blanket flag": "no lead to open from",
+    "Several inputs arrive from": "no lead to open from",
+    "When enabled (current:": "the rule itself",
+    # under 100 words today, named so a few more words do not turn the 02:00 publish gate red
+    "The Piotroski F-Score is a broad checklist": "no lead to open from",
+    "A bank's return on equity is its earnings yield": "no lead to open from",
+}
+METHOD_WHOLE = ("Overview", "Limitations")          # no paragraph inside these is ever folded
+# Sections whose sub-headings are headings that open, as the eight numbered categories are.
+METHOD_SUBHEADS = ("Defensibility and transparency",)
+
+
 def _js_phone() -> str:
     """JS for the phone pass (owner, 2026-11-22). A plain string, so braces are not doubled.
 
@@ -15891,12 +15964,70 @@ def _js_phone() -> str:
         if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
         body.querySelectorAll('[data-msub="' + k + '"]').forEach(el => el.classList.toggle('m-folded3', !open));
     }
+    // Inside an opened section a long paragraph opens from its own bold lead (2026-12-10, plan
+    // phase 2). Both lists are the generator's; nothing here rewrites a sentence - what follows
+    // the lead (or the first sentence, where that is the page's verdict) is wrapped in a span.
+    const METHOD_FOLD = __METHOD_FOLD__;
+    const METHOD_SUBHEADS = __METHOD_SUBHEADS__;
+    const METHOD_WHOLE = __METHOD_WHOLE__;          // sections where no paragraph is ever folded
+    function methSetPara(p, open) {
+        p.classList.toggle('m-open', open);
+        const lead = p.querySelector('.m-lead');
+        if (lead) lead.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function methFoldPara(p) {
+        let lead = p.firstChild, pad = 0;
+        if (lead && lead.nodeType === 3 && !lead.nodeValue.trim()) { pad = lead.nodeValue.length; lead = lead.nextSibling; }
+        if (!lead || lead.nodeType !== 1 || lead.tagName !== 'STRONG') return;
+        const name = lead.textContent.trim();
+        const rules = METHOD_FOLD.filter(f => name.indexOf(f[0]) === 0);
+        if (!rules.length) return;
+        const text = p.textContent, from = pad + lead.textContent.length;
+        const r = document.createRange();
+        const ends = rules.map(f => f[1]).filter(Boolean);
+        if (!ends.length) r.setStartAfter(lead);
+        else {
+            const at = ends.map(s => [text.indexOf(s, from), s]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0])[0];
+            if (!at) return;                        // the sentence it keeps is not there: the paragraph stays whole
+            const cut = at[0] + at[1].length;
+            const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+            let n, seen = 0;
+            while ((n = w.nextNode())) {
+                const len = n.nodeValue.length;
+                if (seen + len >= cut) {
+                    if (cut - seen < len) r.setStart(n, cut - seen);
+                    else { let a = n; while (a.parentNode !== p && !a.nextSibling) a = a.parentNode; r.setStartAfter(a); }
+                    break;
+                }
+                seen += len;
+            }
+            if (!n) return;
+        }
+        r.setEnd(p, p.childNodes.length);
+        if (r.collapsed) return;
+        const more = document.createElement('span');
+        more.className = 'm-more';
+        more.appendChild(r.extractContents());
+        p.appendChild(more);
+        p.classList.add('m-para');
+        lead.classList.add('m-lead');
+        // the chevron rides on the lead's last word, so a narrow column never leaves it alone on a line
+        const tail = document.createElement('span');
+        tail.className = 'm-tail';
+        const last = lead.lastChild;
+        const sp = last && last.nodeType === 3 ? last.nodeValue.replace(/\s+$/, '').lastIndexOf(' ') : -1;
+        if (sp >= 0) { const word = last.splitText(sp + 1); word.replaceWith(tail); tail.appendChild(word); }
+        else lead.appendChild(tail);
+        lead.setAttribute('role', 'button'); lead.setAttribute('tabindex', '0');
+        methSetPara(p, false);
+    }
     // "Open all sections" - the browser's own find-in-page cannot see a folded section.
     function methAll(open) {
         const body = document.querySelector('#methodology-modal .methodology-body');
         if (!body || !body.dataset.mFold) return;
         body.querySelectorAll('h2.m-acc').forEach(h => methSetOpen(body, h.dataset.msecHead, open || h.dataset.msecHead === '0'));
         body.querySelectorAll('h3.m-acc3').forEach(h => methSetSub(body, h.dataset.msubHead, open));
+        body.querySelectorAll('.m-para').forEach(p => methSetPara(p, open));
         const b = body.querySelector('.method-all');
         if (b) { b.setAttribute('aria-pressed', open ? 'true' : 'false'); b.textContent = open ? 'Close all sections' : 'Open all sections'; }
     }
@@ -15904,6 +16035,8 @@ def _js_phone() -> str:
     function methOpenFor(el) {
         const body = document.querySelector('#methodology-modal .methodology-body');
         if (!body || !el || !body.dataset.mFold) return;
+        const para = el.closest && el.closest('.m-para');
+        if (para) methSetPara(para, true);
         let n = el;
         while (n && n.parentNode !== body) n = n.parentNode;
         if (!n || !n.dataset) return;
@@ -15918,14 +16051,19 @@ def _js_phone() -> str:
         const heads = [...body.children].filter(el => el.tagName === 'H2');
         if (heads.length < 4) return;
         body.dataset.mFold = '1';
-        let sec = -1, sub = -1, inSub = false;
+        let sec = -1, sub = -1, inSub = false, subSec = false;
         [...body.children].forEach(el => {
-            if (el.tagName === 'H2') { sec++; inSub = false; el.dataset.msecHead = String(sec); return; }
+            if (el.tagName === 'H2') {
+                sec++; inSub = false; el.dataset.msecHead = String(sec);
+                subSec = METHOD_SUBHEADS.indexOf(el.textContent.trim()) >= 0;
+                return;
+            }
             if (sec < 0) return;
             el.dataset.msec = String(sec);
             if (el.tagName === 'H3') {
-                // "1. Valuation (22% of final score)" - a numbered category, not "Step 1: ..."
-                inSub = /^\d+\.\s/.test(el.textContent.trim());
+                // "1. Valuation (22% of final score)" - a numbered category, not "Step 1: ..." -
+                // and the sub-headings of a section the generator names
+                inSub = subSec || /^\d+\.\s/.test(el.textContent.trim());
                 if (inSub) {
                     sub++; el.dataset.msubHead = String(sub); el.classList.add('m-acc3');
                     el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
@@ -15940,6 +16078,11 @@ def _js_phone() -> str:
             methSetOpen(body, i, i === 0);
         });
         for (let k = 0; k <= sub; k++) methSetSub(body, k, false);
+        const whole = heads.map((h, i) => METHOD_WHOLE.indexOf(h.textContent.trim()) >= 0 ? String(i) : null).filter(Boolean);
+        body.querySelectorAll('p, li').forEach(p => {
+            const top = p.closest('[data-msec]');
+            if (top && whole.indexOf(top.dataset.msec) < 0) methFoldPara(p);
+        });
         const tools = document.createElement('div');
         tools.className = 'method-tools';
         tools.innerHTML = '<button type="button" class="method-all" aria-pressed="false">Open all sections</button>';
@@ -15953,12 +16096,16 @@ def _js_phone() -> str:
             // rather than wherever the shorter page leaves the reader
             h.scrollIntoView({ block: 'start' });
         };
+        const flipPara = lead => methSetPara(lead.parentNode, lead.getAttribute('aria-expanded') !== 'true');
         body.addEventListener('click', e => {
+            const lead = e.target.closest && e.target.closest('.m-lead');
+            if (lead) { flipPara(lead); return; }
             const h = e.target.closest && e.target.closest('h2.m-acc, h3.m-acc3');
             if (h && h.parentNode === body && !e.target.closest('a')) flip(h);
         });
         body.addEventListener('keydown', e => {
             if (e.key !== 'Enter' && e.key !== ' ') return;
+            if (e.target.matches && e.target.matches('.m-lead')) { e.preventDefault(); flipPara(e.target); return; }
             const h = e.target.matches && e.target.matches('h2.m-acc, h3.m-acc3') ? e.target : null;
             if (h) { e.preventDefault(); flip(h); }
         });
@@ -16004,7 +16151,9 @@ def _js_phone() -> str:
         if (rc && rc.nodeType === 1 && typeof MutationObserver !== 'undefined') new MutationObserver(syncFiltersPhone).observe(rc, { childList: true, characterData: true, subtree: true });
         syncFiltersPhone();
     })();
-"""
+""".replace("__METHOD_FOLD__", json.dumps([list(f) for f in METHOD_FOLD])).replace(
+        "__METHOD_SUBHEADS__", json.dumps(list(METHOD_SUBHEADS))).replace(
+        "__METHOD_WHOLE__", json.dumps(list(METHOD_WHOLE)))
 
 
 def main():

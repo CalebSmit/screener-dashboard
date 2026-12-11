@@ -663,8 +663,12 @@ opens what it targets and print shows all. Do not put either fold back inside a 
 opened to 15,947 words on a wide screen, 950 now) - the Overview open, every other section a heading,
 each of the eight categories a heading inside its section (`foldMethodology`, `h3.m-acc3`), "Open all
 sections" for a reader who wants the browser's find; **a browser test that reads a section's text on
-screen opens it first** (`methAll(true)`). Phases 2 and 3 are `plan/methodology-fewer-words.md`. The
-queue is `OWNER_FOCUS.md`'s 2026-12-09 item.
+screen opens it first** (`methAll(true)`). **Inside a section a long paragraph opens from its bold
+lead**: `generate_dashboard.METHOD_FOLD` names the ones that fold (with the first sentence kept where
+it is the page's verdict) and `METHOD_KEEP` the ones that stay whole and why; **a paragraph over 100
+words on neither list fails `tests/test_overview_reading_order.py`**, and nothing in the Overview or
+under Limitations folds. Phase 3 is `plan/methodology-fewer-words.md`. The queue is `OWNER_FOCUS.md`'s
+2026-12-09 item.
 
 **A row of like things may scroll sideways on a phone** - owner direction, 2026-12-08: *"consider making
 things scrollable to the right and left, so it reduces how long everything is."* First used on

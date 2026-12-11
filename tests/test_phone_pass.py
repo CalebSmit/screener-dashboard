@@ -200,7 +200,8 @@ def test_on_a_wide_screen_nothing_is_folded_by_the_phone_pass(browser):
 METH_OPEN_WORDS = 1100       # words on screen when the Methodology opens: 15,947 at 1440px before 2026-12-10, 950 after
 METH_JS = """() => { const b = document.querySelector('#methodology-modal .methodology-body');
     const W = t => (t.trim().match(/\\S+/g) || []).length, on = e => e.getClientRects().length > 0;
-    const hs = [...b.children].filter(e => e.tagName === 'H2'), cs = [...b.querySelectorAll('h3.m-acc3')];
+    const hs = [...b.children].filter(e => e.tagName === 'H2');
+    const cs = [...b.querySelectorAll('h3.m-acc3')].filter(h => /^\\d+\\.\\s/.test(h.textContent.trim()));    // the numbered categories
     return { n: hs.length, expanded: hs.map(h => h.getAttribute('aria-expanded')), headsOn: hs.filter(on).length,
              words: W(b.innerText), all: W(b.textContent),
              cats: cs.length, catsOn: cs.filter(on).length, catsOpen: cs.filter(h => h.getAttribute('aria-expanded') === 'true').length,
@@ -250,6 +251,7 @@ def test_the_methodology_opens_to_its_headings_at_every_width(browser, width, he
         page.evaluate("document.querySelector('#methodology-modal .method-all').click()")
         got = page.evaluate(METH_JS)
         assert got["folded"] == 0 and got["catsOpen"] == cats and got["expanded"] == ["true"] * n
+        assert page.evaluate("document.querySelectorAll('#methodology-modal .m-para:not(.m-open)').length") == 0
         assert got["all_label"] == "Close all sections" and got["words"] > 0.95 * got["all"]
         page.evaluate("document.querySelector('#methodology-modal .method-all').click()")
         got = page.evaluate(METH_JS)
@@ -272,6 +274,92 @@ def test_the_methodology_opens_to_its_headings_at_every_width(browser, width, he
         page.emulate_media(media="print")
         hidden = page.evaluate("[...document.querySelectorAll('#methodology-modal .m-folded:not(hr), #methodology-modal .m-folded3:not(hr)')].filter(e => getComputedStyle(e).display === 'none').length")
         assert hidden == 0, f"{hidden} folded parts of the methodology would not print"
+        page.emulate_media(media="screen")
+        assert _no_sideways_scroll(page)
+        assert not errors, errors
+    finally:
+        ctx.close()
+
+
+# Words on screen in an opened category with its long paragraphs behind their leads. Before
+# 2026-12-10's second pass: Quality 1,101, Momentum 652, Valuation 663, Risk 514, Growth 804, Investment 795.
+PARA_BUDGETS = {"1. Valuation": 360, "2. Quality": 600, "3. Growth": 290, "4. Momentum": 500, "5. Risk": 260, "8. Investment": 190}
+PARA_JS = """() => { const b = document.querySelector('#methodology-modal .methodology-body');
+    const W = t => (t.trim().match(/\\S+/g) || []).length, on = e => e.getClientRects().length > 0;
+    // every section and sub-heading open, every long paragraph as the page leaves it
+    b.querySelectorAll('h2.m-acc').forEach(h => methSetOpen(b, h.dataset.msecHead, true));
+    b.querySelectorAll('h3.m-acc3').forEach(h => methSetSub(b, h.dataset.msubHead, true));
+    const secOf = p => { let n = p; while (n.parentNode !== b) n = n.parentNode;
+        return b.querySelector('h2[data-msec-head="' + n.dataset.msec + '"]').textContent.trim(); };
+    const paras = [...b.querySelectorAll('.m-para')].map(p => { const lead = p.querySelector('.m-lead'), more = p.querySelector('.m-more'), tail = lead.querySelector('.m-tail');
+        return { lead: lead.textContent.trim(), shown: p.innerText.replace(/\\s+/g, ' ').trim(), sec: secOf(p), moreOn: on(more), behind: W(more.textContent),
+                 role: lead.getAttribute('role'), tab: lead.getAttribute('tabindex'), exp: lead.getAttribute('aria-expanded'),
+                 leadH: lead.getBoundingClientRect().height, tailLines: tail.getClientRects().length }; });
+    const cats = {};
+    b.querySelectorAll('h3.m-acc3').forEach(h => { cats[h.textContent.trim()] =
+        [...b.querySelectorAll('[data-msub="' + h.dataset.msubHead + '"]')].filter(e => e.parentNode === b && on(e)).reduce((s, e) => s + W(e.innerText), 0); });
+    const whole = t => [...b.querySelectorAll('p, li')].filter(p => p.textContent.trim().indexOf(t) === 0).map(p => p.classList.contains('m-para') || !!p.closest('.m-para'));
+    return { paras, cats, words: W(b.innerText), all: W(b.textContent),
+             caveats: [whole('Known weakness.'), whole('Among large companies, and lately.'), whole('Rationale.'), whole('Note on the limits of this data')] }; }"""
+
+
+@needs_browser
+@pytest.mark.parametrize("width, height", [(1440, 900), (375, 812)])
+def test_inside_a_section_a_long_paragraph_opens_from_its_bold_lead(browser, width, height):
+    """Plan phase 2. After the first pass an opened category was still 430 to 1,100 words, most of it
+    two or three long paragraphs under the table. Each of those is now its bold lead - with its first
+    sentence where that sentence is the page's verdict - and opens from it. The lists are the
+    generator's (METHOD_FOLD, METHOD_KEEP); the document's side is tests/test_overview_reading_order.py."""
+    ctx, page, errors = _open(browser, width, height)
+    try:
+        page.evaluate("openMethodology()")
+        page.wait_for_function("document.querySelectorAll('#methodology-modal .methodology-body h2.m-acc').length > 0", timeout=15000)
+        got = page.evaluate(PARA_JS)
+        paras = got["paras"]
+        if not paras:
+            pytest.skip("MISSING DATA: the methodology on this page has none of the paragraphs METHOD_FOLD names")
+        # one folded paragraph per rule, each a button that says it is closed, none in a section kept whole
+        assert len(paras) == len(gd.METHOD_FOLD), [p["lead"] for p in paras]
+        for p in paras:
+            rules = [(lead, kept) for lead, kept in gd.METHOD_FOLD if p["lead"].startswith(lead)]
+            assert rules, p["lead"]
+            assert (p["role"], p["tab"], p["exp"], p["moreOn"]) == ("button", "0", "false", False), p
+            assert p["sec"] not in gd.METHOD_WHOLE, p
+            assert p["behind"] >= 80, f"{p['lead']!r} hides only {p['behind']} words: a paragraph this short is not folded"
+            kept = [k for _, k in rules if k and p["shown"].endswith(k)]
+            if all(k is None for _, k in rules):
+                assert p["shown"] == p["lead"], p["shown"]
+            else:
+                assert len(kept) == 1 and len(p["shown"].split()) <= len(p["lead"].split()) + 30, p["shown"]
+            assert p["tailLines"] == 1, f"the chevron of {p['lead']!r} sits alone on a line"
+            if width <= 760:
+                assert p["leadH"] >= 40, f"{p['lead']!r} is a {p['leadH']}px tap target"
+        # the caveats and the Rationale are whole
+        assert all(c and not any(c) for c in got["caveats"]), got["caveats"]
+        assert got["all"] - got["words"] >= 3500, "the long paragraphs are not behind their leads"
+        for cat, budget in PARA_BUDGETS.items():
+            name = next(k for k in got["cats"] if k.startswith(cat))
+            assert got["cats"][name] <= budget, f"{name} opens to {got['cats'][name]} words"
+        # a sub-heading of a section the generator names opens like a category
+        subs = page.evaluate("""names => { const b = document.querySelector('#methodology-modal .methodology-body');
+            return [...b.querySelectorAll('h2.m-acc')].filter(h => names.includes(h.textContent.trim()))
+                .map(h => [...b.querySelectorAll('h3.m-acc3[data-msec="' + h.dataset.msecHead + '"]')].length); }""", list(gd.METHOD_SUBHEADS))
+        assert subs and all(n >= 3 for n in subs), subs
+        # it opens from the lead by pointer, closes by keyboard, and "Open all sections" opens every one
+        first = "#methodology-modal .m-para .m-lead"
+        page.evaluate("document.querySelector('#methodology-modal .m-para .m-tail').click()")
+        assert page.get_attribute(first, "aria-expanded") == "true"
+        assert page.evaluate("document.querySelector('#methodology-modal .m-para .m-more').getClientRects().length") > 0
+        page.focus(first)
+        page.keyboard.press("Enter")
+        assert page.get_attribute(first, "aria-expanded") == "false"
+        page.evaluate("methAll(true)")
+        assert page.evaluate("[...document.querySelectorAll('#methodology-modal .m-lead')].every(l => l.getAttribute('aria-expanded') === 'true')")
+        page.evaluate("methAll(false)")
+        assert page.evaluate("document.querySelectorAll('#methodology-modal .m-para.m-open').length") == 0
+        # paper shows every paragraph whole
+        page.emulate_media(media="print")
+        assert page.evaluate("[...document.querySelectorAll('#methodology-modal .m-more')].every(m => getComputedStyle(m).display !== 'none')")
         page.emulate_media(media="screen")
         assert _no_sideways_scroll(page)
         assert not errors, errors
