@@ -14448,3 +14448,11 @@ above) had already shortened the research text; this folds it. Nothing it decide
 - Gate 3: `index.html` 1,009,711 bytes; `node --check` passes on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`.
 - Gate 4: `git status --porcelain` empty.
 - Gate 5: `python scripts/rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests 381 passed; PUBLISHED CLAIMS: PASS, 2549 passed; published files restored byte for byte).
+
+### After the merge
+- Merged to `main` as eefbbae, pushed, tagged `good/2026-12-10-owner-before-you-decide`; branch
+  deleted; marker removed about 21:50, hours before the 02:00 data run.
+- **Live site checked** (32 s after the push), Expedia's sheet in a browser at both widths: 354 words
+  on screen, 1,534px at 1440px and 2,368px at 375px; four headings ("What the research says" x3, "How
+  this is worked out"), no research paragraph on screen closed, no sideways overflow, no page errors -
+  the local build's numbers.
