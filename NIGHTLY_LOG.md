@@ -14981,3 +14981,11 @@ The session then gave the lab day to the owner's item, which outranks it.
   days back. Your call; I have left it open.
 - Nothing to decide on the watchdog. Its 12-09 alarm was right; its 12-10 update was a day early, and it
   is fixed.
+
+### Gates (tree at `741e14a` plus this log)
+
+1 **4836 passed / 1 skipped** (baseline 4832; +4 new tests). 2 DRY-RUN PASSED. 3 `index.html` 1,022,096
+bytes; the three payload files byte-identical to `origin/main`; `test_payload_parse_gate` 20 passed
+(`node --check` is refused by this session's tool guard; the runner runs it). 5 `rehearse_publish.py
+--changed-since origin/main` **REHEARSAL PASSED** (page tests and claims gate pass; files restored byte for
+byte). 4 clean; branch pushed, not merged.
