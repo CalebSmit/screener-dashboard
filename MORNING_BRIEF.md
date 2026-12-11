@@ -1,4 +1,4 @@
-# Morning Brief - Thursday 10 December 2026, 13:42
+# Morning Brief - Thursday 10 December 2026, 18:33
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -7,22 +7,22 @@ history is in `NIGHTLY_LOG.md`.
 
 | | |
 |---|---|
-| Data run (2 AM) | **refused by its publish gates (health check)** - last ran today |
+| Data run (2 AM) | **completed** - last ran today |
 | Code session (latest) | **completed** - last ran today |
-| Dashboard data from | 2026-12-07 02:00 |
-| Stocks scored | 499 |
-| With a price | 499/499 |
-| With an analyst target | 497/499 |
-| Top 5 | EXPE, HST, VLO, APA, EG |
-| Ranking's lean on growth | -0.013 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
+| Dashboard data from | 2026-12-10 18:00 |
+| Stocks scored | 498 |
+| With a price | 498/498 |
+| With an analyst target | 496/498 |
+| Top 5 | HST, APA, EG, MPC, EXPE |
+| Ranking's lean on growth | +0.001 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
 | Shipped to readers | 24 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 6 of 8 needed at the 1m horizon (64 rows, but overlapping windows are not independent; 165 rows across all horizons), newest 1m run date 2026-11-04 (36 days ago, bound 40) |
-| Context signals | up to 1 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 456/456 within 0.5%; operating cash flow 442/443 within 0.5%; net income 430/454 within 0.5%; market value 447/483 within 5%; 27 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 6 days ago |
-| Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); EXPE (#4: equity 6.2% of assets); BBY (#9: a period behind its filings); PSX (#10: net income 1.28x after-tax operating income); NTAP (#11: a period behind its filings); DXCM (#13: operating cash flow 36% off the filing); TPR (#14: equity 5.2% of assets); CF (#25: net income 15% off the filing) |
-| Data run timing | **21 min** total; slowest `fetch.tickers` 656 s, `snapshot` 260 s, `fetch.retry` 133 s; **41 tickers rate-limited** |
+| Evidence for weight changes | 6 of 8 needed at the 1m horizon (66 rows, but overlapping windows are not independent; 174 rows across all horizons), newest 1m run date 2026-11-06 (34 days ago, bound 40) |
+| Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
+| Inputs vs SEC filings | total assets 457/457 within 0.5%; operating cash flow 443/444 within 0.5%; net income 431/455 within 0.5%; market value 448/484 within 5%; 28 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 7 days ago - **see the ATTENTION note below** |
+| Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); EXPE (#5: equity 6.2% of assets); BBY (#8: a period behind its filings); PSX (#9: net income 1.28x after-tax operating income); CF (#11: net income 15% off the filing); NTAP (#12: a period behind its filings); TPR (#13: equity 5.2% of assets); DXCM (#16: operating cash flow 36% off the filing) |
+| Data run timing | **26 min** total; slowest `fetch.tickers` 686 s, `snapshot` 303 s, `context.options_pass` 220 s; **33 tickers rate-limited** |
 | Code-session login | 2026-12-30 20:32 (20 days) |
-| Context coverage | options usable 422/499 (77 quotes-closed) - insider from SEC 499/499 - earnings variability 438 |
+| Context coverage | options usable 432/498 - insider from SEC 498/498 - earnings variability 438 |
 
 ## Coming up
 
@@ -35,12 +35,13 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## Things that needed attention
 
-- Run is DEGRADED. Refusing to publish.
-- Run discarded by health check - the live dashboard is unchanged.
+- ok   ATTENTION - 1 stock(s) now carry a market value implying a share count over 10% from the one their filings report, which the published page does not: DELL +11.6%. Usually a completed acquisition or a split: the market value is right and every valuation ratio built on it has moved, while the earnings behind those ratios have not. Not a refusal - see research/2026-11-09-share-counts-and-corporate-actions.md.
 - GATE 5 note: ENGINE CHANGED since run d6b47dd892a7 was scored (filed_revenue.py, market_context.py, run_screener.py, track_record.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `a035fb9 data: screener run 2026-12-10 - 498 scored, top: HST APA EG MPC EXPE`
+- `a7265bf brief: code session 2026-12-10-midday`
 - `2a0fa26 NIGHTLY_LOG 2026-12-10 (13:00): Before you decide shortened; owner item 3 done`
 - `4564b0f Before you decide: 'dispose of shares', not 'sell' (the advice ban)`
 - `59bb88a test: Before you decide research paragraphs hold their budgets and keep their sources`
@@ -54,8 +55,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `38d7f75 rebuild page: revenue-source footer span and notes (payload byte-identical)`
 - `c58f528 docs: filed revenue built - note progress, CLAUDE.md constraint, owner item`
 - `a9aef30 METHODOLOGY_CHANGELOG: revenue from the filings when Yahoo serves none`
-- `112fa4b wip: filed revenue - provenance keeps its signature (PROV_TICKER); inventory`
-- `8ad3c29 wip: filed revenue - claims registered, wiring and page tests`
 
 ## The session's own account
 
@@ -112,4 +111,4 @@ If a run says **refused by its publish gates** or **held back by its gates**, th
 gates working: the live dashboard was left untouched rather than published with bad data.
 `logs/` has the detail, and `ROLLBACK.md` covers undoing anything.
 
-<!-- run-status {"date":"2026-12-10","inputs":["beneish_m_score","ev_sales","revenue_cagr_3yr","revenue_growth"],"kind":"inputs_missing","published":false,"v":1} -->
+<!-- run-status {"date":"2026-12-10","published":true,"v":1} -->
