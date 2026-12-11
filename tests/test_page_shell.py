@@ -624,6 +624,7 @@ def test_a_missing_address_gets_the_sites_own_404_with_a_way_to_the_stock(browse
         assert resp.status == 404
         assert page.inner_text("h1") == "There is no page at this address"
         page.wait_for_selector("#ticker-hint", state="visible", timeout=WAIT)
+        # detail: "#stock=" here is the 404 page's link, read as an href; no sheet is opened.
         assert page.get_attribute("#ticker-hint a", "href") == "/screener-dashboard/#stock=MSFT"
         hrefs = page.evaluate("[...document.querySelectorAll('.ways a')].map(a => a.getAttribute('href'))")
         assert hrefs == ["/screener-dashboard/", "/screener-dashboard/research.html", "/screener-dashboard/lab.html"]

@@ -80,6 +80,47 @@ def test_every_module_that_renders_the_sheet_settles_the_prewarm():
     )
 
 
+# A sheet's figures through the formula, its metric rows, "Why it ranks here" and its reported
+# figures ride dashboard_detail.js, whose arrival redraws the sheet (CLAUDE.md, "dashboard_detail.js").
+OPENS_A_SHEET = ("openStockDetail(", "#stock=")
+WAITS_FOR_DETAIL = ("detail_loaded(", "dataset.detail", "DETAIL_LOADED", "ensureDetail(")
+DETAIL_NOTE = re.compile(r"#\s*detail:\s*\S.{20,}")
+
+
+def test_every_module_that_opens_a_sheet_waits_for_the_detail_file_or_says_why():
+    """2026-12-11 retrospective. The detail file's arrival raced a browser test three times in six
+    days (11-26 13:00 gate 1, 11-30 13:00 gate 1, the 12-01 baseline), each fixed in the test that
+    failed; and `test_every_panel_reads_clean` had never read the panels the file fills (2,210
+    characters a sheet against 3,605). The `# clock:` rule's shape: a module that opens a sheet
+    waits for the file, or states in a `# detail:` note why nothing it reads needs it."""
+    offenders = []
+    for p in _browser_modules():
+        if p.name == Path(__file__).name:
+            continue
+        t = p.read_text(encoding="utf-8", errors="replace")
+        if not any(m in t for m in OPENS_A_SHEET):
+            continue
+        if any(m in t for m in WAITS_FOR_DETAIL) or DETAIL_NOTE.search(t):
+            continue
+        offenders.append(p.name)
+    assert not offenders, (
+        f"these browser modules open a stock's sheet without waiting for dashboard_detail.js and "
+        f"without saying why they need not: {offenders}. Call tests.sheet_warm.detail_loaded(page) "
+        f"before reading the sheet, or add a '# detail: <what is read and why it is first paint>' note.")
+
+
+def test_the_detail_sweep_sees_a_module_that_does_neither(tmp_path, monkeypatch):
+    bare = tmp_path / "test_bare.py"
+    bare.write_text("from playwright import sync_api\npage.evaluate(\"openStockDetail('X')\")\n",
+                    encoding="utf-8")
+    monkeypatch.setattr(sys.modules[__name__], "_browser_modules", lambda: [bare])
+    with pytest.raises(AssertionError, match="test_bare.py"):
+        test_every_module_that_opens_a_sheet_waits_for_the_detail_file_or_says_why()
+    bare.write_text(bare.read_text(encoding="utf-8") + "# detail: reads only the ticker, first paint\n",
+                    encoding="utf-8")
+    test_every_module_that_opens_a_sheet_waits_for_the_detail_file_or_says_why()
+
+
 def test_the_three_modules_fixed_today_still_settle_it():
     """Named deliberately. The sweep above passes for a module that opens a stock, and a future
     edit could add an open to one of these three while dropping the settle - which would read as

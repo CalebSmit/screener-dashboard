@@ -153,6 +153,8 @@ def test_each_leader_card_prints_the_words_for_its_own_scores(page, data):
         assert c["lo"] == [gd.TRAIT_WORDS[k][1] for k in want["lo"]], (c, want)
 
 
+# detail: the sheet is read for its score row's traits (#modal-score-row .msr-traits), drawn from
+# first-paint scores; nothing read waits on dashboard_detail.js.
 _SHEET_JS = """t => { openStockDetail(t); const h = document.querySelector('#modal-score-row .msr-traits');
     const out = { hi: [...h.querySelectorAll('.tr-hi')].map(e => [e.querySelector('.tr-cat').textContent, e.lastChild.textContent]),
                   lo: [...h.querySelectorAll('.tr-lo')].map(e => [e.querySelector('.tr-cat').textContent, e.lastChild.textContent]),
