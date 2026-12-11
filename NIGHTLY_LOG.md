@@ -14551,3 +14551,74 @@ item 4 of his 2026-12-09 queue. Nothing an earlier session decided today is reve
   `lab.html` 1,219 / 4,498px and 1,124 / 3,449px, four tables shut, no card body on screen. No
   sideways overflow, no page errors - the local build's numbers. The Methodology's new summary is
   in the served page.
+
+## 2026-12-10 (owner-run, night) - "Fewer words" item 5 planned: the Methodology's body
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-10_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-10_180001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (66 rows, but overlapping windows are not independent; 174 rows across all horizons), newest 1m run date 2026-11-06 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **59 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 57d. Shipped to readers: 26 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+Owner-run, from 22:01 CST, `logs/.owner-session` held and removed at the end. The owner's "Yes, plan
+it" to "Plan the cut of the Methodology's body next?". A plan and a measurement; nothing built, no
+page changed.
+
+### Did
+- **`plan/methodology-fewer-words.md`** - four phases, the first two with no text change.
+- **Measured** (`research/measurements/2026-12-10-methodology-words.py`, off the generator; the
+  on-screen figures in a browser):
+  - Words on screen when the Methodology opens: **15,947 at 1440px** (column 39,653px), 901 at 375px
+    (4,809px). A phone folds every section but the Overview; a wide screen folds nothing.
+  - **42 paragraphs over 100 words hold 7,340 words**, over half the prose (13,641 outside tables).
+  - **At least 47% of the words (7,477) are pinned** - five consecutive words shared with a test,
+    `claims.py` or the publish gate. That is a floor; at most 8,294 are free.
+  - 1,672 words are in sentences carrying a date (decision history), 1,137 pinned.
+  - Sentences are not repeated across sections (51 eight-word runs); ideas are.
+- **The plan in one line each:** 1, the dialog folds at every width and each category is its own
+  heading (aim 15,947 -> about 900 on open); 2, a long paragraph opens from its own bold lead, with
+  caveats on a named keep list and "Among large companies" keeping its first sentence; 3, cut the
+  free prose over four sessions (aim 16,345 -> about 14,000); 4, the decision history - the owner's
+  choice, default is to leave it folded.
+- `OWNER_FOCUS.md`: item 5 added to the 2026-12-09 queue, with the one decision that is his.
+
+### Tests
+- None added; nothing a test could hold changed.
+
+### Evidence / research
+- Owner direction (2026-12-09 "Fewer words"; his yes to planning this). No methodology change.
+
+### Methodology changed
+- None.
+
+### Tried and rejected
+- **Planning to move the decision history to `METHODOLOGY_CHANGELOG.md` outright:** the page names
+  the changelog seven times and links it nowhere, so today that would hide the history from a
+  reader. Left as the owner's choice (publish the changelog as a page first, or keep it folded).
+- **Folding by word count alone:** Size's "Known weakness" and Revisions' note on its data are over
+  or near the line and are caveats. The plan uses two named lists and a test that every long
+  paragraph is on one.
+- **Folding an "Among large companies" paragraph whole:** it would leave the textbook claim in the
+  Rationale on screen and its qualifier behind a tap.
+- A larger aim for phase 3: half the words are pinned, and "Why it ranks here" got 28% against an
+  aim of half for that reason.
+
+### Set aside
+- 13:00's Next 1 (the first switched run in the filed-revenue note's section 9.5, FITB's 3-year
+  revenue row, close or keep the revenue owner item): the next scheduled session's.
+- The options card's quote time inside its folded paragraph: open.
+
+### Next
+1. 13:00's Next 1 (above).
+2. Friday 2026-12-11: lab or retrospective per the rotation.
+3. **Phase 1 of `plan/methodology-fewer-words.md`** - one session, presentation only. Start by
+   re-running the measurement and opening the dialog at 1440px and 375px.
+4. The options card's quote time, lifted into the visible line.
+
+### Ship gates
+- Gate 1: `python scripts/run_tests.py tests/ test_screener.py -q` - 4823 passed, 1 skipped (326.5 s), on the committed tree (35117e8).
+- Gate 2: `python run_screener.py --dry-run` - DRY-RUN PASSED.
+- Gate 3: `index.html` 1,009,473 bytes; `node --check` passes on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`.
+- Gate 4: `git status --porcelain` empty.
+- Gate 5: `python scripts/rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests 381 passed; PUBLISHED CLAIMS: PASS, 2549 passed). `ENGINE CHANGED` is the earlier evening's overview prose in `run_screener.py`, not this branch, which adds a plan and a measurement script.
+
+### After the merge
+- Merged to `main`, pushed, tagged `good/2026-12-10-owner-methodology-plan`; branch deleted; marker
+  removed about 22:35, hours before the 02:00 data run. No page changed, so there is nothing on the
+  live site to check.

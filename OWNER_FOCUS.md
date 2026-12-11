@@ -67,8 +67,19 @@ Two things still outrank this file, and neither is negotiable:
      place. A phone is unchanged on both (617 words / 3,140px; 1,124 / 3,449px). The Methodology's
      opening summary is 576 -> 533 words, a light trim: its two long bullets (the trap flags, the line
      on testing) are registered claims and were left word for word.
-     **Not done, and the largest count left: the Methodology's body, 15,993 words.** It needs its own
-     plan - most of it is registered claims - and is the next item if you want it.
+  5. **The Methodology's body - PLANNED 2026-12-10 (owner-run, night), not built:
+     `plan/methodology-fewer-words.md`.** Measured: 15,947 words on screen when it opens at 1440px,
+     down 39,653px (a phone opens to 901 words - it already folds); 42 paragraphs over 100 words hold
+     7,340 of them; at least 47% of the words are held in place by a test or a registered claim.
+     So: **phase 1** folds it on a wide screen as on a phone, each of the eight categories its own
+     heading (aim 15,947 -> about 900 on open, no text changed); **phase 2** opens each long
+     paragraph from its own bold lead, caveats excepted (an opened category 430-1,100 words -> 110-440);
+     **phase 3** cuts the free prose over four sessions (aim 16,345 -> about 14,000 - modest, because
+     half is pinned). **One decision is yours, and nothing waits on it:** the page tells the history
+     of its decisions in 1,672 words and names the changelog seven times without linking it. Leave
+     that history folded on the page (the default), or publish the changelog as its own page and cut
+     each passage to a sentence and a link (about 1,100 more words off, a dozen registered claims
+     re-pointed)?
   **What a word count may never do:** shorten a caveat until it stops saying the thing. "Read with
   care", the hero's tested line, "too short to judge" and the disclaimers are edited by reading them.
 
