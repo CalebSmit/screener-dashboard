@@ -1,0 +1,165 @@
+# The Methodology in fewer words
+
+**Opened 2026-12-10 (owner-run).** Item 5 of the owner's "Fewer words" queue (`OWNER_FOCUS.md`,
+2026-12-09: *"there is just way too many words everywhere. everything needs to be consise and to the
+point."*). The Methodology is the largest count a reader meets on the site by a factor of three.
+
+**Nothing in this plan changes how a stock is scored.** It changes how the page that explains the
+scoring is laid out and worded. No phase needs a `METHODOLOGY_CHANGELOG.md` entry.
+
+## What was measured (2026-12-10)
+
+Re-measure before trusting any of it: `python research/measurements/2026-12-10-methodology-words.py`
+(the document), and open the dialog in a browser for the on-screen figures.
+
+| | 1440px | 375px |
+|---|---|---|
+| Words on screen when the Methodology opens | **15,947** | 901 |
+| Height of the dialog's column | **39,653px** | 4,809px |
+
+- A phone already folds every section but the Overview under its heading (2026-11-22). **A wide
+  screen folds nothing** - it shows all 18 sections in one column beside a contents rail.
+- **42 paragraphs are longer than 100 words and hold 7,340 words** - over half the prose (13,641
+  words outside tables). The longest are 376, 303, 292, 276 and 273 words. Almost every one starts
+  with a bold lead that already says what is inside: "How bank P/B is computed.", "Among large
+  companies.", "Why the weight stays at 13%."
+- **At least 47% of the words (7,477) are held in place by a test or a registered claim**; at most
+  8,294 are free. The script's test is "five consecutive words also appear in a test, `claims.py` or
+  the publish gate", so the pinned figure is a floor: a sentence it calls free still has to be read
+  with the tests before it is cut. Of the long paragraphs' words, 62% are pinned.
+- 1,672 words sit in sentences that carry a date - the history of a decision ("Reviewed on
+  2026-10-13, when a proposal..."). 1,137 of them are pinned.
+- Sentences are not repeated (51 eight-word runs appear in two sections). What repeats is ideas: the
+  two kinds of earnings per share are explained under Defensibility and again as Limitation 2;
+  coverage under Step 4 and again under Data quality safeguards.
+
+Where the words are, largest first:
+
+| Section | Words | Free at most |
+|---|---|---|
+| The 8 factor categories (Quality 1,101; Growth 804; Investment 795; Valuation 663; Momentum 652; Revisions 563; Risk 514; Size 430) | 5,733 | 2,758 |
+| How the score is calculated | 1,616 | 858 |
+| Limitations | 1,187 | 546 |
+| Data quality safeguards | 1,058 | 438 |
+| Defensibility and transparency | 1,000 | 429 |
+| Bank-specific scoring | 963 | 381 |
+| Design decisions (one table) | 944 | 558 |
+| Overview | 863 | 454 |
+| Words this page uses | 662 | 525 |
+| Five sections about the Excel file and the command line (Outputs, Portfolio construction, Factor-exposure diagnostics, Reproducibility, Running it yourself) | 823 | 677 |
+| The rest (traps, Piotroski, Data sources) | 903 | 669 |
+
+## What that says about how to do it
+
+Half the words cannot simply be deleted, and the half that can is spread thin. So the order is the
+one that worked on Market backdrop, Before you decide, the tested page and the lab: **put the words
+behind headings first, then cut what is free, and edit a pinned sentence only by reading it with its
+test.** Phases 1 and 2 change no text at all and take most of the words off the screen; phase 3 is
+the slower work of actually removing them.
+
+## Phase 1 - the dialog folds at every width. One session, no text changes.
+
+A wide screen gets what a phone has: the Overview open, every other section a heading that opens.
+
+- `generate_dashboard`'s phone accordion (`h2.m-acc`, `.m-folded`) runs at every width. The contents
+  rail stays on wide screens and opens the section it names; an in-text link opens its target, as it
+  does on a phone now.
+- **"The 8 factor categories" opens to eight headings, not 5,700 words**: each category (`h3`) is
+  its own heading that opens. This is new on a phone too.
+- Print shows everything. Ctrl+F: say plainly in the log that a folded section is not found by the
+  browser's own search unless "Open all" is used - so add an **Open all / Close all** control beside
+  the contents, as the workings have.
+- Limitations stays folded, as on a phone today: the Overview's "What it cannot do" and its line on
+  testing are on screen without a tap and point to it. *If the owner would rather Limitations stand
+  open on a wide screen, that is one line.*
+
+**Aim:** words on open at 1440px 15,947 -> about 900; height 39,653px -> under 5,000px.
+**Tests:** 9 modules open the Methodology in a browser (`tests/test_page_round_two.py` has 14 uses).
+Each wide-screen test that reads a section's text has to open it first - the change made to the lab's
+table test on 2026-12-10. Add a wide-screen budget to `tests/test_fewer_words.py`.
+
+## Phase 2 - inside a section, a long paragraph opens from its own lead. One session, no text changes.
+
+After phase 1 an opened category is still 430 to 1,100 words. Most of that is two or three long
+paragraphs under the table.
+
+- A paragraph that starts with a bold lead and is longer than 100 words shows the lead as a heading
+  that opens - the treatment "What the research says" has elsewhere. What stays on screen in a
+  category: the question it answers, the table, the Rationale.
+- Three kinds get folded: **evidence** ("Among large companies", "What the research says"),
+  **how an exception is computed** ("How bank P/B is computed", "A quarter the source never
+  published", "One company, one line") and **why a decision stands** ("Why the weight stays at 13%",
+  "Why not Sharpe and Sortino?", "Why it is its own category").
+- **A caveat is never folded.** Size's "Known weakness", Revisions' "Note on the limits of this
+  data", every item under Limitations and the Overview stay whole, whatever their length.
+- **"Among large companies" keeps its first sentence on screen.** Those paragraphs are where the
+  page says a textbook premium is mostly a small-company result. With the Rationale above them
+  citing the textbook, folding the whole paragraph would leave the claim on screen and its qualifier
+  behind a tap. The verdict stays; the figures behind it open. (The lab's tables keep their first
+  sentence for the same reason.)
+- So the rule is two named lists in the generator, not a word count alone: leads that fold and leads
+  that are kept. **A test fails when a paragraph over 100 words is on neither list**, so the next
+  long paragraph someone writes has to be classified.
+
+**Aim, words on screen in an opened section:** Quality 1,101 -> about 440; Growth 804 -> 250;
+Investment 795 -> 130; Valuation 663 -> 340; Momentum 652 -> 240; Risk 514 -> 110; Defensibility
+1,000 -> 130; How the score is calculated 1,616 -> 870.
+
+## Phase 3 - cut what is free. Four sessions, two or three sections each.
+
+This is where words are removed, and where the aim has to be modest: **about 2,000 to 2,500 words,
+taking the document from 16,345 to roughly 14,000.** "Why it ranks here" aimed for half and got 28%
+for the same reason - what is left after the free prose goes is figures and qualifiers with tests of
+their own.
+
+In this order, most free words first:
+
+1. **How the score is calculated** (858 free) and **Data quality safeguards** (438): the six steps
+   say what happens; the story of how a step used to work goes.
+2. **Words this page uses** (525 free): one line a term. The 116-word abbreviations entry becomes a
+   two-column list.
+3. **The eight categories' Rationale paragraphs and tables** (about 2,750 free across eight): one
+   category a time, the Rationale to three sentences.
+4. **Design decisions** (558 free), **Defensibility** (429), **Bank-specific scoring** (381), and the
+   ideas said twice - the second telling becomes a link to the first.
+5. **The five sections about the Excel file and the command line** (823 words, 677 free): they
+   describe a tool the reader of this page is not using. Put them under one closing heading, "If you
+   run the code", and trim them there. Not deleted: rule 7's features (weight sensitivity, factor
+   correlation, provenance) are described in them.
+
+For each: count the section's words before and after, write both in the log, and set the section's
+budget in `tests/test_overview_reading_order.py` - the module the 02:00 publish gate runs, which is
+where a check on this document has to live (gate 1 refused one in `test_fewer_words.py` on
+2026-12-10). Edit `build_screener_overview()` in `run_screener.py`, never the `.md`.
+
+**Limitations is edited by reading, not by count.** It is the page's caveat section; 641 of its
+1,187 words are pinned. Its 217-word "Fetch reliability, measured" block is a measurement record and
+may fold under phase 2; the numbered limits themselves stay whole.
+
+## Phase 4 - the history of decisions. Not started until the owner chooses.
+
+1,672 words tell when and why something changed. A methodology says what the screener does; a
+changelog says how it got there. But **`METHODOLOGY_CHANGELOG.md` is not linked from the page** - the
+Methodology names it seven times and a reader cannot open it. So moving the history there today
+would hide it, and phase 2 folds it instead.
+
+The choice, which is the owner's: **(a)** leave it folded on the page (what phases 2 and 3 do, and
+the default); or **(b)** publish the changelog as a page of its own, link it, and cut each dated
+passage to one sentence and a link. (b) takes about 1,100 more words off but rewrites or re-points a
+dozen registered claims, one at a time, each with its test - two or three sessions.
+
+## What no phase may do
+
+- Shorten a caveat until it stops saying the thing: Limitations, "Known weakness", the trap-flag
+  definition, "It has not been shown to predict returns", the lines on large companies.
+- Edit a registered claim (`claims.py`, 36 `overview.*` entries) without reading its test, or bring
+  back anything in `claims.FORBIDDEN`.
+- Quote an all-stock premium for Momentum or Growth, or the words `tests/test_large_company_evidence.py`
+  keeps out.
+- Fold the Overview, or remove a section rather than fold it.
+- Hand-edit `SCREENER_OVERVIEW.md`, `index.html` or `dashboard.html`.
+
+## Progress
+
+- 2026-12-10: measured and planned. The opening summary was already trimmed that evening (576 -> 533
+  words). Nothing else built.
