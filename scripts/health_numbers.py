@@ -153,7 +153,11 @@ def open_items(claude_md: str | None = None, today: datetime | None = None) -> l
 # under that file's "## Progress". Derived, never written by hand (rule 8: a hand-written age was
 # still saying 1 day eight days later).
 STANDING = re.compile(r"progress in `([^`]+)`")
-PROGRESS_BULLET = re.compile(r"^- \*\*(\d{4}-\d{2}-\d{2})", re.M)
+PROGRESS_BULLET = re.compile(r"^- \*\*(\d{4}-\d{2}-\d{2})(.*)$", re.M)
+# A bullet that says so in its first line records upkeep, not progress, and does not reset the clock
+# (2026-12-11 retrospective: the 12-04 library refresh, "a refresh and not an experiment", made the
+# lab read 7 days fresh when its last experiment was 16 days old).
+NOT_PROGRESS = re.compile(r"\bnot an experiment\b", re.I)
 STANDING_BOUND_DAYS = 21  # lab Fridays alternate with retrospectives: 14 days, plus one lost week
 
 
@@ -177,7 +181,8 @@ def last_advanced(claude_md: str | None = None, today: datetime | None = None,
             plan = ((root or ROOT) / s.group(1)).read_text(encoding="utf-8")
             at = plan.find("## Progress")
             dates = [datetime.strptime(d, "%Y-%m-%d").date()
-                     for d in PROGRESS_BULLET.findall(plan[at:] if at >= 0 else "")]
+                     for d, rest in PROGRESS_BULLET.findall(plan[at:] if at >= 0 else "")
+                     if not NOT_PROGRESS.search(rest)]
             dates = [d for d in dates if d <= today.date()]
             if dates:
                 days = (today.date() - max(dates)).days

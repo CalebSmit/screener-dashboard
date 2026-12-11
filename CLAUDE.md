@@ -750,7 +750,9 @@ it** (2026-11-17: six sessions in a row logged it "deferred" while it shipped on
 deferral-streak rule was about to make one of them "resolve" a programme that was not late). The
 number to read is the health line's **"last advanced N days ago"**, derived from the newest dated
 bullet under that plan's Progress (`health_numbers.last_advanced`): **past 21 days it is late, and
-then the streak rule applies** - so keep adding a dated Progress bullet when an experiment ships.
+then the streak rule applies** - so keep adding a dated Progress bullet when an experiment ships, and
+**write "not an experiment" in the first line of one that records upkeep** (a refresh, a re-read): it
+does not reset the clock (2026-12-11).
 The per-experiment record is in `DECISIONS.md` (all eight categories have one since 2026-11-06).
 Every new experiment needs a **second reader** before it counts as checked (`OWNER_FOCUS.md`,
 2026-10-20 item 2); 18 and 19 have had theirs. The lab overview's phone budget is **per row**

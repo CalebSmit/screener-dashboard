@@ -27,16 +27,19 @@ Do not rely on impressions. Go and look:
   02:00 data runs its gates refused** - for each refusal, was the page wrong or the test, and **when
   did the change it exposed ship?** Those logs are short enough to skim past. (Running record:
   10-30..11-20, 15 of ~43 slots never started, 8 of 15 runs refused; 11-20..11-27, 2 of 14 and 2 of 6 -
-  both refusals a correct page and a test that could not see a change to what the run computes.)
+  both refusals a correct page and a test that could not see a change to what the run computes;
+  11-27..12-10, 6 of 27 and 4 of 10 - one a stale test, three a real source outage rightly refused.)
 - **The watchdog's verdicts against the logs for the same days** (added 2026-11-20). `gh run list
-  --workflow loop-watchdog.yml`, then `gh run view <id> --log` for a day you know a loop failed. On
-  2026-11-13 it reported the code loop OK while its third straight day of sessions had aborted
-  before starting: the runner gave those briefs the label of a session that ran. A watchdog is
-  only as good as the label it reads.
+  --workflow loop-watchdog.yml`, then `gh run view <id> --log` for a day you know a loop failed.
+  Twice it was wrong in a way only this comparison shows: on 2026-11-13 it called the code loop OK
+  while sessions aborted before starting (it read the brief's label), and on 2026-12-10 it called a
+  day missed that the 18:00 retry published (it ran at 17:05). **A watchdog is only as good as the
+  label it reads and the hour it reads it.**
 - **`BASELINE` in the newest session logs** (added 2026-10-30) - was `main` red
   when a session arrived, and did the session notice? The 02:00 data run can
-  redden it with no commit touching code, and a session that spends its day on
-  its focus instead gets its work refused by gate 1.
+  redden it with no commit touching code. **Then ask whether the same test, or the same class of
+  test, was red before** - a fix scoped to the failing test is how the detail-file race came back
+  three times in six days (11-26..12-01).
 - **`METHODOLOGY_CHANGELOG.md`** - are methodology changes actually being
   evidenced, or are entries getting thin and formulaic?
 - **`research/`** - are the notes real research with citations, or
@@ -82,6 +85,7 @@ Do not rely on impressions. Go and look:
   | 2026-10-30 | the three **evidence** files the loop appends to (`dispersion_history.csv`, `improvement/snapshots/`, `factor_vol_history.csv` - the last read by `adjust_momentum_weight`, so it sets the *next* run's weight) had no gate on either path, and the test that excluded them asserted they were "guarded by `check_run_health.py`", which does not look at them | `tests/test_one_observation_per_run_date.py` in the publish gate |
   | 2026-11-20 | gate 5 rehearses the next publish by regenerating the page from a run **scored before the branch** - so it sees a generator change and cannot see a scoring change. The 11-19 missing-category rule passed it; the first full run under the rule was refused at 02:00 by four tests still asserting the old wording | `rehearse_publish.py` prints `ENGINE CHANGED`; `prompts/nightly.md` section 4 (a mitigation - the real closure, re-scoring the run's own `01_raw_metrics.parquet` with the branch's engine, is not built) |
   | 2026-11-27 | the `ENGINE CHANGED` warning above read a **hand-kept list of six files**; the 11-26 switch to our own implied volatilities was in `context_signals.py`, gate 5 said nothing, and the 02:00 run was refused by a test that inherited the old construction's field | `rehearse_publish.ENGINE_FILES` derived from `run_screener.py`'s imports outside the generator (22 modules) |
+  | 2026-12-11 | the watchdog judged each day at 17:00 CST, and the 18:00 data retry added on 11-10 can still publish that day - so a day the designed recovery rescued read as missed (12-10, published 18:29) | the cron moved after the retry; `tests/test_loop_watchdog.py` derives the bound from the retry's own trigger |
 
   The first four were one shape - *the strongest check guards the path that
   publishes least often*. **The fifth was a different one and is the more useful
@@ -93,7 +97,9 @@ Do not rely on impressions. Go and look:
   re-runs the generator, so it was blind to the engine. **The seventh is the sixth's mitigation
   failing the fifth's lesson:** the warning it added named six "engine" files by hand, and the
   next change the run computes lived in a seventh. **A mitigation written as a list is a new hole;
-  when you add one, derive it.**
+  when you add one, derive it.** **The eighth: a new step in one loop's schedule moves what every
+  observer of it should wait for** - so when a task is added or moved, grep for every hour-based
+  check that reads its output.
 
   Gates 1, 3 and the brief have counterparts on both paths. **Gate 2
   (`--dry-run`) and gate 4 (clean tree) deliberately do not**, and that was
@@ -103,7 +109,7 @@ Do not rely on impressions. Go and look:
   direction that matters. Do not "close" either.
 
 - **`CLAUDE.md`'s own length.** 860 -> 897 -> 1058 -> 970 -> 1036 -> 959 -> 1089
-  -> 940 -> 964 lines across eight retrospectives. It grows back by the same mechanism:
+  -> 940 -> 964 -> 1030 lines across nine retrospectives (1076 on arrival on 2026-12-11). It grows back by the same mechanism:
   an item closes and its record stays in "Open", in the one file every session
   must read before it starts. The test is not a line count but **"is anything under Open actually
   closed"** - since 2026-11-27 closed items live under `### Closed - the constraints that still
@@ -116,8 +122,8 @@ Do not rely on impressions. Go and look:
 
 - **Who is doing the work.** Count `NIGHTLY_LOG.md` entries since the last
   retrospective, split by scheduled versus owner-run. It was **11 scheduled / 44
-  owner-run** on 2026-10-16, **24 / 14** on 2026-10-30, **24 / 25** on 2026-11-20 and **11 / 2**
-  on 2026-11-27 (a one-week window) -
+  owner-run** on 2026-10-16, **24 / 14** on 2026-10-30, **24 / 25** on 2026-11-20, **11 / 2**
+  on 2026-11-27 (a one-week window) and **21 / 17** on 2026-12-11 -
   so the ratio is not a stable fact and the rotation's job changes with it. Say what
   the current split implies, and **whose changes the refused data runs came from**:
   on 2026-11-20 the one scoring change in the window was owner-run, shipped at night,
