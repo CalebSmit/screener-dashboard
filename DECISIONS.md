@@ -1486,3 +1486,90 @@ both page changes in section 5 shipped** - the hero's tested sentence states A a
 to judge", the skill-or-luck line above the return (claim `context.track_luck`,
 `tests/test_page_fourth_pass.py`). Constraint that survives: **no surface may present the ranking's
 return as a result** - phase 3's universe inherits the same framing.
+
+## 3. Backtest v2, the December builds (moved out of CLAUDE.md, 2026-12-11 retrospective)
+
+Verbatim from `CLAUDE.md` item 3 as it stood on 2026-12-11. The constraints stay there; this is the
+record behind them.
+
+*The engine's share counts - BUILT 2026-12-02 (owner-run; it was 3% of name-months with a wrong
+market value, 473 of them by more than 10x):* `pit_record.share_count` chooses among three filed
+counts with net income / EPS as referee, and `pit_record.Filed` puts each count and EPS on the
+share basis of its own **filing** date. `research/2026-11-19-engine-share-counts.md` section 8.
+**Three of its four pre-written criteria are met and one is not, and none was adjusted** - say
+"three of four" wherever it is described (two until 2026-12-03). What binds: the rule's numbers
+are pinned to the note (`tests/test_share_count_rule.py`) and **are not tuned**; **Visa's and
+Berkshire's count comes from their filings' per-class facts** (section 9f, all seven of its
+criteria met; `tests/test_class_share_count.py`) in a side file, `data/sec/pit/facts_class.parquet`,
+that is **not** in the weekly download - **re-run
+`research/measurements/2026-12-03-class-share-facts.py` before any rebuild that adds months**, or
+both go back to "unknown" when their newest count is 460 days old; it is those two tickers by
+name; Simon Property's January 2012 reads $39.9T and stands (a ceiling would be a fourth version
+written after a result); and **do not guard with the weighted-average share count alone** - it is
+the slipped figure for 56 tickers. A rebuild is `python scripts/rebuild_months.py presample main` (then
+`lookahead`): two-month shards, 176 months in 68 minutes, and a stopped run resumes where it was.
+
+*Both halves of the old "Next" were already done* (found 2026-12-03,
+`research/2026-12-03-v2-free-points-and-tag-gaps.md`): `backtest_v2.py` has recomputed the "34.1 free
+points" every month since 2026-10-15 (measured: 33.11 of 34.46, no ticker frozen; the other 1.35,
+`price_target_upside`, needs analyst targets and was never free - `tests/test_backtest_v2.py` pins it),
+and the fundamentals half is `pit_record.py` on `companyfacts` with filed dates. **Do not queue either
+again.** **XBRL tag coverage was measured and REFUSED as a build** (2026-12-03, same note sections
+6-7): of seven candidate tags only `PaymentsOfOrdinaryDividends` agreed with the live figures (~0.07
+of the 5.36 re-mixed weight-points), so it rides with the next rebuild made for another reason,
+appended *after* the existing tags' family; the EBITDA gap is not a missing tag. **Do not re-propose
+the failed candidates as near misses.** **Survivorship's free half is DONE** (2026-12-03, owner-run; note
+`research/2026-10-20-free-survivorship-sources.md` section 10): the registered universe test
+`only-size-extended` put back the 5,675 departed member-months free data covers and Size's 2012-2019
+lead went **+0.030 -> +0.003** (change -0.027, t -4.67) - by the reading fixed beforehand,
+"consistent with survivorship, **not confirming**", and its registered prediction was wrong. **Do not
+quote that lead as a finding either way, do not call the fall a confirmation, and do not re-run the
+test under another admission rule or threshold** - **not even to drop the 96 of its 5,653 added rows a
+second read found flawed on 2026-12-04** (note section 11; the page states them). **The current
+months' CB, JCI and IR rows for 2012-01..2014-04 are FIXED** (2026-12-08, 13:00: the registrant rule,
+`backtest_v2.carry_first_ciks_back`, all five pre-written criteria met -
+`research/2026-12-08-registrant-before-the-cik-column.md` section 9), which took 56 of those 96 off the
+flawed count without dropping a row: the page now says **40**, says what became of the 56, and prints
+the test's first-run figures beside the rerun's (+0.031 -> +0.005, same reading) (`tests/test_extended_universe.py`; the extended
+months live in `cache/v2_metrics_extended`, built by `python scripts/rebuild_months.py extended`, never
+in the default rebuild; a universe test is registered under `universe_tests:` before its months exist
+and runs last in `scripts/rerun_experiments.py`). **A rebuild of the current months must be followed by
+`rebuild_months.py extended`**, or the test's own "only rows were added" check reports the two builds
+apart. **4(e) MEASURED 2026-12-04** (`research/2026-12-04-pit-sector-labels.md`): **v2 ranks within
+Yahoo's sectors, the live engine within GICS**, and v2 also uses today's labels. 7.5% of stock-months
+(11.1% in 2012-2019) are in another peer group than the live engine would have used that month.
+**BUILT the same day** (second reader, 13:00): v2 ranks each month within that month's GICS sector
+(`backtest_v2.PIT_SECTORS`, a committed label file hashed as a source read at run time; all five
+pre-written criteria pass, `tests/test_pit_sectors.py`). **Do not go back to the cached months' own
+`Sector`** for an experiment (`load_months(pit_sectors=False)` exists only to measure the difference).
+The bank rule and Beneish still read today's GICS inside `compute_metrics`; that needs a rebuild and
+rides with the next one. The analyst-estimate metrics (15.85 points with
+`price_target_upside`) stay reportable only as unmeasurable. **Do not buy the
+$199/yr delisted-price feed** - the owner decided 2026-10-15 to use **no paid data**; survivorship
+is narrowed with free sources or stated, never bought.
+
+## Revenue from the filings (moved out of CLAUDE.md, 2026-12-11 retrospective)
+
+Verbatim from `CLAUDE.md`'s Open section as it stood on 2026-12-11; the build is done, so the
+constraints moved under Closed there.
+
+**Revenue is read from Yahoo's "Total Revenue" row, and "Operating Revenue" is not a stand-in for it**
+(2026-12-08). That night Yahoo served no Total Revenue series at all, four weighted metrics were empty
+for every stock and `check_run_health` rightly refused the run. The fallback was measured against a
+criterion written first (98% of stocks within 0.5%) and **refused: 86%** - Marriott's Operating Revenue
+is 0.27 of its Total Revenue, Moderna's 1.72. Do not build it, and do not loosen the gate to publish
+without the four metrics. `research/2026-12-08-yahoo-stopped-returning-total-revenue.md` has the three
+Yahoo routes, all refused (the `.info` trailing figure is not the old number either - section 7).
+**The filings are the one route that held up, and as a change of definition, not a stand-in**
+(`research/2026-12-08-revenue-from-the-filings.md`, **ACCEPTED 2026-12-09**): the 12-07 run rescored on
+filed revenue moves the median stock 2 places (13 with no revenue). All three of section 6's conditions
+are met (section 9.5: the fiscal-year fragment guard catches Camden, M&T and Huntington with no false
+alarms). **BUILT 2026-12-10** (`filed_revenue.wire`, called in `run_factor_engine` after `00_raw_fetch`
+is saved): one switch for every stock - on only when Yahoo serves no revenue for more than half the
+universe; a stock the guard fails, or with no filing, has all its revenue left empty. The guard is the one in
+`research/measurements/2026-12-09-filed-revenue-fragment-guard-fiscal-year.py` and **is not re-tuned**;
+production reads the filings without importing `pit_record` or `backtest_v2`. What binds: **`00_raw_fetch`
+stays as Yahoo served it** (`kpis.raw_sha256` hashes it) and the filed figures go to the run's
+`00_filed_revenue.parquet`; the switch moves `kpis.methodology_version` (`filed_revenue.versioned`); the page
+states it from `kpis.revenue_source` and writes none of its sentences itself. The switch-back's bound is in the
+changelog entry. `tests/test_filed_revenue_wiring.py`, `tests/test_filed_revenue.py`.
