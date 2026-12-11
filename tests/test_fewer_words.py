@@ -244,16 +244,3 @@ def test_the_tested_page_and_the_lab_fold_at_every_width():
     assert "const on = !!(PHONE && PHONE.matches);" not in lab
     assert "@media print { .card-body { display: flex !important; } .card-more { display: none !important; } }" in lab
 
-
-def test_the_methodologys_opening_summary_stays_short():
-    """"If you read nothing else", "How to use it" and "What it cannot do": 576 words before
-    2026-12-10, 533 after. Read off the generator, never the committed file (rule 10). The two long
-    bullets - the trap flags and the line on testing - are registered claims and were not touched."""
-    import yaml
-    import run_screener as rs
-    text = rs.build_screener_overview(yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8")))
-    front = text[text.index("### If you read nothing else"):text.index("### What it measures")]
-    assert len(front.split()) <= 540, len(front.split())
-    assert "A flag changes neither the score nor the rank." in front
-    assert "It has not been shown to predict returns." in front
-    assert "None of it enters the score." in front

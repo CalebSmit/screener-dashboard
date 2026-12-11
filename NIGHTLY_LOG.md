@@ -14505,8 +14505,10 @@ item 4 of his 2026-12-09 queue. Nothing an earlier session decided today is reve
   each lead sentence on screen, 1,500 words. `tests/test_lab_reading_and_access.py`: a wide card is
   compact and opens (40 words a card, never a ceiling on the list), print shows every body; the
   tables test opens the folds first.
-- `tests/test_fewer_words.py` +2 (now 24): neither fold may go back inside a phone-only rule; the
-  Methodology's front summary stays at or under 540 words, read off the generator.
+- `tests/test_fewer_words.py` +1 (now 23): neither fold may go back inside a phone-only rule.
+  `tests/test_overview_reading_order.py`: the Methodology's front summary stays at or under 540
+  words, read off the generator. That check was first written into `test_fewer_words.py`, and gate 1
+  refused it: a test on the methodology page has to be in a module the 02:00 publish gate runs.
 
 ### Evidence / research
 - Owner direction (2026-12-09 "Fewer words"; his yes to this item). No methodology change.
