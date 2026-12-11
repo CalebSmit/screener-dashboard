@@ -1,4 +1,4 @@
-# Morning Brief - Friday 11 December 2026, 02:47
+# Morning Brief - Friday 11 December 2026, 13:40
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -29,7 +29,6 @@ history is in `NIGHTLY_LOG.md`.
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-14 (in 3 days) - If the 02:00 run is still refused because Yahoo serves no "Total Revenue", the owner's choice falls due: publish without the four revenue inputs, or keep waiting (OWNER_FOCUS.md 2026-12-08 item). If the series came back, close that item instead. `research/2026-12-08-yahoo-stopped-returning-total-revenue.md`
 - 2026-12-15 (in 4 days) - Decide the year-to-date-column proposal (score a stock on the filed twelve months when its operating cash flow provably counts part of a year twice): re-run `research/measurements/2026-11-17-ytd-signature-history.py`; section 7's four conditions were written before any further page was read. Its status line reads WAITING, not OPEN, until then. `research/2026-11-17-ytd-in-a-quarterly-column.md`
 - 2026-12-15 (in 4 days) - Re-run the filing cross-check's range table over the runs from 2026-11-18 (`research/measurements/2026-11-17-filing-crosscheck-range.py`); promote total assets, equity and operating cash flow to a gate at 25 only if each stayed <= 5 on every one. The 2026-11-16 re-run was NOT met (operating cash flow 10; section 6). Read section 7 first: the check cannot see 20 companies whose filings the SEC's record stopped carrying, and the rule is unchanged by that. `research/2026-10-14-yahoo-vs-sec.md`
 
@@ -39,10 +38,15 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - Network not ready (attempt 2/10). Waiting 30s...
 - Network not ready (attempt 3/10). Waiting 30s...
 - Network not ready (attempt 4/10). Waiting 30s...
-- Repo is held by data loop (PID 7344). Waiting up to 60 min - running both loops at once corrupts git's index.
+- GATE 5 note: ENGINE CHANGED since run 77fdad0f93a8 was scored (filed_revenue.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `2e673ee NIGHTLY_LOG 2026-12-11 (13:00): filed revenue read, FITB, two page-truth fixes, revenue item closed`
+- `e21ed9d Revenue item closed: the first switched runs read, FITB recorded`
+- `cfcd4fd An empty value is never called 'rebuilt from the inputs'`
+- `3352616 Revenue from the filings: name the stocks whose filings give no current revenue`
+- `9040ebe brief: code session 2026-12-11`
 - `d92faed NIGHTLY_LOG 2026-12-11: gate figures`
 - `78f0cec NIGHTLY_LOG 2026-12-11: retrospective - the watchdog's hour, the detail-file race as a class, the lab's clock, CLAUDE.md trimmed`
 - `741e14a The lab's clock counts experiments, not upkeep; retrospective prompt's running records`
@@ -53,59 +57,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `eb04fd4 data: screener run 2026-12-11 - 498 scored, top: HST APA MPC EG EXPE`
 - `f459744 NIGHTLY_LOG 2026-12-10 (owner-run, near midnight): after the merge`
 - `6165679 NIGHTLY_LOG 2026-12-10 (owner-run, near midnight): ship gates`
-- `46516ed The Methodology's long paragraphs open from their bold leads (plan phase 2)`
-- `1f27bad NIGHTLY_LOG 2026-12-10 (owner-run, late night): after the merge`
-- `28027cd NIGHTLY_LOG 2026-12-10 (owner-run, late night): ship gates`
-- `5abbfc1 The Methodology folds at every width; each category is its own heading (plan phase 1)`
-- `10c6351 NIGHTLY_LOG 2026-12-10 (owner-run, night): the merge's commit and the marker's time`
 
 ## The session's own account
 
-> 2026-12-11 - RETROSPECTIVE. The watchdog judged each day an hour before the retry that could still publish it; a panel sweep that never read the detail file; the detail-file race closed as a class; the lab's clock counted upkeep
+> 2026-12-11 (13:00) - QUEUE: the first published runs on filed revenue read; FITB recorded; 12 stocks' empty revenue rows now say why; an empty value is no longer called "rebuilt"; the revenue owner item closed
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-10_130001-midday.log`
-> (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS; the
-> filed-revenue switch on, 503 of 503 stocks without Yahoo revenue). Evidence base at `1m`: **67 rows, newest
-> `run_date` 2026-11-10 (31 days ago, bound 40), 6 effective** of 8. Priority 0: `allow_auto_apply` **false**.
-> Top open roadmap item: **0.13, the Factor Lab** (opened 2026-10-12, **age 60 days**; a standing programme,
-> last advanced **16 days** ago by the corrected count below, bound 21); also open 0.14 (58 d). Shipped to
-> readers: 27 commits, 1 methodology change in the last 7 days.
-> **Tests:** runner baseline **4832 passed / 1 skipped** (green). Final-tree figures under "Gates".
-> **Started 01:50, not 06:00:** the PC restarted at about 01:30, the logon triggers fired the data run at
-> 01:33 and this session at 01:50, and the session waited on the repo lock until the data run finished at
-> 02:06, as designed. No owner-session marker; no stash.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-11_015030.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **60 days**; a standing programme, last advanced **16 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 58d. Shipped to readers: 29 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+> **Tests:** before 4836 passed / 1 skipped (the 06:00 session's gate 1, same tree); after **4839 passed / 1 skipped** (+3 new).
+> **Owner queue / rotation:** the morning's Next 1, which was the open `OWNER_FOCUS.md` 2026-12-08 item (revenue).
+> Stash list empty. No open proposals (`write_brief.open_proposals()` = []).
 > 
-> ### Retrospective findings
+> ### Did
+> - **Read the first published switched runs.** The 18:00 retry of 12-10 and the 02:00 run of 12-11
+>   (`77fdad0f93a8`) both published on filed revenue: HEALTH: PASS, `kpis.revenue_source.source` "sec",
+>   483 of 503 filled, 4 guarded (CPT, HBAN, IBKR, MTB), none unfiled.
+> - **FITB's 3-year revenue row, by hand:** empty, not fast growth. Its filed record holds only the
+>   three-years-back fragment (589M), with no twelve-month or fiscal-year figure, so the rate has no
+>   numerator. Recorded in `research/2026-12-08-revenue-from-the-filings.md` section 9.5.
+> - **Defect found doing it, fixed (display only):** 12 stocks (APA, DTE, FITB, HONA, LHX, RF, SYF, TFC,
+>   VMRK, VYLR, XEL, XOM) have filings but no current revenue as the reader reads them, so EV/sales,
+>   Beneish and 3-year growth are empty, and the page gave **no reason**: `left_out` named only guarded and
+>   unfiled stocks. `filed_revenue.page_state` now takes the run's own `00_filed_revenue` frame
+>   (`without_current`) and gives these stocks `NO_CURRENT_NOTE`. The generator reads the frame
+>   (`_run_filed_revenue`), and claim `drilldown.filed_revenue_guarded` is widened. The rehearsed payload
+>   differs from the live one **only** in `kpis.revenue_source`.
+> - **Second defect, found on the live page:** XOM's EV/sales row showed its value as "—" with one input,
+>   and then "✓ Rebuilt from the inputs above: the same — that was scored." Rendering every stock through
+>   the old page: **335 metric workings on 98 stocks** carried that line with no scored value (mostly
+>   insurers' EV and ROIC rows, plus APA's EV/sales). The new page has **0**. The check line now requires a
+>   scored value. `test_an_empty_value_is_never_called_rebuilt`, with a positive control so it can fail.
+>   Page rebuilt with `scripts/rebuild_page.py` (payload byte-identical).
+> - Looked at XOM's sheet at 1440 and 375px on the live page: provenance carries the revenue sentence; no
+>   sideways scroll (scrollWidth 1440 / 375). The home page is untouched: the only HTML change is one
+>   conditional in the workings, so the 375px home-page height is unchanged.
+>   **Words:** +25 (one sentence, on 12 stocks' revenue rows and provenance); −about 11 per affected
+>   workings (the false line, removed from 335).
+> - `OWNER_FOCUS.md` 2026-12-08 item **moved to Done**, as its own condition said: a switched run published
+>   and was checked. Its 12-14 date left `write_brief.COMING_UP`. `plan/dashboard-inventory.md` updated.
 > 
-> - **Sessions reviewed: 38 log entries, 2026-11-27 13:00 to 2026-12-10 (near midnight) - 21 scheduled,
->   17 owner-run.** **6 of 27 scheduled slots never started**: 11-29 06:00 and 13:00 stood down for a day
->   after the 11-28 13:00 session hit the 5-hour limit, and all four weekend slots of 12-05/06 found no
->   DNS. The PC had restarted at about 02:00 Saturday, and the network did not come back until Sunday
->   night. **3 held back by their gates**: 11-30 13:00 (gate 1, the detail-file race) and both 12-02
->   sessions (Smart App Control blocked pyarrow, 150 red).
-> - **Genuinely valuable: 21 of 21 scheduled, 17 of 17 owner-run | Churn: 0 | Failed gates: 3** (above).
->   **Red baselines: 7 of 21 sessions**: 11-28 (a true defect, "−0.00%"), 11-30 06:00 (the health line's
->   live-log tests, true), 11-30 13:00 and 12-01 (the detail-file race, plus two true track-record
->   defects), 12-02 x2 (Smart App Control), 12-09 (unlabelled; a true pyarrow defect). Every session noticed
->   and fixed its red baseline first.
-> - **Data loop: 4 of 10 weekday 02:00 runs refused.** On 12-03 the page was right and the test was wrong:
->   `test_club_readiness` needed a flagged stock in the top 50, and the data moved (no code change exposed
->   it, the `premise->red` row again, in a test older than the row). The owner fixed it overnight and the
->   18:00 retry published. On **12-08, 12-09 and 12-10 the refusals were correct**: Yahoo stopped serving
->   Total Revenue and four weighted metrics were empty for every stock. The site stayed on the 12-07 page
->   for about 2.5 days. Three stand-ins were refused by criteria written before each measurement, and the
->   filings route went from measured (12-08, owner) to second-read (12-09 06:00) to accepted (12-09 13:00)
->   to built and published (12-10 06:00, retry 18:29). The gates held under a real source outage, and the
->   fix came through the evidence route with no criterion moved.
+> ### Evidence / research
+> - None needed: two page-truth defects shown on the live page and measured (12 stocks with no stated
+>   reason; 335 false "rebuilt" lines -> 0), plus a hand check that a guard was not missing.
 > 
-> **1. What fraction produced something valuable?** All of it. The best scheduled work: the Track record was
-> wrong three ways (12-01: a split booked as an 86% loss, a day lost per rebalance, a list with no return
-> counted as one), the Quality note (12-07, 8 DOIs, decided and built by 13:00), and the revenue outage
-> handled end to end in three days. Universe-expansion phase 1 took first paint from 693 to 427 KB. The
-> owner's 17 sessions shipped most of what a reader sees: "Fewer words" across four surfaces, 25 phone rows,
-> the survivorship test. **One honest qualification:** seven scheduled sessions (12-02..12-08) went to the
-> owner's "fix the measuring instrument" item (share counts, class shares, tag gaps, point-in-time GICS,
-> the registrant rule). Each was done to the standard, and **after every rebuild the answer did not move**.
+> ### Methodology changed
+> - None. Scoring is untouched (`wire` unchanged; gate 5 names `filed_revenue.py` as ENGINE CHANGED only
+>   because the module also holds the page's sentences).
+> 
+> ### Tried and rejected
+> - Widening the filed-revenue reader's tags so XOM, XEL, DTE and the rest get revenue. The reader is
 > ...
 
 ---
