@@ -14612,4 +14612,13 @@ page changed.
 4. The options card's quote time, lifted into the visible line.
 
 ### Ship gates
-GATES
+- Gate 1: `python scripts/run_tests.py tests/ test_screener.py -q` - 4823 passed, 1 skipped (326.5 s), on the committed tree (35117e8).
+- Gate 2: `python run_screener.py --dry-run` - DRY-RUN PASSED.
+- Gate 3: `index.html` 1,009,473 bytes; `node --check` passes on `dashboard_data.js`, `dashboard_context.js` and `dashboard_detail.js`.
+- Gate 4: `git status --porcelain` empty.
+- Gate 5: `python scripts/rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests 381 passed; PUBLISHED CLAIMS: PASS, 2549 passed). `ENGINE CHANGED` is the earlier evening's overview prose in `run_screener.py`, not this branch, which adds a plan and a measurement script.
+
+### After the merge
+- Merged to `main`, pushed, tagged `good/2026-12-10-owner-methodology-plan`; branch deleted; marker
+  removed about 22:35, hours before the 02:00 data run. No page changed, so there is nothing on the
+  live site to check.
