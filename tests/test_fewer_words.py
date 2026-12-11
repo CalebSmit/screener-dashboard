@@ -193,3 +193,34 @@ def test_the_cut_kept_what_the_research_says():
                  "Lakonishok &amp; Lee 2001", "Cohen, Malloy &amp; Pomorski 2012", "about to fall"):
         assert cite in js, cite
     assert js.count("Recorded every run to test") == 2
+
+
+# ---------------------------------------------------------------- Before you decide (2026-12-10)
+def test_the_research_under_a_context_reading_is_folded_not_clamped():
+    """Owner, 2026-12-09: the Market backdrop's treatment for a stock's Before you decide. The reading
+    stays; its research is not on screen until its heading is opened. Print lays it out."""
+    js = gd._js_context() + gd.generate_html(methodology_html="<p>m</p>", data_timestamp="t", data_version="v")
+    rules = re.findall(r"(?<![\w-])\.ctx-why \{[^}]*\}", js)
+    assert rules and "display: none" in rules[-1], rules      # the last one wins the cascade
+    assert not [r for r in rules if "line-clamp" in r], rules
+    assert ".ctx-why.open, .ctx-why.ctx-hend { display: block; }" in js
+    assert "b.textContent = p.dataset.head || 'What the research says';" in js and "p.before(b);" in js
+    assert "'Read the research'" not in js and "'Show less' : 'Read" not in js    # the old button text
+    # paper: every paragraph open, the headings gone
+    assert "html.print-sheet #stock-modal .ctx-why, html.print-sheet #stock-modal .about-text {" in js
+    assert "why.forEach(p => p.classList.add('open'));" in js
+
+
+def test_a_caveat_under_a_context_reading_is_never_folded():
+    """"Not up to date" shares the paragraph's class and is a caveat, not research: always whole,
+    no heading, not a toggle. (As three clamped lines it could be cut short on a phone.)"""
+    js = gd._js_context() + gd.generate_html(methodology_html="<p>m</p>", data_timestamp="t", data_version="v")
+    assert '<p class="ctx-why ctx-hend"><strong>Not up to date.</strong>' in js
+    assert "querySelectorAll('#modal-context .ctx-why:not(.ctx-hend)')" in js
+    assert "e.target.closest('.ctx-why:not(.ctx-hend)')" in js
+
+
+def test_a_method_paragraph_is_headed_as_method():
+    js = gd._js_context()
+    assert '<p class="ctx-why" data-head="How this is worked out">From SEC filings as first reported' in js
+    assert '<p class="ctx-why" data-head="Method and research">\' + (mv ? \'Expected move = ' in js

@@ -264,15 +264,28 @@ def test_the_research_under_a_reading_opens_from_a_button(browser):
         page.wait_for_function("document.querySelectorAll('#modal-context .ctx-why-more').length > 0", timeout=WAIT)
         b = "#modal-context .ctx-why-more"
         pid = page.get_attribute(b, "aria-controls")
-        assert page.get_attribute(b, "aria-expanded") == "false" and page.inner_text(b) == "Read the research"
+        # since 2026-12-10 the button is a heading before the paragraph, named for what is inside, and
+        # the paragraph is not on screen at all until it is opened (it was three clamped lines)
+        shown = f"document.getElementById({pid!r}).getClientRects().length > 0"
+        assert page.get_attribute(b, "aria-expanded") == "false" and page.inner_text(b) == "What the research says"
+        assert not page.evaluate(shown)
+        assert page.evaluate(f"document.getElementById({pid!r}).previousElementSibling.classList.contains('ctx-why-more')")
         page.focus(b)
         page.keyboard.press("Enter")
         page.wait_for_function(f"document.getElementById({pid!r}).classList.contains('open')", timeout=WAIT)
-        assert page.get_attribute(b, "aria-expanded") == "true" and page.inner_text(b) == "Show less"
+        assert page.get_attribute(b, "aria-expanded") == "true" and page.inner_text(b) == "What the research says"
+        assert page.evaluate(shown)
         # the paragraph's own click (kept) moves the button with it
         page.click(f"#{pid}")
         page.wait_for_function(f"!document.getElementById({pid!r}).classList.contains('open')", timeout=WAIT)
         assert page.get_attribute(b, "aria-expanded") == "false"
+        # every folded paragraph has its heading, and none is on screen closed
+        got = page.evaluate("""() => { const ps = [...document.querySelectorAll('#modal-context .ctx-why:not(.ctx-hend)')];
+            return { n: ps.length, headed: ps.filter(p => p.previousElementSibling && p.previousElementSibling.classList.contains('ctx-why-more')).length,
+                     shown: ps.filter(p => p.getClientRects().length > 0).length,
+                     heads: [...new Set(ps.map(p => p.previousElementSibling.textContent))].sort() }; }""")
+        assert got["n"] >= 1 and got["headed"] == got["n"] and got["shown"] == 0, got
+        assert set(got["heads"]) <= {"What the research says", "How this is worked out", "Method and research"}, got
         assert errors == []
     finally:
         ctx.close()

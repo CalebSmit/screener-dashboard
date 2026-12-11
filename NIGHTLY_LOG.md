@@ -14388,3 +14388,59 @@ The morning's Next 1 waits on that run; took its Next 2, `OWNER_FOCUS.md` "Fewer
 - Gate 5: first rehearsal failed one test, `test_lab_reading_and_access.py::test_a_bar_reading_stays_after_a_tap_on_a_touch_screen`
   - a lab page this branch does not touch; it passed twice alone (1.0 s each), a flake under the parallel
   load. Rerun: **REHEARSAL PASSED** (claims 2,549 passed; restored byte for byte).
+
+## 2026-12-10 (owner-run, evening) - Before you decide: the research is a heading that opens
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-10_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-10_180001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (66 rows, but overlapping windows are not independent; 174 rows across all horizons), newest 1m run date 2026-11-06 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **59 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 57d. Shipped to readers: 24 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+Owner-run, from 20:47 CST, `logs/.owner-session` held and removed at the end. The owner's "Yes, do it"
+to "give a stock's Before you decide the same treatment as Market backdrop". The 13:00 session (entry
+above) had already shortened the research text; this folds it. Nothing it decided is reversed.
+
+### Did
+- **The research under each reading is folded, not clamped.** It was three clamped grey lines with
+  "Read the research" after them; now nothing of it is on screen until its heading is opened. The
+  heading is a real button **before** the paragraph: "What the research says", or "How this is worked
+  out" (the five-year card's method note) and "Method and research" (the options card, which starts
+  with its formula). `generate_dashboard`: `enhanceWhy`, `syncWhyMore`, the `.ctx-why` rule.
+- **"Not up to date" (`.ctx-hend`) is no longer treated as research.** It shares the paragraph's class
+  and was under the same three-line clamp, so a long one could be cut on a phone. It is always whole
+  now, has no heading and is not a toggle.
+- **No text changed**; payload byte-identical (`scripts/rebuild_page.py`). Print opens every paragraph.
+- **Measured (Expedia, run of 2026-12-10 18:00), words on screen:** 1440px 630 -> 354, height 1,730 ->
+  1,534px; 375px 636 -> 354, height **2,632 -> 2,368px**. Deckers (all six paragraphs, options and a
+  large move included): 401 words, 2,572px at 375px, six headings, none open. Looked at both widths,
+  closed and with Trend's research opened; no sideways overflow, no page errors.
+
+### Tests
+- `tests/test_fewer_words.py` +3 (folded not clamped, and print lays it out; the caveat is never
+  folded; a method paragraph is headed as method). `tests/test_drilldown_reading.py`: the button test
+  re-pointed - heading before the paragraph, paragraph off screen until opened, every folded paragraph
+  headed.
+
+### Evidence / research
+- Owner direction (2026-12-09 "Fewer words"; his yes to this item). No methodology change.
+
+### Methodology changed
+- None.
+
+### Tried and rejected
+- One label for every paragraph: two of them are method, not research, and a heading has to say
+  what is inside (the phone rule).
+
+### Set aside
+- 13:00's Next 1 (read the first switched run, FITB's 3-year revenue row, close the revenue owner
+  item): the 18:00 retry **published** on filed revenue (`kpis.revenue_source.source` = `sec`; six
+  stocks left empty: CPT, HBAN, IBKR, MTB by the fragment guard, RKT and SN with no filing; rank
+  continuity 0.988 against 2026-12-07). The note and the owner item are the next scheduled session's.
+- "Fewer words" item 4 (the tested page, the lab's front page, the Methodology summary): next.
+
+### Next
+1. 13:00's Next 1, now unblocked (above).
+2. Friday 2026-12-11: lab or retrospective per the rotation.
+3. The options card's quote time ("Quotes were taken at ...") sits at the end of its folded paragraph,
+   as it sat beyond the old clamp. Worth lifting into the visible line - "every quote says when it was
+   taken" - with `tests/test_context_cards_printed.py` read first.
+
+### Ship gates
+GATES_BYD_PLACEHOLDER

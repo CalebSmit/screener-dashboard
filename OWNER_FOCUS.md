@@ -53,6 +53,10 @@ Two things still outrank this file, and neither is negotiable:
      window, the decay figure, the divisor). Height at 375px unchanged (2,849px for Expedia): the
      paragraphs were already clamped to three lines. `tests/test_fewer_words.py` holds the new lengths;
      `research/measurements/2026-12-10-before-you-decide-words.py` re-measures.
+     **Folded 2026-12-10 (owner-run, evening), the Market backdrop's treatment:** the three clamped
+     lines are gone; each reading's research is behind "What the research says" (or "How this is worked
+     out" / "Method and research") and opens in place. Expedia's section, words on screen: **630 -> 354**
+     at 1440px, 636 -> 354 on a phone; height 1,730 -> 1,534px and **2,632 -> 2,368px**. No text changed.
   4. **The tested page, the lab's front page, then the Methodology's opening summary.**
   **What a word count may never do:** shorten a caveat until it stops saying the thing. "Read with
   care", the hero's tested line, "too short to judge" and the disclaimers are edited by reading them.
