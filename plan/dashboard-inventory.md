@@ -125,6 +125,15 @@ sections" (`methAll(open)`). The contents rail and any in-text link open what th
 screen at 1440px 15,947 -> 950. The fold's CSS is beside the Methodology's own rules, **not** in
 `_css_phone` (whose test keeps that sheet to one media block); the phone's sizes and its sticky open
 heading stay there. `tests/test_phone_pass.py::test_the_methodology_opens_to_its_headings_at_every_width`.
+**Inside an opened section a long paragraph opens from its own bold lead (2026-12-10, phase 2).**
+`METHOD_FOLD` in `generate_dashboard.py` names 21 paragraphs by how their lead starts; the script
+(`methFoldPara`) wraps what follows the lead in `span.m-more` and makes the lead a button
+(`strong.m-lead`, its chevron on `span.m-tail` so it never wraps alone). Six rules also name the
+words that end the first sentence, which then stays on screen. `METHOD_KEEP` names the long
+paragraphs that stay whole and why, `METHOD_WHOLE` the sections where nothing folds (Overview,
+Limitations), `METHOD_SUBHEADS` the sections whose `h3`s open like the categories (Defensibility).
+No sentence is rewritten, "Open all sections" opens every paragraph, print shows all. A new
+paragraph over 100 words has to go on one of the two lists (`tests/test_overview_reading_order.py`).
 **Since 2026-12-10 both folds are at every width** (owner, 2026-12-09 "fewer words"): on
 `research.html` the six sections are heading rows on a wide screen too (`PHONE_JS`'s `arm()` runs
 always; only the answer's figures, `armAnswer()`, are phone-only), 3,202 -> 778 words on screen at

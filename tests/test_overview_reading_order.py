@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 import factor_engine as fe  # noqa: E402
+import generate_dashboard as gd  # noqa: E402
 import run_screener  # noqa: E402
 import stock_summary  # noqa: E402
 
@@ -312,3 +313,102 @@ def test_the_published_summary_line_is_the_committed_summarys(page):
     said = "did no better than chance" in page
     assert said == (lo <= 0 <= hi and int(s["better"]) == 0)
     assert f"Rerun on {s['months']['pooled']} months" in page or not said
+
+
+# ---------------------------------------------------------------- long paragraphs (2026-12-10, plan phase 2)
+# Inside an opened section of the Methodology a long paragraph opens from its own bold lead
+# (generate_dashboard.METHOD_FOLD) or stays whole for a stated reason (METHOD_KEEP). The lists are
+# names, not a word count, so a caveat cannot be folded by growing long.
+LONG = 100
+
+
+def _plain(md: str) -> str:
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", md)
+    return re.sub(r"\s+", " ", re.sub(r"[*`]", "", text)).strip()
+
+
+def _paragraphs(page: str) -> list[tuple[str, str, str]]:
+    """(section, sub-heading, paragraph or list item) for every line of prose."""
+    out, sec, sub = [], "", ""
+    for line in page.splitlines():
+        if line.startswith("## "):
+            sec, sub = line[3:].strip(), ""
+        elif line.startswith("### "):
+            sub = line[4:].strip()
+        elif line.strip() and not line.startswith(("#", "|")):
+            out.append((sec, sub, re.sub(r"^\s*(?:(?:[-*]|\d+\.)\s+)?", "", line)))
+    return out
+
+
+def _folds(body: str) -> list[tuple[str, str | None]]:
+    """The METHOD_FOLD rules that apply to a paragraph: its bold lead starts as the rule says, and
+    the sentence the rule keeps (if it keeps one) is in the paragraph."""
+    return [(lead, kept) for lead, kept in gd.METHOD_FOLD
+            if body.startswith("**" + lead) and (kept is None or kept in _plain(body))]
+
+
+def _keeps(body: str) -> list[str]:
+    return [k for k in gd.METHOD_KEEP if _plain(body).startswith(k)]
+
+
+def test_every_long_paragraph_of_the_methodology_is_folded_or_kept_by_name(page):
+    paras = _paragraphs(page)
+    assert len(paras) > 150, len(paras)
+    unclassified, both = [], []
+    for sec, sub, body in paras:
+        if len(body.split()) <= LONG or sec in gd.METHOD_WHOLE or (sec in gd.METHOD_SUBHEADS and sub):
+            continue
+        f, k = _folds(body), _keeps(body)
+        if not f and not k:
+            unclassified.append((sec, sub, len(body.split()), _plain(body)[:70]))
+        if (f and k) or len(f) > 1:
+            both.append((_plain(body)[:70], f, k))
+    assert not unclassified, ("a paragraph over 100 words is on neither generate_dashboard.METHOD_FOLD nor METHOD_KEEP "
+                              f"- say which it is: {unclassified}")
+    assert not both, both
+
+
+def test_no_entry_on_either_list_is_stale(page):
+    paras = _paragraphs(page)
+    for rule in gd.METHOD_FOLD:
+        hits = [b for _, _, b in paras if rule in _folds(b)]
+        assert len(hits) == 1, f"{rule}: {len(hits)} paragraphs"
+    for key in gd.METHOD_KEEP:
+        assert any(key in _keeps(b) for _, _, b in paras), f"METHOD_KEEP names a paragraph the page no longer has: {key!r}"
+    titles = {s for s, _, _ in paras}
+    assert set(gd.METHOD_WHOLE) | set(gd.METHOD_SUBHEADS) <= titles
+
+
+def test_the_sentence_a_fold_keeps_on_screen_is_the_paragraphs_first(page):
+    """Where the first sentence is the page's verdict on a textbook claim cited just above it, the
+    verdict stays on screen and the figures behind it open."""
+    kept_rules = [r for r in gd.METHOD_FOLD if r[1]]
+    assert len(kept_rules) >= 5
+    for sec, sub, body in _paragraphs(page):
+        for lead, kept in _folds(body):
+            if not kept:
+                continue
+            plain = _plain(body)
+            start = len(lead)
+            assert plain.startswith(lead), (lead, plain[:60])        # the lead rule matches the whole bold run here
+            shown = plain[start:plain.index(kept, start) + len(kept)].strip()
+            assert shown.endswith(kept) and 5 <= len(shown.split()) <= 30, shown
+            assert not re.search(r"[.!?]\s+[A-Z]", shown), f"more than one sentence is kept: {shown!r}"
+
+
+def test_a_caveat_is_never_behind_a_lead(page):
+    """Nothing in the Overview or under Limitations folds, and the caveats inside a category stay
+    whole whatever their length."""
+    for sec, sub, body in _paragraphs(page):
+        if sec in gd.METHOD_WHOLE:
+            assert not _folds(body), (sec, _plain(body)[:60])
+    never = ("Known weakness.", "Note on the limits of this data", "It has not been shown to predict returns.",
+             "Among large companies, and lately.", "Rationale.")
+    found = set()
+    for sec, sub, body in _paragraphs(page):
+        for c in never:
+            if _plain(body).startswith(c):
+                found.add(c)
+                assert not _folds(body), c
+    assert found == set(never), set(never) - found
+    assert {"Overview", "Limitations"} <= set(gd.METHOD_WHOLE)

@@ -14704,3 +14704,82 @@ phase 1" to `plan/methodology-fewer-words.md`, written two hours earlier. Presen
   words on screen and 3,463px at 1440px, 904 and 4,871px at 375px; the Overview alone open, 18
   section headings, 8 category headings; "Open all sections" lays out the whole document (15,950
   words); no sideways overflow, no page errors - the local build's numbers.
+
+## 2026-12-10 (owner-run, near midnight) - the Methodology's long paragraphs open from their leads (plan phase 2)
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-10_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-10_180001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (66 rows, but overlapping windows are not independent; 174 rows across all horizons), newest 1m run date 2026-11-06 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **59 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 57d. Shipped to readers: 27 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+Owner-run, from 22:47 CST, `logs/.owner-session` held and removed at the end. The owner's "Yes, build
+phase 2" to `plan/methodology-fewer-words.md`. Presentation only.
+
+### Did
+- **Inside an opened section, 21 long paragraphs are their bold lead and open from it**; 4,137 words
+  sit behind them. Six keep their first sentence on screen, where that sentence is the page's verdict
+  on a textbook claim cited just above it ("The value premium of the textbooks is mostly a
+  small-company result.").
+- **Two named lists in the generator**, not a word count: `METHOD_FOLD` and `METHOD_KEEP`. A paragraph
+  over 100 words on neither fails the suite, so the next one written has to be classified.
+- **Caveats stay whole**: "Known weakness", the Revisions note, every Rationale, everything in the
+  Overview and under Limitations (the script skips those two sections by name as well).
+- **Defensibility's six sub-headings open like the categories** (`METHOD_SUBHEADS`).
+- "Open all sections" opens every paragraph; print shows all; a lead opens by pointer or keyboard.
+- **No text changed**; payload byte-identical (`scripts/rebuild_page.py`).
+- **Measured, words on screen in an opened part (the same at 1440px and 375px):**
+
+  | | before | after |
+  |---|---|---|
+  | "The 8 factor categories", before a category is opened | 260 | **70** |
+  | Quality | 1,101 | **530** |
+  | Growth | 804 | **253** |
+  | Investment | 795 | **165** |
+  | Valuation | 663 | **314** |
+  | Momentum | 652 | **447** |
+  | Risk | 514 | **222** |
+  | Defensibility and transparency | 1,000 | **29** and six headings |
+  | How the score is calculated | 1,616 | **1,033** |
+  | Data quality safeguards | 1,042 | **668** |
+
+  As it opens the Methodology is unchanged: 950 words, 3,463px at 1440px; 904 words, 4,871px at
+  375px. Looked at both widths: Quality closed and with a paragraph opened, Defensibility, Data
+  quality safeguards. No sideways overflow, no page errors.
+
+### Tests
+- `tests/test_overview_reading_order.py` +4 (in the 02:00 publish gate, since they read the
+  document): every long paragraph is on a list; no entry is stale; the sentence a fold keeps is the
+  paragraph's first and only one; a caveat is never behind a lead. Each was run against a wrong list
+  and failed.
+- `tests/test_phone_pass.py` +1 at two widths: one folded paragraph per rule, what stays on screen,
+  budgets for six categories, pointer and keyboard, Open all, print, a 40px tap target on a phone,
+  and the chevron never alone on a line. The phase 1 test now counts the numbered categories.
+- A first run of the "never behind a lead" test missed an indented paragraph (a Limitations item's
+  second paragraph); the test's own check against a wrong list found it. Fixed.
+
+### Evidence / research
+- Owner direction (2026-12-09 "Fewer words"; his yes to this phase). No methodology change.
+
+### Methodology changed
+- None. Not one word of the page changed.
+
+### Tried and rejected
+- **Keeping one sentence of Momentum's "Among large companies, and lately."** Its first sentence is
+  the favourable figure and the qualifiers follow; it stays whole, 185 words, and Momentum is 447
+  where the plan aimed at 240.
+- Finding the first sentence with a pattern in the browser: "et al. (2019)" and "vs." break it. Each
+  rule names the words its sentence ends on, and a test holds that those are one sentence.
+- Giving a lead to the eight long paragraphs that have none: that is writing. Phase 3.
+- Folding the Steps and the Excel sheets under their sub-headings: the plan keeps the seven steps open.
+
+### Set aside
+- 13:00's Next 1 (the first switched run in the filed-revenue note's section 9.5, FITB's 3-year
+  revenue row, close or keep the revenue owner item): the next scheduled session's.
+- The options card's quote time inside its folded paragraph: open.
+
+### Next
+1. 13:00's Next 1 (above).
+2. Friday 2026-12-11: lab or retrospective per the rotation.
+3. **Phase 3 of `plan/methodology-fewer-words.md`**: cut the free prose, two or three sections a
+   session. The eight lead-less long paragraphs named in `METHOD_KEEP` are the first candidates.
+4. The options card's quote time, lifted into the visible line.
+
+### Ship gates
+GATES

@@ -175,3 +175,37 @@ dozen registered claims, one at a time, each with its test - two or three sessio
   **Left for phase 2, seen while looking:** "Rerun the research" (193 words of links) sits between
   the categories' heading and the eight category headings; it is the first long paragraph to fold.
   **Not done from the phase 1 list:** nothing. Limitations is folded on a wide screen, as on a phone.
+- **2026-12-10 (owner-run, near midnight): phase 2 BUILT.** 21 long paragraphs open from their bold
+  leads, 4,137 words behind them; six keep their first sentence on screen. Words on screen in an
+  opened part, at both widths:
+
+  | | before | after | the plan's aim |
+  |---|---|---|---|
+  | "The 8 factor categories", before a category is opened | 260 | 70 | - |
+  | Quality | 1,101 | 530 | 440 |
+  | Growth | 804 | 253 | 250 |
+  | Investment | 795 | 165 | 130 |
+  | Valuation | 663 | 314 | 340 |
+  | Momentum | 652 | 447 | 240 |
+  | Risk | 514 | 222 | 110 |
+  | Defensibility and transparency | 1,000 | 29 and six headings | 130 |
+  | How the score is calculated | 1,616 | 1,033 | 870 |
+  | Data quality safeguards | 1,042 | 668 | - |
+  | Bank-specific scoring | 970 | 761 | - |
+
+  The Methodology as it opens is unchanged (950 words at 1440px, 904 at 375px). No text changed.
+  **Where it parts from the plan, and why:**
+  - Momentum's "Among large companies, and lately." stays whole (185 words). Its first sentence is
+    the favourable figure (7.5% a year) and what qualifies it follows, so keeping one sentence would
+    have left the claim on screen and the caveat behind a tap - the thing this phase forbids.
+  - The Rationale stays, as the plan says, which is why Risk and Quality sit above their aims.
+  - Eight long paragraphs have no bold lead to open from (three in How the score, Bank-specific and
+    Revisions among them). They are named in `METHOD_KEEP` and left whole: giving one a lead is
+    writing, which is phase 3.
+  - Defensibility reaches its aim because its six sub-headings open like the categories
+    (`METHOD_SUBHEADS`); its paragraphs have no leads of their own.
+  `generate_dashboard`: `METHOD_FOLD`, `METHOD_KEEP`, `METHOD_WHOLE`, `METHOD_SUBHEADS`,
+  `methFoldPara`, `methSetPara`. `tests/test_overview_reading_order.py` (+4, in the publish gate),
+  `tests/test_phone_pass.py::test_inside_a_section_a_long_paragraph_opens_from_its_bold_lead`.
+  **For phase 3:** when a cut takes a folded paragraph under about 80 words, take it off
+  `METHOD_FOLD` (the browser test asks that a fold hides at least 80).
