@@ -14619,6 +14619,6 @@ page changed.
 - Gate 5: `python scripts/rehearse_publish.py --changed-since origin/main` - REHEARSAL PASSED (page tests 381 passed; PUBLISHED CLAIMS: PASS, 2549 passed). `ENGINE CHANGED` is the earlier evening's overview prose in `run_screener.py`, not this branch, which adds a plan and a measurement script.
 
 ### After the merge
-- Merged to `main`, pushed, tagged `good/2026-12-10-owner-methodology-plan`; branch deleted; marker
-  removed about 22:35, hours before the 02:00 data run. No page changed, so there is nothing on the
+- Merged to `main` as c5f0eee, pushed, tagged `good/2026-12-10-owner-methodology-plan`; branch
+  deleted; marker removed by 22:25, hours before the 02:00 data run. No page changed, so there is nothing on the
   live site to check.
