@@ -86,6 +86,10 @@ Two things still outrank this file, and neither is negotiable:
      that history folded on the page (the default), or publish the changelog as its own page and cut
      each passage to a sentence and a link (about 1,100 more words off, a dozen registered claims
      re-pointed)?
+     **Phase 3, step 1 - DONE 2026-12-12 (weekend 06:00):** "How the score is calculated" opens to 840
+     words, from 1,033; "Data quality safeguards" to 606, from 668. What went was the history of how a
+     step used to work and things said twice; no caveat and no tested sentence was shortened. Next:
+     "Words this page uses".
   **What a word count may never do:** shorten a caveat until it stops saying the thing. "Read with
   care", the hero's tested line, "too short to judge" and the disclaimers are edited by reading them.
 
