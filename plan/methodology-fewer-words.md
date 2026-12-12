@@ -209,3 +209,17 @@ dozen registered claims, one at a time, each with its test - two or three sessio
   `tests/test_phone_pass.py::test_inside_a_section_a_long_paragraph_opens_from_its_bold_lead`.
   **For phase 3:** when a cut takes a folded paragraph under about 80 words, take it off
   `METHOD_FOLD` (the browser test asks that a fold hides at least 80).
+- **2026-12-12 (weekend 06:00): phase 3, step 1 BUILT** - How the score is calculated and Data
+  quality safeguards. In the document: **1,665 -> 1,453** and **1,062 -> 999** words. On screen when
+  the section is opened (both widths): **1,033 -> 840** and **668 -> 606**. Cut: the stories of how a
+  step used to work (clipping kept as one sentence with its Nvidia figure; the k / n percentile; the
+  flat-50 fallback; the 2026-09-25 fallback bug; the 18-metric badge), Step 1's EV sentence (Data
+  quality's bullet says it in full), the LTM/MRQ definition said twice, the "Structured pipeline
+  logging" bullet (a developer's log, not a safeguard a reader meets). No registered claim edited, no
+  caveat touched. Budgets: `tests/test_overview_reading_order.py::METHOD_SECTION_BUDGETS`.
+  **Found doing it:** the cut "(< 8 quarters)" had made the claims sweep (`tests/test_claims_register.py`,
+  `computed_sentences`) read 11,100 characters of the page as one HTML tag, so the value-trap
+  thresholds and the liquidity filter had never been swept. The markdown sweep now ends a tag at its
+  line and drops table rows before splitting; both sentences have verdicts, the liquidity bar a new
+  check (`test_the_liquidity_filter_on_the_page_is_the_one_the_workbook_portfolio_applies`).
+  **Next: phase 3, step 2** - Words this page uses.

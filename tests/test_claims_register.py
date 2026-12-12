@@ -572,6 +572,12 @@ _TAG = re.compile(r"</?([A-Za-z][\w-]*)[^>]*>|<[^>]*>")
 # swallowing a whole section (the first draft of this sweep produced a key running
 # from the chart legend through the table to the next heading).
 _INLINE = frozenset({"span", "a", "em", "strong", "code", "i", "b", "sup", "sub", "br", "small"})
+# A markdown surface has no tags that span lines, and its prose uses "<" as a comparison:
+# "(< 8 quarters)" in the Data quality section made `_TAG` match from there to the next ">"
+# 11,100 characters on, and every computed sentence between - the value-trap thresholds and the
+# workbook's liquidity filter among them - went unswept until the sentence was cut on
+# 2026-12-12. In markdown a tag ends at its line.
+_TAG_MD = re.compile(r"</?([A-Za-z][\w-]*)[^>\n]*>|<[^>\n]*>")
 _BREAK = "\x01"
 _PROSE = re.compile(r"[A-Za-z][\w'&;-]*(?:\s+[A-Za-z][\w'&;-]*){2,}")
 _HOLE = re.compile(r"\x00(\d+)\x00")
@@ -681,12 +687,14 @@ def _units(joined: str, markup: str, *, figure: list[bool], shown: list[str],
     out: list[str] = []
     if block:
         joined = _HOLE.sub(lambda m: _BREAK if block[int(m.group(1))] else m.group(0), joined)
-    text = _TAG.sub(
+    text = (_TAG_MD if markup == "markdown" else _TAG).sub(
         lambda m: " " if (m.group(1) or "").lower() in _INLINE else _BREAK, joined)
     for entity, plain in (("&mdash;", "-"), ("&ndash;", "-"), ("&nbsp;", " ")):
         text = text.replace(entity, plain)
     if markup == "markdown":
-        text = text.replace("\n", _BREAK)
+        # Table rows go before the sentence split: a cell holding "rule: a cut ..." otherwise split
+        # at its colon, and only the half that began with "|" was dropped below (2026-12-12).
+        text = _BREAK.join(line for line in text.split("\n") if not line.lstrip().startswith("|"))
     units = re.split(r"(?<=[.!?:])\s+|" + _BREAK, text)
     # A stat card is a figure in one element and its caption in the next
     # (`<div class="v">{months_needed(...)}</div><div class="k">months of record
@@ -1083,6 +1091,15 @@ OVERVIEW_SENTENCES: dict[str, str] = {
     # a literal 0.20 at both ends, plus the config-follows, fallback and `else` cases.
     "The choice of line is declared in `config.yaml` rather than re-picked from each run's trading volume, and a run only reports when the other line leads by more than {_sc_margin} (S&P DJI's own switching margin):":
         "claim:overview.share_classes",
+
+    # --- two sentences the sweep could not see until 2026-12-12 ----------------
+    # A "(< 8 quarters)" in Data quality safeguards made `_TAG` match 11,100 characters to the next
+    # ">", so both sat inside a "tag". The sweep now ends a markdown tag at its line (`_TAG_MD`).
+    # The trap test reads both figures from this sentence and reproduces the engine's flags with them.
+    "A stock is flagged as a potential value trap only if it is **cheap** — a Valuation score in the top {100 - vt_cheap}% of the universe — **and** it falls in the bottom {vt_quality_floor}% of **at least two** of these three categories:":
+        "claim:overview.trap_rules",
+    "- **Liquidity filter:** Stocks with less than ${min_adv_m}M average daily dollar volume (63-day average) are excluded from the portfolio.":
+        "checked:tests/test_methodology_claims_audit.py::test_the_liquidity_filter_on_the_page_is_the_one_the_workbook_portfolio_applies",
 }
 
 # The one open slug above. Seven on 2026-10-30; five after 2026-10-31 13:00 moved the clamp

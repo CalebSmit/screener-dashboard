@@ -15058,3 +15058,76 @@ two shards byte-identical to `origin/main`; `test_payload_parse_gate` + `test_re
 (the runner runs `node --check`). 5 `rehearse_publish.py --changed-since origin/main` **REHEARSAL PASSED**
 (page tests and claims gate pass; restored byte for byte), re-run after the last generator change.
 4 clean; branch pushed, not merged.
+
+
+## 2026-12-12 - WEEKEND: "Fewer words", the Methodology phase 3 step 1 (How the score is calculated, Data quality safeguards); the claims sweep had been blind to 11,100 characters of the page
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-11_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **61 days**; a standing programme, last advanced **17 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 59d. Shipped to readers: 25 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+**Tests:** before 4839 passed / 1 skipped; after **4842 passed / 1 skipped** (+3: the liquidity check, two section budgets).
+
+### Gates (tree at the log commit)
+1 **4842 passed / 1 skipped**. 2 DRY-RUN PASSED. 3 `index.html` ~1.0 MB; payload files byte-identical to
+`origin/main`; `test_payload_parse_gate` + `test_rebuild_page` pass. 5 `rehearse_publish.py
+--changed-since origin/main` **REHEARSAL PASSED** (it names `run_screener.py` as an engine file; the
+change is the overview text only, and the cut phrases were grepped in the tests first). 4 clean; branch
+pushed, not merged.
+**Owner queue / rotation:** the top open `OWNER_FOCUS.md` item, "Fewer words" (2026-12-09), at the stage
+`plan/methodology-fewer-words.md` says is next. Stash list empty; no open proposals; no held-back branch.
+No data run is due on a Saturday (the 12-11 02:00 run published). 1m newest 32 days, inside its bound.
+The Factor Lab is not late (17 days, bound 21); its Friday is 2026-12-18.
+
+### Did
+- **Methodology phase 3, step 1.** Edited `build_screener_overview()` (never the `.md`), regenerated
+  `SCREENER_OVERVIEW.md`, rebuilt the page with `scripts/rebuild_page.py` (payload byte-identical).
+  | | document words | on screen when opened, 1440 and 375px |
+  |---|---|---|
+  | How the score is calculated | 1,665 -> 1,453 | 1,033 -> 840 |
+  | Data quality safeguards | 1,062 -> 999 | 668 -> 606 |
+  The Methodology as it opens is unchanged (its sections are folded). What went: the history of how a
+  step used to work (clipping, kept as one sentence with its Nvidia figure; the k / n percentile; the
+  flat-50 fallback; the 2026-09-25 fallback bug; the 18-metric badge), Step 1's EV sentence (the Data
+  quality bullet says it in full), the LTM/MRQ definition said a second time, and the "Structured
+  pipeline logging" bullet (a developer's log). No registered claim edited, no caveat shortened; every
+  cut phrase was grepped in the tests and `claims.py` first. No sideways scroll at either width; the
+  375px dialog read in a screenshot. Budgets now hold both sections
+  (`tests/test_overview_reading_order.py::METHOD_SECTION_BUDGETS`, in the publish gate).
+- **A blind spot in the claims register, found by the cut.** The removed "(< 8 quarters)" was being read
+  by `computed_sentences` as the start of an HTML tag that ran **11,100 characters** to the next ">"
+  - from Data quality safeguards to Factor-exposure diagnostics - so every computed sentence in that
+  stretch was invisible to the register. Fixed in the test, not by the cut: a markdown tag now ends at
+  its line (`_TAG_MD`), and table rows are dropped *before* the sentence split (one cell, "Momentum
+  regime rule: a cut ...", split at its colon and half of it surfaced). Run on the old generator, the
+  hardened sweep finds exactly the two hidden sentences: the value-trap thresholds (verdict
+  `claim:overview.trap_rules`, whose test already reads both figures) and the workbook's liquidity bar,
+  which **nothing had read back** - now `test_the_liquidity_filter_on_the_page_is_the_one_the_workbook_portfolio_applies`
+  checks the figure against `config.yaml` and `portfolio_constructor._apply_filters` (at, above, below
+  and missing), and the 63-day window against the fetch.
+- Yesterday's Next 2: `gh run list --workflow loop-watchdog.yml` shows the 2026-12-12 run at 02:02 UTC,
+  success - the retrospective's move from 23:00 UTC took effect.
+
+### Evidence / research
+- None needed: an owner item with a written plan, and a measured defect (a register that could not see
+  two published sentences). Word counts from `research/measurements/2026-12-10-methodology-words.py` and
+  a browser count of visible words in the opened sections.
+
+### Methodology changed
+- None. Text only; scoring untouched.
+
+### Tried and rejected
+- Cutting "It is not what keeps a stock with a missing category from ranking high..." under Coverage
+  discount: it would leave the fold hiding 75 words (the browser test asks 80) and the paragraph would
+  then show in full - more words on screen, not fewer. Kept.
+- Cutting further into Step 3's share-class paragraph and Step 5's coverage sentences: most of what is
+  left there is pinned by registered claims (`overview.share_classes`, `overview.coverage_counts`), and
+  the plan says those are edited by reading, not by count. Left for a session that reads them with
+  their tests.
+
+### Set aside
+- 12-11 13:00 Next 3 (lab Friday 2026-12-18, EarningsSurprise): its day is Friday.
+- Phase 3 step 2 (Words this page uses): the plan is one stage a session; not started.
+- Phase 4 (the history of decisions): waits for the owner's choice, as the plan says.
+
+### Next
+1. `OWNER_FOCUS.md` "Fewer words": `plan/methodology-fewer-words.md` phase 3, step 2 - Words this page
+   uses (525 free words; the 116-word abbreviations entry).
+2. Friday 2026-12-18 is the lab's: EarningsSurprise (`plan/factor-lab.md`).

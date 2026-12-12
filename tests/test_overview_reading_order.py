@@ -396,6 +396,28 @@ def test_the_sentence_a_fold_keeps_on_screen_is_the_paragraphs_first(page):
             assert not re.search(r"[.!?]\s+[A-Z]", shown), f"more than one sentence is kept: {shown!r}"
 
 
+# Phase 3 of plan/methodology-fewer-words.md (owner, 2026-12-09: "way too many words everywhere")
+# cuts the free prose a section at a time; each section cut gets its budget here, the module the
+# 02:00 publish gate runs. Words as `_h2_block(...).split()` counts them, with ~2% slack so a
+# share-class or config change does not turn the gate red. Before -> after the cut, same count:
+#   How the score is calculated  1,665 -> 1,453 (2026-12-12: history of how steps used to work, the
+#                                Step 1 / Data quality duplicates)
+#   Data quality safeguards      1,062 ->   999 (2026-12-12: LTM/MRQ said once, a developer-only bullet)
+METHOD_SECTION_BUDGETS = {
+    "How the score is calculated": 1480,
+    "Data quality safeguards": 1020,
+}
+
+
+@pytest.mark.parametrize("title", sorted(METHOD_SECTION_BUDGETS))
+def test_a_methodology_section_cut_stays_cut(page, title):
+    n = len(_h2_block(page, title).split())
+    assert n <= METHOD_SECTION_BUDGETS[title], (
+        f"{title} is {n} words against a budget of {METHOD_SECTION_BUDGETS[title]}. A new sentence has "
+        "to earn its place - look for one to take off (CLAUDE.md, 'Fewer words'); a caveat is never "
+        "shortened to fit.")
+
+
 def test_a_caveat_is_never_behind_a_lead(page):
     """Nothing in the Overview or under Limitations folds, and the caveats inside a category stay
     whole whatever their length."""
