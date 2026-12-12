@@ -15811,7 +15811,6 @@ METHOD_KEEP = {
     "Rationale.": "what the category is for; it stays with the table",
     "Known weakness.": "a caveat",
     "Among large companies, and lately.": "a caveat: its first sentence is the favourable figure and what qualifies it follows",
-    "Abbreviations": "a glossary entry, read by looking a word up",
     "The surprise family": "no lead to open from; the rest of the Rationale above it",
     "There is no separate blanket flag": "no lead to open from",
     "Several inputs arrive from": "no lead to open from",

@@ -175,6 +175,19 @@ def _glossary(page: str) -> dict[str, str]:
     return dict(re.findall(r"^- \*\*(.+?)\*\* – (.+)$", block, re.M))
 
 
+def test_every_abbreviation_the_page_uses_is_spelled_out_in_bold(page):
+    """2026-12-12: the abbreviations entry is one line, each abbreviation in bold where it is spelled
+    out. A two-column table was tried and cut words but added ~380px at 1440px and 839px of table at
+    375px - a longer page, which the owner's phone direction (2026-11-22) counts against it."""
+    entry = _glossary(page)["Abbreviations"]
+    for abbr in USED_AS["Abbreviations"]:
+        assert f"**{abbr}**" in entry, abbr
+    assert len(entry.split()) < LONG_ENTRY, len(entry.split())
+
+
+LONG_ENTRY = 100     # under the Methodology's long-paragraph line, so it needs no METHOD_KEEP entry
+
+
 def test_the_glossary_defines_the_terms_a_first_reader_meets(page):
     terms = _glossary(page)
     for needed in ("Sector percentile", "Composite", "Trap flag", "Look-ahead bias",
@@ -403,9 +416,12 @@ def test_the_sentence_a_fold_keeps_on_screen_is_the_paragraphs_first(page):
 #   How the score is calculated  1,665 -> 1,453 (2026-12-12: history of how steps used to work, the
 #                                Step 1 / Data quality duplicates)
 #   Data quality safeguards      1,062 ->   999 (2026-12-12: LTM/MRQ said once, a developer-only bullet)
+#   Words this page uses           667 ->   572 (2026-12-12 13:00: one line a term; the abbreviations
+#                                entry 116 -> 98 words, each abbreviation in bold)
 METHOD_SECTION_BUDGETS = {
     "How the score is calculated": 1480,
     "Data quality safeguards": 1020,
+    "Words this page uses": 585,
 }
 
 
