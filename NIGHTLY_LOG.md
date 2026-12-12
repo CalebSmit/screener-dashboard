@@ -15063,7 +15063,14 @@ two shards byte-identical to `origin/main`; `test_payload_parse_gate` + `test_re
 ## 2026-12-12 - WEEKEND: "Fewer words", the Methodology phase 3 step 1 (How the score is calculated, Data quality safeguards); the claims sweep had been blind to 11,100 characters of the page
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-11_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **61 days**; a standing programme, last advanced **17 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 59d. Shipped to readers: 25 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
-**Tests:** before 4839 passed / 1 skipped; after **4844 passed / 1 skipped** (+3: the liquidity check, two section budgets).
+**Tests:** before 4839 passed / 1 skipped; after **4842 passed / 1 skipped** (+3: the liquidity check, two section budgets).
+
+### Gates (tree at the log commit)
+1 **4842 passed / 1 skipped**. 2 DRY-RUN PASSED. 3 `index.html` ~1.0 MB; payload files byte-identical to
+`origin/main`; `test_payload_parse_gate` + `test_rebuild_page` pass. 5 `rehearse_publish.py
+--changed-since origin/main` **REHEARSAL PASSED** (it names `run_screener.py` as an engine file; the
+change is the overview text only, and the cut phrases were grepped in the tests first). 4 clean; branch
+pushed, not merged.
 **Owner queue / rotation:** the top open `OWNER_FOCUS.md` item, "Fewer words" (2026-12-09), at the stage
 `plan/methodology-fewer-words.md` says is next. Stash list empty; no open proposals; no held-back branch.
 No data run is due on a Saturday (the 12-11 02:00 run published). 1m newest 32 days, inside its bound.
