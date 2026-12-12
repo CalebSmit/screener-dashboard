@@ -804,6 +804,25 @@ def test_the_trap_rules_on_the_page_are_the_rules_the_engine_applies(page, cfg):
     assert (out["Growth_Trap_Flag"] == gt_expect).all()
 
 
+def test_the_liquidity_filter_on_the_page_is_the_one_the_workbook_portfolio_applies(page, cfg):
+    """The Portfolio construction bullet's dollar-volume bar (2026-12-12). The claims sweep could not
+    see this sentence until that day - a "(< 8 quarters)" earlier on the page hid it - so nothing had
+    read the figure back. The bar is the one `_apply_filters` drops a stock below, and a stock with no
+    volume figure is dropped too, as the bullet says; the 63 days are the fetch's own window."""
+    m = re.search(r"Stocks with less than \$(\d+)M average daily dollar volume \(63-day average\) are "
+                  r"excluded from the portfolio\. Stocks with missing volume data are also excluded", page)
+    assert m, "the liquidity bullet is not on the page in the form this test reads"
+    bar = int(m.group(1)) * 1e6
+    assert bar == float(cfg["portfolio"]["min_avg_dollar_volume"])
+    df = pd.DataFrame({"Ticker": ["LOW", "AT", "HIGH", "NONE"], "Composite": [90.0, 90.0, 90.0, 90.0],
+                       "avg_daily_dollar_volume": [bar - 1, bar, bar + 1, np.nan]})
+    for c in fe.METRIC_COLS:
+        df[c] = 1.0
+    kept = set(pc._apply_filters(df, cfg)["Ticker"])
+    assert kept == {"AT", "HIGH"}, kept
+    assert "dv.tail(63)" in inspect.getsource(fe), "the fetch's dollar-volume window is no longer 63 days"
+
+
 # ---------------------------------------------------------------------------
 # Clamps and denominator floors (claim overview.clamps_and_floors)
 # ---------------------------------------------------------------------------
