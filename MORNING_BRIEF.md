@@ -1,4 +1,4 @@
-# Morning Brief - Saturday 12 December 2026, 06:51
+# Morning Brief - Saturday 12 December 2026, 13:50
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | HST, APA, MPC, EG, EXPE |
 | Ranking's lean on growth | -0.001 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 26 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
+| Shipped to readers | 27 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (32 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Context coverage | options usable 457/498 (41 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
@@ -34,6 +34,9 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `506f715 NIGHTLY_LOG 2026-12-12 (13:00): Methodology phase 3 step 2; plan and owner item progress`
+- `64ec2aa Methodology phase 3 step 2: Words this page uses, one line a term (667 -> 572 words)`
+- `8466610 brief: code session 2026-12-12-weekend`
 - `5aed51c NIGHTLY_LOG 2026-12-12: gate results`
 - `e6ec3ea NIGHTLY_LOG 2026-12-12 (weekend): Methodology phase 3 step 1; plan and owner item progress`
 - `1698a85 Rebuild the page for the Methodology's phase 3 step 1 text (payload byte-identical)`
@@ -46,57 +49,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `9040ebe brief: code session 2026-12-11`
 - `d92faed NIGHTLY_LOG 2026-12-11: gate figures`
 - `78f0cec NIGHTLY_LOG 2026-12-11: retrospective - the watchdog's hour, the detail-file race as a class, the lab's clock, CLAUDE.md trimmed`
-- `741e14a The lab's clock counts experiments, not upkeep; retrospective prompt's running records`
-- `5d9a7e6 CLAUDE.md 1076 -> 1030: item 3's December chronology and the built revenue route move to DECISIONS.md`
-- `ba2fb46 A browser module that opens a sheet waits for the detail file or says why`
 
 ## The session's own account
 
-> 2026-12-12 - WEEKEND: "Fewer words", the Methodology phase 3 step 1 (How the score is calculated, Data quality safeguards); the claims sweep had been blind to 11,100 characters of the page
+> 2026-12-12 (13:00) - QUEUE: "Fewer words", the Methodology phase 3 step 2 (Words this page uses, one line a term)
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-11_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **61 days**; a standing programme, last advanced **17 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 59d. Shipped to readers: 25 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
-> **Tests:** before 4839 passed / 1 skipped; after **4842 passed / 1 skipped** (+3: the liquidity check, two section budgets).
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-12_060000-weekend.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **61 days**; a standing programme, last advanced **17 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 59d. Shipped to readers: 27 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+> **Tests:** before 4842 passed / 1 skipped; after **4844 passed / 1 skipped** (+2: the abbreviations check, the section's budget).
+> **Owner queue / rotation:** carried on from the 06:00 entry's Next 1 - `OWNER_FOCUS.md` "Fewer words",
+> `plan/methodology-fewer-words.md` phase 3 step 2. Stash list empty; no open proposals; no held-back
+> branch; no data run due on a Saturday. 1m newest 32 days, inside its bound. The lab is not late (17
+> days, bound 21; its Friday is 2026-12-18).
 > 
-> ### Gates (tree at the log commit)
-> 1 **4842 passed / 1 skipped**. 2 DRY-RUN PASSED. 3 `index.html` ~1.0 MB; payload files byte-identical to
-> `origin/main`; `test_payload_parse_gate` + `test_rebuild_page` pass. 5 `rehearse_publish.py
-> --changed-since origin/main` **REHEARSAL PASSED** (it names `run_screener.py` as an engine file; the
-> change is the overview text only, and the cut phrases were grepped in the tests first). 4 clean; branch
-> pushed, not merged.
-> **Owner queue / rotation:** the top open `OWNER_FOCUS.md` item, "Fewer words" (2026-12-09), at the stage
-> `plan/methodology-fewer-words.md` says is next. Stash list empty; no open proposals; no held-back branch.
-> No data run is due on a Saturday (the 12-11 02:00 run published). 1m newest 32 days, inside its bound.
-> The Factor Lab is not late (17 days, bound 21); its Friday is 2026-12-18.
+> ### Gates (tree at the work commit `64ec2aa`)
+> 1 first full run **1 failed / 4843 passed** - the failing test's name was not captured (the `-q` tail
+> showed only the count) and it did **not reproduce**: the rerun with `-rf` gave **4844 passed / 1
+> skipped**. Recorded as a flake, test unknown; the runner's own gate 1 will judge it again. 2 dry run
+> passed. 3 `tests/test_payload_parse_gate.py` + `tests/test_rebuild_page.py` 22 passed; payload byte-identical
+> (`rebuild_page.py`). 5 `rehearse_publish.py --changed-since origin/main` **REHEARSAL PASSED**. 4 clean;
+> branch pushed, not merged.
 > 
 > ### Did
-> - **Methodology phase 3, step 1.** Edited `build_screener_overview()` (never the `.md`), regenerated
->   `SCREENER_OVERVIEW.md`, rebuilt the page with `scripts/rebuild_page.py` (payload byte-identical).
->   | | document words | on screen when opened, 1440 and 375px |
+> - **Words this page uses, one line a term.** Edited `build_screener_overview()` (never the `.md`),
+>   regenerated `SCREENER_OVERVIEW.md`, rebuilt the page with `scripts/rebuild_page.py`.
+>   | | before | after |
 >   |---|---|---|
->   | How the score is calculated | 1,665 -> 1,453 | 1,033 -> 840 |
->   | Data quality safeguards | 1,062 -> 999 | 668 -> 606 |
->   The Methodology as it opens is unchanged (its sections are folded). What went: the history of how a
->   step used to work (clipping, kept as one sentence with its Nvidia figure; the k / n percentile; the
->   flat-50 fallback; the 2026-09-25 fallback bug; the 18-metric badge), Step 1's EV sentence (the Data
->   quality bullet says it in full), the LTM/MRQ definition said a second time, and the "Structured
->   pipeline logging" bullet (a developer's log). No registered claim edited, no caveat shortened; every
->   cut phrase was grepped in the tests and `claims.py` first. No sideways scroll at either width; the
->   375px dialog read in a screenshot. Budgets now hold both sections
->   (`tests/test_overview_reading_order.py::METHOD_SECTION_BUDGETS`, in the publish gate).
-> - **A blind spot in the claims register, found by the cut.** The removed "(< 8 quarters)" was being read
->   by `computed_sentences` as the start of an HTML tag that ran **11,100 characters** to the next ">"
->   - from Data quality safeguards to Factor-exposure diagnostics - so every computed sentence in that
->   stretch was invisible to the register. Fixed in the test, not by the cut: a markdown tag now ends at
->   its line (`_TAG_MD`), and table rows are dropped *before* the sentence split (one cell, "Momentum
->   regime rule: a cut ...", split at its colon and half of it surfaced). Run on the old generator, the
->   hardened sweep finds exactly the two hidden sentences: the value-trap thresholds (verdict
->   `claim:overview.trap_rules`, whose test already reads both figures) and the workbook's liquidity bar,
->   which **nothing had read back** - now `test_the_liquidity_filter_on_the_page_is_the_one_the_workbook_portfolio_applies`
->   checks the figure against `config.yaml` and `portfolio_constructor._apply_filters` (at, above, below
->   and missing), and the 63-day window against the fetch.
-> - Yesterday's Next 2: `gh run list --workflow loop-watchdog.yml` shows the 2026-12-12 run at 02:02 UTC,
->   success - the retrospective's move from 23:00 UTC took effect.
+>   | words in the document (`split()`) | 667 | 572 |
+>   | words on screen when opened, 1440 and 375px | 644 | 549 |
+>   | height of the opened section, 1440px | 1,390px | 1,267px |
+>   | height of the opened section, 375px | 2,610px | 2,242px |
+>   | the abbreviations entry | 116 | 98 |
+>   The Methodology as it opens is unchanged (the section is folded). No sideways scroll at either
+>   width; both read in screenshots. Each definition lost its second telling (percentile's "on that
+>   metric", the percentage point defined and then shown by example) and its throat-clearing. Kept word
+>   for word where tested: the Points example, *sector-relative*, "information coefficient (IC)", "It
+>   changes neither the score nor the rank." Budget 585 in
+>   `tests/test_overview_reading_order.py::METHOD_SECTION_BUDGETS` (publish-gate module); the
+>   abbreviations' `METHOD_KEEP` entry removed (it is now under 100 words, and the stale-entry test
+>   would have failed on it).
 > 
+> ### Evidence / research
+> - None needed: an owner item with a written plan. Words from
+>   `research/measurements/2026-12-10-methodology-words.py` and `_h2_block(...).split()`; on-screen words
+>   and heights from a browser script (Playwright, both widths, before on a stash of the change).
+> 
+> ### Methodology changed
+> - None. Text only; scoring untouched.
+> 
+> ### Tried and rejected
 > ...
 
 ---
