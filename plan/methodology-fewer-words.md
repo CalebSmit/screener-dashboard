@@ -223,3 +223,16 @@ dozen registered claims, one at a time, each with its test - two or three sessio
   line and drops table rows before splitting; both sentences have verdicts, the liquidity bar a new
   check (`test_the_liquidity_filter_on_the_page_is_the_one_the_workbook_portfolio_applies`).
   **Next: phase 3, step 2** - Words this page uses.
+- **2026-12-12 (13:00): phase 3, step 2 BUILT** - Words this page uses, one line a term. In the
+  document **667 -> 572** words (`_h2_block(...).split()`; 662 -> 572 by the measurement script). On
+  screen when opened (both widths) **644 -> 549**; the opened section **1,390 -> 1,267px** at 1440px
+  and **2,610 -> 2,242px** at 375px, no sideways scroll. The abbreviations entry 116 -> 98 words.
+  **Where it parts from the plan:** the "two-column list" for the abbreviations was built as a table
+  and measured - prose words fell further (to 573) but the section grew to 1,769px at 1440px and the
+  table alone was 839px at 375px. A longer page on a phone is what the owner's 2026-11-22 direction
+  counts against, so it is one line with each abbreviation in bold instead
+  (`test_every_abbreviation_the_page_uses_is_spelled_out_in_bold`); under 100 words, so its
+  `METHOD_KEEP` entry went. No registered claim edited (`overview.glossary`'s figures and its
+  `*sector-relative*` and "information coefficient (IC)" phrases kept). Budget 585.
+  **Next: phase 3, step 3** - the eight categories' Rationale paragraphs and tables, one category a
+  session, largest first (Quality, 1,101 words in the 2026-12-10 count - re-measure).

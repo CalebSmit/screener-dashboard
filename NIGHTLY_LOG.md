@@ -15131,3 +15131,64 @@ The Factor Lab is not late (17 days, bound 21); its Friday is 2026-12-18.
 1. `OWNER_FOCUS.md` "Fewer words": `plan/methodology-fewer-words.md` phase 3, step 2 - Words this page
    uses (525 free words; the 116-word abbreviations entry).
 2. Friday 2026-12-18 is the lab's: EarningsSurprise (`plan/factor-lab.md`).
+
+## 2026-12-12 (13:00) - QUEUE: "Fewer words", the Methodology phase 3 step 2 (Words this page uses, one line a term)
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-12_060000-weekend.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **61 days**; a standing programme, last advanced **17 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 59d. Shipped to readers: 27 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+**Tests:** before 4842 passed / 1 skipped; after **4844 passed / 1 skipped** (+2: the abbreviations check, the section's budget).
+**Owner queue / rotation:** carried on from the 06:00 entry's Next 1 - `OWNER_FOCUS.md` "Fewer words",
+`plan/methodology-fewer-words.md` phase 3 step 2. Stash list empty; no open proposals; no held-back
+branch; no data run due on a Saturday. 1m newest 32 days, inside its bound. The lab is not late (17
+days, bound 21; its Friday is 2026-12-18).
+
+### Gates (tree at the work commit `64ec2aa`)
+1 first full run **1 failed / 4843 passed** - the failing test's name was not captured (the `-q` tail
+showed only the count) and it did **not reproduce**: the rerun with `-rf` gave **4844 passed / 1
+skipped**. Recorded as a flake, test unknown; the runner's own gate 1 will judge it again. 2 dry run
+passed. 3 `tests/test_payload_parse_gate.py` + `tests/test_rebuild_page.py` 22 passed; payload byte-identical
+(`rebuild_page.py`). 5 `rehearse_publish.py --changed-since origin/main` **REHEARSAL PASSED**. 4 clean;
+branch pushed, not merged.
+
+### Did
+- **Words this page uses, one line a term.** Edited `build_screener_overview()` (never the `.md`),
+  regenerated `SCREENER_OVERVIEW.md`, rebuilt the page with `scripts/rebuild_page.py`.
+  | | before | after |
+  |---|---|---|
+  | words in the document (`split()`) | 667 | 572 |
+  | words on screen when opened, 1440 and 375px | 644 | 549 |
+  | height of the opened section, 1440px | 1,390px | 1,267px |
+  | height of the opened section, 375px | 2,610px | 2,242px |
+  | the abbreviations entry | 116 | 98 |
+  The Methodology as it opens is unchanged (the section is folded). No sideways scroll at either
+  width; both read in screenshots. Each definition lost its second telling (percentile's "on that
+  metric", the percentage point defined and then shown by example) and its throat-clearing. Kept word
+  for word where tested: the Points example, *sector-relative*, "information coefficient (IC)", "It
+  changes neither the score nor the rank." Budget 585 in
+  `tests/test_overview_reading_order.py::METHOD_SECTION_BUDGETS` (publish-gate module); the
+  abbreviations' `METHOD_KEEP` entry removed (it is now under 100 words, and the stale-entry test
+  would have failed on it).
+
+### Evidence / research
+- None needed: an owner item with a written plan. Words from
+  `research/measurements/2026-12-10-methodology-words.py` and `_h2_block(...).split()`; on-screen words
+  and heights from a browser script (Playwright, both widths, before on a stash of the change).
+
+### Methodology changed
+- None. Text only; scoring untouched.
+
+### Tried and rejected
+- **The plan's "two-column list" for the abbreviations, built as a table and measured.** Prose words
+  fell further (573 by the script) but the opened section grew 1,390 -> 1,769px at 1440px and the
+  table alone was 839px at 375px. The owner's phone direction (2026-11-22) measures length, and
+  "fewer words" was meant to make the page shorter to read, not taller; so it is one line with each
+  abbreviation in bold (`test_every_abbreviation_the_page_uses_is_spelled_out_in_bold` says why).
+
+### Set aside
+- 06:00 Next 2 (lab Friday 2026-12-18, EarningsSurprise): its day is Friday.
+- Phase 3 step 3 (the eight categories): one stage a session, per the plan.
+- Phase 4: waits for the owner's choice.
+
+### Next
+1. `OWNER_FOCUS.md` "Fewer words": `plan/methodology-fewer-words.md` phase 3 step 3 - the categories'
+   Rationale paragraphs and tables, one category a session, largest first (re-measure).
+2. Friday 2026-12-18 is the lab's: EarningsSurprise (`plan/factor-lab.md`).

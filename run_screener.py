@@ -790,23 +790,23 @@ Currently **disabled**. The Piotroski F-Score weight is applied uniformly regard
 
 In the order the page builds them up.
 
-- **Sector percentile** - where a company's value on one metric places it among the companies in its own sector, from 0 to 100. It is turned round for metrics where lower is better, such as a price multiple or volatility, so a higher percentile always means better on that metric. This is what *sector-relative* means here; a sector with too few values to rank is ranked across the whole index instead (Step 3).
-- **Category score** - one of the {n_factors} scores, from 0 to 100: the weighted average of the sector percentiles of that category's metrics (Step 4).
-- **Composite** - the weighted sum of the {n_factors} category scores, from 0 to 100, and the number the ranking sorts by (Step 5).
+- **Sector percentile** - where a company's value on one metric places it among its sector's companies, 0 to 100, turned round where lower is better (a price multiple, volatility) so higher always means better. This is what *sector-relative* means here; a sector with too few values is ranked across the whole index (Step 3).
+- **Category score** - one of the {n_factors} scores, 0 to 100: the weighted average of its metrics' sector percentiles (Step 4).
+- **Composite** - the weighted sum of the {n_factors} category scores, 0 to 100; the ranking sorts by it (Step 5).
 - **Points** - what one category adds to the composite: its score times its weight. A Valuation score of 60 at a {_pts_example_w}% weight adds {_pts_example:.1f} points.
-- **Rank** - a stock's place when the composites are sorted from highest to lowest; 1 is the highest.
-- **Coverage** - the share of the metrics that carry weight in a stock's score for which it has a value. Low coverage trims the composite slightly, and very low coverage leaves a stock out of the ranking ("Data quality safeguards").
-- **Trap flag** - a warning that a stock's high score on one category comes with weak scores on others that may explain it: a value trap or a growth trap ("Value-trap detection", "Growth-trap detection"). It changes neither the score nor the rank.
-- **Bank-like stock** - a bank, insurer or other financial company whose liabilities, such as deposits or insurance float, are part of its business. It is scored on its own Valuation and Quality metrics ("Bank-specific scoring").
-- **LTM and MRQ** - the last twelve months (the four most recent quarters added together) and the most recent quarter (the latest balance sheet).
+- **Rank** - a stock's place by composite; 1 is the highest.
+- **Coverage** - the share of a stock's weighted metrics it has a value for. Low coverage trims the composite slightly; very low coverage leaves the stock unranked ("Data quality safeguards").
+- **Trap flag** - a warning that a high score on one category comes with weak scores on others that may explain it ("Value-trap detection", "Growth-trap detection"). It changes neither the score nor the rank.
+- **Bank-like stock** - a bank, insurer or other financial company whose deposits or insurance float are part of the business, scored on its own Valuation and Quality metrics ("Bank-specific scoring").
+- **LTM and MRQ** - the last twelve months (four quarters added together) and the most recent quarter (the latest balance sheet).
 - **Enterprise value (EV)** - the market value of the shares plus debt minus cash: roughly what the whole business would cost to buy.
-- **Factor and premium** - a factor is a trait many stocks share, such as being low-priced or profitable. Its premium is the extra return that stocks with the trait earned over stocks without it in a published study.
+- **Factor and premium** - a factor is a trait many stocks share, such as being low-priced or profitable; its premium is the extra return stocks with it earned over stocks without it, in a published study.
 - **Backtest** - running a method on past data as if it had been used at the time.
-- **Look-ahead bias** - a backtest using information that was not yet public on the date it stands for, which can make a method look better than it could have been.
-- **Survivorship bias** - a backtest that leaves out the companies that have since failed or left the index, which usually flatters it as well.
-- **Rank correlation and IC** - a rank correlation runs from −1 to +1: at +1 a ranking would have put the next period's returns in exact order, and at 0 it said nothing about them. The information coefficient (IC) is that correlation between a ranking and the returns that followed it.
-- **Percentage point and basis point** - a percentage point is the difference between two percentages (5% to 7% is 2 percentage points); a basis point is a hundredth of a percentage point.
-- **Abbreviations** - EPS: earnings per share. P/E and P/B: price to earnings and price to book value. ROE, ROA and ROIC: return on equity, on assets and on invested capital. EBIT and EBITDA: earnings before interest and taxes, and before depreciation and amortization as well. FCF: free cash flow. NOPAT: net operating profit after tax. CAGR: compound annual growth rate. PEG: price/earnings to growth. FY1: the first fiscal year not yet reported, the year analysts' current estimates are for. GAAP: Generally Accepted Accounting Principles, the US reporting rules. SEC: the Securities and Exchange Commission, where US companies file their accounts. GICS: the Global Industry Classification Standard, the sector scheme. CAPM: the capital asset pricing model.
+- **Look-ahead bias** - a backtest using information not yet public on the date it stands for, which can make a method look better than it could have been.
+- **Survivorship bias** - a backtest leaving out companies that have since failed or left the index, which usually flatters it too.
+- **Rank correlation and IC** - a rank correlation runs from −1 to +1: at +1 a ranking put the next period's returns in exact order, at 0 it said nothing about them. The information coefficient (IC) is that correlation between a ranking and the returns that followed it.
+- **Percentage point and basis point** - 5% to 7% is 2 percentage points; a basis point is a hundredth of a percentage point.
+- **Abbreviations** - **EPS** earnings per share; **P/E**, **P/B** price to earnings, to book value; **ROE**, **ROA**, **ROIC** return on equity, on assets, on invested capital; **EBIT**, **EBITDA** earnings before interest and taxes, and before depreciation and amortization too; **FCF** free cash flow; **NOPAT** net operating profit after tax; **CAGR** compound annual growth rate; **PEG** P/E to growth; **FY1** the first unreported fiscal year, which analysts' current estimates are for; **GAAP** the US accounting rules; **SEC** the Securities and Exchange Commission, where US companies file; **GICS** the Global Industry Classification Standard, the sector scheme; **CAPM** capital asset pricing model.
 
 ---
 """
