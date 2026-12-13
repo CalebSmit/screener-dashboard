@@ -434,6 +434,32 @@ def test_a_methodology_section_cut_stays_cut(page, title):
         "shortened to fit.")
 
 
+# The eight categories are h3 blocks under "The 8 factor categories", keyed by their number and name
+# (the weight in the heading moves with config). Phase 3 step 3, one category a session:
+#   2. Quality  1,101 -> 1,051 (2026-12-13: the Rationale to three sentences - the ROIC excess-cash
+#               rule it restated is in the table's row; the bank ROE/ROA history said once; three
+#               table descriptions lost a label or a superseded metric's name)
+METHOD_CATEGORY_BUDGETS = {
+    "2. Quality": 1065,
+}
+
+
+def _category_block(page: str, prefix: str) -> str:
+    block = _h2_block(page, "The 8 factor categories")
+    start = block.index(f"\n### {prefix} ")
+    nxt = block.find("\n### ", start + 5)
+    return block[start: nxt if nxt != -1 else len(block)]
+
+
+@pytest.mark.parametrize("prefix", sorted(METHOD_CATEGORY_BUDGETS))
+def test_a_methodology_category_cut_stays_cut(page, prefix):
+    n = len(_category_block(page, prefix).split())
+    assert n <= METHOD_CATEGORY_BUDGETS[prefix], (
+        f"{prefix} is {n} words against a budget of {METHOD_CATEGORY_BUDGETS[prefix]}. A new sentence "
+        "has to earn its place - look for one to take off (CLAUDE.md, 'Fewer words'); a caveat is never "
+        "shortened to fit.")
+
+
 def test_a_caveat_is_never_behind_a_lead(page):
     """Nothing in the Overview or under Limitations folds, and the caveats inside a category stay
     whole whatever their length."""
