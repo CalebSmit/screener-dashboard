@@ -236,3 +236,19 @@ dozen registered claims, one at a time, each with its test - two or three sessio
   `*sector-relative*` and "information coefficient (IC)" phrases kept). Budget 585.
   **Next: phase 3, step 3** - the eight categories' Rationale paragraphs and tables, one category a
   session, largest first (Quality, 1,101 words in the 2026-12-10 count - re-measure).
+- **2026-12-13 (weekend 06:00): phase 3, step 3, the first category - Quality.** In the document
+  **1,101 -> 1,051** words; on screen when opened (both widths) **530 -> 450**; the opened category
+  **1,562 -> 1,401px** at 1440px and **4,040 -> 3,591px** at 375px, no sideways scroll. Cut: the
+  Rationale to three sentences (its restatement of ROIC's excess-cash rule is the table row's, and
+  the row is what `test_methodology_claims_audit` reads); the bank ROE/ROA paragraph's history said
+  once, its claims kept (no fallback to the source's ratios or to an ending balance, the same ROE as
+  Sustainable Growth, 37 of 37, the honest asymmetry); three table rows lost "Key bank efficiency
+  metric", "Solvency measure" and Debt/Equity's superseded name, and ROIC's tax rule is one clause.
+  **"What Quality is for, among large companies" was not touched** - it is the large-company evidence
+  the 2026-12-07 note settled, and the plan forbids shortening it. So the cut is small: of Quality's
+  415 free words most are in table cells that say how a number is computed. Budget 1,065:
+  `tests/test_overview_reading_order.py::METHOD_CATEGORY_BUDGETS` (new, keyed "2. Quality").
+  **Next: phase 3, step 3 continued** - Growth (804; its "Why the weight stays at 13%" is the longest
+  paragraph on the page at 376 words, 240 pinned - re-measure), then Investment, Valuation, Momentum,
+  Revisions, Risk, Size.
+

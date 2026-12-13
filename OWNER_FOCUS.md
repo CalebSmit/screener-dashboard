@@ -92,7 +92,10 @@ Two things still outrank this file, and neither is negotiable:
      **Phase 3, step 2 - DONE 2026-12-12 (13:00):** "Words this page uses" is one line a term, 644 ->
      549 words on screen and a shorter section (1,390 -> 1,267px wide, 2,610 -> 2,242px on a phone).
      The plan's two-column table for the abbreviations was tried and dropped: it made the section
-     taller; it is one line with each abbreviation in bold. Next: the eight categories, one at a time.
+     taller; it is one line with each abbreviation in bold.
+     **Phase 3, step 3, Quality - DONE 2026-12-13 (weekend 06:00):** opened, 530 -> 450 words on screen
+     (1,562 -> 1,401px wide, 4,040 -> 3,591px on a phone). The Rationale is three sentences; "What
+     Quality is for" was left whole - it is the large-company caveat. Next: Growth, then the other six.
   **What a word count may never do:** shorten a caveat until it stops saying the thing. "Read with
   care", the hero's tested line, "too short to judge" and the disclaimers are edited by reading them.
 

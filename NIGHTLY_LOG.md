@@ -15192,3 +15192,59 @@ branch pushed, not merged.
 1. `OWNER_FOCUS.md` "Fewer words": `plan/methodology-fewer-words.md` phase 3 step 3 - the categories'
    Rationale paragraphs and tables, one category a session, largest first (re-measure).
 2. Friday 2026-12-18 is the lab's: EarningsSurprise (`plan/factor-lab.md`).
+
+## 2026-12-13 - WEEKEND: "Fewer words", the Methodology phase 3 step 3 - Quality
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-12_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **62 days**; a standing programme, last advanced **18 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 60d. Shipped to readers: 27 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+**Tests:** before 4844 passed / 1 skipped; after **4845 passed / 1 skipped** (+1: Quality's budget).
+**Owner queue / rotation:** carried on from the 2026-12-12 13:00 entry's Next 1 - `OWNER_FOCUS.md`
+"Fewer words", `plan/methodology-fewer-words.md` phase 3 step 3, largest category first (Quality,
+re-measured: 1,101 words in the document, 530 on screen opened - as the plan said). Stash list empty;
+no open proposals; no held-back branch; no data run on a weekend. 1m newest 33 days, inside 40. The
+lab is not late (18 days, bound 21; its Friday is 2026-12-18 - if that session is lost the clock
+passes 21 on 2026-12-16's count of 21, so the Friday matters).
+
+### Gates (tree at the work commit `c110220`)
+1 **4845 passed / 1 skipped**. 2 dry run passed. 3 payload byte-identical (`rebuild_page.py`), parse
+tests in the suite. 5 `rehearse_publish.py --changed-since origin/main` **REHEARSAL PASSED**. 4 clean;
+branch pushed, not merged.
+
+### Did
+- **Quality in fewer words.** Edited `build_screener_overview()` and `_QUAL_DESCRIPTIONS` (never the
+  `.md`), regenerated `SCREENER_OVERVIEW.md`, rebuilt the page with `scripts/rebuild_page.py`.
+  | | before | after |
+  |---|---|---|
+  | words in the category (`split()`) | 1,101 | 1,051 |
+  | words on screen when opened, 1440 and 375px | 530 | 450 |
+  | height of the opened category, 1440px | 1,562px | 1,401px |
+  | height of the opened category, 375px | 4,040px | 3,591px |
+  The Rationale is three sentences: it had restated ROIC's excess-cash rule, which the table's ROIC
+  row states (and is what `test_methodology_claims_audit` reads). The bank ROE/ROA paragraph (folded)
+  tells its 2026-10-20 history once; everything `overview.bank_roe_roa` and `test_bank_roe_roa` hold
+  is kept. Table rows: "Key bank efficiency metric", "Solvency measure", Debt/Equity's superseded name
+  gone; ROIC's tax rule one clause. Screenshots read at both widths, no sideways scroll.
+- **Not touched: "What Quality is for, among large companies"** - the large-company caveat the
+  2026-12-07 note settled; the plan forbids shortening it. That is why the cut is small.
+- Budget: `tests/test_overview_reading_order.py::METHOD_CATEGORY_BUDGETS` (new; `"2. Quality": 1065`),
+  in the publish-gate module.
+
+### Evidence / research
+- None needed: an owner item with a written plan. Counts from `_h2_block`/`split()`; on-screen words
+  and heights from a Playwright script at both widths (session scratch).
+
+### Methodology changed
+- None. Text only; scoring untouched.
+
+### Tried and rejected
+- Trimming "What Quality is for": every remaining clause is a figure, a qualifier on a premium, or
+  the "not results of this screener" line - all caveats under the plan's rules.
+
+### Set aside
+- 12-12 13:00 Next 2 (lab Friday 2026-12-18, EarningsSurprise): its day is Friday.
+- The other seven categories: one a session, per the plan.
+- Phase 4: waits for the owner's choice.
+
+### Next
+1. `OWNER_FOCUS.md` "Fewer words": phase 3 step 3 continued - **Growth** (804 words; "Why the weight
+   stays at 13%" is the page's longest paragraph, 376 words, 240 pinned - read its tests first).
+2. Friday 2026-12-18 is the lab's: EarningsSurprise (`plan/factor-lab.md`).
