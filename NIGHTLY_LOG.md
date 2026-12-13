@@ -15201,8 +15201,9 @@ branch pushed, not merged.
 "Fewer words", `plan/methodology-fewer-words.md` phase 3 step 3, largest category first (Quality,
 re-measured: 1,101 words in the document, 530 on screen opened - as the plan said). Stash list empty;
 no open proposals; no held-back branch; no data run on a weekend. 1m newest 33 days, inside 40. The
-lab is not late (18 days, bound 21; its Friday is 2026-12-18 - if that session is lost the clock
-passes 21 on 2026-12-16's count of 21, so the Friday matters).
+lab is not late today (18 days, bound 21), **but it passes 21 on 2026-12-16, two days before its
+Friday (2026-12-18)** - so the health line will call it late on Wednesday and Thursday. The
+deferral-streak rule counts only sessions after the bound; the Friday experiment resets it.
 
 ### Gates (tree at the work commit `c110220`)
 1 **4845 passed / 1 skipped**. 2 dry run passed. 3 payload byte-identical (`rebuild_page.py`), parse
