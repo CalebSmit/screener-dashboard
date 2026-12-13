@@ -1,4 +1,4 @@
-# Morning Brief - Sunday 13 December 2026, 06:36
+# Morning Brief - Sunday 13 December 2026, 13:47
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | HST, APA, MPC, EG, EXPE |
 | Ranking's lean on growth | -0.001 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 28 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
+| Shipped to readers | 30 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (33 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Context coverage | options usable 457/498 (41 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
@@ -34,6 +34,11 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `0c809f4 NIGHTLY_LOG 2026-12-13 (13:00): Methodology phase 3 step 3, Growth`
+- `0bd21a1 Growth's forward-EPS row keeps 'Clamped to', the form the clamp audit reads`
+- `adf19f1 plan and owner item: Methodology phase 3 step 3, Growth done`
+- `6f26125 Methodology phase 3 step 3: Growth in fewer words (832 -> 691)`
+- `a41eb2b brief: code session 2026-12-13-weekend`
 - `732bbce NIGHTLY_LOG 2026-12-13: the lab's bound falls before its Friday`
 - `9044e1c NIGHTLY_LOG 2026-12-13: Methodology phase 3 step 3 (Quality); plan and owner item progress`
 - `c110220 Methodology phase 3 step 3: Quality in fewer words (1,101 -> 1,051; 530 -> 450 on screen)`
@@ -44,55 +49,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `5aed51c NIGHTLY_LOG 2026-12-12: gate results`
 - `e6ec3ea NIGHTLY_LOG 2026-12-12 (weekend): Methodology phase 3 step 1; plan and owner item progress`
 - `1698a85 Rebuild the page for the Methodology's phase 3 step 1 text (payload byte-identical)`
-- `274924c Methodology phase 3, step 1: How the score and Data quality cut; the claims sweep no longer goes blind at a '<'`
 
 ## The session's own account
 
-> 2026-12-13 - WEEKEND: "Fewer words", the Methodology phase 3 step 3 - Quality
+> 2026-12-13 (13:00) - QUEUE: "Fewer words", the Methodology phase 3 step 3 - Growth
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-12_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **62 days**; a standing programme, last advanced **18 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 60d. Shipped to readers: 27 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
-> **Tests:** before 4844 passed / 1 skipped; after **4845 passed / 1 skipped** (+1: Quality's budget).
-> **Owner queue / rotation:** carried on from the 2026-12-12 13:00 entry's Next 1 - `OWNER_FOCUS.md`
-> "Fewer words", `plan/methodology-fewer-words.md` phase 3 step 3, largest category first (Quality,
-> re-measured: 1,101 words in the document, 530 on screen opened - as the plan said). Stash list empty;
-> no open proposals; no held-back branch; no data run on a weekend. 1m newest 33 days, inside 40. The
-> lab is not late today (18 days, bound 21), **but it passes 21 on 2026-12-16, two days before its
-> Friday (2026-12-18)** - so the health line will call it late on Wednesday and Thursday. The
-> deferral-streak rule counts only sessions after the bound; the Friday experiment resets it.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-13_060001-weekend.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **62 days**; a standing programme, last advanced **18 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 60d. Shipped to readers: 30 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+> **Tests:** before 4845 passed / 1 skipped; after **4846 passed / 1 skipped** (+1: Growth's budget).
+> **Owner queue / rotation:** carried on from the 06:00 entry's Next 1 - `OWNER_FOCUS.md` "Fewer words",
+> `plan/methodology-fewer-words.md` phase 3 step 3, Growth. Stash list empty; no open proposals; no
+> held-back branch; weekend, so no data run since 12-11 (HEALTH: PASS). 1m newest 33 days, inside 40.
+> The lab is not late (18 days, bound 21; the 06:00 entry noted it passes 21 on 2026-12-16).
 > 
-> ### Gates (tree at the work commit `c110220`)
-> 1 **4845 passed / 1 skipped**. 2 dry run passed. 3 payload byte-identical (`rebuild_page.py`), parse
-> tests in the suite. 5 `rehearse_publish.py --changed-since origin/main` **REHEARSAL PASSED**. 4 clean;
-> branch pushed, not merged.
+> ### Gates (tree at the fix commit)
+> 1 **4846 passed / 1 skipped** (first run 1 failed - see Did). 2 dry run passed. 3 payload files
+> unchanged against `origin/main` (`rebuild_page.py`: byte-identical); `node --check` was refused by the
+> tool guard this session, the suite's parse tests cover it. 5 `rehearse_publish.py --changed-since
+> origin/main` **REHEARSAL PASSED**. 4 clean; branch pushed, not merged.
 > 
 > ### Did
-> - **Quality in fewer words.** Edited `build_screener_overview()` and `_QUAL_DESCRIPTIONS` (never the
+> - **Growth in fewer words.** Edited `build_screener_overview()` and `_GROWTH_DESCRIPTIONS` (never the
 >   `.md`), regenerated `SCREENER_OVERVIEW.md`, rebuilt the page with `scripts/rebuild_page.py`.
 >   | | before | after |
 >   |---|---|---|
->   | words in the category (`split()`) | 1,101 | 1,051 |
->   | words on screen when opened, 1440 and 375px | 530 | 450 |
->   | height of the opened category, 1440px | 1,562px | 1,401px |
->   | height of the opened category, 375px | 4,040px | 3,591px |
->   The Rationale is three sentences: it had restated ROIC's excess-cash rule, which the table's ROIC
->   row states (and is what `test_methodology_claims_audit` reads). The bank ROE/ROA paragraph (folded)
->   tells its 2026-10-20 history once; everything `overview.bank_roe_roa` and `test_bank_roe_roa` hold
->   is kept. Table rows: "Key bank efficiency metric", "Solvency measure", Debt/Equity's superseded name
->   gone; ROIC's tax rule one clause. Screenshots read at both widths, no sideways scroll.
-> - **Not touched: "What Quality is for, among large companies"** - the large-company caveat the
->   2026-12-07 note settled; the plan forbids shortening it. That is why the cut is small.
-> - Budget: `tests/test_overview_reading_order.py::METHOD_CATEGORY_BUDGETS` (new; `"2. Quality": 1065`),
->   in the publish-gate module.
+>   | words in the category (`_category_block(...).split()`) | 832 | 691 |
+>   | words on screen when opened, 1440 and 375px | 253 | 214 |
+>   | height of the opened category, 1440px | 738px | 693px |
+>   | height of the opened category, 375px | 1,883px | 1,601px |
+>   Rationale 91 -> 72; "What the research says" 202 -> 178; "Why the weight stays at 13%" 376 -> 298.
+>   Every figure, study, path and phrase `tests/test_growth_category.py` holds is kept, and "not the
+>   market drifting" keeps the attribution the 2026-11-03 review corrected. The forward-EPS cell lost its
+>   pre-2026-10-09 history (the changelog has it). Screenshots read at both widths, no sideways scroll.
+> - **Caught by gate 1, fixed:** I had written the forward-EPS cell's clamp as "; clamped to", and
+>   `tests/test_methodology_claims_audit.py::test_the_clamps_and_floors_on_the_page_are_the_ones_applied`
+>   reads "Clamped to [...]" from that row. My pre-edit grep looked for the history sentence's words,
+>   not the clamp's. Restored the sentence form; the audit passes.
+> - Budget: `METHOD_CATEGORY_BUDGETS["3. Growth"] = 700` in `tests/test_overview_reading_order.py`.
+>   Both folded paragraphs stay above 100 words, so they stay on `METHOD_FOLD`.
 > 
 > ### Evidence / research
-> - None needed: an owner item with a written plan. Counts from `_h2_block`/`split()`; on-screen words
->   and heights from a Playwright script at both widths (session scratch).
+> - None needed: an owner item with a written plan. Counts from the generator's output; on-screen words
+>   and heights from a Playwright script using `tests/test_phone_pass.PARA_JS` (session scratch).
 > 
 > ### Methodology changed
 > - None. Text only; scoring untouched.
 > 
 > ### Tried and rejected
-> - Trimming "What Quality is for": every remaining clause is a figure, a qualifier on a premium, or
+> - Cutting "including among large companies at the same valuation" from the LSV citation: it is the
+>   large-company qualifier on that study, so it stays.
 > ...
 
 ---
