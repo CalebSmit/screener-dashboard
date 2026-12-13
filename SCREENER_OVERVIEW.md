@@ -169,7 +169,7 @@ Every stock is scored in 8 categories, each measuring a different aspect of the 
 
 | Metric | Weight | What It Measures |
 |--------|--------|-----------------|
-| **Forward EPS Growth** | 45% | Expected EPS over the next 12 months (current- and next-fiscal-year consensus, weighted by the months left in the current year – MSCI's construction) versus the last four reported quarters, on the same basis. Denominator floored at $1.00; clamped to [-75%, +150%]. |
+| **Forward EPS Growth** | 45% | Expected EPS over the next 12 months (current- and next-fiscal-year consensus, weighted by the months left in the current year – MSCI's construction) versus the last four reported quarters, on the same basis. Denominator floored at $1.00. Clamped to [-75%, +150%]. |
 | **Revenue Growth** | 25% | Year-over-year revenue increase from financial statements. Higher = growing top line. |
 | **Revenue CAGR (3Y)** | 15% | 3-year compound annual revenue growth rate from annual filings; smooths a lumpy single year. |
 | **Sustainable Growth** | 15% | ROE × retention rate (1 − dividend payout ratio). Higher = more internally funded growth capacity. |
