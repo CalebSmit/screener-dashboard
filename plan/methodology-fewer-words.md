@@ -251,4 +251,15 @@ dozen registered claims, one at a time, each with its test - two or three sessio
   **Next: phase 3, step 3 continued** - Growth (804; its "Why the weight stays at 13%" is the longest
   paragraph on the page at 376 words, 240 pinned - re-measure), then Investment, Valuation, Momentum,
   Revisions, Risk, Size.
+- **2026-12-13 (13:00): phase 3, step 3, Growth.** In the document **832 -> 691** words (re-measured:
+  the 804 above was the measurement script's count; `_category_block(...).split()` gives 832). On
+  screen when opened (both widths) **253 -> 214**; the opened category **738 -> 693px** at 1440px and
+  **1,883 -> 1,601px** at 375px, no sideways scroll. Cut: the Rationale 91 -> 72; "What the research
+  says" 202 -> 178; "Why the weight stays" 376 -> 298 (the rhetorical "reading it over the whole
+  published record..." and "four days old" go; every figure, path and phrase `tests/test_growth_category.py`
+  holds stays, and "not the market drifting" keeps the attribution the 2026-11-03 review corrected);
+  the forward-EPS table cell loses its pre-2026-10-09 history, which the changelog carries. Both long
+  paragraphs stay above 100 words, so they stay on `METHOD_FOLD`. Budget 700.
+  **Next: phase 3, step 3 continued** - Investment (795 in the 2026-12-10 count - re-measure), then
+  Valuation, Momentum, Revisions, Risk, Size.
 

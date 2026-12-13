@@ -95,7 +95,10 @@ Two things still outrank this file, and neither is negotiable:
      taller; it is one line with each abbreviation in bold.
      **Phase 3, step 3, Quality - DONE 2026-12-13 (weekend 06:00):** opened, 530 -> 450 words on screen
      (1,562 -> 1,401px wide, 4,040 -> 3,591px on a phone). The Rationale is three sentences; "What
-     Quality is for" was left whole - it is the large-company caveat. Next: Growth, then the other six.
+     Quality is for" was left whole - it is the large-company caveat.
+     **Growth - DONE 2026-12-13 (13:00):** 832 -> 691 words in the document, 253 -> 214 on screen
+     opened (738 -> 693px wide, 1,883 -> 1,601px on a phone). Every tested figure and study kept.
+     Next: Investment, then Valuation, Momentum, Revisions, Risk, Size.
   **What a word count may never do:** shorten a caveat until it stops saying the thing. "Read with
   care", the hero's tested line, "too short to judge" and the disclaimers are edited by reading them.
 
