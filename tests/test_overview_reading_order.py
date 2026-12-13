@@ -441,6 +441,7 @@ def test_a_methodology_section_cut_stays_cut(page, title):
 #               table descriptions lost a label or a superseded metric's name)
 METHOD_CATEGORY_BUDGETS = {
     "2. Quality": 1065,
+    "3. Growth": 700,   # 2026-12-13 (13:00): 832 -> 691
 }
 
 
