@@ -117,16 +117,20 @@ def test_every_section_link_is_whole_in_the_bar_or_listed_under_more(browser, wi
 def test_the_bar_refits_when_the_window_is_resized(browser):
     ctx, page = _settled(browser, 1920)
     try:
-        assert page.evaluate(STATE)["menu"] == []
+        # The premise is the wide bar's own state, not "everything fits": with a tenth link
+        # (Industries, 2026-12-13) the last one, Diagnostics, is under More at every width.
+        wide = page.evaluate(STATE)
+        assert wide["clipped"] == [] and len(wide["menu"]) <= 1, f"at 1920px: {wide}"
         page.set_viewport_size({"width": 1024, "height": 900})
         # the refit runs on the next frame after the resize is observed; wait for it rather than a
         # fixed 300 ms, which a loaded parallel suite overran (2026-10-27)
         try:
-            page.wait_for_function("document.querySelectorAll('#nav-more-menu a').length > 0", timeout=8000)
+            page.wait_for_function("n => document.querySelectorAll('#nav-more-menu a').length > n",
+                                   arg=len(wide["menu"]), timeout=8000)
         except Exception:  # noqa: BLE001 - the assertions below report what was seen
             pass
         s = page.evaluate(STATE)
-        assert s["clipped"] == [] and s["menu"], f"after resizing to 1024px: {s}"
+        assert s["clipped"] == [] and len(s["menu"]) > len(wide["menu"]), f"after resizing to 1024px: {s}"
         assert s["shown"] + s["menu"] == s["all"]
     finally:
         ctx.close()

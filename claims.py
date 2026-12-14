@@ -1587,6 +1587,69 @@ CLAIMS: tuple[Claim, ...] = (
         ),
     ),
     Claim(
+        id="context.oil_tie",
+        surface=DRILLDOWN,
+        asserts=(
+            "A stock's page says it moves with crude oil, or against it, when crude oil's weekly "
+            "price changes explained 20% or more of the stock's over the weekly closes the page "
+            "carries (about a year; at least 40 weeks in common), after the market's move - the "
+            "median weekly change across the run's stocks - is taken out of both. The share printed "
+            "is the squared partial correlation and the wording carries its sign. It describes how "
+            "the price has moved, is context only, and is never an input to the score."
+        ),
+        made_true_by="industry_view:tie",
+        checked_by=(
+            "tests/test_industry_view.py::test_the_tie_is_the_squared_partial_correlation_and_carries_its_sign",
+            "tests/test_industry_view.py::test_the_markets_move_is_taken_out_of_both",
+            "tests/test_industry_view.py::test_a_tie_needs_forty_weeks_in_common_and_three_series_that_move",
+            "tests/test_industry_view.py::test_attach_writes_what_tie_returns_and_strips_the_daily_history",
+            "tests/test_industry_view.py::test_no_scoring_module_imports_the_industry_view_or_reads_a_tie",
+            "tests/test_industry_view_page.py::test_a_stock_tied_to_crude_oil_says_so_first_and_the_card_prints_its_figures",
+            "tests/test_industry_view_page.py::test_a_stock_that_moves_against_crude_oil_says_which_way",
+            "tests/test_industry_view_page.py::test_the_note_appears_at_the_threshold_and_not_a_hair_under_it",
+            "tests/test_industry_view_page.py::test_the_first_screen_of_a_tied_stocks_sheet_says_so_and_leads_to_the_card",
+            "tests/test_industry_view_page.py::test_every_published_tie_is_printed_as_published_and_only_at_the_threshold",
+        ),
+    ),
+    Claim(
+        id="context.oil_price",
+        surface=DRILLDOWN,
+        asserts=(
+            "The crude oil price printed is the latest daily West Texas Intermediate spot price "
+            "from FRED (series DCOILWTICO) with its date, and its one- and three-month changes "
+            "compare it with the last price on or before 30 and 91 days earlier. A price at or "
+            "below zero is not used."
+        ),
+        made_true_by="industry_view:oil_block",
+        checked_by=(
+            "tests/test_industry_view.py::test_oil_changes_are_the_latest_price_against_30_91_and_365_days_before",
+            "tests/test_industry_view.py::test_a_price_at_or_below_zero_is_not_a_price",
+            "tests/test_industry_view.py::test_a_week_whose_oil_price_is_stale_is_not_used",
+            "tests/test_industry_view_page.py::test_the_oil_sentence_prints_the_payloads_changes",
+            "tests/test_industry_view_page.py::test_without_an_oil_price_the_card_still_states_the_tie_and_claims_no_price",
+        ),
+    ),
+    Claim(
+        id="context.industry_medians",
+        surface=DRILLDOWN,
+        asserts=(
+            "In the Industries section and on a stock's Industry card, an industry's one- and "
+            "three-month move and its crude oil figure are the medians of its member stocks' "
+            "figures in the run, members are listed in rank order, each stock is in one industry "
+            "(Yahoo Finance's), and the all-stocks figure is the median over every stock with a "
+            "one-month move."
+        ),
+        made_true_by="industry_view:industries",
+        checked_by=(
+            "tests/test_industry_view.py::test_industry_figures_are_medians_and_members_are_in_rank_order",
+            "tests/test_industry_view.py::test_without_an_oil_series_the_industries_are_still_listed_and_no_tie_is_claimed",
+            "tests/test_industry_view_page.py::test_the_industry_card_prints_the_industrys_median_beside_all_stocks",
+            "tests/test_industry_view_page.py::test_the_section_lists_each_industry_under_its_sector_and_tags_only_the_tied",
+            "tests/test_industry_view_page.py::test_opening_an_industry_prints_its_members_in_the_payloads_order_with_their_own_figures",
+            "tests/test_industry_view_page.py::test_every_published_industry_figure_is_the_median_of_its_members",
+        ),
+    ),
+    Claim(
         id="context.insider_trades",
         surface=DRILLDOWN,
         asserts=(

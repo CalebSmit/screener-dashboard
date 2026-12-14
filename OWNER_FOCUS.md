@@ -24,6 +24,20 @@ Two things still outrank this file, and neither is negotiable:
 
 ## Open
 
+- **2026-12-13 - Say when a stock is tied to a commodity, and give an industry view.** Owner, in chat:
+  *"i just bought a stock (APA and CF), because it looked good from this screeners standpoint, however i
+  did not realize those are very closely alligned with commodities like oil ... it should say on each
+  stock like for example if they are heavily tied to how oil does, just so people know a little more
+  research will need to be done. and then they can look at the indsutry section."*
+  **Version 1 shipped the same night (owner-run).** Measured on the page's own weekly closes: crude oil's
+  weekly moves explained 36% of APA's and 49% of CF's beyond the market's; 29 of 497 stocks reach 20%
+  either way. A tied stock now says so on the first screen of its page, in a card under Before you decide
+  and on its My Holdings card; every stock has an Industry card; the home page has an **Industries**
+  section (each industry's companies in rank order, recent moves, crude oil). Context only - the score is
+  untouched. **It reaches the live site with the first data run after 2026-12-13.** What it does not do:
+  it measures oil only (gold and copper miners carry no note), one year of weekly data, and "moved with",
+  not "because of". Queue: `plan/industry-view.md`; evidence: `research/2026-12-13-commodity-ties.md`.
+
 - **2026-12-09 - Fewer words, everywhere.** Owner, in chat: *"there is just way too many words
   everywhere. everything needs to be consise and to the point."* Measured that morning at 1440px, words a
   reader meets: home page as loaded **1,656**; one stock's sheet **2,225**; Market backdrop opened
