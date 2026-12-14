@@ -15478,3 +15478,5 @@ None. Context only: no score, weight or rank changes, `config.yaml` is untouched
 2. `plan/industry-view.md` queue item 2: log the tie per run in `data/context_log/`.
 3. The live-site check after every deploy (carried over).
 4. Methodology phase 3 step 4 (carried over).
+
+**After the merge** (`74bfd5b`, tag `good/2026-12-13-owner-industry-view`; `origin/main` had not moved). Pages built it in 43 s. Asked for as a browser asks, all five files are whole: `index.html` 265,181 bytes compressed, `dashboard_data.js` 468,048, `dashboard_context.js` 459,469, `dashboard_detail.js` 1,077,410, `signals.json` 1,376. Looked at live at 1440 and 375: 498 rows, no sideways scroll, no console errors; "Industries" is in the bar (with ten links "Diagnostics" is under More) and the section reads "The industry view arrives with the next data run." - the committed payload has no `industries` block, so **no stock carries the oil note on the live site until Monday's 02:00 run publishes.** A stock's sheet opens as before (six context cards, no errors). `logs/.owner-session` removed.
