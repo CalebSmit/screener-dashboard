@@ -164,36 +164,36 @@
      "key": null,
      "role": "buys",
      "why": "Corn is a principal grain it distills, and a top commodity exposure.",
-     "source": "https://www.sec.gov/Archives/edgar/data/14693/000001469319000099/bfb-2019430x10kapril.htm",
-     "source_name": "Brown-Forman 10-K",
+     "source": "https://www.sec.gov/Archives/edgar/data/14693/000001469326000024/bfb-20260430.htm",
+     "source_name": "Brown-Forman 10-K (fiscal 2026)",
      "evidence": "most significant commodities exposures include corn, malted barley, rye, natural gas, agave",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/14693/000001469319000099/bfb-2019430x10kapril.htm",
      "second_reader": "confirmed",
-     "seen": "Our most significant commodities exposures include corn, malted barely, rye, natural gas, agave, and wood.",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/14693/000001469326000024/bfb-20260430.htm"
+     "seen": "Our most significant commodities exposures include natural gas, wood, corn, malted barley, aluminum, agave, and rye."
     },
     {
      "driver": "agave",
      "key": null,
      "role": "buys",
-     "why": "Agave is the raw material for its tequila brands.",
-     "source": "https://www.sec.gov/Archives/edgar/data/14693/000001469319000099/bfb-2019430x10kapril.htm",
-     "source_name": "Brown-Forman 10-K",
+     "why": "Agave is a principal raw material for its spirits and a top commodity exposure.",
+     "source": "https://www.sec.gov/Archives/edgar/data/14693/000001469326000024/bfb-20260430.htm",
+     "source_name": "Brown-Forman 10-K (fiscal 2026)",
      "evidence": "grape and agave purchase obligations, which are exposed to commodity price risk",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/14693/000001469319000099/bfb-2019430x10kapril.htm",
      "second_reader": "confirmed",
-     "seen": "obligations to purchase agave, a plant whose sap forms the raw material for tequila",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/14693/000001469326000024/bfb-20260430.htm"
+     "seen": "The principal raw materials used in manufacturing and packaging our distilled spirits ... agave"
     },
     {
      "driver": "wood",
      "key": null,
      "role": "buys",
-     "why": "Whiskey ages in oak barrels, so wood is a significant cost.",
-     "source": "https://www.sec.gov/Archives/edgar/data/14693/000001469319000099/bfb-2019430x10kapril.htm",
-     "source_name": "Brown-Forman 10-K",
+     "why": "Its whiskey ages in oak barrels, and wood is a top commodity exposure.",
+     "source": "https://www.sec.gov/Archives/edgar/data/14693/000001469326000024/bfb-20260430.htm",
+     "source_name": "Brown-Forman 10-K (fiscal 2026)",
      "evidence": "commodities exposures include corn, malted barley, rye, natural gas, agave, and wood",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/14693/000001469319000099/bfb-2019430x10kapril.htm",
      "second_reader": "confirmed",
-     "seen": "American white oak logs to produce the new charred oak barrels in which we age our whiskeys",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/14693/000001469326000024/bfb-20260430.htm"
+     "seen": "bourbon and Tennessee whiskeys must be aged in new, charred oak barrels"
     }
    ]
   },
@@ -427,13 +427,13 @@
      "driver": "soybeans",
      "key": null,
      "role": "buys",
-     "why": "It crushes soybeans into meal and oil, so soybean prices drive margins.",
-     "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
-     "source_name": "Archer-Daniels-Midland 10-K",
+     "why": "It crushes soybeans into meal and oil; its results move with soy crush margins.",
+     "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm",
+     "source_name": "Archer-Daniels-Midland 10-K (fiscal 2025)",
      "evidence": "crushing and further processing of oilseeds such as soybeans and soft seeds",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
      "second_reader": "confirmed",
-     "seen": "crushing and further processing of oilseeds such as soybeans and soft seeds ... into vegetable oils and protein meals",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm"
+     "seen": "the crushing and processing of oilseeds, including soybeans and soft seeds ... lower soy and canola crush margins"
     },
     {
      "driver": "corn",
@@ -1091,25 +1091,25 @@
      "driver": "soybeans",
      "key": null,
      "role": "buys",
-     "why": "It crushes soybeans into meal and oil, so soybean prices drive margins.",
-     "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
-     "source_name": "Archer-Daniels-Midland 10-K",
+     "why": "It crushes soybeans into meal and oil; its results move with soy crush margins.",
+     "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm",
+     "source_name": "Archer-Daniels-Midland 10-K (fiscal 2025)",
      "evidence": "crushing and further processing of oilseeds such as soybeans and soft seeds",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
      "second_reader": "confirmed",
-     "seen": "crushing and further processing of oilseeds such as soybeans and soft seeds ... into vegetable oils and protein meals",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm"
+     "seen": "the crushing and processing of oilseeds, including soybeans and soft seeds ... lower soy and canola crush margins"
     },
     {
      "driver": "corn",
      "key": null,
      "role": "buys",
      "why": "It mills corn into sweeteners, starches and ethanol.",
-     "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
-     "source_name": "Archer-Daniels-Midland 10-K",
+     "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm",
+     "source_name": "Archer-Daniels-Midland 10-K (fiscal 2025)",
      "evidence": "principal raw materials: oilseeds, corn, wheat, and other grains",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
      "second_reader": "confirmed",
-     "seen": "converts corn and wheat into products ... including sweeteners, corn and wheat starches ... ethanol for use in gasoline",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm"
+     "seen": "converts corn and wheat into ... sweeteners, starches"
     },
     {
      "driver": "crude oil",
@@ -1300,12 +1300,12 @@
      "key": "oil",
      "role": "sells",
      "why": "Most of its revenue comes from gasoline and diesel pumped at its stores.",
-     "source": "https://www.sec.gov/Archives/edgar/data/726958/000072695819000078/casy-2019430x10k.htm",
-     "source_name": "Casey's General Stores 10-K",
+     "source": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000046/casy-20260430.htm",
+     "source_name": "Casey's General Stores 10-K (fiscal 2026)",
      "evidence": "63% of Casey's total revenue ... derived from retail sale of fuel",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/726958/000072695819000078/casy-2019430x10k.htm",
      "second_reader": "confirmed",
-     "seen": "Approximately 63% of Casey's total revenue ... was derived from the retail sale of fuel.",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000046/casy-20260430.htm"
+     "seen": "Total retail fuel revenue ... Percentage of total revenue 60.4%"
     }
    ]
   },
@@ -1467,12 +1467,12 @@
      "key": null,
      "role": "buys",
      "why": "Cheese is its largest food cost, priced off the cheddar block market.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1286681/000119312519046191/d696297d10k.htm",
-     "source_name": "Domino's Pizza 10-K",
+     "source": "https://www.sec.gov/Archives/edgar/data/1286681/000119312526062321/dpz-20251228.htm",
+     "source_name": "Domino's Pizza 10-K (fiscal 2025)",
      "evidence": "Cheese is our largest food cost.",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1286681/000119312519046191/d696297d10k.htm",
      "second_reader": "confirmed",
-     "seen": "Cheese is our largest food cost. The price ... is based on the Chicago Mercantile Exchange cheddar block price",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/1286681/000119312526062321/dpz-20251228.htm"
+     "seen": "Cheese is our largest food cost ... with the Chicago Mercantile Exchange cheddar block price as the primary component"
     }
    ]
   },
@@ -1778,12 +1778,12 @@
      "key": null,
      "role": "buys",
      "why": "These are the main ingredients of the paint it makes.",
-     "source": "https://www.sec.gov/Archives/edgar/data/62996/000006299619000011/mas_20181231x10k.htm",
-     "source_name": "Masco 10-K (FY2018)",
+     "source": "https://www.sec.gov/Archives/edgar/data/62996/000006299626000005/mas-20251231.htm",
+     "source_name": "Masco 10-K (FY2025)",
      "evidence": "Titanium dioxide and acrylic resins are major raw materials in ... architectural coatings",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/62996/000006299619000011/mas_20181231x10k.htm",
      "second_reader": "confirmed",
-     "seen": "Titanium dioxide and acrylic resins are major raw materials in the manufacture of architectural coatings.",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/62996/000006299626000005/mas-20251231.htm"
+     "seen": "Acrylic resins and titanium dioxide are principal raw materials in the manufacture of architectural coatings."
     }
    ]
   },
@@ -1793,25 +1793,25 @@
      "driver": "pepper and other spices",
      "key": null,
      "role": "buys",
-     "why": "Spices are its core raw materials, and their market prices fluctuate.",
-     "source": "https://www.sec.gov/Archives/edgar/data/63754/000006375419000017/mkc-11302018x10kxq42018.htm",
-     "source_name": "McCormick 10-K (fiscal 2018)",
+     "why": "Pepper and other spices are among its most significant raw materials, and their market prices fluctuate.",
+     "source": "https://www.sec.gov/Archives/edgar/data/63754/000006375426000037/mkc-20251130.htm",
+     "source_name": "McCormick 10-K (fiscal 2025)",
      "evidence": "most significant raw materials ... are dairy products, pepper, vanilla, garlic",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/63754/000006375419000017/mkc-11302018x10kxq42018.htm",
      "second_reader": "confirmed",
-     "seen": "The most significant raw materials used in our business are dairy products, pepper, vanilla, garlic",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/63754/000006375426000037/mkc-20251130.htm"
+     "seen": "The most significant raw materials used in our business are dairy products, pepper, garlic, onion, capsicums ... Because these raw materials are agricultural products, they are subject to fluctuations in market price"
     },
     {
      "driver": "dairy products",
      "key": null,
      "role": "buys",
      "why": "Dairy is listed first among its most significant raw materials.",
-     "source": "https://www.sec.gov/Archives/edgar/data/63754/000006375419000017/mkc-11302018x10kxq42018.htm",
-     "source_name": "McCormick 10-K (fiscal 2018)",
+     "source": "https://www.sec.gov/Archives/edgar/data/63754/000006375426000037/mkc-20251130.htm",
+     "source_name": "McCormick 10-K (fiscal 2025)",
      "evidence": "most significant raw materials ... are dairy products, pepper, vanilla, garlic",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/63754/000006375419000017/mkc-11302018x10kxq42018.htm",
      "second_reader": "confirmed",
-     "seen": "The most significant raw materials used in our business are dairy products, pepper, vanilla, garlic",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/63754/000006375426000037/mkc-20251130.htm"
+     "seen": "The most significant raw materials used in our business are dairy products, pepper, garlic, onion, capsicums"
     }
    ]
   },
@@ -2187,24 +2187,24 @@
      "key": null,
      "role": "buys",
      "why": "Live cattle are the primary raw material of its beef business.",
-     "source": "https://www.boardroomalpha.com/sec/tsn-10-k-2025-11-10-0000100493-25-000095",
-     "source_name": "Tyson Foods 10-K (Boardroom Alpha copy)",
+     "source": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm",
+     "source_name": "Tyson Foods 10-K (fiscal 2026)",
      "evidence": "primary raw materials used in our beef operations are live cattle",
+     "was_source": "https://www.boardroomalpha.com/sec/tsn-10-k-2025-11-10-0000100493-25-000095",
      "second_reader": "confirmed",
-     "seen": "The primary raw materials used in our beef operations are live cattle",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm"
+     "seen": "The primary raw material used in our beef operations is live cattle."
     },
     {
      "driver": "corn",
      "key": null,
      "role": "buys",
      "why": "Corn is a main chicken feed ingredient; feed is about half of growing costs.",
-     "source": "https://www.boardroomalpha.com/sec/tsn-10-k-2025-11-10-0000100493-25-000095",
-     "source_name": "Tyson Foods 10-K (Boardroom Alpha copy)",
+     "source": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm",
+     "source_name": "Tyson Foods 10-K (fiscal 2026)",
      "evidence": "roughly 53% of our cost of growing a live chicken",
+     "was_source": "https://www.boardroomalpha.com/sec/tsn-10-k-2025-11-10-0000100493-25-000095",
      "second_reader": "confirmed",
-     "seen": "corn, soybean meal and other feed ingredients were major production costs, representing roughly 53%",
-     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm"
+     "seen": "corn, soybean meal and other feed ingredients were major production costs, representing approximately 52% of our cost of raising a live chicken domestically"
     },
     {
      "driver": "soybean meal",
@@ -2339,5 +2339,5 @@
    "reason": "a relative-price advantage, not a price the business is tied to one way"
   }
  ],
- "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page."
+ "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page. 2026-12-14 (06:00): the 13 links that waited on a newer filing were read on it, moved, and given to a second reader; 11 confirmed as written, 2 rewritten down to what the page says (ADM's soybeans, McCormick's spices), 2 reworded to the newer page before reading (Brown-Forman's agave and wood)."
 }

@@ -47,7 +47,17 @@ Two things still outrank this file, and neither is negotiable:
   *"do research online and like pin each one"*. Done: every industry researched from filings and agency
   pages (`industry_links.json`, 150 sourced links); a commodity is named only where a source explains
   it, so the three he named are gone; one card, What moves this stock, with a bar per link.
-  **Second reader done 2026-12-14:** all 150 links read twice; none refuted, 25 sentences rewritten down to what the page says (`research/2026-12-13-commodity-ties.md` section 10). Open: 13 links wait on a newer filing - `plan/industry-view.md` queue item 0.
+  **Second reader done 2026-12-14:** all 150 links read twice; none refuted, 25 sentences rewritten down to what the page says (`research/2026-12-13-commodity-ties.md` section 10). ~~Open: 13 links wait on a newer filing~~ - **moved 2026-12-14 (06:00)**, each read on the newer filing
+  and by a second reader (2 sentences narrowed to the page). Open: 14 links still cite a 2017-2022
+  filing - `plan/industry-view.md` queue item 0.
+  **Researched 2026-12-14 (06:00): should the score itself correct for commodity exposure?** No -
+  `research/2026-12-14-commodity-exposure-in-a-sector-relative-score.md`. No risk model, index or
+  manager found scores a stock's commodity beta; the one study pricing it found the sign flipped around
+  2004; and ranking within industry cannot reach the oil names here (the largest Energy industry has 9
+  members, under the screener's 10-peer floor). But the trap you met is documented (Damodaran: a
+  trailing valuation flatters a producer at a commodity peak), and today 6 of the top 10 sell a
+  commodity. **Proposed, for a second session to decide:** one sentence on those stocks' cards saying
+  their Valuation reads the past twelve months, which move with the commodity's price.
 
 - **2026-12-09 - Fewer words, everywhere.** Owner, in chat: *"there is just way too many words
   everywhere. everything needs to be consise and to the point."* Measured that morning at 1440px, words a

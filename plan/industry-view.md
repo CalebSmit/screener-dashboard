@@ -62,9 +62,17 @@ The bullets below describe the first two passes where they still hold.
 
 0. **A second reader for every source** (opened 2026-12-13). **DONE 2026-12-14:** all 150
    links have had two readers (109 of the last 130 confirmed, 21 partly, none refuted; 25 sentences
-   rewritten down to what the page says). **Left:** the 13 links with a `newer_source_offered` -
-   open that filing, find the phrase, move the link; one request a second, the filings site
-   refused a burst. The method, for a new link: work through `industry_links.json` a batch at
+   rewritten down to what the page says). ~~Left: the 13 links with a `newer_source_offered`.~~
+   **DONE 2026-12-14 (06:00):** all 13 moved to the newer filing (Brown-Forman 3, ADM 3, Casey's,
+   Domino's, Masco, McCormick 2, Tyson 2 - Tyson's third-party copy replaced by the filing itself) and
+   read by a second reader: 10 confirmed, 2 partly, rewritten down to the page (ADM "results move
+   with soy crush margins", McCormick "among its most significant raw materials"); Brown-Forman's agave
+   and wood reworded to the newer page first. A verbatim match of the old phrase found 2 of 13 - the
+   newer filings restate figures (Casey's fuel 63% -> 60.4%, Tyson's feed 53% -> 52%) - so each was
+   read, not matched (`research/measurements/2026-12-14-newer-filings-phrase-check.py`).
+   **Still left:** 14 links cite a filing from 2017-2022 (Vulcan, Bunge, McDonald's, Darden, Atmos,
+   Air Products 2, Avery Dennison, International Paper 2, Linde, PPG, Sherwin-Williams, Weyerhaeuser)
+   with no newer filing offered yet: find the current 10-K, read it, move, second reader. The method, for a new link: work through `industry_links.json` a batch at
    a time: open the page, find the words under `evidence`, replace a filing older than three years
    with the current one, replace the four third-party copies with the filing itself. Record what
    was read in the file. A link whose page does not say it comes out.
@@ -74,14 +82,24 @@ The bullets below describe the first two passes where they still hold.
    **What to expect** (a local build of run 77fdad0f93a8): 113 industries; 149 companies with a
    researched link (crude oil 45, natural gas 54, gold 4, copper 15); 15 price-only ties not shown.
    If the gate refuses the run on one of those two tests, ask first whether the claim is false.
+   **DONE 2026-12-14 (06:00):** the run (`2cfcd57e48da`) published, HEALTH PASS, claims gate PASS
+   (2,611); its line read 113 industries, 149 linked (crude 45, gas 54, gold 4, copper 15) - as
+   expected - and 16 price-only ties, one more than the local build's 15 (a day's prices). The two
+   published-payload tests now run in the suite (skips 3 -> 1). Live site served the run 63 s after
+   the push.
 2. **Log the tie per run** in `data/context_log/`, like every other context signal, so its
    stability can be read later (how many flagged names change month to month).
 3. **A daily version.** `context_signals.rate_sensitivity` uses ~13 months of daily returns inside
    `run_screener.py`; the same shape for oil has five times the observations. Compare what the two
    flag before switching, and keep one.
 4. ~~Other commodities.~~ **DONE 2026-12-13:** gold and copper; twelve tried (rule 5).
-5. **Research (a Monday):** what the literature and practice say about commodity exposure inside a
-   sector-neutral score - neutralise, or disclose? Note section 7.
+5. ~~Research (a Monday): neutralise, or disclose?~~ **ANSWERED 2026-12-14:**
+   `research/2026-12-14-commodity-exposure-in-a-sector-relative-score.md` - disclose; do not
+   neutralise in the score (no practitioner scores commodity beta, its premium changed sign; within-
+   industry ranking cannot reach Energy under the 10-peer floor). It ends in an **OPEN proposal**: one
+   sentence on the card of a stock that sells a commodity, saying its Valuation reads trailing figures
+   that move with that price. A second session decides it. Next Monday candidate: normalised earnings
+   for commodity producers (its section 10).
 6. **The Industries section:** each stock's tie to its own industry is on its What moves this stock card (the Industry card before 2026-12-14) since
    2026-12-13. Still open: a "moved together" figure per industry in the section itself, and each
    industry's median composite - only if a reader can act on them; one figure in, one out.
@@ -111,3 +129,5 @@ The bullets below describe the first two passes where they still hold.
 - **2026-12-14 (owner-run, small hours):** second reader for every source. 130 claims on 78 pages:
   109 confirmed, 21 partly, 0 not on the page. 25 sentences rewritten, none removed; 8 links moved
   to a newer filing. Note section 10. No page change; the sentences reach readers with the payload.
+- **2026-12-14 (06:00, scheduled):** queue item 1 read (as expected) and item 5 researched - disclose,
+  do not neutralise; one OPEN proposal for the card. No page change.
