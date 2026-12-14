@@ -98,7 +98,12 @@ Two things still outrank this file, and neither is negotiable:
      Quality is for" was left whole - it is the large-company caveat.
      **Growth - DONE 2026-12-13 (13:00):** 832 -> 691 words in the document, 253 -> 214 on screen
      opened (738 -> 693px wide, 1,883 -> 1,601px on a phone). Every tested figure and study kept.
-     Next: Investment, then Valuation, Momentum, Revisions, Risk, Size.
+     **The other six categories - DONE 2026-12-13 (owner-run, evening):** opened, Valuation 314 -> 287
+     words on screen, Momentum 447 -> 421, Risk 222 -> 196, Analyst Revisions 551 -> 518, Size 310 ->
+     303, Investment 165 -> 140; 70 to 220px shorter each on a phone. Small on purpose: what is left is
+     figures and large-company caveats with tests of their own. Analyst Surprise's table cell, cut off
+     at "max(" since the page began, is whole again.
+     Next: step 4 - Design decisions, Defensibility, Bank-specific scoring.
   **What a word count may never do:** shorten a caveat until it stops saying the thing. "Read with
   care", the hero's tested line, "too short to judge" and the disclaimers are edited by reading them.
 

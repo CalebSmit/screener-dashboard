@@ -299,7 +299,7 @@ PARA_JS = """() => { const b = document.querySelector('#methodology-modal .metho
     b.querySelectorAll('h3.m-acc3').forEach(h => { cats[h.textContent.trim()] =
         [...b.querySelectorAll('[data-msub="' + h.dataset.msubHead + '"]')].filter(e => e.parentNode === b && on(e)).reduce((s, e) => s + W(e.innerText), 0); });
     const whole = t => [...b.querySelectorAll('p, li')].filter(p => p.textContent.trim().indexOf(t) === 0).map(p => p.classList.contains('m-para') || !!p.closest('.m-para'));
-    return { paras, cats, words: W(b.innerText), all: W(b.textContent),
+    return { paras, cats, words: W(b.innerText), all: W(b.textContent), over: b.scrollWidth - b.clientWidth,
              caveats: [whole('Known weakness.'), whole('Among large companies, and lately.'), whole('Rationale.'), whole('Note on the limits of this data')] }; }"""
 
 
@@ -336,6 +336,9 @@ def test_inside_a_section_a_long_paragraph_opens_from_its_bold_lead(browser, wid
                 assert p["leadH"] >= 40, f"{p['lead']!r} is a {p['leadH']}px tap target"
         # the caveats and the Rationale are whole
         assert all(c and not any(c) for c in got["caveats"]), got["caveats"]
+        # with every part open, nothing is wider than the column: a formula written as one long
+        # token ('max(abs(Estimated),') pushed Analyst Revisions' table 6px past it at 375 (2026-12-13)
+        assert got["over"] <= 0, f"the opened Methodology scrolls sideways by {got['over']}px at {width}px"
         assert got["all"] - got["words"] >= 3500, "the long paragraphs are not behind their leads"
         for cat, budget in PARA_BUDGETS.items():
             name = next(k for k in got["cats"] if k.startswith(cat))

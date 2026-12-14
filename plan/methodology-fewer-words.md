@@ -260,6 +260,36 @@ dozen registered claims, one at a time, each with its test - two or three sessio
   holds stays, and "not the market drifting" keeps the attribution the 2026-11-03 review corrected);
   the forward-EPS table cell loses its pre-2026-10-09 history, which the changelog carries. Both long
   paragraphs stay above 100 words, so they stay on `METHOD_FOLD`. Budget 700.
-  **Next: phase 3, step 3 continued** - Investment (795 in the 2026-12-10 count - re-measure), then
-  Valuation, Momentum, Revisions, Risk, Size.
+- **2026-12-13 (owner-run, evening): phase 3, step 3, the other six categories - step 3 is done.**
+  Words in the document, then on screen when opened, then the opened category's height at 375px:
+
+  | Category | document | on screen | height at 375px |
+  |---|---|---|---|
+  | Valuation | 704 -> 677 | 314 -> 287 | 2,536 -> 2,366px |
+  | Momentum | 676 -> 650 | 447 -> 421 | 2,397 -> 2,175px |
+  | Risk | 538 -> 512 | 222 -> 196 | 1,448 -> 1,350px |
+  | Analyst Revisions | 594 -> 552 | 551 -> 518 | 2,991 -> 2,851px |
+  | Size | 446 -> 439 | 310 -> 303 | 1,478 -> 1,453px |
+  | Investment | 811 -> 776 | 165 -> 140 | 1,034 -> 961px |
+
+  Whole document 15,723 -> 15,560. What went: glosses in table cells that repeat the column ("A
+  capital-structure-neutral price tag", "Contrarian signal"), the Rationales' second tellings, and
+  sentences about the page itself ("and the page should say so as plainly as the Size section does").
+  What stayed is nearly everything else, because it is pinned: Investment's 811 words are held almost
+  word for word by `tests/test_investment_standalone.py`, and the large-company paragraphs by
+  `tests/test_large_company_evidence.py`. **Step 3 as a whole came to 354 words (Quality 50, Growth
+  141, these six 163) against this plan's estimate of about 2,750 free** - the estimate counted a
+  sentence as free when no test quoted it whole; most are quoted in part. The 14,000-word aim is not
+  reachable by steps 4 and 5 alone; what a reader meets on opening a category is the number that
+  moved (phases 1 and 2), and that is the one to keep reading.
+  Two kept first sentences were reworded, so their `METHOD_FOLD` markers moved with them (Investment's
+  "Among large companies.", Size's "So how strong is the tilt?"). Budgets for all eight categories are
+  in `METHOD_CATEGORY_BUDGETS`.
+  **Found by looking:** Analyst Surprise's table cell had stopped at "max(" since the page's first
+  commit - the bars of `|Estimated|` were read as two more columns. It now says "the larger of the
+  estimate's absolute value and $0.10", and `test_no_table_row_is_cut_short_by_a_stray_bar` holds every
+  row to its header's cell count. (`max(abs(Estimated),` as one token pushed the table 6px past the
+  column at 375px; the phone test now asserts the opened Methodology never scrolls sideways.)
+  **Next: phase 3, step 4** - Design decisions, Defensibility, Bank-specific scoring, and the ideas
+  said twice. Run `pins`-style greps first: count as free only a sentence no test quotes any part of.
 

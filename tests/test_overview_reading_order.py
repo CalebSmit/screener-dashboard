@@ -439,9 +439,19 @@ def test_a_methodology_section_cut_stays_cut(page, title):
 #   2. Quality  1,101 -> 1,051 (2026-12-13: the Rationale to three sentences - the ROIC excess-cash
 #               rule it restated is in the table's row; the bank ROE/ROA history said once; three
 #               table descriptions lost a label or a superseded metric's name)
+#   The other six, 2026-12-13 (owner-run, evening), words before -> after: Valuation 704 -> 677,
+#   Momentum 676 -> 650, Risk 538 -> 512, Analyst Revisions 594 -> 552, Size 446 -> 439,
+#   Investment 811 -> 776. Small on purpose: what is left in each is figures, sources and
+#   large-company caveats that tests of their own hold word for word.
 METHOD_CATEGORY_BUDGETS = {
+    "1. Valuation": 685,
     "2. Quality": 1065,
     "3. Growth": 700,   # 2026-12-13 (13:00): 832 -> 691
+    "4. Momentum": 660,
+    "5. Risk": 520,
+    "6. Analyst Revisions": 560,
+    "7. Size": 445,
+    "8. Investment": 785,
 }
 
 
@@ -459,6 +469,25 @@ def test_a_methodology_category_cut_stays_cut(page, prefix):
         f"{prefix} is {n} words against a budget of {METHOD_CATEGORY_BUDGETS[prefix]}. A new sentence "
         "has to earn its place - look for one to take off (CLAUDE.md, 'Fewer words'); a caveat is never "
         "shortened to fit.")
+
+
+def test_no_table_row_is_cut_short_by_a_stray_bar(page):
+    """A | inside a cell is read as a column break, and the cell stops there. Analyst Surprise's
+    row said 'Median of (Actual - Estimated EPS) / max(' and nothing more from the page's first
+    commit until 2026-12-13: the bars of |Estimated| were two extra columns, which the page dropped
+    along with 'Positive = beat expectations'. Every row has its header's number of cells."""
+    head, checked = None, 0
+    for ln in page.splitlines():
+        if not ln.startswith("|"):
+            head = None
+            continue
+        n = len(re.split(r"(?<!\\)\|", ln.strip().strip("|")))
+        if head is None:
+            head = n
+            continue
+        checked += 1
+        assert n == head, f"{n} cells under a {head}-column header: {ln[:120]}"
+    assert checked > 60, checked
 
 
 def test_a_caveat_is_never_behind_a_lead(page):
