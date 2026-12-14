@@ -15637,3 +15637,5 @@ None. Context only.
 
 1. The 06:00 session reads the 02:00 run: the first payload with the `industries` block, and the first to carry these sentences.
 2. `plan/industry-view.md` queue item 0's remainder: the 13 newer filings.
+
+**After the merge** (`89e7a27`, tag `good/2026-12-14-owner-second-reader`; `origin/main` had not moved). Gates on the final tree: 1 - **4,897 passed, 3 skipped**; 2 - DRY-RUN PASSED; 3 - `index.html` 1,042,908 bytes, `node --check` exit 0 on the three payload files; 4 - clean; 5 - **REHEARSAL PASSED** (381 page tests; PUBLISHED CLAIMS: PASS, 2,611 passed; ENGINE CHANGED printed, as before). Pages built it in 42 s; asked for as a browser asks, all five files are whole (`index.html` 267,189 bytes compressed, `dashboard_data.js` 468,048, `dashboard_context.js` 459,469, `dashboard_detail.js` 1,077,410, `signals.json` 1,376); the live page at 1440 and 375 shows 498 rows, no sideways scroll, no console errors. No page file changed in this session - the rewritten sentences reach readers with the 02:00 run. `logs/.owner-session` removed; tree clean at 01:06.
