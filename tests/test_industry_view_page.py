@@ -168,10 +168,11 @@ def fixture(page):
 CARD_JS = ("t => { const s = D.stock_detail[t]; return { bits: ctxBits(s), card: movesCard(t, s.ctx || {}), "
            "note: tieNote(s) }; }")
 HEAD = "What moves this stock Share of its moves 1 month "
-_SHARE = (" Share of this stock’s weekly moves each explained over the past year, the market’s taken out of both; "
-          "striped means opposite ways. 1 month is that commodity’s or industry’s own move.")
-GLOSS = _SHARE + " Links: researched for its industry, from filings and agency sources. Bars show how prices moved, not why."
-GLOSS_OWN = _SHARE + " Links: researched for this company, from filings and agency sources. Bars show how prices moved, not why."
+# the definition opens from "How to read this"; the caveat after it is always on the card
+_SHARE = (" Share is how much of this stock’s weekly moves each explained over the past year, the market’s move taken "
+          "out of both; a striped bar moved the opposite way. 1 month is that commodity’s or industry’s own move.")
+GLOSS = _SHARE + " Links are researched for its industry, from filings and agency sources. Bars show how prices moved, not why."
+GLOSS_OWN = _SHARE + " Links are researched for this company, from filings and agency sources. Bars show how prices moved, not why."
 GLOSS_NONE = _SHARE + " Bars show how prices moved, not why."
 NOTE_TAIL = " The score has no input for commodity prices. ›"
 
@@ -431,6 +432,10 @@ def test_on_a_phone_the_open_section_and_the_card_fit_the_screen(browser, site):
         tickers = pg.evaluate("D.table_data.slice(0, 6).map(r => r.Ticker)")
         pg.evaluate("t => openStockDetail(t)", tickers[4])
         pg.wait_for_function("document.querySelector('#modal-context #ctx-tie .mv-row')", timeout=10000)
+        folded = pg.evaluate("""() => { const p = document.querySelector('#ctx-tie .ctx-why'), b = p.previousElementSibling;
+            return [b.textContent, b.getAttribute('aria-expanded'), getComputedStyle(p).display,
+                    getComputedStyle(document.querySelector('#ctx-tie .ctx-gloss')).display]; }""")
+        assert folded == ["How to read this", "false", "none", "block"], "the definition is folded; the caveat never is"
         card = pg.evaluate("""() => { const c = document.getElementById('ctx-tie'), b = c.getBoundingClientRect();
             return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, rows: c.querySelectorAll('.mv-row').length,
                 out: [...c.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > b.right + 1 || r.left < b.left - 1); }).map(e => e.className),

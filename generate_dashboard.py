@@ -12203,8 +12203,9 @@ def _js_context() -> str:
             h += mvRow(escapeHtml(c.ix[0]), 'another industry', c.ix[1], o ? o.r1m : null, '') +
                 '<p class="mv-why">It has moved more with this industry than with its own. <button type="button" class="ctx-ind-go" data-ind="' + escapeHtml(c.ix[0]) + '" onclick="goToIndustry(this.dataset.ind)">See ' + escapeHtml(c.ix[0]) + '</button></p>';
         }
-        return h + '<p class="ctx-line ctx-gloss">Share of this stock&rsquo;s weekly moves each explained over the past year, the market&rsquo;s taken out of both; striped means opposite ways. 1 month is that commodity&rsquo;s or industry&rsquo;s own move.' +
-            (links.length ? ' Links: researched for ' + (I.stocks && I.stocks[ticker] ? 'this company' : 'its industry') + ', from filings and agency sources.' : '') + ' Bars show how prices moved, not why.</p></div>';
+        // the definition opens from a heading (enhanceWhy); the caveat stays on the card
+        return h + '<p class="ctx-why" data-head="How to read this">Share is how much of this stock&rsquo;s weekly moves each explained over the past year, the market&rsquo;s move taken out of both; a striped bar moved the opposite way. 1 month is that commodity&rsquo;s or industry&rsquo;s own move.</p>' +
+            '<p class="ctx-line ctx-gloss">' + (links.length ? 'Links are researched for ' + (I.stocks && I.stocks[ticker] ? 'this company' : 'its industry') + ', from filings and agency sources. ' : '') + 'Bars show how prices moved, not why.</p></div>';
     }
     function inRows() {
         if (!IN_ROW) { IN_ROW = {}; (D.table_data || []).forEach(r => { IN_ROW[r.Ticker] = r; }); }

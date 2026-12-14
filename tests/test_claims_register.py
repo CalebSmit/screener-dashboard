@@ -1490,7 +1490,7 @@ DASHBOARD_SENTENCES: dict[str, str] = {
         'claim:context.industry_medians',
     "${mvRow(escapeHtml(r.n), 'its industry', c.io ? Math.max(c.io[0], 0) : null, r.t.length > 1 ? r.r1m : null, '')} ${inCompanies(r.t.length)} in this run${(c.io ? '' : ', too few to measure against')}.":
         'claim:context.industry_tie',
-    "${(r.r1m !== undefined ? 'Median one-month move ' + cPct(r.r1m, 1) + (r.r3m !== undefined ? ', three-month ' + cPct(r.r3m, 1) : '') + '.' + (A.r1m !== undefined ? ' All ' + A.n + ' stocks: ' + cPct(A.r1m, 1) + (A.r3m !== undefined ? ' and ' + cPct(A.r3m, 1) : '') + '.' : '') : 'No recent price move was recorded for these stocks.')} Rank Company Score":
+    "${(r.r1m !== undefined ? 'Median one-month move ' + cPct(r.r1m, 1) + (r.r3m !== undefined ? ', three-month ' + cPct(r.r3m, 1) : '') + '.' + (A.r1m !== undefined ? ' All ' + A.n + ' stocks: ' + cPct(A.r1m, 1) + (A.r3m !== undefined ? ' and ' + cPct(A.r3m, 1) : '') + '.' : '') : 'No recent price move was recorded for these stocks.')} ${(r.lk && r.lk.length ? inLinks(r.lk) : '')} Rank Company Score":
         'claim:context.industry_medians',
 }
 

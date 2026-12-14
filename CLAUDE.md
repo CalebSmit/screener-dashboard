@@ -417,11 +417,13 @@ outcome.
   from (2026-10-24). One computation, read by `generate_dashboard` for `kpis` and by
   `scripts/write_signals.py`. **Never falls back to another run's raw fetch** - see settled
   row "bot"
-- `industry_view.py` - **display only** (2026-12-13, owner item): each stock's ties to crude oil,
-  gold and copper (`ctx.tie`, the share of its weekly moves a commodity's explained beyond the
-  market's), to its own and other industries (`ctx.io`, `ctx.ix`), and the page's Industries section,
-  all in `dashboard_context.js`. No scoring module imports it; the thresholds (0.20, 0.30) are not
-  tuned to a name, and a new commodity must pass `plan/industry-view.md` rule 5
+- `industry_view.py` - **display only** (2026-12-13, owner item): what each stock's business is tied
+  to, from `industry_links.json` - **researched links, each with a source; a price pattern alone names
+  nothing** (owner: Moderna-gold and Nvidia-copper "doesnt really make sense"). Beside a link, `ctx.tie`
+  is the share of the stock's weekly moves that commodity's explained (crude oil, natural gas, gold,
+  copper); `ctx.io` / `ctx.ix` its ties to its own and another industry; and the Industries section,
+  all in `dashboard_context.js`. No scoring module imports it; a link is changed by editing the file
+  with its source, never by a threshold (`plan/industry-view.md` rules 4-5)
 - `phase_timing.py` - wall-clock seconds per pipeline stage (2026-10-26), in each run's
   `meta.json` (`phase_seconds`, `phase_detail`) and the run's last printed line, `PHASE TIMING
   (s): ...`, which the data loop's log keeps - **read run time there, not from guesses.**

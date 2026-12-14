@@ -4,7 +4,17 @@
 their prices follow oil; the page gave him no way to know. Version 1 shipped the same night. This
 file is the queue for what is left. Evidence and limits: `research/2026-12-13-commodity-ties.md`.
 
-## What exists (2026-12-13: v1, then gold, copper and industry ties the same night)
+## What exists (2026-12-13: v1; gold, copper and industry ties; then researched links, the same night)
+
+**Since the third pass a link is researched and the statistic is the evidence beside it** (note
+section 9). `industry_links.json` pins each of the 113 industries, and 52 companies apart from
+theirs, to what a filing or agency page says the business depends on; `industry_view.load_links`
+reads it and drops a link without a source. `attach()` writes `ctx.tie` only for a commodity a
+link names (any size), counts the price-only ties (`price_only`, not printed), puts the links on
+each industry row (`lk`) and the companies set apart under `stocks`. The page has one card, What
+moves this stock (`movesCard`, `#ctx-tie`), replacing `tieCard` and `industryCard`; `linksOf`,
+`linkWords`, `tieNote`. Natural gas (`NG=F`) is the fourth series. Claim `context.researched_links`.
+The bullets below describe the first two passes where they still hold.
 
 - `industry_view.py` - display only. `tie()` is the signed squared partial correlation of a stock's
   weekly move with another series', the market's taken out of both; `ties_to()` is the same number
@@ -36,17 +46,25 @@ file is the queue for what is left. Evidence and limits: `research/2026-12-13-co
    kept (note section 8). A different rule is a new rule, argued in a note first.
 3. **The page says "moved the same way", never "because of"**, and says a stock without a mark
    can still depend on a commodity. Do not shorten either away.
-4. **No hand-made map of industries to commodities.** A figure a reader can check, or nothing. An
-   industry's mark is a count of its members' marks, for the same reason.
-5. **A new commodity** needs a free daily series, the same statistic, at least three stocks at the
-   threshold, and must not repeat one already shown. Tried and left out (note section 8): gasoline,
-   silver, platinum (repeat crude and gold); natural gas, aluminum, corn, wheat, soybeans (flag
-   nothing); lumber (no series). Do not re-propose them as near misses.
+4. **A link needs a source a reader can open** (owner, 2026-12-13; replaces "no hand-made map"). A
+   commodity is named on a stock only where `industry_links.json` carries a link with the page it
+   came from; the source has to call it a main driver of revenue or a main cost, not list it. **A
+   price pattern alone names nothing** - no rule on the series separates Moderna-gold from
+   Exxon-oil (note section 9). A link is added, changed or removed by editing that file with its
+   source, never by a threshold. "None found" is printed only for an industry that was researched.
+5. **A new price series** needs a free daily source, the same statistic, and researched links that
+   name it (natural gas joined on 20 links). It is not added because it flags stocks. Aluminum,
+   corn, wheat, soybeans, lumber, steel: links name them, no series is shown yet - queue item 9.
 6. **A futures bar from a session still trading is not a close** (`commodity_block`: weekend-dated
    bars and bars dated on or after the fetch day are dropped). Every quote says when it was taken.
 
 ## Queue, in order
 
+0. **A second reader for every source** (opened 2026-12-13). 12 of the 89 cited pages were re-read
+   (11 confirmed, 1 partly); 77 rest on one reading. Work through `industry_links.json` a batch at
+   a time: open the page, find the words under `evidence`, replace a filing older than three years
+   with the current one, replace the four third-party copies with the filing itself. Record what
+   was read in the file. A link whose page does not say it comes out.
 1. **First run with the block (Mon 2026-12-14, 02:00).** Read the run's "Industry view:" line and
    the live page. The two published-payload tests in `tests/test_industry_view_page.py` skip until
    then and run in the publish gate after; they were run by hand against a rehearsed payload.
@@ -62,8 +80,14 @@ file is the queue for what is left. Evidence and limits: `research/2026-12-13-co
    2026-12-13. Still open: a "moved together" figure per industry in the section itself, and each
    industry's median composite - only if a reader can act on them; one figure in, one out.
 7. **Sort or filter the ranking by "moves with a commodity"**, if the owner wants it there.
-8. **Shorten the two-commodity card.** Each paragraph repeats "the market's move taken out of both";
-   the second could lean on the first. Both sentences are registered claims - edit with their tests.
+8. ~~Shorten the two-commodity card~~ - done by the third pass: one card, the definition once,
+   behind "How to read this".
+9. **More price series**, where links name a driver with a free daily price (aluminum, corn, wheat,
+   soybeans, lumber): rule 5.
+10. **Industries the research left thin:** Specialty Industrial Machinery (17 companies, empty; only
+   Eaton and A. O. Smith pinned), Aerospace & Defense, Engineering & Construction, data-centre
+   REITs' electricity, Berkshire and Loews. And the members that inherit an industry link without
+   having been read by name (Trane, Johnson Controls, UPS, CSX, Norfolk Southern, Republic).
 
 ## Progress
 
@@ -74,3 +98,7 @@ file is the queue for what is left. Evidence and limits: `research/2026-12-13-co
   under a rule written first; three shown. 36 stocks carry a commodity note (crude 29, gold 5, copper
   5); own-industry share on 385 Industry cards; another industry named on 99. Home at 375px 4,781px ->
   4,760px, words as loaded 723 -> 722.
+- **2026-12-13/14 (owner-run, night):** researched links. 113 industries read; 150 links from 89
+  pages; 149 companies carry one; 15 price-only pairs no longer printed (Moderna-gold,
+  Nvidia-copper, Micron-copper among them). One card, What moves this stock. Natural gas added.
+  Home at 375px 4,760px -> 4,781px (a fourth row in the tile's chart); words as loaded 722 -> 722.
