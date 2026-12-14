@@ -310,6 +310,7 @@ def test_on_a_phone_the_open_section_fits_the_screen(browser, site):
         # is a different section (the rehearsal of the first payload to carry the block, 2026-12-13).
         pg.evaluate(FIXTURE_JS)
         pg.evaluate("contextMetas()")
+        pg.evaluate("document.fonts ? document.fonts.ready.then(() => 1) : 1")     # a late web font re-wraps the line
         closed = "Math.round(document.getElementById('sec-industries').getBoundingClientRect().height)"
         assert pg.evaluate("document.getElementById('meta-industries').textContent").startswith("3 industries")
         before = pg.evaluate(closed)
@@ -320,9 +321,17 @@ def test_on_a_phone_the_open_section_fits_the_screen(browser, site):
             // a long company name ends in an ellipsis by design (.in-co); nothing else may be cut
             inner: Math.max(...[...document.querySelectorAll('#industries-body *:not(.in-co)')].map(e => e.scrollWidth - e.clientWidth)),
             cut: getComputedStyle(document.querySelector('#industries-body .in-co')).textOverflow,
+            who: [...document.querySelectorAll('#industries-body *:not(.in-co)')].filter(e => e.scrollWidth - e.clientWidth > 1)
+                .map(e => e.tagName + '.' + e.className + ' ' + e.scrollWidth + '/' + e.clientWidth + ' ' + (e.textContent || '').slice(0, 30)),
             right: Math.max(...[...document.querySelectorAll('#industries-body *')].map(e => e.getBoundingClientRect().right)) })""")
         assert got["over"] <= 0 and got["inner"] <= 1 and got["right"] <= 375 and got["cut"] == "ellipsis", got
         pg.evaluate("toggleSection('sec-industries')")
+        # wait for the height rather than read it once: the fold animates, and a loaded parallel
+        # suite caught it 5px short of closed (gate 1, 2026-12-13)
+        try:
+            pg.wait_for_function("h => " + closed + " === h", arg=before, timeout=8000)
+        except Exception:  # noqa: BLE001 - the assertion below reports what was seen
+            pass
         assert pg.evaluate(closed) == before, "closed again, the section is as short as it was"
     finally:
         ctx.close()
