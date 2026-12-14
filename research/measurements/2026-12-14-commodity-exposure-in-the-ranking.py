@@ -108,6 +108,17 @@ def main() -> None:
                 parts.append(f"{c.replace('_score', '')} {rho:+.2f}")
         print(f"   {sec}: {have} of {len(sub)} carry a crude-oil share; n={have}: " + ", ".join(parts))
 
+    print("\n5. industry sizes in this run (the source's industry field, 113 values - not GICS)")
+    sizes = sorted((len(row["t"]) for row in ind["list"]), reverse=True)
+    for floor in (5, 8, 10, 15):
+        big = [s for s in sizes if s >= floor]
+        print(f"   industries with >= {floor:>2} members: {len(big):>3}, holding {sum(big)} of {sum(sizes)} stocks"
+              f" ({sum(big) / sum(sizes):.0%})")
+    secs = {}
+    for r in rows:
+        secs[r["Sector"]] = secs.get(r["Sector"], 0) + 1
+    print("   sectors:", len(secs), "smallest", min(secs.values()), "largest", max(secs.values()))
+
     print("\n4. the Energy sector, by rank: industry, crude-oil share, and three category scores")
     ind_of = {t: row["n"] for row in ind["list"] for t in row["t"]}
     energy = sorted((r for r in rows if r["Sector"] == "Energy"), key=lambda r: (r["Rank"] or 9999, r["Ticker"]))
