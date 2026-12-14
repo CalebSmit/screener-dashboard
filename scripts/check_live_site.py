@@ -23,6 +23,16 @@ discard the evidence the run collected. ``ATTENTION - LIVE SITE`` is the marker 
 
 The same reasoning, from the article the owner shared that day on running a site with an agent:
 "Open each published URL to confirm the intended change appeared."
+
+AND IT ASKS THE WAY A BROWSER ASKS - 2026-12-13. From the 13:47 deploy that day until an owner-run
+session noticed at 18:55, the site answered a compressed request for ``dashboard_data.js`` and
+``signals.json`` with HTTP 200 and **no bytes**, so every browser drew a page with no ranking,
+while the uncompressed copies were whole. The range request above sends no ``Accept-Encoding``, so
+it read the whole copy and would have said "serving this run". Once the stamp is live, each file
+the page loads and the bot's ``signals.json`` is asked for once more with ``Accept-Encoding: gzip``
+and an answer of nothing is an ATTENTION line; a file that cannot be reached is not called empty.
+Re-running the Pages build (``gh api -X POST repos/CalebSmit/screener-dashboard/pages/builds``)
+cleared it in 71 seconds.
 """
 from __future__ import annotations
 
@@ -43,6 +53,12 @@ BUDGET_S = 20 * 60
 INTERVAL_S = 30
 
 STALE = "ATTENTION - LIVE SITE NOT UPDATED"
+EMPTY = "ATTENTION - LIVE SITE SERVES AN EMPTY FILE"
+# What a reader's browser loads, and what the bot reads. tests/test_live_site_check.py holds this
+# against data-run.ps1's $DataArtifacts.
+BROWSER_FILES = ("index.html", "dashboard_data.js", "dashboard_context.js", "dashboard_detail.js",
+                 "signals.json")
+REBUILD = "gh api -X POST repos/CalebSmit/screener-dashboard/pages/builds"
 STAMP = re.compile(r'"run_timestamp"\s*:\s*"([^"]+)"')
 
 
@@ -73,6 +89,35 @@ def fetch_head(url: str = SITE + PAYLOAD, timeout: float = 20.0) -> str | None:
             return resp.read(HEAD_BYTES * 2).decode("utf-8", errors="replace")
     except Exception:  # noqa: BLE001 - any failure is "could not read", never a crash
         return None
+
+
+def fetch_as_browser(name: str, timeout: float = 60.0) -> int | None:
+    """How many bytes the live site sends a browser for one file: a compressed request, past the
+    CDN cache. None when it could not be asked at all."""
+    req = urllib.request.Request(f"{SITE}{name}?live-check={int(time.time())}",
+                                 headers={"Accept-Encoding": "gzip", "User-Agent": "screener-live-check"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return len(resp.read())
+    except Exception:  # noqa: BLE001 - "could not ask" is never "empty"
+        return None
+
+
+def empty_for_browsers(fetch: Callable[[str], int | None] = fetch_as_browser,
+                       names: tuple[str, ...] = BROWSER_FILES, again_after_s: float = INTERVAL_S,
+                       sleep: Callable[[float], None] = time.sleep) -> list[str]:
+    """The files a browser is sent nothing for - asked twice, so one bad answer is not an alarm."""
+    empty = [n for n in names if fetch(n) == 0]
+    if empty:
+        sleep(again_after_s)
+        empty = [n for n in empty if fetch(n) == 0]
+    return empty
+
+
+def empty_message(names: list[str]) -> str:
+    return (f"{EMPTY} - the site answers a browser's (compressed) request for {', '.join(names)} with "
+            f"no bytes, though the uncompressed copy carries this run. A reader sees a page with no "
+            f"data. Re-run the Pages build: {REBUILD}")
 
 
 def wait_for(expected: str, fetch: Callable[[], str | None] = fetch_head,
@@ -122,6 +167,10 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         state, seen, waited = wait_for(expected, budget_s=args.budget, interval_s=args.interval)
         print(message(state, expected, seen, waited))
+        if state == "live":
+            empty = empty_for_browsers()
+            if empty:
+                print(empty_message(empty))
     except Exception as exc:  # noqa: BLE001 - this check may never fail its caller
         print(f"Live site: could not check ({type(exc).__name__}) - not checked, nothing implied.")
     return 0
