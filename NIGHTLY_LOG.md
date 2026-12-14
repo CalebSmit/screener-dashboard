@@ -15647,3 +15647,10 @@ None. Context only.
 - **Open, in order:** `plan/industry-view.md` queue items 0 (13 links wait on a newer filing), 1 (read the first run), 2 (log the tie per run).
 - **Standing rules now written down:** `CLAUDE.md` `industry_view.py` entry; `prompts/nightly.md` end of section 3.
 - `git stash list` was empty at 01:07 on 2026-12-14; these sessions ran no stash command.
+
+
+## 2026-12-14 - RESEARCH: commodity exposure inside a sector-relative score - neutralise, adjust, or disclose?
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-13_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-14_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 178 rows across all horizons), newest 1m run date 2026-11-10 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **63 days**; a standing programme, last advanced **19 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 61d. Shipped to readers: 37 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+(in progress - written early, completed below)
