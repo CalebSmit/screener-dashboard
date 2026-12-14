@@ -162,3 +162,79 @@ is above the independent-stock figure.
 **An industry's mark is a count, not a median** (changed from v1): "6 of these 9 moved with crude
 oil", marked when at least half are tied one way. A median of figures the page does not print could
 not be checked from the page; a count of the marks in the table can.
+
+
+## 9. A link is researched, not inferred from prices (the third pass, 2026-12-13 night)
+
+**Owner:** *"people shouldnt have to guess at like what commodity drives the stock"*; *"make sure they
+are accurate, like this doesnt really make sense, for moderna with gold and nvidia and micron with
+copper"*; *"you should do research online and like pin each one, and what it is connected to, based
+off what you find online"*.
+
+**He was right, and the statistic could not have told us.** Sections 2-8 named a commodity whenever
+a stock's price had moved with it at 0.20. `research/measurements/2026-12-13-which-commodity-ties-hold-up.py`
+asks what would have separated the real ties from the accidents among the 39 flagged pairs:
+
+| Rule | Keeps | Drops |
+|---|---|---|
+| same direction in both halves of the year | 39 of 39 | none |
+| weaker half at 0.05 or more | 38 | ADM/oil |
+| weaker half at 0.10 or more | 34 | CVX, XOM, DVN, OKE, ADM (all oil) |
+| the company's own description uses a word for the commodity | 22 | 17, among them MRNA/gold, NVDA/copper, MU/copper |
+
+Every accident held in both halves (Nvidia-copper 0.27 and 0.42; Moderna-gold 0.21 and 0.31), and
+the stability rule that drops anything drops Exxon and Chevron. **No rule on the price series
+separates Moderna-gold from Exxon-oil.** What separates them is what the companies do. So the
+trigger for stating a link moved from the statistic to research, and the statistic became the
+evidence shown beside it.
+
+**Method.** Each of the run's 113 industries (Yahoo Finance's) was researched from company annual
+reports and agency pages: what commodity or input price, if any, a source says is a main driver of
+revenue or a main cost. Each link in `industry_links.json` carries the driver, a role (revenue,
+cost, or tied some other way), one sentence, the page it came from and the words that page uses.
+A company whose business differs from its industry's is pinned on its own (EQT: natural gas, not
+oil; Tesla: lithium; CF: nitrogen fertilizer and natural gas). An industry with no links was
+researched and none found; the page says so.
+
+**Result.** 150 links from 89 distinct pages (137 links cite sec.gov filings; the rest EIA, NAHB,
+investor-relations sites and four links to third-party copies of a 10-K). 35 industries carry a link;
+52 companies are set apart, three of them with none (a freight broker among carriers, a locomotive
+builder among railroads, a cosmetics maker among paper-goods makers). 149 companies carry a link.
+Fifteen stock-commodity pairs at 0.20 have no link and are not printed, Moderna-gold,
+Nvidia-copper and Micron-copper among them; the researchers found no business reason for any of
+them and the file's `checked` block says so per company.
+
+**What was dropped, and why (12 links, each in the file's `dropped` block).** A link stays only
+where the source calls the commodity a main driver or a main cost. Out: Sysco's diesel (about 0.5%
+of sales), Lululemon's petroleum-based fabric (risk-factor wording), Kroger's and Costco's
+gasoline (a side business), Constellation's corn (unconfirmed), railroads' natural gas
+(second-order, through coal volumes), LyondellBasell's gas-against-oil advantage (not one-way),
+Smurfit Westrock (seen in search results only), Dell (trade press), Corpay (8% of revenue), Sempra
+(one company for an industry), and pulp moved from the household-products industry to the two
+companies it is true of.
+
+**How far it was checked.** A second reader, given only the address and the claim, re-read 12 of
+the 89 pages: 11 confirmed on the page, 1 partly (EIA says ammonia is made from natural gas and its
+price follows gas; our sentence claims only the first). **The other 77 pages rest on one reading.**
+Known weaknesses, all recorded by the researchers: about twenty links cite filings from fiscal
+2017-2019 where a newer one could not be opened; Carnival and Tyson cite a third-party copy;
+several industry links rest on one member's filing (midstream on Kinder Morgan, building materials
+on Vulcan, regulated gas on Atmos); the packaged-foods link is a composite of three companies'
+filings. Until every page has had a second reader this is researched, not verified, and the page
+says "researched".
+
+**What the page does with the statistic now.** Beside a link whose driver has a daily price - crude
+oil, natural gas, gold, copper - the card shows the same share as before, at any size, and says
+which of three things happened: the price moved with it (0.20 or more), against it, or has not
+followed it this year. That third case is the useful one. CF buys natural gas (about a third of
+its production costs, its 10-K) and its price did not follow gas at all (0%); it moved with oil
+producers (53%, the "another industry" row). APA: crude oil 36%, natural gas 1%. A link with no
+price series (lithium, steel, cocoa: 94 of the 150) is stated in words with its source and no bar.
+
+**Natural gas joins as a fourth series** (Yahoo `NG=F`). Section 8 left it out because it flagged
+nothing; under the new rule a series is shown because researched links name it (20 do), not because
+it flags stocks. The other commodities section 8 tried stay out until a link needs one.
+
+**This replaces `plan/industry-view.md` rule 4** ("no hand-made map"). The objection then was that
+a map is an opinion a reader cannot check. A map in which every entry cites a page a reader can open
+is checkable; one without sources would still be refused, and `load_links` drops any link without one.

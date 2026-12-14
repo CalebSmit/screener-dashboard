@@ -15536,3 +15536,58 @@ None. Context only: no score, weight or rank changes, `config.yaml` is untouched
 4. The live-site check after every deploy; Methodology phase 3 step 4 (both carried over).
 
 **After the merge** (`dcc0c94`, tag `good/2026-12-13-owner-commodity-industry-ties`; `origin/main` had not moved). Pages built it in 43 s. Asked for as a browser asks, all five files are whole: `index.html` 265,780 bytes compressed, `dashboard_data.js` 468,048, `dashboard_context.js` 459,469, `dashboard_detail.js` 1,077,410, `signals.json` 1,376. Looked at live at 1440 and 375: 498 rows, no sideways scroll, no console errors. The Industries section reads "The industry view arrives with the next data run." and no stock carries a note yet - the published payload has no `industries` block until the 02:00 run on Monday 2026-12-14 writes one. `logs/.owner-session` removed; no stash; tree clean.
+
+
+## 2026-12-14 (owner-run, night) - Owner item: a stock's commodity link is researched and sourced, not read off prices; one card, What moves this stock
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-13_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **63 days**; a standing programme, last advanced **19 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 61d. Shipped to readers: 37 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+Fourth owner-run session of the night, straight after the gold and copper merge. Owner: *"focus on making it look nice, and so it is easy understandable like how the industry affects the stock ... people shouldnt have to guess at like what commodity drives the stock"*; then *"make sure they are accurate, like this doesnt really make sense, for moderna with gold and nvidia and micron with copper"*; then *"you should do research online and like pin each one, and what it is connected to, based off what you find online"*. The session paused for his usage limit at 22:46 with the work committed on its branch and `main` untouched, and resumed at 23:57.
+
+### Gates
+
+1. Full suite: **4,897 passed, 3 skipped** on the tree before this entry; the first run had one failure (`tests/test_percent_near_zero.py`: the new bar's CSS width built with `toFixed` - an exemption row with its reason, not a rerun). Re-run on the final tree after this entry and the last generator change: see "After the merge".
+2. `python run_screener.py --dry-run`: DRY-RUN PASSED.
+3. `index.html` 1,042,902 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js`, `dashboard_detail.js`.
+4. `git status --porcelain`: clean.
+5. `python scripts/rehearse_publish.py --changed-since origin/main`: **failed once, then REHEARSAL PASSED** (381 page tests; PUBLISHED CLAIMS: PASS, 2,611 passed). The failure was real: `tests/test_drilldown_reading.py` allows three headings on a folded paragraph and the card had added a fourth ("How to read this"). **Gate 1 could not see it** - the committed payload has no `industries` block, so the card is not drawn there. Fixed by using the existing heading "How this is worked out". It printed ENGINE CHANGED (`industry_view.py`, `market_context.py` among the files): tonight's 02:00 run is the first to put the new block before the claims gate. Against a local build of that payload (all four price series, the links), `tests/test_industry_view_page.py` passed 21 of 21 - the two published-payload tests included.
+
+### Did
+
+- **`industry_links.json`** (new, tracked): each of the run's 113 industries researched from company annual reports and agency pages. 150 links from 89 pages; 35 industries carry a link; 52 companies are pinned apart from their industry (EQT: natural gas only; Tesla: lithium, aluminum, steel; CF: nitrogen fertilizer and natural gas), three of them with nothing stated. Every link has the driver, a role (revenue, cost, tied), one sentence, the page and the words the page uses. 12 links the researchers themselves doubted were dropped, each with its reason in the file.
+- **`industry_view.py`:** `load_links` (a link without a source is dropped); `attach` writes `ctx.tie` only for a commodity a link names, at any size; price-only ties are counted (`price_only`) and not printed; industry rows carry `lk`; natural gas (`NG=F`) is a fourth series.
+- **The page:** one card, **What moves this stock**, for every stock with an industry, replacing the two text cards: a row per link (a bar for the share where there is a price series, the commodity's month, the sentence, whether the price moved with it, against it or has not followed it, the source as a link), a row for its industry and for another industry. The first-screen note and the sheet's teaser say "Revenue tied to crude oil and natural gas" or "Costs tied to jet fuel". The Industries section tags each industry with its links and counts companies with a link.
+- **What changed for the names he raised** (local build of the newest run): Moderna and Nvidia read "No commodity link was found for this industry"; Micron reads "Revenue tied to memory chips". APA: crude oil 36%, natural gas 1%. CF: revenue tied to nitrogen fertilizer, costs to natural gas (0% - its price has not followed gas this year), and it moved with oil producers (53%).
+- Tests and claims rewritten: `tests/test_industry_view.py` 20, `tests/test_industry_view_page.py` 21 (2 skip until the payload carries the block), new claim `context.researched_links`. Docs: note section 9, `plan/industry-view.md`, inventory, `OWNER_FOCUS.md`, `CLAUDE.md`.
+
+### Evidence
+
+- **Why the statistic could not do this** (`research/measurements/2026-12-13-which-commodity-ties-hold-up.py`): of the 39 flagged pairs, "same direction in both halves of the year" keeps all 39; "weaker half at 0.10" drops Exxon and Chevron and keeps Nvidia-copper (0.27, 0.42) and Moderna-gold (0.21, 0.31). No rule on the price series separates the accident from the real tie.
+- **Sources:** 137 of the 150 links cite sec.gov filings. **A second reader re-read 12 of the 89 pages: 11 confirmed, 1 partly** (the page supports our sentence, not a stronger one). The other 77 rest on one reading; about twenty links cite filings from fiscal 2017-2019; four cite a third-party copy of a 10-K. Note section 9 lists the weak ones by name.
+- **Looked at 1440 and 375** on a local build: the card is three or four rows, no sideways scroll, no console errors. Home at 375px **4,760 -> 4,781px** (the tile's chart has a fourth row, natural gas); words as loaded **722 -> 722** at 375 and 1,600 -> 1,603 at 1440.
+- **Words on the card:** a stock with no link 42 words on screen (the old Industry card was about 35); APA, two links, 103 (the old two cards were about 90 with one commodity). Longer where there is more to say; the definition is folded, the caveat ("Bars show how prices moved, not why") is not. The old figures are counted from the old tests' literal text, not measured on the same stock.
+
+### Methodology changed
+
+None. Context only: no score, rank or weight moved; `calc_trace` unaffected. No `METHODOLOGY_CHANGELOG.md` entry.
+
+### Tried and rejected
+
+- **A rule on the price series** (stability across halves, a higher bar): rejected by the measurement above.
+- **Matching the company's own description for the commodity's name:** keeps 22 of 39 and drops the three he named, but also drops Dow, LyondellBasell and the airlines. A word match is not research.
+- **Showing a weak link with a caveat** (Kroger's and Costco's gasoline, Sysco's diesel): dropped instead. A link on the first screen of a stock's sheet says "this drives it".
+- **A fourth fold heading** ("How to read this"): the page allows three; used "How this is worked out".
+
+### Set aside
+
+- **A second reader for the other 77 pages** - `plan/industry-view.md` queue item 0, the first thing owed. Until then the page says "researched", not verified.
+- **Read the first run with the block** (queue item 1): tonight's 02:00 run; left to the 06:00 session.
+- **Log the tie per run** in `data/context_log/` (queue item 2): not started.
+- **The live-site check after every deploy; Methodology phase 3 step 4:** carried over again, not touched.
+- **Priority 0.13, the Factor Lab:** not deferred - Friday 2026-12-18 is its day (last advanced 18 days ago, bound 21).
+
+### Next
+
+1. Read the 02:00 run's "Industry view:" line and the live page; the two published-payload tests now run in the publish gate.
+2. `plan/industry-view.md` queue item 0: second reader, a batch of sources at a time.
+3. Queue item 10: the industries the research left thin (Specialty Industrial Machinery, 17 companies).

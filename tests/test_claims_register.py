@@ -1484,26 +1484,14 @@ DASHBOARD_SENTENCES: dict[str, str] = {
         'claim:drilldown.ev_substituted',
     'Only ${fl.beta_overlap_pct.toFixed(0)}% of this company&rsquo;s trading days in the last year line up with the S&amp;P 500&rsquo;s, under the 80% the screener requires, so beta is left unscored and the Risk category&rsquo;s weight is shared across the measures that do have data.':
         'claim:drilldown.beta_overlap',
-    # commodity and industry ties and the industry view (2026-12-13); every printing is read back from the
+    # what moves a stock and the industry view (2026-12-13); every printing is read back from the
     # page by tests/test_industry_view_page.py, fixtures with literal text plus the published payload
-    '${escapeHtml(r.n)} ${inCompanies(r.t.length)} in this run.':
-        'claim:context.industry_medians',
-    "Their median one-month move is ${cPct(r.r1m, 1)} ${(A.r1m !== undefined ? '; all ' + A.n + ' stocks, ' + cPct(A.r1m, 1) : '')}.":
-        'claim:context.industry_medians',
     "Median one-month move ${cPct(r.r1m, 1)}${(r.r3m !== undefined ? ', three-month ' + cPct(r.r3m, 1) : '')}.${(A.r1m !== undefined ? ' All ' + A.n + ' stocks: ' + cPct(A.r1m, 1) + (A.r3m !== undefined ? ' and ' + cPct(A.r3m, 1) : '') + '.' : '')}":
         'claim:context.industry_medians',
-    "${m.label}&rsquo;s weekly moves explained ${share} of this stock&rsquo;s over the past ${x[2]} weeks, the market&rsquo;s move taken out of both; they moved ${(x[1] > 0 ? 'the same way' : 'opposite ways')}.${commNow(m)}":
-        'claim:context.commodity_tie',
-    'The others&rsquo; weekly moves explained ${cPlain(c.io[0], 0)} of this stock&rsquo;s, the market&rsquo;s taken out.':
+    "${mvRow(escapeHtml(r.n), 'its industry', c.io ? Math.max(c.io[0], 0) : null, r.t.length > 1 ? r.r1m : null, '')} ${inCompanies(r.t.length)} in this run${(c.io ? '' : ', too few to measure against')}.":
         'claim:context.industry_tie',
-    'that industry&rsquo;s weekly moves explained ${cPlain(c.ix[1], 0)} of this stock&rsquo;s.':
-        'claim:context.industry_tie',
-    "${(r.r1m !== undefined ? 'Median one-month move ' + cPct(r.r1m, 1) + (r.r3m !== undefined ? ', three-month ' + cPct(r.r3m, 1) : '') + '.' + (A.r1m !== undefined ? ' All ' + A.n + ' stocks: ' + cPct(A.r1m, 1) + (A.r3m !== undefined ? ' and ' + cPct(A.r3m, 1) : '') + '.' : '') : 'No recent price move was recorded for these stocks.')}${(r.t.length > 1 ? tiesOf(r.tie).map(x => ' ' + x[2] + ' of these ' + r.t.length + ' moved ' + (x[1] > 0 ? 'with ' : 'against ') + commOf(x[0]).label.toLowerCase() + '.').join('') : '')} Rank Company Score":
+    "${(r.r1m !== undefined ? 'Median one-month move ' + cPct(r.r1m, 1) + (r.r3m !== undefined ? ', three-month ' + cPct(r.r3m, 1) : '') + '.' + (A.r1m !== undefined ? ' All ' + A.n + ' stocks: ' + cPct(A.r1m, 1) + (A.r3m !== undefined ? ' and ' + cPct(A.r3m, 1) : '') + '.' : '') : 'No recent price move was recorded for these stocks.')} ${(r.lk && r.lk.length ? inLinks(r.lk) : '')} Rank Company Score":
         'claim:context.industry_medians',
-    "${x[2]} of these ${r.t.length} moved ${(x[1] > 0 ? 'with ' : 'against ')}${commOf(x[0]).label.toLowerCase()}.":
-        'claim:context.commodity_tie',
-    'Its weekly moves explained ${cPlain(I.tie_threshold, 0)} or more of theirs, the market&rsquo;s taken out of both.':
-        'claim:context.commodity_tie',
 }
 
 # Empty since 2026-11-03 night: of the 77 rows open on 2026-11-02, 37 closed that night and 40 on

@@ -1,5 +1,23 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-12-14 (owner-run; researched links - supersedes the tie and card details in the entry below):**
+
+- **`industry_links.json`** (tracked, hand-kept with sources; `industry_view.load_links`): each
+  industry's and 52 companies' researched links. In the payload a link is `{d, k, r, w, s, sn}` -
+  driver, commodity key or null, role (`sells` / `buys` / `tied`), one sentence, source address, source name.
+- **Payload:** `ctx.tie` is now written only for a commodity the stock's links name, at any size, in
+  link order. `industries.list[].lk` (the industry's links; `[]` = researched, none found; absent =
+  not researched) replaces the count-based `tie` mark; `industries.stocks` (companies set apart; `[]`
+  = set apart, nothing stated), `industries.tied` (companies with a link), `price_only`,
+  `researched`. `market.commodities` gains natural gas; its `tied` counts links, not prices.
+- **Sheet:** `tieNote(s)` (first screen: "Revenue tied to crude oil and natural gas"), one card
+  `movesCard` (`#ctx-tie`, "What moves this stock", every stock with an industry): a row per link
+  (`.mv-row`: name, role, bar, share, the commodity's month; then the sentence, a verdict on the
+  price, the source link), a row for its industry and for another industry, the definition folded
+  under "How this is worked out" (`.ctx-why`), the caveat always shown. `tieCard` and `industryCard` are gone.
+- **Home:** the commodity table's Stocks column counts companies with a link; an industry's row
+  carries its links as a tag and, opened, a line per link with its source.
+
 **2026-12-13 (owner-run; commodity and industry ties and the Industries section - the payload as of the
 late session; the first version's `ctx.ot` / `market.oil` were never published):**
 - **Payload (all in `dashboard_context.js`, built by `industry_view.attach`):** per stock `ctx.tie`
