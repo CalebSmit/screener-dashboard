@@ -15307,3 +15307,109 @@ origin/main` **REHEARSAL PASSED**. 4 clean; branch pushed, not merged.
    count; re-measure with `_category_block`). Before cutting a table cell, grep the tests for the
    cell's *every* phrase, clamps and floors included.
 2. Friday 2026-12-18 is the lab's: EarningsSurprise (`plan/factor-lab.md`).
+
+## 2026-12-13 (owner-run, evening) - "Fewer words", the Methodology phase 3 step 3 finished (six categories); the live site was sending browsers an empty data file
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-13_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **62 days**; a standing programme, last advanced **18 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 60d. Shipped to readers: 30 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+**Tests:** before 4846 passed / 1 skipped; after **4858 passed / 1 skipped** (+12: six category
+budgets, the table-row check, five for the live-site check).
+**Owner queue / rotation:** owner-run, on the owner's "Yes, start phase 3". Read the 06:00 and 13:00
+entries first: they had built step 3's Quality and Growth, and their Next 1 was Investment. This
+session did Investment and the other five, so nothing was redone or reversed. Stash list empty; no
+open proposals; no held-back branch. `logs/.owner-session` held from 18:46 and removed at the end.
+
+### Gates (tree at 205a4ef)
+1 **4858 passed / 1 skipped** (326 s). 2 dry run passed. 3 `index.html` 1,017,662 bytes; `node
+--check` exit 0 on all three payload files. 4 clean. 5 `rehearse_publish.py --changed-since
+origin/main` **REHEARSAL PASSED** (381 page tests; PUBLISHED CLAIMS: PASS, 2,570). It printed `ENGINE
+CHANGED` for `run_screener.py`: the change there is overview prose and the table-description strings,
+no payload field and no score, so there is no page branch to test in a browser.
+
+### Did
+- **The other six categories in fewer words** (`build_screener_overview()` and the `_*_DESCRIPTIONS`
+  dicts, never the `.md`; regenerated, page rebuilt with `scripts/rebuild_page.py`, payload
+  byte-identical). Live page before, local build after:
+
+  | Category | words in the document | on screen, opened | height at 1440px | height at 375px |
+  |---|---|---|---|---|
+  | Valuation | 704 -> 677 | 314 -> 287 | 1,037 -> 995 | 2,536 -> 2,366 |
+  | Momentum | 676 -> 650 | 447 -> 421 | 1,054 -> 985 | 2,397 -> 2,175 |
+  | Risk | 538 -> 512 | 222 -> 196 | 657 -> 632 | 1,448 -> 1,350 |
+  | Analyst Revisions | 594 -> 552 | 551 -> 518 | 1,247 -> 1,198 | 2,991 -> 2,851 |
+  | Size | 446 -> 439 | 310 -> 303 | 811 -> 762 | 1,478 -> 1,453 |
+  | Investment | 811 -> 776 | 165 -> 140 | 622 -> 573 | 1,034 -> 961 |
+
+  Whole document 15,723 -> 15,560 words. On opening the Methodology: 950 words at 1440 and 904 at 375,
+  unchanged (the folds are phase 1's). No sideways scroll at either width; screenshots read.
+  What went: glosses in table cells, second tellings in the Rationales, sentences about the page
+  itself. **What stayed is nearly everything else, and that is the finding:** before cutting I ran,
+  for every sentence of each category, a search of `tests/` and `claims.py` for any five-word run of
+  it. Investment is held almost word for word by `tests/test_investment_standalone.py`; the
+  large-company paragraphs by `tests/test_large_company_evidence.py`; the regime rule by
+  `claims.py`. Step 3 as a whole is 354 words (Quality 50, Growth 141, these six 163) against the
+  plan's estimate of about 2,750 free. The plan says so now.
+- Two kept first sentences changed, so their `METHOD_FOLD` markers moved with them (Investment's
+  "Among large companies." now keeps "This is the weaker half of the evidence."; Size's "So how
+  strong is the tilt?" keeps "Stronger than the metric's name suggests."). Budgets for all eight
+  categories in `METHOD_CATEGORY_BUDGETS`.
+- **A table cell cut short since the page's first commit.** Read off the 1440px screenshot: Analyst
+  Surprise's cell said "Median of (Actual - Estimated EPS) / max(" and stopped. The bars of
+  `|Estimated|` were two more columns to the table, which the page dropped along with "Positive =
+  beat expectations". It was the only such row of the document. Reworded ("divided by the larger of
+  the estimate's absolute value and $0.10"), and
+  `test_no_table_row_is_cut_short_by_a_stray_bar` (in the 02:00 gate's module) holds every row to
+  its header's cell count. My first rewording, `max(abs(Estimated), $0.10)`, pushed the table 6px
+  past the column at 375px - one unbreakable token - and no test saw it; the phone test now asserts
+  the opened Methodology never scrolls sideways.
+- **The live site was sending browsers an empty `dashboard_data.js`.** Measuring "before" on the live
+  page, the page had no ranking: `window.SCREENER_DATA` undefined, 0 rows. A compressed request
+  (`Accept-Encoding: gzip`, what every browser sends) for `dashboard_data.js` and `signals.json`
+  returned HTTP 200 and 0 bytes; the same request uncompressed returned all 2,204,280 bytes.
+  `index.html`, the context and detail files were whole. The deploy was the 13:47 one (Pages build
+  of f64cae4, "built"; `Last-Modified` 19:54 GMT), so about five hours. Fixed by asking Pages to
+  build the same commit again (`gh api -X POST repos/CalebSmit/screener-dashboard/pages/builds`):
+  71 seconds later every file was whole and the page drew its ranking. Sunday, so no bot rebalance
+  read the empty `signals.json`.
+- **Why nothing saw it, and the fix:** `scripts/check_live_site.py` reads the payload's first 400
+  bytes with a range request and no `Accept-Encoding` - the request that kept working. Once the
+  stamp is live it now asks for each file the page loads, and `signals.json`, the way a browser does,
+  twice 30 s apart before calling one empty; a file it cannot reach is never called empty. One more
+  line, `ATTENTION - LIVE SITE SERVES AN EMPTY FILE`, with the rebuild command; still a note, never a
+  gate. `data-run.ps1` logs each line on its own (parsed with PowerShell's parser, 0 errors; the split
+  tried on a two-line answer). Run against the live site after the rebuild: all five files non-empty.
+
+### Evidence / research
+- A documented failure, measured: the five request/response pairs above (sizes and headers), and the
+  Pages build list (16 of the last 60 builds "errored" - each the first of two pushes seconds apart,
+  superseded by the second; the empty file came from a build marked "built").
+- Counts from the generator's output; on-screen words and heights from a Playwright script (session
+  scratch) against the live page and a local server.
+
+### Methodology changed
+- None. Text only; scoring untouched; no changelog entry.
+
+### Tried and rejected
+- `max(abs(Estimated), $0.10)` for the cell - see Did.
+- Cutting more of Investment: its remaining sentences are each quoted by a test, and they are the
+  category's evidence.
+- Escaping the bars as `\|`: it depends on how each renderer reads an escape; plain words do not.
+
+### Set aside
+- 13:00 Next 2 (lab Friday 2026-12-18, EarningsSurprise): its day is Friday.
+- Phase 3 steps 4 and 5; phase 4 waits for the owner's choice.
+- **Not done, and it is a hole:** the live-site check runs only after the data loop's push. A code
+  session's merge and every brief commit also deploy the site, and nothing looks afterwards - today's
+  empty file came from exactly such a deploy (the 13:00 session's merge, then its brief, seconds
+  apart). See Next 1.
+
+### Next
+1. **Check the live site after every deploy, not only the data loop's.** Simplest sound version:
+   the watchdog (`.github/workflows/loop-watchdog.yml`, outside this machine) asks for the five
+   `check_live_site.BROWSER_FILES` with `curl --compressed` and fails on a 0-byte answer - it then
+   covers a deploy from either loop, the brief, or an owner session. A check inside
+   `nightly-screener.ps1` would have to wait for the Pages build of the pushed commit first
+   (`gh api repos/.../pages/builds/latest`), because the stamp does not change on a code deploy.
+   Decide whether it should also re-run the build itself; tonight that cured it in 71 s.
+2. `OWNER_FOCUS.md` "Fewer words": phase 3 step 4 - Design decisions, Defensibility, Bank-specific
+   scoring. Count a sentence as free only if no test quotes any five-word run of it.
+3. Friday 2026-12-18 is the lab's: EarningsSurprise (`plan/factor-lab.md`).

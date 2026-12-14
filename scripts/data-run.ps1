@@ -719,9 +719,12 @@ try {
     # for up to 20 minutes. One line, always exits 0 - a slow or failed deploy is said in the
     # brief ("ATTENTION - LIVE SITE"), never a reason to discard the run. scripts/check_live_site.py.
     $live = Invoke-Native 'python' @('scripts/check_live_site.py')
-    $liveLine = $live.Text.Trim()
-    if ($liveLine -match 'ATTENTION - LIVE SITE') { Write-Log $liveLine 'WARN' }
-    elseif ($liveLine) { Write-Log $liveLine }
+    # One line, or two (2026-12-13): "serving this run", then an ATTENTION line when the site sends
+    # a browser nothing for a file it serves whole uncompressed. Each line is logged on its own.
+    foreach ($liveLine in ($live.Text -split "`r?`n" | ForEach-Object { $_.Trim() } | Where-Object { $_ })) {
+        if ($liveLine -match 'ATTENTION - LIVE SITE') { Write-Log $liveLine 'WARN' }
+        else { Write-Log $liveLine }
+    }
 
     # Keep the object store packed. This loop commits a ~5 MB payload every
     # weekday, and a loose object carries no delta - measured 2026-09-18, the

@@ -122,3 +122,79 @@ def test_the_data_loop_checks_after_the_push_and_never_stops_on_it():
     assert "Stop-Run" not in code and not re.search(r"(?i)(?<![a-z-])exit(?![a-z-])", code)
     assert "'WARN'" in block and "ATTENTION - LIVE SITE" in block
     assert 'Write-Log "Published to main - live dashboard refreshed."' not in ps   # a push is not a page
+
+
+# ---- 2026-12-13: the check asks the way a browser asks -----------------------------------------
+#   From the 13:47 deploy to 18:55 that day the site sent a compressed request for dashboard_data.js
+#   and signals.json HTTP 200 and no bytes; the uncompressed range request read the whole copy.
+
+def test_a_file_a_browser_is_sent_nothing_for_is_an_attention_line():
+    sizes = {"index.html": 261522, "dashboard_data.js": 0, "dashboard_context.js": 459469,
+             "dashboard_detail.js": 1077410, "signals.json": 0}
+    empty = cls.empty_for_browsers(fetch=sizes.get, sleep=lambda s: None)
+    assert empty == ["dashboard_data.js", "signals.json"]
+    line = cls.empty_message(empty)
+    assert line.startswith(cls.EMPTY) and "ATTENTION - LIVE SITE" in line and cls.REBUILD in line
+    verdict, notable = wb.outcome(["[02:31:00] [WARN] " + line, "[02:40:00] [INFO] === Data loop complete ==="])
+    assert any(n.startswith(cls.EMPTY) for n in notable)
+
+
+def test_one_bad_answer_or_an_unreachable_file_is_not_called_empty():
+    answers = {"dashboard_data.js": [0, 468048], "signals.json": [None, None]}
+
+    def fetch(name):
+        return answers[name].pop(0) if name in answers else 1000
+    waited = []
+    assert cls.empty_for_browsers(fetch=fetch, sleep=waited.append) == []
+    assert waited == [cls.INTERVAL_S]                       # asked again, once
+    assert cls.empty_for_browsers(fetch=lambda n: 1000, sleep=waited.append) == []
+    assert waited == [cls.INTERVAL_S]                       # nothing empty, no second round
+
+
+def test_the_browser_request_is_compressed_and_uncached(monkeypatch):
+    seen = {}
+
+    class _Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return b""
+
+    def fake_urlopen(req, timeout):
+        seen["url"], seen["enc"], seen["range"] = req.full_url, req.get_header("Accept-encoding"), req.get_header("Range")
+        return _Resp()
+    monkeypatch.setattr(cls.urllib.request, "urlopen", fake_urlopen)
+    assert cls.fetch_as_browser("signals.json") == 0
+    assert seen["enc"] == "gzip" and seen["range"] is None
+    assert seen["url"].startswith(cls.SITE + "signals.json?live-check=")
+
+    def down(req, timeout):
+        raise OSError("no network")
+    monkeypatch.setattr(cls.urllib.request, "urlopen", down)
+    assert cls.fetch_as_browser("signals.json") is None
+
+
+def test_every_file_a_browser_or_the_bot_loads_is_asked_for():
+    ps = (ROOT / "scripts" / "data-run.ps1").read_text(encoding="utf-8-sig")
+    block = ps[ps.index("$DataArtifacts = @("):]
+    block = block[:block.index("\n    )")]
+    scripts = set(re.findall(r"'([\w./-]+\.js)'", block))            # every payload file the page loads
+    assert len(scripts) >= 3 and scripts <= set(cls.BROWSER_FILES), sorted(scripts - set(cls.BROWSER_FILES))
+    assert {"index.html", "signals.json"} <= set(cls.BROWSER_FILES)   # the page, and what the bot reads
+    assert "'index.html'" in block and "'signals.json'" in block
+
+
+def test_main_says_both_things_and_still_exits_zero(monkeypatch, capsys):
+    monkeypatch.setattr(cls, "local_stamp", lambda: "2026-11-16T18:00:03.456196")
+    monkeypatch.setattr(cls, "wait_for", lambda expected, **k: ("live", expected, 49.0))
+    monkeypatch.setattr(cls, "empty_for_browsers", lambda: ["dashboard_data.js"])
+    assert cls.main([]) == 0
+    out = capsys.readouterr().out.strip().splitlines()
+    assert out[0].startswith("Live site: serving this run") and out[1].startswith(cls.EMPTY)
+    monkeypatch.setattr(cls, "empty_for_browsers", lambda: [])
+    assert cls.main([]) == 0
+    assert capsys.readouterr().out.strip().splitlines() == [out[0]]

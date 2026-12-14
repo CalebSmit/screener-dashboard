@@ -15783,10 +15783,10 @@ METHOD_FOLD = (
     # evidence
     ("Rerun the research.", None),
     ("Among large companies.", "is mostly a small-company result."),                     # Valuation
-    ("Among large companies.", "as plainly as the Size section does."),                  # Investment
+    ("Among large companies.", "This is the weaker half of the evidence."),              # Investment
     ("What Quality is for, among large companies.", "supports them unequally."),
     ("What the research says, and what this category does.", "no published return premium behind it."),
-    ("So how strong is the tilt?", "which is worth stating plainly."),
+    ("So how strong is the tilt?", "Stronger than the metric's name suggests."),
     # how an exception is computed
     ("How bank P/B is computed.", None),
     ("How bank ROE and ROA are computed.", None),
