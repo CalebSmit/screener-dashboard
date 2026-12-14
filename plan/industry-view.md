@@ -71,6 +71,9 @@ The bullets below describe the first two passes where they still hold.
 1. **First run with the block (Mon 2026-12-14, 02:00).** Read the run's "Industry view:" line and
    the live page. The two published-payload tests in `tests/test_industry_view_page.py` skip until
    then and run in the publish gate after; they were run by hand against a rehearsed payload.
+   **What to expect** (a local build of run 77fdad0f93a8): 113 industries; 149 companies with a
+   researched link (crude oil 45, natural gas 54, gold 4, copper 15); 15 price-only ties not shown.
+   If the gate refuses the run on one of those two tests, ask first whether the claim is false.
 2. **Log the tie per run** in `data/context_log/`, like every other context signal, so its
    stability can be read later (how many flagged names change month to month).
 3. **A daily version.** `context_signals.rate_sensitivity` uses ~13 months of daily returns inside
@@ -79,7 +82,7 @@ The bullets below describe the first two passes where they still hold.
 4. ~~Other commodities.~~ **DONE 2026-12-13:** gold and copper; twelve tried (rule 5).
 5. **Research (a Monday):** what the literature and practice say about commodity exposure inside a
    sector-neutral score - neutralise, or disclose? Note section 7.
-6. **The Industries section:** each stock's tie to its own industry is on its Industry card since
+6. **The Industries section:** each stock's tie to its own industry is on its What moves this stock card (the Industry card before 2026-12-14) since
    2026-12-13. Still open: a "moved together" figure per industry in the section itself, and each
    industry's median composite - only if a reader can act on them; one figure in, one out.
 7. **Sort or filter the ranking by "moves with a commodity"**, if the owner wants it there.
