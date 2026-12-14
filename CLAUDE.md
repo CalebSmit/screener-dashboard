@@ -423,7 +423,10 @@ outcome.
   is the share of the stock's weekly moves that commodity's explained (crude oil, natural gas, gold,
   copper); `ctx.io` / `ctx.ix` its ties to its own and another industry; and the Industries section,
   all in `dashboard_context.js`. No scoring module imports it; a link is changed by editing the file
-  with its source, never by a threshold (`plan/industry-view.md` rules 4-5)
+  with its source, never by a threshold (`plan/industry-view.md` rules 4-5). **A link's sentence says
+  only what its page says, and a new or changed link gets a second reader before it ships** (2026-12-14:
+  all 150 read twice, none refuted, 25 sentences cut back; `second_reader` and `seen` on each link).
+  Ask sec.gov for one page a second - it refused a burst (HTTP 403)
 - `phase_timing.py` - wall-clock seconds per pipeline stage (2026-10-26), in each run's
   `meta.json` (`phase_seconds`, `phase_detail`) and the run's last printed line, `PHASE TIMING
   (s): ...`, which the data loop's log keeps - **read run time there, not from guesses.**

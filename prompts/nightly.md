@@ -393,6 +393,14 @@ pairs that moved most. A scoring change moves these in a step the brief's daily 
 read as drift: 2026-10-09 did, unseen for three weeks, and so did 2026-11-24 (growth lean +0.026 ->
 +0.006; `research/2026-11-02-growth-exposure-drift.md` sections 6.4 and 7).
 
+**The commodity links (`industry_links.json`, 2026-12-14).** What a stock's sheet says it is tied to
+comes from this file, not from prices: a researched link with a page a reader can open. Do not
+re-research it wholesale, restore a price-flagged note, or add a link without a source. To add or
+change one: write the sentence from the page, record the phrase you saw (`seen`), have a second
+reader (a subagent given only the address and the sentence) confirm it, and say only what the page
+says - "among its raw materials", not "its main" unless the filing says so. Fetch sec.gov one page
+a second. The queue is `plan/industry-view.md`.
+
 ## 4. Ship gates
 
 All four must pass before you push to `main`:

@@ -38,7 +38,7 @@ Two things still outrank this file, and neither is negotiable:
   **Later the same night** - owner: *"add gold and copper too. if there are any stocks in there that
   have significant ties to any commodity or industry, those should be added and connected to the
   stock"*. Done: gold and copper beside crude (twelve commodities tried under a rule written first;
-  the other nine repeat these three or flag nothing). 36 stocks carry a note - crude 29, gold 5,
+  the other nine repeat these three or flag nothing). 36 stocks carried a price-flagged note (replaced the same night, below) - crude 29, gold 5,
   copper 5. Each stock's Industry card now says how much the rest of its industry explained of its
   moves, and names another industry where that one explained more (99 stocks; CF: Oil & Gas E&P 53%).
   What it does not do: one year of weekly data, and "moved with", not "because of". Queue: `plan/industry-view.md`; evidence: `research/2026-12-13-commodity-ties.md`.

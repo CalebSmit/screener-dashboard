@@ -15639,3 +15639,11 @@ None. Context only.
 2. `plan/industry-view.md` queue item 0's remainder: the 13 newer filings.
 
 **After the merge** (`89e7a27`, tag `good/2026-12-14-owner-second-reader`; `origin/main` had not moved). Gates on the final tree: 1 - **4,897 passed, 3 skipped**; 2 - DRY-RUN PASSED; 3 - `index.html` 1,042,908 bytes, `node --check` exit 0 on the three payload files; 4 - clean; 5 - **REHEARSAL PASSED** (381 page tests; PUBLISHED CLAIMS: PASS, 2,611 passed; ENGINE CHANGED printed, as before). Pages built it in 42 s; asked for as a browser asks, all five files are whole (`index.html` 267,189 bytes compressed, `dashboard_data.js` 468,048, `dashboard_context.js` 459,469, `dashboard_detail.js` 1,077,410, `signals.json` 1,376); the live page at 1440 and 375 shows 498 rows, no sideways scroll, no console errors. No page file changed in this session - the rewritten sentences reach readers with the 02:00 run. `logs/.owner-session` removed; tree clean at 01:06.
+
+**For the next scheduled session - what changed on 2026-12-13/14, in one place.** Four owner-run entries above, in order: the industry view; gold, copper and industry ties; researched links and the one card; the second reader. Where the first two describe a commodity *flagged from prices at 20%* and an *Industry card*, the last two replace them: a commodity is named only by a sourced link in `industry_links.json`, and the card is **What moves this stock**. What to know before working:
+
+- **The live payload has no `industries` block until the 02:00 run on 2026-12-14.** Until then the Industries section reads "arrives with the next data run", no stock shows the card, and two tests in `tests/test_industry_view_page.py` skip. After it, they run in the publish gate. Expected numbers: `plan/industry-view.md` queue item 1.
+- **Do not redo:** the research (150 links, each read twice); a price rule to pick links (measured, rejected - note section 9); a fourth fold heading on a sheet card (the page allows three).
+- **Open, in order:** `plan/industry-view.md` queue items 0 (13 links wait on a newer filing), 1 (read the first run), 2 (log the tie per run).
+- **Standing rules now written down:** `CLAUDE.md` `industry_view.py` entry; `prompts/nightly.md` end of section 3.
+- `git stash list` was empty at 01:07 on 2026-12-14; these sessions ran no stash command.
