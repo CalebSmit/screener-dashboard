@@ -60,8 +60,11 @@ The bullets below describe the first two passes where they still hold.
 
 ## Queue, in order
 
-0. **A second reader for every source** (opened 2026-12-13). 12 of the 89 cited pages were re-read
-   (11 confirmed, 1 partly); 77 rest on one reading. Work through `industry_links.json` a batch at
+0. **A second reader for every source** (opened 2026-12-13). **DONE 2026-12-14:** all 150
+   links have had two readers (109 of the last 130 confirmed, 21 partly, none refuted; 25 sentences
+   rewritten down to what the page says). **Left:** the 13 links with a `newer_source_offered` -
+   open that filing, find the phrase, move the link; one request a second, the filings site
+   refused a burst. The method, for a new link: work through `industry_links.json` a batch at
    a time: open the page, find the words under `evidence`, replace a filing older than three years
    with the current one, replace the four third-party copies with the filing itself. Record what
    was read in the file. A link whose page does not say it comes out.
@@ -102,3 +105,6 @@ The bullets below describe the first two passes where they still hold.
   pages; 149 companies carry one; 15 price-only pairs no longer printed (Moderna-gold,
   Nvidia-copper, Micron-copper among them). One card, What moves this stock. Natural gas added.
   Home at 375px 4,760px -> 4,781px (a fourth row in the tile's chart); words as loaded 722 -> 722.
+- **2026-12-14 (owner-run, small hours):** second reader for every source. 130 claims on 78 pages:
+  109 confirmed, 21 partly, 0 not on the page. 25 sentences rewritten, none removed; 8 links moved
+  to a newer filing. Note section 10. No page change; the sentences reach readers with the payload.

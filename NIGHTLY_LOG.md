@@ -15593,3 +15593,47 @@ None. Context only: no score, rank or weight moved; `calc_trace` unaffected. No 
 3. Queue item 10: the industries the research left thin (Specialty Industrial Machinery, 17 companies).
 
 **After the merge** (`90288cb`, tag `good/2026-12-14-owner-researched-links`; `origin/main` had not moved). Gate 1 on the final tree, this entry included: **4,897 passed, 3 skipped**; gates 2-4 again, `index.html` 1,042,908 bytes after the heading change. Pages built it in 45 s. Asked for as a browser asks, all five files are whole: `index.html` 267,189 bytes compressed, `dashboard_data.js` 468,048, `dashboard_context.js` 459,469, `dashboard_detail.js` 1,077,410, `signals.json` 1,376. The live page at 1440 and 375: 498 rows, no sideways scroll, no console errors; Industries reads "The industry view arrives with the next data run", and no stock shows the new card yet - **the links and the card reach readers with the 02:00 run on 2026-12-14**, the first payload to carry the block. `logs/.owner-session` removed; tree clean.
+
+
+## 2026-12-14 (owner-run, small hours) - A second reader for every source behind a commodity link
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-13_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **63 days**; a standing programme, last advanced **19 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 61d. Shipped to readers: 37 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+Fifth owner-run session of the night. After the researched links merged, the owner was asked whether to have the other 77 source pages read a second time: *"Check them now"*.
+
+### Gates
+
+Recorded under "After the merge" below, on the final tree.
+
+### Did
+
+- Four independent readers, a quarter of the pages each (78 pages, 130 claims), given the address, the sentence and the first researcher's quote, told to decide from the page alone and to be strict.
+- **`industry_links.json`:** every link carries `second_reader` and, where the reader gave one, `seen` (the phrase on the page). 25 sentences rewritten down to what the page says. 8 links moved to a newer filing (`was_source` keeps the old address); 13 more carry a `newer_source_offered` and stay where they were read.
+- Docs: note section 10, `plan/industry-view.md` queue item 0 and Progress, `OWNER_FOCUS.md`.
+
+### Evidence
+
+- **Verdicts on the 130:** 109 confirmed, 21 partly, **0 not on the page**, 0 unreadable. Every "partly" was a detail the sentence added - what the metal goes into, "main" where the filing says "among", "oil prices" where it says "fuel prices". No link named a commodity its page does not name.
+- **A check on the readers** (a script, not a third opinion): each cited page fetched, the reader's phrase searched for with punctuation and markup ignored. 91 of 92 pages loaded; **106 phrases are on their page word for word**; 4 are a reader's summary (marked); 7 sit on PDFs the script did not read; 20 are the first twelve pages' links, which have no phrase recorded; 13 were not matched - see Set aside.
+- `tests/test_industry_view.py` 20 passed on the new file; no rewritten sentence trips the advice ban (`stock_summary.advice_terms_in`, 0 of 150).
+
+### Methodology changed
+
+None. Context only.
+
+### Tried and rejected
+
+- **Taking a reader's newer filing on its word.** 21 were offered; the phrase the reader quoted was on the newer page for 8. The other 13 went back to the page that was read rather than cite a page nobody matched.
+- **A third pass over the pages for the 13.** The filings site answered HTTP 403 after two passes of 92 requests. Not retried in a loop.
+
+### Set aside
+
+- **The 13 links with `newer_source_offered`** (Brown-Forman 3, ADM 3, Casey's, Domino's, Masco, McCormick 2, Tyson 2): open the newer filing, find the phrase, move the link. Slowly - one request a second.
+- **16 links still cite fiscal 2017-2019 filings; 2 cite a third-party copy** (Tyson). Same queue item.
+- **Read the 02:00 run's "Industry view:" line; log the tie per run; the live-site check after every deploy; Methodology phase 3 step 4:** carried over, not touched.
+- **Priority 0.13, the Factor Lab:** not deferred - Friday 2026-12-18 is its day.
+
+### Next
+
+1. The 06:00 session reads the 02:00 run: the first payload with the `industries` block, and the first to carry these sentences.
+2. `plan/industry-view.md` queue item 0's remainder: the 13 newer filings.

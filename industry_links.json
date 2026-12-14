@@ -17,7 +17,9 @@
      "why": "Revenue is the market price of the crop nutrients it produces.",
      "source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm",
      "source_name": "Mosaic 10-K (SEC)",
-     "evidence": "price at which we sell our crop nutrient products... could fall"
+     "evidence": "price at which we sell our crop nutrient products... could fall",
+     "second_reader": "confirmed",
+     "seen": "The price at which we sell our crop nutrient products and our sales volumes could fall"
     },
     {
      "driver": "natural gas",
@@ -26,7 +28,8 @@
      "why": "Natural gas is the main ingredient for making nitrogen fertilizer.",
      "source": "https://www.eia.gov/todayinenergy/detail.php?id=52358",
      "source_name": "EIA",
-     "evidence": "ammonia is produced primarily from natural gas"
+     "evidence": "ammonia is produced primarily from natural gas",
+     "second_reader": "confirmed"
     }
    ]
   },
@@ -39,7 +42,8 @@
      "why": "Jet fuel is one of an airline's largest costs, and its price follows crude oil.",
      "source": "https://www.sec.gov/Archives/edgar/data/27904/000002790426000013/dal-20251231.htm",
      "source_name": "Delta Air Lines 10-K (FY2025)",
-     "evidence": "Fuel costs represented 17% of our operating expense in 2025"
+     "evidence": "Fuel costs represented 17% of our operating expense in 2025",
+     "second_reader": "confirmed"
     }
    ]
   },
@@ -64,16 +68,20 @@
      "why": "Steel is one of the main raw materials in the vehicles it builds.",
      "source": "https://www.sec.gov/Archives/edgar/data/1467858/000146785825000032/gm-20241231.htm",
      "source_name": "General Motors 10-K",
-     "evidence": "raw materials primarily include steel, aluminum, resins, copper, lead, precious metals"
+     "evidence": "raw materials primarily include steel, aluminum, resins, copper, lead, precious metals",
+     "second_reader": "confirmed",
+     "seen": "The raw materials primarily include steel, aluminum, resins, copper, lead, precious metals"
     },
     {
      "driver": "aluminum",
      "key": null,
      "role": "buys",
-     "why": "Aluminum goes into vehicle bodies and parts, so its price moves production costs.",
+     "why": "Aluminum is among its raw materials, priced by market conditions.",
      "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
      "source_name": "Tesla 10-K",
-     "evidence": "raw materials including aluminum, steel, cobalt, lithium, nickel and copper"
+     "evidence": "raw materials including aluminum, steel, cobalt, lithium, nickel and copper",
+     "second_reader": "confirmed after rewording",
+     "seen": "Our products use various raw materials including aluminum, steel, cobalt, lithium, nickel and copper."
     },
     {
      "driver": "copper",
@@ -82,7 +90,9 @@
      "why": "Copper is among the primary raw materials automakers purchase for their vehicles.",
      "source": "https://www.sec.gov/Archives/edgar/data/1467858/000146785825000032/gm-20241231.htm",
      "source_name": "General Motors 10-K",
-     "evidence": "primarily include steel, aluminum, resins, copper, lead, precious metals"
+     "evidence": "primarily include steel, aluminum, resins, copper, lead, precious metals",
+     "second_reader": "confirmed",
+     "seen": "The raw materials primarily include steel, aluminum, resins, copper, lead, precious metals"
     }
    ]
   },
@@ -101,10 +111,12 @@
      "driver": "aluminum",
      "key": null,
      "role": "buys",
-     "why": "Aluminum cans are a main packaging material for its beer.",
+     "why": "Aluminum is among the principal packaging materials for its beer.",
      "source": "https://www.sec.gov/Archives/edgar/data/16918/000001691825000022/stz-20250228.htm",
      "source_name": "Constellation Brands 10-K",
-     "evidence": "packaging materials, which include glass, aluminum, and cardboard"
+     "evidence": "packaging materials, which include glass, aluminum, and cardboard",
+     "second_reader": "confirmed after rewording",
+     "seen": "principal components ... include ... packaging materials, which include glass, aluminum, and cardboard"
     }
    ]
   },
@@ -117,7 +129,9 @@
      "why": "Drinks are packed in aluminum cans, and can prices follow the aluminum market.",
      "source": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm",
      "source_name": "Keurig Dr Pepper 10-K",
-     "evidence": "price we pay fluctuates ... aluminum in the case of cans"
+     "evidence": "price we pay fluctuates ... aluminum in the case of cans",
+     "second_reader": "confirmed",
+     "seen": "the price we pay fluctuates ... such as aluminum in the case of cans and ends"
     },
     {
      "driver": "corn",
@@ -126,7 +140,9 @@
      "why": "Corn syrup is the main sweetener in U.S. soft drinks.",
      "source": "https://investors.coca-colacompany.com/filings-reports/annual-filings-10-k/content/0000021344-25-000011/ko-20241231.htm",
      "source_name": "Coca-Cola 10-K",
-     "evidence": "In the United States, the principal nutritive sweetener is HFCS"
+     "evidence": "In the United States, the principal nutritive sweetener is HFCS",
+     "second_reader": "confirmed",
+     "seen": "In the United States, the principal nutritive sweetener is HFCS"
     },
     {
      "driver": "sugar",
@@ -135,7 +151,9 @@
      "why": "Sugar is the main sweetener in soft drinks made outside the United States.",
      "source": "https://investors.coca-colacompany.com/filings-reports/annual-filings-10-k/content/0000021344-25-000011/ko-20241231.htm",
      "source_name": "Coca-Cola 10-K",
-     "evidence": "principal nutritive sweetener ... outside the United States is sucrose"
+     "evidence": "principal nutritive sweetener ... outside the United States is sucrose",
+     "second_reader": "confirmed",
+     "seen": "principal nutritive sweetener used by our business outside the United States is sucrose (i.e., table sugar)"
     }
    ]
   },
@@ -148,7 +166,10 @@
      "why": "Corn is a principal grain it distills, and a top commodity exposure.",
      "source": "https://www.sec.gov/Archives/edgar/data/14693/000001469319000099/bfb-2019430x10kapril.htm",
      "source_name": "Brown-Forman 10-K",
-     "evidence": "most significant commodities exposures include corn, malted barley, rye, natural gas, agave"
+     "evidence": "most significant commodities exposures include corn, malted barley, rye, natural gas, agave",
+     "second_reader": "confirmed",
+     "seen": "Our most significant commodities exposures include corn, malted barely, rye, natural gas, agave, and wood.",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/14693/000001469326000024/bfb-20260430.htm"
     },
     {
      "driver": "agave",
@@ -157,7 +178,10 @@
      "why": "Agave is the raw material for its tequila brands.",
      "source": "https://www.sec.gov/Archives/edgar/data/14693/000001469319000099/bfb-2019430x10kapril.htm",
      "source_name": "Brown-Forman 10-K",
-     "evidence": "grape and agave purchase obligations, which are exposed to commodity price risk"
+     "evidence": "grape and agave purchase obligations, which are exposed to commodity price risk",
+     "second_reader": "confirmed",
+     "seen": "obligations to purchase agave, a plant whose sap forms the raw material for tequila",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/14693/000001469326000024/bfb-20260430.htm"
     },
     {
      "driver": "wood",
@@ -166,7 +190,10 @@
      "why": "Whiskey ages in oak barrels, so wood is a significant cost.",
      "source": "https://www.sec.gov/Archives/edgar/data/14693/000001469319000099/bfb-2019430x10kapril.htm",
      "source_name": "Brown-Forman 10-K",
-     "evidence": "commodities exposures include corn, malted barley, rye, natural gas, agave, and wood"
+     "evidence": "commodities exposures include corn, malted barley, rye, natural gas, agave, and wood",
+     "second_reader": "confirmed",
+     "seen": "American white oak logs to produce the new charred oak barrels in which we age our whiskeys",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/14693/000001469326000024/bfb-20260430.htm"
     }
    ]
   },
@@ -182,7 +209,9 @@
      "why": "Quarrying, hauling and paving use large amounts of diesel and oil-based asphalt.",
      "source": "https://www.sec.gov/Archives/edgar/data/1396009/000139600919000021/vmc-20181231x10k.htm",
      "source_name": "Vulcan Materials 10-K (SEC)",
-     "evidence": "We use large amounts of electricity, diesel fuel, liquid asphalt"
+     "evidence": "We use large amounts of electricity, diesel fuel, liquid asphalt",
+     "second_reader": "confirmed",
+     "seen": "We use large amounts of electricity, diesel fuel, liquid asphalt and other petroleum-based resources"
     }
    ]
   },
@@ -195,7 +224,8 @@
      "why": "Steel is a main raw material in heating, cooling and building equipment.",
      "source": "https://www.sec.gov/Archives/edgar/data/0001069202/000106920226000028/lii-20251231.htm",
      "source_name": "Lennox 10-K (FY2025)",
-     "evidence": "raw materials prices ... could significantly increase our cost of goods sold"
+     "evidence": "raw materials prices ... could significantly increase our cost of goods sold",
+     "second_reader": "confirmed"
     },
     {
      "driver": "copper",
@@ -204,16 +234,19 @@
      "why": "Heating and cooling equipment uses a lot of copper, so copper prices move costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/0001069202/000106920226000028/lii-20251231.htm",
      "source_name": "Lennox 10-K (FY2025)",
-     "evidence": "We depend on raw materials, such as steel, copper and aluminum"
+     "evidence": "We depend on raw materials, such as steel, copper and aluminum",
+     "second_reader": "confirmed"
     },
     {
      "driver": "aluminum",
      "key": null,
      "role": "buys",
-     "why": "Aluminum goes into coils and casings, so its price moves manufacturing costs.",
+     "why": "Aluminum is a raw material whose price swings can raise its costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/1783180/000178318025000008/carr-20241231.htm",
      "source_name": "Carrier 10-K (FY2024)",
-     "evidence": "components and raw materials such as copper, aluminum and steel"
+     "evidence": "components and raw materials such as copper, aluminum and steel",
+     "second_reader": "confirmed after rewording",
+     "seen": "components and raw materials such as copper, aluminum and steel"
     }
    ]
   },
@@ -229,7 +262,9 @@
      "why": "Its plastics are made from oil- and gas-based feedstocks; product prices tend to follow those costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm",
      "source_name": "Dow 10-K (SEC)",
-     "evidence": "Feedstock and energy costs generally follow... crude oil and natural gas"
+     "evidence": "Feedstock and energy costs generally follow... crude oil and natural gas",
+     "second_reader": "confirmed",
+     "seen": "Feedstock and energy costs generally follow price trends in crude oil and natural gas"
     },
     {
      "driver": "natural gas",
@@ -238,7 +273,9 @@
      "why": "It uses natural gas, mainly to generate the electricity its plants run on.",
      "source": "https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm",
      "source_name": "Dow 10-K (SEC)",
-     "evidence": "purchases natural gas, primarily to generate electricity"
+     "evidence": "purchases natural gas, primarily to generate electricity",
+     "second_reader": "confirmed",
+     "seen": "The Company purchases natural gas, primarily to generate electricity."
     }
    ]
   },
@@ -257,7 +294,8 @@
      "why": "Cocoa is the most significant raw material in chocolate, and its price swings.",
      "source": "https://www.sec.gov/Archives/edgar/data/0000047111/000162828026008586/hsy-20251231.htm",
      "source_name": "Hershey 10-K",
-     "evidence": "the most significant raw materials we use to produce our chocolate products"
+     "evidence": "the most significant raw materials we use to produce our chocolate products",
+     "second_reader": "confirmed"
     },
     {
      "driver": "sugar",
@@ -266,7 +304,8 @@
      "why": "Sugar is purchased in large quantities for candy, chocolate and biscuits.",
      "source": "https://www.sec.gov/Archives/edgar/data/0000047111/000162828026008586/hsy-20251231.htm",
      "source_name": "Hershey 10-K",
-     "evidence": "We also use substantial quantities of sugar, corn products"
+     "evidence": "We also use substantial quantities of sugar, corn products",
+     "second_reader": "confirmed"
     }
    ]
   },
@@ -288,7 +327,8 @@
      "why": "It mines copper, so its cash flow rises and falls with the copper price.",
      "source": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000006/a4q2025exhibit991.htm",
      "source_name": "Freeport-McMoRan results release (SEC)",
-     "evidence": "$330 million for each $0.10 per pound change in copper price"
+     "evidence": "$330 million for each $0.10 per pound change in copper price",
+     "second_reader": "confirmed"
     },
     {
      "driver": "gold",
@@ -297,7 +337,8 @@
      "why": "It also mines gold, so the gold price affects its cash flow.",
      "source": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000006/a4q2025exhibit991.htm",
      "source_name": "Freeport-McMoRan results release (SEC)",
-     "evidence": "$75 million for each $100 per ounce change in gold price"
+     "evidence": "$75 million for each $100 per ounce change in gold price",
+     "second_reader": "confirmed"
     },
     {
      "driver": "molybdenum",
@@ -306,7 +347,9 @@
      "why": "It also produces molybdenum, whose price affects its cash flow.",
      "source": "https://www.sec.gov/Archives/edgar/data/831259/000083125926000006/a4q2025exhibit991.htm",
      "source_name": "Freeport-McMoRan results release (SEC)",
-     "evidence": "$160 million for each $2 per pound change in molybdenum price"
+     "evidence": "$160 million for each $2 per pound change in molybdenum price",
+     "second_reader": "confirmed",
+     "seen": "$160 million for each $2 per pound change in the average price of molybdenum"
     }
    ]
   },
@@ -331,10 +374,12 @@
      "driver": "steel",
      "key": null,
      "role": "buys",
-     "why": "Electrical enclosures and power equipment are built from steel, so its price moves costs.",
+     "why": "Its products rely on steel, among other raw materials whose prices swing.",
      "source": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm",
      "source_name": "Vertiv 10-K (FY2025)",
-     "evidence": "products rely on raw materials and components, including steel, copper, aluminum"
+     "evidence": "products rely on raw materials and components, including steel, copper, aluminum",
+     "second_reader": "confirmed after rewording",
+     "seen": "Our products rely on a variety of raw materials and components, including steel, copper, aluminum"
     },
     {
      "driver": "copper",
@@ -343,7 +388,9 @@
      "why": "Wiring and electrical parts use copper, so copper prices move manufacturing costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/48898/000162828025005311/hubb-20241231.htm",
      "source_name": "Hubbell 10-K (FY2024)",
-     "evidence": "raw materials ... including steel, aluminum, brass, copper"
+     "evidence": "raw materials ... including steel, aluminum, brass, copper",
+     "second_reader": "confirmed",
+     "seen": "Raw materials used in the manufacture of Hubbell products primarily include steel, aluminum, brass, copper"
     }
    ]
   },
@@ -368,7 +415,9 @@
      "why": "Steel is a main material in its machines and trucks, so steel prices move costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000008/cat-20251231.htm",
      "source_name": "Caterpillar 10-K (FY2025)",
-     "evidence": "We are a significant user of steel and many other commodities"
+     "evidence": "We are a significant user of steel and many other commodities",
+     "second_reader": "confirmed",
+     "seen": "We are a significant user of steel and many other commodities required for the manufacture of our products."
     }
    ]
   },
@@ -381,16 +430,22 @@
      "why": "It crushes soybeans into meal and oil, so soybean prices drive margins.",
      "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
      "source_name": "Archer-Daniels-Midland 10-K",
-     "evidence": "crushing and further processing of oilseeds such as soybeans and soft seeds"
+     "evidence": "crushing and further processing of oilseeds such as soybeans and soft seeds",
+     "second_reader": "confirmed",
+     "seen": "crushing and further processing of oilseeds such as soybeans and soft seeds ... into vegetable oils and protein meals",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm"
     },
     {
      "driver": "corn",
      "key": null,
      "role": "buys",
      "why": "It mills and trades corn, a principal raw material.",
-     "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
-     "source_name": "Archer-Daniels-Midland 10-K",
-     "evidence": "principal raw materials: oilseeds, corn, wheat, and other grains"
+     "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm",
+     "source_name": "Archer-Daniels-Midland 10-K (fiscal 2025)",
+     "evidence": "principal raw materials: oilseeds, corn, wheat, and other grains",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
+     "second_reader": "confirmed",
+     "seen": "the Company's principal raw materials: oilseeds, corn, wheat, and other grains"
     },
     {
      "driver": "wheat",
@@ -399,7 +454,9 @@
      "why": "Wheat is among the main grains it handles and mills.",
      "source": "https://www.sec.gov/Archives/edgar/data/1144519/000114451919000006/bg-12312018x10k.htm",
      "source_name": "Bunge 10-K",
-     "evidence": "oilseeds, primarily soybeans, rapeseed, canola and sunflower seed, and grains, primarily wheat"
+     "evidence": "oilseeds, primarily soybeans, rapeseed, canola and sunflower seed, and grains, primarily wheat",
+     "second_reader": "confirmed",
+     "seen": "oilseeds, primarily soybeans, rapeseed, canola and sunflower seed, and grains, primarily wheat and corn"
     }
    ]
   },
@@ -424,7 +481,8 @@
      "why": "Revenue is mainly the price of the gold it mines.",
      "source": "https://www.sec.gov/Archives/edgar/data/1164727/000116472726000043/R28.htm",
      "source_name": "Newmont 10-Q (SEC)",
-     "evidence": "substantially dependent on prevailing commodity prices, primarily for gold"
+     "evidence": "substantially dependent on prevailing commodity prices, primarily for gold",
+     "second_reader": "confirmed"
     },
     {
      "driver": "copper",
@@ -433,7 +491,8 @@
      "why": "It also mines copper, along with silver, lead and zinc.",
      "source": "https://www.sec.gov/Archives/edgar/data/1164727/000116472726000043/R28.htm",
      "source_name": "Newmont 10-Q (SEC)",
-     "evidence": "primarily for gold, as well as copper, silver, lead, and zinc"
+     "evidence": "primarily for gold, as well as copper, silver, lead, and zinc",
+     "second_reader": "confirmed"
     }
    ]
   },
@@ -455,7 +514,9 @@
      "why": "Lumber is a staple product, so swings in its price move revenue and margins.",
      "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495024000062/hd-20240128.htm",
      "source_name": "Home Depot 10-K",
-     "evidence": "commodity products, including lumber and other raw materials, are historically volatile"
+     "evidence": "commodity products, including lumber and other raw materials, are historically volatile",
+     "second_reader": "confirmed",
+     "seen": "changes in lumber prices ... may affect the demand for our products, our sales and our profit margins"
     }
    ]
   },
@@ -465,10 +526,12 @@
      "driver": "plastic resins",
      "key": null,
      "role": "buys",
-     "why": "Petroleum-derived resins go into bottles and packaging, so their cost moves profit margins.",
+     "why": "Oil-derived resins are a significant cost; their price directly affects its costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm",
      "source_name": "Procter & Gamble 10-K (fiscal 2025)",
-     "evidence": "certain petroleum-derived materials like resins and paper-based materials like pulp"
+     "evidence": "certain petroleum-derived materials like resins and paper-based materials like pulp",
+     "second_reader": "confirmed after rewording",
+     "seen": "significant exposures to certain commodities ... in particular certain oil-derived materials like resins"
     }
    ]
   },
@@ -502,7 +565,9 @@
      "why": "Its aircraft and trucks burn large amounts of fuel, so fuel prices move profit.",
      "source": "https://www.sec.gov/Archives/edgar/data/1048911/000104891125000011/fdx-20250531.htm",
      "source_name": "FedEx 10-K (FY2025)",
-     "evidence": "affected by the price and availability of jet and vehicle fuel"
+     "evidence": "affected by the price and availability of jet and vehicle fuel",
+     "second_reader": "confirmed",
+     "seen": "We must purchase large quantities of fuel to operate our aircraft and vehicles"
     }
    ]
   },
@@ -545,7 +610,8 @@
      "why": "Revenue is the price of the oil it produces.",
      "source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm",
      "source_name": "ConocoPhillips 10-K (2024)",
-     "evidence": "factors impacting our revenues ... are the sales prices for crude oil"
+     "evidence": "factors impacting our revenues ... are the sales prices for crude oil",
+     "second_reader": "confirmed"
     },
     {
      "driver": "natural gas",
@@ -554,7 +620,8 @@
      "why": "Revenue also depends on the price of the natural gas it produces.",
      "source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm",
      "source_name": "ConocoPhillips 10-K (2024)",
-     "evidence": "sales prices for crude oil, bitumen, LNG, natural gas and NGLs"
+     "evidence": "sales prices for crude oil, bitumen, LNG, natural gas and NGLs",
+     "second_reader": "confirmed"
     }
    ]
   },
@@ -567,16 +634,21 @@
      "why": "Its customers are oil producers, who spend less on drilling when oil prices fall.",
      "source": "https://www.sec.gov/Archives/edgar/data/87347/000119312526021017/slb-20251231.htm",
      "source_name": "SLB 10-K (2025)",
-     "evidence": "levels of expenditures by our customers ... fluctuations in oil and gas prices"
+     "evidence": "levels of expenditures by our customers ... fluctuations in oil and gas prices",
+     "second_reader": "confirmed",
+     "seen": "Actual and anticipated declines in oil and gas prices have in the past resulted in lower capital expenditures",
+     "seen_is": "the reader's summary, not a word-for-word quote"
     },
     {
      "driver": "natural gas",
      "key": "gas",
      "role": "tied",
-     "why": "Gas producers also cut drilling and service spending when gas prices fall.",
+     "why": "Its customers' spending depends on oil and gas prices.",
      "source": "https://www.sec.gov/Archives/edgar/data/87347/000119312526021017/slb-20251231.htm",
      "source_name": "SLB 10-K (2025)",
-     "evidence": "dependent on our customers' views of ... future oil and gas prices"
+     "evidence": "dependent on our customers' views of ... future oil and gas prices",
+     "second_reader": "confirmed after rewording",
+     "seen": "dependent on our customers' views of future demand for oil and gas and future oil and gas prices"
     }
    ]
   },
@@ -589,7 +661,9 @@
      "why": "Earnings rise and fall with the price of the oil it produces.",
      "source": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
      "source_name": "ExxonMobil 10-K (2025)",
-     "evidence": "significantly affected by changes in oil, gas, and petrochemical prices"
+     "evidence": "significantly affected by changes in oil, gas, and petrochemical prices",
+     "second_reader": "confirmed",
+     "seen": "operations and earnings may be significantly affected by changes in oil, gas, and petrochemical prices"
     },
     {
      "driver": "natural gas",
@@ -598,7 +672,9 @@
      "why": "It also produces natural gas, so gas prices affect earnings.",
      "source": "https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/xom-20251231.htm",
      "source_name": "ExxonMobil 10-K (2025)",
-     "evidence": "material decline in oil or natural gas prices ... material adverse effect"
+     "evidence": "material decline in oil or natural gas prices ... material adverse effect",
+     "second_reader": "confirmed",
+     "seen": "Any material decline in oil or natural gas prices could have a material adverse effect"
     }
    ]
   },
@@ -608,10 +684,12 @@
      "driver": "natural gas",
      "key": "gas",
      "role": "tied",
-     "why": "Earns mostly fees for moving gas, so volumes matter more than the gas price.",
+     "why": "Earns mostly fees for gathering and processing gas, so the volumes it handles affect earnings.",
      "source": "https://s24.q4cdn.com/126708163/files/doc_financials/2025/ar/KMI-2025-10K-Final-as-Filed-wo-Exhibits.pdf",
      "source_name": "Kinder Morgan 10-K (2025)",
-     "evidence": "mostly fee-based and are affected by the volumes of natural gas"
+     "evidence": "mostly fee-based and are affected by the volumes of natural gas",
+     "second_reader": "confirmed after rewording",
+     "seen": "are mostly fee-based and are affected by the volumes of natural gas made available to our systems"
     },
     {
      "driver": "crude oil",
@@ -620,7 +698,9 @@
      "why": "Low oil and gas prices slow drilling, which reduces volumes through its pipelines.",
      "source": "https://s24.q4cdn.com/126708163/files/doc_financials/2025/ar/KMI-2025-10K-Final-as-Filed-wo-Exhibits.pdf",
      "source_name": "Kinder Morgan 10-K (2025)",
-     "evidence": "low commodity prices ... could result in a slowing of supply"
+     "evidence": "low commodity prices ... could result in a slowing of supply",
+     "second_reader": "confirmed",
+     "seen": "declining or sustained low commodity prices ... could result in a slowing of supply to our pipelines"
     }
    ]
   },
@@ -633,7 +713,8 @@
      "why": "Crude oil is its main cost; profit is the gap between fuel prices and crude.",
      "source": "https://www.sec.gov/Archives/edgar/data/1035002/000162828026011499/vlo-20251231.htm",
      "source_name": "Valero 10-K (2025)",
-     "evidence": "difference between our product prices and the prices for crude oil"
+     "evidence": "difference between our product prices and the prices for crude oil",
+     "second_reader": "confirmed"
     },
     {
      "driver": "gasoline and diesel",
@@ -642,7 +723,8 @@
      "why": "Revenue is the price of the gasoline and diesel it refines from crude.",
      "source": "https://www.eia.gov/todayinenergy/detail.php?id=1630",
      "source_name": "EIA",
-     "evidence": "differences between wholesale petroleum product prices and crude oil prices"
+     "evidence": "differences between wholesale petroleum product prices and crude oil prices",
+     "second_reader": "confirmed"
     }
    ]
   },
@@ -655,7 +737,9 @@
      "why": "Grains are main ingredients, so crop prices move production costs.",
      "source": "https://s29.q4cdn.com/993087495/files/doc_financials/2025/ar/GIS009_10K_2025_Bookmarked.pdf",
      "source_name": "General Mills 10-K (fiscal 2025)",
-     "evidence": "principal raw materials that we use are grains (wheat, oats, and corn)"
+     "evidence": "principal raw materials that we use are grains (wheat, oats, and corn)",
+     "second_reader": "confirmed",
+     "seen": "The principal raw materials that we use are grains (wheat, oats, and corn), dairy products, meat"
     },
     {
      "driver": "dairy products",
@@ -664,7 +748,9 @@
      "why": "Milk and cheese are major ingredients, so their prices change production costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
      "source_name": "Kraft Heinz 10-K (2025)",
-     "evidence": "including dairy products, meat products, sugar and other sweeteners, coffee, tomato products"
+     "evidence": "including dairy products, meat products, sugar and other sweeteners, coffee, tomato products",
+     "second_reader": "confirmed",
+     "seen": "We purchase and use large quantities of commodities, including dairy products, meat products, sugar and other sweeteners, coffee"
     },
     {
      "driver": "meat",
@@ -673,7 +759,9 @@
      "why": "Pork, beef and poultry are key raw materials for processed meat products.",
      "source": "https://www.sec.gov/Archives/edgar/data/48465/000004846525000059/hrl-20251026.htm",
      "source_name": "Hormel Foods 10-K (fiscal 2025)",
-     "evidence": "principal raw materials used by the Company include pork, turkey, beef"
+     "evidence": "principal raw materials used by the Company include pork, turkey, beef",
+     "second_reader": "confirmed",
+     "seen": "The principal raw materials used by the Company include pork, turkey, beef, chicken, and nuts."
     }
    ]
   },
@@ -719,7 +807,9 @@
      "why": "Locomotives burn diesel, a large cost that fuel surcharges only partly recover.",
      "source": "https://www.sec.gov/Archives/edgar/data/100885/000143774923002959/unp20221231_10k.htm",
      "source_name": "Union Pacific 10-K (FY2022)",
-     "evidence": "Fuel costs constitute a significant portion of our transportation expenses"
+     "evidence": "Fuel costs constitute a significant portion of our transportation expenses",
+     "second_reader": "confirmed",
+     "seen": "Fuel costs constitute a significant portion of our transportation expenses."
     }
    ]
   },
@@ -738,7 +828,8 @@
      "why": "Framing lumber is a major material in a new house, so its price moves building costs.",
      "source": "https://www.nahb.org/news-and-economics/housing-economics/national-statistics/framing-lumber-prices",
      "source_name": "National Association of Home Builders",
-     "evidence": "softwood lumber prices directly impact the price of a new home"
+     "evidence": "softwood lumber prices directly impact the price of a new home",
+     "second_reader": "confirmed"
     }
    ]
   },
@@ -751,10 +842,12 @@
      "driver": "beef",
      "key": null,
      "role": "buys",
-     "why": "Beef is a main ingredient, and its market price is especially volatile.",
+     "why": "Beef is an ingredient whose market price is especially volatile.",
      "source": "https://www.sec.gov/Archives/edgar/data/63908/000006390820000022/mcd-12312019x10k.htm",
      "source_name": "McDonald's 10-K",
-     "evidence": "ingredients we use, such as beef and chicken, are particularly volatile"
+     "evidence": "ingredients we use, such as beef and chicken, are particularly volatile",
+     "second_reader": "confirmed after rewording",
+     "seen": "some of the ingredients we use, such as beef and chicken, are particularly volatile"
     },
     {
      "driver": "chicken",
@@ -763,7 +856,9 @@
      "why": "Chicken is a core menu item, so poultry prices feed into food costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/0000940944/000094094418000050/dri-201810xk.htm",
      "source_name": "Darden Restaurants 10-K",
-     "evidence": "food commodities, including beef, pork, chicken, seafood, cheese, butter and produce"
+     "evidence": "food commodities, including beef, pork, chicken, seafood, cheese, butter and produce",
+     "second_reader": "confirmed",
+     "seen": "Operating margins ... subject to changes in the price and availability of food commodities, including beef, pork, chicken"
     }
    ]
   },
@@ -779,16 +874,20 @@
      "why": "Locks and door hardware are made from steel, so steel prices move costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/1579241/000157924125000008/alle-20241231.htm",
      "source_name": "Allegion 10-K (FY2024)",
-     "evidence": "We purchase a wide range of raw materials, including steel, zinc, brass"
+     "evidence": "We purchase a wide range of raw materials, including steel, zinc, brass",
+     "second_reader": "confirmed",
+     "seen": "We purchase a wide range of raw materials, including steel, zinc, brass and other non-ferrous metals"
     },
     {
      "driver": "brass and zinc",
      "key": null,
      "role": "buys",
-     "why": "Lock parts are cast from brass and zinc, priced on metal markets.",
+     "why": "It buys brass and zinc, and some of its materials are priced on metal markets.",
      "source": "https://www.sec.gov/Archives/edgar/data/1579241/000157924125000008/alle-20241231.htm",
      "source_name": "Allegion 10-K (FY2024)",
-     "evidence": "pricing of some materials, parts and components ... is based on market prices"
+     "evidence": "pricing of some materials, parts and components ... is based on market prices",
+     "second_reader": "confirmed after rewording",
+     "seen": "The pricing of some materials, parts and components we use is based on market prices."
     }
    ]
   },
@@ -828,7 +927,9 @@
      "why": "Profit depends on the gap between steel prices and scrap costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926021395/stld-20251231x10k.htm",
      "source_name": "Steel Dynamics 10-K (SEC)",
-     "evidence": "metal spread achieved from the price we sell steel and steel products"
+     "evidence": "metal spread achieved from the price we sell steel and steel products",
+     "second_reader": "confirmed",
+     "seen": "driven primarily from the metal spread achieved from the price we sell steel and steel products"
     },
     {
      "driver": "scrap steel",
@@ -837,7 +938,9 @@
      "why": "Scrap metal melted into new steel is the largest single cost.",
      "source": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926021395/stld-20251231x10k.htm",
      "source_name": "Steel Dynamics 10-K (SEC)",
-     "evidence": "scrap and scrap substitutes... the most significant single component of... costs"
+     "evidence": "scrap and scrap substitutes... the most significant single component of... costs",
+     "second_reader": "confirmed",
+     "seen": "scrap and scrap substitutes ... the most significant single component of our consolidated costs of goods sold"
     },
     {
      "driver": "electricity",
@@ -846,7 +949,10 @@
      "why": "Electric furnaces that melt scrap make electricity a major energy cost.",
      "source": "https://www.sec.gov/Archives/edgar/data/73309/000095017024021195/nue-20231231.htm",
      "source_name": "Nucor 10-K (SEC)",
-     "evidence": "For the scrap melting process, electricity is the primary energy source"
+     "evidence": "For the scrap melting process, electricity is the primary energy source",
+     "second_reader": "confirmed",
+     "seen": "For the scrap melting process, electricity is the primary energy source",
+     "seen_is": "the reader's summary, not a word-for-word quote"
     }
    ]
   },
@@ -865,7 +971,9 @@
      "why": "Hand and power tools are made largely of steel, so steel prices move costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/91440/000009144026000045/sna-20260103.htm",
      "source_name": "Snap-on 10-K (FY2025)",
-     "evidence": "Price and supply fluctuations related to raw materials ... such as steel"
+     "evidence": "Price and supply fluctuations related to raw materials ... such as steel",
+     "second_reader": "confirmed",
+     "seen": "The principal raw material used in the manufacture of our products is steel"
     }
    ]
   },
@@ -881,7 +989,9 @@
      "why": "Its trucks run on diesel, a significant operating expense it does not hedge.",
      "source": "https://www.sec.gov/Archives/edgar/data/878927/000095017023003783/odfl-20221231.htm",
      "source_name": "Old Dominion 10-K (FY2022)",
-     "evidence": "Diesel fuel is ... a significant operating expense for our business"
+     "evidence": "Diesel fuel is ... a significant operating expense for our business",
+     "second_reader": "confirmed",
+     "seen": "We do not hedge against the risk of diesel fuel price increases."
     }
    ]
   },
@@ -897,7 +1007,9 @@
      "why": "Revenue is largely the wholesale price of the power its plants generate.",
      "source": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000006/vistra-20251231.htm",
      "source_name": "Vistra 10-K (SEC)",
-     "evidence": "depend in large part upon wholesale market prices for electricity, natural gas"
+     "evidence": "depend in large part upon wholesale market prices for electricity, natural gas",
+     "second_reader": "confirmed",
+     "seen": "our revenues, results of operations and operating cash flows depend in large part upon wholesale market prices for electricity"
     },
     {
      "driver": "natural gas",
@@ -906,7 +1018,9 @@
      "why": "Gas-fired plants often set the power price, so power prices tend to follow gas.",
      "source": "https://www.sec.gov/Archives/edgar/data/1868275/000155278126000142/e26100_ceg-ars.pdf",
      "source_name": "Constellation 2025 annual report (SEC)",
-     "evidence": "market price of power is affected by... the price of natural gas"
+     "evidence": "market price of power is affected by... the price of natural gas",
+     "second_reader": "confirmed",
+     "seen": "market price of power is affected by ... the marginal fuel, in particular the price of natural gas"
     }
    ]
   },
@@ -916,10 +1030,12 @@
      "driver": "natural gas",
      "key": "gas",
      "role": "buys",
-     "why": "Power plants burn natural gas; fuel costs are usually passed on in customer rates.",
+     "why": "Fuel prices, natural gas among them, change what it costs to generate electricity.",
      "source": "https://www.eia.gov/energyexplained/electricity/prices-and-factors-affecting-prices.php",
      "source_name": "EIA",
-     "evidence": "Higher fuel prices... may result in higher costs to generate electricity"
+     "evidence": "Higher fuel prices... may result in higher costs to generate electricity",
+     "second_reader": "confirmed after rewording",
+     "seen": "Higher fuel prices, in turn, may result in higher costs to generate electricity."
     }
    ]
   },
@@ -932,7 +1048,9 @@
      "why": "It delivers natural gas; the gas cost passes to customers without markup.",
      "source": "https://www.sec.gov/Archives/edgar/data/731802/000073180217000041/ato2017093010-k.htm",
      "source_name": "Atmos Energy 10-K (SEC)",
-     "evidence": "The cost of gas is passed through to our customers without markup"
+     "evidence": "The cost of gas is passed through to our customers without markup",
+     "second_reader": "confirmed",
+     "seen": "The cost of gas is passed through to our customers without markup"
     }
    ]
   },
@@ -948,7 +1066,9 @@
      "why": "Collection trucks run on diesel, so higher diesel prices raise operating costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/wm-20251231x10k.htm",
      "source_name": "WM 10-K (FY2025)",
-     "evidence": "increases in diesel fuel prices will increase our operating expenses"
+     "evidence": "increases in diesel fuel prices will increase our operating expenses",
+     "second_reader": "confirmed",
+     "seen": "We need diesel fuel to run a notable portion of our collection and transfer trucks"
     },
     {
      "driver": "recycled materials",
@@ -957,7 +1077,9 @@
      "why": "It earns more from the recyclables it collects when recycled-material prices rise.",
      "source": "https://www.sec.gov/Archives/edgar/data/823768/000110465926012049/wm-20251231x10k.htm",
      "source_name": "WM 10-K (FY2025)",
-     "evidence": "market prices ... for these commodities can affect our operating income"
+     "evidence": "market prices ... for these commodities can affect our operating income",
+     "second_reader": "confirmed",
+     "seen": "fluctuations in the market prices or demand for these commodities can affect our operating income"
     }
    ]
   }
@@ -972,7 +1094,10 @@
      "why": "It crushes soybeans into meal and oil, so soybean prices drive margins.",
      "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
      "source_name": "Archer-Daniels-Midland 10-K",
-     "evidence": "crushing and further processing of oilseeds such as soybeans and soft seeds"
+     "evidence": "crushing and further processing of oilseeds such as soybeans and soft seeds",
+     "second_reader": "confirmed",
+     "seen": "crushing and further processing of oilseeds such as soybeans and soft seeds ... into vegetable oils and protein meals",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm"
     },
     {
      "driver": "corn",
@@ -981,16 +1106,22 @@
      "why": "It mills corn into sweeteners, starches and ethanol.",
      "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
      "source_name": "Archer-Daniels-Midland 10-K",
-     "evidence": "principal raw materials: oilseeds, corn, wheat, and other grains"
+     "evidence": "principal raw materials: oilseeds, corn, wheat, and other grains",
+     "second_reader": "confirmed",
+     "seen": "converts corn and wheat into products ... including sweeteners, corn and wheat starches ... ethanol for use in gasoline",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm"
     },
     {
      "driver": "crude oil",
      "key": "oil",
      "role": "tied",
      "why": "It makes ethanol and biodiesel, whose prices follow gasoline and diesel.",
-     "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
-     "source_name": "Archer-Daniels-Midland 10-K",
-     "evidence": "closely related to, or may be substituted for, petroleum products"
+     "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm",
+     "source_name": "Archer-Daniels-Midland 10-K (fiscal 2025)",
+     "evidence": "closely related to, or may be substituted for, petroleum products",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
+     "second_reader": "confirmed",
+     "seen": "selling prices of ethanol and biodiesel can be impacted by the selling prices of gasoline, diesel fuel"
     }
    ]
   },
@@ -1003,7 +1134,9 @@
      "why": "Its largest business is lithium, so results move with lithium market prices.",
      "source": "https://www.sec.gov/Archives/edgar/data/915913/000091591325000160/a3q25earningsreleaseex991.htm",
      "source_name": "Albemarle results release (SEC)",
-     "evidence": "fluctuations in lithium market prices"
+     "evidence": "fluctuations in lithium market prices",
+     "second_reader": "confirmed",
+     "seen": "Energy Storage ... Adjusted EBITDA ... decreased $19 million, as lower input costs ... mostly offset lower lithium pricing"
     }
    ]
   },
@@ -1013,10 +1146,12 @@
      "driver": "plastic resin",
      "key": null,
      "role": "buys",
-     "why": "Plastic resins and films lead its raw materials; cost rises are generally passed on.",
+     "why": "Plastic resins and films are among its major raw materials; cost rises are generally passed on.",
      "source": "https://www.sec.gov/Archives/edgar/data/1748790/000174879025000023/amcr-20250630.htm",
      "source_name": "Amcor 10-K (SEC)",
-     "evidence": "Polymer resins and films, paper, linerboard... aluminum, and chemicals"
+     "evidence": "Polymer resins and films, paper, linerboard... aluminum, and chemicals",
+     "second_reader": "confirmed after rewording",
+     "seen": "Polymer resins and films, paper, linerboard ... aluminum, and chemicals constitute the major raw materials we use"
     }
    ]
   },
@@ -1029,7 +1164,9 @@
      "why": "Higher steel costs led it to raise water heater and boiler prices in 2025.",
      "source": "https://www.sec.gov/Archives/edgar/data/0000091142/000009114225000100/aos-20250630.htm",
      "source_name": "A. O. Smith 10-Q (June 2025)",
-     "evidence": "higher steel and other input costs ... we announced price increases"
+     "evidence": "higher steel and other input costs ... we announced price increases",
+     "second_reader": "confirmed",
+     "seen": "we announced price increases on most of our water heater and boiler products in the first half of 2025"
     }
    ]
   },
@@ -1042,7 +1179,9 @@
      "why": "Electricity is the largest cost of producing its atmospheric gases.",
      "source": "https://www.sec.gov/Archives/edgar/data/2969/000000296917000039/apd-10xkx30sep2017.htm",
      "source_name": "Air Products 10-K (SEC)",
-     "evidence": "Electricity is the largest cost component in the production of atmospheric gases"
+     "evidence": "Electricity is the largest cost component in the production of atmospheric gases",
+     "second_reader": "confirmed",
+     "seen": "Electricity is the largest cost component in the production of atmospheric gases"
     },
     {
      "driver": "natural gas",
@@ -1051,7 +1190,9 @@
      "why": "Natural gas is the main raw material for the hydrogen it produces.",
      "source": "https://www.sec.gov/Archives/edgar/data/2969/000000296917000039/apd-10xkx30sep2017.htm",
      "source_name": "Air Products 10-K (SEC)",
-     "evidence": "natural gas is the principal raw material for hydrogen"
+     "evidence": "natural gas is the principal raw material for hydrogen",
+     "second_reader": "confirmed",
+     "seen": "natural gas is the principal raw material for hydrogen, carbon monoxide, and syngas production"
     }
    ]
   },
@@ -1064,7 +1205,9 @@
      "why": "Its connectors and cables are made with copper and copper wire.",
      "source": "https://www.sec.gov/Archives/edgar/data/820313/000110465926013549/aph-20251231x10k.htm",
      "source_name": "Amphenol 10-K (FY2025)",
-     "evidence": "increased commodity prices may impact the cost ... of certain raw materials"
+     "evidence": "increased commodity prices may impact the cost ... of certain raw materials",
+     "second_reader": "confirmed",
+     "seen": "raw materials for the manufacture of its products, including ... aluminum, steel, copper ... copper wire and optical fiber"
     },
     {
      "driver": "gold",
@@ -1073,7 +1216,9 @@
      "why": "It uses gold and other precious metals in making its connectors.",
      "source": "https://www.sec.gov/Archives/edgar/data/820313/000110465926013549/aph-20251231x10k.htm",
      "source_name": "Amphenol 10-K (FY2025)",
-     "evidence": "raw materials ... including precious metals such as gold, silver and palladium"
+     "evidence": "raw materials ... including precious metals such as gold, silver and palladium",
+     "second_reader": "confirmed",
+     "seen": "raw materials for the manufacture of its products, including (i) precious metals such as gold, silver and palladium"
     }
    ]
   },
@@ -1083,10 +1228,12 @@
      "driver": "copper",
      "key": "copper",
      "role": "buys",
-     "why": "Copper is one of its two most significant raw materials, used in vehicle wiring.",
+     "why": "Copper is among its most significant raw materials.",
      "source": "https://www.sec.gov/Archives/edgar/data/1521332/000152133226000009/aptv-20251231.htm",
      "source_name": "Aptiv 10-K",
-     "evidence": "most significant raw materials ... are copper and resins"
+     "evidence": "most significant raw materials ... are copper and resins",
+     "second_reader": "confirmed after rewording",
+     "seen": "The most significant raw materials we use to manufacture our products include copper and resins."
     },
     {
      "driver": "plastic resin",
@@ -1095,7 +1242,9 @@
      "why": "Plastic resins are its other most significant raw material, and they are petroleum-based.",
      "source": "https://www.sec.gov/Archives/edgar/data/1521332/000152133225000010/aptv-20241231.htm",
      "source_name": "Aptiv 10-K",
-     "evidence": "most notably related to copper, petroleum-based resin products and fuel"
+     "evidence": "most notably related to copper, petroleum-based resin products and fuel",
+     "second_reader": "confirmed",
+     "seen": "The most significant raw materials we use to manufacture our products include copper and resins."
     }
    ]
   },
@@ -1108,7 +1257,9 @@
      "why": "Paper, plastic films and resins are its main raw materials.",
      "source": "https://www.sec.gov/Archives/edgar/data/8818/000110465920025360/avy-20191228x10k9cf60b.htm",
      "source_name": "Avery Dennison 10-K (SEC)",
-     "evidence": "primarily paper, plastic films and resins, as well as specialty chemicals"
+     "evidence": "primarily paper, plastic films and resins, as well as specialty chemicals",
+     "second_reader": "confirmed",
+     "seen": "primarily paper, plastic films and resins, as well as specialty chemicals"
     }
    ]
   },
@@ -1121,7 +1272,9 @@
      "why": "Its drink cans are made of aluminum; most contracts pass price changes to customers.",
      "source": "https://www.sec.gov/Archives/edgar/data/9389/000110465926017410/ball-20251231x10k.htm",
      "source_name": "Ball 10-K (SEC)",
-     "evidence": "All of the beverage containers produced by Ball... are made of aluminum"
+     "evidence": "All of the beverage containers produced by Ball... are made of aluminum",
+     "second_reader": "confirmed",
+     "seen": "provisions in most of our aluminum beverage container sales contracts to pass-through aluminum price changes"
     }
    ]
   },
@@ -1134,7 +1287,9 @@
      "why": "Its power systems mostly run on natural gas, so gas prices shape customers' savings.",
      "source": "https://www.sec.gov/Archives/edgar/data/1664703/000162828025008747/be-20241231.htm",
      "source_name": "Bloom Energy 10-K (FY2024)",
-     "evidence": "benefits of our solutions depend on ... price and availability of gas"
+     "evidence": "benefits of our solutions depend on ... price and availability of gas",
+     "second_reader": "confirmed",
+     "seen": "The economic benefits of our Energy Server systems to our customers depend on both the price of gas"
     }
    ]
   },
@@ -1147,7 +1302,10 @@
      "why": "Most of its revenue comes from gasoline and diesel pumped at its stores.",
      "source": "https://www.sec.gov/Archives/edgar/data/726958/000072695819000078/casy-2019430x10k.htm",
      "source_name": "Casey's General Stores 10-K",
-     "evidence": "63% of Casey's total revenue ... derived from retail sale of fuel"
+     "evidence": "63% of Casey's total revenue ... derived from retail sale of fuel",
+     "second_reader": "confirmed",
+     "seen": "Approximately 63% of Casey's total revenue ... was derived from the retail sale of fuel.",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/726958/000072695826000046/casy-20260430.htm"
     }
    ]
   },
@@ -1157,10 +1315,13 @@
      "driver": "ship fuel",
      "key": "oil",
      "role": "buys",
-     "why": "Its ships burn large amounts of fuel, so oil prices move operating costs.",
-     "source": "https://www.boardroomalpha.com/sec/ccl-10-k-2026-01-27-0000815097-26-000007",
-     "source_name": "Carnival 10-K (Boardroom Alpha copy)",
-     "evidence": "Increases in fuel costs ... may adversely impact"
+     "why": "A rise in fuel prices increases the cost of running its cruise ships.",
+     "source": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000007/ccl-20251130.htm",
+     "source_name": "Carnival 10-K (fiscal 2025)",
+     "evidence": "Increases in fuel costs ... may adversely impact",
+     "was_source": "https://www.boardroomalpha.com/sec/ccl-10-k-2026-01-27-0000815097-26-000007",
+     "second_reader": "confirmed after rewording",
+     "seen": "Future increases in the global price of fuel would increase the cost of our cruise ship operations"
     }
    ]
   },
@@ -1170,10 +1331,12 @@
      "driver": "electricity",
      "key": null,
      "role": "sells",
-     "why": "Revenue is largely the market price of the power its plants generate.",
+     "why": "Earnings on its unhedged generation move with spot and forward power prices.",
      "source": "https://www.sec.gov/Archives/edgar/data/1868275/000155278126000142/e26100_ceg-ars.pdf",
      "source_name": "Constellation 2025 annual report (SEC)",
-     "evidence": "spot market price of electricity... determined by the marginal cost of supplying"
+     "evidence": "spot market price of electricity... determined by the marginal cost of supplying",
+     "second_reader": "confirmed after rewording",
+     "seen": "Our earnings and cash flows are therefore exposed to variability of spot and forward market prices"
     },
     {
      "driver": "natural gas",
@@ -1182,7 +1345,9 @@
      "why": "Gas-fired plants often set the power price, so power prices tend to follow gas.",
      "source": "https://www.sec.gov/Archives/edgar/data/1868275/000155278126000142/e26100_ceg-ars.pdf",
      "source_name": "Constellation 2025 annual report (SEC)",
-     "evidence": "market price of power is affected by... the price of natural gas"
+     "evidence": "market price of power is affected by... the price of natural gas",
+     "second_reader": "confirmed",
+     "seen": "market price of power is affected by ... the marginal fuel, in particular the price of natural gas"
     },
     {
      "driver": "uranium",
@@ -1191,7 +1356,9 @@
      "why": "Its nuclear plants run on uranium fuel, obtained mostly under long-term contracts.",
      "source": "https://www.sec.gov/Archives/edgar/data/1868275/000155278126000142/e26100_ceg-ars.pdf",
      "source_name": "Constellation 2025 annual report (SEC)",
-     "evidence": "Nuclear fuel is obtained predominantly through long-term contracts for uranium concentrates"
+     "evidence": "Nuclear fuel is obtained predominantly through long-term contracts for uranium concentrates",
+     "second_reader": "confirmed",
+     "seen": "Nuclear fuel is obtained predominantly through long-term contracts for uranium concentrates, conversion services, enrichment services"
     }
    ]
   },
@@ -1204,7 +1371,8 @@
      "why": "Revenue is the world price of nitrogen fertilizer, set by higher-cost producers elsewhere.",
      "source": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
      "source_name": "CF Industries 10-K (SEC)",
-     "evidence": "the industry's marginal producers that set the global price of nitrogen"
+     "evidence": "the industry's marginal producers that set the global price of nitrogen",
+     "second_reader": "confirmed"
     },
     {
      "driver": "natural gas",
@@ -1213,7 +1381,8 @@
      "why": "Natural gas is its main raw material, about a third of production costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/1324404/000132440426000007/cf-20251231.htm",
      "source_name": "CF Industries 10-K (SEC)",
-     "evidence": "natural gas accounted for approximately 34% of our total production costs"
+     "evidence": "natural gas accounted for approximately 34% of our total production costs",
+     "second_reader": "confirmed"
     }
    ]
   },
@@ -1229,7 +1398,9 @@
      "why": "Beef is a key ingredient whose price swings with supply and weather.",
      "source": "https://www.sec.gov/Archives/edgar/data/1058090/000105809025000014/cmg-20241231.htm",
      "source_name": "Chipotle 10-K",
-     "evidence": "ingredients, such as beef, avocados and other produce fluctuate"
+     "evidence": "ingredients, such as beef, avocados and other produce fluctuate",
+     "second_reader": "confirmed",
+     "seen": "prices for some of our ingredients, such as beef, avocados and other produce fluctuate"
     },
     {
      "driver": "avocados",
@@ -1238,7 +1409,9 @@
      "why": "Avocados for guacamole are a key ingredient with volatile prices.",
      "source": "https://www.sec.gov/Archives/edgar/data/1058090/000105809025000014/cmg-20241231.htm",
      "source_name": "Chipotle 10-K",
-     "evidence": "ingredients, such as beef, avocados and other produce fluctuate"
+     "evidence": "ingredients, such as beef, avocados and other produce fluctuate",
+     "second_reader": "confirmed",
+     "seen": "prices for some of our ingredients, such as beef, avocados and other produce fluctuate"
     }
    ]
   },
@@ -1248,10 +1421,12 @@
      "driver": "scrap metal",
      "key": null,
      "role": "tied",
-     "why": "Wrecked cars auctioned for scrap fetch more when scrap metal prices are high.",
+     "why": "The price of crushed car bodies affects what its vehicles sold for scrap fetch.",
      "source": "https://www.sec.gov/Archives/edgar/data/900075/000162828025029093/cprt-20250430.htm",
      "source_name": "Copart 10-Q (April 2025)",
-     "evidence": "commodity prices, particularly the per ton price for crushed car bodies"
+     "evidence": "commodity prices, particularly the per ton price for crushed car bodies",
+     "second_reader": "confirmed after rewording",
+     "seen": "changes in commodity prices, particularly the per ton price for crushed car bodies"
     }
    ]
   },
@@ -1261,10 +1436,12 @@
      "driver": "farm commodity prices",
      "key": null,
      "role": "tied",
-     "why": "Farmers order more equipment when the prices of their crops are high.",
+     "why": "Farm commodity prices affect demand for its equipment.",
      "source": "https://www.sec.gov/Archives/edgar/data/315189/000155837025007795/de-20250515xex99d1.htm",
      "source_name": "Deere earnings release (Q2 FY2025)",
-     "evidence": "price of farm commodities and consequently the demand for the company's equipment"
+     "evidence": "price of farm commodities and consequently the demand for the company's equipment",
+     "second_reader": "confirmed after rewording",
+     "seen": "impacting the price of farm commodities and consequently the demand for the company's equipment"
     }
    ]
   },
@@ -1277,7 +1454,9 @@
      "why": "Sheepskin is the raw material in many UGG products, and its price can swing.",
      "source": "https://www.sec.gov/Archives/edgar/data/0000910521/000162828026037664/deck-20260331.htm",
      "source_name": "Deckers Outdoor 10-K",
-     "evidence": "exposed to commodity price fluctuations ... raw materials ... including sheepskin"
+     "evidence": "exposed to commodity price fluctuations ... raw materials ... including sheepskin",
+     "second_reader": "confirmed",
+     "seen": "subject to commodity price volatility, most significantly sheepskin"
     }
    ]
   },
@@ -1290,7 +1469,10 @@
      "why": "Cheese is its largest food cost, priced off the cheddar block market.",
      "source": "https://www.sec.gov/Archives/edgar/data/1286681/000119312519046191/d696297d10k.htm",
      "source_name": "Domino's Pizza 10-K",
-     "evidence": "Cheese is our largest food cost."
+     "evidence": "Cheese is our largest food cost.",
+     "second_reader": "confirmed",
+     "seen": "Cheese is our largest food cost. The price ... is based on the Chicago Mercantile Exchange cheddar block price",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/1286681/000119312526062321/dpz-20251228.htm"
     }
    ]
   },
@@ -1306,7 +1488,9 @@
      "why": "It produces mostly natural gas, so gas prices rather than oil drive its revenue.",
      "source": "https://www.sec.gov/Archives/edgar/data/33213/000003321326000018/eqt-20251231.htm",
      "source_name": "EQT 10-K (2025)",
-     "evidence": "material risks is the commodity market and the price of natural gas"
+     "evidence": "material risks is the commodity market and the price of natural gas",
+     "second_reader": "confirmed",
+     "seen": "changes in natural gas prices have a significantly greater impact on our financial results than oil prices"
     }
    ]
   },
@@ -1319,7 +1503,9 @@
      "why": "Steel and iron are among the main raw materials in its electrical and industrial products.",
      "source": "https://www.sec.gov/Archives/edgar/data/1551182/000155118225000006/etn-20241231.htm",
      "source_name": "Eaton 10-K (FY2024)",
-     "evidence": "major requirements for raw materials include iron, steel, copper, nickel, aluminum"
+     "evidence": "major requirements for raw materials include iron, steel, copper, nickel, aluminum",
+     "second_reader": "confirmed",
+     "seen": "Eaton's major requirements for raw materials include iron, steel, copper, nickel, aluminum"
     },
     {
      "driver": "copper",
@@ -1328,7 +1514,9 @@
      "why": "Its electrical equipment uses copper, one of its major raw materials.",
      "source": "https://www.sec.gov/Archives/edgar/data/1551182/000155118225000006/etn-20241231.htm",
      "source_name": "Eaton 10-K (FY2024)",
-     "evidence": "major requirements for raw materials include iron, steel, copper, nickel, aluminum"
+     "evidence": "major requirements for raw materials include iron, steel, copper, nickel, aluminum",
+     "second_reader": "confirmed",
+     "seen": "Eaton's major requirements for raw materials include iron, steel, copper, nickel, aluminum"
     }
    ]
   },
@@ -1341,7 +1529,9 @@
      "why": "It is the largest independent U.S. natural gas producer, so gas prices drive revenue.",
      "source": "https://www.sec.gov/Archives/edgar/data/895126/000089512626000011/exe-20251231.htm",
      "source_name": "Expand Energy 10-K (2025)",
-     "evidence": "the largest independent natural gas producer in the U.S."
+     "evidence": "the largest independent natural gas producer in the U.S.",
+     "second_reader": "confirmed",
+     "seen": "Expand Energy is the largest independent natural gas producer in the U.S., based on net daily production"
     }
    ]
   },
@@ -1354,7 +1544,9 @@
      "why": "It hires airlines, ships and truckers, whose rates change with fuel prices.",
      "source": "https://www.sec.gov/Archives/edgar/data/746515/000119312526071569/expd-20251231.htm",
      "source_name": "Expeditors 10-K (FY2025)",
-     "evidence": "fuel is an integral part of carriers' costs"
+     "evidence": "fuel is an integral part of carriers' costs",
+     "second_reader": "confirmed",
+     "seen": "Because fuel is an integral part of carriers' costs and impacts both our buy rates and sell rates"
     }
    ]
   },
@@ -1364,10 +1556,12 @@
      "driver": "memory chips",
      "key": null,
      "role": "buys",
-     "why": "Memory and storage chips are a large part of what a PC costs to make.",
+     "why": "Rising memory and storage costs press on its PC business.",
      "source": "https://www.sec.gov/Archives/edgar/data/47217/000004721725000071/hpq-20251031.htm",
      "source_name": "HP 10-K (FY2025)",
-     "evidence": "especially increasing memory and storage costs ... in our Personal Systems business"
+     "evidence": "especially increasing memory and storage costs ... in our Personal Systems business",
+     "second_reader": "confirmed after rewording",
+     "seen": "especially increasing memory and storage costs and potential supply chain constraints in our Personal Systems business"
     }
    ]
   },
@@ -1380,7 +1574,9 @@
      "why": "Pork is a principal raw material for its processed meat products.",
      "source": "https://www.sec.gov/Archives/edgar/data/48465/000004846525000059/hrl-20251026.htm",
      "source_name": "Hormel Foods 10-K (fiscal 2025)",
-     "evidence": "principal raw materials used by the Company include pork, turkey, beef"
+     "evidence": "principal raw materials used by the Company include pork, turkey, beef",
+     "second_reader": "confirmed",
+     "seen": "The principal raw materials used by the Company include pork, turkey, beef, chicken, and nuts."
     },
     {
      "driver": "feed grain",
@@ -1389,7 +1585,9 @@
      "why": "It raises turkeys, so grain feed prices change its production costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/48465/000004846525000059/hrl-20251026.htm",
      "source_name": "Hormel Foods 10-K (fiscal 2025)",
-     "evidence": "raising turkeys are subject to fluctuations in input costs, including grain prices"
+     "evidence": "raising turkeys are subject to fluctuations in input costs, including grain prices",
+     "second_reader": "confirmed",
+     "seen": "Production costs from raising turkeys are subject to fluctuations in input costs, including grain prices and fuel costs."
     }
    ]
   },
@@ -1402,7 +1600,9 @@
      "why": "Wood fiber and recycled paper are its main raw materials.",
      "source": "https://www.sec.gov/Archives/edgar/data/51434/000005143419000007/a10-k123118.htm",
      "source_name": "International Paper 10-K (SEC)",
-     "evidence": "principally virgin wood fiber, recycled fiber, caustic soda and starch"
+     "evidence": "principally virgin wood fiber, recycled fiber, caustic soda and starch",
+     "second_reader": "confirmed",
+     "seen": "certain raw materials (principally virgin wood fiber, recycled fiber, caustic soda and starch)"
     },
     {
      "driver": "natural gas",
@@ -1411,7 +1611,9 @@
      "why": "Natural gas is one of the main energy sources for its mills.",
      "source": "https://www.sec.gov/Archives/edgar/data/51434/000005143419000007/a10-k123118.htm",
      "source_name": "International Paper 10-K (SEC)",
-     "evidence": "energy sources (principally biomass, natural gas, electricity and fuel oil)"
+     "evidence": "energy sources (principally biomass, natural gas, electricity and fuel oil)",
+     "second_reader": "confirmed",
+     "seen": "energy sources (principally biomass, natural gas, electricity and fuel oil)"
     }
    ]
   },
@@ -1424,7 +1626,9 @@
      "why": "Green coffee for its Keurig pods is one of its principal ingredients.",
      "source": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm",
      "source_name": "Keurig Dr Pepper 10-K",
-     "evidence": "principal ingredients and materials include green coffee, aluminum cans and PET bottles"
+     "evidence": "principal ingredients and materials include green coffee, aluminum cans and PET bottles",
+     "second_reader": "confirmed",
+     "seen": "principal raw materials ... include green coffee, water, aluminum cans and ends, PET bottles and caps"
     },
     {
      "driver": "aluminum",
@@ -1433,7 +1637,9 @@
      "why": "Its soft drinks are packed in aluminum cans, whose price follows the aluminum market.",
      "source": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm",
      "source_name": "Keurig Dr Pepper 10-K",
-     "evidence": "such as aluminum in the case of cans and ends"
+     "evidence": "such as aluminum in the case of cans and ends",
+     "second_reader": "confirmed",
+     "seen": "such as aluminum in the case of cans and ends"
     },
     {
      "driver": "corn",
@@ -1442,7 +1648,9 @@
      "why": "The price it pays for sweeteners moves with the price of corn.",
      "source": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm",
      "source_name": "Keurig Dr Pepper 10-K",
-     "evidence": "corn in the case of sweeteners"
+     "evidence": "corn in the case of sweeteners",
+     "second_reader": "confirmed",
+     "seen": "corn in the case of sweeteners, and pulp in the case of paperboard packaging"
     }
    ]
   },
@@ -1455,7 +1663,9 @@
      "why": "Cheese and other dairy are major ingredients, so dairy prices move its costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
      "source_name": "Kraft Heinz 10-K (2025)",
-     "evidence": "including dairy products, meat products, sugar and other sweeteners, coffee, tomato products"
+     "evidence": "including dairy products, meat products, sugar and other sweeteners, coffee, tomato products",
+     "second_reader": "confirmed",
+     "seen": "We purchase and use large quantities of commodities, including dairy products, meat products, sugar and other sweeteners, coffee"
     },
     {
      "driver": "meat",
@@ -1464,7 +1674,9 @@
      "why": "Meat is a major ingredient in its packaged meat products.",
      "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
      "source_name": "Kraft Heinz 10-K (2025)",
-     "evidence": "including dairy products, meat products, sugar and other sweeteners, coffee, tomato products"
+     "evidence": "including dairy products, meat products, sugar and other sweeteners, coffee, tomato products",
+     "second_reader": "confirmed",
+     "seen": "We purchase and use large quantities of commodities, including dairy products, meat products, sugar and other sweeteners, coffee"
     },
     {
      "driver": "coffee beans",
@@ -1473,7 +1685,9 @@
      "why": "It also makes packaged coffee, and it hedges coffee bean prices.",
      "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
      "source_name": "Kraft Heinz 10-K (2025)",
-     "evidence": "input costs, including dairy products, vegetable oils, coffee beans"
+     "evidence": "input costs, including dairy products, vegetable oils, coffee beans",
+     "second_reader": "confirmed",
+     "seen": "economically hedge the price of certain input costs, including dairy products, vegetable oils, coffee beans"
     }
    ]
   },
@@ -1486,7 +1700,9 @@
      "why": "Wood pulp is a main material in its tissue and diaper products.",
      "source": "https://www.sec.gov/Archives/edgar/data/55785/000162828026007567/kmb-20251231.htm",
      "source_name": "Kimberly-Clark 10-K (2025)",
-     "evidence": "Increases in pulp prices ... could adversely affect our earnings"
+     "evidence": "Increases in pulp prices ... could adversely affect our earnings",
+     "second_reader": "confirmed",
+     "seen": "Cellulose fiber, in the form of fluff pulp, is a key component in our disposable diapers"
     },
     {
      "driver": "petroleum-based materials",
@@ -1495,7 +1711,9 @@
      "why": "Diapers and wipes use petroleum-based materials, so their prices affect its costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/55785/000162828026007567/kmb-20251231.htm",
      "source_name": "Kimberly-Clark 10-K (2025)",
-     "evidence": "Significant increases in prices for these materials could adversely affect our earnings"
+     "evidence": "Significant increases in prices for these materials could adversely affect our earnings",
+     "second_reader": "confirmed",
+     "seen": "disposable wipes, contain certain materials that are principally derived from petroleum"
     }
    ]
   },
@@ -1505,19 +1723,24 @@
      "driver": "electricity",
      "key": null,
      "role": "buys",
-     "why": "Energy, mostly electricity, is its largest cost; contracts pass much of it through.",
+     "why": "Energy, including electricity, is its largest cost; contracts pass much of it through.",
      "source": "https://www.sec.gov/Archives/edgar/data/1707925/000162828021003574/lin-20201231.htm",
      "source_name": "Linde 10-K (SEC)",
-     "evidence": "Energy is the single largest cost item in... industrial gases"
+     "evidence": "Energy is the single largest cost item in... industrial gases",
+     "second_reader": "confirmed after rewording",
+     "seen": "Most of Linde's energy requirements are in the form of electricity, natural gas and diesel fuel"
     },
     {
      "driver": "natural gas",
      "key": "gas",
      "role": "buys",
      "why": "Natural gas is one of its main energy needs, with contracts passing costs through.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1707925/000162828021003574/lin-20201231.htm",
-     "source_name": "Linde 10-K (SEC)",
-     "evidence": "energy requirements are in the form of electricity, natural gas and diesel"
+     "source": "https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm",
+     "source_name": "Linde 10-K (fiscal 2025)",
+     "evidence": "energy requirements are in the form of electricity, natural gas and diesel",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1707925/000162828021003574/lin-20201231.htm",
+     "second_reader": "confirmed",
+     "seen": "Most of Linde's energy requirements are in the form of electricity, natural gas and diesel fuel"
     }
    ]
   },
@@ -1530,7 +1753,9 @@
      "why": "Its chemicals and plastics are made from oil and gas liquids; costs follow their prices.",
      "source": "https://www.sec.gov/Archives/edgar/data/1489393/000148939325000008/lyb-20241231.htm",
      "source_name": "LyondellBasell 10-K (SEC)",
-     "evidence": "energy costs generally follow price trends of crude oil, natural gas liquids"
+     "evidence": "energy costs generally follow price trends of crude oil, natural gas liquids",
+     "second_reader": "confirmed",
+     "seen": "energy costs generally follow price trends of crude oil, natural gas liquids and/or natural gas"
     }
    ]
   },
@@ -1541,9 +1766,12 @@
      "key": "copper",
      "role": "buys",
      "why": "Its faucets and plumbing parts are made of brass, which is mostly copper and zinc.",
-     "source": "https://www.sec.gov/Archives/edgar/data/62996/000006299619000011/mas_20181231x10k.htm",
-     "source_name": "Masco 10-K (FY2018)",
-     "evidence": "brass, the major components of which are copper and zinc"
+     "source": "https://www.sec.gov/Archives/edgar/data/62996/000006299626000005/mas-20251231.htm",
+     "source_name": "Masco 10-K (fiscal 2025)",
+     "evidence": "brass, the major components of which are copper and zinc",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/62996/000006299619000011/mas_20181231x10k.htm",
+     "second_reader": "confirmed",
+     "seen": "Many of our plumbing products contain brass, the major components of which are copper and zinc."
     },
     {
      "driver": "titanium dioxide and resins",
@@ -1552,7 +1780,10 @@
      "why": "These are the main ingredients of the paint it makes.",
      "source": "https://www.sec.gov/Archives/edgar/data/62996/000006299619000011/mas_20181231x10k.htm",
      "source_name": "Masco 10-K (FY2018)",
-     "evidence": "Titanium dioxide and acrylic resins are major raw materials in ... architectural coatings"
+     "evidence": "Titanium dioxide and acrylic resins are major raw materials in ... architectural coatings",
+     "second_reader": "confirmed",
+     "seen": "Titanium dioxide and acrylic resins are major raw materials in the manufacture of architectural coatings.",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/62996/000006299626000005/mas-20251231.htm"
     }
    ]
   },
@@ -1565,7 +1796,10 @@
      "why": "Spices are its core raw materials, and their market prices fluctuate.",
      "source": "https://www.sec.gov/Archives/edgar/data/63754/000006375419000017/mkc-11302018x10kxq42018.htm",
      "source_name": "McCormick 10-K (fiscal 2018)",
-     "evidence": "most significant raw materials ... are dairy products, pepper, vanilla, garlic"
+     "evidence": "most significant raw materials ... are dairy products, pepper, vanilla, garlic",
+     "second_reader": "confirmed",
+     "seen": "The most significant raw materials used in our business are dairy products, pepper, vanilla, garlic",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/63754/000006375426000037/mkc-20251130.htm"
     },
     {
      "driver": "dairy products",
@@ -1574,7 +1808,10 @@
      "why": "Dairy is listed first among its most significant raw materials.",
      "source": "https://www.sec.gov/Archives/edgar/data/63754/000006375419000017/mkc-11302018x10kxq42018.htm",
      "source_name": "McCormick 10-K (fiscal 2018)",
-     "evidence": "most significant raw materials ... are dairy products, pepper, vanilla, garlic"
+     "evidence": "most significant raw materials ... are dairy products, pepper, vanilla, garlic",
+     "second_reader": "confirmed",
+     "seen": "The most significant raw materials used in our business are dairy products, pepper, vanilla, garlic",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/63754/000006375426000037/mkc-20251130.htm"
     }
    ]
   },
@@ -1587,7 +1824,9 @@
      "why": "Revenue is the market price of the phosphate and potash it produces.",
      "source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm",
      "source_name": "Mosaic 10-K (SEC)",
-     "evidence": "world's leading producer and marketer of concentrated phosphate and potash crop nutrients"
+     "evidence": "world's leading producer and marketer of concentrated phosphate and potash crop nutrients",
+     "second_reader": "confirmed",
+     "seen": "the world's leading producer and marketer of concentrated phosphate and potash crop nutrients"
     },
     {
      "driver": "ammonia and sulfur",
@@ -1596,7 +1835,9 @@
      "why": "Ammonia and sulfur are key ingredients for its phosphate fertilizer.",
      "source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm",
      "source_name": "Mosaic 10-K (SEC)",
-     "evidence": "Natural gas, ammonia and sulfur are key raw materials"
+     "evidence": "Natural gas, ammonia and sulfur are key raw materials",
+     "second_reader": "confirmed",
+     "seen": "Natural gas, ammonia and sulfur are key raw materials used in the manufacture of phosphate crop nutrient products."
     },
     {
      "driver": "natural gas",
@@ -1605,7 +1846,9 @@
      "why": "Natural gas powers its potash mining and is the base for ammonia.",
      "source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm",
      "source_name": "Mosaic 10-K (SEC)",
-     "evidence": "Natural gas is also a significant energy source used in potash mining"
+     "evidence": "Natural gas is also a significant energy source used in potash mining",
+     "second_reader": "confirmed",
+     "seen": "Natural gas is also a significant energy source used in the potash solution mining process."
     }
    ]
   },
@@ -1618,7 +1861,9 @@
      "why": "Revenue depends on memory-chip prices, which swing widely from year to year.",
      "source": "https://www.sec.gov/Archives/edgar/data/723125/000072312524000027/mu-20240829.htm",
      "source_name": "Micron 10-K (SEC)",
-     "evidence": "DRAM average selling prices ranged from plus low-teen to minus high-40%"
+     "evidence": "DRAM average selling prices ranged from plus low-teen to minus high-40%",
+     "second_reader": "confirmed",
+     "seen": "DRAM average selling prices have ranged from plus low-teen percentage range to a minus high-40% range"
     }
    ]
   },
@@ -1631,7 +1876,10 @@
      "why": "Fuel is roughly an eighth of its cruise operating costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/1513761/000110465926022067/nclh-20251231x10k.htm",
      "source_name": "Norwegian Cruise Line Holdings 10-K",
-     "evidence": "fuel expense was 12.0% of total cruise operating expense in 2025"
+     "evidence": "fuel expense was 12.0% of total cruise operating expense in 2025",
+     "second_reader": "confirmed",
+     "seen": "Fuel $675,887; Total cruise operating expense $5,639,163 (thousands, 2025)",
+     "seen_is": "the reader's summary, not a word-for-word quote"
     }
    ]
   },
@@ -1641,19 +1889,23 @@
      "driver": "plastic resins",
      "key": null,
      "role": "buys",
-     "why": "Petroleum-derived resins go into bottles and packaging, so their cost moves profit margins.",
+     "why": "Oil-derived resins are a significant cost; their price directly affects its costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm",
      "source_name": "Procter & Gamble 10-K (fiscal 2025)",
-     "evidence": "certain petroleum-derived materials like resins and paper-based materials like pulp"
+     "evidence": "certain petroleum-derived materials like resins and paper-based materials like pulp",
+     "second_reader": "confirmed after rewording",
+     "seen": "significant exposures to certain commodities ... in particular certain oil-derived materials like resins"
     },
     {
      "driver": "pulp",
      "key": null,
      "role": "buys",
-     "why": "Paper-based materials such as pulp go into its tissue and diaper products.",
+     "why": "Paper-based materials such as pulp are a cost it names as exposed to price swings.",
      "source": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm",
      "source_name": "Procter & Gamble 10-K (fiscal 2025)",
-     "evidence": "certain petroleum-derived materials like resins and paper-based materials like pulp"
+     "evidence": "certain petroleum-derived materials like resins and paper-based materials like pulp",
+     "second_reader": "confirmed after rewording",
+     "seen": "certain oil-derived materials like resins and paper-based materials like pulp"
     }
    ]
   },
@@ -1666,7 +1918,9 @@
      "why": "Wood and recycled fiber are the largest raw-material cost of making its boxes.",
      "source": "https://www.sec.gov/Archives/edgar/data/75677/000095017023003990/pkg-20221231.htm",
      "source_name": "Packaging Corp of America 10-K (SEC)",
-     "evidence": "Fiber is the largest raw material cost to manufacture containerboard"
+     "evidence": "Fiber is the largest raw material cost to manufacture containerboard",
+     "second_reader": "confirmed",
+     "seen": "Fiber is the largest raw material cost to manufacture containerboard."
     },
     {
      "driver": "containerboard",
@@ -1675,7 +1929,9 @@
      "why": "Earnings follow published prices for containerboard, the paper used in boxes.",
      "source": "https://www.sec.gov/Archives/edgar/data/75677/000095017023003990/pkg-20221231.htm",
      "source_name": "Packaging Corp of America 10-K (SEC)",
-     "evidence": "lower prices for our containerboard and corrugated products and lower profitability"
+     "evidence": "lower prices for our containerboard and corrugated products and lower profitability",
+     "second_reader": "confirmed",
+     "seen": "our selling prices are influenced by price levels determined and published by trade publications"
     },
     {
      "driver": "natural gas",
@@ -1684,7 +1940,9 @@
      "why": "Its paper mills burn natural gas, most of their purchased fuel.",
      "source": "https://www.sec.gov/Archives/edgar/data/75677/000095017023003990/pkg-20221231.htm",
      "source_name": "Packaging Corp of America 10-K (SEC)",
-     "evidence": "Of the purchased fuels, 73% was from natural gas"
+     "evidence": "Of the purchased fuels, 73% was from natural gas",
+     "second_reader": "confirmed",
+     "seen": "Of the purchased fuels, 73% was from natural gas, 25% was from purchased wood waste"
     }
    ]
   },
@@ -1694,10 +1952,13 @@
      "driver": "oil-based raw materials",
      "key": "oil",
      "role": "buys",
-     "why": "Its paint resins and solvents are mostly oil-derived, so oil prices feed its costs.",
-     "source": "https://www.sec.gov/Archives/edgar/data/79879/000007987920000008/ppg201910k.htm",
-     "source_name": "PPG 10-K (SEC)",
-     "evidence": "Raw materials include both organic, primarily petroleum-derived, materials"
+     "why": "Its raw materials are mostly petroleum-derived, several steps downstream from crude oil.",
+     "source": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000046/ppg-20251231.htm",
+     "source_name": "PPG 10-K (fiscal 2025)",
+     "evidence": "Raw materials include both organic, primarily petroleum-derived, materials",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/79879/000007987920000008/ppg201910k.htm",
+     "second_reader": "confirmed after rewording",
+     "seen": "Raw materials include both organic, primarily petroleum-derived, materials and inorganic materials"
     },
     {
      "driver": "titanium dioxide",
@@ -1706,7 +1967,9 @@
      "why": "Titanium dioxide, a white pigment, is among its most significant raw materials.",
      "source": "https://www.sec.gov/Archives/edgar/data/79879/000007987920000008/ppg201910k.htm",
      "source_name": "PPG 10-K (SEC)",
-     "evidence": "epoxy and other resins, titanium dioxide and other pigments, and solvents"
+     "evidence": "epoxy and other resins, titanium dioxide and other pigments, and solvents",
+     "second_reader": "confirmed",
+     "seen": "most significant raw materials are epoxy and other resins, titanium dioxide and other pigments, and solvents"
     }
    ]
   },
@@ -1716,10 +1979,12 @@
      "driver": "ship fuel",
      "key": "oil",
      "role": "buys",
-     "why": "Fuel for its ships is a major cost that rises with oil prices.",
+     "why": "Fuel for its ships is a significant cost that moves with fuel prices.",
      "source": "https://www.sec.gov/Archives/edgar/data/884887/000088488725000050/rcl-20241231.htm",
      "source_name": "Royal Caribbean 10-K",
-     "evidence": "fuel prices have and could continue to materially and adversely affect"
+     "evidence": "fuel prices have and could continue to materially and adversely affect",
+     "second_reader": "confirmed after rewording",
+     "seen": "Increases in fuel prices have and could continue to materially and adversely affect our business"
     }
    ]
   },
@@ -1732,7 +1997,10 @@
      "why": "Coffee beans are its main ingredient, and coffee prices are volatile.",
      "source": "https://www.sec.gov/Archives/edgar/data/0000829224/000082922426000162/sbux-20260927.htm",
      "source_name": "Starbucks 10-K",
-     "evidence": "The price of coffee is subject to volatility."
+     "evidence": "The price of coffee is subject to volatility.",
+     "second_reader": "confirmed",
+     "seen": "The main raw material for our coffee products is coffee beans. The price of coffee is subject to volatility.",
+     "seen_is": "the reader's summary, not a word-for-word quote"
     },
     {
      "driver": "milk",
@@ -1741,7 +2009,9 @@
      "why": "It purchases large amounts of milk for drinks made in its stores.",
      "source": "https://www.sec.gov/Archives/edgar/data/0000829224/000082922426000162/sbux-20260927.htm",
      "source_name": "Starbucks 10-K",
-     "evidence": "we also purchase significant amounts of dairy, particularly fluid milk"
+     "evidence": "we also purchase significant amounts of dairy, particularly fluid milk",
+     "second_reader": "confirmed",
+     "seen": "we also purchase significant amounts of dairy, particularly fluid milk"
     }
    ]
   },
@@ -1752,18 +2022,23 @@
      "key": "oil",
      "role": "buys",
      "why": "Its paint resins and solvents come from petrochemicals such as propylene.",
-     "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980022000007/shw-20211231.htm",
-     "source_name": "Sherwin-Williams 10-K (SEC)",
-     "evidence": "significant portion of these raw materials are derived from... upstream petrochemical"
+     "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm",
+     "source_name": "Sherwin-Williams 10-K (fiscal 2025)",
+     "evidence": "significant portion of these raw materials are derived from... upstream petrochemical",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/89800/000008980022000007/shw-20211231.htm",
+     "second_reader": "confirmed",
+     "seen": "A significant portion of these raw materials are derived from various upstream petrochemical and related commodity feedstocks, notably propylene."
     },
     {
      "driver": "titanium dioxide",
      "key": null,
      "role": "buys",
-     "why": "Titanium dioxide, a white pigment, is one of its main purchased materials.",
+     "why": "Titanium dioxide is among the raw materials it purchases.",
      "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980022000007/shw-20211231.htm",
      "source_name": "Sherwin-Williams 10-K (SEC)",
-     "evidence": "raw materials (including titanium dioxide and petrochemical feedstock sources, such as propylene"
+     "evidence": "raw materials (including titanium dioxide and petrochemical feedstock sources, such as propylene",
+     "second_reader": "confirmed after rewording",
+     "seen": "We purchase raw materials (including titanium dioxide and petrochemical feedstock sources, such as propylene and ethylene)"
     }
    ]
   },
@@ -1776,16 +2051,20 @@
      "why": "It makes packaged coffee, so raw coffee bean prices swing its costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000056/sjm-20250430.htm",
      "source_name": "J.M. Smucker 10-K (fiscal 2025)",
-     "evidence": "its supply and price is subject to high volatility"
+     "evidence": "its supply and price is subject to high volatility",
+     "second_reader": "confirmed",
+     "seen": "significant increases or decreases in the cost of green coffee could have an adverse impact on our profitability"
     },
     {
      "driver": "peanuts",
      "key": null,
      "role": "buys",
-     "why": "Peanuts are a main raw material for its spreads.",
+     "why": "Peanuts are among the raw materials it uses in large quantities.",
      "source": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000056/sjm-20250430.htm",
      "source_name": "J.M. Smucker 10-K (fiscal 2025)",
-     "evidence": "Green coffee, peanuts, flour, sugar, oils and fats, fruit"
+     "evidence": "Green coffee, peanuts, flour, sugar, oils and fats, fruit",
+     "second_reader": "confirmed after rewording",
+     "seen": "Green coffee, peanuts, flour, sugar, oils and fats, fruit, and other ingredients are obtained from various suppliers."
     }
    ]
   },
@@ -1798,7 +2077,9 @@
      "why": "It makes flash memory, so its revenue rises and falls with memory prices.",
      "source": "https://www.sec.gov/Archives/edgar/data/2023554/000202355425000034/sndk-20250627.htm",
      "source_name": "Sandisk 10-K (FY2025)",
-     "evidence": "excess supply and lead to significant decreases in our product prices"
+     "evidence": "excess supply and lead to significant decreases in our product prices",
+     "second_reader": "confirmed",
+     "seen": "significant reductions in average selling prices and negative impacts on our revenue and gross margins"
     }
    ]
   },
@@ -1811,7 +2092,8 @@
      "why": "Its connectors are made with copper; it used about 191 million pounds in fiscal 2025.",
      "source": "https://www.sec.gov/Archives/edgar/data/1385157/000110465925109150/tel-20250926x10k.htm",
      "source_name": "TE Connectivity 10-K (FY2025)",
-     "evidence": "we purchased approximately 191 million pounds of copper"
+     "evidence": "we purchased approximately 191 million pounds of copper",
+     "second_reader": "confirmed"
     },
     {
      "driver": "gold",
@@ -1820,7 +2102,8 @@
      "why": "Gold is used to plate its connectors, about 103,000 ounces in fiscal 2025.",
      "source": "https://www.sec.gov/Archives/edgar/data/1385157/000110465925109150/tel-20250926x10k.htm",
      "source_name": "TE Connectivity 10-K (FY2025)",
-     "evidence": "precious metals such as gold, silver, and palladium for plating"
+     "evidence": "precious metals such as gold, silver, and palladium for plating",
+     "second_reader": "confirmed"
     },
     {
      "driver": "silver",
@@ -1829,7 +2112,8 @@
      "why": "Silver is also used for plating, about 1.6 million ounces in fiscal 2025.",
      "source": "https://www.sec.gov/Archives/edgar/data/1385157/000110465925109150/tel-20250926x10k.htm",
      "source_name": "TE Connectivity 10-K (FY2025)",
-     "evidence": "significant price increases for these raw materials ... could have a substantial impact"
+     "evidence": "significant price increases for these raw materials ... could have a substantial impact",
+     "second_reader": "confirmed"
     }
    ]
   },
@@ -1842,7 +2126,9 @@
      "why": "It collects royalties on oil that other companies produce from its land.",
      "source": "https://www.sec.gov/Archives/edgar/data/1811074/000181107424000015/tpl-20231231.htm",
      "source_name": "Texas Pacific Land 10-K (2023)",
-     "evidence": "oil and gas royalties are dependent upon the market prices"
+     "evidence": "oil and gas royalties are dependent upon the market prices",
+     "second_reader": "confirmed",
+     "seen": "Our oil and gas royalties are dependent upon the market prices of oil and gas which fluctuate."
     },
     {
      "driver": "natural gas",
@@ -1851,7 +2137,9 @@
      "why": "Its royalties also cover natural gas produced from its land.",
      "source": "https://www.sec.gov/Archives/edgar/data/1811074/000181107424000015/tpl-20231231.htm",
      "source_name": "Texas Pacific Land 10-K (2023)",
-     "evidence": "segment consist primarily of royalties from oil and gas"
+     "evidence": "segment consist primarily of royalties from oil and gas",
+     "second_reader": "confirmed",
+     "seen": "The revenue streams of this segment consist primarily of royalties from oil and gas"
     }
    ]
   },
@@ -1864,16 +2152,20 @@
      "why": "Lithium is a battery raw material, and its market price can swing.",
      "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
      "source_name": "Tesla 10-K",
-     "evidence": "raw materials including aluminum, steel, cobalt, lithium, nickel and copper"
+     "evidence": "raw materials including aluminum, steel, cobalt, lithium, nickel and copper",
+     "second_reader": "confirmed",
+     "seen": "battery cells ... depends in part upon the prices and availability of raw materials such as lithium"
     },
     {
      "driver": "aluminum",
      "key": null,
      "role": "buys",
-     "why": "Aluminum goes into vehicle bodies and parts, so its price moves production costs.",
+     "why": "Aluminum is among its raw materials, priced by market conditions.",
      "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
      "source_name": "Tesla 10-K",
-     "evidence": "raw materials including aluminum, steel, cobalt, lithium, nickel and copper"
+     "evidence": "raw materials including aluminum, steel, cobalt, lithium, nickel and copper",
+     "second_reader": "confirmed after rewording",
+     "seen": "Our products use various raw materials including aluminum, steel, cobalt, lithium, nickel and copper."
     },
     {
      "driver": "steel",
@@ -1882,7 +2174,9 @@
      "why": "Steel is one of the raw materials in the vehicles it builds.",
      "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
      "source_name": "Tesla 10-K",
-     "evidence": "Pricing for these materials is governed by market conditions"
+     "evidence": "Pricing for these materials is governed by market conditions",
+     "second_reader": "confirmed",
+     "seen": "Our products use various raw materials including aluminum, steel, cobalt, lithium, nickel and copper."
     }
    ]
   },
@@ -1895,7 +2189,10 @@
      "why": "Live cattle are the primary raw material of its beef business.",
      "source": "https://www.boardroomalpha.com/sec/tsn-10-k-2025-11-10-0000100493-25-000095",
      "source_name": "Tyson Foods 10-K (Boardroom Alpha copy)",
-     "evidence": "primary raw materials used in our beef operations are live cattle"
+     "evidence": "primary raw materials used in our beef operations are live cattle",
+     "second_reader": "confirmed",
+     "seen": "The primary raw materials used in our beef operations are live cattle",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm"
     },
     {
      "driver": "corn",
@@ -1904,16 +2201,22 @@
      "why": "Corn is a main chicken feed ingredient; feed is about half of growing costs.",
      "source": "https://www.boardroomalpha.com/sec/tsn-10-k-2025-11-10-0000100493-25-000095",
      "source_name": "Tyson Foods 10-K (Boardroom Alpha copy)",
-     "evidence": "roughly 53% of our cost of growing a live chicken"
+     "evidence": "roughly 53% of our cost of growing a live chicken",
+     "second_reader": "confirmed",
+     "seen": "corn, soybean meal and other feed ingredients were major production costs, representing roughly 53%",
+     "newer_source_offered": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm"
     },
     {
      "driver": "soybean meal",
      "key": null,
      "role": "buys",
      "why": "Soybean meal is the other main feed ingredient for its chickens.",
-     "source": "https://www.boardroomalpha.com/sec/tsn-10-k-2025-11-10-0000100493-25-000095",
-     "source_name": "Tyson Foods 10-K (Boardroom Alpha copy)",
-     "evidence": "commodities and raw materials such as beef, pork, poultry, corn, soybean meal"
+     "source": "https://www.sec.gov/Archives/edgar/data/100493/000010049326000079/tsn-20261003.htm",
+     "source_name": "Tyson Foods 10-K (fiscal 2026)",
+     "evidence": "commodities and raw materials such as beef, pork, poultry, corn, soybean meal",
+     "was_source": "https://www.boardroomalpha.com/sec/tsn-10-k-2025-11-10-0000100493-25-000095",
+     "second_reader": "confirmed",
+     "seen": "corn, soybean meal and other feed ingredients were major production costs"
     }
    ]
   },
@@ -1929,7 +2232,9 @@
      "why": "It grows timber and makes lumber; revenue follows volatile wood prices.",
      "source": "https://www.sec.gov/Archives/edgar/data/106535/000010653519000014/wy-123118x10k.htm",
      "source_name": "Weyerhaeuser 10-K (SEC)",
-     "evidence": "Many of our products are commodities... price changes, which often are volatile"
+     "evidence": "Many of our products are commodities... price changes, which often are volatile",
+     "second_reader": "confirmed",
+     "seen": "we have little influence over the timing and extent of price changes, which often are volatile"
     }
    ]
   }
@@ -2033,5 +2338,6 @@
    "driver": "natural gas",
    "reason": "a relative-price advantage, not a price the business is tied to one way"
   }
- ]
+ ],
+ "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page."
 }

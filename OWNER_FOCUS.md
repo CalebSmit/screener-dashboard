@@ -47,7 +47,7 @@ Two things still outrank this file, and neither is negotiable:
   *"do research online and like pin each one"*. Done: every industry researched from filings and agency
   pages (`industry_links.json`, 150 sourced links); a commodity is named only where a source explains
   it, so the three he named are gone; one card, What moves this stock, with a bar per link.
-  **Open: 77 of the 89 cited pages have had one reader, not two** - `plan/industry-view.md` queue item 0.
+  **Second reader done 2026-12-14:** all 150 links read twice; none refuted, 25 sentences rewritten down to what the page says (`research/2026-12-13-commodity-ties.md` section 10). Open: 13 links wait on a newer filing - `plan/industry-view.md` queue item 0.
 
 - **2026-12-09 - Fewer words, everywhere.** Owner, in chat: *"there is just way too many words
   everywhere. everything needs to be consise and to the point."* Measured that morning at 1440px, words a

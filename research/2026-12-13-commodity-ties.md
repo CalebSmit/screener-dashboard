@@ -215,7 +215,7 @@ companies it is true of.
 
 **How far it was checked.** A second reader, given only the address and the claim, re-read 12 of
 the 89 pages: 11 confirmed on the page, 1 partly (EIA says ammonia is made from natural gas and its
-price follows gas; our sentence claims only the first). **The other 77 pages rest on one reading.**
+price follows gas; our sentence claims only the first). **The other 77 were read on 2026-12-14 - section 10.**
 Known weaknesses, all recorded by the researchers: about twenty links cite filings from fiscal
 2017-2019 where a newer one could not be opened; Carnival and Tyson cite a third-party copy;
 several industry links rest on one member's filing (midstream on Kinder Morgan, building materials
@@ -238,3 +238,35 @@ it flags stocks. The other commodities section 8 tried stay out until a link nee
 **This replaces `plan/industry-view.md` rule 4** ("no hand-made map"). The objection then was that
 a map is an opinion a reader cannot check. A map in which every entry cites a page a reader can open
 is checkable; one without sources would still be refused, and `load_links` drops any link without one.
+
+
+## 10. The second reading (2026-12-14)
+
+Four readers were each given a quarter of the remaining pages - 78 pages, 130 claims - with the
+address, the sentence and the first researcher's quote, and told to decide from the page alone.
+
+| Verdict | Links |
+|---|---|
+| Confirmed on the page | 109 |
+| Partly: the page supports less than the sentence said | 21 |
+| Not on the page | 0 |
+| Could not be read | 0 |
+
+**What "partly" was, every time:** the sentence added a detail the filing does not give. "Aluminum
+for vehicle bodies" where Tesla only lists aluminum as a raw material; "rises with oil prices" where
+Royal Caribbean says only "fuel prices"; "main" or "largest" where the filing says "among". No link
+named a commodity the page does not name. **25 sentences were rewritten down to what the page says**
+(the 21, and 4 a reader confirmed with a reservation); none was removed. With the first twelve
+pages, all 150 links have now had two readers (`second_reader` on each link; `seen` is the phrase).
+
+**A check on the readers.** A script fetched each cited page and looked for the reader's phrase,
+ignoring punctuation and markup. 106 phrases are on their page word for word. 4 are the reader's
+summary of two sentences or a table (marked `seen_is`). 7 are on PDFs the script did not read; the
+20 links from the first twelve pages have no phrase recorded. **13 were not matched:** the readers
+offered a newer filing for 21 links, the phrase was found on the newer one for 8 (kept), and for
+the other 13 the link stays on the page the reader read, with the address offered recorded
+(`newer_source_offered`). The filings site refused further requests (HTTP 403) before those 13
+could be read here.
+
+**What is still weak:** 16 links cite a filing from fiscal 2017-2019; 2 cite a third-party
+copy of a 10-K; an industry's link still rests on one member's filing.
