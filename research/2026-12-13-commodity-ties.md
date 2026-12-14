@@ -89,7 +89,9 @@ Queue: `plan/industry-view.md`.
 
 1. What does the literature say about commodity exposure inside a sector-neutral multi-factor
    score - is it a risk a screen should neutralise, or one it should only disclose? Nothing here
-   answers that, and nothing here should change a weight (rule 4).
+   answers that, and nothing here should change a weight (rule 4). **Answered 2026-12-14:**
+   `research/2026-12-14-commodity-exposure-in-a-sector-relative-score.md` - disclose, with one
+   OPEN proposal for what the disclosure should add.
 2. Is a 52-week weekly window the right one? `context_signals.rate_sensitivity` uses ~13 months of
    daily moves; a daily version would have five times the observations.
 3. ~~Which other commodities have a free daily series clean enough to use?~~ Answered the same
@@ -270,3 +272,17 @@ could be read here.
 
 **What is still weak:** 16 links cite a filing from fiscal 2017-2019; 2 cite a third-party
 copy of a 10-K; an industry's link still rests on one member's filing.
+
+**The 13, read on the newer filing (2026-12-14, 06:00 session).** Seven filings fetched once each,
+1.5 s apart, no refusal. The old phrase was on the newer page word for word for only 2 of 13 -
+expected, since a later 10-K restates its figures (Casey's retail fuel 63% of revenue -> **60.4%**
+in fiscal 2026; Tyson's feed 53% of the cost of raising a chicken -> **52%**) and rewords - so each
+was **read** against its sentence, and the passage that decided it is the link's new `seen`. All 13
+moved (`was_source` keeps the old address); Tyson's two now cite the filing on sec.gov instead of a
+third-party copy. A second reader, given only the address, a copy of the page and the sentence:
+**10 confirmed, 2 partly** - ADM's "so soybean prices drive margins" (the filing ties results to soy
+*crush margins*, a spread, not the bean price) and McCormick's "spices are its core raw materials"
+(its list starts with dairy). Both rewritten to the reader's narrower wording; Brown-Forman's agave
+and wood were reworded to the newer page before reading. Script:
+`research/measurements/2026-12-14-newer-filings-phrase-check.py`. **Now weak:** 14 links cite a
+filing from 2017-2022 with no newer one read yet; no third-party copy of a filing remains.
