@@ -15534,3 +15534,5 @@ None. Context only: no score, weight or rank changes, `config.yaml` is untouched
 2. `plan/industry-view.md` queue item 2: log the ties per run in `data/context_log/`.
 3. Queue item 8: shorten the two-commodity card (both sentences are registered claims).
 4. The live-site check after every deploy; Methodology phase 3 step 4 (both carried over).
+
+**After the merge** (`dcc0c94`, tag `good/2026-12-13-owner-commodity-industry-ties`; `origin/main` had not moved). Pages built it in 43 s. Asked for as a browser asks, all five files are whole: `index.html` 265,780 bytes compressed, `dashboard_data.js` 468,048, `dashboard_context.js` 459,469, `dashboard_detail.js` 1,077,410, `signals.json` 1,376. Looked at live at 1440 and 375: 498 rows, no sideways scroll, no console errors. The Industries section reads "The industry view arrives with the next data run." and no stock carries a note yet - the published payload has no `industries` block until the 02:00 run on Monday 2026-12-14 writes one. `logs/.owner-session` removed; no stash; tree clean.
