@@ -15423,3 +15423,58 @@ no payload field and no score, so there is no page branch to test in a browser.
   Surprise's cell reads whole; 950 and 904 words on opening the Methodology; no sideways scroll, no
   page errors. Checked again after this note's own push - see the session's closing lines in the
   brief if it differs.
+
+
+## 2026-12-13 (owner-run, night) - Owner item: a stock tied to crude oil says so, and the page has an Industries section
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-13_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **62 days**; a standing programme, last advanced **18 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 60d. Shipped to readers: 33 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+**Why this session:** the owner, in chat, after the evening's Methodology pass: *"i just bought a stock (APA and CF), because it looked good from this screeners standpoint, however i did not realize those are very closely alligned with commodities like oil ... it should say on each stock like for example if they are heavily tied to how oil does, just so people know a little more research will need to be done. and then they can look at the indsutry section."* New item in `OWNER_FOCUS.md`; version 1 built the same night (memory: first draft now, queue for the nightly sessions).
+
+### Gates
+
+1. Full suite: **4,887 passed, 3 skipped** (277 s, parallel) at `d15dbcc`. Two of the skips are new and loud: the published-payload checks in `tests/test_industry_view_page.py` wait for the first payload that carries the block.
+2. `run_screener.py --dry-run`: DRY-RUN PASSED.
+3. `index.html` 1,034,875 bytes; `node --check` exit 0 on `dashboard_data.js`, `dashboard_context.js`, `dashboard_detail.js`.
+4. Tree clean.
+5. `rehearse_publish.py --changed-since origin/main`: **REHEARSAL PASSED** (381 page tests; PUBLISHED CLAIMS: PASS, 2,600). It printed `ENGINE CHANGED` for `industry_view.py` and `market_context.py`: neither scores anything, but the rehearsal's `data/market_context.json` has no oil series, so it cannot see a tie. **That path was run by hand:** a page and payload built from the newest run with a freshly fetched oil series, and both new test modules run against it - 18 passed, none skipped.
+
+### Did
+
+- **`industry_view.py`** (new, display only). `tie()`: the squared partial correlation of a stock's weekly log return with crude oil's, the market's move (the median stock's that week) taken out of both, signed by direction. `attach()` writes `ctx.ot` / `ctx.on` per stock, `market.oil`, and a top-level `industries` block; all three ship in `dashboard_context.js`, so first paint is unchanged.
+- **`market_context.build()`** fetches FRED `DCOILWTICO` beside its other series (a failure is recorded and the run goes on without ties). It rides inside `data/market_context.json`: no new published file, no request per stock.
+- **The page** (`generate_dashboard.py`): on a tied stock, a one-line note on the first screen of its sheet ("Moves with crude oil. The score has no input for the price of oil."), a card under Before you decide with the share, the weeks, the direction and crude's one- and three-month change, and the tie first on its My Holdings card and sheet teaser. Every stock gets an Industry card. The home page gets **Industries**: sectors that open to industries that open to their companies in rank order, with one-month moves and the crude figure.
+- **Claims** `context.oil_tie`, `context.oil_price`, `context.industry_medians`; eight page sentences registered in `DASHBOARD_SENTENCES`, each read back from the generator's own page.
+- **Tests:** `tests/test_industry_view.py` (13: the arithmetic against the textbook formula, the market taken out, 40 weeks, stale oil weeks, the chance rate simulated, medians, no scoring module imports it) and `tests/test_industry_view_page.py` (18: fixtures with literal text for every branch, the first-screen note, the phone layout, and two checks of the published payload).
+- **Docs:** `research/2026-12-13-commodity-ties.md` with `research/measurements/2026-12-13-crude-oil-ties.py`; `plan/industry-view.md` (the queue); `OWNER_FOCUS.md`; `plan/dashboard-inventory.md`; `CLAUDE.md` "Where things live".
+
+### Evidence / research
+
+- **A documented failure, measured** (note sections 1-2). On the published page's 53 weekly closes: crude's weekly moves explained **36% of APA's and 49% of CF's** beyond the market's; **29 of 497** stocks reach 20% either way (16 with, 13 against). Crude was down 10.8% in a month; APA -3.4%, CF -5.1%.
+- **The threshold (0.20, at least 40 weeks) was fixed before the flagged list was read**: 12 of 20,000 simulated unrelated 52-week series reach it. It was not moved afterwards - three of four pipeline companies and both oilfield-service names fall under it and stay unmarked, and the page says a stock without the mark can still depend on oil.
+- **Looked at, 1440 and 375, before and after** (local build with the oil series). Home page at 375px as loaded **4,679px -> 4,781px** (one closed section); words as loaded 712 -> 723 (375) and 1,569 -> 1,616 (1440, where the tile's chart shows). No sideways scroll at either width. Two things the looking changed: the note was 1,837px down CF's sheet on a phone, so it moved to the first screen; and the Industries tile was the only one without a chart.
+- **Gate 1 caught two faults of mine under parallel load**, both fixed before the merge: the phone member table's "Score" header was 4px too narrow in the fallback font, and my phone test read the section's height while it was still folding (and, earlier, before its summary line had been written - found by rehearsing the oil payload by hand).
+
+### Methodology changed
+
+None. Context only: no score, weight or rank changes, `config.yaml` is untouched, and `kpis.methodology_version` does not move.
+
+### Tried and rejected
+
+- **Natural gas (Henry Hub spot).** One stock clears 0.20 and it is UnitedHealth. Not shown.
+- **A hand-made map of industries to commodities.** An opinion with no figure a reader can check; it would have missed CF, LyondellBasell, Dow and every airline.
+- **The raw correlation**, without the market taken out: a high-beta stock looks tied to oil in any year oil and the market moved together.
+- **Putting the note only in Before you decide.** Two screens down on a phone; the owner's point is that he did not see it.
+
+### Set aside
+
+- Previous Next 1 (the live-site check after every deploy, not only the data loop's) - not started; this session was the owner's new item.
+- Previous Next 2 (Methodology phase 3 step 4) - not started, same reason.
+- Factor Lab (0.13): Friday's work; last advanced 18 days ago against a bound of 21, so **Friday 2026-12-18 has to ship an experiment**.
+
+### Next
+
+1. **Read the 02:00 run on Monday 2026-12-14**: its "Industry view:" line, the brief, and the live page at 1440 and 375. It is the first payload to carry the block, and the first time the two published-payload tests run in the publish gate.
+2. `plan/industry-view.md` queue item 2: log the tie per run in `data/context_log/`.
+3. The live-site check after every deploy (carried over).
+4. Methodology phase 3 step 4 (carried over).
