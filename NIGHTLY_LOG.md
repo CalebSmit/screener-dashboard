@@ -15413,3 +15413,13 @@ no payload field and no score, so there is no page branch to test in a browser.
 2. `OWNER_FOCUS.md` "Fewer words": phase 3 step 4 - Design decisions, Defensibility, Bank-specific
    scoring. Count a sentence as free only if no test quotes any five-word run of it.
 3. Friday 2026-12-18 is the lab's: EarningsSurprise (`plan/factor-lab.md`).
+
+### After the merge
+- Merged to `main` as d134a81 (no fast-forward), pushed, tagged `good/2026-12-13-owner-methodology-categories`;
+  branch deleted; tree clean.
+- **Live site checked 32 s after the push, as a browser, at 1440 and 375px:** all five files non-empty
+  for a compressed request (`dashboard_data.js` 468,048 bytes); the ranking draws; opened, Valuation
+  287 words, Momentum 421, Risk 196, Analyst Revisions 518, Size 303, Investment 140; Analyst
+  Surprise's cell reads whole; 950 and 904 words on opening the Methodology; no sideways scroll, no
+  page errors. Checked again after this note's own push - see the session's closing lines in the
+  brief if it differs.
