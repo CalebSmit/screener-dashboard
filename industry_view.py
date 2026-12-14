@@ -36,6 +36,15 @@ gas, aluminum, corn, wheat and soybeans flag nothing. For industries a stock's p
 its **own** industry's moves explained (the stock left out of that median), and names **another**
 industry only when that one explained more, at ``IND_THRESHOLD``.
 
+**Third pass, the same night** (owner: *"make sure they are accurate, like this doesnt really make
+sense, for moderna with gold and nvidia and micron with copper ... you should do research online and
+like pin each one, and what it is connected to"*). **A link is now stated because research says the
+business depends on it, never because two prices moved together.** ``industry_links.json`` pins each
+industry (and a company that differs from its industry) to the commodities and input prices an
+authoritative source says move its revenue or its costs, each with the source. The statistic above
+is shown beside a pinned link as evidence of how the price has actually moved; a tie no source
+explains is counted in the build's log line and not printed.
+
 ``TIE_THRESHOLD`` was set from the size of chance, before the page was built: with about 52 weekly
 moves, a share of 0.20 or more arises by chance about six times in ten thousand (simulated in the
 note's measurement script), so well under one of ~500 notes should be an accident - for stocks
@@ -47,8 +56,14 @@ of weekly data is the limit of what the page carries; the note says the window i
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+
+LINKS_PATH = Path(__file__).with_name("industry_links.json")
+ROLES = ("sells", "buys", "tied")     # its price is revenue; it is a major cost; another documented tie
 
 OIL_ID = "DCOILWTICO"
 OIL_LABEL = "Crude oil"
@@ -57,6 +72,8 @@ OIL_SOURCE = "FRED series DCOILWTICO, West Texas Intermediate spot"
 # Finance front-month futures symbol; both are free and need no key.
 COMMODITIES = (
     {"k": "oil", "label": OIL_LABEL, "short": "Oil", "unit": "a barrel", "fred": OIL_ID, "source": OIL_SOURCE},
+    {"k": "gas", "label": "Natural gas", "short": "Gas", "unit": "per million BTU", "yahoo": "NG=F",
+     "source": "front-month natural gas futures, Yahoo Finance NG=F"},
     {"k": "gold", "label": "Gold", "short": "Gold", "unit": "an ounce", "yahoo": "GC=F",
      "source": "front-month gold futures, Yahoo Finance GC=F"},
     {"k": "copper", "label": "Copper", "short": "Copper", "unit": "a pound", "yahoo": "HG=F",
@@ -68,6 +85,39 @@ MIN_WEEKS = 40           # weekly moves needed in common before a tie is measure
 MIN_OTHERS = 3           # an industry's median needs this many stocks other than the one measured
 STALE_DAYS = 4           # a week whose newest commodity price is older than this is not used
 KEEP_DAYS = 430          # daily history kept in data/market_context.json for the generator
+
+
+# --------------------------------------------------------------------------- the researched links
+def load_links(path: Path | None = None) -> dict:
+    """``{"industries": {name: [link, ...]}, "stocks": {ticker: [link, ...]}, "researched": date}``
+    from ``industry_links.json``, each link as the page carries it: ``d`` the driver's name, ``k``
+    its key in ``COMMODITIES`` when there is a price series for it (else ``None``), ``r`` one of
+    ``ROLES``, ``w`` one sentence saying why, ``s`` / ``sn`` the source's address and name. A link
+    without a source, a sentence or a known role is dropped: an unsourced link is an opinion. A
+    company listed with no links is kept: it is in an industry whose links do not describe it (a
+    freight broker among truckers), and the page then states nothing for it. A missing or
+    unreadable file is no links at all, never a failed build."""
+    out = {"industries": {}, "stocks": {}, "researched": None}
+    try:
+        raw = json.loads((path or LINKS_PATH).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return out
+    keys = {c["k"] for c in COMMODITIES}
+
+    def clean(links) -> list:
+        kept = []
+        for x in links or []:
+            d, r, w, src = (str(x.get(f) or "").strip() for f in ("driver", "role", "why", "source"))
+            if not d or r not in ROLES or not w or not src.startswith("http"):
+                continue
+            kept.append({"d": d, "k": x.get("key") if x.get("key") in keys else None, "r": r, "w": w,
+                         "s": src, "sn": str(x.get("source_name") or "").strip() or "source"})
+        return kept
+    for field in ("industries", "stocks"):
+        for name, v in (raw.get(field) or {}).items():
+            out[field][name] = clean((v or {}).get("links") if isinstance(v, dict) else v)
+    out["researched"] = raw.get("researched")
+    return out
 
 
 # --------------------------------------------------------------------------- the price series
@@ -259,14 +309,13 @@ def _median(vals) -> float | None:
     return round(float(np.median(vals)), 4) if vals else None
 
 
-def industries(stock_detail: dict, table_data: list, measured: dict | None = None) -> dict:
+def industries(stock_detail: dict, table_data: list, links: dict | None = None) -> dict:
     """Every industry: its sector, its tickers in rank order, the median one- and three-month
-    price move of its stocks - beside the same medians for every stock - and, under ``tie``,
-    ``[commodity key, +1 or -1, count]`` for each commodity at least half of its stocks are tied
-    to in one direction at ``TIE_THRESHOLD``: a count a reader can make from the members' own
-    marks. ``measured`` is ``{commodity key: {ticker: signed share}}``, rounded as published."""
+    price move of its stocks - beside the same medians for every stock - and, under ``lk``, the
+    researched links ``load_links`` gives for it."""
     rank, groups = _groups(stock_detail, table_data)
     ctx = lambda t: stock_detail[t].get("ctx") or {}                      # noqa: E731
+    pinned = (links or {}).get("industries") or {}
     rows = []
     for name in sorted(groups):
         ts = sorted(groups[name], key=lambda t: (rank[t], t))
@@ -276,14 +325,8 @@ def industries(stock_detail: dict, table_data: list, measured: dict | None = Non
             med = _median(ctx(t).get(key) for t in ts)
             if med is not None:
                 row[key] = med
-        tied = []
-        for k, by in (measured or {}).items():
-            for sign in (1, -1):
-                n = sum(1 for t in ts if by.get(t) is not None and by[t] * sign >= TIE_THRESHOLD)
-                if n and 2 * n >= len(ts):
-                    tied.append([k, sign, n])
-        if tied:
-            row["tie"] = sorted(tied, key=lambda x: -x[2])
+        if name in pinned:                  # [] is a finding - researched, none found; absent is not researched
+            row["lk"] = pinned[name]
         rows.append(row)
     ranked = [t for t in stock_detail if rank.get(t) is not None]
     everyone = {"n": len(ranked)}
@@ -295,59 +338,83 @@ def industries(stock_detail: dict, table_data: list, measured: dict | None = Non
             "min_weeks": MIN_WEEKS, "min_others": MIN_OTHERS}
 
 
-def attach(stock_detail: dict, table_data: list, market: dict | None) -> dict | None:
+def attach(stock_detail: dict, table_data: list, market: dict | None, links: dict | None = None) -> dict | None:
     """Write each stock's ties into its ``ctx``, replace the market block's commodity histories
     with their summaries, and return the industries block. Call before the weekly dates are
-    shared out of ``ctx.wk``.
+    shared out of ``ctx.wk``. ``links`` is ``load_links()`` unless given.
 
-    Per stock: ``tie`` - ``[[commodity key, signed share, weeks], ...]`` for the commodities at
-    ``TIE_THRESHOLD``, strongest first; ``io`` - ``[share, weeks]`` against its own industry;
-    ``ix`` - ``[industry, share, weeks]`` for another industry at ``IND_THRESHOLD`` that explained
-    more than its own. ``market["commodities"]`` becomes a list in ``COMMODITIES`` order, each
-    with ``measured`` and ``tied`` counts and no daily history."""
+    Per stock: ``tie`` - ``[[commodity key, signed share, weeks], ...]`` for the commodities **its
+    researched links name** and a price series measures, in the links' order, whatever the share
+    (the page says when a price has not followed a link); ``io`` - ``[share, weeks]`` against its
+    own industry; ``ix`` - ``[industry, share, weeks]`` for another industry at ``IND_THRESHOLD``
+    that explained more than its own. ``market["commodities"]`` becomes a list in ``COMMODITIES``
+    order, each with ``measured`` and ``tied`` (stocks a link names it for) and no daily history.
+    The block's ``stocks`` holds the links of a company pinned apart from its industry, and
+    ``price_only`` counts stock-commodity pairs at ``TIE_THRESHOLD`` that no link explains: they
+    are not printed anywhere."""
+    links = load_links() if links is None else links
     blocks = (market or {}).get("commodities") or {}
     if isinstance(blocks, list):                     # already summarised: nothing to measure from
         blocks = {}
     rets = weekly_returns(stock_detail)
     mkt = rets.median(axis=1) if not rets.empty else None
+    rank, groups = _groups(stock_detail, table_data)
+    own = {t: name for name, ts in groups.items() for t in ts}
+    of = {t: (links["stocks"][t] if t in links["stocks"] else links["industries"].get(name) or [])
+          for t, name in own.items()}
     measured: dict = {}
+    for spec in COMMODITIES:
+        b = blocks.get(spec["k"])
+        if b:
+            measured[spec["k"]] = ties_to(_series_for(b, rets), rets, mkt) if mkt is not None else {}
+    price_only = 0
+    for k, got in measured.items():
+        for t, g in got.items():
+            if abs(round(g["s"], 3)) >= TIE_THRESHOLD and not any(x["k"] == k for x in of.get(t, [])):
+                price_only += 1
+    for t, lk in of.items():
+        ties, seen = [], set()
+        for x in lk:
+            k = x["k"]
+            if k and k not in seen and t in measured.get(k, {}):
+                seen.add(k)
+                ties.append([k, round(measured[k][t]["s"], 3), measured[k][t]["n"]])
+        if ties:
+            stock_detail[t].setdefault("ctx", {})["tie"] = ties
     summaries = []
     for spec in COMMODITIES:
         b = blocks.get(spec["k"])
         if not b:
             continue
-        got = ties_to(_series_for(b, rets), rets, mkt) if mkt is not None else {}
-        measured[spec["k"]] = {t: round(g["s"], 3) for t, g in got.items()}
-        for t, g in got.items():
-            if abs(round(g["s"], 3)) >= TIE_THRESHOLD:
-                stock_detail[t].setdefault("ctx", {}).setdefault("tie", []).append([spec["k"], round(g["s"], 3), g["n"]])
         summary = {k: v for k, v in b.items() if k not in ("d", "v")}
-        summary["measured"] = len(got)
-        summary["tied"] = sum(1 for v in measured[spec["k"]].values() if abs(v) >= TIE_THRESHOLD)
+        summary["measured"] = len(measured[spec["k"]])
+        summary["tied"] = sum(1 for lk in of.values() if any(x["k"] == spec["k"] for x in lk))
         summaries.append(summary)
-    for s in stock_detail.values():
-        if (s.get("ctx") or {}).get("tie"):
-            s["ctx"]["tie"].sort(key=lambda x: -abs(x[1]))
     if market is not None:
         if summaries:
             market["commodities"] = summaries
         else:
             market.pop("commodities", None)
-    block = industries(stock_detail, table_data, measured)
+    block = industries(stock_detail, table_data, links)
     if not block["list"]:
         return None
     if mkt is not None:
-        _, groups = _groups(stock_detail, table_data)
         for t, got in industry_ties(rets, mkt, groups).items():
             c = stock_detail[t].setdefault("ctx", {})
-            own = got["own"]
-            if own:
-                c["io"] = [round(own["s"], 3), own["n"]]
+            mine = got["own"]
+            if mine:
+                c["io"] = [round(mine["s"], 3), mine["n"]]
             if got["other"]:
                 name, g = got["other"]
                 share = round(g["s"], 3)
-                if share >= IND_THRESHOLD and (not own or share > round(own["s"], 3)):
+                if share >= IND_THRESHOLD and (not mine or share > round(mine["s"], 3)):
                     c["ix"] = [name, share, g["n"]]
-    block["measured"] = len({t for by in measured.values() for t in by})
-    block["tied"] = sum(1 for s in stock_detail.values() if (s.get("ctx") or {}).get("tie"))
+    apart = {t: links["stocks"][t] for t in own if t in links["stocks"]}
+    if apart:
+        block["stocks"] = apart
+    block["measured"] = len({t for got in measured.values() for t in got})
+    block["tied"] = sum(1 for lk in of.values() if lk)
+    block["price_only"] = price_only
+    if links.get("researched"):
+        block["researched"] = links["researched"]
     return block

@@ -1587,18 +1587,49 @@ CLAIMS: tuple[Claim, ...] = (
         ),
     ),
     Claim(
+        id="context.researched_links",
+        surface=DRILLDOWN,
+        asserts=(
+            "A stock's page says its revenue or its costs are tied to a commodity or input price "
+            "only where a researched, sourced link says so: industry_links.json pins an industry - "
+            "or a company apart from its industry - to what a company filing or an agency source "
+            "says its business depends on, each link carrying the sentence and the source the page "
+            "prints. A link without a source is dropped. A price pattern alone names nothing: a "
+            "stock whose price moved with a commodity no link explains is counted in the build's "
+            "log and not printed. An industry researched with nothing found says so; one not "
+            "researched says nothing. Context only; never an input to the score."
+        ),
+        made_true_by="industry_view:load_links",
+        checked_by=(
+            "tests/test_industry_view.py::test_a_link_needs_a_source_a_sentence_and_a_known_role_or_it_is_dropped",
+            "tests/test_industry_view.py::test_the_committed_links_are_complete_sourced_and_free_of_advice_language",
+            "tests/test_industry_view.py::test_a_tie_is_written_only_for_a_commodity_research_pins_and_at_any_size",
+            "tests/test_industry_view.py::test_industry_figures_are_medians_members_are_in_rank_order_and_links_are_the_researched_ones",
+            "tests/test_industry_view.py::test_without_a_price_series_or_any_research_the_industries_and_their_ties_are_still_there",
+            "tests/test_industry_view.py::test_no_scoring_module_imports_the_industry_view_or_reads_a_tie",
+            "tests/test_industry_view_page.py::test_a_linked_stock_says_what_its_business_is_tied_to_first_and_the_card_shows_each_link_with_its_source",
+            "tests/test_industry_view_page.py::test_costs_and_other_ties_are_worded_as_such_and_a_link_with_no_price_series_claims_no_figure",
+            "tests/test_industry_view_page.py::test_a_company_pinned_apart_from_its_industry_shows_its_own_links",
+            "tests/test_industry_view_page.py::test_a_researched_industry_with_no_link_says_none_was_found_and_an_unresearched_one_says_nothing",
+            "tests/test_industry_view_page.py::test_a_price_pattern_alone_names_nothing",
+            "tests/test_industry_view_page.py::test_the_first_screen_of_a_linked_stocks_sheet_says_so_and_leads_to_the_card",
+            "tests/test_industry_view_page.py::test_without_an_industries_block_no_stock_claims_a_link_and_the_section_says_so",
+            "tests/test_industry_view_page.py::test_every_published_link_is_sourced_and_no_commodity_is_named_without_one",
+        ),
+    ),
+    Claim(
         id="context.commodity_tie",
         surface=DRILLDOWN,
         asserts=(
-            "A stock's page says it moves with a commodity - crude oil, gold or copper - or against "
-            "it, when that commodity's weekly price changes explained 20% or more of the stock's "
-            "over the weekly closes the page carries (about a year; at least 40 weeks in common), "
-            "after the market's move - the median weekly change across the run's stocks - is taken "
-            "out of both. The share printed is the squared partial correlation and the wording "
-            "carries its sign; with more than one commodity the strongest is named first. An "
-            "industry is marked when at least half its stocks are tied one way, and the line says "
-            "how many. It describes how the price has moved, is context only, and is never an "
-            "input to the score."
+            "Beside a researched link to a commodity with a price series - crude oil, natural gas, "
+            "gold or copper - the page gives the share of the stock's weekly moves that commodity's "
+            "weekly price changes explained over the weekly closes the page carries (about a year; "
+            "at least 40 weeks in common), after the market's move - the median weekly change "
+            "across the run's stocks - is taken out of both. The share is the squared partial "
+            "correlation; the bar is as long as the share and striped where they moved opposite "
+            "ways. The page says the price has moved with the commodity at 20% or more, against it "
+            "at 20% or more the other way, and otherwise that the price has not followed it this "
+            "year. It describes how the price has moved, not why, and is never an input to the score."
         ),
         made_true_by="industry_view:tie",
         checked_by=(
@@ -1606,15 +1637,12 @@ CLAIMS: tuple[Claim, ...] = (
             "tests/test_industry_view.py::test_the_markets_move_is_taken_out_of_both",
             "tests/test_industry_view.py::test_a_tie_needs_forty_weeks_in_common_and_three_series_that_move",
             "tests/test_industry_view.py::test_the_matrix_pass_gives_the_numbers_tie_gives_a_column_at_a_time",
-            "tests/test_industry_view.py::test_attach_writes_what_the_tie_returns_for_each_commodity_at_the_threshold_only",
+            "tests/test_industry_view.py::test_a_tie_is_written_only_for_a_commodity_research_pins_and_at_any_size",
             "tests/test_industry_view.py::test_no_scoring_module_imports_the_industry_view_or_reads_a_tie",
-            "tests/test_industry_view_page.py::test_a_stock_tied_to_crude_oil_says_so_first_and_the_card_prints_its_figures",
-            "tests/test_industry_view_page.py::test_a_stock_that_moves_against_crude_oil_says_which_way",
-            "tests/test_industry_view_page.py::test_a_stock_tied_to_two_commodities_names_both_strongest_first_each_with_its_own_figures",
-            "tests/test_industry_view_page.py::test_with_one_and_against_another_says_each_and_a_commodity_the_page_cannot_describe_is_not_named",
-            "tests/test_industry_view_page.py::test_a_stock_the_payload_gives_no_tie_says_nothing",
-            "tests/test_industry_view_page.py::test_the_first_screen_of_a_tied_stocks_sheet_says_so_and_leads_to_the_card",
-            "tests/test_industry_view_page.py::test_every_published_commodity_tie_is_printed_as_published_and_only_at_the_threshold",
+            "tests/test_industry_view_page.py::test_the_card_says_whether_the_price_has_followed_each_link",
+            "tests/test_industry_view_page.py::test_a_linked_stock_says_what_its_business_is_tied_to_first_and_the_card_shows_each_link_with_its_source",
+            "tests/test_industry_view_page.py::test_opening_an_industry_prints_its_links_and_its_members_in_the_payloads_order_with_their_own_figures",
+            "tests/test_industry_view_page.py::test_every_published_link_is_sourced_and_no_commodity_is_named_without_one",
         ),
     ),
     Claim(
@@ -1622,11 +1650,11 @@ CLAIMS: tuple[Claim, ...] = (
         surface=DRILLDOWN,
         asserts=(
             "A commodity price printed is the latest daily close with its date - crude oil the West "
-            "Texas Intermediate spot price from FRED (series DCOILWTICO), gold and copper the "
-            "front-month futures from Yahoo Finance (GC=F, HG=F) - and its one- and three-month "
-            "changes compare it with the last price on or before 30 and 91 days earlier. A futures "
-            "bar from a session still trading (dated on a weekend, or on the day it is fetched) "
-            "is not a close and is not used; nor is a price at or below zero."
+            "Texas Intermediate spot price from FRED (series DCOILWTICO); natural gas, gold and "
+            "copper the front-month futures from Yahoo Finance (NG=F, GC=F, HG=F) - and its one- "
+            "and three-month changes compare it with the last price on or before 30 and 91 days "
+            "earlier. A futures bar from a session still trading (dated on a weekend, or on the "
+            "day it is fetched) is not a close and is not used; nor is a price at or below zero."
         ),
         made_true_by="industry_view:commodity_block",
         checked_by=(
@@ -1635,28 +1663,30 @@ CLAIMS: tuple[Claim, ...] = (
             "tests/test_industry_view.py::test_a_futures_bar_from_a_session_still_trading_is_not_a_close",
             "tests/test_industry_view.py::test_a_week_whose_price_is_stale_is_not_used",
             "tests/test_industry_view.py::test_the_market_build_carries_each_commodity_and_survives_any_ones_failure",
-            "tests/test_industry_view_page.py::test_the_price_sentence_prints_the_payloads_changes_price_unit_and_date",
-            "tests/test_industry_view_page.py::test_a_commodity_without_its_changes_states_the_tie_and_claims_no_price",
+            "tests/test_industry_view_page.py::test_a_links_one_month_figure_is_the_commoditys_and_its_price_is_on_the_figure",
+            "tests/test_industry_view_page.py::test_the_section_lists_each_commodity_and_each_industry_under_its_sector_with_what_it_is_tied_to",
+            "tests/test_industry_view_page.py::test_the_home_tile_charts_each_commoditys_month",
         ),
     ),
     Claim(
         id="context.industry_tie",
         surface=DRILLDOWN,
         asserts=(
-            "A stock's Industry card gives the share of the stock's weekly moves explained by the "
-            "median weekly move of the other stocks in its industry - the stock itself left out, "
-            "measured only where there are at least three others, the market's move taken out of "
-            "both - and names another industry only when that industry's median (three stocks or "
-            "more) explained 30% or more of the stock's moves in the same direction and more than "
-            "its own industry did. Context only; never an input to the score."
+            "A stock's What moves this stock card gives the share of the stock's weekly moves "
+            "explained by the median weekly move of the other stocks in its industry - the stock "
+            "itself left out, measured only where there are at least three others, the market's "
+            "move taken out of both, and printed as none where it moved against them - and shows "
+            "another industry only when that industry's median (three stocks or more) explained "
+            "30% or more of the stock's moves in the same direction and more than its own "
+            "industry did. Context only; never an input to the score."
         ),
         made_true_by="industry_view:industry_ties",
         checked_by=(
             "tests/test_industry_view.py::test_a_stocks_own_industry_tie_leaves_the_stock_out_and_needs_three_others",
             "tests/test_industry_view.py::test_another_industry_is_named_only_when_it_explains_more_and_reaches_the_higher_bar",
             "tests/test_industry_view.py::test_the_thresholds_are_the_ones_the_module_states_and_rare_by_chance",
-            "tests/test_industry_view_page.py::test_the_industry_card_prints_the_industrys_median_and_the_stocks_tie_to_the_others_in_it",
-            "tests/test_industry_view_page.py::test_another_industry_is_named_with_its_share_and_a_way_to_it",
+            "tests/test_industry_view_page.py::test_the_industry_row_gives_the_stocks_tie_to_the_others_in_it_and_the_industrys_month",
+            "tests/test_industry_view_page.py::test_another_industry_is_a_row_with_its_share_and_a_way_to_it",
             "tests/test_industry_view_page.py::test_every_published_industry_figure_follows_from_its_members",
         ),
     ),
@@ -1664,18 +1694,18 @@ CLAIMS: tuple[Claim, ...] = (
         id="context.industry_medians",
         surface=DRILLDOWN,
         asserts=(
-            "In the Industries section and on a stock's Industry card, an industry's one- and "
-            "three-month move is the median of its member stocks' moves in the run, members are "
-            "listed in rank order, each stock is in one industry (Yahoo Finance's), and the "
-            "all-stocks figure is the median over every stock with a one-month move."
+            "In the Industries section and on a stock's What moves this stock card, an industry's "
+            "one- and three-month move is the median of its member stocks' moves in the run, "
+            "members are listed in rank order, each stock is in one industry (Yahoo Finance's), "
+            "and the all-stocks figure is the median over every stock with a one-month move."
         ),
         made_true_by="industry_view:industries",
         checked_by=(
-            "tests/test_industry_view.py::test_industry_figures_are_medians_and_members_are_in_rank_order",
-            "tests/test_industry_view.py::test_without_a_price_series_the_industries_and_their_ties_are_still_there_and_no_commodity_is_claimed",
-            "tests/test_industry_view_page.py::test_the_industry_card_prints_the_industrys_median_and_the_stocks_tie_to_the_others_in_it",
-            "tests/test_industry_view_page.py::test_the_section_lists_each_commodity_and_each_industry_under_its_sector_and_tags_only_the_tied",
-            "tests/test_industry_view_page.py::test_opening_an_industry_prints_its_members_in_the_payloads_order_with_their_own_figures",
+            "tests/test_industry_view.py::test_industry_figures_are_medians_members_are_in_rank_order_and_links_are_the_researched_ones",
+            "tests/test_industry_view.py::test_without_a_price_series_or_any_research_the_industries_and_their_ties_are_still_there",
+            "tests/test_industry_view_page.py::test_the_industry_row_gives_the_stocks_tie_to_the_others_in_it_and_the_industrys_month",
+            "tests/test_industry_view_page.py::test_the_section_lists_each_commodity_and_each_industry_under_its_sector_with_what_it_is_tied_to",
+            "tests/test_industry_view_page.py::test_opening_an_industry_prints_its_links_and_its_members_in_the_payloads_order_with_their_own_figures",
             "tests/test_industry_view_page.py::test_every_published_industry_figure_follows_from_its_members",
         ),
     ),

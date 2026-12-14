@@ -5,16 +5,20 @@ those are very closely alligned with commodities like oil". Measured on the publ
 oil's weekly moves explained 49% of one's and 36% of the other's beyond the market's, and nothing
 on either stock's page said so. The same night: "add gold and copper too. if there are any stocks
 in there that have significant ties to any commodity or industry, those should be added and
-connected to the stock".
+connected to the stock". And then: "make sure they are accurate ... you should do research online
+and like pin each one" - so a link is stated from ``industry_links.json``, researched and sourced,
+and the statistic is shown beside it; a tie no source explains is never printed.
 
 These tests hold the arithmetic the page's sentences describe - claims ``context.commodity_tie``,
-``context.commodity_price``, ``context.industry_tie`` and ``context.industry_medians`` - and the
+``context.commodity_price``, ``context.industry_tie``, ``context.industry_medians`` and
+``context.researched_links`` - and the
 line that keeps it context: no scoring module imports it. The page's printing of the figures is
 ``tests/test_industry_view_page.py``.
 """
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from datetime import date
@@ -31,7 +35,7 @@ import industry_view as iv  # noqa: E402
 import market_context as mc  # noqa: E402
 
 WEEKS = pd.date_range("2025-12-12", periods=53, freq="W-FRI")
-OIL, GOLD, COPPER = iv.COMMODITIES
+OIL, GAS, GOLD, COPPER = iv.COMMODITIES
 
 
 def _series(seed: int, n: int = 52, scale: float = 0.03) -> pd.Series:
@@ -169,7 +173,7 @@ def test_the_market_build_carries_each_commodity_and_survives_any_ones_failure(m
     monkeypatch.setattr(mc, "fetch_series", lambda sid, session=None, today=None: _px(600) if sid == iv.OIL_ID else flat)
     monkeypatch.setattr(mc, "fetch_futures", lambda sym, today=None: _px(600, lo=3000, hi=3700) if sym == "GC=F" else _px(600, lo=4, hi=5.4))
     out = mc.build(today=date(2026, 12, 14), write=False)
-    assert list(out["commodities"]) == ["oil", "gold", "copper"] and "oil" not in out
+    assert list(out["commodities"]) == ["oil", "gas", "gold", "copper"] and "oil" not in out
     assert out["commodities"]["oil"]["last"] == 84.0 and out["commodities"]["gold"]["last"] == 3700.0
     assert out["commodities"]["copper"]["d"] and not set(out["errors"]) & {"DCOILWTICO", "GC=F", "HG=F"}
 
@@ -185,7 +189,7 @@ def test_the_market_build_carries_each_commodity_and_survives_any_ones_failure(m
     monkeypatch.setattr(mc, "fetch_series", no_oil)
     monkeypatch.setattr(mc, "fetch_futures", no_copper)
     out = mc.build(today=date(2026, 12, 14), write=False)
-    assert list(out["commodities"]) == ["gold"] and {"DCOILWTICO", "HG=F"} <= set(out["errors"])
+    assert list(out["commodities"]) == ["gas", "gold"] and {"DCOILWTICO", "HG=F"} <= set(out["errors"])
     assert len(out["series"]) == len(mc.SERIES)
 
 
@@ -213,11 +217,76 @@ def test_the_futures_fetch_caches_and_serves_a_stale_cache_rather_than_failing(m
         mc.fetch_futures("GC=F", download=lambda sym: closes.iloc[:10])      # ten closes is not a series
 
 
+# --------------------------------------------------------------------------- the researched links
+def _link(driver, key, role, why="Its revenue is the price of what it produces.", source="https://example.org/a", name="Agency"):
+    return {"driver": driver, "key": key, "role": role, "why": why, "source": source, "source_name": name}
+
+
+def test_a_link_needs_a_source_a_sentence_and_a_known_role_or_it_is_dropped(tmp_path):
+    f = tmp_path / "links.json"
+    f.write_text(json.dumps({"researched": "2026-12-13", "industries": {
+        "Drillers": {"links": [_link("crude oil", "oil", "sells"), _link("lithium", "lithium", "sells"),
+                               _link("gold", "gold", "likes"), _link("copper", "copper", "buys", source="a blog"),
+                               _link("natural gas", "gas", "buys", why="")]},
+        "Software": {"links": []}},
+        "stocks": {"ODD": {"links": [_link("jet fuel", "oil", "buys")]}, "NONE": {"links": []}}}), encoding="utf-8")
+    got = iv.load_links(f)
+    assert got["researched"] == "2026-12-13"
+    assert got["industries"]["Drillers"] == [
+        {"d": "crude oil", "k": "oil", "r": "sells", "w": "Its revenue is the price of what it produces.",
+         "s": "https://example.org/a", "sn": "Agency"},
+        {"d": "lithium", "k": None, "r": "sells", "w": "Its revenue is the price of what it produces.",
+         "s": "https://example.org/a", "sn": "Agency"}], "no price series for lithium: stated, not measured"
+    assert got["industries"]["Software"] == [], "researched and none found is kept: it is a finding"
+    assert got["stocks"] == {"ODD": [{"d": "jet fuel", "k": "oil", "r": "buys", "w": "Its revenue is the price of what it produces.",
+                                      "s": "https://example.org/a", "sn": "Agency"}],
+                             "NONE": []}, "a company set apart with no links: its industry's do not describe it"
+    assert iv.load_links(tmp_path / "absent.json") == {"industries": {}, "stocks": {}, "researched": None}
+    f.write_text("{not json", encoding="utf-8")
+    assert iv.load_links(f)["industries"] == {}, "an unreadable file is no links, never a failed build"
+
+
+def test_the_committed_links_are_complete_sourced_and_free_of_advice_language():
+    import stock_summary
+    raw = json.loads(iv.LINKS_PATH.read_text(encoding="utf-8"))
+    got = iv.load_links()
+    assert got["researched"] and len(got["industries"]) >= 100
+    n = 0
+    for field in ("industries", "stocks"):
+        for name, v in raw[field].items():
+            kept = got[field].get(name, [])
+            assert len(kept) == len(v["links"]) <= 3, (name, "a link the loader drops should not be in the file")
+            for x in kept:
+                n += 1
+                assert x["s"].startswith("https://") and x["sn"] != "source" and x["r"] in iv.ROLES, (name, x)
+                assert 3 <= len(x["w"].split()) <= 20 and x["w"].endswith("."), (name, x["w"])
+                assert not stock_summary.advice_terms_in(x["w"] + " " + x["d"]), (name, x["w"])
+    assert n >= 20
+    keys = {c["k"] for c in iv.COMMODITIES}
+    used = {x["k"] for links in list(got["industries"].values()) + list(got["stocks"].values()) for x in links if x["k"]}
+    assert used <= keys and "oil" in used
+
+
 # --------------------------------------------------------------------------- the generator's side
 LOADS = {"OILA": ("oil", 0.6), "OILB": ("oil", 0.5), "OILC": ("oil", 0.4), "OILD": ("oil", 0.45),
          "AIRA": ("oil", -0.5), "GOLDA": ("gold", 0.9), "MIXA": ("both", 0.5)}
 INDUSTRY = {"OIL": "Oil Producers", "AIR": "Airlines", "GOL": "Gold", "MIX": "Mining", "DRL": "Drillers",
             "ODD": "Farm Products", "MKT": "Software"}
+
+
+def _links() -> dict:
+    """What research pinned in this made-up world. Mining is pinned to gold and lithium only, so the
+    oil its one stock also follows is a price pattern nothing explains; Drillers are pinned to oil
+    though their prices do not follow it; Software was researched and has none; one Software
+    company is pinned apart from its industry; Farm Products was never researched."""
+    f = lambda d, k, r: {"d": d, "k": k, "r": r, "w": "Because.", "s": "https://example.org", "sn": "Agency"}   # noqa: E731
+    return {"researched": "2026-12-13",
+            "industries": {"Oil Producers": [f("crude oil", "oil", "sells"), f("natural gas", "gas", "sells")],
+                           "Airlines": [f("jet fuel", "oil", "buys"), f("crude oil", "oil", "buys")],
+                           "Gold": [f("gold", "gold", "sells")],
+                           "Mining": [f("lithium", None, "sells"), f("gold", "gold", "sells")],
+                           "Drillers": [f("crude oil", "oil", "tied")], "Software": []},
+            "stocks": {"MKT7": [f("gold", "gold", "buys")], "GONE": [f("gold", "gold", "buys")], "OILD": []}}
 
 
 def _universe():
@@ -253,32 +322,40 @@ def _universe():
     return detail, table, {"commodities": blocks}
 
 
-def test_attach_writes_what_the_tie_returns_for_each_commodity_at_the_threshold_only():
+def test_a_tie_is_written_only_for_a_commodity_research_pins_and_at_any_size():
     detail, table, market = _universe()
     rets = iv.weekly_returns(detail)
     mkt = rets.median(axis=1)
     want = {}
     for k, b in market["commodities"].items():
         w = iv.weekly_moves(b, pd.DatetimeIndex(WEEKS)).reindex(rets.index)
-        want[k] = {t: iv.tie(rets[t], mkt, w) for t in rets}
-    block = iv.attach(detail, table, market)
-    for t in detail:
-        expect = sorted(([k, round(want[k][t]["s"], 3), 52] for k in ("oil", "gold")
-                         if abs(round(want[k][t]["s"], 3)) >= iv.TIE_THRESHOLD), key=lambda x: -abs(x[1]))
-        assert detail[t]["ctx"].get("tie", []) == expect, t
-        assert "ot" not in detail[t]["ctx"] and "on" not in detail[t]["ctx"]
-    tie = lambda t: {x[0]: x[1] for x in detail[t]["ctx"].get("tie", [])}          # noqa: E731
-    assert all(tie(t).get("oil", 0) > 0 for t in ("OILA", "OILB", "OILC", "OILD")) and tie("AIRA")["oil"] < 0
-    assert tie("GOLDA")["gold"] > 0.4 and "oil" not in tie("GOLDA")
-    assert set(tie("MIXA")) == {"oil", "gold"} and abs(detail["MIXA"]["ctx"]["tie"][0][1]) >= abs(detail["MIXA"]["ctx"]["tie"][1][1])
-    tied = [t for t in detail if detail[t]["ctx"].get("tie")]
-    assert len(tied) <= 10, tied                             # 7 built in; 45 unrelated: ~0 by chance
-    # the market block: summaries in the page's order, no daily history, counts that add up
+        want[k] = {t: round(iv.tie(rets[t], mkt, w)["s"], 3) for t in rets}
+    block = iv.attach(detail, table, market, _links())
+    tie = lambda t: detail[t]["ctx"].get("tie")                           # noqa: E731
+    # pinned and measured: the share as measured, one entry a commodity, in the links' order
+    for t in ("OILA", "OILB", "OILC"):
+        assert tie(t) == [["oil", want["oil"][t], 52]] and want["oil"][t] >= iv.TIE_THRESHOLD, "gas has no series here"
+    # set apart from its industry with no link of its own: nothing is stated, whatever its price did
+    assert tie("OILD") is None and want["oil"]["OILD"] >= iv.TIE_THRESHOLD
+    assert tie("AIRA") == [["oil", want["oil"]["AIRA"], 52]] and want["oil"]["AIRA"] <= -iv.TIE_THRESHOLD, "two links, one key"
+    assert tie("GOLDA") == [["gold", want["gold"]["GOLDA"], 52]]
+    # pinned to gold only: the oil it also follows is a price pattern no source explains
+    assert tie("MIXA") == [["gold", want["gold"]["MIXA"], 52]] and want["oil"]["MIXA"] >= iv.TIE_THRESHOLD
+    # pinned, and the price has not followed it: still written, so the page can say so
+    assert tie("DRLA") == [["oil", want["oil"]["DRLA"], 52]] and abs(want["oil"]["DRLA"]) < iv.TIE_THRESHOLD
+    # a company pinned apart from its industry; its industry, researched, has none
+    assert tie("MKT7") == [["gold", want["gold"]["MKT7"], 52]] and tie("MKT3") is None and tie("ODD") is None
+    unexplained = sum(1 for k in want for t, v in want[k].items()
+                      if abs(v) >= iv.TIE_THRESHOLD and (tie(t) is None or k not in [x[0] for x in tie(t)]))
+    assert block["price_only"] == unexplained >= 1
+    assert all("ot" not in s["ctx"] and "on" not in s["ctx"] for s in detail.values())
+    # the market block: summaries in the page's order, no daily history; "tied" counts researched links
     assert [m["k"] for m in market["commodities"]] == ["oil", "gold"]
-    for m in market["commodities"]:
-        assert "d" not in m and "v" not in m and m["measured"] == 52
-        assert m["tied"] == sum(1 for t in detail if m["k"] in tie(t))
-    assert block["measured"] == 52 and block["tied"] == len(tied)
+    by = {m["k"]: m for m in market["commodities"]}
+    assert all("d" not in m and "v" not in m and m["measured"] == 52 for m in by.values())
+    assert by["oil"]["tied"] == 3 + 1 + 4 and by["gold"]["tied"] == 1 + 1 + 1
+    assert block["measured"] == 52 and block["tied"] == 3 + 1 + 1 + 1 + 4 + 1 and block["researched"] == "2026-12-13"
+    assert block["stocks"] == {"MKT7": _links()["stocks"]["MKT7"], "OILD": []}, "only companies in this run"
     assert (block["tie_threshold"], block["ind_threshold"], block["min_weeks"], block["min_others"]) == (0.2, 0.3, 40, 3)
 
 
@@ -311,7 +388,7 @@ def test_another_industry_is_named_only_when_it_explains_more_and_reaches_the_hi
     assert raw["DRLA"]["other"] is None or raw["DRLA"]["other"][0] != "Drillers", "never its own industry"
     assert all(v["other"] is None or v["other"][0] not in ("Airlines", "Gold", "Mining", "Farm Products")
                for v in raw.values()), "an industry of fewer than three stocks has no median to move with"
-    iv.attach(detail, table, market)
+    iv.attach(detail, table, market, _links())
     ctx = lambda t: detail[t]["ctx"]                          # noqa: E731
     assert ctx("ODD")["ix"] == ["Drillers", round(best["s"], 3), 52] and best["s"] >= iv.IND_THRESHOLD and "io" not in ctx("ODD")
     assert ctx("DRLA")["io"] == [round(raw["DRLA"]["own"]["s"], 3), 52] and "ix" not in ctx("DRLA")
@@ -323,48 +400,42 @@ def test_another_industry_is_named_only_when_it_explains_more_and_reaches_the_hi
     assert sum(1 for t in detail if t.startswith("MKT") and ctx(t).get("ix")) <= 1, "0.30 is rare by chance"
 
 
-def test_industry_figures_are_medians_and_members_are_in_rank_order():
+def test_industry_figures_are_medians_members_are_in_rank_order_and_links_are_the_researched_ones():
     detail, table, market = _universe()
-    rets = iv.weekly_returns(detail)
-    mkt = rets.median(axis=1)
-    oil_w = iv.weekly_moves(market["commodities"]["oil"], pd.DatetimeIndex(WEEKS)).reindex(rets.index)
-    block = iv.attach(detail, table, market)
+    links = _links()
+    block = iv.attach(detail, table, market, links)
     by = {r["n"]: r for r in block["list"]}
     assert set(by) == set(INDUSTRY.values())
     oil_ind = by["Oil Producers"]
     assert oil_ind["t"] == ["OILD", "OILC", "OILB", "OILA"] and oil_ind["sec"] == "Energy"       # ranks 49..52
     for key in ("r1m", "r3m"):
         assert oil_ind[key] == round(float(np.median([detail[t]["ctx"][key] for t in oil_ind["t"]])), 4)
-    # an industry is marked when at least half its stocks are tied one way: a count, from their marks
-    n_with = sum(1 for t in oil_ind["t"] if round(iv.tie(rets[t], mkt, oil_w)["s"], 3) >= iv.TIE_THRESHOLD)
-    assert oil_ind["tie"] == [["oil", 1, n_with]] and n_with == 4
-    assert by["Airlines"]["tie"] == [["oil", -1, 1]] and by["Gold"]["tie"] == [["gold", 1, 1]]
-    assert sorted(x[:2] for x in by["Mining"]["tie"]) == [["gold", 1], ["oil", 1]]
-    assert "tie" not in by["Drillers"], "no stock tied, no mark"
-    n_soft = sum(1 for t in by["Software"]["t"] if detail[t]["ctx"].get("tie"))
-    assert n_soft < 20 and "tie" not in by["Software"], "fewer than half is not a mark"
-    detail2, table2, market2 = _universe()
-    for t in ("OILC", "OILD"):
-        detail2[t]["industry"] = "Software"                  # 2 tied of 42: still no mark
-    for t in ("OILB",):
-        detail2[t]["industry"] = "Airlines"                  # one with, one against, of two: both marks
-    by2 = {r["n"]: r for r in iv.attach(detail2, table2, market2)["list"]}
-    assert "tie" not in by2["Software"] and sorted(by2["Airlines"]["tie"]) == [["oil", -1, 1], ["oil", 1, 1]]
     assert block["all"]["n"] == 52
     assert block["all"]["r1m"] == round(float(np.median([detail[t]["ctx"]["r1m"] for t in detail])), 4)
+    for name in INDUSTRY.values():
+        if name in links["industries"]:
+            assert by[name]["lk"] == links["industries"][name], name
+    assert by["Software"]["lk"] == [], "researched, none found: a finding the page may state"
+    assert "lk" not in by["Farm Products"], "never researched: the page says nothing rather than 'none found'"
+    assert all("tie" not in r for r in block["list"]), "an industry's mark is its researched link, not a count of prices"
 
 
-def test_without_a_price_series_the_industries_and_their_ties_are_still_there_and_no_commodity_is_claimed():
+def test_without_a_price_series_or_any_research_the_industries_and_their_ties_are_still_there():
     detail, table, _ = _universe()
     market = {"series": {}}
-    block = iv.attach(detail, table, market)
-    assert len(block["list"]) == len(INDUSTRY) and all("tie" not in r for r in block["list"])
-    assert all("tie" not in s["ctx"] for s in detail.values()) and "commodities" not in market
-    assert block["tied"] == 0 and block["measured"] == 0
+    block = iv.attach(detail, table, market, _links())
+    assert len(block["list"]) == len(INDUSTRY) and "commodities" not in market
+    assert all("tie" not in s["ctx"] for s in detail.values()), "a link with no price series is stated, not measured"
+    assert block["tied"] == 11 and block["measured"] == 0 and block["price_only"] == 0
     assert detail["ODD"]["ctx"]["ix"][0] == "Drillers", "the industry ties need no commodity"
-    assert iv.attach({}, [], None) is None
+    detail, table, market = _universe()
+    block = iv.attach(detail, table, market, {"industries": {}, "stocks": {}, "researched": None})
+    assert block["tied"] == 0 and "stocks" not in block and "researched" not in block
+    assert all("tie" not in s["ctx"] for s in detail.values()) and all("lk" not in r for r in block["list"])
+    assert [m["tied"] for m in market["commodities"]] == [0, 0], "no research, no link: a price pattern alone names nothing"
+    assert iv.attach({}, [], None, _links()) is None
     detail["OILA"]["industry"] = None                        # a stock with no industry is in none
-    assert "OILA" not in [t for r in iv.attach(detail, table, None)["list"] for t in r["t"]]
+    assert "OILA" not in [t for r in iv.attach(detail, table, None, _links())["list"] for t in r["t"]]
 
 
 # --------------------------------------------------------------------------- context, never score
