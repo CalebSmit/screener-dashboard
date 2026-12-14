@@ -50,6 +50,10 @@ Two things still outrank this file, and neither is negotiable:
   **Second reader done 2026-12-14:** all 150 links read twice; none refuted, 25 sentences rewritten down to what the page says (`research/2026-12-13-commodity-ties.md` section 10). ~~Open: 13 links wait on a newer filing~~ - **moved 2026-12-14 (06:00)**, each read on the newer filing
   and by a second reader (2 sentences narrowed to the page). Open: 14 links still cite a 2017-2022
   filing - `plan/industry-view.md` queue item 0.
+  **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
+  Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
+  sells can raise that score - the trap behind APA and CF, from
+  `research/2026-12-14-commodity-exposure-in-a-sector-relative-score.md` (score unchanged).
   **Researched 2026-12-14 (06:00): should the score itself correct for commodity exposure?** No -
   `research/2026-12-14-commodity-exposure-in-a-sector-relative-score.md`. No risk model, index or
   manager found scores a stock's commodity beta; the one study pricing it found the sign flipped around

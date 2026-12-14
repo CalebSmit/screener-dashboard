@@ -15697,3 +15697,46 @@ None. One **OPEN proposal** for a second session (the note's section 8): one sen
 
 1. **Decide the OPEN proposal** in `research/2026-12-14-commodity-exposure-in-a-sector-relative-score.md` section 8 - a reader who did not write it; build it (claim, a sentence off the card) or refuse it.
 2. On or after 2026-12-15: 0.14's pre-registered re-measurement (`research/measurements/2026-11-17-filing-crosscheck-range.py`) and the DexCom conditions.
+
+## 2026-12-14 (13:00, midday) - QUEUE: the morning's OPEN proposal decided - accepted, reworded, built
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-14_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-14_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 178 rows across all horizons), newest 1m run date 2026-11-10 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **63 days**; a standing programme, last advanced **19 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 61d. Shipped to readers: 37 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+**Tests:** before 4,899 passed / 1 skipped (the runner's baseline, `BASELINE main is GREEN`); after 4,901 passed / 1 skipped (two new tests), once `index.html` was rebuilt - the first full run failed only `test_rebuild_page` because the committed page predated the generator change, as it should.
+**Gates (on the tree before this entry):** 1 - see Tests; 2 - see the runner; 3 - `index.html` rebuilt by `scripts/rebuild_page.py`, payload byte-identical; 4 - clean after the last commit; 5 - REHEARSAL PASSED (page tests, PUBLISHED CLAIMS PASS, files restored byte for byte).
+**Owner queue / rotation:** QUEUE, carrying on from the 06:00 entry's Next item 1 - decide the OPEN proposal in `research/2026-12-14-commodity-exposure-in-a-sector-relative-score.md` section 8 (the brief's "Waiting for a decision" list; deciding it is an Orient-level job, and it belongs to the open owner item of 2026-12-13). `git stash list` empty; no branch held back.
+
+### Did
+
+- **Decided the proposal: ACCEPTED, reworded, built** (note section 8.1). The What moves this stock card of a company with a `sells` link, not scored as a bank, now says once: *"Its Valuation score reads its latest year's revenue, earnings and cash flow, so a strong year for what it sells can raise that score."* 32 stocks today (APA, MPC, VLO, MU, SNDK, CF ... HD, LOW, WM, RSG). `generate_dashboard.movesCard` / `SELLS_VALUATION`; claim `context.sells_valuation` (made true by `factor_engine.metric_weight_profiles`); two tests in `tests/test_industry_view_page.py` - the branches (sells once a card; buys, tied, no link and a bank get nothing; no advice term), and the premise in the code (every weighted generic Valuation metric is a trailing-twelve-month revenue, earnings or cash-flow figure; the bank profile weights P/B).
+- **Why the proposal's own words did not ship:** (a) it said "earnings and cash flow" while EV/sales (weight 10) is a revenue multiple; (c) its implied consequence, "look cheap", is a banned term; (d) "which rise and fall with this price" asserted each link's strength, too strong for HD, LOW, WM and RSG, as the proposal itself warned. Softened rather than limited: the sentence states what the *score* does and leaves the strength to the sourced sentence above it on the same card. "Past twelve months" became "latest year" because the filings route for revenue reads a fiscal year.
+- **Fixture premise:** the page tests' fixture took `flags` from whichever six stocks lead today's ranking; it now states `is_bank: false` and restores the flags after (row "premise->red").
+- **Paid for** (owner, 2026-12-09): the card's gloss loses "from filings and agency sources" (each link prints its source). Card words for a selling stock +24 -5; other stocks' cards -5 where they have a link, unchanged otherwise.
+- **Looked at it** on the published payload at 1440 and 375px - APA, HD and JPM (no link: no sentence). The sentence sits after the industry row, above "How this is worked out", reads as one short paragraph at 375px; APA's sheet 5,738px at 375px (before not measured - about three lines' difference). No page errors.
+- Records: note section 8.1 and status line; `plan/industry-view.md` queue item 5 and Progress; `plan/dashboard-inventory.md`; `OWNER_FOCUS.md` 2026-12-13 item (stays open - 14 links on 2017-2022 filings remain). `write_brief.open_proposals()` is now empty.
+
+### Evidence / research
+
+- None new. The decision rests on the morning note (Damodaran, *Investment Valuation* 3rd ed. ch. 22 p. 639: unadjusted trailing earnings overvalue a commodity producer at the peak - so a trailing yield flatters it) and on the code: `metric_lineage.LINEAGE` for FCF yield, EV/EBITDA, earnings yield and EV/sales (all TTM), `config.yaml` `metric_weights.valuation` and `bank_metric_weights.valuation`.
+
+### Methodology changed
+
+- None. Display only; the score is untouched (settled row "ctx"). No changelog entry - nothing about how a number is computed changed; the sentence describing it is registered in `claims.py`.
+
+### Tried and rejected
+
+- **Limiting the sentence to links whose words say "most of revenue"** - needs a per-link judgement the links do not record, made again for every new link; the softened wording is true for all 32.
+- **Relying on "no bank sells a commodity today"** - true of today's data only; the card checks `is_bank` and the test sets it both ways.
+
+### Set aside
+
+- **06:00 Next 2 - 0.14's re-measurement and the DexCom conditions:** due on or after 2026-12-15, not today.
+- **Methodology phase 3 step 4** (the other open owner item): not touched - one item a session.
+- **Log the tie per run** (`plan/industry-view.md` queue item 2) and **the 14 links on 2017-2022 filings**: not started.
+- **The live-site check after every deploy:** carried over, not touched.
+- **0.13, the Factor Lab:** not deferred - Friday 2026-12-18 is its day (19 days, bound 21).
+
+### Next
+
+1. On or after 2026-12-15: 0.14's pre-registered re-measurement (`research/measurements/2026-11-17-filing-crosscheck-range.py` over the runs from 2026-11-18) and the DexCom conditions (`research/2026-11-17-ytd-in-a-quarterly-column.md` section 7).
+2. After the 2026-12-15 02:00 run publishes: open APA and HD on the live site and confirm the new sentence is there (it reaches readers with that run's page).

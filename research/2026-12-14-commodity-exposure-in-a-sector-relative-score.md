@@ -260,7 +260,8 @@ belongs to a portfolio, not to a ranking. The trap the owner met is real and doc
 commodity peak a trailing valuation flatters the producer - and the evidence-backed response today is
 to say so where the link is shown.
 
-**Proposal status: OPEN** - on the What moves this stock card, for a stock with a revenue-side link
+**Proposal status: ACCEPTED and BUILT 2026-12-14 (13:00 session), reworded** - see section 8.1. The
+proposal as written: on the What moves this stock card, for a stock with a revenue-side link
 (`r: "sells"`), add one sentence: *"Its Valuation score reads the past twelve months' earnings and
 cash flow, which rise and fall with this price."* Register it in `claims.py` against the code that
 makes it true (`config.yaml` Valuation metrics: FCF yield, EV/EBITDA, earnings yield, EV/sales, all
@@ -275,6 +276,48 @@ product"), Weyerhaeuser, Casey's (gasoline, "most of its revenue"), Waste Manage
 (recycled materials). "Rise and fall with this price" is too strong for Home Depot, Lowe's and the two
 waste haulers; the decider should either limit the sentence to links whose own words say the
 commodity is most of revenue, or soften it - and say which, with the per-link reasoning.
+
+### 8.1 Decision (2026-12-14, 13:00 scheduled session - a reader who did not write the proposal)
+
+**Accepted, with the sentence reworded.** Built in `generate_dashboard.movesCard`, claim
+`context.sells_valuation`, tests in `tests/test_industry_view_page.py`. The card now reads, once,
+after the industry rows: *"Its Valuation score reads its latest year's revenue, earnings and cash
+flow, so a strong year for what it sells can raise that score."* The four checks:
+
+- **(a) True of every weighted Valuation metric?** Yes for the generic profile: FCF yield (45),
+  EV/EBITDA (25), earnings yield (20), EV/sales (10) are each a trailing-twelve-month flow over
+  enterprise value or market cap (`metric_lineage.LINEAGE`), none averaged over a cycle. The proposed
+  "earnings and cash flow" left out EV/sales, a **revenue** multiple - so "revenue" was added. "The past
+  twelve months" became "its latest year" because the filings route for revenue
+  (`filed_revenue.wire`, on only when Yahoo serves none) reads a fiscal year; "latest year" is true of
+  both. **Banks:** their profile is P/B 60 and earnings yield 40, and P/B is a balance, not a flow, so
+  the sentence would be false for one. None of the 32 is a bank today, but that is the day's data
+  (row "premise->red"): the card checks `flags.is_bank` itself, and a test sets the flag both ways.
+  `test_the_valuation_the_sentence_describes_is_flows_over_the_latest_year` fails if a non-flow metric
+  gains generic Valuation weight.
+- **(b) 32 sheets.** Confirmed on the 2026-12-14 payload: 32 stocks carry a `sells` link (13 Energy,
+  8 Materials, 3 power producers, 2 memory makers, HD, LOW, WY, CASY, WM, RSG).
+- **(c) Advice language.** The proposal's implied consequence - that a peak year makes the stock "look
+  cheap" - cannot be said: "cheap" is in `stock_summary.BANNED_TERMS`. "Can raise that score" says what
+  the arithmetic does, about the score, not the stock. `advice_terms_in` finds nothing in it ("sells"
+  is not "sell" on a word boundary); asserted in the test.
+- **(d) Too strong for HD, LOW, WM, RSG?** "Which rise and fall with this price" asserted the strength
+  of each link, and for a retailer whose lumber is "a staple product" or a hauler that "earns more from
+  the recyclables ... when recycled-material prices rise" it said more than the source. **Softened, not
+  limited:** the new sentence states only what the *score* does with the figures and leaves the
+  strength to the sourced sentence printed above it on the same card ("Revenue is the price of the oil
+  it produces" for APA; "swings in its price move revenue and margins" for HD). "Can raise" is true for
+  all 32: each link's own sentence says revenue, earnings or margins move with that price, and every
+  weighted Valuation input is one of those flows. Limiting to "most of revenue" was rejected because
+  it needs a judgement per link that the links do not record (only Casey's and a few others say
+  "most"), and a 33rd link would need it made again.
+- **Paid for** (owner, 2026-12-09): the gloss's "from filings and agency sources" was cut - every link
+  already prints its source by name with a link. Card words for a selling stock: +24 for the sentence,
+  -5 for the cut.
+
+Looked at on the live payload at 1440 and 375px (APA, HD, and JPM, which shows no sentence): the
+sentence sits after the industry row, above "How this is worked out"; APA's sheet at 375px 5,738px after (before not measured; the change is about three lines at that
+width).
 
 ## 9. What was and was not read
 
