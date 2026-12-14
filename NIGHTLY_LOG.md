@@ -15480,3 +15480,57 @@ None. Context only: no score, weight or rank changes, `config.yaml` is untouched
 4. Methodology phase 3 step 4 (carried over).
 
 **After the merge** (`74bfd5b`, tag `good/2026-12-13-owner-industry-view`; `origin/main` had not moved). Pages built it in 43 s. Asked for as a browser asks, all five files are whole: `index.html` 265,181 bytes compressed, `dashboard_data.js` 468,048, `dashboard_context.js` 459,469, `dashboard_detail.js` 1,077,410, `signals.json` 1,376. Looked at live at 1440 and 375: 498 rows, no sideways scroll, no console errors; "Industries" is in the bar (with ten links "Diagnostics" is under More) and the section reads "The industry view arrives with the next data run." - the committed payload has no `industries` block, so **no stock carries the oil note on the live site until Monday's 02:00 run publishes.** A stock's sheet opens as before (six context cards, no errors). `logs/.owner-session` removed.
+
+
+## 2026-12-13 (owner-run, late) - Owner item: gold and copper beside crude oil; each stock's ties to its own and other industries
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-13_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-11_013331.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 177 rows across all horizons), newest 1m run date 2026-11-10 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **62 days**; a standing programme, last advanced **18 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 60d. Shipped to readers: 34 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+Third owner-run session of the day, straight after the industry view merged. Owner: *"add gold and copper too. if there are any stocks in there that have significant ties to any commodity or industry, those should be added and connected to the stock"*.
+
+### Gates
+
+- Gate 1: **4,896 passed, 3 skipped** (277 s, parallel) at `4901cd2`.
+- Gate 2: DRY-RUN PASSED. Gate 3: `index.html` 1,037,756 bytes; `node --check` exit 0 on all three payload files. Gate 4: clean.
+- Gate 5: **REHEARSAL PASSED** (381 page tests; PUBLISHED CLAIMS: PASS, 2,609 passed, 1 skipped). It printed `ENGINE CHANGED` (`industry_view.py`, `market_context.py` since the run was scored; no scoring change). The rehearsal's market file has no commodity series, so its one skip is the published commodity-tie test; **that test and the other 21 in `tests/test_industry_view_page.py` were run by hand against a build with all three series: 22 passed.**
+
+### Did
+
+- **Twelve commodities measured under a rule written first** (`research/measurements/2026-12-13-commodity-and-industry-ties.py`: same statistic, same 0.20, ship only with at least three stocks at the threshold). Shown: **crude oil, gold, copper**. Left out: gasoline, silver, platinum (clear the count but repeat crude and gold - weekly moves correlate 0.76 to 0.88); natural gas, aluminum, wheat, soybeans (0 stocks), corn (1); lumber (no series).
+- **`industry_view.py`** now runs the statistic against every series in `COMMODITIES` and every industry's median weekly move. Per stock: `ctx.tie` (commodities at 0.20, strongest first), `ctx.io` (share explained by the other stocks in its own industry, the stock left out, three others needed), `ctx.ix` (another industry at **0.30** that explained more than its own). `ties_to()` does one series against every stock in a matrix pass and a test holds it equal to `tie()`.
+- **`market_context.py`**: `fetch_futures` (Yahoo `GC=F`, `HG=F`; cached under `data/market/`, a stale cache served rather than failing); `build()` writes `commodities`. Crude stays on FRED spot. **A futures bar from a session still trading is not a close** - weekend-dated bars and any bar dated on or after the fetch day are dropped (the probe's last gold bar was dated Sunday).
+- **The page.** The first-screen note, the card and the teaser name every commodity ("Moves with copper and gold", "Moves with gold, against crude oil"); the card has a paragraph a commodity with price, unit and date. The Industry card says how much the rest of the industry explained of the stock's moves and, where another industry explained more, names it with a button to it. The Industries section opens with a three-row commodity table in place of the oil paragraph; the member table's last column is "Moves with".
+- **An industry's mark is now a count** ("6 of these 9 moved with crude oil", marked at half or more), not a median of figures the page does not print. A reader can count the marks in the table.
+- Claims `context.commodity_tie`, `context.commodity_price`, `context.industry_tie` (new), `context.industry_medians`; nine page sentences in `DASHBOARD_SENTENCES`.
+
+### Evidence
+
+- **Local build from the newest run with all three series:** 36 stocks carry a commodity note - crude 29, gold 5 (NEM +0.68, FCX +0.35, ALB +0.31, MOS +0.28, MRNA +0.22), copper 5 (FCX +0.50, NVDA +0.28, MU +0.23, ALB +0.21, NEM +0.20); three carry two. Own-industry share on 385 stocks (APA 0.83); another industry named on 99 (CF: Oil & Gas E&P 0.53; Exxon and Chevron: Oil & Gas E&P 0.79; Caterpillar: Electrical Equipment & Parts 0.53).
+- **The 0.30 bar for another industry was set after the first count and before reading the names.** At 0.20 the probe found 1,473 stock-industry pairs over 362 stocks, which is not a note. 0.30 is a two-sided 3e-5 a test; the strongest of 69 industries reaches it by chance for about one stock in 500, the commodity note's own standard. Stated as such in the research note, section 8.
+- **The real payload caught what the fixtures did not:** a stock whose industry explained 0.4% of its moves printed "0.4%". The sentence now prints from 1%.
+- **Looked at, 1440 and 375, before and after.** Home at 375px as loaded **4,781px -> 4,760px**; words as loaded 723 -> 722 (375), 1,616 -> 1,600 (1440). No sideways scroll at either width, no console errors; the member table's two-commodity row fits at 375px.
+
+### Methodology changed
+
+None. Context only: no score, weight or rank changes, `config.yaml` is untouched, `kpis.methodology_version` does not move.
+
+### Tried and rejected
+
+- **Gasoline, silver, platinum** as further notes: a second and third note on the same stocks for the same reason.
+- **Crude on futures** instead of FRED spot: signed shares correlate 0.986 and the flag sets differ on 9 stocks near the line; no reason to change the published series.
+- **Naming every industry at 0.20:** 362 stocks. Not a note.
+- **Publishing every stock's sub-threshold share** so an industry median could be checked: three more figures a row. A count of the marks already shown does the job.
+
+### Set aside
+
+- Previous Next 1 (read Monday's 02:00 run) - not yet possible; it is still Next 1 and now covers more.
+- Previous Next 2 (log the tie per run in `data/context_log/`) - not started; the owner's follow-up came first.
+- Previous Next 3 (live-site check after every deploy) and 4 (Methodology phase 3 step 4) - not started, same reason.
+- Factor Lab (0.13): Friday's work; **Friday 2026-12-18 has to ship an experiment** (18 days against a bound of 21).
+
+### Next
+
+1. **Read the 02:00 run on Monday 2026-12-14**: its "Industry view:" line (expect three commodities with counts near 29 / 5 / 5, and the futures price dated Friday 12-11), the brief, and the live page at 1440 and 375. First payload to carry any of this, and the first time the published-payload tests run in the publish gate. If Yahoo serves no futures that night the page shows crude alone and `errors` names the symbol.
+2. `plan/industry-view.md` queue item 2: log the ties per run in `data/context_log/`.
+3. Queue item 8: shorten the two-commodity card (both sentences are registered claims).
+4. The live-site check after every deploy; Methodology phase 3 step 4 (both carried over).

@@ -104,6 +104,34 @@ def fetch_series(sid: str, session=None, today: date | None = None) -> pd.Series
     return read_series_csv(path.read_text(encoding="utf-8"))
 
 
+def fetch_futures(symbol: str, today: date | None = None, download=None) -> pd.Series:
+    """Daily closes of one Yahoo Finance futures symbol (front month, unadjusted), cached like a
+    FRED series: reused while fresh, and a stale cache is served rather than failing. Used for the
+    commodities FRED has no free daily series for (gold, copper; ``industry_view.COMMODITIES``)."""
+    today = today or date.today()
+    path = _cache_path(symbol.replace("=", "_"))
+    fresh = path.exists() and (time.time() - path.stat().st_mtime) < MAX_AGE_HOURS * 3600
+    if not fresh:
+        try:
+            if download is None:
+                import yfinance as yf
+
+                def download(sym):
+                    return yf.Ticker(sym).history(period="2y", auto_adjust=False)["Close"]
+            closes = download(symbol).dropna()
+            if len(closes) < 60:
+                raise ValueError(f"only {len(closes)} closes")
+            idx = pd.to_datetime(closes.index)
+            idx = idx.tz_localize(None) if idx.tz is not None else idx
+            DATA_DIR.mkdir(parents=True, exist_ok=True)
+            path.write_text("observation_date,close\n" + "".join(
+                f"{d.strftime('%Y-%m-%d')},{float(v)!r}\n" for d, v in zip(idx, closes.to_numpy())), encoding="utf-8")
+        except Exception as e:  # noqa: BLE001 - a stale cache is better than no price
+            if not path.exists():
+                raise RuntimeError(f"Yahoo {symbol} unavailable and no cache: {e}") from e
+    return read_series_csv(path.read_text(encoding="utf-8"))
+
+
 def read_series_csv(text: str) -> pd.Series:
     df = pd.read_csv(io.StringIO(text))
     s = pd.to_numeric(df.iloc[:, 1], errors="coerce")
@@ -316,15 +344,21 @@ def build(today: date | None = None, session=None, write: bool = True) -> dict:
         errors["SAHMREALTIME"] = str(e)[:200]
     if sahm is None and "UNRATE" in raw:
         sahm, sahm_basis = sahm_indicator(raw["UNRATE"]), "revised"
-    # Crude oil, for each stock's tie to it and the industry view (industry_view.py, 2026-12-13).
-    # Its own key, not a row of SERIES: it is a price, read as a percentage change, and its daily
-    # history is what the generator measures the ties from. One more series that may fail alone.
-    oil = {}
-    try:
-        import industry_view
-        oil = industry_view.oil_block(fetch_series(industry_view.OIL_ID, session=session, today=today))
-    except Exception as e:  # noqa: BLE001
-        errors["DCOILWTICO"] = str(e)[:200]
+    # Commodity prices, for each stock's ties and the industry view (industry_view.py, 2026-12-13).
+    # Their own key, not rows of SERIES: each is a price, read as a percentage change, and its
+    # daily history is what the generator measures the ties from. Each may fail alone.
+    commodities = {}
+    import industry_view
+    for spec in industry_view.COMMODITIES:
+        sid = spec.get("fred") or spec["yahoo"]
+        try:
+            series = (fetch_series(sid, session=session, today=today) if spec.get("fred")
+                      else fetch_futures(sid, today=today))
+            block = industry_view.commodity_block(spec, series, today=today)
+            if block:
+                commodities[spec["k"]] = block
+        except Exception as e:  # noqa: BLE001
+            errors[sid] = str(e)[:200]
     out = {
         "as_of": today.isoformat(),
         "source": "FRED, Federal Reserve Bank of St. Louis (fred.stlouisfed.org)",
@@ -335,8 +369,8 @@ def build(today: date | None = None, session=None, write: bool = True) -> dict:
         "factor_notes": FACTOR_NOTES,
         "errors": errors,
     }
-    if oil:
-        out["oil"] = oil
+    if commodities:
+        out["commodities"] = commodities
     if write:
         OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
         OUT_PATH.write_text(json.dumps(out, indent=1), encoding="utf-8")

@@ -34,9 +34,14 @@ Two things still outrank this file, and neither is negotiable:
   either way. A tied stock now says so on the first screen of its page, in a card under Before you decide
   and on its My Holdings card; every stock has an Industry card; the home page has an **Industries**
   section (each industry's companies in rank order, recent moves, crude oil). Context only - the score is
-  untouched. **It reaches the live site with the first data run after 2026-12-13.** What it does not do:
-  it measures oil only (gold and copper miners carry no note), one year of weekly data, and "moved with",
-  not "because of". Queue: `plan/industry-view.md`; evidence: `research/2026-12-13-commodity-ties.md`.
+  untouched. **It reaches the live site with the first data run after 2026-12-13.**
+  **Later the same night** - owner: *"add gold and copper too. if there are any stocks in there that
+  have significant ties to any commodity or industry, those should be added and connected to the
+  stock"*. Done: gold and copper beside crude (twelve commodities tried under a rule written first;
+  the other nine repeat these three or flag nothing). 36 stocks carry a note - crude 29, gold 5,
+  copper 5. Each stock's Industry card now says how much the rest of its industry explained of its
+  moves, and names another industry where that one explained more (99 stocks; CF: Oil & Gas E&P 53%).
+  What it does not do: one year of weekly data, and "moved with", not "because of". Queue: `plan/industry-view.md`; evidence: `research/2026-12-13-commodity-ties.md`.
 
 - **2026-12-09 - Fewer words, everywhere.** Owner, in chat: *"there is just way too many words
   everywhere. everything needs to be consise and to the point."* Measured that morning at 1440px, words a

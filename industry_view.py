@@ -26,10 +26,22 @@ Two things are built here, both from what the page already carries plus one publ
 module may import this one (``tests/test_industry_view.py``). The tie says how a price *has* moved;
 it does not say the company is good or bad, nor where oil goes next.
 
+**Second pass, the same night** (owner: *"add gold and copper too. if there are any stocks in there
+that have significant ties to any commodity or industry, those should be added and connected to
+the stock"*). The same statistic now runs against every series in ``COMMODITIES`` and against
+every industry's median weekly move. Twelve commodities were tried under a rule written before the
+run (``research/measurements/2026-12-13-commodity-and-industry-ties.py``): crude oil, gold and
+copper are shown; gasoline, silver and platinum passed the count but repeat crude and gold; natural
+gas, aluminum, corn, wheat and soybeans flag nothing. For industries a stock's page gives the share
+its **own** industry's moves explained (the stock left out of that median), and names **another**
+industry only when that one explained more, at ``IND_THRESHOLD``.
+
 ``TIE_THRESHOLD`` was set from the size of chance, before the page was built: with about 52 weekly
 moves, a share of 0.20 or more arises by chance about six times in ten thousand (simulated in the
 note's measurement script), so well under one of ~500 notes should be an accident - for stocks
-that move independently, which stocks in one sector do not. It is not tuned to which names it shows. One year
+that move independently, which stocks in one sector do not. ``IND_THRESHOLD`` is higher for the
+same reason, not a different one: the industry named is the strongest of about 69, and 0.30 keeps
+that at about one stock in 500 by chance (a two-sided 3e-5 a test, times 69). It is not tuned to which names it shows. One year
 of weekly data is the limit of what the page carries; the note says the window it used.
 """
 
@@ -39,48 +51,75 @@ import numpy as np
 import pandas as pd
 
 OIL_ID = "DCOILWTICO"
-OIL_LABEL = "Crude oil (WTI)"
-OIL_SOURCE = "FRED series DCOILWTICO (U.S. Energy Information Administration), dollars a barrel"
-TIE_THRESHOLD = 0.20     # |signed share| at which a stock's page says so
+OIL_LABEL = "Crude oil"
+OIL_SOURCE = "FRED series DCOILWTICO, West Texas Intermediate spot"
+# The commodities shown, in the page's order. ``fred`` is a FRED series id, ``yahoo`` a Yahoo
+# Finance front-month futures symbol; both are free and need no key.
+COMMODITIES = (
+    {"k": "oil", "label": OIL_LABEL, "short": "Oil", "unit": "a barrel", "fred": OIL_ID, "source": OIL_SOURCE},
+    {"k": "gold", "label": "Gold", "short": "Gold", "unit": "an ounce", "yahoo": "GC=F",
+     "source": "front-month gold futures, Yahoo Finance GC=F"},
+    {"k": "copper", "label": "Copper", "short": "Copper", "unit": "a pound", "yahoo": "HG=F",
+     "source": "front-month copper futures, Yahoo Finance HG=F"},
+)
+TIE_THRESHOLD = 0.20     # |signed share| at which a stock's page names a commodity
+IND_THRESHOLD = 0.30     # share at which a stock's page names an industry other than its own
 MIN_WEEKS = 40           # weekly moves needed in common before a tie is measured at all
-STALE_DAYS = 4           # a week whose newest oil price is older than this is not used
+MIN_OTHERS = 3           # an industry's median needs this many stocks other than the one measured
+STALE_DAYS = 4           # a week whose newest commodity price is older than this is not used
 KEEP_DAYS = 430          # daily history kept in data/market_context.json for the generator
 
 
-# --------------------------------------------------------------------------- the oil series
-def oil_block(raw: pd.Series) -> dict:
-    """What ``market_context.build`` stores for crude oil: the latest price, its change over one,
-    three and twelve months as fractions, and the daily history the ties are measured from."""
+# --------------------------------------------------------------------------- the price series
+def commodity_block(spec: dict, raw: pd.Series, today=None) -> dict:
+    """What ``market_context.build`` stores for one commodity: the latest price, its change over
+    one, three and twelve months as fractions, and the daily history the ties are measured from.
+    A futures bar dated on a weekend or on/after ``today`` is a session still trading, not a
+    close, and is left out - every quote says when it was taken."""
     s = raw.dropna()
     s = s[s > 0]                      # WTI settled below zero on 2020-04-20; a log needs a price
+    if spec.get("yahoo"):
+        s = s[s.index.dayofweek < 5]
+        if today is not None:
+            s = s[s.index < pd.Timestamp(today)]
     if s.empty:
         return {}
     last_d, last = s.index[-1], float(s.iloc[-1])
-    out = {"id": OIL_ID, "label": OIL_LABEL, "source": OIL_SOURCE,
-           "last": round(last, 2), "date": last_d.strftime("%Y-%m-%d")}
+    out = {"k": spec["k"], "label": spec["label"], "short": spec["short"], "unit": spec["unit"],
+           "source": spec["source"], "last": round(last, 2), "date": last_d.strftime("%Y-%m-%d")}
+    if spec.get("fred"):
+        out["id"] = spec["fred"]
     for tag, days in (("c1m", 30), ("c3m", 91), ("c1y", 365)):
         prior = s.loc[s.index <= last_d - pd.Timedelta(days=days)]
         if len(prior):
             out[tag] = round(last / float(prior.iloc[-1]) - 1, 4)
     keep = s.loc[s.index >= last_d - pd.Timedelta(days=KEEP_DAYS)]
     out["d"] = [d.strftime("%Y-%m-%d") for d in keep.index]
-    out["v"] = [round(float(v), 2) for v in keep.values]
+    out["v"] = [round(float(v), 4) for v in keep.values]
     return out
 
 
-def oil_weekly(oil: dict | None, weeks: pd.DatetimeIndex) -> pd.Series:
-    """Crude oil's log return between consecutive ``weeks``, from the price on or before each.
+def oil_block(raw: pd.Series) -> dict:
+    """``commodity_block`` for crude oil."""
+    return commodity_block(COMMODITIES[0], raw)
+
+
+def weekly_moves(block: dict | None, weeks: pd.DatetimeIndex) -> pd.Series:
+    """A commodity's log return between consecutive ``weeks``, from the price on or before each.
     A week whose newest price is more than ``STALE_DAYS`` old has none (FRED runs a few days
     behind), and neither has the week after it."""
-    if not oil or not oil.get("d") or not oil.get("v") or len(weeks) < 2:
+    if not block or not block.get("d") or not block.get("v") or len(weeks) < 2:
         return pd.Series(dtype=float)
-    s = pd.Series(oil["v"], index=pd.to_datetime(oil["d"]), dtype=float).sort_index()
+    s = pd.Series(block["v"], index=pd.to_datetime(block["d"]), dtype=float).sort_index()
     level = []
     for w in weeks:
         prior = s.loc[s.index <= w]
         ok = len(prior) and (w - prior.index[-1]).days <= STALE_DAYS
         level.append(float(prior.iloc[-1]) if ok else np.nan)
     return np.log(pd.Series(level, index=weeks)).diff()
+
+
+oil_weekly = weekly_moves
 
 
 # --------------------------------------------------------------------------- the tie
@@ -92,8 +131,9 @@ def _resid(y: np.ndarray, x: np.ndarray) -> np.ndarray:
 
 def tie(stock: pd.Series, market: pd.Series, oil: pd.Series, min_weeks: int = MIN_WEEKS) -> dict | None:
     """``{"s": signed share, "n": weeks}``: the squared correlation of the stock's weekly return
-    with oil's, the market's taken out of both, carrying the correlation's sign. ``None`` when
-    there are fewer than ``min_weeks`` weeks in common or any of the three did not move."""
+    with the other series', the market's taken out of both, carrying the correlation's sign.
+    ``None`` when there are fewer than ``min_weeks`` weeks in common or any of the three did not
+    move. ``oil`` is any weekly series: a commodity's moves or an industry's median."""
     df = pd.concat([stock.rename("r"), market.rename("m"), oil.rename("o")], axis=1, join="inner").dropna()
     if len(df) < min_weeks:
         return None
@@ -107,6 +147,44 @@ def tie(stock: pd.Series, market: pd.Series, oil: pd.Series, min_weeks: int = MI
     if not np.isfinite(c):
         return None
     return {"s": float(np.sign(c) * c * c), "n": int(len(df))}
+
+
+def ties_to(series: pd.Series, rets: pd.DataFrame, market: pd.Series, min_weeks: int = MIN_WEEKS) -> dict:
+    """``tie`` of every column of ``rets`` with one series: ``{column: {"s", "n"}}``. The same
+    numbers as calling ``tie`` a column at a time (a test holds them equal); the columns with no
+    gap on the usable weeks go through one matrix pass, because the industry ties are ~34,000
+    pairs and the generator runs on every build."""
+    out: dict = {}
+    if rets.empty:
+        return out
+    x = series.reindex(rets.index)
+    ok = (x.notna() & market.reindex(rets.index).notna()).to_numpy()
+    if ok.sum() < min_weeks:
+        return out
+    sub = rets.loc[ok]
+    whole = sub.columns[sub.notna().all(axis=0).to_numpy()]
+    xv, mv = x[ok].to_numpy(dtype=float), market.reindex(rets.index)[ok].to_numpy(dtype=float)
+    if len(whole) and np.var(xv) > 0 and np.var(mv) > 0:
+        A = np.column_stack([mv, np.ones_like(mv)])
+        P = A @ np.linalg.pinv(A)
+        xr = xv - P @ xv
+        Y = sub[whole].to_numpy(dtype=float)
+        R = Y - P @ Y
+        if np.var(xr) > 0:
+            xc = xr - xr.mean()
+            Rc = R - R.mean(axis=0)
+            den = np.sqrt((Rc ** 2).sum(axis=0) * (xc ** 2).sum())
+            with np.errstate(divide="ignore", invalid="ignore"):
+                c = (Rc * xc[:, None]).sum(axis=0) / den
+            live = (Y.var(axis=0) > 0) & (R.var(axis=0) > 0) & np.isfinite(c)
+            for t, ci, good in zip(whole, c, live):
+                if good:
+                    out[t] = {"s": float(np.sign(ci) * ci * ci), "n": int(ok.sum())}
+    for t in sub.columns.difference(whole):
+        got = tie(rets[t], market, x, min_weeks)
+        if got:
+            out[t] = got
+    return out
 
 
 def weekly_returns(stock_detail: dict) -> pd.DataFrame:
@@ -126,49 +204,86 @@ def weekly_returns(stock_detail: dict) -> pd.DataFrame:
     return pd.DataFrame(cols).sort_index().iloc[1:]
 
 
+def _series_for(block: dict | None, rets: pd.DataFrame) -> pd.Series:
+    w = weekly_moves(block, rets.index.insert(0, rets.index[0] - pd.Timedelta(days=7)))
+    return w.reindex(rets.index)
+
+
 def ties(stock_detail: dict, oil: dict | None) -> dict:
-    """``{ticker: {"s", "n"}}`` for every stock with enough weeks; empty without an oil series."""
+    """``{ticker: {"s", "n"}}`` against one commodity block, for every stock with enough weeks;
+    empty without a series."""
     rets = weekly_returns(stock_detail)
     if rets.empty:
         return {}
-    o = oil_weekly(oil, rets.index.insert(0, rets.index[0] - pd.Timedelta(days=7)))
-    o = o.reindex(rets.index)
-    if o.notna().sum() < MIN_WEEKS:
-        return {}
-    market = rets.median(axis=1)
-    out = {}
-    for t in rets:
-        got = tie(rets[t], market, o)
-        if got:
-            out[t] = got
-    return out
+    return ties_to(_series_for(oil, rets), rets, rets.median(axis=1))
 
 
 # --------------------------------------------------------------------------- the industries
-def _median(vals) -> float | None:
-    vals = [float(v) for v in vals if v is not None and np.isfinite(v)]
-    return round(float(np.median(vals)), 4) if vals else None
-
-
-def industries(stock_detail: dict, table_data: list) -> dict:
-    """Every industry: its sector, its tickers in rank order, and the median one- and three-month
-    price move and oil tie of its stocks - beside the same medians for every stock."""
+def _groups(stock_detail: dict, table_data: list) -> tuple[dict, dict]:
+    """``(rank by ticker, tickers by industry)`` for the ranked stocks that name an industry."""
     rank = {r.get("Ticker"): r.get("Rank") for r in table_data or []}
     groups: dict[str, list] = {}
     for t, s in stock_detail.items():
         name = (s.get("industry") or "").strip()
         if name and rank.get(t) is not None:
             groups.setdefault(name, []).append(t)
+    return rank, groups
+
+
+def industry_ties(rets: pd.DataFrame, market: pd.Series, groups: dict) -> dict:
+    """``{ticker: {"own": {"s", "n"} | None, "other": (industry, {"s", "n"}) | None}}``.
+
+    ``own`` is the tie to the median weekly move of the **other** stocks in the stock's industry,
+    measured when there are at least ``MIN_OTHERS`` of them. ``other`` is the industry, not its
+    own and with at least ``MIN_OTHERS`` stocks, whose median explained the largest share of the
+    stock's moves in the same direction - whatever its size; the caller applies ``IND_THRESHOLD``."""
+    out = {t: {"own": None, "other": None} for t in rets}
+    if rets.empty:
+        return out
+    for name in sorted(groups):
+        members = [t for t in groups[name] if t in rets]
+        if len(members) >= MIN_OTHERS:
+            outside = rets.drop(columns=members)
+            for t, got in ties_to(rets[members].median(axis=1), outside, market).items():
+                best = out[t]["other"]
+                if got["s"] > 0 and (best is None or got["s"] > best[1]["s"]):
+                    out[t]["other"] = (name, got)
+        if len(members) - 1 >= MIN_OTHERS:
+            for t in members:
+                out[t]["own"] = tie(rets[t], market, rets[[m for m in members if m != t]].median(axis=1))
+    return out
+
+
+def _median(vals) -> float | None:
+    vals = [float(v) for v in vals if v is not None and np.isfinite(v)]
+    return round(float(np.median(vals)), 4) if vals else None
+
+
+def industries(stock_detail: dict, table_data: list, measured: dict | None = None) -> dict:
+    """Every industry: its sector, its tickers in rank order, the median one- and three-month
+    price move of its stocks - beside the same medians for every stock - and, under ``tie``,
+    ``[commodity key, +1 or -1, count]`` for each commodity at least half of its stocks are tied
+    to in one direction at ``TIE_THRESHOLD``: a count a reader can make from the members' own
+    marks. ``measured`` is ``{commodity key: {ticker: signed share}}``, rounded as published."""
+    rank, groups = _groups(stock_detail, table_data)
     ctx = lambda t: stock_detail[t].get("ctx") or {}                      # noqa: E731
     rows = []
     for name in sorted(groups):
         ts = sorted(groups[name], key=lambda t: (rank[t], t))
         sectors = [stock_detail[t].get("sector") for t in ts if stock_detail[t].get("sector")]
         row = {"n": name, "sec": max(set(sectors), key=sectors.count) if sectors else "", "t": ts}
-        for key in ("r1m", "r3m", "ot"):
+        for key in ("r1m", "r3m"):
             med = _median(ctx(t).get(key) for t in ts)
             if med is not None:
                 row[key] = med
+        tied = []
+        for k, by in (measured or {}).items():
+            for sign in (1, -1):
+                n = sum(1 for t in ts if by.get(t) is not None and by[t] * sign >= TIE_THRESHOLD)
+                if n and 2 * n >= len(ts):
+                    tied.append([k, sign, n])
+        if tied:
+            row["tie"] = sorted(tied, key=lambda x: -x[2])
         rows.append(row)
     ranked = [t for t in stock_detail if rank.get(t) is not None]
     everyone = {"n": len(ranked)}
@@ -176,22 +291,63 @@ def industries(stock_detail: dict, table_data: list) -> dict:
         med = _median(ctx(t).get(key) for t in ranked)
         if med is not None:
             everyone[key] = med
-    return {"list": rows, "all": everyone, "tie_threshold": TIE_THRESHOLD, "min_weeks": MIN_WEEKS}
+    return {"list": rows, "all": everyone, "tie_threshold": TIE_THRESHOLD, "ind_threshold": IND_THRESHOLD,
+            "min_weeks": MIN_WEEKS, "min_others": MIN_OTHERS}
 
 
 def attach(stock_detail: dict, table_data: list, market: dict | None) -> dict | None:
-    """Write each stock's tie into its ``ctx`` (``ot`` the signed share, ``on`` the weeks used),
-    strip the daily oil history from the market block (the page needs the summary only), and
-    return the industries block. Call before the weekly dates are shared out of ``ctx.wk``."""
-    oil = (market or {}).get("oil")
-    measured = ties(stock_detail, oil) if oil else {}
-    for t, got in measured.items():
-        c = stock_detail[t].setdefault("ctx", {})
-        c["ot"], c["on"] = round(got["s"], 3), got["n"]
-    if oil:
-        oil.pop("d", None)
-        oil.pop("v", None)
-        oil["measured"] = len(measured)
-        oil["tied"] = sum(1 for g in measured.values() if abs(round(g["s"], 3)) >= TIE_THRESHOLD)
-    block = industries(stock_detail, table_data)
-    return block if block["list"] else None
+    """Write each stock's ties into its ``ctx``, replace the market block's commodity histories
+    with their summaries, and return the industries block. Call before the weekly dates are
+    shared out of ``ctx.wk``.
+
+    Per stock: ``tie`` - ``[[commodity key, signed share, weeks], ...]`` for the commodities at
+    ``TIE_THRESHOLD``, strongest first; ``io`` - ``[share, weeks]`` against its own industry;
+    ``ix`` - ``[industry, share, weeks]`` for another industry at ``IND_THRESHOLD`` that explained
+    more than its own. ``market["commodities"]`` becomes a list in ``COMMODITIES`` order, each
+    with ``measured`` and ``tied`` counts and no daily history."""
+    blocks = (market or {}).get("commodities") or {}
+    if isinstance(blocks, list):                     # already summarised: nothing to measure from
+        blocks = {}
+    rets = weekly_returns(stock_detail)
+    mkt = rets.median(axis=1) if not rets.empty else None
+    measured: dict = {}
+    summaries = []
+    for spec in COMMODITIES:
+        b = blocks.get(spec["k"])
+        if not b:
+            continue
+        got = ties_to(_series_for(b, rets), rets, mkt) if mkt is not None else {}
+        measured[spec["k"]] = {t: round(g["s"], 3) for t, g in got.items()}
+        for t, g in got.items():
+            if abs(round(g["s"], 3)) >= TIE_THRESHOLD:
+                stock_detail[t].setdefault("ctx", {}).setdefault("tie", []).append([spec["k"], round(g["s"], 3), g["n"]])
+        summary = {k: v for k, v in b.items() if k not in ("d", "v")}
+        summary["measured"] = len(got)
+        summary["tied"] = sum(1 for v in measured[spec["k"]].values() if abs(v) >= TIE_THRESHOLD)
+        summaries.append(summary)
+    for s in stock_detail.values():
+        if (s.get("ctx") or {}).get("tie"):
+            s["ctx"]["tie"].sort(key=lambda x: -abs(x[1]))
+    if market is not None:
+        if summaries:
+            market["commodities"] = summaries
+        else:
+            market.pop("commodities", None)
+    block = industries(stock_detail, table_data, measured)
+    if not block["list"]:
+        return None
+    if mkt is not None:
+        _, groups = _groups(stock_detail, table_data)
+        for t, got in industry_ties(rets, mkt, groups).items():
+            c = stock_detail[t].setdefault("ctx", {})
+            own = got["own"]
+            if own:
+                c["io"] = [round(own["s"], 3), own["n"]]
+            if got["other"]:
+                name, g = got["other"]
+                share = round(g["s"], 3)
+                if share >= IND_THRESHOLD and (not own or share > round(own["s"], 3)):
+                    c["ix"] = [name, share, g["n"]]
+    block["measured"] = len({t for by in measured.values() for t in by})
+    block["tied"] = sum(1 for s in stock_detail.values() if (s.get("ctx") or {}).get("tie"))
+    return block

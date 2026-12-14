@@ -1,15 +1,18 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
-**2026-12-13 (owner-run; crude oil ties and the Industries section):**
-- **Payload (all in `dashboard_context.js`, built by `industry_view.attach`):** per stock `ctx.ot` (signed
-  share of its weekly moves crude oil's explained beyond the market's, 3 dp) and `ctx.on` (weeks);
-  `market.oil` (`last`, `date`, `c1m`, `c3m`, `c1y`, `measured`, `tied`, `source`); top-level
-  `industries` = `{list: [{n, sec, t: [tickers in rank order], r1m, r3m, ot}], all: {n, r1m, r3m},
-  tie_threshold, min_weeks}`. Nothing in `dashboard_data.js` changed. The page states a tie only at
-  `industries.tie_threshold` (0.20).
+**2026-12-13 (owner-run; commodity and industry ties and the Industries section - the payload as of the
+late session; the first version's `ctx.ot` / `market.oil` were never published):**
+- **Payload (all in `dashboard_context.js`, built by `industry_view.attach`):** per stock `ctx.tie`
+  (`[[commodity key, signed share, weeks], ...]`, only at 0.20, strongest first), `ctx.io` (`[share,
+  weeks]` against the other stocks in its industry) and `ctx.ix` (`[industry, share, weeks]`, another
+  industry at 0.30 that explained more); `market.commodities` (a list: `k`, `label`, `short`, `unit`,
+  `source`, `last`, `date`, `c1m`, `c3m`, `c1y`, `measured`, `tied`); top-level `industries` = `{list:
+  [{n, sec, t: [tickers in rank order], r1m, r3m, tie: [[key, +1/-1, count]]}], all: {n, r1m, r3m},
+  tie_threshold, ind_threshold, min_weeks, min_others, measured, tied}`. Nothing in `dashboard_data.js`
+  changed. The engine applies the thresholds; the page prints what it is given.
 - **Sheet:** `#modal-tie` under the Stands out box holds `tieNote(s.ctx)` - "Moves with / against crude
   oil. The score has no input for the price of oil." - a button to the card (`goToTie`); empty for an
-  untied stock. Before you decide gains `tieCard` (`#ctx-oil`, tied stocks only) and `industryCard`
+  untied stock. Before you decide gains `tieCard` (`#ctx-tie`, tied stocks only) and `industryCard`
   (`.ctx-ind`, every stock with an industry; "See the industry" -> `goToIndustry`). `ctxBits` puts the
   tie first, so the teaser and a My Holdings card carry it.
 - **Home:** `#sec-industries` ("Industries"), collapsed like Market backdrop, drawn on first open by
@@ -21,8 +24,18 @@
   says "The industry view arrives with the next data run."
 - On a phone the member table is fixed-layout and a long company name ends in an ellipsis. 375px home
   as loaded 4,679px -> 4,781px; words 712 -> 723. `tests/test_industry_view.py`,
-  `tests/test_industry_view_page.py`; claims `context.oil_tie`, `context.oil_price`,
-  `context.industry_medians`. Queue: `plan/industry-view.md`.
+  `tests/test_industry_view_page.py`; claims `context.commodity_tie`, `context.commodity_price`,
+  `context.industry_tie`, `context.industry_medians`. Queue: `plan/industry-view.md`.
+- **Later the same night - gold, copper and industry ties.** The note, card and teaser name every
+  commodity a stock is tied to ("Moves with copper and gold", "Moves with gold, against crude oil";
+  `tieWords`, card `#ctx-tie`, one paragraph a commodity with its price, unit and date). The Industry
+  card adds the share the other stocks in the industry explained (`ctx.io`, from 1%) and, where
+  another industry explained more at 30%, names it with a second "See ..." button (`ctx.ix`). The
+  section opens with a commodity table (`.in-comm`: price, one- and three-month change, stocks tied)
+  in place of the oil paragraph; the member table's last column is "Moves with" (each commodity at the
+  threshold, e.g. "+50% copper"; a dash otherwise); an industry's line counts its tied stocks. Tile
+  chart: the three commodities' one-month moves. Meta line: "113 industries · 36 stocks tied to a
+  commodity". 375px home as loaded 4,781px -> 4,760px; words 723 -> 722.
 
 **2026-12-10 (06:00 session; revenue from the filings):**
 - **`kpis.revenue_source`** (`filed_revenue.page_state`): `{"source": "yahoo"}` normally; when the run read
