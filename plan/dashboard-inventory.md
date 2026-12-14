@@ -13,7 +13,9 @@
 - **Sheet:** `tieNote(s)` (first screen: "Revenue tied to crude oil and natural gas"), one card
   `movesCard` (`#ctx-tie`, "What moves this stock", every stock with an industry): a row per link
   (`.mv-row`: name, role, bar, share, the commodity's month; then the sentence, a verdict on the
-  price, the source link), a row for its industry and for another industry, the definition folded
+  price, the source link), a row for its industry and for another industry, then - for a company with
+  a `sells` link, not a bank - one sentence that its Valuation reads the latest year's flows
+  (`SELLS_VALUATION`, claim `context.sells_valuation`, 2026-12-14), the definition folded
   under "How this is worked out" (`.ctx-why`), the caveat always shown. `tieCard` and `industryCard` are gone.
 - **Home:** the commodity table's Stocks column counts companies with a link; an industry's row
   carries its links as a tag and, opened, a line per link with its source.

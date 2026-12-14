@@ -98,7 +98,8 @@ The bullets below describe the first two passes where they still hold.
    neutralise in the score (no practitioner scores commodity beta, its premium changed sign; within-
    industry ranking cannot reach Energy under the 10-peer floor). It ends in an **OPEN proposal**: one
    sentence on the card of a stock that sells a commodity, saying its Valuation reads trailing figures
-   that move with that price. A second session decides it. Next Monday candidate: normalised earnings
+   that move with that price. **Decided and built 2026-12-14 (13:00), reworded** (note section 8.1;
+   claim `context.sells_valuation`). Next Monday candidate: normalised earnings
    for commodity producers (its section 10).
 6. **The Industries section:** each stock's tie to its own industry is on its What moves this stock card (the Industry card before 2026-12-14) since
    2026-12-13. Still open: a "moved together" figure per industry in the section itself, and each
@@ -131,3 +132,7 @@ The bullets below describe the first two passes where they still hold.
   to a newer filing. Note section 10. No page change; the sentences reach readers with the payload.
 - **2026-12-14 (06:00, scheduled):** queue item 1 read (as expected) and item 5 researched - disclose,
   do not neutralise; one OPEN proposal for the card. No page change.
+- **2026-12-14 (13:00, scheduled):** the proposal decided - accepted, reworded ("cheap" is banned;
+  "rise and fall with this price" overstated HD, LOW, WM, RSG). One sentence on the card of the 32
+  stocks that sell a commodity, not for a bank; the gloss loses "from filings and agency sources".
+  APA's sheet at 375px 5,738px.

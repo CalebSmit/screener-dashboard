@@ -12146,6 +12146,7 @@ def _js_context() -> str:
     function joinAnd(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
     const ROLE_WORD = { sells: 'Revenue tied to', buys: 'Costs tied to', tied: 'Tied to' };
     const ROLE_SUB = { sells: 'its revenue', buys: 'a major cost', tied: 'tied to it' };
+    const SELLS_VALUATION = 'Its Valuation score reads its latest year&rsquo;s revenue, earnings and cash flow, so a strong year for what it sells can raise that score.';
     function linkWords(links) {
         const parts = [];
         ['sells', 'buys', 'tied'].forEach(r => { const d = links.filter(x => x.r === r).map(x => escapeHtml(x.d)); if (d.length) parts.push(ROLE_WORD[r] + ' ' + joinAnd(d)); });
@@ -12203,9 +12204,14 @@ def _js_context() -> str:
             h += mvRow(escapeHtml(c.ix[0]), 'another industry', c.ix[1], o ? o.r1m : null, '') +
                 '<p class="mv-why">It has moved more with this industry than with its own. <button type="button" class="ctx-ind-go" data-ind="' + escapeHtml(c.ix[0]) + '" onclick="goToIndustry(this.dataset.ind)">See ' + escapeHtml(c.ix[0]) + '</button></p>';
         }
+        // A company that sells a commodity: its Valuation reads trailing flows, which carry that
+        // price (claim context.sells_valuation; research/2026-12-14-commodity-exposure-in-a-sector-
+        // relative-score.md section 8). Not for a bank: its Valuation is P/B and earnings yield.
+        const s = D.stock_detail[ticker] || {}, sells = links.some(x => x.r === 'sells') && !(s.flags && s.flags.is_bank);
+        if (sells) h += '<p class="mv-why mv-val">' + SELLS_VALUATION + '</p>';
         // the definition opens from a heading (enhanceWhy); the caveat stays on the card
         return h + '<p class="ctx-why" data-head="How this is worked out">Share is how much of this stock&rsquo;s weekly moves each explained over the past year, the market&rsquo;s move taken out of both; a striped bar moved the opposite way. 1 month is that commodity&rsquo;s or industry&rsquo;s own move.</p>' +
-            '<p class="ctx-line ctx-gloss">' + (links.length ? 'Links are researched for ' + (I.stocks && I.stocks[ticker] ? 'this company' : 'its industry') + ', from filings and agency sources. ' : '') + 'Bars show how prices moved, not why.</p></div>';
+            '<p class="ctx-line ctx-gloss">' + (links.length ? 'Links are researched for ' + (I.stocks && I.stocks[ticker] ? 'this company' : 'its industry') + '. ' : '') + 'Bars show how prices moved, not why.</p></div>';
     }
     function inRows() {
         if (!IN_ROW) { IN_ROW = {}; (D.table_data || []).forEach(r => { IN_ROW[r.Ticker] = r; }); }

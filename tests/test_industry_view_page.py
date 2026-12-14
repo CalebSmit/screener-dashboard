@@ -147,6 +147,7 @@ FIXTURE_JS = """() => {
                   { tie: [['oil', -0.284, 52]] },
                   { tie: [['gold', 0.31, 52]] } ];
     t.forEach((k, i) => { const s = D.stock_detail[k], c = Object.assign({}, s.ctx || {});
+        s.flags = Object.assign({}, s.flags || {}, { is_bank: false });     // stated, never inherited from the day's stock
         delete c.tie; delete c.io; delete c.ix;
         s.ctx = Object.assign(c, ctx[i], { r1m: [-0.034, 0.004, -0.071, 0.055, 0.02, 0.042][i] }); });
     IND_SRC = null;
@@ -156,11 +157,13 @@ FIXTURE_JS = """() => {
 
 @pytest.fixture()
 def fixture(page):
-    saved = page.evaluate("() => { window.__ind = [D.industries, D.market, JSON.stringify(D.table_data.slice(0, 6).map(r => D.stock_detail[r.Ticker].ctx || null))]; return 1; }")
+    saved = page.evaluate("() => { window.__ind = [D.industries, D.market, JSON.stringify(D.table_data.slice(0, 6).map(r => D.stock_detail[r.Ticker].ctx || null)), "
+                          "JSON.stringify(D.table_data.slice(0, 6).map(r => D.stock_detail[r.Ticker].flags || null))]; return 1; }")
     assert saved == 1
     tickers = page.evaluate(FIXTURE_JS)
     yield tickers
-    page.evaluate("""() => { const [i, m, c] = window.__ind; D.industries = i; D.market = m;
+    page.evaluate("""() => { const [i, m, c, f] = window.__ind; D.industries = i; D.market = m;
+        JSON.parse(f).forEach((x, k) => { const s = D.stock_detail[D.table_data[k].Ticker]; if (x === null) delete s.flags; else s.flags = x; });
         JSON.parse(c).forEach((x, k) => { const s = D.stock_detail[D.table_data[k].Ticker]; if (x === null) delete s.ctx; else s.ctx = x; });
         IND_SRC = null; IN_DONE = false; document.getElementById('industries-body').innerHTML = ''; }""")
 
@@ -171,8 +174,11 @@ HEAD = "What moves this stock Share of its moves 1 month "
 # the definition opens from "How this is worked out"; the caveat after it is always on the card
 _SHARE = (" Share is how much of this stock’s weekly moves each explained over the past year, the market’s move taken "
           "out of both; a striped bar moved the opposite way. 1 month is that commodity’s or industry’s own move.")
-GLOSS = _SHARE + " Links are researched for its industry, from filings and agency sources. Bars show how prices moved, not why."
-GLOSS_OWN = _SHARE + " Links are researched for this company, from filings and agency sources. Bars show how prices moved, not why."
+GLOSS = _SHARE + " Links are researched for its industry. Bars show how prices moved, not why."
+GLOSS_OWN = _SHARE + " Links are researched for this company. Bars show how prices moved, not why."
+# a company that sells a commodity, and is not scored as a bank (claim context.sells_valuation)
+VAL = (" Its Valuation score reads its latest year’s revenue, earnings and cash flow, so a strong year "
+       "for what it sells can raise that score.")
 GLOSS_NONE = _SHARE + " Bars show how prices moved, not why."
 NOTE_TAIL = " The score has no input for commodity prices. ›"
 
@@ -185,7 +191,7 @@ def test_a_linked_stock_says_what_its_business_is_tied_to_first_and_the_card_sho
     assert _text(got["card"]) == (
         HEAD + "Crude oil its revenue 36% −10.8% It sells the oil it pumps. Its price has moved with crude oil. EIA "
         "Natural gas its revenue It sells the gas it pumps. EIA "                        # no price series for it in this run
-        "Fixture Drillers its industry 83% −2.3% 3 companies in this run. See the industry" + GLOSS)
+        "Fixture Drillers its industry 83% −2.3% 3 companies in this run. See the industry" + VAL + GLOSS)
     assert 'href="https://example.org/eia" target="_blank" rel="noopener noreferrer">EIA</a>' in got["card"]
 
 
@@ -224,6 +230,38 @@ def test_a_researched_industry_with_no_link_says_none_was_found_and_an_unresearc
     page.evaluate("t => { D.industries.stocks[t] = []; }", fixture[0])
     got = page.evaluate(CARD_JS, fixture[0])
     assert got["note"] == "" and _text(got["card"]).startswith(HEAD + "Fixture Drillers its industry 83%")
+
+
+# --------------------------------------------------------------------------- context.sells_valuation
+def test_a_company_that_sells_a_commodity_is_told_its_valuation_reads_the_latest_year(page, fixture):
+    """research/2026-12-14-commodity-exposure-in-a-sector-relative-score.md section 8: once a card,
+    for a revenue-side link only, and never for a bank, whose Valuation is P/B and earnings yield."""
+    sells = _text(page.evaluate(CARD_JS, fixture[0])["card"])
+    assert sells.count(VAL.strip()) == 1, "once a card, however many commodities it sells"
+    for i in (3, 4, 5):                       # no link; costs and another tie; costs, pinned apart
+        assert "Valuation score" not in _text(page.evaluate(CARD_JS, fixture[i])["card"]), i
+    page.evaluate("t => { D.stock_detail[t].flags.is_bank = true; }", fixture[0])
+    assert "Valuation score" not in _text(page.evaluate(CARD_JS, fixture[0])["card"]), "a bank's Valuation is not flows"
+    page.evaluate("t => { D.stock_detail[t].flags.is_bank = false; }", fixture[0])
+    assert not __import__("stock_summary").advice_terms_in(VAL)
+
+
+def test_the_valuation_the_sentence_describes_is_flows_over_the_latest_year():
+    """What makes context.sells_valuation true: every metric with weight in the generic Valuation
+    profile divides by (or into) revenue, earnings or cash flow measured over the trailing twelve
+    months - nothing averaged over a cycle - and the bank profile, which the card leaves out, does not."""
+    import yaml
+    import factor_engine as fe
+    import metric_lineage as ml
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    prof = fe.metric_weight_profiles(cfg, "valuation")
+    weighted = sorted(m for m, w in prof["generic"].items() if w > 0)
+    assert weighted == ["earnings_yield", "ev_ebitda", "ev_sales", "fcf_yield"], weighted
+    flows = {"earnings_yield": "netIncome", "ev_ebitda": "ebitda_used", "ev_sales": "totalRevenue", "fcf_yield": "fcf_used"}
+    for m in weighted:
+        assert flows[m] in [i[1] for i in ml.LINEAGE[m]["inputs"]], m
+        assert re.search(r"(?i)trailing-12-month|\(TTM\)", (ml.LINEAGE[m]["how"] or "") + " ".join(i[0] for i in ml.LINEAGE[m]["inputs"])), m
+    assert prof["bank"]["pb_ratio"] > 0, "the bank exception is the reason the card checks is_bank"
 
 
 def test_a_price_pattern_alone_names_nothing(page, fixture):
