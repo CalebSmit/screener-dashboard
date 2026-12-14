@@ -1,5 +1,29 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-12-13 (owner-run; crude oil ties and the Industries section):**
+- **Payload (all in `dashboard_context.js`, built by `industry_view.attach`):** per stock `ctx.ot` (signed
+  share of its weekly moves crude oil's explained beyond the market's, 3 dp) and `ctx.on` (weeks);
+  `market.oil` (`last`, `date`, `c1m`, `c3m`, `c1y`, `measured`, `tied`, `source`); top-level
+  `industries` = `{list: [{n, sec, t: [tickers in rank order], r1m, r3m, ot}], all: {n, r1m, r3m},
+  tie_threshold, min_weeks}`. Nothing in `dashboard_data.js` changed. The page states a tie only at
+  `industries.tie_threshold` (0.20).
+- **Sheet:** `#modal-tie` under the Stands out box holds `tieNote(s.ctx)` - "Moves with / against crude
+  oil. The score has no input for the price of oil." - a button to the card (`goToTie`); empty for an
+  untied stock. Before you decide gains `tieCard` (`#ctx-oil`, tied stocks only) and `industryCard`
+  (`.ctx-ind`, every stock with an industry; "See the industry" -> `goToIndustry`). `ctxBits` puts the
+  tie first, so the teaser and a My Holdings card carry it.
+- **Home:** `#sec-industries` ("Industries"), collapsed like Market backdrop, drawn on first open by
+  `renderIndustries` into `#industries-body`: one oil paragraph (`.in-oil`), sectors as
+  `details.in-sector`, industries as `details.in-ind` (tag `.in-tag` on a tied industry), members drawn
+  when an industry opens (`inMembers`: rank, ticker button, score, one-month move, crude oil; bold at the
+  threshold). Tile chart: crude's month beside the two largest tied industries. Nav link and palette
+  entry; with ten links "Diagnostics" sits under More at every width. Without the block the section
+  says "The industry view arrives with the next data run."
+- On a phone the member table is fixed-layout and a long company name ends in an ellipsis. 375px home
+  as loaded 4,679px -> 4,781px; words 712 -> 723. `tests/test_industry_view.py`,
+  `tests/test_industry_view_page.py`; claims `context.oil_tie`, `context.oil_price`,
+  `context.industry_medians`. Queue: `plan/industry-view.md`.
+
 **2026-12-10 (06:00 session; revenue from the filings):**
 - **`kpis.revenue_source`** (`filed_revenue.page_state`): `{"source": "yahoo"}` normally; when the run read
   revenue from the SEC filings because Yahoo served none, `source: "sec"`, `as_of`, `note` (the row

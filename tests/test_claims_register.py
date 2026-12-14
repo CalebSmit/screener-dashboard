@@ -1484,6 +1484,24 @@ DASHBOARD_SENTENCES: dict[str, str] = {
         'claim:drilldown.ev_substituted',
     'Only ${fl.beta_overlap_pct.toFixed(0)}% of this company&rsquo;s trading days in the last year line up with the S&amp;P 500&rsquo;s, under the 80% the screener requires, so beta is left unscored and the Risk category&rsquo;s weight is shared across the measures that do have data.':
         'claim:drilldown.beta_overlap',
+    # crude oil ties and the industry view (2026-12-13); every printing is read back from the page by
+    # tests/test_industry_view_page.py, fixtures with literal text plus the published payload
+    'Crude is ${oilDir(o.c1m)} over one month and ${oilDir(o.c3m)} over three ($${Number(o.last).toFixed(2)} a barrel, ${escapeHtml(cDate(o.date))}).':
+        'claim:context.oil_price',
+    "${tieWord(c.ot)} ${share} Crude oil&rsquo;s weekly moves explained ${share} of this stock&rsquo;s over the past ${c.on} weeks, the market&rsquo;s move taken out of both; they moved ${(c.ot > 0 ? 'the same way' : 'opposite ways')}.${oilNow()} This is how the price has moved, not why.":
+        'claim:context.oil_tie',
+    '${escapeHtml(r.n)} ${inCompanies(r.t.length)} in this run.':
+        'claim:context.industry_medians',
+    "Their median one-month move is ${cPct(r.r1m, 1)} ${(A.r1m !== undefined ? '; all ' + A.n + ' stocks, ' + cPct(A.r1m, 1) : '')}.":
+        'claim:context.industry_medians',
+    "${(r.r1m !== undefined ? 'Median one-month move ' + cPct(r.r1m, 1) + (r.r3m !== undefined ? ', three-month ' + cPct(r.r3m, 1) : '') + '.' + (A.r1m !== undefined ? ' All ' + A.n + ' stocks: ' + cPct(A.r1m, 1) + (A.r3m !== undefined ? ' and ' + cPct(A.r3m, 1) : '') + '.' : '') : 'No recent price move was recorded for these stocks.')}${(r.ot !== undefined && Math.abs(r.ot) >= I.tie_threshold ? ' Crude oil&rsquo;s weekly moves explained a median ' + cPlain(Math.abs(r.ot), 0) + ' of these stocks&rsquo;; they moved ' + (r.ot > 0 ? 'the same way' : 'opposite ways') + '.' : '')} Rank Company Score":
+        'claim:context.industry_medians',
+    "Median one-month move ${cPct(r.r1m, 1)}${(r.r3m !== undefined ? ', three-month ' + cPct(r.r3m, 1) : '')}.${(A.r1m !== undefined ? ' All ' + A.n + ' stocks: ' + cPct(A.r1m, 1) + (A.r3m !== undefined ? ' and ' + cPct(A.r3m, 1) : '') + '.' : '')}":
+        'claim:context.industry_medians',
+    "Crude oil&rsquo;s weekly moves explained a median ${cPlain(Math.abs(r.ot), 0)} of these stocks&rsquo;; they moved ${(r.ot > 0 ? 'the same way' : 'opposite ways')}.":
+        'claim:context.industry_medians',
+    'crude&rsquo;s weekly moves explained ${cPlain(I.tie_threshold, 0)} or more of theirs, the market&rsquo;s taken out of both.':
+        'claim:context.oil_tie',
 }
 
 # Empty since 2026-11-03 night: of the 77 rows open on 2026-11-02, 37 closed that night and 40 on

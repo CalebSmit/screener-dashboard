@@ -871,7 +871,7 @@ def _shared_weeks(stock_detail: dict) -> list | None:
 
 
 CONTEXT_FILE = "dashboard_context.js"
-CONTEXT_KEYS = ("market", "track", "ctx_weeks")
+CONTEXT_KEYS = ("market", "track", "ctx_weeks", "industries")
 
 DETAIL_FILE = "dashboard_detail.js"
 # Fields of ``stock_detail`` that **only the open sheet** reads, so first paint need not carry
@@ -2088,6 +2088,24 @@ def prepare_dashboard_data(run_data: dict) -> str:
     if _n_lease:
         print(f"Capex composition: {_n_lease} stocks carry a lease-purchase note on FCF yield")
 
+    # Each stock's tie to crude oil and the industry view (display only; industry_view.py,
+    # 2026-12-13). Measured from the weekly closes in ``ctx.wk``, so it runs before
+    # ``_shared_weeks`` lifts their dates out. A failure is a missing panel, never a failed build.
+    _market = _market_block(stock_detail)
+    _industries = None
+    try:
+        import industry_view
+        _industries = industry_view.attach(stock_detail, table_data, _market)
+        if _market and _market.get("oil"):
+            print(f"Industry view: {len((_industries or {}).get('list') or [])} industries; crude oil tie "
+                  f"measured for {_market['oil'].get('measured', 0)} stocks, {_market['oil'].get('tied', 0)} at or above "
+                  f"{industry_view.TIE_THRESHOLD:.0%}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"WARNING: industry view skipped ({type(exc).__name__}: {exc})")
+        if _market and isinstance(_market.get("oil"), dict):
+            _market["oil"].pop("d", None)
+            _market["oil"].pop("v", None)
+
     dashboard_json = {
         "kpis": kpis,
         "cadence": _cadence_block(run_data.get("cfg") or {}, history_block),
@@ -2105,7 +2123,8 @@ def prepare_dashboard_data(run_data: dict) -> str:
         "late_histories": _n_hend,
         "weights": weights,
         "ctx_weeks": _shared_weeks(stock_detail),
-        "market": _market_block(stock_detail),
+        "market": _market,
+        "industries": _industries,
         "track": _track_block(),
         "lineage": published_lineage(),
         "not_used": published_not_used(),
@@ -2588,6 +2607,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                 <a href="#sec-holdings" onclick="goToSection('sec-holdings');return false">Holdings</a>
                 <a href="#sec-changed" onclick="goToSection('sec-changed');return false" id="nav-changed">What changed</a>
                 <a href="#sec-reporting" onclick="goToSection('sec-reporting');return false">Reporting</a>
+                <a href="#sec-industries" onclick="goToSection('sec-industries');return false">Industries</a>
                 <a href="#sec-market" onclick="goToSection('sec-market');return false">Market</a>
                 <a href="#sec-track" onclick="goToSection('sec-track');return false">Track record</a>
                 <a href="#sec-analytics" onclick="goToSection('sec-analytics');return false">Analytics</a>
@@ -2765,6 +2785,18 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                 <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </div>
             <div class="section-body" id="sec-reporting-body"><div id="reporting-body"></div></div>
+        </section>
+
+        <!-- Industries: each industry's companies, recent price moves and ties to crude oil
+             (context, never scored; industry_view.py, plan/industry-view.md) -->
+        <section class="section collapsible-section collapsed" id="sec-industries">
+            <div class="section-header" role="button" tabindex="0" aria-expanded="false" aria-controls="sec-industries-body" onclick="toggleSection('sec-industries')">
+                <h2 class="section-title" style="margin:0">Industries</h2>
+                <span class="sec-meta" id="meta-industries"></span>
+                <span class="sec-blurb">Each industry&rsquo;s companies, recent price moves, and ties to crude oil.</span>
+                <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="section-body" id="sec-industries-body"><div id="industries-body"></div></div>
         </section>
 
         <!-- Market backdrop (context, never scored; plan/context-layer.md) -->
@@ -4938,7 +4970,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
             <div class="modal-score-val">${{fmt(s.composite,'score')}}</div>
             <div class="modal-score-sub">Rank #${{s.rank}} of ${{D.kpis.universe_size}}</div>
         </div>`;
-        scoreHtml = '<div class="msr-traits">' + traitsHtml(s.cat_scores || {{}}, true) + '</div>' + scoreHtml;
+        scoreHtml = '<div class="msr-traits">' + traitsHtml(s.cat_scores || {{}}, true) + '<div class="tie-note-w" id="modal-tie">' + tieNote(s.ctx) + '</div></div>' + scoreHtml;
         const ew = effWeights(s);
         cats.forEach(c => {{
             const score = s.cat_scores[c];
@@ -10138,6 +10170,7 @@ def _js_ux() -> str:
         { label: 'My holdings', hint: 'Section', run: () => goToSection('sec-holdings') },
         { label: 'What changed', hint: 'Section', run: () => goToSection('sec-changed'), when: () => !!(H && H.available) },
         { label: 'Reporting soon', hint: 'Section', run: () => goToSection('sec-reporting') },
+        { label: 'Industries', hint: 'Section', run: () => goToSection('sec-industries') },
         { label: 'Market backdrop', hint: 'Section', run: () => goToSection('sec-market') },
         { label: 'Track record', hint: 'Section', run: () => goToSection('sec-track') },
         { label: 'Factor analytics', hint: 'Section', run: () => goToSection('sec-analytics') },
@@ -11715,6 +11748,7 @@ def _js_context() -> str:
         const c = s && s.ctx;
         if (!c) return [];
         const bits = [];
+        if (tieShown(c)) bits.push('<span><b>' + tieWord(c.ot) + '</b></span>');
         const tr = trendOf(c);
         if (tr) bits.push('<span><b>' + TREND_WORD[tr] + '</b> ' + cPct(c.px / c.s200 - 1) + ' vs 200-day</span>');
         if (moveShown(c) && c.os === 'ok') bits.push('<span>Options price <b>&plusmn;' + cPlain(c.om) + '</b> by ' + escapeHtml(cDate(c.ox)) + (c.oe ? ' (spans the report)' : '') + '</span>');
@@ -11726,6 +11760,8 @@ def _js_context() -> str:
     function renderCtxTeaser(s) {
         const el = document.getElementById('modal-ctx-teaser');
         if (!el) return;
+        const tn = document.getElementById('modal-tie');
+        if (tn) tn.innerHTML = tieNote(s.ctx);
         const bits = ctxBits(s);
         if (!bits.length) { el.innerHTML = ''; el.hidden = true; return; }
         el.hidden = false;
@@ -11860,6 +11896,8 @@ def _js_context() -> str:
                  '<p class="ctx-line">How the stock has typically moved for each <b>+0.10 percentage point</b> rise in the 10-year Treasury yield (a large day for the 10-year), from the past ' + Math.round(c.rn / 21) + ' months of daily moves' +
                  (sr ? '; ' + escapeHtml(s.sector) + ' median ' + cPct(sr.median * RATE_STEP, 2) : '') + '. Rate moves explained ' + cPlain(c.rr2, 0) + ' of its daily swings' + (c.rr2 < 0.05 ? ', very little, so read the figure loosely' : '') + '.</p></div>';
         }
+        // 6. Crude oil, where the tie is at the threshold, and 7. the stock's industry
+        h += tieCard(c) + industryCard(ticker);
         h += '</div>';
         host.innerHTML = h;
     }
@@ -12069,6 +12107,110 @@ def _js_context() -> str:
         }
         h += '<p class="modal-note">Source: ' + escapeHtml(M.source || 'FRED') + '. As of ' + escapeHtml(cDate(M.as_of || '')) + '.' + (M.errors && Object.keys(M.errors).length ? ' Unavailable this run: ' + Object.keys(M.errors).join(', ') + '.' : '') + '</p>';
         host.innerHTML = h;
+    }
+
+    // ---- crude oil ties and the industry view (industry_view.py, 2026-12-13) ----------
+    // Context, never scored. A tie is the share of a stock's weekly moves that crude oil's
+    // explained, the market's taken out of both, signed by direction; the page says so on a
+    // stock only at the threshold the payload states (industry_view.TIE_THRESHOLD).
+    let IND_OF = null, IND_SRC = null, IN_DONE = false, IN_ROW = null;
+    function industryOf(ticker) {
+        const I = D.industries;
+        if (!I || !I.list) return null;
+        if (IND_SRC !== I) { IND_SRC = I; IND_OF = {}; I.list.forEach(r => r.t.forEach(t => { IND_OF[t] = r; })); }
+        return IND_OF[ticker] || null;
+    }
+    function tieShown(c) { const I = D.industries; return !!(I && c && c.ot !== undefined && Math.abs(c.ot) >= I.tie_threshold); }
+    function tieWord(v) { return v > 0 ? 'Moves with crude oil' : 'Moves against crude oil'; }
+    function oilDir(v) { const z = pctNearZero(v * 100, 1); return z.zero ? 'flat' : (v > 0 ? 'up ' : 'down ') + z.mag + '%'; }
+    function oilNow() {
+        const o = (D.market || {}).oil;
+        if (!o || o.c1m === undefined || o.c3m === undefined) return '';
+        return ' Crude is ' + oilDir(o.c1m) + ' over one month and ' + oilDir(o.c3m) + ' over three ($' + Number(o.last).toFixed(2) + ' a barrel, ' + escapeHtml(cDate(o.date)) + ').';
+    }
+    // The first screen of a tied stock's sheet says so; the card below carries the figures.
+    function tieNote(c) {
+        if (!tieShown(c)) return '';
+        return '<button type="button" class="tie-note" onclick="goToTie()"><b>' + tieWord(c.ot) + '</b><span>The score has no input for the price of oil.</span><span class="ctx-teaser-go" aria-hidden="true">&rsaquo;</span></button>';
+    }
+    function goToTie() {
+        goToModal('section-context');
+        const el = document.getElementById('ctx-oil');
+        if (el && typeof scrollSheetTo === 'function') scrollSheetTo(el);
+    }
+    function inCompanies(n) { return n + (n === 1 ? ' company' : ' companies'); }
+    function tieCard(c) {
+        if (!tieShown(c)) return '';
+        const share = cPlain(Math.abs(c.ot), 0);
+        return '<div class="ctx-card ctx-oil" id="ctx-oil"><div class="ctx-h"><span>' + tieWord(c.ot) + '</span></div><div class="ctx-big">' + share + '</div>' +
+            '<p class="ctx-line">Crude oil&rsquo;s weekly moves explained <b>' + share + '</b> of this stock&rsquo;s over the past ' + c.on + ' weeks, the market&rsquo;s move taken out of both; they moved ' + (c.ot > 0 ? 'the same way' : 'opposite ways') + '.' + oilNow() +
+            ' This is how the price has moved, not why.</p></div>';
+    }
+    function industryCard(ticker) {
+        const r = industryOf(ticker), A = (D.industries || {}).all || {};
+        if (!r) return '';
+        return '<div class="ctx-card ctx-ind"><div class="ctx-h"><span>Industry</span></div><div class="ctx-ind-n">' + escapeHtml(r.n) + '</div>' +
+            '<p class="ctx-line">' + inCompanies(r.t.length) + ' in this run.' + (r.r1m !== undefined && r.t.length > 1 ? ' Their median one-month move is <b>' + cPct(r.r1m, 1) + '</b>' + (A.r1m !== undefined ? '; all ' + A.n + ' stocks, ' + cPct(A.r1m, 1) : '') + '.' : '') + '</p>' +
+            '<button type="button" class="ctx-ind-go" data-ind="' + escapeHtml(r.n) + '" onclick="goToIndustry(this.dataset.ind)">See the industry</button></div>';
+    }
+    function inRows() {
+        if (!IN_ROW) { IN_ROW = {}; (D.table_data || []).forEach(r => { IN_ROW[r.Ticker] = r; }); }
+        return IN_ROW;
+    }
+    function inTie(v, bold) {
+        if (v === undefined || v === null) return '&mdash;';
+        const z = pctNearZero(v * 100, 0), t = (z.zero ? '' : v > 0 ? '+' : '&minus;') + z.mag + '%';
+        return bold ? '<b>' + t + '</b>' : t;
+    }
+    function inMembers(det) {
+        if (!det || det.dataset.done || !det.open) return;
+        const I = D.industries, r = I.list[Number(det.dataset.i)], rows = inRows(), A = I.all || {};
+        det.dataset.done = '1';
+        let h = '<p class="in-line">' + (r.r1m !== undefined ? 'Median one-month move ' + cPct(r.r1m, 1) + (r.r3m !== undefined ? ', three-month ' + cPct(r.r3m, 1) : '') + '.' +
+            (A.r1m !== undefined ? ' All ' + A.n + ' stocks: ' + cPct(A.r1m, 1) + (A.r3m !== undefined ? ' and ' + cPct(A.r3m, 1) : '') + '.' : '') : 'No recent price move was recorded for these stocks.') +
+            (r.ot !== undefined && Math.abs(r.ot) >= I.tie_threshold ? ' Crude oil&rsquo;s weekly moves explained a median ' + cPlain(Math.abs(r.ot), 0) + ' of these stocks&rsquo;; they moved ' + (r.ot > 0 ? 'the same way' : 'opposite ways') + '.' : '') + '</p>' +
+            '<table class="in-table"><thead><tr><th class="num">Rank</th><th>Company</th><th class="num">Score</th><th class="num">1 month</th><th class="num" title="Share of the stock\'s weekly moves that crude oil\'s explained; a minus sign means they moved opposite ways">Crude oil</th></tr></thead><tbody>';
+        r.t.forEach(t => {
+            const row = rows[t] || {}, c = (D.stock_detail[t] || {}).ctx || {};
+            h += '<tr><td class="num">' + (row.Rank !== undefined ? row.Rank : '&mdash;') + '</td><td><button type="button" class="in-open" data-t="' + escapeHtml(t) + '" onclick="openStockDetail(this.dataset.t)">' + escapeHtml(t) + '</button><span class="in-co">' + escapeHtml(row.Company || '') + '</span></td>' +
+                '<td class="num">' + (row.Composite !== undefined && row.Composite !== null ? Number(row.Composite).toFixed(1) : '&mdash;') + '</td><td class="num">' + cPct(c.r1m, 1) + '</td><td class="num">' + inTie(c.ot, tieShown(c)) + '</td></tr>';
+        });
+        det.insertAdjacentHTML('beforeend', h + '</tbody></table>');
+    }
+    function renderIndustries() {
+        const host = document.getElementById('industries-body');
+        if (!host) return;
+        const I = D.industries;
+        if (!I || !I.list) {
+            host.innerHTML = '<p class="modal-note">' + (!CTX_LOADED && !CTX_FAILED ? 'Loading industries&hellip;' : CTX_FAILED ? 'The context file could not be loaded.' : 'The industry view arrives with the next data run.') + '</p>';
+            return;
+        }
+        const o = (D.market || {}).oil;
+        let h = '<p class="chart-note">Each industry&rsquo;s companies in rank order, with how their prices have moved. Context, not in the score.</p>';
+        if (o && o.measured) h += '<p class="in-oil"><b>Crude oil</b> is ' + oilNow().replace(' Crude is ', '') + ' Over the past year ' + o.tied + ' of ' + o.measured + ' stocks moved with it or against it: crude&rsquo;s weekly moves explained ' + cPlain(I.tie_threshold, 0) + ' or more of theirs, the market&rsquo;s taken out of both. Those are in bold below. This is how prices moved, not why, and a stock without the mark can still depend on oil.</p>';
+        const bySec = {};
+        I.list.forEach((r, i) => { (bySec[r.sec || 'Other'] = bySec[r.sec || 'Other'] || []).push(i); });
+        h += '<div class="in-sectors">' + Object.keys(bySec).sort().map(sec => {
+            const n = bySec[sec].reduce((s, i) => s + I.list[i].t.length, 0);
+            return '<details class="in-sector" data-sector="' + escapeHtml(sec) + '"><summary><span class="in-sn">' + escapeHtml(sec) + '</span><span class="in-sc">' + bySec[sec].length + (bySec[sec].length === 1 ? ' industry' : ' industries') + ' &middot; ' + inCompanies(n) + '</span></summary>' +
+                bySec[sec].map(i => { const r = I.list[i], tied = r.ot !== undefined && Math.abs(r.ot) >= I.tie_threshold;
+                    return '<details class="in-ind" data-i="' + i + '" data-ind="' + escapeHtml(r.n) + '" ontoggle="inMembers(this)"><summary><span class="in-n">' + escapeHtml(r.n) + '</span>' + (tied ? '<span class="in-tag">' + tieWord(r.ot) + '</span>' : '') +
+                        '<span class="in-c">' + inCompanies(r.t.length) + '</span><span class="in-m num">' + (r.r1m !== undefined ? cPct(r.r1m, 1) : '') + '</span></summary></details>'; }).join('') + '</details>';
+        }).join('') + '</div>';
+        h += '<p class="modal-note">One month is each stock&rsquo;s price change over a month, as under Before you decide; an industry&rsquo;s figure is the median of its stocks. Industries are Yahoo Finance&rsquo;s.' + (o ? ' Crude oil: ' + escapeHtml(o.source || 'FRED') + '.' : '') + '</p>';
+        host.innerHTML = h;
+    }
+    function goToIndustry(name) {
+        const modal = document.getElementById('stock-modal');
+        if (modal && modal.style.display === 'flex' && typeof closeModal === 'function') closeModal();
+        goToSection('sec-industries');
+        if (!IN_DONE) { IN_DONE = true; renderIndustries(); }
+        const det = [...document.querySelectorAll('#industries-body details.in-ind')].find(d => d.dataset.ind === name);
+        if (!det) return;
+        det.parentNode.open = true;
+        det.open = true;
+        inMembers(det);
+        setTimeout(() => det.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     }
 
     // ---- Track record --------------------------------------------------------------
@@ -12338,6 +12480,11 @@ def _js_context() -> str:
             if (S.CPIAUCSL) bits.push('inflation ' + Number(S.CPIAUCSL.last).toFixed(1) + '%');
             mm.textContent = bits.join(' · ');
         }
+        const mi = document.getElementById('meta-industries'), I = D.industries;
+        if (mi && I && I.list) {
+            const o = (M || {}).oil;
+            mi.textContent = I.list.length + ' industries' + (o && o.c1m !== undefined ? ' \u00b7 crude oil ' + oilDir(o.c1m) + ' in a month' : '');
+        }
         const mt = document.getElementById('meta-track');
         if (mt && T && T.available) {
             const tot = T.total || {};
@@ -12473,7 +12620,7 @@ def _js_context() -> str:
         el.onload = () => {
             const C = window.SCREENER_CONTEXT || {};
             Object.keys(C.ctx || {}).forEach(t => { if (D.stock_detail[t]) D.stock_detail[t].ctx = C.ctx[t]; });
-            ['market', 'track', 'ctx_weeks'].forEach(k => { if (C[k] !== undefined) D[k] = C[k]; });
+            ['market', 'track', 'ctx_weeks', 'industries'].forEach(k => { if (C[k] !== undefined) D[k] = C[k]; });
             CTX_LOADED = true;
             CTX_FAILED = false;
             if (typeof clearContextFailure === 'function') clearContextFailure();
@@ -12514,10 +12661,11 @@ def _js_context() -> str:
     // An open Market or Track section is drawn now; a closed one is drawn when it next opens
     // (it may hold the "Loading" line from before the file landed).
     function redrawContextSections() {
-        ['sec-market', 'sec-track'].forEach(id => {
+        ['sec-market', 'sec-track', 'sec-industries'].forEach(id => {
             const el2 = document.getElementById(id);
             const open = !!el2 && !el2.classList.contains('collapsed');
             if (id === 'sec-market') { MK_DONE = open; if (open) renderMarket(); }
+            else if (id === 'sec-industries') { IN_DONE = open; if (open) renderIndustries(); }
             else { TR_DONE = open; if (open) renderTrack(); }
         });
     }
@@ -12561,6 +12709,7 @@ def _js_context() -> str:
             const out = _ts.apply(this, arguments);
             if (id === 'sec-market' && !MK_DONE) { MK_DONE = true; renderMarket(); }
             if (id === 'sec-track' && !TR_DONE) { TR_DONE = true; renderTrack(); }
+            if (id === 'sec-industries' && !IN_DONE) { IN_DONE = true; renderIndustries(); }
             return out;
         };
     })();
@@ -12950,6 +13099,58 @@ def _css_context() -> str:
         .ctx-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); display: inline-block; }
         .ctx-teaser-go { margin-left: auto; color: var(--text-muted); font-size: 18px; line-height: 1; }
         .ctx-note { font-size: 12.5px; color: var(--text-muted); margin: 0 0 14px; line-height: 1.55; }
+        /* crude oil ties and the industry view (industry_view.py, 2026-12-13) */
+        .tie-note-w:empty { display: none; }
+        .tie-note-w { margin-top: 12px; }
+        .tie-note { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; width: 100%; text-align: left; font: inherit; font-size: 13px; line-height: 1.45;
+            color: var(--text-secondary); background: none; border: 1px solid var(--border-bright); border-radius: var(--radius); padding: 9px 12px; min-height: 44px; cursor: pointer; }
+        .tie-note:hover { border-color: var(--accent); }
+        .tie-note:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .tie-note b { color: var(--text-primary); font-weight: 600; }
+        .ctx-ind-n { font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--text-primary); margin-bottom: 6px; }
+        .ctx-ind-go, .in-open { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-weight: 600; }
+        .ctx-ind-go { font-size: 13px; min-height: 32px; }
+        .ctx-ind-go:hover, .in-open:hover { text-decoration: underline; }
+        .ctx-ind-go:focus-visible, .in-open:focus-visible, .in-sector > summary:focus-visible, .in-ind > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+        .in-oil { font-size: 13px; line-height: 1.55; color: var(--text-secondary); max-width: 78ch; margin: 0 0 14px; }
+        .in-oil b { color: var(--text-primary); font-weight: 600; }
+        .in-sectors { border-top: 1px solid var(--border); }
+        .in-sector { border-bottom: 1px solid var(--border); }
+        .in-sector > summary, .in-ind > summary { display: flex; align-items: baseline; gap: 12px; cursor: pointer; list-style: none; min-height: 44px; padding: 11px 0; box-sizing: border-box; }
+        .in-sector > summary::-webkit-details-marker, .in-ind > summary::-webkit-details-marker { display: none; }
+        .in-sector > summary::before, .in-ind > summary::before { content: ''; width: 6px; height: 6px; flex: none; border-right: 1.5px solid var(--text-muted); border-bottom: 1.5px solid var(--text-muted); transform: rotate(-45deg); align-self: center; transition: transform var(--t-fast) ease-out; }
+        .in-sector[open] > summary::before, .in-ind[open] > summary::before { transform: rotate(45deg); }
+        .in-sn { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+        .in-sc, .in-c { font-size: 12.5px; color: var(--text-muted); }
+        .in-sc { margin-left: auto; }
+        .in-ind { margin-left: 18px; border-top: 1px solid var(--border); }
+        .in-ind > summary { min-height: 40px; padding: 9px 0; }
+        .in-n { font-size: 13.5px; color: var(--text-primary); font-weight: 500; }
+        .in-tag { font-size: 11.5px; font-weight: 500; padding: 1px 8px; border-radius: var(--radius-pill); border: 1px solid var(--border-bright); color: var(--text-secondary); white-space: nowrap; }
+        .in-c { margin-left: auto; white-space: nowrap; }
+        .in-m { font-size: 13px; color: var(--text-primary); font-variant-numeric: tabular-nums; min-width: 58px; text-align: right; }
+        .in-line { font-size: 13px; line-height: 1.55; color: var(--text-secondary); margin: 2px 0 8px; max-width: 78ch; }
+        .in-table { width: 100%; max-width: 720px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin: 0 0 14px; }
+        .in-table th { font-size: 11px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--border); }
+        .in-table td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: baseline; }
+        .in-table .num { text-align: right; padding-right: 0; padding-left: 10px; }
+        .in-table td.num { color: var(--text-primary); }
+        .in-table td.num b { font-weight: 600; }
+        .in-table td:first-child, .in-table th:first-child { text-align: left; padding-left: 0; width: 44px; }
+        .in-co { margin-left: 8px; color: var(--text-muted); font-variant-numeric: normal; }
+        @media (max-width: 760px) {
+            .in-ind { margin-left: 8px; }
+            .in-ind > summary { flex-wrap: wrap; row-gap: 2px; }
+            .in-co { display: block; margin-left: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .in-table { table-layout: fixed; }
+            .in-table th { letter-spacing: .02em; }
+            .in-table th:first-child { width: 38px; }
+            .in-table th:nth-child(3) { width: 54px; }
+            .in-table th:nth-child(4) { width: 58px; }
+            .in-table th:nth-child(5) { width: 52px; }
+            .in-table .num { padding-left: 4px; }
+            .in-open { min-height: 28px; }
+        }
         .ctx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
         .ctx-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); padding: 14px 16px; min-width: 0; }
         .ctx-wide { grid-column: 1 / -1; }
@@ -13730,6 +13931,16 @@ def _js_page() -> str:
                     return '<span class="tvp-l">' + p[1] + '</span><span class="tvp-t"><i style="left:' + v.toFixed(1) + '%"></i></span><span class="tvp-v">' + ord(v) + '</span>';
                 }).join('') + '</div><div class="tv-cap"><span>Percentile of its own ten years</span></div>',
                 items.map(p => p[1] + ' at the ' + ord(S[p[0]].pct_10y) + ' percentile of ten years').join('; '));
+        }
+        // Industries: crude oil's month beside the two largest industries that move with it
+        const IV = D.industries, OIL = (M || {}).oil;
+        if (IV && IV.list && OIL && typeof OIL.c1m === 'number') {
+            const items = [{ l: 'Crude oil', v: OIL.c1m, t: cPct(OIL.c1m, 1), hi: true }].concat(
+                IV.list.filter(r => typeof r.ot === 'number' && r.ot >= IV.tie_threshold && typeof r.r1m === 'number')
+                    .sort((a, b) => b.t.length - a.t.length).slice(0, 2)
+                    .map(r => ({ l: escapeHtml(r.n), v: r.r1m, t: cPct(r.r1m, 1) })));
+            if (items.length > 1) tileViz('sec-industries', tvBars(items) + '<div class="tv-cap"><span>One-month move; these industries have moved with crude oil</span></div>',
+                items.map(i => i.l.replace(/&amp;/g, '&') + ' ' + i.t).join(', ') + ' over one month');
         }
         // Track record: the three published totals on one scale
         const T = D.track;

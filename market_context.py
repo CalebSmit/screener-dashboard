@@ -316,6 +316,15 @@ def build(today: date | None = None, session=None, write: bool = True) -> dict:
         errors["SAHMREALTIME"] = str(e)[:200]
     if sahm is None and "UNRATE" in raw:
         sahm, sahm_basis = sahm_indicator(raw["UNRATE"]), "revised"
+    # Crude oil, for each stock's tie to it and the industry view (industry_view.py, 2026-12-13).
+    # Its own key, not a row of SERIES: it is a price, read as a percentage change, and its daily
+    # history is what the generator measures the ties from. One more series that may fail alone.
+    oil = {}
+    try:
+        import industry_view
+        oil = industry_view.oil_block(fetch_series(industry_view.OIL_ID, session=session, today=today))
+    except Exception as e:  # noqa: BLE001
+        errors["DCOILWTICO"] = str(e)[:200]
     out = {
         "as_of": today.isoformat(),
         "source": "FRED, Federal Reserve Bank of St. Louis (fred.stlouisfed.org)",
@@ -326,6 +335,8 @@ def build(today: date | None = None, session=None, write: bool = True) -> dict:
         "factor_notes": FACTOR_NOTES,
         "errors": errors,
     }
+    if oil:
+        out["oil"] = oil
     if write:
         OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
         OUT_PATH.write_text(json.dumps(out, indent=1), encoding="utf-8")
