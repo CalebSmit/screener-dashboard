@@ -14,7 +14,7 @@
   `movesCard` (`#ctx-tie`, "What moves this stock", every stock with an industry): a row per link
   (`.mv-row`: name, role, bar, share, the commodity's month; then the sentence, a verdict on the
   price, the source link), a row for its industry and for another industry, the definition folded
-  under "How to read this" (`.ctx-why`), the caveat always shown. `tieCard` and `industryCard` are gone.
+  under "How this is worked out" (`.ctx-why`), the caveat always shown. `tieCard` and `industryCard` are gone.
 - **Home:** the commodity table's Stocks column counts companies with a link; an industry's row
   carries its links as a tag and, opened, a line per link with its source.
 

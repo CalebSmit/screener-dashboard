@@ -168,7 +168,7 @@ def fixture(page):
 CARD_JS = ("t => { const s = D.stock_detail[t]; return { bits: ctxBits(s), card: movesCard(t, s.ctx || {}), "
            "note: tieNote(s) }; }")
 HEAD = "What moves this stock Share of its moves 1 month "
-# the definition opens from "How to read this"; the caveat after it is always on the card
+# the definition opens from "How this is worked out"; the caveat after it is always on the card
 _SHARE = (" Share is how much of this stock’s weekly moves each explained over the past year, the market’s move taken "
           "out of both; a striped bar moved the opposite way. 1 month is that commodity’s or industry’s own move.")
 GLOSS = _SHARE + " Links are researched for its industry, from filings and agency sources. Bars show how prices moved, not why."
@@ -435,7 +435,7 @@ def test_on_a_phone_the_open_section_and_the_card_fit_the_screen(browser, site):
         folded = pg.evaluate("""() => { const p = document.querySelector('#ctx-tie .ctx-why'), b = p.previousElementSibling;
             return [b.textContent, b.getAttribute('aria-expanded'), getComputedStyle(p).display,
                     getComputedStyle(document.querySelector('#ctx-tie .ctx-gloss')).display]; }""")
-        assert folded == ["How to read this", "false", "none", "block"], "the definition is folded; the caveat never is"
+        assert folded == ["How this is worked out", "false", "none", "block"], "the definition is folded; the caveat never is"
         card = pg.evaluate("""() => { const c = document.getElementById('ctx-tie'), b = c.getBoundingClientRect();
             return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, rows: c.querySelectorAll('.mv-row').length,
                 out: [...c.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > b.right + 1 || r.left < b.left - 1); }).map(e => e.className),

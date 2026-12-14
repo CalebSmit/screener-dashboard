@@ -81,7 +81,7 @@ The bullets below describe the first two passes where they still hold.
    industry's median composite - only if a reader can act on them; one figure in, one out.
 7. **Sort or filter the ranking by "moves with a commodity"**, if the owner wants it there.
 8. ~~Shorten the two-commodity card~~ - done by the third pass: one card, the definition once,
-   behind "How to read this".
+   behind "How this is worked out".
 9. **More price series**, where links name a driver with a free daily price (aluminum, corn, wheat,
    soybeans, lumber): rule 5.
 10. **Industries the research left thin:** Specialty Industrial Machinery (17 companies, empty; only
