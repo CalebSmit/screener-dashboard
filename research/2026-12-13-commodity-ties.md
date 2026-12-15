@@ -284,5 +284,45 @@ third-party copy. A second reader, given only the address, a copy of the page an
 *crush margins*, a spread, not the bean price) and McCormick's "spices are its core raw materials"
 (its list starts with dairy). Both rewritten to the reader's narrower wording; Brown-Forman's agave
 and wood were reworded to the newer page before reading. Script:
-`research/measurements/2026-12-14-newer-filings-phrase-check.py`. **Now weak:** 14 links cite a
-filing from 2017-2022 with no newer one read yet; no third-party copy of a filing remains.
+`research/measurements/2026-12-14-newer-filings-phrase-check.py`. ~~Now weak: 14 links cite a
+filing from 2017-2022 with no newer one read yet~~ (moved the same evening, section 11); no third-party copy of a filing remains.
+
+## 11. Current filings, and companies pinned to their own (2026-12-14, evening)
+
+**What was wrong.** 28 links still cited a 10-K filed between 2017 and 2024. And 55 companies showed
+their industry's sentence sourced from *another* company's filing without having been read by name -
+J.B. Hunt and FedEx Freight, truckers, were shown "its aircraft and trucks burn large amounts of
+fuel" from FedEx's.
+
+**Method.** The latest 10-K of 51 companies was fetched from sec.gov (the submissions index, then
+the filing; one request every 1.5 s, no refusal). For each link the passage was found and read; the
+sentence was kept where the newer page says it and rewritten where it does not; the phrase read is
+recorded under `seen` and was checked to be on the page (letters and digits only, every fragment).
+Then three second readers were each given the filing and the sentence - not the phrase - and asked
+whether the sentence says only what the filing says.
+
+**Result.**
+
+| | links | confirmed | said more than the page |
+|---|---|---|---|
+| moved to the current 10-K | 28 | 23 | 5 |
+| new, a company pinned to its own filing | 35 | 31 | 4 |
+
+None refuted. All 63 of the readers' quotes were found on their pages. The nine: "the main raw
+material for the hydrogen it produces" (Air Products says it of its steam methane reformers), "passes"
+(Atmos: "generally able to"), "the other base metal" (Ford also names copper), "the main raw
+materials" (International Paper lists five), "its largest energy cost" (Martin Marietta: typically,
+in its building materials business), "lead" (Monster only lists cans first), "follow" (Packaging
+Corp: "influenced by"), "a white pigment" (not PPG's words), "bought at market prices" (UPS: exposed
+to changes in them). Three more were reworded to the filing's own words where a reader confirmed but
+flagged a step (Mosaic's gas, Norfolk Southern's diesel, Republic's fuel fee).
+
+**What changed for a reader.** 22 companies' cards cite their own filing and say "Links are
+researched for this company". Three sentences they had inherited are gone because their own filing
+does not say them: Lowe's "staple product", Ford's copper as a *primary* raw material, Monster's corn
+syrup. The tag on every cost link reads "a cost", not "a major cost" - most pages say "among its raw
+materials", and the tag sat beside all of them.
+
+**Still weak.** 33 companies inherit an industry sentence unread by name (Bunge's soybeans and corn, two oil-service firms, two
+pipelines, NRG, four homebuilders, 23 electric utilities - several of which mostly deliver power and
+are told about generating fuel). 40 links cite a 10-K filed in 2025 where a newer one may exist.

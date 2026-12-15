@@ -7,7 +7,7 @@ file is the queue for what is left. Evidence and limits: `research/2026-12-13-co
 ## What exists (2026-12-13: v1; gold, copper and industry ties; then researched links, the same night)
 
 **Since the third pass a link is researched and the statistic is the evidence beside it** (note
-section 9). `industry_links.json` pins each of the 113 industries, and 52 companies apart from
+section 9). `industry_links.json` pins each of the 113 industries, and 74 companies apart from
 theirs, to what a filing or agency page says the business depends on; `industry_view.load_links`
 reads it and drops a link without a source. `attach()` writes `ctx.tie` only for a commodity a
 link names (any size), counts the price-only ties (`price_only`, not printed), puts the links on
@@ -70,9 +70,13 @@ The bullets below describe the first two passes where they still hold.
    and wood reworded to the newer page first. A verbatim match of the old phrase found 2 of 13 - the
    newer filings restate figures (Casey's fuel 63% -> 60.4%, Tyson's feed 53% -> 52%) - so each was
    read, not matched (`research/measurements/2026-12-14-newer-filings-phrase-check.py`).
-   **Still left:** 14 links cite a filing from 2017-2022 (Vulcan, Bunge, McDonald's, Darden, Atmos,
-   Air Products 2, Avery Dennison, International Paper 2, Linde, PPG, Sherwin-Williams, Weyerhaeuser)
-   with no newer filing offered yet: find the current 10-K, read it, move, second reader. The method, for a new link: work through `industry_links.json` a batch at
+   ~~Still left: 14 links cite a filing from 2017-2022.~~ **DONE 2026-12-14 (evening, owner-run):** those
+   14 and the 14 on fiscal-2022/2023 filings (Union Pacific, Old Dominion, Packaging Corp 3, Mosaic 4,
+   Nucor, Home Depot, Micron, Texas Pacific Land 2) were read on the current 10-K and moved - 28 links;
+   every filing cited was filed in 2025 or 2026 (136 links in 2026, 40 in 2025, 9 not on sec.gov).
+   **Still left:** the 40 links on a filing made in 2025 where a fiscal-2025 10-K now exists; the 9
+   pages not on sec.gov (EIA 3, NAHB, Coca-Cola 2, Kinder Morgan 2, General Mills) checked for a newer
+   edition. One request every 1.5 s fetched 51 filings with no refusal. The method, for a new link: work through `industry_links.json` a batch at
    a time: open the page, find the words under `evidence`, replace a filing older than three years
    with the current one, replace the four third-party copies with the filing itself. Record what
    was read in the file. A link whose page does not say it comes out.
@@ -111,8 +115,16 @@ The bullets below describe the first two passes where they still hold.
    soybeans, lumber): rule 5.
 10. **Industries the research left thin:** Specialty Industrial Machinery (17 companies, empty; only
    Eaton and A. O. Smith pinned), Aerospace & Defense, Engineering & Construction, data-centre
-   REITs' electricity, Berkshire and Loews. And the members that inherit an industry link without
-   having been read by name (Trane, Johnson Controls, UPS, CSX, Norfolk Southern, Republic).
+   REITs' electricity, Berkshire and Loews. ~~And the members that inherit an industry link without
+   having been read by name.~~ **2026-12-14 (evening):** 22 of them read on their own 10-K and pinned
+   (Trane, Johnson Controls, UPS, CSX, Norfolk Southern, Republic, J.B. Hunt, FedEx Freight, Yum,
+   Lowe's, NiSource, CRH, Martin Marietta, PACCAR, Ford, Stanley Black & Decker, Colgate, Church &
+   Dwight, Clorox, Monster, PepsiCo, Mondelez) - J.B. Hunt and FedEx Freight had been shown "its
+   aircraft and trucks" from FedEx's filing. **Still inheriting, not read by name (33):** Bunge (its soybeans and corn are ADM's), Halliburton,
+   Baker Hughes, Targa, Williams, NRG, the four homebuilders (NVR, Pulte, D.R. Horton, Lennar - their
+   sentence is the NAHB's), and the 23 regulated electric utilities, which share one EIA sentence about
+   generating fuel though several (Con Edison, Eversource, Exelon, PPL, CenterPoint) mostly deliver
+   power rather than generate it - read those first.
 
 ## Progress
 
@@ -136,3 +148,9 @@ The bullets below describe the first two passes where they still hold.
   "rise and fall with this price" overstated HD, LOW, WM, RSG). One sentence on the card of the 32
   stocks that sell a commodity, not for a bank; the gloss loses "from filings and agency sources".
   APA's sheet at 375px 5,738px.
+- **2026-12-14 (evening, owner-run):** owner asked for the links waiting on a newer filing (already
+  moved at 06:00) and then "keep finding improvements". 28 links moved to the current 10-K, 22
+  companies pinned to their own filing (35 links; 185 links, 74 companies, 111 pages). Second reader
+  on all 63 with the filing and the sentence only: 54 confirmed, 9 rewritten down, 3 more reworded,
+  none refuted; every reader's quote found on its page. The tag on a cost link is "a cost" (was "a
+  major cost", which said more than most of the pages). TT's card 793px at 375px.

@@ -12145,7 +12145,7 @@ def _js_context() -> str:
     }
     function joinAnd(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
     const ROLE_WORD = { sells: 'Revenue tied to', buys: 'Costs tied to', tied: 'Tied to' };
-    const ROLE_SUB = { sells: 'its revenue', buys: 'a major cost', tied: 'tied to it' };
+    const ROLE_SUB = { sells: 'its revenue', buys: 'a cost', tied: 'tied to it' };
     const SELLS_VALUATION = 'Its Valuation score reads its latest year&rsquo;s revenue, earnings and cash flow, so a strong year for what it sells can raise that score.';
     function linkWords(links) {
         const parts = [];
