@@ -503,6 +503,13 @@ company, as every company-sourced industry row did before.
 **What changed for a reader:** 5 of 113 industry rows; no stock's card (every member is pinned), no
 tie, no count in the "Industry view:" line (ties read a stock's own links). Display only.
 
+**One more of the second kind (16:30, owner-run).** Packaged Foods' grains link cited General Mills's
+fiscal 2025 report on the company's own site, so a check keyed to sec.gov addresses passed over it. Its
+quoted list named dairy; the fiscal 2026 10-K's list does not. The row now carries General Mills's
+fiscal 2026 sentence verbatim (second-read on that page, section 13) under the row's own label, "wheat,
+oats and corn"; `was_source` keeps the old address. 6 of 113 rows changed in all. The row at 375px: 735px
+before and after. Six links are still on pages outside sec.gov: EIA 3, NAHB 1, Kinder Morgan 2.
+
 ## 15. The `checked` companies on another company's sentence (2026-12-15, 13:00 session)
 
 Queue item 10 (b) named "the 19 in `checked` that show their industry's wording". Listed by a

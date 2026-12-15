@@ -15976,3 +15976,43 @@ None.
 1. **After the 2026-12-16 02:00 run** (the morning's Next 1, unchanged): its filing gate should read 0 / 1 / 1 over 10%; open GM, Nucor, Vistra, and now ONEOK, Apache and Diamondback on the live site (each card names its own fiscal 2025 10-K; Diamondback shows crude oil only).
 2. **The Factor Lab's clock:** last advanced 2026-11-25, so it passes its 21-day bound on Wednesday 2026-12-16 and reads 23 days on Friday 2026-12-18 - a lab Friday (last retrospective 2026-12-11). From Wednesday the streak rule applies; Friday must ship an experiment.
 3. Plan queue item 0: the 40 links on a 2025 filing, a batch at a time.
+
+## 2026-12-15 (owner-run, 16:30) - The owner's yes to rewording the 13 industry rows: already done at 06:00; checked, and one link it passed over moved
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-15_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-15_022934.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (68 rows, but overlapping windows are not independent; 182 rows across all horizons), newest 1m run date 2026-11-13 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **64 days**; a standing programme, last advanced **20 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 62d. Shipped to readers: 30 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+**Tests:** before 4,905 passed / 1 skipped (the 13:00 entry's final tree); after 4,905 passed / 1 skipped.
+**Gates (on the tree before this line):** 1 - 4,905 passed, 1 skipped; 2 - DRY-RUN PASSED; 3 - `index.html` 1,043,546 bytes, `node --check` exit 0 on all three payload files; 4 - clean; 5 - REHEARSAL PASSED (381 page tests; PUBLISHED CLAIMS PASS, 2,615; published files restored byte for byte).
+**Owner queue:** the small-hours entry closed by asking the owner whether to reword the 13 industry rows no company inherits; he answered *"Yes"* at 16:31. `logs/.owner-session` held from 16:32. `git stash list` empty.
+
+### Did
+
+- **Read today's two later entries before starting.** The 06:00 session had already done queue item 10 (c) (note section 14): 5 rows changed by moving in a member's current, second-read link verbatim, the agency rows kept with a reason, and "rewording the rows into new industry-level sentences" tried and rejected. Not redone and not reversed.
+- **Checked its result** with a listing of every row no member inherits (14 now, with Oil & Gas E&P) against each source's address and the filing its company is pinned to. One link of the kind the 06:00 session moved was still on an older filing: **Packaged Foods' grains link cited General Mills's fiscal 2025 report on the company's own site**, which a check keyed to sec.gov addresses passes over. Its quoted list named dairy; General Mills's fiscal 2026 10-K, read and second-read this morning, does not.
+- **Moved it the 06:00 way** (commit on `owner/2026-12-15-packaged-foods-row`): the row carries General Mills's fiscal 2026 sentence byte for byte ("Grains (wheat, oats and corn) and meat are among the principal raw materials it uses."), under the row's own label "wheat, oats and corn"; `was_source` keeps the old address. No sentence written, so no new reading. 290 links, 155 pages; six links remain on pages outside sec.gov (EIA 3, NAHB 1, Kinder Morgan 2).
+- **Looked at it** on a gitignored copy of the page, the Industries section's Packaged Foods row at desktop and 375px: three links, each naming its filing; 735px before and after at 375px, page 375 wide, nothing past the right edge, no console errors. Copy deleted, server stopped.
+- **Words:** the file's sentences 4,001 -> 4,006 (a 10-word sentence replaced by a 15-word one that says less: "among the principal raw materials" for "main ingredients, so crop prices move production costs").
+
+### Evidence / research
+
+`research/2026-12-13-commodity-ties.md` section 14, last paragraph. Display only.
+
+### Methodology changed
+
+None.
+
+### Tried and rejected
+
+- **The moved link's own label, "grains and meat"**: the row's summary then read "grains and meat, dairy products and meat". The row keeps its label; the sentence is unchanged.
+- **Rewording the rows the 06:00 session left** (Steel's "largest single cost" where both members' filings say "scrap and scrap substitutes"; the power producers' "largely"; Lennox's "uses a lot of copper"): each was confirmed on its page by a second reader on 2026-12-14 and sits on a current filing. A stricter reading today is not a refutation; changing them would reverse this morning's decision without a new fact.
+
+### Set aside
+
+- **13:00 Next 1** (the 2026-12-16 02:00 run's filing gate and six cards on the live site): that run has not happened.
+- **13:00 Next 3** (queue item 0, the 40 links on a 2025 filing): not the owner's ask this session.
+- **0.13, the Factor Lab:** not deferred - Friday 2026-12-18; it passes its 21-day bound tomorrow, as the 13:00 entry says.
+
+### Next
+
+1. The 13:00 entry's Next 1, unchanged; add the Industries section's Packaged Foods row (its first link should name General Mills's fiscal 2026 10-K).
+2. The 13:00 entry's Next 2 and 3, unchanged.
