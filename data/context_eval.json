@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-14",
+ "as_of": "2026-12-15",
  "horizon": "1m",
- "log_dates": 41,
+ "log_dates": 42,
  "first_log": "2026-10-08",
  "gate_effective_observations": 8,
  "method": "Spearman IC between each context signal and the total return to the session of the first log 30-40 days later, both closes from one adjusted download; effective observations are non-overlapping one-month windows. Reporting only - nothing here moves a score.",
