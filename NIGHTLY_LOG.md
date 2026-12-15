@@ -15837,3 +15837,52 @@ None. One **OPEN proposal** for a second session (the note's section 8): one sen
 3. `plan/industry-view.md` queue item 10 (a): the 12 companies showing the other company's sentence - read each on its own 10-K and pin it, with a second reader.
 
 **After the merge (22:05):** merged as `6441aca`, tagged `good/2026-12-14-owner-links-inheritors`. Pages built it in 54 s; a browser's (compressed) request gets all five files whole - `index.html` 267,428 bytes, `dashboard_data.js` 473,883, `dashboard_context.js` 470,217, `dashboard_detail.js` 1,075,390, `signals.json` 1,382 - the same bytes as before the merge, as they should be: the links reach readers with the 2026-12-15 02:00 run. `logs/.owner-session` removed; tree clean on `main`.
+
+## 2026-12-15 (owner-run, small hours) - The 02:00 run refused on a dropped connection, rerun and published; the 12 two-source companies pinned to their own 10-K
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-14_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-15_022934.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (68 rows, but overlapping windows are not independent; 182 rows across all horizons), newest 1m run date 2026-11-13 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **64 days**; a standing programme, last advanced **20 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 62d. Shipped to readers: 33 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+**Tests:** before 4,901 passed / 1 skipped (last night's final tree); after 4,903 passed / 1 skipped (two new tests).
+**Gates (on the tree before this line):** 1 - 4,903 passed, 1 skipped; 2 - DRY-RUN PASSED; 3 - `index.html` 1,043,546 bytes, `node --check` exit 0 on all three payload files; 4 - clean; 5 - REHEARSAL PASSED (381 page tests; PUBLISHED CLAIMS PASS, 2,613; published files restored byte for byte).
+**Owner queue:** the owner at 02:27: *"is the run going right now, i disconnected from the internet, make sure that is going then you can read the 12 companies still showing another companys sentense"*. `logs/.owner-session` held from 02:58, **after** the rerun had published - the retry stands down on the marker, and nothing in the tree was touched while it ran. `git stash list` empty.
+
+### Did
+
+- **The 02:00 data run was refused, and it was the connection, not the data.** `logs/datarun-2026-12-15_020001.log`: fetch clean, HEALTH: PASS, all three payload files parsed - then `PUBLISHED CLAIMS: FAIL`, 2 failed and 8 errors in two modules, and seconds later the brief could not resolve github.com. Both modules read the machine's own connection:
+  - `tests/test_page_shell.py::test_a_payload_that_never_arrives_says_so_and_offers_a_reload` asserts the page's "could not be downloaded" wording (`data-kind="network"`). The page picks that wording by `navigator.onLine` (`generate_dashboard.py`, `showLoadFailure`); with no connection it says "This device is offline", correctly, and the test fails.
+  - `tests/test_track_open_period.py`'s fixture waited 30 s for Inter to load from Google Fonts. Reproduced with the browser's own offline switch on a `file://` copy of the page: Inter never loads, and the font's request fails in 0.02 s (`net::ERR_INTERNET_DISCONNECTED`).
+- **Rerun at 02:29, published at 02:55** (`schtasks /run /tn "Screener Data Retry"` - the task's own path, same gates; `logs/datarun-2026-12-15_022934.log`). 0 fetch failures, no throttling on a second full run 30 minutes after the first; HEALTH: PASS; PUBLISHED CLAIMS: PASS (2,613); `signals.json` written; live site serving the run 61 s after the push; brief published. Its "Industry view:" line reads as last night's entry predicted: 113 industries, 149 linked, natural gas 53, crude oil 44, copper 16, gold 4.
+- **Both tests fixed** (commit `c4a0695`): the first pins `navigator.onLine` to true, as `test_offline_says_offline` already pins it to false; the second ends its wait when the font's request fails and measures the fallback face - the rule `tests/test_lab_reading_and_access.py` has had since 2026-11-17. `tests/test_page_tests_survive_no_connection.py` (2 tests) holds both; the second switches the browser offline and requires the wait to end in under 10 s. CLAUDE.md row `premise->red` names the connection.
+- **The 12 companies pinned to their own current 10-K, 23 links where they showed 31** (commit `d6025d8`): GM, Coca-Cola, Lennox, Carrier, Vertiv, Hubbell, General Mills, Darden, McDonald's, Nucor, Steel Dynamics, Vistra. Nine filings fetched at one request every 1.5 s in the first minutes of the rerun, three already held. First reader wrote each sentence from the filing with its quote; second reader had the filing and the sentence only: **22 confirmed, 1 rewritten down (Nucor's steel), 0 not found**; 2 more reworded after a confirmed verdict that flagged a step (GM's hedge dated, Vertiv's "and related products"). Every quote from both readers found on its page by script. 119 companies, 270 links, 149 pages.
+- **Looked at it** on a gitignored copy of the page with the new links, desktop and 375px, all 12 cards: each names the company's own 10-K. At 375px, opened: General Mills 562px -> 356, GM 609 -> 535, Coca-Cola 543 -> 469, McDonald's 449 -> 356, Vertiv 649 -> 649, Nucor 618 -> 657, Steel Dynamics 618 -> 677, Vistra 745 -> 764. Nothing past the right edge, page 375 wide, no console errors. Copy deleted, server stopped.
+- **Words:** these 12 companies' sentences 363 -> 334. The file's total 3,288 -> 3,623, because the industry rows they left are still in it (Set aside).
+
+### Evidence / research
+
+`research/2026-12-13-commodity-ties.md` section 13: the table, what was in the other company's filing and not the company's own (eight bullets), the phone heights. Display only: no scoring module reads `industry_links.json`.
+
+### Methodology changed
+
+None.
+
+### Tried and rejected
+
+- **Coca-Cola's aluminum**: its filing names aluminum cans as packaging and says "metals" under market risk; nothing ties cost to the aluminum price. Left out rather than reworded into a sentence that names no price.
+- **General Mills's dairy**: in the filing only among ingredient costs it hedges, not in the list of principal raw materials. Left out for length.
+- **A third link for Vertiv** (aluminum, the first reader's addition): it rides in the copper sentence, which is the filing's own ("copper, aluminum and related products").
+- **One sentence per commodity** where the filing gives one list: three near-identical sentences (steel, aluminum, copper) became two.
+- **Waiting for the 18:00 retry** instead of rerunning at 02:29: the site and `signals.json` would have stayed a day behind for a fault already gone.
+
+### Set aside
+
+- **Last night's Next 1** (0.14's re-measurement, the DexCom conditions): due on the first data run on or after 2026-12-15, which is this one. Not done in this session - the owner's ask was the run and the 12 companies. The 06:00 session inherits it.
+- **Last night's Next 2**: the "Industry view:" line read (above); Duke, Exelon and J.B. Hunt checked on the live payload after the merge (note below).
+- **13 industry rows no company inherits any more** still show in the Industries section with older wording (note section 13, plan queue item 10 c).
+- **The 19 `checked` companies** on their industry's wording (ONEOK first) and **the 40 links on a 2025 filing**: plan queue items 10 b and 0.
+- **0.13, the Factor Lab:** not deferred - Friday 2026-12-18 (20 days, bound 21).
+
+### Next
+
+1. **0.14's re-measurement** (`research/measurements/2026-11-17-filing-crosscheck-range.py` over the runs from 2026-11-18) and the DexCom conditions - due now.
+2. **After the 2026-12-16 02:00 run**, open GM, Nucor and Vistra on the live page: each card should name its own 10-K. The "Industry view:" counts should not move (149 linked; copper 16, natural gas 53).
+3. **Plan queue item 10 (c)**: reword the 13 industry rows from the filings now read, a second reader first.
