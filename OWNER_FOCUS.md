@@ -58,7 +58,10 @@ Two things still outrank this file, and neither is negotiable:
   says its fuel cost is passed to customers, which every one of the 23 filings says. **2026-12-15:** the 12 companies
   that showed a sentence from another company's filing (GM, Coca-Cola, Nucor and nine more) are read and pinned -
   119 companies, 270 links; 23 sentences where they showed 31, second reader on all, 3 reworded, none refuted.
-  Open: `plan/industry-view.md` queue items 0 and 10.
+  **2026-12-15 (06:00):** the Industries section's Regulated Electric row now says fuel cost is
+  recovered from customers, as all 23 members' filings do; 7 industry-row links moved to their
+  company's current filing (queue item 10 c, done).
+  Open: `plan/industry-view.md` queue items 0 and 10 (b).
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from

@@ -467,3 +467,38 @@ Vistra 745 to 764). Nothing passes the right edge; the page is 375 wide.
   (EIA twice, NAHB). Each should be reworded from the filings now read, with a second reader.
 - The 19 `checked` companies on their industry's wording (ONEOK first) and the 40 links on a filing
   from 2025 are as section 12 left them.
+
+## 14. The 13 industry rows no company inherits (2026-12-15, 06:00 session)
+
+Every member of these 13 industries is pinned to its own links, so the industry's row shows only in
+the Industries section. Each row's links were set beside its members' pinned, second-read links
+(listing printed by a throwaway script over `industry_links.json` and the published payload's
+industries). Two kinds of fault, and one kind that is not:
+
+- **A row that left out what every member's filing says.** Utilities - Regulated Electric carried only
+  the EIA's "higher fuel prices ... may result in higher costs to generate electricity". All 23
+  members' own filings (section 12) say fuel and purchased-power cost is recovered from customers, and
+  each member's card says so - the industry row did not. It now carries Evergy's fuel-recovery link
+  beside the EIA's, verbatim from Evergy's pinned link ("Changes in its fuel and purchased power costs
+  are offset in revenues with minimal impact on net income", Evergy 10-K fiscal 2025, second reader
+  confirmed).
+- **A row citing an older filing of a company now pinned to its current one** - 7 links: GM's steel
+  and copper and Tesla's aluminum (fiscal 2024 filings) on Auto Manufacturers, Coca-Cola's corn and
+  sugar (fiscal 2024) on Beverages, Carrier's aluminum (fiscal 2024) on Building Products, Hubbell's
+  copper (fiscal 2024) on Electrical Equipment. Each now carries the same company's - or, for
+  Carrier's aluminum, Lennox's, already the row's source - current link verbatim: GM's "steel and
+  aluminum" and "copper" (fiscal 2025), Coca-Cola's "corn syrup" and "sugar" (fiscal 2025), Lennox's
+  "steel and aluminum" (fiscal 2025, replacing the row's steel and Carrier's aluminum), Hubbell's
+  "copper" (fiscal 2025).
+- **Not changed: the agency sources** (EIA on fertilizer's gas, NAHB on lumber) and every row already
+  on a current filing. An agency page describes an industry, which is what an industry row is for;
+  section 13 listed them as "older wording", but nothing in them is contradicted by a member's filing
+  (all four homebuilders name lumber; CF and Mosaic both name gas as the main raw material).
+
+**Second reader.** No sentence was written today: each link moved is byte-for-byte a link that was
+given to a second reader with its page when its company was pinned (sections 11-13), so the
+sentence-page pair has been read twice already. A row's sentence still says "it" of the named
+company, as every company-sourced industry row did before.
+
+**What changed for a reader:** 5 of 113 industry rows; no stock's card (every member is pinned), no
+tie, no count in the "Industry view:" line (ties read a stock's own links). Display only.

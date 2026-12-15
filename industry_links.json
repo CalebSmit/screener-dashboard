@@ -63,37 +63,26 @@
   "Auto Manufacturers": {
    "links": [
     {
-     "driver": "steel",
+     "driver": "steel and aluminum",
      "key": null,
      "role": "buys",
-     "why": "Steel is one of the main raw materials in the vehicles it builds.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1467858/000146785825000032/gm-20241231.htm",
-     "source_name": "General Motors 10-K",
-     "evidence": "raw materials primarily include steel, aluminum, resins, copper, lead, precious metals",
+     "why": "Steel and aluminum are among the primary raw materials it purchases to manufacture its products.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm",
+     "source_name": "General Motors 10-K (fiscal 2025)",
+     "evidence": "We purchase a wide variety of raw materials, systems, components, parts, supplies, semiconductors, energy, fre",
      "second_reader": "confirmed",
-     "seen": "The raw materials primarily include steel, aluminum, resins, copper, lead, precious metals"
-    },
-    {
-     "driver": "aluminum",
-     "key": null,
-     "role": "buys",
-     "why": "Aluminum is among its raw materials, priced by market conditions.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm",
-     "source_name": "Tesla 10-K",
-     "evidence": "raw materials including aluminum, steel, cobalt, lithium, nickel and copper",
-     "second_reader": "confirmed after rewording",
-     "seen": "Our products use various raw materials including aluminum, steel, cobalt, lithium, nickel and copper."
+     "seen": "We purchase a wide variety of raw materials, systems, components, parts, supplies, semiconductors, energy, freight, transportation, and other services from numerous suppliers to manufacture our products. The raw materials primarily include steel, aluminum, resins, copper, lead, and precious metals."
     },
     {
      "driver": "copper",
      "key": "copper",
      "role": "buys",
-     "why": "Copper is among the primary raw materials automakers purchase for their vehicles.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1467858/000146785825000032/gm-20241231.htm",
-     "source_name": "General Motors 10-K",
-     "evidence": "primarily include steel, aluminum, resins, copper, lead, precious metals",
-     "second_reader": "confirmed",
-     "seen": "The raw materials primarily include steel, aluminum, resins, copper, lead, precious metals"
+     "why": "Copper is among the primary raw materials it purchases; at year-end 2025 it hedged part of that exposure.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm",
+     "source_name": "General Motors 10-K (fiscal 2025)",
+     "evidence": "The raw materials primarily include steel, aluminum, resins, copper, lead, and precious metals.",
+     "second_reader": "confirmed after rewording",
+     "seen": "The raw materials primarily include steel, aluminum, resins, copper, lead, and precious metals. ... At December 31, 2025 we used derivative instruments such as commodity forwards, swaps, and options to hedge a portion of our exposures with respect to forecasted commodity purchases of steel, copper, aluminum, palladium, lithium, and nickel."
     }
    ]
   },
@@ -135,26 +124,26 @@
      "seen": "the price we pay fluctuates ... such as aluminum in the case of cans and ends"
     },
     {
-     "driver": "corn",
+     "driver": "corn syrup",
      "key": null,
      "role": "buys",
-     "why": "Corn syrup is the main sweetener in U.S. soft drinks.",
-     "source": "https://investors.coca-colacompany.com/filings-reports/annual-filings-10-k/content/0000021344-25-000011/ko-20241231.htm",
-     "source_name": "Coca-Cola 10-K",
-     "evidence": "In the United States, the principal nutritive sweetener is HFCS",
+     "why": "High fructose corn syrup is its principal nutritive sweetener in the United States.",
+     "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+     "source_name": "Coca-Cola 10-K (fiscal 2025)",
+     "evidence": "high fructose corn syrup (“HFCS”)",
      "second_reader": "confirmed",
-     "seen": "In the United States, the principal nutritive sweetener is HFCS"
+     "seen": "high fructose corn syrup (“HFCS”) ... In the United States, the principal nutritive sweetener is HFCS, which is nutritionally equivalent to sugar. HFCS is available from numerous domestic sources and has historically been subject to fluctuations in its market price."
     },
     {
      "driver": "sugar",
      "key": null,
      "role": "buys",
-     "why": "Sugar is the main sweetener in soft drinks made outside the United States.",
-     "source": "https://investors.coca-colacompany.com/filings-reports/annual-filings-10-k/content/0000021344-25-000011/ko-20241231.htm",
-     "source_name": "Coca-Cola 10-K",
-     "evidence": "principal nutritive sweetener ... outside the United States is sucrose",
+     "why": "Table sugar is its principal nutritive sweetener outside the United States.",
+     "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+     "source_name": "Coca-Cola 10-K (fiscal 2025)",
+     "evidence": "The principal nutritive sweetener used by our business outside the United States is sucrose (i.e., table sugar",
      "second_reader": "confirmed",
-     "seen": "principal nutritive sweetener used by our business outside the United States is sucrose (i.e., table sugar)"
+     "seen": "The principal nutritive sweetener used by our business outside the United States is sucrose (i.e., table sugar), which is also available from numerous sources and has historically been subject to fluctuations in its market price."
     }
    ]
   },
@@ -220,14 +209,15 @@
   "Building Products & Equipment": {
    "links": [
     {
-     "driver": "steel",
+     "driver": "steel and aluminum",
      "key": null,
      "role": "buys",
-     "why": "Steel is a main raw material in heating, cooling and building equipment.",
-     "source": "https://www.sec.gov/Archives/edgar/data/0001069202/000106920226000028/lii-20251231.htm",
-     "source_name": "Lennox 10-K (FY2025)",
-     "evidence": "raw materials prices ... could significantly increase our cost of goods sold",
-     "second_reader": "confirmed"
+     "why": "Steel and aluminum, with copper, are the principal raw materials in its manufacturing processes.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1069202/000106920226000028/lii-20251231.htm",
+     "source_name": "Lennox 10-K (fiscal 2025)",
+     "evidence": "The principal raw materials used in our manufacturing processes are steel, aluminum and copper. In recent year",
+     "second_reader": "confirmed",
+     "seen": "The principal raw materials used in our manufacturing processes are steel, aluminum and copper. In recent years, pricing volatility for these commodities and related components has impacted us and the HVACR industry in general."
     },
     {
      "driver": "copper",
@@ -238,17 +228,6 @@
      "source_name": "Lennox 10-K (FY2025)",
      "evidence": "We depend on raw materials, such as steel, copper and aluminum",
      "second_reader": "confirmed"
-    },
-    {
-     "driver": "aluminum",
-     "key": null,
-     "role": "buys",
-     "why": "Aluminum is a raw material whose price swings can raise its costs.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1783180/000178318025000008/carr-20241231.htm",
-     "source_name": "Carrier 10-K (FY2024)",
-     "evidence": "components and raw materials such as copper, aluminum and steel",
-     "second_reader": "confirmed after rewording",
-     "seen": "components and raw materials such as copper, aluminum and steel"
     }
    ]
   },
@@ -387,12 +366,12 @@
      "driver": "copper",
      "key": "copper",
      "role": "buys",
-     "why": "Wiring and electrical parts use copper, so copper prices move manufacturing costs.",
-     "source": "https://www.sec.gov/Archives/edgar/data/48898/000162828025005311/hubb-20241231.htm",
-     "source_name": "Hubbell 10-K (FY2024)",
-     "evidence": "raw materials ... including steel, aluminum, brass, copper",
+     "why": "Copper is among the raw materials it uses, and significant price increases could raise its costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/48898/000162828026007500/hubb-20251231.htm",
+     "source_name": "Hubbell 10-K (fiscal 2025)",
+     "evidence": "We use a variety of raw materials in the production of our products including steel, aluminum, brass, copper, ",
      "second_reader": "confirmed",
-     "seen": "Raw materials used in the manufacture of Hubbell products primarily include steel, aluminum, brass, copper"
+     "seen": "We use a variety of raw materials in the production of our products including steel, aluminum, brass, copper, bronze, zinc, nickel, plastics, elastomers and petrochemicals. ... Significant shortages in the availability of these materials or significant price increases could increase our operating costs"
     }
    ]
   },
@@ -1044,6 +1023,17 @@
      "evidence": "Higher fuel prices... may result in higher costs to generate electricity",
      "second_reader": "confirmed after rewording",
      "seen": "Higher fuel prices, in turn, may result in higher costs to generate electricity."
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Changes in its fuel and purchased power costs are offset in revenues with minimal impact on net income.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1711269/000171126926000017/evrg-20251231.htm",
+     "source_name": "Evergy 10-K (fiscal 2025)",
+     "evidence": "Expenses for fuel and purchased power costs, offset by wholesale sales margin, are subject to recovery through",
+     "second_reader": "confirmed",
+     "seen": "Expenses for fuel and purchased power costs, offset by wholesale sales margin, are subject to recovery through cost adjustment mechanisms. As a result, changes in fuel and purchased power costs are offset in operating revenues with minimal impact on net income."
     }
    ]
   },
@@ -3955,5 +3945,5 @@
    "reason": "a relative-price advantage, not a price the business is tied to one way"
   }
  ],
- "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page. 2026-12-14 (06:00): the 13 links that waited on a newer filing were read on it, moved, and given to a second reader; 11 confirmed as written, 2 rewritten down to what the page says (ADM's soybeans, McCormick's spices), 2 reworded to the newer page before reading (Brown-Forman's agave and wood). 2026-12-14 (evening): the 28 links still on a 2017-2024 filing were read on the company's current 10-K and moved (was_source keeps the old address), and 22 companies that showed their industry's sentence from another company's filing were pinned to their own (35 links). A second reader had each filing and the sentence only: 54 confirmed, 9 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. 2026-12-14 (night): the 33 companies still showing an industry sentence nobody had read against their own filing were read on their current 10-K and pinned to it (61 links; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 53 confirmed, 8 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. Five inherited claims were not in the company's filing and are gone: FirstEnergy's natural gas, Bunge's crush margins and corn milling, Williams's crude oil, NRG's wholesale price as revenue. 2026-12-15: the 12 companies in an industry sourced from two filings, each showing one sentence from the other company's, were read on their own current 10-K and pinned to it (23 links where they showed 31; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 22 confirmed, 1 said more than the page and was rewritten down to it (Nucor's metal margin), 2 more reworded to the filing's own words (General Motors' hedge as of its date, Vertiv's 'and related products'), none refuted. Sentences that said the same thing of two commodities in one list were joined. Left out as not in the company's own filing: Coca-Cola's aluminum price (it names cans as packaging only), Tesla's 'priced by market conditions' for General Motors, Hubbell's wiring for Vertiv, Lennox's 'main raw material' for Carrier, McDonald's 'especially volatile' for Darden, Kraft Heinz's milk and cheese and Hormel's pork, beef and poultry for General Mills, Constellation's 'gas plants often set the price' for Vistra."
+ "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page. 2026-12-14 (06:00): the 13 links that waited on a newer filing were read on it, moved, and given to a second reader; 11 confirmed as written, 2 rewritten down to what the page says (ADM's soybeans, McCormick's spices), 2 reworded to the newer page before reading (Brown-Forman's agave and wood). 2026-12-14 (evening): the 28 links still on a 2017-2024 filing were read on the company's current 10-K and moved (was_source keeps the old address), and 22 companies that showed their industry's sentence from another company's filing were pinned to their own (35 links). A second reader had each filing and the sentence only: 54 confirmed, 9 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. 2026-12-14 (night): the 33 companies still showing an industry sentence nobody had read against their own filing were read on their current 10-K and pinned to it (61 links; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 53 confirmed, 8 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. Five inherited claims were not in the company's filing and are gone: FirstEnergy's natural gas, Bunge's crush margins and corn milling, Williams's crude oil, NRG's wholesale price as revenue. 2026-12-15: the 12 companies in an industry sourced from two filings, each showing one sentence from the other company's, were read on their own current 10-K and pinned to it (23 links where they showed 31; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 22 confirmed, 1 said more than the page and was rewritten down to it (Nucor's metal margin), 2 more reworded to the filing's own words (General Motors' hedge as of its date, Vertiv's 'and related products'), none refuted. Sentences that said the same thing of two commodities in one list were joined. Left out as not in the company's own filing: Coca-Cola's aluminum price (it names cans as packaging only), Tesla's 'priced by market conditions' for General Motors, Hubbell's wiring for Vertiv, Lennox's 'main raw material' for Carrier, McDonald's 'especially volatile' for Darden, Kraft Heinz's milk and cheese and Hormel's pork, beef and poultry for General Mills, Constellation's 'gas plants often set the price' for Vistra. 2026-12-15: the 13 industry rows no company inherits were re-read against their members' pinned links; 7 links that cited a fiscal 2024 filing of a company now pinned to its fiscal 2025 one carry that company's current sentence verbatim (GM, Coca-Cola, Lennox, Hubbell), and Regulated Electric carries Evergy's fuel-recovery sentence beside the EIA's. Each was second-read on its own page when the company was pinned."
 }
