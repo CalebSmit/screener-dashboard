@@ -13,7 +13,6 @@ show as a crowd.
 """
 from __future__ import annotations
 
-import json
 import subprocess
 import sys
 from collections import defaultdict
@@ -21,8 +20,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import pandas as pd  # noqa: E402
+
+import check_run_health as H  # noqa: E402
 
 import sec_crosscheck as X  # noqa: E402
 from sec_fundamentals import FACTS_PATH  # noqa: E402
@@ -38,10 +40,10 @@ if __name__ == "__main__":
         sha, day, subject = line.split(" ", 2)
         if not subject.startswith("data:") or day in seen:
             continue
-        js = subprocess.run(["git", "show", f"{sha}:dashboard_data.js"], capture_output=True, cwd=ROOT).stdout.decode("utf-8", "replace")
-        try:
-            payload = json.loads(js[js.index("{"): js.rindex("}") + 1])
-        except ValueError:
+        # 2026-12-15: folded with the shards. `inp` left dashboard_data.js for the detail shard on
+        # 2026-11-20 (2d634c2), and reading the one file skipped every page since as "before inp".
+        payload = H.published_payload_whole(sha)
+        if payload is None:
             continue
         df = X.compare(payload, facts, ocf)
         c = df[df["status"] == "compared"] if "status" in df else df
