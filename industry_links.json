@@ -591,20 +591,22 @@
      "key": "oil",
      "role": "sells",
      "why": "Revenue is the price of the oil it produces.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm",
-     "source_name": "ConocoPhillips 10-K (2024)",
+     "source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/cop-20251231.htm",
+     "source_name": "ConocoPhillips 10-K (fiscal 2025)",
      "evidence": "factors impacting our revenues ... are the sales prices for crude oil",
-     "second_reader": "confirmed"
+     "second_reader": "confirmed",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm"
     },
     {
      "driver": "natural gas",
      "key": "gas",
      "role": "sells",
      "why": "Revenue also depends on the price of the natural gas it produces.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm",
-     "source_name": "ConocoPhillips 10-K (2024)",
+     "source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/cop-20251231.htm",
+     "source_name": "ConocoPhillips 10-K (fiscal 2025)",
      "evidence": "sales prices for crude oil, bitumen, LNG, natural gas and NGLs",
-     "second_reader": "confirmed"
+     "second_reader": "confirmed",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316525000012/cop-20241231.htm"
     }
    ]
   },
@@ -1221,6 +1223,32 @@
     }
    ]
   },
+  "APA": {
+   "links": [
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "sells",
+     "why": "Its revenues depend highly on the prices it receives; crude oil was 80% of 2025 production revenues.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1841666/000184166626000015/apa-20251231.htm",
+     "source_name": "APA 10-K (fiscal 2025)",
+     "evidence": "Crude oil sales accounted for 80 percent of the Company's 2025 oil and gas production revenues",
+     "second_reader": "confirmed after rewording",
+     "seen": "revenues, operating results, future rate of growth, and carrying value of its oil and gas properties depend highly upon the prices it receives for its sales of crude oil, natural gas, and NGL products ... Crude oil sales accounted for 80 percent of the Company's 2025 oil and gas production revenues"
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "sells",
+     "why": "Natural gas was 11% of its 2025 oil and gas production revenues.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1841666/000184166626000015/apa-20251231.htm",
+     "source_name": "APA 10-K (fiscal 2025)",
+     "evidence": "Natural gas sales accounted for 11 percent of the Company's 2025 oil and gas production revenues",
+     "second_reader": "confirmed",
+     "seen": "Natural gas sales accounted for 11 percent of the Company's 2025 oil and gas production revenues"
+    }
+   ]
+  },
   "APD": {
    "links": [
     {
@@ -1656,6 +1684,32 @@
     }
    ]
   },
+  "COP": {
+   "links": [
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "sells",
+     "why": "Crude oil prices are among the most significant factors in its revenues; lower crude prices cut 2025 revenue $4.6 billion.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/cop-20251231.htm",
+     "source_name": "ConocoPhillips 10-K (fiscal 2025)",
+     "evidence": "Among the most significant factors impacting our revenues, operating results and future rate of growth are the sales prices for crude oil",
+     "second_reader": "confirmed after rewording",
+     "seen": "Among the most significant factors impacting our revenues, operating results and future rate of growth are the sales prices for crude oil, bitumen, LNG, natural gas and NGLs ... partially offset by lower realized crude and bitumen prices of $4,615 million"
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "sells",
+     "why": "Higher realized gas prices added $824 million to its 2025 revenue, which rose on higher volumes.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/cop-20251231.htm",
+     "source_name": "ConocoPhillips 10-K (fiscal 2025)",
+     "evidence": "higher realized gas prices of $824 million",
+     "second_reader": "confirmed after rewording",
+     "seen": "Sales and other operating revenues increased $4,199 million in 2025, primarily due to higher volumes of $6,197 million ... higher realized gas prices of $824 million"
+    }
+   ]
+  },
   "CPRT": {
    "links": [
     {
@@ -1698,6 +1752,32 @@
      "evidence": "This expense is largely driven by the market price and locomotive consumption of diesel fuel",
      "second_reader": "confirmed",
      "seen": "This expense is largely driven by the market price and locomotive consumption of diesel fuel"
+    }
+   ]
+  },
+  "CVX": {
+   "links": [
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "sells",
+     "why": "Its shares carry significant exposure to oil, gas and NGL prices; lower crude and refined product prices cut 2025 revenue.",
+     "source": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+     "source_name": "Chevron 10-K (fiscal 2025)",
+     "evidence": "carries significant exposure to fluctuations in global prices of crude oil, natural gas, and natural gas liquids",
+     "second_reader": "confirmed after rewording",
+     "seen": "An investment in the company carries significant exposure to fluctuations in global prices of crude oil, natural gas, and natural gas liquids ... Sales and other operating revenues decreased in 2025 mainly due to lower crude oil and refined product prices"
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "sells",
+     "why": "Higher natural gas prices and volumes partly offset that fall in 2025.",
+     "source": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+     "source_name": "Chevron 10-K (fiscal 2025)",
+     "evidence": "higher natural gas prices and volumes",
+     "second_reader": "confirmed",
+     "seen": "partially offset by higher crude oil and refined product sales volumes and higher natural gas prices and volumes"
     }
    ]
   },
@@ -1855,6 +1935,32 @@
     }
    ]
   },
+  "DVN": {
+   "links": [
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "sells",
+     "why": "Its results are highly dependent on supply and demand for oil, gas and NGLs, which affect the prices it realizes.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm",
+     "source_name": "Devon 10-K (fiscal 2025)",
+     "evidence": "highly dependent on the general supply and demand for oil, gas and NGLs",
+     "second_reader": "confirmed after rewording",
+     "seen": "Our financial condition, results of operations and the value of our properties are highly dependent on the general supply and demand for oil, gas and NGLs, which impact the prices we ultimately realize on our sales of these commodities"
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "sells",
+     "why": "Higher realized gas prices, on higher Henry Hub prices, partly offset lower oil and NGL prices in its 2025 earnings.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526056485/dvn-20251231.htm",
+     "source_name": "Devon 10-K (fiscal 2025)",
+     "evidence": "partially offset by an increase in unhedged realized gas prices",
+     "second_reader": "confirmed after rewording",
+     "seen": "This decrease was due to lower unhedged realized oil and NGL prices ... This decrease was partially offset by an increase in unhedged realized gas prices which was primarily due to higher Henry Hub index prices"
+    }
+   ]
+  },
   "ED": {
    "links": [
     {
@@ -1909,6 +2015,32 @@
   },
   "EL": {
    "links": []
+  },
+  "EOG": {
+   "links": [
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "sells",
+     "why": "Its cash flows, financial condition and results depend to a great extent on prevailing commodity prices.",
+     "source": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm",
+     "source_name": "EOG Resources 10-K (fiscal 2025)",
+     "evidence": "Our cash flows, financial condition and results of operations depend to a great extent on prevailing commodity prices",
+     "second_reader": "confirmed",
+     "seen": "Our cash flows, financial condition and results of operations depend to a great extent on prevailing commodity prices"
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "sells",
+     "why": "Natural gas revenues rose 80% in 2025, to $2.8 billion, on a higher gas price and higher deliveries.",
+     "source": "https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm",
+     "source_name": "EOG Resources 10-K (fiscal 2025)",
+     "evidence": "Natural gas revenues in 2025 increased $1,240 million, or 80%, to $2,791 million",
+     "second_reader": "confirmed after rewording",
+     "seen": "Natural gas revenues in 2025 increased $1,240 million, or 80%, to $2,791 million from $1,551 million in 2024 primarily due to a higher composite natural gas price ($783 million) and an increase in natural gas deliveries ($457 million)"
+    }
+   ]
   },
   "EQT": {
    "links": [
@@ -2119,6 +2251,21 @@
      "evidence": "changes in the prices of commodities used in the manufacture of our products, such as base metals (e.g., steel",
      "second_reader": "confirmed",
      "seen": "changes in the prices of commodities used in the manufacture of our products, such as base metals (e.g., steel, copper, and aluminum)"
+    }
+   ]
+  },
+  "FANG": {
+   "links": [
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "sells",
+     "why": "Its revenues depend significantly on oil and gas prices; oil was 86% of its 2025 oil, gas and NGL revenue.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1539838/000153983826000010/fang-20251231.htm",
+     "source_name": "Diamondback 10-K (fiscal 2025)",
+     "evidence": "depend significantly upon the prevailing prices for oil and natural gas",
+     "second_reader": "confirmed after rewording",
+     "seen": "Our revenues, operating results, profitability, future rate of growth and the carrying value of our oil and natural gas properties depend significantly upon the prevailing prices for oil and natural gas ... Oil sales $ 11,621 ... Total oil, natural gas and natural gas liquid revenues $ 13,453"
     }
    ]
   },
@@ -2613,6 +2760,21 @@
     }
    ]
   },
+  "LUV": {
+   "links": [
+    {
+     "driver": "jet fuel",
+     "key": "oil",
+     "role": "buys",
+     "why": "Fuel, about 19% of 2025 operating expenses, was its second largest cost; small fuel price changes can significantly affect profitability.",
+     "source": "https://www.sec.gov/Archives/edgar/data/92380/000009238026000004/luv-20251231.htm",
+     "source_name": "Southwest Airlines 10-K (fiscal 2025)",
+     "evidence": "even a small change in market fuel prices can significantly affect profitability",
+     "second_reader": "confirmed after rewording",
+     "seen": "Fuel and oil expense can be extremely volatile and unpredictable, and even a small change in market fuel prices can significantly affect profitability ... Fuel and oil expense remained the Company's second largest operating cost category for 2025 ... jet fuel and oil represented approximately 19 percent of the Company's operating expenses for 2025"
+    }
+   ]
+  },
   "LYB": {
    "links": [
     {
@@ -2806,6 +2968,32 @@
     }
    ]
   },
+  "MPC": {
+   "links": [
+    {
+     "driver": "refined products",
+     "key": null,
+     "role": "sells",
+     "why": "Its results are highly dependent on the margins it realizes on its refined products.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm",
+     "source_name": "Marathon Petroleum 10-K (fiscal 2025)",
+     "evidence": "highly dependent on the margins we realize on our refined products",
+     "second_reader": "confirmed",
+     "seen": "are highly dependent on the margins we realize on our refined products"
+    },
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "buys",
+     "why": "The price of crude oil and other feedstocks influences that margin; feedstock and product prices fluctuate independently.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1510295/000151029526000009/mpc-20251231.htm",
+     "source_name": "Marathon Petroleum 10-K (fiscal 2025)",
+     "evidence": "The prices of feedstocks and the prices at which we can sell our refined products fluctuate independently",
+     "second_reader": "confirmed after rewording",
+     "seen": "Our margins from the sale of refined products are influenced by a number of conditions, including the price of crude oil and other feedstocks. The prices of feedstocks and the prices at which we can sell our refined products fluctuate independently"
+    }
+   ]
+  },
   "MU": {
    "links": [
     {
@@ -2969,6 +3157,58 @@
      "evidence": "The homebuilding business has from time to time experienced building material and labor shortages, including f",
      "second_reader": "confirmed",
      "seen": "The homebuilding business has from time to time experienced building material and labor shortages, including fluctuating lumber prices and supply. ... any significant changes in material costs, primarily lumber"
+    }
+   ]
+  },
+  "OKE": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "Its 2025 earnings were about 90% fee-based; its gathering and processing volumes are exposed to drilling activity.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1039684/000103968426000006/oke-20251231.htm",
+     "source_name": "ONEOK 10-K (fiscal 2025)",
+     "evidence": "our consolidated earnings were approximately 90% fee-based in 2025",
+     "second_reader": "confirmed after rewording",
+     "seen": "our consolidated earnings were approximately 90% fee-based in 2025. In addition, our Natural Gas Gathering and Processing and Natural Gas Liquids segments are exposed to volumetric risk as a result of drilling and completion activity"
+    },
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "tied",
+     "why": "Lower commodity prices could reduce crude oil, natural gas and NGL production, which could decrease the demand for its services.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1039684/000103968426000006/oke-20251231.htm",
+     "source_name": "ONEOK 10-K (fiscal 2025)",
+     "evidence": "Lower commodity prices could reduce crude oil, natural gas and NGL production",
+     "second_reader": "confirmed",
+     "seen": "Lower commodity prices could reduce crude oil, natural gas and NGL production, which could decrease the demand for our services"
+    }
+   ]
+  },
+  "OXY": {
+   "links": [
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "sells",
+     "why": "Its results correlate closely to the prices it obtains, particularly oil; it had no commodity hedges at end-2025.",
+     "source": "https://www.sec.gov/Archives/edgar/data/797468/000162828026009059/oxy-20251231.htm",
+     "source_name": "Occidental 10-K (fiscal 2025)",
+     "evidence": "financial results correlate closely to the prices it obtains for its products, particularly oil",
+     "second_reader": "confirmed after rewording",
+     "seen": "The Company's financial results correlate closely to the prices it obtains for its products, particularly oil ... As of December 31, 2025, there were no commodity hedges in place"
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "sells",
+     "why": "NGL and natural gas prices matter to its results to a lesser extent than oil.",
+     "source": "https://www.sec.gov/Archives/edgar/data/797468/000162828026009059/oxy-20251231.htm",
+     "source_name": "Occidental 10-K (fiscal 2025)",
+     "evidence": "particularly oil and, to a lesser extent, NGL and natural gas",
+     "second_reader": "confirmed",
+     "seen": "particularly oil and, to a lesser extent, NGL and natural gas"
     }
    ]
   },
@@ -3245,6 +3485,32 @@
      "evidence": "PPL is exposed to commodity price risk through its subsidiaries primarily from the purchases of electricity, n",
      "second_reader": "confirmed",
      "seen": "PPL is exposed to commodity price risk through its subsidiaries primarily from the purchases of electricity, natural gas and fuel but has cost recovery mechanisms to mitigate that risk."
+    }
+   ]
+  },
+  "PSX": {
+   "links": [
+    {
+     "driver": "refined products",
+     "key": null,
+     "role": "sells",
+     "why": "Margins on the refined, petrochemical, plastics and renewable fuels products it sells are cyclical and volatile.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm",
+     "source_name": "Phillips 66 10-K (fiscal 2025)",
+     "evidence": "Margins for the products we produce are cyclical and volatile",
+     "second_reader": "confirmed",
+     "seen": "Margins for the products we produce are cyclical and volatile ... the prices at which we sell refined petroleum, petrochemical, plastics and renewable fuels products"
+    },
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "buys",
+     "why": "Its results are largely affected by the margin between its product prices and crude oil and other feedstock prices.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1534701/000153470126000006/psx-20251231.htm",
+     "source_name": "Phillips 66 10-K (fiscal 2025)",
+     "evidence": "our financial results are largely affected by the relationship, or margin",
+     "second_reader": "confirmed after rewording",
+     "seen": "our financial results are largely affected by the relationship, or margin, between the prices at which we sell refined petroleum, petrochemical, plastics and renewable fuels products and the prices for crude oil, natural gas, NGL, renewable feedstocks and other feedstocks"
     }
    ]
   },
@@ -3665,6 +3931,21 @@
     }
    ]
   },
+  "UAL": {
+   "links": [
+    {
+     "driver": "jet fuel",
+     "key": "oil",
+     "role": "buys",
+     "why": "Fuel, 21% of 2025 operating expense, has historically been its most volatile cost, partly through changes in crude oil prices.",
+     "source": "https://www.sec.gov/Archives/edgar/data/100517/000010051726000023/ual-20251231.htm",
+     "source_name": "United Airlines 10-K (fiscal 2025)",
+     "evidence": "Aircraft fuel has historically been the Company's most volatile operating expense",
+     "second_reader": "confirmed after rewording",
+     "seen": "Aircraft fuel has historically been the Company's most volatile operating expense ... including changes in global crude oil prices ... 2025 4,663 $ 11,396 $ 2.44 21 %"
+    }
+   ]
+  },
   "UPS": {
    "links": [
     {
@@ -3943,7 +4224,12 @@
    "where": "LYB",
    "driver": "natural gas",
    "reason": "a relative-price advantage, not a price the business is tied to one way"
+  },
+  {
+   "where": "FANG",
+   "driver": "natural gas",
+   "reason": "natural gas sales were $400 million of $13,453 million oil, gas and NGL revenue in 2025 (3%), its own 10-K's table: not a main driver"
   }
  ],
- "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page. 2026-12-14 (06:00): the 13 links that waited on a newer filing were read on it, moved, and given to a second reader; 11 confirmed as written, 2 rewritten down to what the page says (ADM's soybeans, McCormick's spices), 2 reworded to the newer page before reading (Brown-Forman's agave and wood). 2026-12-14 (evening): the 28 links still on a 2017-2024 filing were read on the company's current 10-K and moved (was_source keeps the old address), and 22 companies that showed their industry's sentence from another company's filing were pinned to their own (35 links). A second reader had each filing and the sentence only: 54 confirmed, 9 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. 2026-12-14 (night): the 33 companies still showing an industry sentence nobody had read against their own filing were read on their current 10-K and pinned to it (61 links; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 53 confirmed, 8 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. Five inherited claims were not in the company's filing and are gone: FirstEnergy's natural gas, Bunge's crush margins and corn milling, Williams's crude oil, NRG's wholesale price as revenue. 2026-12-15: the 12 companies in an industry sourced from two filings, each showing one sentence from the other company's, were read on their own current 10-K and pinned to it (23 links where they showed 31; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 22 confirmed, 1 said more than the page and was rewritten down to it (Nucor's metal margin), 2 more reworded to the filing's own words (General Motors' hedge as of its date, Vertiv's 'and related products'), none refuted. Sentences that said the same thing of two commodities in one list were joined. Left out as not in the company's own filing: Coca-Cola's aluminum price (it names cans as packaging only), Tesla's 'priced by market conditions' for General Motors, Hubbell's wiring for Vertiv, Lennox's 'main raw material' for Carrier, McDonald's 'especially volatile' for Darden, Kraft Heinz's milk and cheese and Hormel's pork, beef and poultry for General Mills, Constellation's 'gas plants often set the price' for Vistra. 2026-12-15: the 13 industry rows no company inherits were re-read against their members' pinned links; 7 links that cited a fiscal 2024 filing of a company now pinned to its fiscal 2025 one carry that company's current sentence verbatim (GM, Coca-Cola, Lennox, Hubbell), and Regulated Electric carries Evergy's fuel-recovery sentence beside the EIA's. Each was second-read on its own page when the company was pinned."
+ "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page. 2026-12-14 (06:00): the 13 links that waited on a newer filing were read on it, moved, and given to a second reader; 11 confirmed as written, 2 rewritten down to what the page says (ADM's soybeans, McCormick's spices), 2 reworded to the newer page before reading (Brown-Forman's agave and wood). 2026-12-14 (evening): the 28 links still on a 2017-2024 filing were read on the company's current 10-K and moved (was_source keeps the old address), and 22 companies that showed their industry's sentence from another company's filing were pinned to their own (35 links). A second reader had each filing and the sentence only: 54 confirmed, 9 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. 2026-12-14 (night): the 33 companies still showing an industry sentence nobody had read against their own filing were read on their current 10-K and pinned to it (61 links; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 53 confirmed, 8 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. Five inherited claims were not in the company's filing and are gone: FirstEnergy's natural gas, Bunge's crush margins and corn milling, Williams's crude oil, NRG's wholesale price as revenue. 2026-12-15: the 12 companies in an industry sourced from two filings, each showing one sentence from the other company's, were read on their own current 10-K and pinned to it (23 links where they showed 31; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 22 confirmed, 1 said more than the page and was rewritten down to it (Nucor's metal margin), 2 more reworded to the filing's own words (General Motors' hedge as of its date, Vertiv's 'and related products'), none refuted. Sentences that said the same thing of two commodities in one list were joined. Left out as not in the company's own filing: Coca-Cola's aluminum price (it names cans as packaging only), Tesla's 'priced by market conditions' for General Motors, Hubbell's wiring for Vertiv, Lennox's 'main raw material' for Carrier, McDonald's 'especially volatile' for Darden, Kraft Heinz's milk and cheese and Hormel's pork, beef and poultry for General Mills, Constellation's 'gas plants often set the price' for Vistra. 2026-12-15: the 13 industry rows no company inherits were re-read against their members' pinned links; 7 links that cited a fiscal 2024 filing of a company now pinned to its fiscal 2025 one carry that company's current sentence verbatim (GM, Coca-Cola, Lennox, Hubbell), and Regulated Electric carries Evergy's fuel-recovery sentence beside the EIA's. Each was second-read on its own page when the company was pinned. 2026-12-15 (13:00): the 11 companies in 'checked' whose card showed another company's sentence (ONEOK, APA, EOG, Occidental, Diamondback, Devon, Chevron, Marathon Petroleum, Phillips 66, Southwest, United) and ConocoPhillips were read on their own fiscal 2025 10-K and pinned to it (21 links; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 18 confirmed, 2 said more than the page and were rewritten down to it (Devon's and Marathon's 'set': the filings say 'impact' and 'influenced by'), 4 more reworded on the readers' notes, none refuted. Diamondback's natural gas is left out (3% of its oil, gas and NGL revenue). The Oil & Gas E&P row moved to ConocoPhillips's fiscal 2025 10-K, its phrases checked on that page."
 }
