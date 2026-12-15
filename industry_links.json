@@ -1421,6 +1421,32 @@
     }
    ]
   },
+  "CARR": {
+   "links": [
+    {
+     "driver": "steel and aluminum",
+     "key": null,
+     "role": "buys",
+     "why": "It relies on suppliers and commodity markets for raw materials such as steel and aluminum.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1783180/000178318026000008/carr-20251231.htm",
+     "source_name": "Carrier 10-K (fiscal 2025)",
+     "evidence": "We rely on suppliers and commodity markets to secure components and raw materials such as copper, aluminum and",
+     "second_reader": "confirmed",
+     "seen": "We rely on suppliers and commodity markets to secure components and raw materials such as copper, aluminum and steel."
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Its reliance on raw materials such as copper exposes it to volatility in their prices.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1783180/000178318026000008/carr-20251231.htm",
+     "source_name": "Carrier 10-K (fiscal 2025)",
+     "evidence": "Our reliance on suppliers and commodity markets to secure components (such as motors and valves), finished goo",
+     "second_reader": "confirmed",
+     "seen": "Our reliance on suppliers and commodity markets to secure components (such as motors and valves), finished goods (including products purchased directly from suppliers for resale), and raw materials (such as copper, aluminum and steel), as well as on service providers to deliver our products, exposes us to volatility in the prices and availability of these materials, products, and services."
+    }
+   ]
+  },
   "CASY": {
    "links": [
     {
@@ -1769,6 +1795,21 @@
      "was_source": "https://www.sec.gov/Archives/edgar/data/1286681/000119312519046191/d696297d10k.htm",
      "second_reader": "confirmed",
      "seen": "Cheese is our largest food cost ... with the Chicago Mercantile Exchange cheddar block price as the primary component"
+    }
+   ]
+  },
+  "DRI": {
+   "links": [
+    {
+     "driver": "beef and chicken",
+     "key": null,
+     "role": "buys",
+     "why": "Beef and chicken are among the food commodities whose price and availability affect its restaurants' operating margins.",
+     "source": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000025/dri-20260531.htm",
+     "source_name": "Darden Restaurants 10-K (fiscal 2026)",
+     "evidence": "Operating margins for our restaurants are subject to changes in the price and availability of food commodities",
+     "second_reader": "confirmed",
+     "seen": "Operating margins for our restaurants are subject to changes in the price and availability of food commodities, including beef, pork, chicken, seafood, cheese, butter, and produce."
     }
    ]
   },
@@ -2132,6 +2173,47 @@
     }
    ]
   },
+  "GIS": {
+   "links": [
+    {
+     "driver": "grains and meat",
+     "key": null,
+     "role": "buys",
+     "why": "Grains (wheat, oats and corn) and meat are among the principal raw materials it uses.",
+     "source": "https://www.sec.gov/Archives/edgar/data/40704/000162828026046466/gis-20260531.htm",
+     "source_name": "General Mills 10-K (fiscal 2026)",
+     "evidence": "The principal raw materials that we use are grains (wheat, oats, and corn), meat, vegetable oils, sugar, veget",
+     "second_reader": "confirmed",
+     "seen": "The principal raw materials that we use are grains (wheat, oats, and corn), meat, vegetable oils, sugar, vegetables, fruits, nuts"
+    }
+   ]
+  },
+  "GM": {
+   "links": [
+    {
+     "driver": "steel and aluminum",
+     "key": null,
+     "role": "buys",
+     "why": "Steel and aluminum are among the primary raw materials it purchases to manufacture its products.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm",
+     "source_name": "General Motors 10-K (fiscal 2025)",
+     "evidence": "We purchase a wide variety of raw materials, systems, components, parts, supplies, semiconductors, energy, fre",
+     "second_reader": "confirmed",
+     "seen": "We purchase a wide variety of raw materials, systems, components, parts, supplies, semiconductors, energy, freight, transportation, and other services from numerous suppliers to manufacture our products. The raw materials primarily include steel, aluminum, resins, copper, lead, and precious metals."
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Copper is among the primary raw materials it purchases; at year-end 2025 it hedged part of that exposure.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm",
+     "source_name": "General Motors 10-K (fiscal 2025)",
+     "evidence": "The raw materials primarily include steel, aluminum, resins, copper, lead, and precious metals.",
+     "second_reader": "confirmed after rewording",
+     "seen": "The raw materials primarily include steel, aluminum, resins, copper, lead, and precious metals. ... At December 31, 2025 we used derivative instruments such as commodity forwards, swaps, and options to hedge a portion of our exposures with respect to forecasted commodity purchases of steel, copper, aluminum, palladium, lithium, and nickel."
+    }
+   ]
+  },
   "HAL": {
    "links": [
     {
@@ -2196,6 +2278,32 @@
      "evidence": "raising turkeys are subject to fluctuations in input costs, including grain prices",
      "second_reader": "confirmed",
      "seen": "Production costs from raising turkeys are subject to fluctuations in input costs, including grain prices and fuel costs."
+    }
+   ]
+  },
+  "HUBB": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Steel is among the primary raw materials used to manufacture its products.",
+     "source": "https://www.sec.gov/Archives/edgar/data/48898/000162828026007500/hubb-20251231.htm",
+     "source_name": "Hubbell 10-K (fiscal 2025)",
+     "evidence": "Raw materials used in the manufacture of Hubbell products primarily include steel, aluminum, brass, copper, br",
+     "second_reader": "confirmed",
+     "seen": "Raw materials used in the manufacture of Hubbell products primarily include steel, aluminum, brass, copper, bronze, zinc, nickel, plastics, elastomers and petrochemicals."
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Copper is among the raw materials it uses, and significant price increases could raise its costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/48898/000162828026007500/hubb-20251231.htm",
+     "source_name": "Hubbell 10-K (fiscal 2025)",
+     "evidence": "We use a variety of raw materials in the production of our products including steel, aluminum, brass, copper, ",
+     "second_reader": "confirmed",
+     "seen": "We use a variety of raw materials in the production of our products including steel, aluminum, brass, copper, bronze, zinc, nickel, plastics, elastomers and petrochemicals. ... Significant shortages in the availability of these materials or significant price increases could increase our operating costs"
     }
    ]
   },
@@ -2379,6 +2487,32 @@
     }
    ]
   },
+  "KO": {
+   "links": [
+    {
+     "driver": "corn syrup",
+     "key": null,
+     "role": "buys",
+     "why": "High fructose corn syrup is its principal nutritive sweetener in the United States.",
+     "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+     "source_name": "Coca-Cola 10-K (fiscal 2025)",
+     "evidence": "high fructose corn syrup (“HFCS”)",
+     "second_reader": "confirmed",
+     "seen": "high fructose corn syrup (“HFCS”) ... In the United States, the principal nutritive sweetener is HFCS, which is nutritionally equivalent to sugar. HFCS is available from numerous domestic sources and has historically been subject to fluctuations in its market price."
+    },
+    {
+     "driver": "sugar",
+     "key": null,
+     "role": "buys",
+     "why": "Table sugar is its principal nutritive sweetener outside the United States.",
+     "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+     "source_name": "Coca-Cola 10-K (fiscal 2025)",
+     "evidence": "The principal nutritive sweetener used by our business outside the United States is sucrose (i.e., table sugar",
+     "second_reader": "confirmed",
+     "seen": "The principal nutritive sweetener used by our business outside the United States is sucrose (i.e., table sugar), which is also available from numerous sources and has historically been subject to fluctuations in its market price."
+    }
+   ]
+  },
   "LEN": {
    "links": [
     {
@@ -2391,6 +2525,32 @@
      "evidence": "tariffs on an array of imported materials and products that are used in the homes we build, including lumber, ",
      "second_reader": "confirmed",
      "seen": "tariffs on an array of imported materials and products that are used in the homes we build, including lumber, steel, aluminum, solar panels and washing machines, which increases the costs of those items."
+    }
+   ]
+  },
+  "LII": {
+   "links": [
+    {
+     "driver": "steel and aluminum",
+     "key": null,
+     "role": "buys",
+     "why": "Steel and aluminum, with copper, are the principal raw materials in its manufacturing processes.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1069202/000106920226000028/lii-20251231.htm",
+     "source_name": "Lennox 10-K (fiscal 2025)",
+     "evidence": "The principal raw materials used in our manufacturing processes are steel, aluminum and copper. In recent year",
+     "second_reader": "confirmed",
+     "seen": "The principal raw materials used in our manufacturing processes are steel, aluminum and copper. In recent years, pricing volatility for these commodities and related components has impacted us and the HVACR industry in general."
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Copper is one of its principal raw materials, and price volatility has impacted it.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1069202/000106920226000028/lii-20251231.htm",
+     "source_name": "Lennox 10-K (fiscal 2025)",
+     "evidence": "The principal raw materials used in our manufacturing processes are steel, aluminum and copper. In recent year",
+     "second_reader": "confirmed",
+     "seen": "The principal raw materials used in our manufacturing processes are steel, aluminum and copper. In recent years, pricing volatility for these commodities and related components has impacted us and the HVACR industry in general."
     }
    ]
   },
@@ -2503,6 +2663,21 @@
      "was_source": "https://www.sec.gov/Archives/edgar/data/62996/000006299619000011/mas_20181231x10k.htm",
      "second_reader": "confirmed",
      "seen": "Acrylic resins and titanium dioxide are principal raw materials in the manufacture of architectural coatings."
+    }
+   ]
+  },
+  "MCD": {
+   "links": [
+    {
+     "driver": "beef and chicken",
+     "key": null,
+     "role": "buys",
+     "why": "Beef and chicken are ingredients whose commodity markets it describes as particularly volatile.",
+     "source": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
+     "source_name": "McDonald's 10-K (fiscal 2025)",
+     "evidence": "The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile",
+     "second_reader": "confirmed",
+     "seen": "The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile"
     }
    ]
   },
@@ -2752,6 +2927,43 @@
      "evidence": "Fuel and energy costs have a significant impact on our operations",
      "second_reader": "confirmed after rewording",
      "seen": "Fuel and energy costs have a significant impact on our operations ... lower locomotive fuel prices ... We consumed 366 million gallons of diesel fuel in 2025"
+    }
+   ]
+  },
+  "NUE": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "sells",
+     "why": "One consistent area of focus is its metal margin, the steel price less scrap and scrap substitute costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/73309/000119312526071575/nue-20251231.htm",
+     "source_name": "Nucor 10-K (fiscal 2025)",
+     "evidence": "One consistent area of focus for us is changes in “metal margins,” which is the difference between the selling",
+     "second_reader": "confirmed after rewording",
+     "seen": "One consistent area of focus for us is changes in “metal margins,” which is the difference between the selling price of steel and the cost of scrap and scrap substitutes."
+    },
+    {
+     "driver": "scrap steel",
+     "key": null,
+     "role": "buys",
+     "why": "Scrap and scrap substitutes are the most significant element in its total cost of steel production.",
+     "source": "https://www.sec.gov/Archives/edgar/data/73309/000119312526071575/nue-20251231.htm",
+     "source_name": "Nucor 10-K (fiscal 2025)",
+     "evidence": "Scrap and scrap substitutes are the most significant element in the total cost of steel production.",
+     "second_reader": "confirmed",
+     "seen": "Scrap and scrap substitutes are the most significant element in the total cost of steel production."
+    },
+    {
+     "driver": "electricity",
+     "key": null,
+     "role": "buys",
+     "why": "Electricity is the primary energy source for its scrap melting process.",
+     "source": "https://www.sec.gov/Archives/edgar/data/73309/000119312526071575/nue-20251231.htm",
+     "source_name": "Nucor 10-K (fiscal 2025)",
+     "evidence": "For the scrap melting process, electricity is the primary energy source",
+     "second_reader": "confirmed",
+     "seen": "For the scrap melting process, electricity is the primary energy source"
     }
    ]
   },
@@ -3209,6 +3421,43 @@
     }
    ]
   },
+  "STLD": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "sells",
+     "why": "Its steel results are driven primarily by the spread between steel prices and metallic raw material costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926021395/stld-20251231x10k.htm",
+     "source_name": "Steel Dynamics 10-K (fiscal 2025)",
+     "evidence": "Our steel operations financial condition, results of operations, and cash flows are driven primarily from the ",
+     "second_reader": "confirmed",
+     "seen": "Our steel operations financial condition, results of operations, and cash flows are driven primarily from the metal spread achieved from the price we sell steel and steel products compared to the price of our metallic raw materials, including scrap."
+    },
+    {
+     "driver": "scrap steel",
+     "key": null,
+     "role": "buys",
+     "why": "Scrap and scrap substitutes are the most significant single component of its costs of goods sold.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926021395/stld-20251231x10k.htm",
+     "source_name": "Steel Dynamics 10-K (fiscal 2025)",
+     "evidence": "The principal elements of these costs are scrap and scrap substitutes (which represent the most significant si",
+     "second_reader": "confirmed",
+     "seen": "The principal elements of these costs are scrap and scrap substitutes (which represent the most significant single component of our consolidated costs of goods sold)"
+    },
+    {
+     "driver": "electricity",
+     "key": null,
+     "role": "buys",
+     "why": "Electricity is a significant input required in its electric arc furnace steel operations.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926021395/stld-20251231x10k.htm",
+     "source_name": "Steel Dynamics 10-K (fiscal 2025)",
+     "evidence": "Electricity is a significant input required in our EAF steel operations, representing approximately 4% of stee",
+     "second_reader": "confirmed",
+     "seen": "Electricity is a significant input required in our EAF steel operations, representing approximately 4% of steel production costs of goods sold in 2025, 2024, and 2023."
+    }
+   ]
+  },
   "SWK": {
    "links": [
     {
@@ -3441,6 +3690,58 @@
     }
    ]
   },
+  "VRT": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Its products rely on a variety of raw materials, including steel.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm",
+     "source_name": "Vertiv 10-K (fiscal 2025)",
+     "evidence": "Our products rely on a variety of raw materials and components, including steel, copper, aluminum and various ",
+     "second_reader": "confirmed",
+     "seen": "Our products rely on a variety of raw materials and components, including steel, copper, aluminum and various electronic components."
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Its primary commodity exposures are price fluctuations on forecasted purchases of copper, aluminum and related products.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm",
+     "source_name": "Vertiv 10-K (fiscal 2025)",
+     "evidence": "Primary commodity exposures are price fluctuations on forecasted purchases of copper and aluminum and related ",
+     "second_reader": "confirmed after rewording",
+     "seen": "Primary commodity exposures are price fluctuations on forecasted purchases of copper and aluminum and related products."
+    }
+   ]
+  },
+  "VST": {
+   "links": [
+    {
+     "driver": "electricity",
+     "key": null,
+     "role": "sells",
+     "why": "The price of electricity has a significant impact on its operating revenues and purchased power costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000006/vistra-20251231.htm",
+     "source_name": "Vistra 10-K (fiscal 2025)",
+     "evidence": "The price of electricity has a significant impact on our operating revenues and purchased power costs.",
+     "second_reader": "confirmed",
+     "seen": "The price of electricity has a significant impact on our operating revenues and purchased power costs."
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "Wholesale electricity prices generally move with natural gas prices, except in certain circumstances.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1692819/000169281926000006/vistra-20251231.htm",
+     "source_name": "Vistra 10-K (fiscal 2025)",
+     "evidence": "Wholesale electricity prices generally move with natural gas prices, except in certain circumstances",
+     "second_reader": "confirmed",
+     "seen": "Wholesale electricity prices generally move with natural gas prices, except in certain circumstances"
+    }
+   ]
+  },
   "WAB": {
    "links": []
   },
@@ -3654,5 +3955,5 @@
    "reason": "a relative-price advantage, not a price the business is tied to one way"
   }
  ],
- "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page. 2026-12-14 (06:00): the 13 links that waited on a newer filing were read on it, moved, and given to a second reader; 11 confirmed as written, 2 rewritten down to what the page says (ADM's soybeans, McCormick's spices), 2 reworded to the newer page before reading (Brown-Forman's agave and wood). 2026-12-14 (evening): the 28 links still on a 2017-2024 filing were read on the company's current 10-K and moved (was_source keeps the old address), and 22 companies that showed their industry's sentence from another company's filing were pinned to their own (35 links). A second reader had each filing and the sentence only: 54 confirmed, 9 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. 2026-12-14 (night): the 33 companies still showing an industry sentence nobody had read against their own filing were read on their current 10-K and pinned to it (61 links; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 53 confirmed, 8 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. Five inherited claims were not in the company's filing and are gone: FirstEnergy's natural gas, Bunge's crush margins and corn milling, Williams's crude oil, NRG's wholesale price as revenue."
+ "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page. 2026-12-14 (06:00): the 13 links that waited on a newer filing were read on it, moved, and given to a second reader; 11 confirmed as written, 2 rewritten down to what the page says (ADM's soybeans, McCormick's spices), 2 reworded to the newer page before reading (Brown-Forman's agave and wood). 2026-12-14 (evening): the 28 links still on a 2017-2024 filing were read on the company's current 10-K and moved (was_source keeps the old address), and 22 companies that showed their industry's sentence from another company's filing were pinned to their own (35 links). A second reader had each filing and the sentence only: 54 confirmed, 9 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. 2026-12-14 (night): the 33 companies still showing an industry sentence nobody had read against their own filing were read on their current 10-K and pinned to it (61 links; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 53 confirmed, 8 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. Five inherited claims were not in the company's filing and are gone: FirstEnergy's natural gas, Bunge's crush margins and corn milling, Williams's crude oil, NRG's wholesale price as revenue. 2026-12-15: the 12 companies in an industry sourced from two filings, each showing one sentence from the other company's, were read on their own current 10-K and pinned to it (23 links where they showed 31; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 22 confirmed, 1 said more than the page and was rewritten down to it (Nucor's metal margin), 2 more reworded to the filing's own words (General Motors' hedge as of its date, Vertiv's 'and related products'), none refuted. Sentences that said the same thing of two commodities in one list were joined. Left out as not in the company's own filing: Coca-Cola's aluminum price (it names cans as packaging only), Tesla's 'priced by market conditions' for General Motors, Hubbell's wiring for Vertiv, Lennox's 'main raw material' for Carrier, McDonald's 'especially volatile' for Darden, Kraft Heinz's milk and cheese and Hormel's pork, beef and poultry for General Mills, Constellation's 'gas plants often set the price' for Vistra."
 }
