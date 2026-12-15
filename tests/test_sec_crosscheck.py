@@ -139,12 +139,41 @@ def test_the_health_note_reports_counts_and_never_fails():
     assert not any("ATTENTION" in n for n in res.notes)
 
 
-def test_a_field_changing_scale_calls_attention_but_still_does_not_fail():
+def test_a_gated_field_changing_scale_refuses_the_run():
+    # 2026-12-15: total assets, equity and operating cash flow met the pre-registered rule
+    # (research/2026-10-14-yahoo-vs-sec.md section 8), so over 25 stocks off by 10% now fails
     facts, pl = _facts_and_payload(scale=1_000)                               # a field served in thousands
     res = h.Result()
     h.check_inputs_against_filings(pl, res, facts=facts)
+    assert not res.healthy
+    assert any(f.startswith("total assets differs from the companies' filings by more than 10% for 40 of 40")
+               for f in res.failures)
+
+
+def test_the_bar_is_more_than_25_not_25():
+    facts, pl = _facts_and_payload(n=40)
+    for i in range(25):                                                        # exactly 25 off: at the bar
+        pl["stock_detail"][f"T{i}"]["inp"]["totalAssets"] *= 2
+    res = h.Result()
+    h.check_inputs_against_filings(pl, res, facts=facts)
     assert res.healthy
-    assert any(n.startswith("ATTENTION - total assets differs from the companies' filings by more than 10% for 40")
+    pl["stock_detail"]["T25"]["inp"]["totalAssets"] *= 2                       # 26: over it
+    res = h.Result()
+    h.check_inputs_against_filings(pl, res, facts=facts)
+    assert not res.healthy
+
+
+def test_an_ungated_field_changing_scale_calls_attention_but_does_not_fail():
+    rows, inputs = [], {}
+    for i in range(40):
+        t = f"T{i}"
+        rows.append(fact(t, "NetIncomeLoss", "2025-01-01", "2025-12-31", 1_000 + i, "2026-02-10", "10-K"))
+        inputs[t] = {"netIncome": (1_000 + i) * 1_000}
+    pl = payload(**inputs)
+    res = h.Result()
+    h.check_inputs_against_filings(pl, res, facts=frame(rows))
+    assert res.healthy
+    assert any(n.startswith("ATTENTION - net income differs from the companies' filings by more than 10% for 40")
                for n in res.notes)
 
 
@@ -158,10 +187,13 @@ def test_anything_going_wrong_is_a_note_not_an_exception():
 def test_the_line_and_the_fields_are_the_pre_registered_ones():
     assert h.CROSSCHECK_ATTENTION == 25
     assert h.CROSSCHECK_FIELDS == ("total_assets", "operating_cash_flow", "equity", "net_income", "revenue")
+    # only the three the rule promoted; net income, revenue and market value stay notes
+    assert h.CROSSCHECK_GATE_FIELDS == ("total_assets", "equity", "operating_cash_flow")
     src = (ROOT / "scripts" / "check_run_health.py").read_text(encoding="utf-8")
     main = src[src.index("def main()"):]
     assert main.index("check_dispersion(payload, res)") < main.index("check_inputs_against_filings(payload, res)")
-    assert "res.fail(" not in src[src.index("def check_inputs_against_filings"):src.index("def _weighted_metric_names")]
+    body = src[src.index("def check_inputs_against_filings"):src.index("def _weighted_metric_names")]
+    assert body.count("res.fail(") == 1                                       # the gated fields' one rule
 
 
 def test_the_brief_shows_an_attention_line():

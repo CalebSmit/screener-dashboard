@@ -332,6 +332,48 @@ up to 19 on 2026-11-19, and a count over 10% that rises that day should be read 
 before it is read as drift. On the rebuilt cache, against the 2026-11-18 payload, the three
 fields' counts over 10% are unchanged: total assets 0, equity 1, operating cash flow 1.
 
+## 8. The re-registered re-run (2026-12-15, 06:00 session): the rule is MET, and the three are a gate
+
+Section 6's rule, applied as written to the runs from 2026-11-18. Two sources, because `logs/`
+keeps about two weeks and the oldest log carrying the check's line is 2026-11-30's:
+
+- **2026-11-30 .. 2026-12-15, 17 runs, from the logs** (`research/measurements/2026-11-17-filing-crosscheck-range.py`):
+  total assets **0** over 10% on every run (of 456-459 compared), equity **1** (457-460), operating
+  cash flow **1** (443-446).
+- **2026-11-18 .. 2026-11-30, 10 published runs, rebuilt** (`research/measurements/2026-12-15-filing-crosscheck-gap-runs.py`):
+  each data commit's payload, all three shards folded back, against today's SEC cache with every fact
+  filed after the run's day dropped. Total assets **0** (456 compared), equity **1** (457), operating
+  cash flow **1** (442-443) on every one. This is a rebuild, not the logged line: the cache is a later
+  download. The committed morning briefs for the same days carry the logged "within 0.5%" counts and
+  agree with it - total assets n/n within 0.5% on every brief 11-18..11-30 (so 0 over 10%), operating
+  cash flow (n-1)/n (so at most 1). The briefs never carried equity; for it the rebuild is the record.
+
+| Field | Runs | Max over 10% | Bar |
+|---|---|---|---|
+| total assets | 27 | **0** | 5 |
+| equity | 27 | **1** | 5 |
+| operating cash flow | 27 | **1** - DexCom on every run, the year-to-date column of `research/2026-11-17-ytd-in-a-quarterly-column.md` | 5 |
+
+**Verdict: met.** Total assets, equity and operating cash flow - and only those three - are now a
+gate at the existing bar of 25 (`check_run_health.CROSSCHECK_GATE_FIELDS`, built the same session):
+a run with more than 25 stocks over 10% on any of them **fails the health check and is discarded**,
+like the other source-outage rules. Net income (5 today) and revenue (14) stay ATTENTION notes, and
+market value stays a note at 60. A check that cannot run (no cache, an exception) is still a note:
+it never refuses a run.
+
+**The denominators, as section 7 asked:** on the 2026-12-15 02:29 run total assets was compared for
+458 of 498 scored stocks, equity 459, operating cash flow 445; **2** stocks had no 10-K or 10-Q in the
+cache filed in the last 165 days (20 on 2026-11-18, before the co-registrant fix). The gate cannot
+fire for stocks it does not compare - about 40 on total assets, mostly banks and companies whose
+statement dates do not line up with a filed period - and the bar of 25 is 5% of the ~460 it does.
+That does not change the decision: the gate exists for a source changing a field's scale or meaning
+across the universe, which would show in the ~460, and its headroom is 25 against a resting 0-1.
+
+**What would make it wrong:** a field the source serves correctly but the filings tag differently
+for a whole sector at once (a new XBRL taxonomy year, say). The resting counts have not moved across
+eight cache refreshes since 2026-10-14; if one does, the move is to read which stocks and why before
+the next run, never to raise the bar.
+
 ## Sources
 
 - SEC EDGAR `companyfacts` for each company, cached 2026-10-09 (`sec_fundamentals.py`).

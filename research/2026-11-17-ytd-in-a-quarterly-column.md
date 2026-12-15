@@ -234,13 +234,25 @@ cross-check's range table is re-read on - one sitting), by re-running
 `2026-11-17-ytd-signature-history.py`. If the identity has fired on no further stock by then,
 the answer is (a) and the status line below says so until it does.
 
-**Proposal status: WAITING until 2026-12-15** - whether a stock whose operating cash flow
-provably counts part of a year twice should be scored on the filed twelve months for that one
-field (option b), left as published with the note (a), or have the field withheld (c), on the
-four conditions in section 7. It is deliberately **not** marked OPEN: the brief makes an OPEN
-proposal the next session's first job, and this one cannot be decided before its conditions can
-be read. The brief's "Coming up" carries the date; the session that reads it then either decides
-or rewrites this line to OPEN for the one after.
+**Proposal status: DECIDED 2026-12-15** - (a): the score is left as the source delivers it and
+the note stays, by the rule written above, because condition 1 is not met.
+
+**The review, 2026-12-15 (06:00 session; a reader who did not write the proposal).** Re-ran
+`2026-11-17-ytd-signature-history.py` over every published page git holds. It needed one fix
+first: it read `dashboard_data.js` alone, and `inp` left that file for the detail shard on
+2026-11-20, so every page since would have been skipped as "before `inp`" and the answer would
+have been (a) by blindness rather than by measurement. It now folds the shards
+(`check_run_health.published_payload_whole`). Result: **42 pages, 2026-10-09 .. 2026-12-15, 18,806
+stock-days compared; the identity fired on 26 stock-days, every one DexCom** (from 2026-11-03,
+the same column: $1.120bn, nine months, quarter $0.326bn; run $2.209bn against $1.414bn filed).
+No second stock, let alone two, so condition 1 fails and conditions 2-4 are not reached. Note
+also what did move: after the 2026-11-17 statement-date fix, the stocks over 10% on operating cash
+flow fell from 12 to 1 and have stayed at 1 - DexCom is the whole residue.
+
+**Reopen** when the identity names a second and third stock (the script prints them); then
+conditions 2-4 apply as written, and nothing else here changes. DexCom's 2026-09-30 column stays
+inside the four quarters scored until the source rewrites it (condition 3 records that it has
+rewritten a column before) or the 2027-09-30 quarter pushes it out; the row's note says so meanwhile.
 
 ## 8. What this does not settle
 

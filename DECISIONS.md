@@ -1145,6 +1145,17 @@ each `cavs` note's publish-gate test compares the whole dict). **The score is no
 whether a filing may act on one field of one stock is that note's proposal, **WAITING until
 2026-12-15** on four conditions written in advance (section 7; the brief's "Coming up" carries
 the date) - do not build it early, and do not build a statement-only detector at all.
+**2026-12-15 (06:00), both dated items applied as written.** (i) The range table's rule is **met**:
+over the 27 runs from 2026-11-18 (17 from the logs, 10 rebuilt from git's payloads because the logs
+before 11-30 are pruned, checked against the committed briefs' within-0.5% counts) total assets,
+equity and operating cash flow peaked at 0, 1 and 1 stocks over 10%, so those three are now a
+publish gate at 25 (`check_run_health.CROSSCHECK_GATE_FIELDS`, `tests/test_sec_crosscheck.py`;
+`research/2026-10-14-yahoo-vs-sec.md` section 8). (ii) The DexCom proposal is **DECIDED (a)**: the
+signature history - fixed first, since it read `dashboard_data.js` alone and `inp` had moved to the
+detail shard on 2026-11-20 - fired on DexCom alone across 42 pages, so condition 1 fails. The
+transferable half is the 2026-11-09 lesson again: **a measurement script written before a shard
+split silently reads "no data" after it** - fold the shards in any script that reads a published
+page's `stock_detail`.
 **Three things the 2026-11-18 synthesis added**
 (`research/2026-11-18-synthesis-what-the-screener-knows-about-its-inputs.md`): **(1) a caveat names
 the statement, column or field that is impaired, never the company** - "Its filings are flagged

@@ -742,19 +742,6 @@ COMING_UP = (
                    "`research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours "
                    "still covers about 418 ATM IVs and 327 skews.",
      "METHODOLOGY_CHANGELOG.md"),
-    ("2026-12-15", "Re-run the filing cross-check's range table over the runs from 2026-11-18 "
-                   "(`research/measurements/2026-11-17-filing-crosscheck-range.py`); promote total "
-                   "assets, equity and operating cash flow to a gate at 25 only if each stayed <= 5 "
-                   "on every one. The 2026-11-16 re-run was NOT met (operating cash flow 10; section 6). "
-                   "Read section 7 first: the check cannot see 20 companies whose filings the SEC's "
-                   "record stopped carrying, and the rule is unchanged by that.",
-     "research/2026-10-14-yahoo-vs-sec.md"),
-    ("2026-12-15", "Decide the year-to-date-column proposal (score a stock on the filed twelve months "
-                   "when its operating cash flow provably counts part of a year twice): re-run "
-                   "`research/measurements/2026-11-17-ytd-signature-history.py`; section 7's four "
-                   "conditions were written before any further page was read. Its status line reads "
-                   "WAITING, not OPEN, until then.",
-     "research/2026-11-17-ytd-in-a-quarterly-column.md"),
     ("2027-02-11", "The backtest may be cited as evidence from this date (rule 5); not before.",
      "CLAUDE.md"),
     ("2027-03-02", "The first combined 10-Ks since the SEC began holding a jointly filed report's facts "
