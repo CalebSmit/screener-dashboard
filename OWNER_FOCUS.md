@@ -55,7 +55,10 @@ Two things still outrank this file, and neither is negotiable:
   link's tag reads "a cost", not "a major cost". **2026-12-14 (night):** the 33 companies still on a sentence
   nobody had read against their own filing (23 electric utilities, four homebuilders, six others) are read and
   pinned - 107 companies, 247 links; second reader on all 61, 11 reworded, none refuted. A utility's card now
-  says its fuel cost is passed to customers, which every one of the 23 filings says. Open: `plan/industry-view.md` queue items 0 and 10.
+  says its fuel cost is passed to customers, which every one of the 23 filings says. **2026-12-15:** the 12 companies
+  that showed a sentence from another company's filing (GM, Coca-Cola, Nucor and nine more) are read and pinned -
+  119 companies, 270 links; 23 sentences where they showed 31, second reader on all, 3 reworded, none refuted.
+  Open: `plan/industry-view.md` queue items 0 and 10.
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from

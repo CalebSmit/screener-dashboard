@@ -186,6 +186,10 @@ def _visible_skeletons(page) -> int:
 @pytest.mark.parametrize("width", [375, 1280])
 def test_a_payload_that_never_arrives_says_so_and_offers_a_reload(browser, server, width):
     ctx = _context(browser, width=width, height=812 if width < 700 else 900, touch=width < 700)
+    # The page words this failure by navigator.onLine - the test machine's own connection. With
+    # none it says "offline", and this test failed: the 02:00 run of 2026-12-15 was discarded on a
+    # connection that dropped for minutes. Pinned here as test_offline_says_offline pins the other.
+    ctx.add_init_script("Object.defineProperty(Navigator.prototype, 'onLine', { get: () => true });")
     ctx.route("**/dashboard_data.js*", lambda r: r.abort())
     page, errors = _page(ctx)
     try:

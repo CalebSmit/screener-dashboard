@@ -390,8 +390,8 @@ reach profit, which is the caveat, so it stays.
 
 **Still weak.**
 
-- **12 companies in an industry sourced from two filings show one sentence from the other
-  company's**: GM (Tesla's aluminum), Coca-Cola (Keurig Dr Pepper's cans), Lennox and Carrier (each
+- ~~**12 companies in an industry sourced from two filings show one sentence from the other
+  company's**~~ **read and pinned 2026-12-15 - section 13**: GM (Tesla's aluminum), Coca-Cola (Keurig Dr Pepper's cans), Lennox and Carrier (each
   other's), Vertiv and Hubbell (each other's), General Mills (Hormel's meat, Kraft Heinz's dairy),
   Darden and McDonald's (each other's), Nucor and Steel Dynamics (each other's), Vistra
   (Constellation's). None carries a figure; none has been read against the company it is shown for.
@@ -403,3 +403,67 @@ reach profit, which is the caveat, so it stays.
 - **The industry rows** for Utilities - Regulated Electric and Residential Construction still carry
   the EIA and NAHB sentences in the Industries section; no company inherits either now.
 - 40 links cite a 10-K filed in 2025 where a newer one may exist.
+
+## 13. The 12 companies in a two-source industry (2026-12-15)
+
+Each sat in an industry whose row was built from two companies' filings, so each showed at least one
+sentence written from the other company's. All 12 were read on their own current 10-K - nine fetched
+that night at one request every 1.5 s, three already held - by the method of section 12: a first reader
+wrote each sentence from the filing with its exact quote, and a second had the filing and the sentence
+only.
+
+| | companies | links before | links now | confirmed | rewritten down |
+|---|---|---|---|---|---|
+| The 12 | 12 | 31 | 23 | 22 | 1 |
+
+None was refuted, and every quote from both readers is on its page. The one rewritten down is Nucor's
+steel sentence ("It focuses on metal margin" - the filing calls it "one consistent area of focus"). Two
+more were reworded after a confirmed verdict that flagged a step: General Motors' hedge is stated as of
+31 December 2025, and Vertiv's exposure includes "and related products".
+
+**Fewer sentences, not more.** Where a filing names two commodities in one list, they share one
+sentence: steel and aluminum (GM, Lennox, Carrier), grains and meat (General Mills), beef and chicken
+(Darden, McDonald's). Copper keeps its own row because it is the one with a measured tie. 363 words
+before, 334 now; the file's sentences total 3,623 (3,288 before - the industry rows these companies no
+longer use are still in it).
+
+**What was in the other company's filing and not the company's own:**
+
+- **Coca-Cola**: "can prices follow the aluminum market" was Keurig Dr Pepper's. Coca-Cola's filing
+  names aluminum cans as a packaging material and says "metals" in its market-risk section; the link is
+  left out.
+- **General Motors**: "priced by market conditions" was Tesla's. GM's filing lists six raw materials
+  that it "primarily" buys; none is called the main one.
+- **Carrier**: "a main raw material" and "uses a lot of copper" were Lennox's. Carrier names the three
+  metals as examples ("raw materials such as copper, aluminum and steel").
+- **Vertiv and Hubbell**: "wiring and electrical parts use copper" is in neither filing. Vertiv's says
+  its primary commodity exposures are purchases of copper and aluminum; Hubbell's lists copper among
+  ten raw materials.
+- **General Mills**: "milk and cheese are major ingredients" was Kraft Heinz's and "pork, beef and
+  poultry" Hormel's. Its filing says "meat", in a list of principal raw materials; dairy appears only
+  among the ingredient costs it hedges, and was left out for length.
+- **Darden and McDonald's**: each showed the other's wording. Darden's filing says the price and
+  availability of seven food commodities affect restaurant margins; McDonald's says the markets for
+  beef and chicken are particularly volatile.
+- **Nucor and Steel Dynamics**: "profit depends on the gap" was Steel Dynamics's and "primary energy
+  source" Nucor's. Steel Dynamics calls electricity "a significant input"; both say scrap **and scrap
+  substitutes** together are the largest cost.
+- **Vistra**: "gas-fired plants often set the power price" was Constellation's. Vistra's filing says
+  wholesale electricity prices "generally move with natural gas prices, except in certain
+  circumstances", and that the price of electricity affects its purchased-power costs as well as its
+  revenue.
+
+**What changed for a reader.** 119 companies are pinned to their own links (107 before), 270 links on
+149 pages. On a phone at 375px the opened card is shorter or level for most (General Mills 562px to
+356px, GM 609 to 535, Coca-Cola 543 to 469, McDonald's 449 to 356, Vertiv 649 to 649) and taller for
+three whose own filing says more than the borrowed line (Nucor 618 to 657, Steel Dynamics 618 to 677,
+Vistra 745 to 764). Nothing passes the right edge; the page is 375 wide.
+
+**Still weak.**
+
+- **13 industry rows no company inherits any more** still appear in the Industries section with their
+  older wording, among them the eight these 12 companies left, six of whose sentences cite a 2024 or
+  2025 filing (GM's, Coca-Cola's, Carrier's, Hubbell's, General Mills's, Hormel's) and three an agency
+  (EIA twice, NAHB). Each should be reworded from the filings now read, with a second reader.
+- The 19 `checked` companies on their industry's wording (ONEOK first) and the 40 links on a filing
+  from 2025 are as section 12 left them.

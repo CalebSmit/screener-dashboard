@@ -26,6 +26,30 @@ except Exception:  # noqa: BLE001
     sync_api = None
 
 
+FONT_WAIT = 30000
+_INTER_IN = "[...document.fonts].some(f => f.family.replace(/\"/g, '') === 'Inter' && f.status === 'loaded')"
+
+
+def wait_for_inter(pg, failed: list) -> str:
+    """Block until Inter is applied ("in") or its request is known to have failed ("failed").
+
+    A font that cannot arrive must not jam the publish gate - the lab's rule
+    (tests/test_lab_reading_and_access.py). On 2026-12-15 the connection dropped during the 02:00
+    run's page tests, the wait below timed out in all eight tests here and a night of data was
+    discarded. A failed request now ends the wait at once and the fallback face is measured; a
+    request that neither answers nor fails still times out, as before.
+    """
+    waited = 0
+    while waited < FONT_WAIT:
+        if pg.evaluate(_INTER_IN):
+            return "in"
+        if failed:
+            return "failed"
+        pg.wait_for_timeout(100)
+        waited += 100
+    raise AssertionError(f"Inter neither loaded nor failed in {FONT_WAIT} ms")
+
+
 @pytest.fixture(scope="module", params=[1280, 375])
 def page(request, tmp_path_factory):
     if sync_api is None:
@@ -46,6 +70,8 @@ def page(request, tmp_path_factory):
         pg = b.new_page(viewport={"width": request.param, "height": 900})
         errors: list[str] = []
         pg.on("pageerror", lambda e: errors.append(str(e)))
+        font_failed: list[str] = []
+        pg.on("requestfailed", lambda r: font_failed.append(r.url) if "fonts.g" in r.url else None)
         pg.goto((d / "index.html").as_uri(), wait_until="load", timeout=60000)
         pg.wait_for_function("typeof renderTrack === 'function' && typeof D !== 'undefined' && D.track && "
                              "D.track.available && (D.track.periods || []).length >= 2", timeout=60000)
@@ -53,7 +79,7 @@ def page(request, tmp_path_factory):
         # Measure in the page's own typeface: the fallback is narrower and clips nothing (the same
         # trap as the lab's phone budget, 2026-11-06 - fonts.status reads 'loaded' too early).
         pg.evaluate("document.fonts.ready.then(() => document.fonts.load('600 11px Inter')).then(() => 1)")
-        pg.wait_for_function("[...document.fonts].some(f => f.family.replace(/\"/g, '') === 'Inter' && f.status === 'loaded')", timeout=30000)
+        wait_for_inter(pg, font_failed)
         yield pg
         b.close()
         assert not errors, errors
