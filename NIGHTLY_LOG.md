@@ -15793,6 +15793,8 @@ None. One **OPEN proposal** for a second session (the note's section 8): one sen
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-14_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-14_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 178 rows across all horizons), newest 1m run date 2026-11-10 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **63 days**; a standing programme, last advanced **19 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 61d. Shipped to readers: 38 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
 
+**Tests:** before 4,901 passed / 1 skipped (the evening entry's final tree, `main` unmoved since but for a log line); after 4,901 passed / 1 skipped.
+**Gates (on the tree before this line):** 1 - 4,901 passed, 1 skipped; 2 - DRY-RUN PASSED; 3 - `index.html` 1,043,546 bytes, `node --check` exit 0 on all three payload files; 4 - clean; 5 - REHEARSAL PASSED (381 page tests; PUBLISHED CLAIMS PASS, 2,613; published files restored byte for byte). It printed `ENGINE CHANGED (industry_view.py)` - the evening's one-word comment change, nothing of this session's.
 **Owner queue:** the evening entry's Next 3, on the owner's go-ahead at 21:36 (*"Yes, read them"*). `logs/.owner-session` held from 21:36. `git stash list` empty.
 
 ### Did
