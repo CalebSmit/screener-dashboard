@@ -16016,3 +16016,5 @@ None.
 
 1. The 13:00 entry's Next 1, unchanged; add the Industries section's Packaged Foods row (its first link should name General Mills's fiscal 2026 10-K).
 2. The 13:00 entry's Next 2 and 3, unchanged.
+
+**After the merge (16:49):** merged as `a3ff56e`, tagged `good/2026-12-15-owner-packaged-foods-row`. Pages built it in 54 s; asked the way a browser does, all five files are whole (dashboard_data.js 475,270 bytes compressed, dashboard_context.js 482,099, dashboard_detail.js 1,076,855) and `check_live_site.py` says the site serves the 02:29 run. The row's new link reaches readers with the 2026-12-16 02:00 run. `logs/.owner-session` removed at the end.
