@@ -1134,6 +1134,58 @@
     }
    ]
   },
+  "AEE": {
+   "links": [
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "It can pass prudently incurred costs for fuel, purchased power and natural gas supply on to retail customers.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1002910/000100291026000009/aee-20251231.htm",
+     "source_name": "Ameren 10-K (fiscal 2025)",
+     "evidence": "These cost recovery mechanisms allow Ameren Missouri and Ameren Illinois to pass on to retail customers pruden",
+     "second_reader": "confirmed",
+     "seen": "These cost recovery mechanisms allow Ameren Missouri and Ameren Illinois to pass on to retail customers prudently incurred costs for fuel, purchased power, and natural gas supply."
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "It runs natural gas distribution businesses and can recover prudently incurred natural gas costs directly from utility customers.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1002910/000100291026000009/aee-20251231.htm",
+     "source_name": "Ameren 10-K (fiscal 2025)",
+     "evidence": "a rate-adjustment mechanism that permits prudently incurred natural gas costs to be recovered directly from ut",
+     "second_reader": "confirmed after rewording",
+     "seen": "a rate-adjustment mechanism that permits prudently incurred natural gas costs to be recovered directly from utility customers without a traditional regulatory rate review, subject to regulatory prudence reviews."
+    }
+   ]
+  },
+  "AEP": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "Its vertically integrated utilities consumed about 164 billion cubic feet of natural gas in 2025 to generate power.",
+     "source": "https://www.sec.gov/Archives/edgar/data/4904/000000490426000013/aep-20251231.htm",
+     "source_name": "American Electric Power 10-K (fiscal 2025)",
+     "evidence": "The Vertically Integrated Utilities consumed approximately 164 billion cubic feet of natural gas during 2025 f",
+     "second_reader": "confirmed",
+     "seen": "The Vertically Integrated Utilities consumed approximately 164 billion cubic feet of natural gas during 2025 for generating power"
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Its regulated subsidiaries have approved mechanisms that recover the cost of prudently incurred fuel and purchased power.",
+     "source": "https://www.sec.gov/Archives/edgar/data/4904/000000490426000013/aep-20251231.htm",
+     "source_name": "American Electric Power 10-K (fiscal 2025)",
+     "evidence": "regulated subsidiaries have approved recovery mechanisms in retail jurisdictions that recover the cost of prud",
+     "second_reader": "confirmed",
+     "seen": "regulated subsidiaries have approved recovery mechanisms in retail jurisdictions that recover the cost of prudently incurred fuel, purchased power and other expenses."
+    }
+   ]
+  },
   "ALB": {
    "links": [
     {
@@ -1305,6 +1357,70 @@
     }
    ]
   },
+  "BG": {
+   "links": [
+    {
+     "driver": "soybeans",
+     "key": null,
+     "role": "buys",
+     "why": "It purchases soybeans and processes them into protein meals and vegetable oils and fats.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026009842/bg-20251231.htm",
+     "source_name": "Bunge 10-K (fiscal 2025)",
+     "evidence": "farmers from whom we purchase soybeans and other agricultural commodities",
+     "second_reader": "confirmed",
+     "seen": "farmers from whom we purchase soybeans and other agricultural commodities ... We process soybeans into protein meals and crude and refined vegetable oils and fats"
+    },
+    {
+     "driver": "corn",
+     "key": null,
+     "role": "tied",
+     "why": "Its grain business purchases, stores and markets corn and other crops.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026009842/bg-20251231.htm",
+     "source_name": "Bunge 10-K (fiscal 2025)",
+     "evidence": "involves the purchase, storage, transportation, distribution, and marketing of certain commodities primarily c",
+     "second_reader": "confirmed",
+     "seen": "involves the purchase, storage, transportation, distribution, and marketing of certain commodities primarily consisting of corn, wheat, barley, cotton, pulses, and sugar ... In 2025, we completed the sale of our corn milling business in North America."
+    },
+    {
+     "driver": "wheat",
+     "key": null,
+     "role": "buys",
+     "why": "Wheat is among the main grains it handles and mills.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026009842/bg-20251231.htm",
+     "source_name": "Bunge 10-K (fiscal 2025)",
+     "evidence": "commodities primarily consisting of corn, wheat, barley, cotton, pulses, and sugar; activities also include th",
+     "second_reader": "confirmed",
+     "seen": "commodities primarily consisting of corn, wheat, barley, cotton, pulses, and sugar; activities also include the milling of wheat and sugar",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1144519/000114451919000006/bg-12312018x10k.htm"
+    }
+   ]
+  },
+  "BKR": {
+   "links": [
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "tied",
+     "why": "Its revenue depends on its customers' oil and gas spending, which Brent oil prices influence outside North America.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000007/bkr-20251231.htm",
+     "source_name": "Baker Hughes 10-K (fiscal 2025)",
+     "evidence": "is dependent on spending by our customers for oil and natural gas exploration, field development, and producti",
+     "second_reader": "confirmed",
+     "seen": "is dependent on spending by our customers for oil and natural gas exploration, field development, and production ... Outside North America, customer spending is influenced by Brent oil prices."
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "In North America, its customers' spending is influenced by natural gas prices as well as oil prices.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000007/bkr-20251231.htm",
+     "source_name": "Baker Hughes 10-K (fiscal 2025)",
+     "evidence": "In North America, customer spending is influenced by WTI oil prices and natural gas prices as measured by the ",
+     "second_reader": "confirmed",
+     "seen": "In North America, customer spending is influenced by WTI oil prices and natural gas prices as measured by the Henry Hub Natural Gas Spot Price."
+    }
+   ]
+  },
   "CASY": {
    "links": [
     {
@@ -1472,6 +1588,58 @@
     }
    ]
   },
+  "CMS": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "During 2025, natural gas-fueled generating units produced 41 percent of its utility's electric supply.",
+     "source": "https://www.sec.gov/Archives/edgar/data/811156/000081115626000004/cms-20251231.htm",
+     "source_name": "CMS Energy 10-K (fiscal 2025)",
+     "evidence": "During 2025, 41 percent of Consumers’ electric supply was generated by its natural gas‑fueled generating units",
+     "second_reader": "confirmed",
+     "seen": "During 2025, 41 percent of Consumers’ electric supply was generated by its natural gas‑fueled generating units, which burned 105 Bcf of natural gas and produced a combined total of 14,661 GWh of electricity."
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Its ratemaking is designed to let it recover all power supply and purchased natural gas costs prudently incurred.",
+     "source": "https://www.sec.gov/Archives/edgar/data/811156/000081115626000004/cms-20251231.htm",
+     "source_name": "CMS Energy 10-K (fiscal 2025)",
+     "evidence": "The PSCR and GCR ratemaking processes are designed to allow Consumers to recover all of its power supply and p",
+     "second_reader": "confirmed",
+     "seen": "The PSCR and GCR ratemaking processes are designed to allow Consumers to recover all of its power supply and purchased natural gas costs if incurred under reasonable and prudent policies and practices."
+    }
+   ]
+  },
+  "CNP": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "State regulations let its natural gas distribution businesses pass changes in the cost of natural gas to customers.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1130310/000113031026000008/cnp-20251231.htm",
+     "source_name": "CenterPoint Energy 10-K (fiscal 2025)",
+     "evidence": "The regulations of the states in which CenterPoint Energy’s and CERC’s natural gas distribution businesses ope",
+     "second_reader": "confirmed",
+     "seen": "The regulations of the states in which CenterPoint Energy’s and CERC’s natural gas distribution businesses operate allow them to pass through changes in the cost of natural gas, including savings and costs of financial derivatives associated with the index-priced physical supply, to their customers"
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Subject to state rules, its regulated Indiana operations can recover natural gas, coal and purchased power costs through adjustment mechanisms.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1130310/000113031026000008/cnp-20251231.htm",
+     "source_name": "CenterPoint Energy 10-K (fiscal 2025)",
+     "evidence": "purchases and sales of natural gas, coal and purchased power for the benefit of retail customers due to curren",
+     "second_reader": "confirmed after rewording",
+     "seen": "purchases and sales of natural gas, coal and purchased power for the benefit of retail customers due to current state regulations, which, subject to compliance with those regulations, allow for recovery of the cost of such purchases through natural gas and fuel cost adjustment mechanisms"
+    }
+   ]
+  },
   "CPRT": {
    "links": [
     {
@@ -1517,6 +1685,32 @@
     }
    ]
   },
+  "D": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "Its Virginia Power utility primarily uses natural gas and coal in its fossil fuel plants.",
+     "source": "https://www.sec.gov/Archives/edgar/data/715957/000119312526063120/d-20251231.htm",
+     "source_name": "Dominion Energy 10-K (fiscal 2025)",
+     "evidence": "Virginia Power primarily utilizes natural gas and coal in its fossil fuel plants.",
+     "second_reader": "confirmed",
+     "seen": "Virginia Power primarily utilizes natural gas and coal in its fossil fuel plants."
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Its fuel and purchased power costs are generally collected through cost-recovery mechanisms, without materially affecting net income.",
+     "source": "https://www.sec.gov/Archives/edgar/data/715957/000119312526063120/d-20251231.htm",
+     "source_name": "Dominion Energy 10-K (fiscal 2025)",
+     "evidence": "The cost of fuel and purchased power is generally collected through fuel cost-recovery mechanisms established ",
+     "second_reader": "confirmed",
+     "seen": "The cost of fuel and purchased power is generally collected through fuel cost-recovery mechanisms established by regulators and does not materially impact net income."
+    }
+   ]
+  },
   "DE": {
    "links": [
     {
@@ -1547,6 +1741,21 @@
     }
    ]
   },
+  "DHI": {
+   "links": [
+    {
+     "driver": "lumber",
+     "key": null,
+     "role": "buys",
+     "why": "Lumber, drywall and cement are significant components of its home construction costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/882184/000088218426000157/dhi-20260930.htm",
+     "source_name": "D.R. Horton 10-K (fiscal 2026)",
+     "evidence": "significant increases in the cost of materials, particularly increases in the price of lumber, drywall and cem",
+     "second_reader": "confirmed",
+     "seen": "significant increases in the cost of materials, particularly increases in the price of lumber, drywall and cement, which are significant components of home construction costs."
+    }
+   ]
+  },
   "DPZ": {
    "links": [
     {
@@ -1560,6 +1769,110 @@
      "was_source": "https://www.sec.gov/Archives/edgar/data/1286681/000119312519046191/d696297d10k.htm",
      "second_reader": "confirmed",
      "seen": "Cheese is our largest food cost ... with the Chicago Mercantile Exchange cheddar block price as the primary component"
+    }
+   ]
+  },
+  "DTE": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "Its electric utility's ability to generate power is largely dependent on the availability of coal and natural gas.",
+     "source": "https://www.sec.gov/Archives/edgar/data/936340/000093634026000054/dte-20251231.htm",
+     "source_name": "DTE Energy 10-K (fiscal 2025)",
+     "evidence": "DTE Electric's generating capability is largely dependent upon the availability of coal and natural gas.",
+     "second_reader": "confirmed",
+     "seen": "DTE Electric's generating capability is largely dependent upon the availability of coal and natural gas."
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Price changes in the coal, natural gas, uranium and electricity its utilities purchase are included in rate-recovery mechanisms.",
+     "source": "https://www.sec.gov/Archives/edgar/data/936340/000093634026000054/dte-20251231.htm",
+     "source_name": "DTE Energy 10-K (fiscal 2025)",
+     "evidence": "The Electric and Gas businesses have commodity price risk, primarily related to the purchases of coal, natural",
+     "second_reader": "confirmed after rewording",
+     "seen": "The Electric and Gas businesses have commodity price risk, primarily related to the purchases of coal, natural gas, uranium, and electricity. However, the Registrants do not bear significant exposure to earnings risk, as such changes are included in the PSCR and GCR regulatory rate-recovery mechanisms."
+    }
+   ]
+  },
+  "DUK": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "It uses natural gas, coal, nuclear fuel and other sources to generate electricity.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1326160/000132616026000014/duk-20251231.htm",
+     "source_name": "Duke Energy 10-K (fiscal 2025)",
+     "evidence": "EU&I uses coal, hydroelectric, natural gas, oil, renewable generation and nuclear fuel to generate electricity",
+     "second_reader": "confirmed",
+     "seen": "EU&I uses coal, hydroelectric, natural gas, oil, renewable generation and nuclear fuel to generate electricity"
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Fuel costs are eligible for recovery, so changes have no material impact on electric results unless regulators find costs imprudent.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1326160/000132616026000014/duk-20251231.htm",
+     "source_name": "Duke Energy 10-K (fiscal 2025)",
+     "evidence": "Fuel, fuel-related costs and certain purchased power costs are eligible for recovery by EU&I.",
+     "second_reader": "confirmed after rewording",
+     "seen": "Fuel, fuel-related costs and certain purchased power costs are eligible for recovery by EU&I. ... changes in fuel costs from year to year have no material impact on operating results of EU&I, unless a commission finds a portion of such costs to have been imprudent."
+    }
+   ]
+  },
+  "ED": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "It generally recovers the cost of the gas it buys for customers and makes no profit on it.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1047862/000104786226000031/ed-20251231.htm",
+     "source_name": "Consolidated Edison 10-K (fiscal 2025)",
+     "evidence": "CECONY delivers gas to its full-service customers who purchase gas from the company. The company generally rec",
+     "second_reader": "confirmed",
+     "seen": "CECONY delivers gas to its full-service customers who purchase gas from the company. The company generally recovers the cost of the gas that it buys and then sells to its full-service customers. It does not make any margin or profit on the gas it sells."
+    },
+    {
+     "driver": "purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "It generally recovers the cost of the electricity it buys for customers and makes no profit on it.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1047862/000104786226000031/ed-20251231.htm",
+     "source_name": "Consolidated Edison 10-K (fiscal 2025)",
+     "evidence": "The company generally recovers, on a current basis, the cost of the electricity that it buys and then sells to",
+     "second_reader": "confirmed",
+     "seen": "The company generally recovers, on a current basis, the cost of the electricity that it buys and then sells to its full-service customers. It does not make any margin or profit on the electricity it sells."
+    }
+   ]
+  },
+  "EIX": {
+   "links": [
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "In general, purchased power and fuel expenses its utility passes through to customers do not affect net income.",
+     "source": "https://www.sec.gov/Archives/edgar/data/827052/000082705226000012/eix-20251231.htm",
+     "source_name": "Edison International 10-K (fiscal 2025)",
+     "evidence": "In general, expenses SCE is authorized to pass through directly to customers (such as purchased power and fuel",
+     "second_reader": "confirmed after rewording",
+     "seen": "In general, expenses SCE is authorized to pass through directly to customers (such as purchased power and fuel expenses, flow-through taxes, ... and the corresponding amount of revenues collected to recover those pass-through costs do not impact net income."
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "Its utility requires natural gas to fuel its Mountainview and peaker plants.",
+     "source": "https://www.sec.gov/Archives/edgar/data/827052/000082705226000012/eix-20251231.htm",
+     "source_name": "Edison International 10-K (fiscal 2025)",
+     "evidence": "SCE requires natural gas to fuel its Mountainview and peaker plants, which are generation units that operate i",
+     "second_reader": "confirmed after rewording",
+     "seen": "SCE requires natural gas to fuel its Mountainview and peaker plants, which are generation units that operate in response to wholesale market signals related to power prices and reliability needs."
     }
    ]
   },
@@ -1578,6 +1891,32 @@
      "evidence": "material risks is the commodity market and the price of natural gas",
      "second_reader": "confirmed",
      "seen": "changes in natural gas prices have a significantly greater impact on our financial results than oil prices"
+    }
+   ]
+  },
+  "ES": {
+   "links": [
+    {
+     "driver": "purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "It purchases power for its customers and recovers the supply cost from them without mark-up.",
+     "source": "https://www.sec.gov/Archives/edgar/data/72741/000162828026008461/es-20251231.htm",
+     "source_name": "Eversource 10-K (fiscal 2025)",
+     "evidence": "each utility purchases power on behalf of, and is permitted to recover the related energy supply cost without ",
+     "second_reader": "confirmed",
+     "seen": "each utility purchases power on behalf of, and is permitted to recover the related energy supply cost without mark-up from, its customers"
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "It passes the cost of natural gas it purchases for customers to them without mark-up.",
+     "source": "https://www.sec.gov/Archives/edgar/data/72741/000162828026008461/es-20251231.htm",
+     "source_name": "Eversource 10-K (fiscal 2025)",
+     "evidence": "For customers who purchase natural gas from NSTAR Gas, EGMA and Yankee Gas, the purchased natural gas commodit",
+     "second_reader": "confirmed",
+     "seen": "For customers who purchase natural gas from NSTAR Gas, EGMA and Yankee Gas, the purchased natural gas commodity cost is passed through to those customers without mark-up."
     }
    ]
   },
@@ -1604,6 +1943,84 @@
      "evidence": "major requirements for raw materials include iron, steel, copper, nickel, aluminum",
      "second_reader": "confirmed",
      "seen": "Eaton's major requirements for raw materials include iron, steel, copper, nickel, aluminum"
+    }
+   ]
+  },
+  "ETR": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "Its utility companies purchase natural gas for their power plants on long-term, short-term and spot-market terms.",
+     "source": "https://www.sec.gov/Archives/edgar/data/65984/000006598426000174/etr-20251231.htm",
+     "source_name": "Entergy 10-K (fiscal 2025)",
+     "evidence": "Long-term, short-term, and spot-market purchases satisfy gas requirements.",
+     "second_reader": "confirmed",
+     "seen": "Long-term, short-term, and spot-market purchases satisfy gas requirements. ... Many factors, including wellhead deliverability, storage, pipeline capacity, and demand requirements of end users, influence the availability and price of natural gas supplies for power plants."
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Its utility companies are allowed to recover fuel and purchased power costs through their electric and gas rates.",
+     "source": "https://www.sec.gov/Archives/edgar/data/65984/000006598426000174/etr-20251231.htm",
+     "source_name": "Entergy 10-K (fiscal 2025)",
+     "evidence": "The Utility operating companies are allowed to recover fuel and purchased power costs through fuel mechanisms ",
+     "second_reader": "confirmed",
+     "seen": "The Utility operating companies are allowed to recover fuel and purchased power costs through fuel mechanisms included in electric and gas rates that are recorded as fuel cost recovery revenues."
+    }
+   ]
+  },
+  "EVRG": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "Natural gas is one of the fuel sources for its own generation and power purchase agreements.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1711269/000171126926000017/evrg-20251231.htm",
+     "source_name": "Evergy 10-K (fiscal 2025)",
+     "evidence": "The fuel sources for Evergy's owned generation and power purchase agreements are coal, wind and other renewabl",
+     "second_reader": "confirmed",
+     "seen": "The fuel sources for Evergy's owned generation and power purchase agreements are coal, wind and other renewable sources, uranium and natural gas and oil."
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Changes in its fuel and purchased power costs are offset in revenues with minimal impact on net income.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1711269/000171126926000017/evrg-20251231.htm",
+     "source_name": "Evergy 10-K (fiscal 2025)",
+     "evidence": "Expenses for fuel and purchased power costs, offset by wholesale sales margin, are subject to recovery through",
+     "second_reader": "confirmed",
+     "seen": "Expenses for fuel and purchased power costs, offset by wholesale sales margin, are subject to recovery through cost adjustment mechanisms. As a result, changes in fuel and purchased power costs are offset in operating revenues with minimal impact on net income."
+    }
+   ]
+  },
+  "EXC": {
+   "links": [
+    {
+     "driver": "purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "It does not generate the electricity it delivers; it purchases power from plants owned by third parties.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1109357/000110935726000018/exc-20251231.htm",
+     "source_name": "Exelon 10-K (fiscal 2025)",
+     "evidence": "Exelon does not generate the electricity it delivers. The Utility Registrants purchase, transmit, and distribu",
+     "second_reader": "confirmed",
+     "seen": "Exelon does not generate the electricity it delivers. The Utility Registrants purchase, transmit, and distribute electric power obtained from power generation facilities owned by third parties."
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "It recovers electricity and natural gas costs from customers, so cost changes have no significant impact on net income.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1109357/000110935726000018/exc-20251231.htm",
+     "source_name": "Exelon 10-K (fiscal 2025)",
+     "evidence": "the Utility Registrants are permitted to recover the electricity and natural gas procurement costs from custom",
+     "second_reader": "confirmed",
+     "seen": "the Utility Registrants are permitted to recover the electricity and natural gas procurement costs from customers without mark-up or with a slight mark-up ... fluctuations in electricity or natural gas sales and procurement costs have no significant impact on the Utility Registrants’ Net income"
     }
    ]
   },
@@ -1686,6 +2103,58 @@
      "evidence": "Our business and results of operations are affected by the price and availability of fuel, as well as our abil",
      "second_reader": "confirmed",
      "seen": "Our business and results of operations are affected by the price and availability of fuel, as well as our ability to collect fuel surcharges ... higher diesel fuel price-per-gallon"
+    }
+   ]
+  },
+  "FE": {
+   "links": [
+    {
+     "driver": "purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Its purchased power costs have no material impact on its earnings.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1031296/000103129626000046/fe-20251231.htm",
+     "source_name": "FirstEnergy 10-K (fiscal 2025)",
+     "evidence": "Purchased power costs, which have no material impact to earnings, increased $239 million in 2025, as compared ",
+     "second_reader": "confirmed",
+     "seen": "Purchased power costs, which have no material impact to earnings, increased $239 million in 2025, as compared to 2024"
+    },
+    {
+     "driver": "coal",
+     "key": null,
+     "role": "tied",
+     "why": "It owns coal-fired power plants in West Virginia, and fuel expense has no material impact on earnings.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1031296/000103129626000046/fe-20251231.htm",
+     "source_name": "FirstEnergy 10-K (fiscal 2025)",
+     "evidence": "MP owns and maintains coal-fired electric generation facilities located in West Virginia.",
+     "second_reader": "confirmed",
+     "seen": "MP owns and maintains coal-fired electric generation facilities located in West Virginia. ... Due to the ENEC, fuel expense has no material impact to earnings."
+    }
+   ]
+  },
+  "HAL": {
+   "links": [
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "tied",
+     "why": "Trends in oil prices affect its customers' exploration and production activity and the demand for its services.",
+     "source": "https://www.sec.gov/Archives/edgar/data/45012/000004501226000015/hal-20251231.htm",
+     "source_name": "Halliburton 10-K (fiscal 2025)",
+     "evidence": "Trends in oil and natural gas prices affect the level of exploration, development, and production activity of ",
+     "second_reader": "confirmed",
+     "seen": "Trends in oil and natural gas prices affect the level of exploration, development, and production activity of our ... customers and the demand for our services and products"
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "Lower natural gas prices usually mean lower exploration budgets and rig counts, which significantly affect its financial performance.",
+     "source": "https://www.sec.gov/Archives/edgar/data/45012/000004501226000015/hal-20251231.htm",
+     "source_name": "Halliburton 10-K (fiscal 2025)",
+     "evidence": "Lower oil and natural gas prices usually translate into",
+     "second_reader": "confirmed",
+     "seen": "Lower oil and natural gas prices usually translate into ... lower exploration and production budgets and lower rig count ... Our financial performance is therefore significantly affected by oil and natural gas prices and worldwide rig activity"
     }
    ]
   },
@@ -1910,6 +2379,21 @@
     }
    ]
   },
+  "LEN": {
+   "links": [
+    {
+     "driver": "lumber",
+     "key": null,
+     "role": "buys",
+     "why": "Lumber is among the imported materials used in its homes on which tariffs have increased costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/920760/000162828026003870/len-20251130.htm",
+     "source_name": "Lennar 10-K (fiscal 2025)",
+     "evidence": "tariffs on an array of imported materials and products that are used in the homes we build, including lumber, ",
+     "second_reader": "confirmed",
+     "seen": "tariffs on an array of imported materials and products that are used in the homes we build, including lumber, steel, aluminum, solar panels and washing machines, which increases the costs of those items."
+    }
+   ]
+  },
   "LIN": {
    "links": [
     {
@@ -1935,6 +2419,32 @@
      "was_source": "https://www.sec.gov/Archives/edgar/data/1707925/000162828021003574/lin-20201231.htm",
      "second_reader": "confirmed",
      "seen": "Most of Linde's energy requirements are in the form of electricity, natural gas and diesel fuel"
+    }
+   ]
+  },
+  "LNT": {
+   "links": [
+    {
+     "driver": "generation fuel",
+     "key": null,
+     "role": "buys",
+     "why": "It requires natural gas and coal to generate electricity, and may be unable to pass on all cost changes.",
+     "source": "https://www.sec.gov/Archives/edgar/data/352541/000035254126000007/lnt-20251231.htm",
+     "source_name": "Alliant Energy 10-K (fiscal 2025)",
+     "evidence": "We have natural gas and coal supply and transportation contracts in place for some of the natural gas and coal",
+     "second_reader": "confirmed",
+     "seen": "We have natural gas and coal supply and transportation contracts in place for some of the natural gas and coal we require to generate electricity. ... We may not be able to pass on all of the changes in costs to our customers"
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "Its retail gas rates adjust for the cost of gas sold, so gas prices do not materially affect operating income.",
+     "source": "https://www.sec.gov/Archives/edgar/data/352541/000035254126000007/lnt-20251231.htm",
+     "source_name": "Alliant Energy 10-K (fiscal 2025)",
+     "evidence": "The tariffs for IPL’s and WPL’s retail gas customers provide for subsequent adjustments to their rates for the",
+     "second_reader": "confirmed",
+     "seen": "The tariffs for IPL’s and WPL’s retail gas customers provide for subsequent adjustments to their rates for the cost of gas sold to these customers. As a result, natural gas prices do not have a material impact on IPL’s or WPL’s operating income."
     }
    ]
   },
@@ -2163,6 +2673,32 @@
     }
    ]
   },
+  "NEE": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "Its utility, FPL, owned and operated 44 generating units that primarily use natural gas.",
+     "source": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000015/nee-20251231.htm",
+     "source_name": "NextEra Energy 10-K (fiscal 2025)",
+     "evidence": "FPL owned and operated 44 units with generating capacity of 24,314 MW that primarily use natural gas",
+     "second_reader": "confirmed",
+     "seen": "FPL owned and operated 44 units with generating capacity of 24,314 MW that primarily use natural gas"
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Its utility's cost recovery clauses, designed to permit full recovery, include substantially all fuel and purchased power expense.",
+     "source": "https://www.sec.gov/Archives/edgar/data/753308/000075330826000015/nee-20251231.htm",
+     "source_name": "NextEra Energy 10-K (fiscal 2025)",
+     "evidence": "Cost recovery clauses, which are designed to permit full recovery of certain costs and provide a return on cer",
+     "second_reader": "confirmed",
+     "seen": "Cost recovery clauses, which are designed to permit full recovery of certain costs and provide a return on certain assets allowed to be recovered through various clauses, include substantially all fuel, purchased power and interchange expense"
+    }
+   ]
+  },
   "NI": {
    "links": [
     {
@@ -2178,6 +2714,32 @@
     }
    ]
   },
+  "NRG": {
+   "links": [
+    {
+     "driver": "electricity",
+     "key": null,
+     "role": "sells",
+     "why": "The price of electricity is a key determinant of its profitability, and power prices can affect its retail rates.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm",
+     "source_name": "NRG Energy 10-K (fiscal 2025)",
+     "evidence": "The price of electricity is a key determinant of the profitability of the Company.",
+     "second_reader": "confirmed",
+     "seen": "The price of electricity is a key determinant of the profitability of the Company. ... The rates charged to retail customers may be impacted by fluctuations in total power prices"
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "Natural gas prices play an important role in setting electricity prices in many regions where it operates.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1013871/000101387126000004/nrg-20251231.htm",
+     "source_name": "NRG Energy 10-K (fiscal 2025)",
+     "evidence": "The price of natural gas plays an important role in setting the price of electricity in many of the regions wh",
+     "second_reader": "confirmed",
+     "seen": "The price of natural gas plays an important role in setting the price of electricity in many of the regions where NRG operates."
+    }
+   ]
+  },
   "NSC": {
    "links": [
     {
@@ -2190,6 +2752,21 @@
      "evidence": "Fuel and energy costs have a significant impact on our operations",
      "second_reader": "confirmed after rewording",
      "seen": "Fuel and energy costs have a significant impact on our operations ... lower locomotive fuel prices ... We consumed 366 million gallons of diesel fuel in 2025"
+    }
+   ]
+  },
+  "NVR": {
+   "links": [
+    {
+     "driver": "lumber",
+     "key": null,
+     "role": "buys",
+     "why": "It names lumber as the chief source of significant changes in its material costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/906163/000090616326000018/nvr-20251231.htm",
+     "source_name": "NVR 10-K (fiscal 2025)",
+     "evidence": "The homebuilding business has from time to time experienced building material and labor shortages, including f",
+     "second_reader": "confirmed",
+     "seen": "The homebuilding business has from time to time experienced building material and labor shortages, including fluctuating lumber prices and supply. ... any significant changes in material costs, primarily lumber"
     }
    ]
   },
@@ -2216,6 +2793,58 @@
      "evidence": "consist primarily of material costs, which are influenced by the price of commodities such as steel, copper, a",
      "second_reader": "confirmed",
      "seen": "consist primarily of material costs, which are influenced by the price of commodities such as steel, copper, aluminum and petroleum"
+    }
+   ]
+  },
+  "PCG": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "It recovers the cost of gas used in its generation facilities through retail electric rates.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1004980/000100498026000009/pcg-20251231.htm",
+     "source_name": "PG&E 10-K (fiscal 2025)",
+     "evidence": "The Utility recovers the cost of gas used in generation facilities as a cost of electricity that is recovered ",
+     "second_reader": "confirmed",
+     "seen": "The Utility recovers the cost of gas used in generation facilities as a cost of electricity that is recovered annually through retail electric rates."
+    },
+    {
+     "driver": "electricity",
+     "key": null,
+     "role": "tied",
+     "why": "It is allowed to pass its costs of procuring electricity and natural gas through to customers.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1004980/000100498026000009/pcg-20251231.htm",
+     "source_name": "PG&E 10-K (fiscal 2025)",
+     "evidence": "In addition to the Utility’s revenue requirement, the CPUC authorizes the Utility to collect revenues to recov",
+     "second_reader": "confirmed",
+     "seen": "In addition to the Utility’s revenue requirement, the CPUC authorizes the Utility to collect revenues to recover costs that the Utility is allowed to “pass through” to customers, including its costs to procure electricity and natural gas for customers and to administer public purpose and customer programs."
+    }
+   ]
+  },
+  "PEG": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "Lower natural gas prices often bring lower electricity prices, which could reduce margins on its nuclear generation.",
+     "source": "https://www.sec.gov/Archives/edgar/data/788784/000119312526077446/peg-20251231.htm",
+     "source_name": "PSEG 10-K (fiscal 2025)",
+     "evidence": "Lower natural gas prices often result in lower electricity prices, which could reduce our margins where our nu",
+     "second_reader": "confirmed",
+     "seen": "Lower natural gas prices often result in lower electricity prices, which could reduce our margins where our nuclear generation costs may not have declined similarly."
+    },
+    {
+     "driver": "electricity",
+     "key": null,
+     "role": "tied",
+     "why": "It makes no margin on default supply of electricity and gas because actual costs pass through to customers.",
+     "source": "https://www.sec.gov/Archives/edgar/data/788784/000119312526077446/peg-20251231.htm",
+     "source_name": "PSEG 10-K (fiscal 2025)",
+     "evidence": "We make no margin on the default supply of electricity and gas since the actual costs are passed through to ou",
+     "second_reader": "confirmed",
+     "seen": "We make no margin on the default supply of electricity and gas since the actual costs are passed through to our customers."
     }
    ]
   },
@@ -2282,6 +2911,21 @@
     }
    ]
   },
+  "PHM": {
+   "links": [
+    {
+     "driver": "lumber",
+     "key": null,
+     "role": "buys",
+     "why": "The cost of certain building materials, especially lumber, steel, concrete and others, is influenced by global commodity prices and tariffs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/822416/000082241626000007/phm-20251231.htm",
+     "source_name": "PulteGroup 10-K (fiscal 2025)",
+     "evidence": "the cost of certain building materials, especially lumber, steel, concrete, resin, copper, and petroleum-based",
+     "second_reader": "confirmed after rewording",
+     "seen": "the cost of certain building materials, especially lumber, steel, concrete, resin, copper, and petroleum-based materials, is influenced by changes in global commodity prices, national tariffs, and other trade factors."
+    }
+   ]
+  },
   "PKG": {
    "links": [
     {
@@ -2322,6 +2966,32 @@
     }
    ]
   },
+  "PNW": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "It has six natural gas power plants located throughout Arizona.",
+     "source": "https://www.sec.gov/Archives/edgar/data/764622/000076462226000011/pnw-20251231.htm",
+     "source_name": "Pinnacle West 10-K (fiscal 2025)",
+     "evidence": "APS has six natural gas power plants located throughout Arizona, consisting of Redhawk, located near Palo Verd",
+     "second_reader": "confirmed",
+     "seen": "APS has six natural gas power plants located throughout Arizona, consisting of Redhawk, located near Palo Verde"
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Its retail rates are adjusted to reflect changes in fuel and purchased power costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/764622/000076462226000011/pnw-20251231.htm",
+     "source_name": "Pinnacle West 10-K (fiscal 2025)",
+     "evidence": "The PSA provides for the adjustment of retail rates to reflect variations primarily in retail fuel and purchas",
+     "second_reader": "confirmed",
+     "seen": "The PSA provides for the adjustment of retail rates to reflect variations primarily in retail fuel and purchased power costs."
+    }
+   ]
+  },
   "PPG": {
    "links": [
     {
@@ -2347,6 +3017,32 @@
      "second_reader": "confirmed after rewording",
      "seen": "most significant raw materials include resins, solvents, reactants, titanium dioxide, additives, epoxy and pigments",
      "was_source": "https://www.sec.gov/Archives/edgar/data/79879/000007987920000008/ppg201910k.htm"
+    }
+   ]
+  },
+  "PPL": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "Coal and natural gas are expected to be the predominant fuels for its LG&E and KU generation.",
+     "source": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000008/ppl-20251231.htm",
+     "source_name": "PPL 10-K (fiscal 2025)",
+     "evidence": "Coal and natural gas are expected to be the predominant fuels used by LG&E and KU for generation for the fores",
+     "second_reader": "confirmed",
+     "seen": "Coal and natural gas are expected to be the predominant fuels used by LG&E and KU for generation for the foreseeable future."
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Its purchases of electricity, natural gas and fuel expose it to prices, but cost recovery mechanisms mitigate that risk.",
+     "source": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000008/ppl-20251231.htm",
+     "source_name": "PPL 10-K (fiscal 2025)",
+     "evidence": "PPL is exposed to commodity price risk through its subsidiaries primarily from the purchases of electricity, n",
+     "second_reader": "confirmed",
+     "seen": "PPL is exposed to commodity price risk through its subsidiaries primarily from the purchases of electricity, natural gas and fuel but has cost recovery mechanisms to mitigate that risk."
     }
    ]
   },
@@ -2487,6 +3183,32 @@
     }
    ]
   },
+  "SO": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "It purchases natural gas to fuel its power plants and to supply its gas customers.",
+     "source": "https://www.sec.gov/Archives/edgar/data/92122/000009212226000006/so-20251231.htm",
+     "source_name": "Southern Company 10-K (fiscal 2025)",
+     "evidence": "Southern Power and the traditional electric operating companies purchase natural gas as a fuel source for thei",
+     "second_reader": "confirmed",
+     "seen": "Southern Power and the traditional electric operating companies purchase natural gas as a fuel source for their power generation needs and the natural gas distribution utilities purchase natural gas for sale to their customers."
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Rates at its traditional electric utilities adjust for fuel costs, so fuel revenues generally equal fuel expenses.",
+     "source": "https://www.sec.gov/Archives/edgar/data/92122/000009212226000006/so-20251231.htm",
+     "source_name": "Southern Company 10-K (fiscal 2025)",
+     "evidence": "Electric rates for the traditional electric operating companies include provisions to adjust billings for fluc",
+     "second_reader": "confirmed after rewording",
+     "seen": "Electric rates for the traditional electric operating companies include provisions to adjust billings for fluctuations in fuel costs, including the energy component of purchased power costs. Under these provisions, fuel revenues generally equal fuel expenses, including the energy component of PPA costs, and do not affect net income."
+    }
+   ]
+  },
   "SWK": {
    "links": [
     {
@@ -2561,6 +3283,32 @@
      "second_reader": "confirmed",
      "seen": "Our oil and gas royalties are dependent upon the market prices of oil and gas which fluctuate",
      "was_source": "https://www.sec.gov/Archives/edgar/data/1811074/000181107424000015/tpl-20231231.htm"
+    }
+   ]
+  },
+  "TRGP": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "It works under predominantly fee-based contracts; a material fall in gas production could reduce the volumes it gathers.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1389170/000119312526059296/trgp-20251231.htm",
+     "source_name": "Targa Resources 10-K (fiscal 2025)",
+     "evidence": "We provide our services under predominantly fee-based contract terms",
+     "second_reader": "confirmed",
+     "seen": "We provide our services under predominantly fee-based contract terms ... A material decrease in natural gas or crude oil production from producing areas on which we rely ... could result in a decline in the volume of natural gas or crude oil that we gather and process"
+    },
+    {
+     "driver": "crude oil",
+     "key": "oil",
+     "role": "tied",
+     "why": "Drilling generally decreases when crude oil prices fall below commercially acceptable levels; wellhead production generally drives gathering and processing volumes.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1389170/000119312526059296/trgp-20251231.htm",
+     "source_name": "Targa Resources 10-K (fiscal 2025)",
+     "evidence": "plant inlet volumes, crude oil volumes and capacity utilization rates generally are driven by wellhead product",
+     "second_reader": "confirmed after rewording",
+     "seen": "plant inlet volumes, crude oil volumes and capacity utilization rates generally are driven by wellhead production and our competitive and contractual position on a regional basis ... Drilling and production activity generally decreases as crude oil and natural gas prices decrease below commercially acceptable levels."
     }
    ]
   },
@@ -2696,6 +3444,47 @@
   "WAB": {
    "links": []
   },
+  "WEC": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "buys",
+     "why": "Its generation facilities include natural gas-fired plants and coal-fired plants.",
+     "source": "https://www.sec.gov/Archives/edgar/data/783325/000078332526000018/wec-20251231.htm",
+     "source_name": "WEC Energy 10-K (fiscal 2025)",
+     "evidence": "Our generation facilities include natural gas-fired plants, coal-fired plants, renewable generation, and BESSs",
+     "second_reader": "confirmed",
+     "seen": "Our generation facilities include natural gas-fired plants, coal-fired plants, renewable generation, and BESSs."
+    },
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Most of its prudently incurred fuel and purchased power costs, and prudently incurred natural gas costs, pass through to customers.",
+     "source": "https://www.sec.gov/Archives/edgar/data/783325/000078332526000018/wec-20251231.htm",
+     "source_name": "WEC Energy 10-K (fiscal 2025)",
+     "evidence": "the majority of prudently incurred fuel and purchased power costs, as well as prudently incurred natural gas c",
+     "second_reader": "confirmed after rewording",
+     "seen": "the majority of prudently incurred fuel and purchased power costs, as well as prudently incurred natural gas costs, are passed through to customers in current rates"
+    }
+   ]
+  },
+  "WMB": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "It is generally paid a fee on gas volumes gathered; demand depends on producers' drilling, which commodity prices affect.",
+     "source": "https://www.sec.gov/Archives/edgar/data/107263/000010726326000006/wmb-20251231.htm",
+     "source_name": "Williams 10-K (fiscal 2025)",
+     "evidence": "Williams is generally paid a fee based on the volume of natural gas gathered and/or treated",
+     "second_reader": "confirmed",
+     "seen": "Williams is generally paid a fee based on the volume of natural gas gathered and/or treated ... Demand for gas gathering and processing services is dependent on producers’ drilling activities, which is impacted by the strength of the economy, commodity prices"
+    }
+   ]
+  },
   "WY": {
    "links": [
     {
@@ -2709,6 +3498,32 @@
      "second_reader": "confirmed",
      "seen": "Some of our wood products, such as lumber, veneer, plywood and oriented strand board, are commodities and are subject to fluctuations in market pricing",
      "was_source": "https://www.sec.gov/Archives/edgar/data/106535/000010653519000014/wy-123118x10k.htm"
+    }
+   ]
+  },
+  "XEL": {
+   "links": [
+    {
+     "driver": "fuel and purchased power",
+     "key": null,
+     "role": "tied",
+     "why": "Market prices of electricity, natural gas, coal and uranium affect its fuel and purchased power costs, which are generally recovered.",
+     "source": "https://www.sec.gov/Archives/edgar/data/72903/000007290326000009/xel-20251231.htm",
+     "source_name": "Xcel Energy 10-K (fiscal 2025)",
+     "evidence": "Expenses incurred for electric fuel and purchased power are impacted by fluctuations in market prices of elect",
+     "second_reader": "confirmed",
+     "seen": "Expenses incurred for electric fuel and purchased power are impacted by fluctuations in market prices of electricity, natural gas, coal and uranium, as well as seasonality. These incurred expenses are generally recovered through various regulatory recovery mechanisms."
+    },
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "Market prices affect its cost of natural gas sold; the cost is generally recovered, so changes have minimal earnings impact.",
+     "source": "https://www.sec.gov/Archives/edgar/data/72903/000007290326000009/xel-20251231.htm",
+     "source_name": "Xcel Energy 10-K (fiscal 2025)",
+     "evidence": "Expenses incurred for the cost of natural gas sold are impacted by market prices and seasonality. These costs ",
+     "second_reader": "confirmed after rewording",
+     "seen": "Expenses incurred for the cost of natural gas sold are impacted by market prices and seasonality. These costs are generally recovered through various regulatory recovery mechanisms. As a result, changes in these expenses are largely offset in operating revenues and have minimal earnings impact."
     }
    ]
   },
@@ -2839,5 +3654,5 @@
    "reason": "a relative-price advantage, not a price the business is tied to one way"
   }
  ],
- "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page. 2026-12-14 (06:00): the 13 links that waited on a newer filing were read on it, moved, and given to a second reader; 11 confirmed as written, 2 rewritten down to what the page says (ADM's soybeans, McCormick's spices), 2 reworded to the newer page before reading (Brown-Forman's agave and wood). 2026-12-14 (evening): the 28 links still on a 2017-2024 filing were read on the company's current 10-K and moved (was_source keeps the old address), and 22 companies that showed their industry's sentence from another company's filing were pinned to their own (35 links). A second reader had each filing and the sentence only: 54 confirmed, 9 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted."
+ "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page. 2026-12-14 (06:00): the 13 links that waited on a newer filing were read on it, moved, and given to a second reader; 11 confirmed as written, 2 rewritten down to what the page says (ADM's soybeans, McCormick's spices), 2 reworded to the newer page before reading (Brown-Forman's agave and wood). 2026-12-14 (evening): the 28 links still on a 2017-2024 filing were read on the company's current 10-K and moved (was_source keeps the old address), and 22 companies that showed their industry's sentence from another company's filing were pinned to their own (35 links). A second reader had each filing and the sentence only: 54 confirmed, 9 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. 2026-12-14 (night): the 33 companies still showing an industry sentence nobody had read against their own filing were read on their current 10-K and pinned to it (61 links; a first reader wrote each sentence from the filing, a second had the filing and the sentence only): 53 confirmed, 8 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted. Five inherited claims were not in the company's filing and are gone: FirstEnergy's natural gas, Bunge's crush margins and corn milling, Williams's crude oil, NRG's wholesale price as revenue."
 }
