@@ -581,6 +581,13 @@ def check_metric_availability(res: Result, run_dir: Path | None = None) -> None:
 # definition for 46 stocks, and gross profit is compared for too few to say much.
 CROSSCHECK_FIELDS = ("total_assets", "operating_cash_flow", "equity", "net_income", "revenue")
 CROSSCHECK_ATTENTION = 25          # 5% of the universe, about twice the noisiest field's count
+# The three of those whose count over the same bar REFUSES the run (2026-12-15). Promoted by the rule
+# research/2026-10-14-yahoo-vs-sec.md section 5 wrote before any count existed and section 6
+# re-registered for the runs from 2026-11-18: each stayed at or below 5 stocks over 10% on every run
+# (section 8: total assets max 0, equity max 1, operating cash flow max 1, 2026-11-18..12-15). Net
+# income and revenue stay notes - their counts move with filing season and real definitional
+# differences. The bar is the existing one, not re-chosen: do not tune it.
+CROSSCHECK_GATE_FIELDS = ("total_assets", "equity", "operating_cash_flow")
 # Market value against the filed share count has a higher resting level - splits after the
 # filed quarter and partnership-unit structures put 22 stocks over 10% on 2026-10-14 - so its
 # own line, about three times that. A market value served at the wrong scale for a whole sector
@@ -651,7 +658,12 @@ def check_lost_categories(payload: dict, baseline: dict | None, res: Result) -> 
 
 
 def check_inputs_against_filings(payload: dict, res: Result, facts=None) -> None:
-    """The run's inputs against the companies' own SEC figures - a NOTE, never a failure.
+    """The run's inputs against the companies' own SEC figures - a NOTE, except for three fields.
+
+    **Since 2026-12-15** more than ``CROSSCHECK_ATTENTION`` stocks over 10% on total assets, equity
+    or operating cash flow (``CROSSCHECK_GATE_FIELDS``) **fails** the run, by the rule the note
+    below pre-registered. Anything going wrong *inside* the check is still a note: a check that
+    cannot run never refuses a run.
 
     **2026-10-14.** The dividend outage was a field vanishing, which check_metric_availability
     now catches. A field that changes scale or meaning while still being served passes every
@@ -727,7 +739,12 @@ def check_inputs_against_filings(payload: dict, res: Result, facts=None) -> None
                  f"partnership units). Every valuation ratio rests on market value. Not a refusal - see "
                  f"research/2026-10-14-yahoo-vs-sec.md.")
     for name, s in stats.items():
-        if s["over_10pct"] > CROSSCHECK_ATTENTION:
+        if s["over_10pct"] > CROSSCHECK_ATTENTION and name in CROSSCHECK_GATE_FIELDS:
+            res.fail(f"{name.replace('_', ' ')} differs from the companies' filings by more than 10% for "
+                     f"{s['over_10pct']} of {s['compared']} stocks (the bar is {CROSSCHECK_ATTENTION}; it was at "
+                     f"most 1 on every run 2026-11-18..12-15). A source changing a field's scale or meaning "
+                     f"looks like this - see research/2026-10-14-yahoo-vs-sec.md section 8.")
+        elif s["over_10pct"] > CROSSCHECK_ATTENTION:
             res.note(f"ATTENTION - {name.replace('_', ' ')} differs from the companies' filings by more "
                      f"than 10% for {s['over_10pct']} stocks (the line is {CROSSCHECK_ATTENTION}; 2026-10-14 "
                      f"had 0-13 per field). A source changing a field's scale or meaning looks like this. "
