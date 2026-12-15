@@ -15788,3 +15788,50 @@ None. One **OPEN proposal** for a second session (the note's section 8): one sen
 3. `plan/industry-view.md` queue item 10: the 33 unread inheritors, wires-only utilities first.
 
 **After the merge (21:35):** merged as `89806e7`, tagged `good/2026-12-14-owner-current-filings`. Pages built it in 55 s; a browser's (compressed) request gets all five files whole - `index.html` 267,428 bytes, `dashboard_data.js` 473,883, `dashboard_context.js` 470,217, `dashboard_detail.js` 1,075,390, `signals.json` 1,382 - and the live page carries the "a cost" tag. The new links themselves reach readers with the 2026-12-15 02:00 run. `logs/.owner-session` removed; tree clean on `main`.
+
+## 2026-12-14 (owner-run, night) - The 33 companies on a sentence nobody had read against their own filing: read, pinned, second-read
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-14_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-14_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 178 rows across all horizons), newest 1m run date 2026-11-10 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **63 days**; a standing programme, last advanced **19 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 61d. Shipped to readers: 38 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+**Tests:** before 4,901 passed / 1 skipped (the evening entry's final tree, `main` unmoved since but for a log line); after 4,901 passed / 1 skipped.
+**Gates (on the tree before this line):** 1 - 4,901 passed, 1 skipped; 2 - DRY-RUN PASSED; 3 - `index.html` 1,043,546 bytes, `node --check` exit 0 on all three payload files; 4 - clean; 5 - REHEARSAL PASSED (381 page tests; PUBLISHED CLAIMS PASS, 2,613; published files restored byte for byte). It printed `ENGINE CHANGED (industry_view.py)` - the evening's one-word comment change, nothing of this session's.
+**Owner queue:** the evening entry's Next 3, on the owner's go-ahead at 21:36 (*"Yes, read them"*). `logs/.owner-session` held from 21:36. `git stash list` empty.
+
+### Did
+
+- **33 companies pinned to their own current 10-K, 61 links** - the 23 regulated electric utilities, Bunge, Halliburton, Baker Hughes, Targa, Williams, NRG, NVR, Pulte, D.R. Horton, Lennar. The file holds **247 links, 107 companies, 143 pages**; every filing cited was filed in 2025 (40 links) or 2026 (198); 9 links cite a page not on sec.gov.
+- **Two readers for every link.** A first reader had the filing and the inherited sentence and wrote what the company's own filing says, with the passage (72 drafted, every passage on its page; I kept at most two a company). A second reader had the filing and the sentence only: **53 confirmed, 8 said more than the page, 0 not found.** The eight each dropped a qualifier the filing attaches ("prudently incurred", "in general", "unless a commission finds ... imprudent") and took the reader's narrower wording. Three more were reworded where the reader confirmed but named a step - Edison International's filing gives its own-generation share as 15% in one place and 18% in another, so its sentence carries no figure. All 61 of the second readers' quotes are on their pages.
+- **What the filings say that the inherited sentence did not** (`research/2026-12-13-commodity-ties.md` section 12): all 23 utilities say fuel, purchased power or gas cost is recovered from customers; nine carry pass-through links only; Exelon, Eversource and Con Edison do not generate the power they deliver and had been told about generating fuel. **Five inherited claims were not in the company's filing and are gone:** FirstEnergy's natural gas (its plants are coal), Williams's crude oil ("do not have material direct exposure to crude oil prices"), NRG's wholesale price as revenue (it is a retail seller), Bunge's crush margins, Bunge's corn milling (sold 2025). PSEG's gas link is tagged "tied", not a cost: its plants are nuclear and gas reaches it through the power price.
+- **Looked at it** on a gitignored copy of the page carrying the new links, at desktop width and 375px - Eversource, FirstEnergy, PSEG, NRG, Williams, Lennar, Bunge, Edison International, Duke, Targa, Pulte. Each card names the company's own 10-K and says "Links are researched for this company". Duke's card at 375px: **433px before, 585px after** (two sentences where there was one), 343 wide, nothing past the right edge, no console errors; it sits inside a part that opens, so the sheet's height is unchanged until it is opened. Three labels were renamed after looking (PSEG's and PG&E's second link read "natural gas and electricity and natural gas" on the summary line; Alliant's "natural gas and coal, tied to natural gas").
+- **Words:** the file's sentences total 3,288 (2,259 before). A utility's card goes from one sentence to two (Duke 14 words -> 33). The added sentence is the one that says the cost does not reach profit - the caveat - so it stays; third links the first readers offered for nine companies were left out.
+- Records: note section 12, `plan/industry-view.md` (queue item 10 and Progress), `OWNER_FOCUS.md`, `plan/dashboard-inventory.md`, the file's own `second_reader` note.
+
+### Evidence / research
+
+- 23 current 10-Ks from sec.gov (46 requests, one every 1.5 s, no refusal), ten already fetched in the evening. The passages are in the file under `seen`.
+
+### Methodology changed
+
+- None. Display only (settled row "ctx"); no score, weight or rank reads a link. `industry_links.json` is the only file a run reads that changed.
+
+### Tried and rejected
+
+- **A third link** where the filing offered one (Duke's, WEC's, Southern's and PPL's gas distribution; NextEra's gas and oil production; Bunge's biofuels; Williams's deepwater crude pipelines; Con Edison's plant sale): fewer words, and two links already say what moves the cost and that it is passed on.
+- **Edison International's "about 18% of the power it delivered came from its own plants; about 5% was natural gas"**: confirmed word for word, but the same filing says 15% elsewhere. A figure the source states two ways is not printed.
+- **Tagging PSEG's gas link "its revenue"** (the first reader's choice): it does not sell gas, and that tag switches on the card's sentence about Valuation reading a commodity seller's latest year.
+- **Dropping Lennar's lumber**: its filing names lumber once, among imported materials whose tariffs raise costs. Weakest of the 61; kept, in those words, because the page says it.
+
+### Set aside
+
+- **Found while counting, not done:** 12 companies in an industry sourced from two filings show one sentence from the *other* company's (GM, Coca-Cola, Lennox, Carrier, Vertiv, Hubbell, General Mills, Darden, McDonald's, Nucor, Steel Dynamics, Vistra); 19 whose relation was documented by name on 12-13 still show their industry's wording (ONEOK the weakest); the industry rows for Regulated Electric and Residential Construction still carry the EIA and NAHB sentences no company inherits. None carries a figure. `plan/industry-view.md` queue item 10 (a)-(c).
+- **The 40 links on a 10-K filed in 2025**, and newer editions of the 9 non-sec.gov pages: queue item 0.
+- **Evening Next 1** (0.14's re-measurement, the DexCom conditions): due on or after 2026-12-15.
+- **Evening Next 2** (read the 02:00 run's "Industry view:" line; open J.B. Hunt and Lowe's live): after that run - restated below with this session's numbers.
+- **Methodology phase 3 step 4**, **log the tie per run**: not touched.
+- **0.13, the Factor Lab:** not deferred - Friday 2026-12-18 (19 days, bound 21).
+
+### Next
+
+1. On or after 2026-12-15: 0.14's pre-registered re-measurement and the DexCom conditions (unchanged).
+2. After the 2026-12-15 02:00 run: its "Industry view:" line should read 113 industries and still 149 linked companies; tied counts **natural gas 53 (was 54 - FirstEnergy), crude oil 44 (was 45 - Williams), copper 16 (was 15 - PACCAR), gold 4**. Open Duke, Exelon and J.B. Hunt on the live site: each card should name the company's own 10-K.
+3. `plan/industry-view.md` queue item 10 (a): the 12 companies showing the other company's sentence - read each on its own 10-K and pin it, with a second reader.

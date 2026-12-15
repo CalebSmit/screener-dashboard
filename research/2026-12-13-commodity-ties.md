@@ -323,6 +323,83 @@ does not say them: Lowe's "staple product", Ford's copper as a *primary* raw mat
 syrup. The tag on every cost link reads "a cost", not "a major cost" - most pages say "among its raw
 materials", and the tag sat beside all of them.
 
-**Still weak.** 33 companies inherit an industry sentence unread by name (Bunge's soybeans and corn, two oil-service firms, two
+**Still weak (the 33 were read the same night - section 12).** 33 companies inherit an industry sentence unread by name (Bunge's soybeans and corn, two oil-service firms, two
 pipelines, NRG, four homebuilders, 23 electric utilities - several of which mostly deliver power and
 are told about generating fuel). 40 links cite a 10-K filed in 2025 where a newer one may exist.
+
+## 12. The 33 companies read against their own filing (2026-12-14, night)
+
+**What was wrong.** 33 companies still showed an industry sentence nobody had read against their own
+filing: 23 regulated electric utilities (one EIA sentence, "fuel prices, natural gas among them,
+change what it costs to generate electricity"), four homebuilders (the NAHB's "framing lumber is a
+major material"), Bunge (ADM's soybeans and corn), Halliburton and Baker Hughes (SLB's), Targa and
+Williams (Kinder Morgan's), NRG (Vistra's and Constellation's).
+
+**Method.** The 23 utilities' current 10-Ks were fetched from sec.gov (46 requests, one every 1.5 s,
+no refusal); the other ten were already on disk. A first reader had each filing and the inherited
+sentence and wrote what the company's own filing says, with the passage copied out (72 links drafted;
+every passage checked to be on its page). I kept at most two a company - 61 links. A second reader
+then had the filing and the sentence only: **53 confirmed, 8 said more than the page, 0 not found**;
+all 61 of the second readers' quotes are on their pages.
+
+| | links | confirmed | said more, rewritten down | not found |
+|---|---|---|---|---|
+| 23 regulated electric utilities | 46 | 40 | 6 | 0 |
+| 10 others | 15 | 13 | 2 | 0 |
+
+**What the filings say that the inherited sentence did not.**
+
+- **Every one of the 23 utilities says the cost of fuel, purchased power or gas is recovered from
+  customers** - "no material impact", "minimal impact", "without mark-up", "dollar for dollar" in
+  their words. The inherited sentence said only that fuel prices change the cost of generating. 14
+  of the 23 keep a cost link for the fuel they burn, beside a second link that says the cost is
+  passed on; **nine have pass-through links only** (Con Edison, Eversource, FirstEnergy, Exelon,
+  Ameren, PG&E, CenterPoint, PSEG, Xcel).
+- **Three say they do not generate the power they deliver** (Exelon: "does not generate the
+  electricity it delivers"; Eversource's utilities own no generation used to supply customers; Con
+  Edison sold its plants other than those that also make steam). They had been told about generating
+  fuel.
+- **FirstEnergy names no gas-fired plant** - its generation is coal, in West Virginia; natural gas
+  went from its card. **PSEG's generation is nuclear**: natural gas reaches it through the power
+  price ("lower natural gas prices often result in lower electricity prices, which could reduce our
+  margins"), so the link is tagged "tied", not a cost.
+- **Williams says its gathering and processing businesses "do not have material direct exposure to
+  crude oil prices"** - the inherited crude oil sentence is gone. **NRG describes itself as a retail
+  seller**, not a seller of its plants' output at the wholesale price. **Bunge's filing never names a
+  crush margin**, and it sold its North American corn milling in 2025.
+- **None of the four homebuilders calls lumber "a major material".** D.R. Horton: lumber, drywall
+  and cement "are significant components of home construction costs". Pulte: "especially" of six
+  materials. NVR: "any significant changes in material costs, primarily lumber". Lennar names lumber
+  once, among imported materials whose tariffs raise costs - the weakest of the 61, kept because the
+  page says it.
+
+**The eight rewritten down** each dropped a qualifier the filing attaches: "prudently incurred"
+(Ameren, WEC), "unless a commission finds a portion of such costs to have been imprudent" (Duke),
+"subject to compliance with those regulations" (CenterPoint), "in general" (Edison International),
+the utilities only, not the trading segments (DTE), "generally" and gathering-and-processing volumes
+(Targa), and "especially" spread over a list (Pulte). Three more were reworded where a reader
+confirmed but named a step: Edison International's own filing gives its own-generation share as 15%
+in one place and 18% in another, so the sentence carries no figure; Southern's is scoped to its
+traditional electric utilities; Xcel's says changes in the cost, not the cost, have minimal effect.
+
+**What changed for a reader.** 107 companies are pinned to their own links (74 before), 247 links on
+143 pages. A utility's card carries two sentences where it carried one (Duke: 14 words to 33; its
+card at 375px 433px to 585px, inside a part that opens). The file's sentences total 3,288 words
+(2,259 before): the second sentence on a utility's card is the one that says the first does not
+reach profit, which is the caveat, so it stays.
+
+**Still weak.**
+
+- **12 companies in an industry sourced from two filings show one sentence from the other
+  company's**: GM (Tesla's aluminum), Coca-Cola (Keurig Dr Pepper's cans), Lennox and Carrier (each
+  other's), Vertiv and Hubbell (each other's), General Mills (Hormel's meat, Kraft Heinz's dairy),
+  Darden and McDonald's (each other's), Nucor and Steel Dynamics (each other's), Vistra
+  (Constellation's). None carries a figure; none has been read against the company it is shown for.
+- **19 companies whose relation was documented by name on 2026-12-13 (`checked`) still show their
+  industry's wording** - Southwest and United (Delta's), five oil producers (ConocoPhillips's),
+  Chevron (Exxon's), ONEOK (Kinder Morgan's, where the check itself says "weak, indirect"), Marathon
+  and Phillips 66 (Valero's). The sentences are general and the relation is documented; the words
+  are not the company's own.
+- **The industry rows** for Utilities - Regulated Electric and Residential Construction still carry
+  the EIA and NAHB sentences in the Industries section; no company inherits either now.
+- 40 links cite a 10-K filed in 2025 where a newer one may exist.

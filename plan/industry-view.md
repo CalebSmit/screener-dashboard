@@ -7,7 +7,7 @@ file is the queue for what is left. Evidence and limits: `research/2026-12-13-co
 ## What exists (2026-12-13: v1; gold, copper and industry ties; then researched links, the same night)
 
 **Since the third pass a link is researched and the statistic is the evidence beside it** (note
-section 9). `industry_links.json` pins each of the 113 industries, and 74 companies apart from
+section 9). `industry_links.json` pins each of the 113 industries, and 107 companies apart from
 theirs, to what a filing or agency page says the business depends on; `industry_view.load_links`
 reads it and drops a link without a source. `attach()` writes `ctx.tie` only for a commodity a
 link names (any size), counts the price-only ties (`price_only`, not printed), puts the links on
@@ -120,7 +120,7 @@ The bullets below describe the first two passes where they still hold.
    (Trane, Johnson Controls, UPS, CSX, Norfolk Southern, Republic, J.B. Hunt, FedEx Freight, Yum,
    Lowe's, NiSource, CRH, Martin Marietta, PACCAR, Ford, Stanley Black & Decker, Colgate, Church &
    Dwight, Clorox, Monster, PepsiCo, Mondelez) - J.B. Hunt and FedEx Freight had been shown "its
-   aircraft and trucks" from FedEx's filing. **Still inheriting, not read by name (33):** Bunge (its soybeans and corn are ADM's), Halliburton,
+   aircraft and trucks" from FedEx's filing. ~~Still inheriting, not read by name (33)~~ **read and pinned 2026-12-14 (night)** - note section 12; 61 links, second reader 53 confirmed / 8 rewritten down / 0 not found. All 23 utilities' filings say fuel and purchased-power cost is recovered from customers; nine carry pass-through links only. **Still left of this kind:** (a) 12 companies in a two-source industry show one sentence from the other company's filing - GM, Coca-Cola, Lennox, Carrier, Vertiv, Hubbell, General Mills, Darden, McDonald's, Nucor, Steel Dynamics, Vistra: read each on its own 10-K and pin it (Darden's, McDonald's and Nucor's are among the filings a session can fetch in one pass at one request every 1.5 s); (b) the 19 in `checked` that show their industry's wording - ONEOK first, whose check says 'weak, indirect' under Kinder Morgan's sentence; (c) the industry rows for Regulated Electric and Residential Construction, which no company inherits now - reword each from the filings read (a second reader first). The list as it stood: Bunge (its soybeans and corn are ADM's), Halliburton,
    Baker Hughes, Targa, Williams, NRG, the four homebuilders (NVR, Pulte, D.R. Horton, Lennar - their
    sentence is the NAHB's), and the 23 regulated electric utilities, which share one EIA sentence about
    generating fuel though several (Con Edison, Eversource, Exelon, PPL, CenterPoint) mostly deliver
@@ -154,3 +154,9 @@ The bullets below describe the first two passes where they still hold.
   on all 63 with the filing and the sentence only: 54 confirmed, 9 rewritten down, 3 more reworded,
   none refuted; every reader's quote found on its page. The tag on a cost link is "a cost" (was "a
   major cost", which said more than most of the pages). TT's card 793px at 375px.
+- **2026-12-14 (night, owner-run):** the 33 companies still on an industry sentence unread by name
+  were read on their own current 10-K and pinned: 61 links (107 companies, 247 links, 143 pages).
+  First reader wrote from the filing, second reader had the filing and the sentence only: 53
+  confirmed, 8 rewritten down, 3 more reworded, none refuted. Five inherited claims were not in the
+  company's filing (FirstEnergy's gas, Williams's crude oil, NRG's wholesale revenue, Bunge's crush
+  margins and corn milling). Duke's card at 375px 433px -> 585px, inside a part that opens.
