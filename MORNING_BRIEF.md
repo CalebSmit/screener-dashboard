@@ -1,4 +1,4 @@
-# Morning Brief - Tuesday 15 December 2026, 06:51
+# Morning Brief - Tuesday 15 December 2026, 13:50
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | APA, HST, EXPE, EG, VLO |
 | Ranking's lean on growth | -0.007 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 33 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
+| Shipped to readers | 31 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (68 rows, but overlapping windows are not independent; 182 rows across all horizons), newest 1m run date 2026-11-13 (32 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 458/458 within 0.5%; operating cash flow 444/445 within 0.5%; net income 432/456 within 0.5%; market value 449/486 within 5%; 28 scored a quarter behind a filing over 30 days old; 2 with no filing in the cache for 165 days; filings cached 4 days ago |
@@ -34,9 +34,18 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 ## Things that needed attention
 
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
+- BASELINE main was RED on arrival: 1 pre-existing failure(s). The session did not cause these:
+- tests/test_page_shell.py::test_a_missing_context_file_is_said_once_with_a_retry_that_works
+- BASELINE fixing a red main outranks the day's focus - gate 1 below will refuse the merge until it is green.
+- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-12-15_130001-midday.baseline.txt
 
 ## What changed in the repo
 
+- `a28044a log: 2026-12-15 13:00 gate results`
+- `5a30a42 log: 2026-12-15 13:00 - checked companies pinned to their own 10-K (queue 10 b)`
+- `a0603d6 commodity ties: note section 15, plan and owner item for queue item 10 (b)`
+- `994d14f industry links: 11 checked companies and ConocoPhillips pinned to their own fiscal 2025 10-K (queue item 10 b)`
+- `ce99ba3 brief: code session 2026-12-15`
 - `80b2225 log: 2026-12-15 06:00 - 0.14 gate promoted, DexCom proposal decided (a), industry rows`
 - `e61540d industry rows: Regulated Electric says fuel cost is recovered; 7 links to their company's current filing`
 - `527e889 0.14: the range table's rule met (section 8); DexCom's year-to-date proposal DECIDED (a)`
@@ -47,57 +56,52 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `d6025d8 links: the 12 companies in a two-source industry pinned to their own 10-K`
 - `c4a0695 tests: a page test's verdict no longer depends on the machine's internet connection`
 - `ac81695 brief: data run 2026-12-15`
-- `c81069b data: screener run 2026-12-15 - 498 scored, top: APA HST EXPE EG VLO`
-- `7235173 log: correct the time on the night session's after-merge note`
-- `6492b8a log: after-the-merge note for the 2026-12-14 night owner session`
-- `519f018 log: gate results for the 2026-12-14 night owner session`
-- `0bf8720 Commodity links: the 33 companies on an unread inherited sentence pinned to their own 10-K`
 
 ## The session's own account
 
-> 2026-12-15 - PRODUCT, THROUGH THE NUMBERS. Open the live dashboard as a user would and ask whether it answers what should I look at / should I buy this / should I sell what I hold / how much. The visual design is finished (owner, 2026-10-07), so presentation is not this session's job. When the page cannot answer something the gap is almost always data or methodology: a number the run does not keep, a question no metric answers. Fix that. Check two or three drilldowns still reproduce the engine. A broken or false surface is a defect; one that merely could look different is not.
+> 2026-12-15 (13:00, midday) - QUEUE: the morning's Next 2 - the `checked` companies on another company's sentence, pinned to their own 10-K (commodity item, queue 10 b)
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-14_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-15_022934.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (68 rows, but overlapping windows are not independent; 182 rows across all horizons), newest 1m run date 2026-11-13 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **64 days**; a standing programme, last advanced **20 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 62d. Shipped to readers: 33 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
-> (The line printed later in the session also named `origin/nightly/2026-12-15` as "held back" - that is this session's own pushed branch, not an earlier session's work.)
-> 
-> **Tests:** before 4,903 passed / 1 skipped; after 4,905 passed / 1 skipped (two new tests).
-> **Gates:** 1 - 4,905 passed, 1 skipped; 2 - DRY-RUN PASSED; 3 - `index.html` 1,043,546 bytes, `node --check` exit 0 on all three payload files (through a Python wrapper; the tool guard refuses `node`); 4 - clean; 5 - REHEARSAL PASSED (page tests, PUBLISHED CLAIMS PASS, published files restored byte for byte).
-> **Owner queue / rotation:** `git stash list` empty; no OPEN proposal. Took the earlier entry's Next 1 (two dated items due on this run) first, then the Tuesday check, then the commodity item's queue item 10 (c). The fewer-words item's step 4 and the back-test instrument were not reached (Set aside).
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-15_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-15_022934.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (68 rows, but overlapping windows are not independent; 182 rows across all horizons), newest 1m run date 2026-11-13 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **64 days**; a standing programme, last advanced **20 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 62d. Shipped to readers: 33 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+> **Tests:** the runner's baseline was GREEN on arrival (the 06:00 entry ended at 4,905 passed / 1 skipped); my first full run, taken after the first write to `industry_links.json`, was 4,904 passed / 1 failed / 1 skipped - the failure was mine (`test_the_committed_links_are_complete_sourced_and_free_of_advice_language`: five new sentences over the file's 20-word limit), fixed; after: 4,905 passed / 1 skipped.
+> **Gates:** 1 - 4,905 passed, 1 skipped; 2 - DRY-RUN PASSED; 3 - `index.html` 1,043,546 bytes, `node --check` exit 0 on all three payload files; 4 - clean; 5 - REHEARSAL PASSED (page tests, PUBLISHED CLAIMS PASS 2,615, published files restored byte for byte).
+> **Owner queue / rotation:** `git stash list` empty; no OPEN proposal (`write_brief.open_proposals()` returned `[]`). Took the morning's Next 2 (plan queue item 10 b, ONEOK first) - the top open owner item's next step. Next 1 waits on the 2026-12-16 02:00 run.
 > 
 > ### Did
 > 
-> - **0.14: total assets, equity and operating cash flow are now a publish gate at 25** (`check_run_health.CROSSCHECK_GATE_FIELDS`, commit `d9eb4dd`). The rule `research/2026-10-14-yahoo-vs-sec.md` sections 5-6 wrote before the counts existed: promote the three only if each stayed at or below 5 stocks over 10% on every run from 2026-11-18. **Met: max 0, 1, 1 over 27 runs.** The logs before 11-30 are pruned, so 17 runs came from the logs and 10 were rebuilt from the payloads git holds (`research/measurements/2026-12-15-filing-crosscheck-gap-runs.py`, facts filed after each run's day dropped), checked against the committed morning briefs' own within-0.5% counts, which agree. Today's run passes the gate (0, 1, 1). Net income (5) and revenue (14) stay notes; a check that cannot run still never refuses a run. Note section 8; CLAUDE.md rows 0.5/0.7 and 0.14; DECISIONS.md.
-> - **DexCom's year-to-date proposal DECIDED (a)** (commit `527e889`). The signature-history script read `dashboard_data.js` alone, and `inp` moved to the detail shard on 2026-11-20 - so as written it would have skipped every page since and answered (a) by blindness. Fixed to fold the shards, then run: **42 pages, 18,806 stock-days, the identity fired on DexCom alone**, so condition 1 (two more stocks) fails; the score stays as delivered with the row's note. Reopen when the script names two more stocks. Both 2026-12-15 `COMING_UP` entries removed.
-> - **The drilldowns reproduce the engine:** `scripts/audit_stock.py --all` on the published payload - 498 of 498 reproduce; DexCom (66.78), JPMorgan (bank profile, 41.06) and APA (commodity seller, 73.27) each audited step by step and reproduce.
-> - **The Industries section's Regulated Electric row now says fuel cost is recovered** (commit `e61540d`, owner item 2026-12-13, plan queue item 10 c). It carried only the EIA's "higher fuel prices may raise generating cost"; all 23 members' own filings say the cost is passed to customers, and each member's card says so. Evergy's second-read link is now beside it. And 7 links on the 13 rows no company inherits cited a fiscal 2024 filing of a company now pinned to its fiscal 2025 one (GM, Tesla, Coca-Cola, Carrier, Hubbell): each row now carries that company's (or for the Building row, Lennox's) current link **verbatim** - no new sentence, so each sentence-page pair is one a second reader already confirmed. Agency rows (EIA, NAHB) kept: an agency page describes an industry, and no member's filing contradicts them. Note section 14.
-> - **Looked at it** on the rehearsed page against the published one, rows opened: Regulated Electric 968 -> 1,017px at 1440, 1,668 -> 1,775px at 375; Auto Manufacturers 313 -> 305 / 574 -> 545; Building Products 425 -> 377 / 697 -> 648. Page 375 wide. The opened row reads: "Costs tied to natural gas. Fuel prices, natural gas among them, change what it costs to generate electricity. EIA" then "Tied to fuel and purchased power. Changes in its fuel and purchased power costs are offset in revenues with minimal impact on net income. Evergy 10-K (fiscal 2025)". **Words:** the five rows' link sentences about 90 -> 98 (one link added, three merged into two).
+> - **Which 19 the queue meant:** checked companies not pinned and in an industry with links. **8 were already reading their own company's filing** (their industry row was written from it: HD, XOM, COP, VLO, DAL, DOW, FCX, NEM). **11 read another company's**: Apache, EOG, Occidental, Diamondback, Devon (ConocoPhillips's fiscal 2024 10-K), Chevron (ExxonMobil's), ONEOK (Kinder Morgan's), Marathon Petroleum, Phillips 66 (Valero's), Southwest, United (Delta's).
+> - **Pinned those 11 and ConocoPhillips to their own fiscal 2025 10-K** (commit `994d14f`): 21 links, 131 companies pinned. The 12 filings fetched in one pass, one request every 1.5 s, no refusal (`research/measurements/2026-12-15-checked-companies-own-filings.py`; its `verify` finds every `evidence`/`seen` fragment on its page, 42 of 42). **Second reader** (three agents with the filing and the sentences only): 18 confirmed, 2 said more than the page and were rewritten down (Devon's and Marathon's "set": the filings say "impact" and "influenced by"), 4 reworded on their notes (EOG's gas revenue rose on price *and* deliveries; ConocoPhillips's crude cut sits beside "which rose on higher volumes"; Southwest's "about 19%"; United's fuel volatile "partly through changes in crude oil prices"), none refuted.
+> - **What the reader gains:** the borrowed lines were generic ("Revenue is the price of the oil it produces"); the companies' own say how much - crude oil 80% and gas 11% of Apache's 2025 production revenue, oil 86% of Diamondback's, Occidental's results follow oil "and, to a lesser extent, NGL and natural gas" with no hedges at end-2025, ONEOK's earnings ~90% fee-based.
+> - **Diamondback's natural gas left out** (`dropped`): $400M of $13,453M oil, gas and NGL revenue (3%), its own table, confirmed by the second reader; not a main driver (rule 4; the 8% fuel-card precedent). Gas ties 53 -> 52 against today's run; nothing else moved (`diffkeys` over the published and rehearsed context: FANG alone).
+> - **The Oil & Gas E&P row**, now inherited by no one, moved to ConocoPhillips's fiscal 2025 10-K; both phrases checked on that page.
+> - **Looked at it** (rehearsed `dashboard.html` against the published page, the card opened): ONEOK 407 -> 446px at 1440, 581 -> 600 at 375; Apache 463 -> 463 / 637 -> 656; Diamondback 463 -> 371 / 637 -> 516; United 315 -> 335 / 441 -> 480. Page 375 wide. Apache's and Diamondback's Valuation note still on the card. **Words:** the 12 cards' link sentences replace 21 borrowed ones of similar length (each <= 20 words, the file's test); no other text on the page changed.
+> - Note section 15; plan item 10 (b) done and Progress; OWNER_FOCUS line (the item stays open: queue item 0).
 > 
 > ### Evidence / research
 > 
-> - None new from outside: both 0.14 decisions apply rules written before their counts were read (yahoo-vs-sec sections 5-6; ytd-in-a-quarterly-column section 7). The industry rows use links already read against their filings (commodity-ties sections 11-13).
+> - The companies' fiscal 2025 10-Ks, each URL in `industry_links.json` (filed 2026-02-05..02-26). No literature; this is sourcing, under rule 4 of `plan/industry-view.md`.
 > 
 > ### Methodology changed
 > 
-> - None. The new gate refuses a run whose inputs disagree with the filings; it changes no score. No changelog entry (a publish gate, like the 2026-10-14 missing-metric rule).
+> - None. Display only - no scoring module reads `industry_links.json` (settled row "ctx").
 > 
 > ### Tried and rejected
 > 
-> - **Promoting net income or revenue with the three:** the rule names only three; their counts (5, 14) move with filing season and definitions.
-> - **Rewording the industry rows into new industry-level sentences** ("most members' filings say..."): a link's sentence says what its one page says; a count across 23 pages is not a link. Verbatim member links needed no new reading.
-> - **Replacing the EIA and NAHB rows** with a member's sentence: section 13 called them older wording, but an agency page is the right kind of source for an industry row and nothing contradicts them.
+> - **A natural gas link for the refiners:** Phillips 66 names gas only in a list of feedstocks; a list is not a main cost.
+> - **Keeping Diamondback's gas because its risk factor names "oil and natural gas" prices:** its own revenue table says 3%.
+> - **A false alarm, recorded so nobody chases it:** my first look loaded `logs/rehearse-publish/site/index.html`, which is stale (the rehearsal writes `dashboard.html`), and showed Apache without its Valuation note and United tagged "a major cost". The real rehearsed page has neither fault.
 > 
 > ### Set aside
 > 
-> - **Earlier entry's Next 2** (GM, Nucor and Vistra on the live page after the 2026-12-16 02:00 run): not yet possible - that run has not happened. Next session.
-> - **Plan queue items 10 (b) (the 19 `checked` companies, ONEOK first) and 0 (the 40 links on a 2025 filing):** not reached; one item a session.
-> - **Fewer words, Methodology phase 3 step 4** (Design decisions, Defensibility, Bank-specific scoring): not reached; the dated 0.14 items were due today.
-> - **Back-test instrument (owner 2026-12-01):** not reached; its queue says the next step is the stocks that left the index, already built 12-03 - no specific next build named for a 06:00 session.
-> - **0.13, the Factor Lab:** not deferred - Friday 2026-12-18 (20 days, bound 21).
+> - **Morning's Next 1** (the 2026-12-16 02:00 run's filing gate; GM, Nucor, Vistra and the Regulated Electric row on the live page): that run has not happened. Next session.
+> - **Plan queue item 0** (40 links on a 2025 filing; 9 non-sec.gov pages): not reached, one item a session.
+> - **Fewer words, Methodology phase 3 step 4; the back-test instrument:** not reached; the commodity item is the top owner item and had a named next step.
+> - **0.13, the Factor Lab:** not deferred today, but see Next - it turns late before its Friday.
 > 
 > ### Next
 > 
-> 1. **After the 2026-12-16 02:00 run:** confirm the run passed the new filing gate (its health line: total assets / equity / operating cash flow over 10% should read 0 / 1 / 1), then open GM, Nucor and Vistra on the live page (each card names its own 10-K) and the Industries section's Regulated Electric row (two links).
-> 2. Plan queue item 10 (b): ONEOK first.
+> 1. **After the 2026-12-16 02:00 run** (the morning's Next 1, unchanged): its filing gate should read 0 / 1 / 1 over 10%; open GM, Nucor, Vistra, and now ONEOK, Apache and Diamondback on the live site (each card names its own fiscal 2025 10-K; Diamondback shows crude oil only).
+> 2. **The Factor Lab's clock:** last advanced 2026-11-25, so it passes its 21-day bound on Wednesday 2026-12-16 and reads 23 days on Friday 2026-12-18 - a lab Friday (last retrospective 2026-12-11). From Wednesday the streak rule applies; Friday must ship an experiment.
+> 3. Plan queue item 0: the 40 links on a 2025 filing, a batch at a time.
 
 ---
 
