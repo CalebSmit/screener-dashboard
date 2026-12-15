@@ -502,3 +502,57 @@ company, as every company-sourced industry row did before.
 
 **What changed for a reader:** 5 of 113 industry rows; no stock's card (every member is pinned), no
 tie, no count in the "Industry view:" line (ties read a stock's own links). Display only.
+
+## 15. The `checked` companies on another company's sentence (2026-12-15, 13:00 session)
+
+Queue item 10 (b) named "the 19 in `checked` that show their industry's wording". Listed by a
+throwaway script over `industry_links.json` and the published payload: 19 checked companies were
+unpinned and in an industry with links. **Eight of them were already reading their own company's
+filing**, because their industry row was written from it (HD, XOM, COP, VLO, DAL, DOW, FCX, NEM). **The
+other 11 read another company's**: Apache, EOG, Occidental, Diamondback and Devon on ConocoPhillips's
+fiscal 2024 10-K; Chevron on ExxonMobil's; ONEOK on Kinder Morgan's; Marathon Petroleum and Phillips 66
+on Valero's; Southwest and United on Delta's. ConocoPhillips joined them, its row being on its fiscal
+2024 filing. All 12 current 10-Ks (fiscal 2025, filed 2026-02-05..02-26) were fetched in one pass at
+one request every 1.5 s, no refusal (`research/measurements/2026-12-15-checked-companies-own-filings.py`,
+which also checks every `evidence` and `seen` fragment is on its page: 42 of 42).
+
+Method as section 12: a first reader wrote each sentence from the filing, a second (three agents, four
+companies each) had the filing and the sentences only.
+
+| | companies | links | confirmed | rewritten down | reworded on a note | refuted |
+|---|---|---|---|---|---|---|
+| Item 10 (b) | 12 | 21 | 18 | 2 | 4 | 0 |
+
+- **Rewritten down:** Devon's and Marathon's "set" (the prices it realizes; that margin) - the filings
+  say supply and demand "impact" realized prices and feedstock prices "influence" the margin.
+- **Reworded on a reader's note:** EOG's gas revenue rose on price **and** deliveries; ConocoPhillips's
+  "lower crude prices cut 2025 revenue $4.6 billion" now sits beside "which rose on higher volumes" (a
+  student could have read a fall); Southwest's 19% is "about"; United's fuel is volatile "partly through
+  changes in crude oil prices", not "moves with" them. Every sentence is at most 20 words (the file's
+  test), which shortened five more.
+- **What the company's own filing changed.** The borrowed sentences were generic ("Revenue is the price
+  of the oil it produces"); the companies' own say how much: crude oil 80% and gas 11% of Apache's 2025
+  production revenue; oil 86% of Diamondback's; EOG's gas revenue up 80%; Occidental's results follow
+  oil "and, to a lesser extent, NGL and natural gas", with no commodity hedges at the end of 2025.
+  ONEOK's card no longer borrows Kinder Morgan's "affected by the volumes of natural gas": its own filing
+  says its 2025 earnings were about 90% fee-based and that lower commodity prices could reduce the
+  production its services handle.
+- **Left out: Diamondback's natural gas.** Its own table: natural gas sales $400 million of $13,453
+  million oil, gas and NGL revenue (3%), against oil's $11,621 million. Its risk factor names "oil and
+  natural gas" prices together, and gas is 22% of its production by volume, but a link has to be a main
+  driver of revenue (rule 4); the 0.5% diesel and 8% fuel-card precedents in `dropped` were left out the
+  same way. Apache's 11% and EOG's 16% were kept, each sentence stating its share.
+- **The refiners** carry two links of their own: the margin on refined products they sell, and crude oil
+  as a feedstock that influences it. Natural gas and NGLs appear in Phillips 66's feedstock list only, so
+  no gas link (a list is not a main cost).
+- **The Oil & Gas E&P row** is inherited by no one now; its two links moved to ConocoPhillips's fiscal
+  2025 10-K, each phrase checked on that page (`was_source` keeps the old address).
+
+**What changed for a reader:** 12 cards. One tie fewer (Diamondback-gas; the "Industry view:" line's
+natural gas count 53 -> 52 against today's published run, nothing else moved). Card at 1440px / 375px,
+published -> rehearsed: ONEOK 407 -> 446 / 581 -> 600px, Apache 463 -> 463 / 637 -> 656, Diamondback
+463 -> 371 / 637 -> 516, United 315 -> 335 / 441 -> 480; the page stays 375 wide. Apache's and
+Diamondback's Valuation note is still on the card. Display only.
+
+**Still left of this kind:** none on another company's sentence among the `checked`. Queue item 0's 40
+links on a 2025 filing where a fiscal-2025 10-K exists, and the 9 pages not on sec.gov, are as before.
