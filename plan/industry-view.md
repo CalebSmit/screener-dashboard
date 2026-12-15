@@ -74,8 +74,8 @@ The bullets below describe the first two passes where they still hold.
    14 and the 14 on fiscal-2022/2023 filings (Union Pacific, Old Dominion, Packaging Corp 3, Mosaic 4,
    Nucor, Home Depot, Micron, Texas Pacific Land 2) were read on the current 10-K and moved - 28 links;
    every filing cited was filed in 2025 or 2026 (136 links in 2026, 40 in 2025, 9 not on sec.gov).
-   **Still left:** the 40 links on a filing made in 2025 where a fiscal-2025 10-K now exists; the 9
-   pages not on sec.gov (EIA 3, NAHB, Coca-Cola 2, Kinder Morgan 2, General Mills) checked for a newer
+   **Still left:** the 40 links on a filing made in 2025 where a fiscal-2025 10-K now exists; the 6
+   links on pages not on sec.gov (EIA 3, NAHB, Kinder Morgan 2; Coca-Cola's and General Mills's moved 2026-12-15) checked for a newer
    edition. One request every 1.5 s fetched 51 filings with no refusal. The method, for a new link: work through `industry_links.json` a batch at
    a time: open the page, find the words under `evidence`, replace a filing older than three years
    with the current one, replace the four third-party copies with the filing itself. Record what
@@ -168,6 +168,8 @@ The bullets below describe the first two passes where they still hold.
   Regulated Electric now carries Evergy's fuel-recovery link beside the EIA's (all 23 members' filings
   say the cost is recovered; the row did not); 7 links on a fiscal 2024 filing moved to the same
   company's current, already second-read link verbatim. Agency rows kept. No stock's card changes.
+  **16:30 (owner-run):** one more moved the same way - Packaged Foods' grains link, from General Mills's
+  fiscal 2025 report on its own site to its fiscal 2026 10-K (note section 14, last paragraph).
   Note section 14.
 - **2026-12-15 (13:00):** queue item 10 (b). The 11 `checked` companies on another company's sentence
   (ONEOK, five E&Ps, Chevron, two refiners, two airlines) and ConocoPhillips pinned to their own fiscal
