@@ -15740,3 +15740,47 @@ None. One **OPEN proposal** for a second session (the note's section 8): one sen
 
 1. On or after 2026-12-15: 0.14's pre-registered re-measurement (`research/measurements/2026-11-17-filing-crosscheck-range.py` over the runs from 2026-11-18) and the DexCom conditions (`research/2026-11-17-ytd-in-a-quarterly-column.md` section 7).
 2. After the 2026-12-15 02:00 run publishes: open APA and HD on the live site and confirm the new sentence is there (it reaches readers with that run's page).
+
+## 2026-12-14 (owner-run, evening) - Every commodity link on a current filing; 22 companies pinned to their own; a cost link is tagged "a cost"
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-14_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-14_020001.log` (completed; HEALTH: PASS); the 18:00 retry was a no-op, as it should be. Evidence base at `1m`: 6 of 8 needed at the 1m horizon (67 rows, but overlapping windows are not independent; 178 rows across all horizons), newest 1m run date 2026-11-10 (34 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **63 days**; a standing programme, last advanced **19 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 61d. Shipped to readers: 37 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+
+**Owner queue:** the owner's message, 20:45: *"now fix the 13 links waiting on a newer filing. just keep finding improvements"*. The 13 had been moved by the 06:00 session; this session did what that left (`plan/industry-view.md` queue item 0's "Still left" and item 10's unread members) and one thing found while looking at the result. `logs/.owner-session` held from 20:48. `git stash list` empty.
+
+### Did
+
+- **28 links moved to the company's current 10-K.** The 14 the 06:00 entry listed (filed 2017-2022) and 14 more on fiscal-2022/2023 filings (Union Pacific, Old Dominion, Packaging Corp 3, Mosaic 4, Nucor, Home Depot, Micron, Texas Pacific Land 2). Each was read on the newer page, not matched; `was_source` keeps the old address. **Every filing cited is now one filed in 2025 or 2026** (136 links in 2026, 40 in 2025; 9 links cite EIA, NAHB or a company's own site).
+- **22 companies pinned to their own filing** (35 links): Trane, Johnson Controls, UPS, CSX, Norfolk Southern, Republic, J.B. Hunt, FedEx Freight, Yum, Lowe's, NiSource, CRH, Martin Marietta, PACCAR, Ford, Stanley Black & Decker, Colgate, Church & Dwight, Clorox, Monster, PepsiCo, Mondelez. Each had shown its industry's sentence from another company's filing. **Two were wrong as shown:** J.B. Hunt and FedEx Freight, truckers, read "Its aircraft and trucks burn large amounts of fuel" (FedEx's filing). Three inherited claims went because the company's own filing does not make them (Lowe's "staple product", Ford's copper as a *primary* material, Monster's corn syrup). The file now holds **185 links, 74 companies, 111 distinct pages**.
+- **A second reader for all 63** - three sub-agents, each given the filing and the sentence, not the phrase I had read: **54 confirmed, 9 said more than the page, 0 refuted.** The nine were rewritten to the reader's narrower wording ("the main raw material for the hydrogen it produces" -> its steam methane reformers; "passes" -> "can generally pass"; "its largest energy cost" -> typically, in its building materials business; "follow" -> "are influenced by"; and five like them). Three more were reworded where the reader confirmed but named a step (Mosaic, Norfolk Southern, Republic). Checked mechanically: all 63 of my `seen` phrases and all 63 of the readers' quotes are on their pages.
+- **The tag on a cost link reads "a cost", not "a major cost"** (`generate_dashboard.ROLE_SUB`). Found by looking at the new cards: the tag sat beside "Aluminum is among its key packaging materials" and every sentence like it. One line of the page; payload byte-identical (`scripts/rebuild_page.py`).
+- **Looked at it** on a gitignored copy of the page carrying the new links, at 1440 and 375px - TT, JBHT, YUM, RSG, UNP. Each card names the company's own filing and says "Links are researched for this company" (UNP, the Railroads source: "its industry"). TT's card at 375px: 793px tall, 343 wide, no sideways scroll, no console errors. Card words for TT: 38 -> 27; the tag loses a word on every cost row.
+- Records: `research/2026-12-13-commodity-ties.md` section 11 (method, the table, the nine), `plan/industry-view.md` queue items 0 and 10 and Progress, `OWNER_FOCUS.md`, `plan/dashboard-inventory.md`, the file's own `second_reader` note.
+
+### Evidence / research
+
+- 51 current 10-Ks from sec.gov (submissions index, then the filing; one request every 1.5 s, 102 requests, no refusal). The passages are in the file under `seen`; section 11 of the note has the nine corrections in the filings' words.
+
+### Methodology changed
+
+- None. Display only (settled row "ctx"); no score, weight or rank reads a link.
+
+### Tried and rejected
+
+- **One link for "steel, copper and aluminum"** on Trane's and Johnson Controls' cards - fewer words, but a link carries one price series, and a copper bar under a three-metal heading says the wrong thing. Kept three rows with shorter sentences.
+- **Matching the old phrase on the new page** - the 06:00 session measured it at 2 of 13; not repeated.
+- **Keeping "a white pigment"** in PPG's sentence because it helps a student - not the filing's words; the reader was right.
+
+### Set aside
+
+- **The 33 companies still inheriting an industry sentence unread by name** (Bunge's soybeans and corn, Halliburton, Baker Hughes, Targa, Williams, NRG, four homebuilders, 23 regulated electric utilities): their filings for nine are downloaded only in this session's scratch folder, which does not persist. `plan/industry-view.md` queue item 10 says to read the wires-only utilities first.
+- **The 40 links on a 10-K filed in 2025** where a fiscal-2025 one may now exist, and a newer edition of the 9 non-sec.gov pages: queue item 0.
+- **13:00 Next 1** (0.14's re-measurement, the DexCom conditions): due on or after 2026-12-15 - tomorrow's first data run.
+- **13:00 Next 2** (open APA and HD on the live site after the 2026-12-15 run): after that run; HD's lumber sentence will be this session's.
+- **Methodology phase 3 step 4**, **log the tie per run**, **the live-site check after every deploy**: not touched.
+- **0.13, the Factor Lab:** not deferred - Friday 2026-12-18 (19 days, bound 21).
+
+### Next
+
+1. On or after 2026-12-15: 0.14's pre-registered re-measurement and the DexCom conditions (unchanged from the 13:00 entry).
+2. After the 2026-12-15 02:00 run: its "Industry view:" line should read 113 industries and still 149 linked companies (pinning moves no company in or out); copper's tied count should read 16, not 15 (PACCAR's own filing names copper); the others should not move. Open J.B. Hunt and Lowe's on the live site and confirm the card names their own 10-K and tags a cost "a cost".
+3. `plan/industry-view.md` queue item 10: the 33 unread inheritors, wires-only utilities first.

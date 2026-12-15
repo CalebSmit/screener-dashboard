@@ -3,7 +3,7 @@
 **2026-12-14 (owner-run; researched links - supersedes the tie and card details in the entry below):**
 
 - **`industry_links.json`** (tracked, hand-kept with sources; `industry_view.load_links`): each
-  industry's and 52 companies' researched links. In the payload a link is `{d, k, r, w, s, sn}` -
+  industry's and 74 companies' researched links. In the payload a link is `{d, k, r, w, s, sn}` -
   driver, commodity key or null, role (`sells` / `buys` / `tied`), one sentence, source address, source name.
 - **Payload:** `ctx.tie` is now written only for a commodity the stock's links name, at any size, in
   link order. `industries.list[].lk` (the industry's links; `[]` = researched, none found; absent =

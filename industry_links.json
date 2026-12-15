@@ -14,12 +14,13 @@
      "driver": "fertilizer",
      "key": null,
      "role": "sells",
-     "why": "Revenue is the market price of the crop nutrients it produces.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm",
-     "source_name": "Mosaic 10-K (SEC)",
-     "evidence": "price at which we sell our crop nutrient products... could fall",
+     "why": "Results move with market prices for the crop nutrients it produces.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1285785/000128578526000017/mos-20251231.htm",
+     "source_name": "Mosaic 10-K (fiscal 2025)",
+     "evidence": "Our businesses are affected by fluctuations in market prices for our products",
      "second_reader": "confirmed",
-     "seen": "The price at which we sell our crop nutrient products and our sales volumes could fall"
+     "seen": "Our businesses are affected by fluctuations in market prices for our products",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm"
     },
     {
      "driver": "natural gas",
@@ -206,12 +207,13 @@
      "driver": "diesel fuel and liquid asphalt",
      "key": "oil",
      "role": "buys",
-     "why": "Quarrying, hauling and paving use large amounts of diesel and oil-based asphalt.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1396009/000139600919000021/vmc-20181231x10k.htm",
-     "source_name": "Vulcan Materials 10-K (SEC)",
-     "evidence": "We use large amounts of electricity, diesel fuel, liquid asphalt",
+     "why": "Producing and delivering its materials consumes significant amounts of diesel fuel and liquid asphalt.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1396009/000162828026009546/vmc-20251231.htm",
+     "source_name": "Vulcan Materials 10-K (fiscal 2025)",
+     "evidence": "we consume significant amounts of electricity, diesel fuel, liquid asphalt and other petroleum-based resources",
      "second_reader": "confirmed",
-     "seen": "We use large amounts of electricity, diesel fuel, liquid asphalt and other petroleum-based resources"
+     "seen": "we consume significant amounts of electricity, diesel fuel, liquid asphalt and other petroleum-based resources",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1396009/000139600919000021/vmc-20181231x10k.htm"
     }
    ]
   },
@@ -452,11 +454,12 @@
      "key": null,
      "role": "buys",
      "why": "Wheat is among the main grains it handles and mills.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1144519/000114451919000006/bg-12312018x10k.htm",
-     "source_name": "Bunge 10-K",
-     "evidence": "oilseeds, primarily soybeans, rapeseed, canola and sunflower seed, and grains, primarily wheat",
+     "source": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026009842/bg-20251231.htm",
+     "source_name": "Bunge 10-K (fiscal 2025)",
+     "evidence": "commodities primarily consisting of corn, wheat, barley, cotton, pulses, and sugar; activities also include th",
      "second_reader": "confirmed",
-     "seen": "oilseeds, primarily soybeans, rapeseed, canola and sunflower seed, and grains, primarily wheat and corn"
+     "seen": "commodities primarily consisting of corn, wheat, barley, cotton, pulses, and sugar; activities also include the milling of wheat and sugar",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1144519/000114451919000006/bg-12312018x10k.htm"
     }
    ]
   },
@@ -511,12 +514,13 @@
      "driver": "lumber",
      "key": null,
      "role": "sells",
-     "why": "Lumber is a staple product, so swings in its price move revenue and margins.",
-     "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495024000062/hd-20240128.htm",
-     "source_name": "Home Depot 10-K",
-     "evidence": "commodity products, including lumber and other raw materials, are historically volatile",
+     "why": "Lumber prices are volatile, and changes in them can affect its sales and margins.",
+     "source": "https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm",
+     "source_name": "Home Depot 10-K (fiscal 2025)",
+     "evidence": "Rapid and significant changes in commodity and other prices, such as changes in lumber prices",
      "second_reader": "confirmed",
-     "seen": "changes in lumber prices ... may affect the demand for our products, our sales and our profit margins"
+     "seen": "Rapid and significant changes in commodity and other prices, such as changes in lumber prices ... may affect the demand for our products, our sales and our profit margins",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/354950/000035495024000062/hd-20240128.htm"
     }
    ]
   },
@@ -804,12 +808,13 @@
      "driver": "diesel fuel",
      "key": "oil",
      "role": "buys",
-     "why": "Locomotives burn diesel, a large cost that fuel surcharges only partly recover.",
-     "source": "https://www.sec.gov/Archives/edgar/data/100885/000143774923002959/unp20221231_10k.htm",
-     "source_name": "Union Pacific 10-K (FY2022)",
+     "why": "Diesel fuel is a significant cost; fuel surcharges recover much of it, about two months behind.",
+     "source": "https://www.sec.gov/Archives/edgar/data/100885/000010088526000037/unp-20251231.htm",
+     "source_name": "Union Pacific 10-K (fiscal 2025)",
      "evidence": "Fuel costs constitute a significant portion of our transportation expenses",
      "second_reader": "confirmed",
-     "seen": "Fuel costs constitute a significant portion of our transportation expenses."
+     "seen": "Fuel costs constitute a significant portion of our transportation expenses ... we currently are able to recover a significant amount of our fuel expenses from our customers through revenues from fuel surcharges ... our fuel surcharge programs trail such fluctuations in fuel prices by approximately two months",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/100885/000143774923002959/unp20221231_10k.htm"
     }
    ]
   },
@@ -843,22 +848,24 @@
      "key": null,
      "role": "buys",
      "why": "Beef is an ingredient whose market price is especially volatile.",
-     "source": "https://www.sec.gov/Archives/edgar/data/63908/000006390820000022/mcd-12312019x10k.htm",
-     "source_name": "McDonald's 10-K",
-     "evidence": "ingredients we use, such as beef and chicken, are particularly volatile",
-     "second_reader": "confirmed after rewording",
-     "seen": "some of the ingredients we use, such as beef and chicken, are particularly volatile"
+     "source": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
+     "source_name": "McDonald's 10-K (fiscal 2025)",
+     "evidence": "The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile",
+     "second_reader": "confirmed",
+     "seen": "The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/63908/000006390820000022/mcd-12312019x10k.htm"
     },
     {
      "driver": "chicken",
      "key": null,
      "role": "buys",
-     "why": "Chicken is a core menu item, so poultry prices feed into food costs.",
-     "source": "https://www.sec.gov/Archives/edgar/data/0000940944/000094094418000050/dri-201810xk.htm",
-     "source_name": "Darden Restaurants 10-K",
-     "evidence": "food commodities, including beef, pork, chicken, seafood, cheese, butter and produce",
+     "why": "Chicken is among the food commodities whose prices affect its restaurants' margins.",
+     "source": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000025/dri-20260531.htm",
+     "source_name": "Darden Restaurants 10-K (fiscal 2026)",
+     "evidence": "Operating margins for our restaurants are subject to changes in the price and availability of food commodities",
      "second_reader": "confirmed",
-     "seen": "Operating margins ... subject to changes in the price and availability of food commodities, including beef, pork, chicken"
+     "seen": "Operating margins for our restaurants are subject to changes in the price and availability of food commodities, including beef, pork, chicken, seafood, cheese, butter, and produce",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/0000940944/000094094418000050/dri-201810xk.htm"
     }
    ]
   },
@@ -946,13 +953,13 @@
      "driver": "electricity",
      "key": null,
      "role": "buys",
-     "why": "Electric furnaces that melt scrap make electricity a major energy cost.",
-     "source": "https://www.sec.gov/Archives/edgar/data/73309/000095017024021195/nue-20231231.htm",
-     "source_name": "Nucor 10-K (SEC)",
+     "why": "Its furnaces melt scrap with electricity, their primary energy source.",
+     "source": "https://www.sec.gov/Archives/edgar/data/73309/000119312526071575/nue-20251231.htm",
+     "source_name": "Nucor 10-K (fiscal 2025)",
      "evidence": "For the scrap melting process, electricity is the primary energy source",
      "second_reader": "confirmed",
      "seen": "For the scrap melting process, electricity is the primary energy source",
-     "seen_is": "the reader's summary, not a word-for-word quote"
+     "was_source": "https://www.sec.gov/Archives/edgar/data/73309/000095017024021195/nue-20231231.htm"
     }
    ]
   },
@@ -987,11 +994,12 @@
      "key": "oil",
      "role": "buys",
      "why": "Its trucks run on diesel, a significant operating expense it does not hedge.",
-     "source": "https://www.sec.gov/Archives/edgar/data/878927/000095017023003783/odfl-20221231.htm",
-     "source_name": "Old Dominion 10-K (FY2022)",
-     "evidence": "Diesel fuel is ... a significant operating expense for our business",
+     "source": "https://www.sec.gov/Archives/edgar/data/878927/000119312526067161/odfl-20251231.htm",
+     "source_name": "Old Dominion 10-K (fiscal 2025)",
+     "evidence": "Diesel fuel is a critical component of our operations and a significant operating expense for our business",
      "second_reader": "confirmed",
-     "seen": "We do not hedge against the risk of diesel fuel price increases."
+     "seen": "Diesel fuel is a critical component of our operations and a significant operating expense for our business ... We do not hedge against the risk of diesel fuel price increases",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/878927/000095017023003783/odfl-20221231.htm"
     }
    ]
   },
@@ -1045,12 +1053,13 @@
      "driver": "natural gas",
      "key": "gas",
      "role": "tied",
-     "why": "It delivers natural gas; the gas cost passes to customers without markup.",
-     "source": "https://www.sec.gov/Archives/edgar/data/731802/000073180217000041/ato2017093010-k.htm",
-     "source_name": "Atmos Energy 10-K (SEC)",
-     "evidence": "The cost of gas is passed through to our customers without markup",
-     "second_reader": "confirmed",
-     "seen": "The cost of gas is passed through to our customers without markup"
+     "why": "It delivers natural gas and can generally pass the gas cost to customers without markup.",
+     "source": "https://www.sec.gov/Archives/edgar/data/731802/000073180226000150/ato-20260930.htm",
+     "source_name": "Atmos Energy 10-K (fiscal 2026)",
+     "evidence": "We are generally able to pass the cost of gas through to our customers without markup under purchased gas cost",
+     "second_reader": "confirmed after rewording",
+     "seen": "We are generally able to pass the cost of gas through to our customers without markup under purchased gas cost adjustment mechanisms",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/731802/000073180217000041/ato2017093010-k.htm"
     }
    ]
   },
@@ -1177,22 +1186,24 @@
      "key": null,
      "role": "buys",
      "why": "Electricity is the largest cost of producing its atmospheric gases.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2969/000000296917000039/apd-10xkx30sep2017.htm",
-     "source_name": "Air Products 10-K (SEC)",
+     "source": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm",
+     "source_name": "Air Products 10-K (fiscal 2026)",
      "evidence": "Electricity is the largest cost component in the production of atmospheric gases",
      "second_reader": "confirmed",
-     "seen": "Electricity is the largest cost component in the production of atmospheric gases"
+     "seen": "Electricity is the largest cost component in the production of atmospheric gases",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/2969/000000296917000039/apd-10xkx30sep2017.htm"
     },
     {
      "driver": "natural gas",
      "key": "gas",
      "role": "buys",
-     "why": "Natural gas is the main raw material for the hydrogen it produces.",
-     "source": "https://www.sec.gov/Archives/edgar/data/2969/000000296917000039/apd-10xkx30sep2017.htm",
-     "source_name": "Air Products 10-K (SEC)",
-     "evidence": "natural gas is the principal raw material for hydrogen",
-     "second_reader": "confirmed",
-     "seen": "natural gas is the principal raw material for hydrogen, carbon monoxide, and syngas production"
+     "why": "Its steam methane reformers use natural gas as the primary raw material to make hydrogen.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2969/000000296926000050/apd-20260930.htm",
+     "source_name": "Air Products 10-K (fiscal 2026)",
+     "evidence": "steam methane reformers use natural gas as the primary raw material",
+     "second_reader": "confirmed after rewording",
+     "seen": "steam methane reformers use natural gas as the primary raw material",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/2969/000000296917000039/apd-10xkx30sep2017.htm"
     }
    ]
   },
@@ -1255,11 +1266,12 @@
      "key": null,
      "role": "buys",
      "why": "Paper, plastic films and resins are its main raw materials.",
-     "source": "https://www.sec.gov/Archives/edgar/data/8818/000110465920025360/avy-20191228x10k9cf60b.htm",
-     "source_name": "Avery Dennison 10-K (SEC)",
-     "evidence": "primarily paper, plastic films and resins, as well as specialty chemicals",
+     "source": "https://www.sec.gov/Archives/edgar/data/8818/000000881826000015/avy-20251231.htm",
+     "source_name": "Avery Dennison 10-K (fiscal 2025)",
+     "evidence": "primarily paper, plastic films and resins",
      "second_reader": "confirmed",
-     "seen": "primarily paper, plastic films and resins, as well as specialty chemicals"
+     "seen": "primarily paper, plastic films and resins",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/8818/000110465920025360/avy-20191228x10k9cf60b.htm"
     }
    ]
   },
@@ -1386,8 +1398,53 @@
     }
    ]
   },
+  "CHD": {
+   "links": [
+    {
+     "driver": "plastic resins",
+     "key": null,
+     "role": "buys",
+     "why": "Resin-based molded parts are among its principal raw materials and packaging.",
+     "source": "https://www.sec.gov/Archives/edgar/data/313927/000119312526048139/chd-20251231.htm",
+     "source_name": "Church & Dwight 10-K (fiscal 2025)",
+     "evidence": "The principal raw materials and packaging used by us and certain of our suppliers and contract manufacturers i",
+     "second_reader": "confirmed",
+     "seen": "The principal raw materials and packaging used by us and certain of our suppliers and contract manufacturers include surfactants (cleaning agents), paper products and resin-based molded components"
+    }
+   ]
+  },
   "CHRW": {
    "links": []
+  },
+  "CL": {
+   "links": [
+    {
+     "driver": "plastic resins",
+     "key": null,
+     "role": "buys",
+     "why": "Resins are among its raw and packaging materials, which are subject to market price swings.",
+     "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166526000006/cl-20251231.htm",
+     "source_name": "Colgate-Palmolive 10-K (fiscal 2025)",
+     "evidence": "Raw and packaging material commodities, such as resins, essential oils, tropical oils, pulp, tallow, corn, pou",
+     "second_reader": "confirmed",
+     "seen": "Raw and packaging material commodities, such as resins, essential oils, tropical oils, pulp, tallow, corn, poultry and soybeans, are subject to market price variations"
+    }
+   ]
+  },
+  "CLX": {
+   "links": [
+    {
+     "driver": "plastic resins",
+     "key": null,
+     "role": "buys",
+     "why": "Resins are among its key raw materials.",
+     "source": "https://www.sec.gov/Archives/edgar/data/21076/000002107626000034/clx-20260630.htm",
+     "source_name": "Clorox 10-K (fiscal 2026)",
+     "evidence": "Key raw materials used by the Company include resins, non-woven fabrics for wipes products, sodium hypochlorit",
+     "second_reader": "confirmed",
+     "seen": "Key raw materials used by the Company include resins, non-woven fabrics for wipes products, sodium hypochlorite"
+    }
+   ]
   },
   "CMG": {
    "links": [
@@ -1427,6 +1484,36 @@
      "evidence": "commodity prices, particularly the per ton price for crushed car bodies",
      "second_reader": "confirmed after rewording",
      "seen": "changes in commodity prices, particularly the per ton price for crushed car bodies"
+    }
+   ]
+  },
+  "CRH": {
+   "links": [
+    {
+     "driver": "fuel and energy-related materials",
+     "key": "oil",
+     "role": "buys",
+     "why": "Fuel and energy-related raw materials cost about 10% of its revenue in 2025.",
+     "source": "https://www.sec.gov/Archives/edgar/data/849395/000162828026009043/crh-20251231.htm",
+     "source_name": "CRH 10-K (fiscal 2025)",
+     "evidence": "fluctuations in the price of fuel and principal energy-related raw materials, which accounted for approximatel",
+     "second_reader": "confirmed",
+     "seen": "fluctuations in the price of fuel and principal energy-related raw materials, which accounted for approximately 10% of Total revenues in 2025"
+    }
+   ]
+  },
+  "CSX": {
+   "links": [
+    {
+     "driver": "diesel fuel",
+     "key": "oil",
+     "role": "buys",
+     "why": "Its fuel expense is driven largely by the market price of diesel and how much locomotives burn.",
+     "source": "https://www.sec.gov/Archives/edgar/data/277948/000027794826000006/csx-20251231.htm",
+     "source_name": "CSX 10-K (fiscal 2025)",
+     "evidence": "This expense is largely driven by the market price and locomotive consumption of diesel fuel",
+     "second_reader": "confirmed",
+     "seen": "This expense is largely driven by the market price and locomotive consumption of diesel fuel"
     }
    ]
   },
@@ -1550,6 +1637,58 @@
     }
    ]
   },
+  "F": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Steel is among the base metals it buys to build vehicles.",
+     "source": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm",
+     "source_name": "Ford 10-K (fiscal 2025)",
+     "evidence": "These materials include base metals (e.g., steel and aluminum)",
+     "second_reader": "confirmed",
+     "seen": "These materials include base metals (e.g., steel and aluminum)"
+    },
+    {
+     "driver": "aluminum",
+     "key": null,
+     "role": "buys",
+     "why": "Aluminum is among the base metals it buys to build vehicles.",
+     "source": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm",
+     "source_name": "Ford 10-K (fiscal 2025)",
+     "evidence": "These materials include base metals (e.g., steel and aluminum)",
+     "second_reader": "confirmed after rewording",
+     "seen": "These materials include base metals (e.g., steel and aluminum)"
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Copper is among the commodities whose prices can move its results.",
+     "source": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm",
+     "source_name": "Ford 10-K (fiscal 2025)",
+     "evidence": "changes in the prices of commodities used in the manufacture of our products, such as base metals (e.g., steel",
+     "second_reader": "confirmed",
+     "seen": "changes in the prices of commodities used in the manufacture of our products, such as base metals (e.g., steel, copper, and aluminum)"
+    }
+   ]
+  },
+  "FDXF": {
+   "links": [
+    {
+     "driver": "diesel fuel",
+     "key": "oil",
+     "role": "buys",
+     "why": "Its results are affected by the price of fuel and by the fuel surcharges it collects.",
+     "source": "https://www.sec.gov/Archives/edgar/data/2082247/000162828026053359/fdxf-20260531.htm",
+     "source_name": "FedEx Freight 10-K (fiscal 2026)",
+     "evidence": "Our business and results of operations are affected by the price and availability of fuel, as well as our abil",
+     "second_reader": "confirmed",
+     "seen": "Our business and results of operations are affected by the price and availability of fuel, as well as our ability to collect fuel surcharges ... higher diesel fuel price-per-gallon"
+    }
+   ]
+  },
   "HPQ": {
    "links": [
     {
@@ -1597,23 +1736,77 @@
      "driver": "wood fiber and recycled paper",
      "key": null,
      "role": "buys",
-     "why": "Wood fiber and recycled paper are its main raw materials.",
-     "source": "https://www.sec.gov/Archives/edgar/data/51434/000005143419000007/a10-k123118.htm",
-     "source_name": "International Paper 10-K (SEC)",
-     "evidence": "principally virgin wood fiber, recycled fiber, caustic soda and starch",
-     "second_reader": "confirmed",
-     "seen": "certain raw materials (principally virgin wood fiber, recycled fiber, caustic soda and starch)"
+     "why": "Wood fiber and recycled fiber are among the main raw materials it relies on.",
+     "source": "https://www.sec.gov/Archives/edgar/data/51434/000005143426000055/ip-20251231.htm",
+     "source_name": "International Paper 10-K (fiscal 2025)",
+     "evidence": "We rely heavily on the use of certain raw materials (principally virgin wood fiber, recycled fiber, caustic so",
+     "second_reader": "confirmed after rewording",
+     "seen": "We rely heavily on the use of certain raw materials (principally virgin wood fiber, recycled fiber, caustic soda, starch",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/51434/000005143419000007/a10-k123118.htm"
     },
     {
      "driver": "natural gas",
      "key": "gas",
      "role": "buys",
-     "why": "Natural gas is one of the main energy sources for its mills.",
-     "source": "https://www.sec.gov/Archives/edgar/data/51434/000005143419000007/a10-k123118.htm",
-     "source_name": "International Paper 10-K (SEC)",
+     "why": "Natural gas is among the main energy sources it relies on.",
+     "source": "https://www.sec.gov/Archives/edgar/data/51434/000005143426000055/ip-20251231.htm",
+     "source_name": "International Paper 10-K (fiscal 2025)",
      "evidence": "energy sources (principally biomass, natural gas, electricity and fuel oil)",
      "second_reader": "confirmed",
-     "seen": "energy sources (principally biomass, natural gas, electricity and fuel oil)"
+     "seen": "energy sources (principally biomass, natural gas, electricity and fuel oil)",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/51434/000005143419000007/a10-k123118.htm"
+    }
+   ]
+  },
+  "JBHT": {
+   "links": [
+    {
+     "driver": "diesel fuel",
+     "key": "oil",
+     "role": "buys",
+     "why": "Diesel prices swing; fuel surcharges have recovered most of its higher fuel costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/728535/000143774926005294/jbht20251231_10k.htm",
+     "source_name": "J.B. Hunt 10-K (fiscal 2025)",
+     "evidence": "Fuel costs can be very volatile. We have a fuel surcharge revenue program in place with the majority of our cu",
+     "second_reader": "confirmed",
+     "seen": "Fuel costs can be very volatile. We have a fuel surcharge revenue program in place with the majority of our customers, which has historically enabled us to recover the majority of higher fuel costs ... The price and availability of diesel fuel are subject to fluctuations"
+    }
+   ]
+  },
+  "JCI": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Steel is one of the three main materials in its products.",
+     "source": "https://www.sec.gov/Archives/edgar/data/833444/000083344426000108/jci-20260930.htm",
+     "source_name": "Johnson Controls 10-K (fiscal 2026)",
+     "evidence": "We use a wide range of materials (primarily steel, copper and aluminum) and components",
+     "second_reader": "confirmed",
+     "seen": "We use a wide range of materials (primarily steel, copper and aluminum) and components"
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Copper is another of its three main materials.",
+     "source": "https://www.sec.gov/Archives/edgar/data/833444/000083344426000108/jci-20260930.htm",
+     "source_name": "Johnson Controls 10-K (fiscal 2026)",
+     "evidence": "We use a wide range of materials (primarily steel, copper and aluminum) and components",
+     "second_reader": "confirmed",
+     "seen": "We use a wide range of materials (primarily steel, copper and aluminum) and components"
+    },
+    {
+     "driver": "aluminum",
+     "key": null,
+     "role": "buys",
+     "why": "Aluminum is the third main material it uses.",
+     "source": "https://www.sec.gov/Archives/edgar/data/833444/000083344426000108/jci-20260930.htm",
+     "source_name": "Johnson Controls 10-K (fiscal 2026)",
+     "evidence": "We use a wide range of materials (primarily steel, copper and aluminum) and components",
+     "second_reader": "confirmed",
+     "seen": "We use a wide range of materials (primarily steel, copper and aluminum) and components"
     }
    ]
   },
@@ -1723,12 +1916,13 @@
      "driver": "electricity",
      "key": null,
      "role": "buys",
-     "why": "Energy, including electricity, is its largest cost; contracts pass much of it through.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1707925/000162828021003574/lin-20201231.htm",
-     "source_name": "Linde 10-K (SEC)",
-     "evidence": "Energy is the single largest cost item in... industrial gases",
-     "second_reader": "confirmed after rewording",
-     "seen": "Most of Linde's energy requirements are in the form of electricity, natural gas and diesel fuel"
+     "why": "Energy, including electricity, is its largest cost; its contracts include cost pass-through.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm",
+     "source_name": "Linde 10-K (fiscal 2025)",
+     "evidence": "Energy is the single largest cost item in the production and distribution of industrial gases",
+     "second_reader": "confirmed",
+     "seen": "Energy is the single largest cost item in the production and distribution of industrial gases ... energy requirements are in the form of electricity, natural gas and diesel fuel for distribution ... contractually through pricing formulas, surcharges, cost pass",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1707925/000162828021003574/lin-20201231.htm"
     },
     {
      "driver": "natural gas",
@@ -1741,6 +1935,21 @@
      "was_source": "https://www.sec.gov/Archives/edgar/data/1707925/000162828021003574/lin-20201231.htm",
      "second_reader": "confirmed",
      "seen": "Most of Linde's energy requirements are in the form of electricity, natural gas and diesel fuel"
+    }
+   ]
+  },
+  "LOW": {
+   "links": [
+    {
+     "driver": "lumber",
+     "key": null,
+     "role": "sells",
+     "why": "Changes in lumber prices have affected demand for its products and its sales.",
+     "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000029/low-20260130.htm",
+     "source_name": "Lowe's 10-K (fiscal 2025)",
+     "evidence": "Rapid and significant changes in commodity and other prices, such as changes in lumber prices",
+     "second_reader": "confirmed",
+     "seen": "Rapid and significant changes in commodity and other prices, such as changes in lumber prices ... have affected, and may continue to affect, the demand for our products and our sales"
     }
    ]
   },
@@ -1787,6 +1996,32 @@
     }
    ]
   },
+  "MDLZ": {
+   "links": [
+    {
+     "driver": "cocoa",
+     "key": null,
+     "role": "buys",
+     "why": "It buys and uses large quantities of cocoa.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "source_name": "Mondelez 10-K (fiscal 2025)",
+     "evidence": "We purchase and use large quantities of commodities, including cocoa, dairy, wheat, edible oils, sugar and oth",
+     "second_reader": "confirmed",
+     "seen": "We purchase and use large quantities of commodities, including cocoa, dairy, wheat, edible oils, sugar and other sweeteners"
+    },
+    {
+     "driver": "sugar",
+     "key": null,
+     "role": "buys",
+     "why": "Sugar and other sweeteners are also bought in large quantities.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+     "source_name": "Mondelez 10-K (fiscal 2025)",
+     "evidence": "We purchase and use large quantities of commodities, including cocoa, dairy, wheat, edible oils, sugar and oth",
+     "second_reader": "confirmed",
+     "seen": "We purchase and use large quantities of commodities, including cocoa, dairy, wheat, edible oils, sugar and other sweeteners"
+    }
+   ]
+  },
   "MKC": {
    "links": [
     {
@@ -1815,40 +2050,84 @@
     }
    ]
   },
+  "MLM": {
+   "links": [
+    {
+     "driver": "diesel fuel and liquid asphalt",
+     "key": "oil",
+     "role": "buys",
+     "why": "Diesel is typically the largest energy cost in its building materials business; liquid asphalt prices directly affect its results.",
+     "source": "https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm",
+     "source_name": "Martin Marietta 10-K (fiscal 2025)",
+     "evidence": "diesel fuel represents the single-largest component of energy costs for the Building Materials business",
+     "second_reader": "confirmed after rewording",
+     "seen": "diesel fuel represents the single-largest component of energy costs for the Building Materials business ... Liquid asphalt and cement serve as key raw materials in the production of hot mix asphalt and ready mixed concrete, respectively. Therefore, fluctuations in prices for these raw materials directly affect"
+    }
+   ]
+  },
+  "MNST": {
+   "links": [
+    {
+     "driver": "aluminum",
+     "key": null,
+     "role": "buys",
+     "why": "Aluminum cans are among its principal raw materials, whose costs fluctuate.",
+     "source": "https://www.sec.gov/Archives/edgar/data/865752/000110465926020831/mnst-20251231x10k.htm",
+     "source_name": "Monster Beverage 10-K (fiscal 2025)",
+     "evidence": "The principal raw materials used in the manufacturing of our products are aluminum cans",
+     "second_reader": "confirmed after rewording",
+     "seen": "The principal raw materials used in the manufacturing of our products are aluminum cans ... glucose, sugar, sucralose ... the costs of which are subject to fluctuations"
+    },
+    {
+     "driver": "sugar",
+     "key": null,
+     "role": "buys",
+     "why": "Sugar and glucose are among its principal raw materials.",
+     "source": "https://www.sec.gov/Archives/edgar/data/865752/000110465926020831/mnst-20251231x10k.htm",
+     "source_name": "Monster Beverage 10-K (fiscal 2025)",
+     "evidence": "The principal raw materials used in the manufacturing of our products are aluminum cans",
+     "second_reader": "confirmed",
+     "seen": "The principal raw materials used in the manufacturing of our products are aluminum cans ... glucose, sugar, sucralose ... the costs of which are subject to fluctuations"
+    }
+   ]
+  },
   "MOS": {
    "links": [
     {
      "driver": "phosphate and potash fertilizer",
      "key": null,
      "role": "sells",
-     "why": "Revenue is the market price of the phosphate and potash it produces.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm",
-     "source_name": "Mosaic 10-K (SEC)",
-     "evidence": "world's leading producer and marketer of concentrated phosphate and potash crop nutrients",
+     "why": "Its results move with market prices for the phosphate and potash it sells.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1285785/000128578526000017/mos-20251231.htm",
+     "source_name": "Mosaic 10-K (fiscal 2025)",
+     "evidence": "Our businesses are affected by fluctuations in market prices for our products",
      "second_reader": "confirmed",
-     "seen": "the world's leading producer and marketer of concentrated phosphate and potash crop nutrients"
+     "seen": "Our businesses are affected by fluctuations in market prices for our products",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm"
     },
     {
      "driver": "ammonia and sulfur",
      "key": null,
      "role": "buys",
-     "why": "Ammonia and sulfur are key ingredients for its phosphate fertilizer.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm",
-     "source_name": "Mosaic 10-K (SEC)",
-     "evidence": "Natural gas, ammonia and sulfur are key raw materials",
+     "why": "Ammonia and sulfur are key raw materials for its phosphate fertilizer.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1285785/000128578526000017/mos-20251231.htm",
+     "source_name": "Mosaic 10-K (fiscal 2025)",
+     "evidence": "Natural gas, ammonia and sulfur are key raw materials used in the manufacture of phosphate crop nutrient produ",
      "second_reader": "confirmed",
-     "seen": "Natural gas, ammonia and sulfur are key raw materials used in the manufacture of phosphate crop nutrient products."
+     "seen": "Natural gas, ammonia and sulfur are key raw materials used in the manufacture of phosphate crop nutrient products",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm"
     },
     {
      "driver": "natural gas",
      "key": "gas",
      "role": "buys",
-     "why": "Natural gas powers its potash mining and is the base for ammonia.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm",
-     "source_name": "Mosaic 10-K (SEC)",
-     "evidence": "Natural gas is also a significant energy source used in potash mining",
-     "second_reader": "confirmed",
-     "seen": "Natural gas is also a significant energy source used in the potash solution mining process."
+     "why": "Natural gas is the primary raw material for ammonia and a significant fuel in its potash solution mining.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1285785/000128578526000017/mos-20251231.htm",
+     "source_name": "Mosaic 10-K (fiscal 2025)",
+     "evidence": "Natural gas is the primary raw material used to manufacture ammonia",
+     "second_reader": "confirmed after rewording",
+     "seen": "Natural gas is the primary raw material used to manufacture ammonia ... Natural gas is also a significant energy source used in the potash solution mining process",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1285785/000161803424000004/mos-20231231.htm"
     }
    ]
   },
@@ -1859,11 +2138,12 @@
      "key": null,
      "role": "sells",
      "why": "Revenue depends on memory-chip prices, which swing widely from year to year.",
-     "source": "https://www.sec.gov/Archives/edgar/data/723125/000072312524000027/mu-20240829.htm",
-     "source_name": "Micron 10-K (SEC)",
-     "evidence": "DRAM average selling prices ranged from plus low-teen to minus high-40%",
+     "source": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
+     "source_name": "Micron 10-K (fiscal 2026)",
+     "evidence": "annual percentage changes in DRAM and NAND average selling prices have ranged from an increase of approximatel",
      "second_reader": "confirmed",
-     "seen": "DRAM average selling prices have ranged from plus low-teen percentage range to a minus high-40% range"
+     "seen": "annual percentage changes in DRAM and NAND average selling prices have ranged from an increase of approximately 200% to a decrease of approximately 50%",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/723125/000072312524000027/mu-20240829.htm"
     }
    ]
   },
@@ -1880,6 +2160,99 @@
      "second_reader": "confirmed",
      "seen": "Fuel $675,887; Total cruise operating expense $5,639,163 (thousands, 2025)",
      "seen_is": "the reader's summary, not a word-for-word quote"
+    }
+   ]
+  },
+  "NI": {
+   "links": [
+    {
+     "driver": "natural gas",
+     "key": "gas",
+     "role": "tied",
+     "why": "Part of its gas revenue is the recovery of gas costs from customers.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1111711/000111171126000027/nix-20251231.htm",
+     "source_name": "NiSource 10-K (fiscal 2025)",
+     "evidence": "gas distribution revenue is related to the recovery of gas costs through GCA",
+     "second_reader": "confirmed",
+     "seen": "gas distribution revenue is related to the recovery of gas costs through GCA"
+    }
+   ]
+  },
+  "NSC": {
+   "links": [
+    {
+     "driver": "diesel fuel",
+     "key": "oil",
+     "role": "buys",
+     "why": "Fuel and energy costs have a significant impact on its operations; it used 366 million gallons of diesel in 2025.",
+     "source": "https://www.sec.gov/Archives/edgar/data/702165/000162828026006268/nsc-20251231.htm",
+     "source_name": "Norfolk Southern 10-K (fiscal 2025)",
+     "evidence": "Fuel and energy costs have a significant impact on our operations",
+     "second_reader": "confirmed after rewording",
+     "seen": "Fuel and energy costs have a significant impact on our operations ... lower locomotive fuel prices ... We consumed 366 million gallons of diesel fuel in 2025"
+    }
+   ]
+  },
+  "PCAR": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Its truck costs are mostly materials, influenced by the price of steel.",
+     "source": "https://www.sec.gov/Archives/edgar/data/75362/000119312526057025/pcar-20251231.htm",
+     "source_name": "PACCAR 10-K (fiscal 2025)",
+     "evidence": "consist primarily of material costs, which are influenced by the price of commodities such as steel, copper, a",
+     "second_reader": "confirmed",
+     "seen": "consist primarily of material costs, which are influenced by the price of commodities such as steel, copper, aluminum and petroleum"
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Copper is another commodity whose price influences its material costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/75362/000119312526057025/pcar-20251231.htm",
+     "source_name": "PACCAR 10-K (fiscal 2025)",
+     "evidence": "consist primarily of material costs, which are influenced by the price of commodities such as steel, copper, a",
+     "second_reader": "confirmed",
+     "seen": "consist primarily of material costs, which are influenced by the price of commodities such as steel, copper, aluminum and petroleum"
+    }
+   ]
+  },
+  "PEP": {
+   "links": [
+    {
+     "driver": "corn",
+     "key": null,
+     "role": "buys",
+     "why": "Corn and corn sweeteners are among its principal ingredients.",
+     "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+     "source_name": "PepsiCo 10-K (fiscal 2025)",
+     "evidence": "The principal ingredients we use in our beverage and convenient food products are acesulfame potassium, aspart",
+     "second_reader": "confirmed",
+     "seen": "The principal ingredients we use in our beverage and convenient food products are acesulfame potassium, aspartame, cocoa products, corn, corn sweeteners"
+    },
+    {
+     "driver": "sugar",
+     "key": null,
+     "role": "buys",
+     "why": "Sugar is among its principal ingredients.",
+     "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+     "source_name": "PepsiCo 10-K (fiscal 2025)",
+     "evidence": "raw milk, rice, seasonings, sucralose, sugar, vegetable and essential oils, and wheat",
+     "second_reader": "confirmed",
+     "seen": "raw milk, rice, seasonings, sucralose, sugar, vegetable and essential oils, and wheat"
+    },
+    {
+     "driver": "aluminum",
+     "key": null,
+     "role": "buys",
+     "why": "Aluminum is among its key packaging materials.",
+     "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+     "source_name": "PepsiCo 10-K (fiscal 2025)",
+     "evidence": "Our key packaging materials include plastic resin",
+     "second_reader": "confirmed",
+     "seen": "Our key packaging materials include plastic resin ... aluminum, glass, closures, cardboard and paperboard cartons"
     }
    ]
   },
@@ -1915,34 +2288,37 @@
      "driver": "wood fiber and recycled paper",
      "key": null,
      "role": "buys",
-     "why": "Wood and recycled fiber are the largest raw-material cost of making its boxes.",
-     "source": "https://www.sec.gov/Archives/edgar/data/75677/000095017023003990/pkg-20221231.htm",
-     "source_name": "Packaging Corp of America 10-K (SEC)",
-     "evidence": "Fiber is the largest raw material cost to manufacture containerboard",
+     "why": "Wood and recycled fiber are the largest raw-material cost of making its containerboard.",
+     "source": "https://www.sec.gov/Archives/edgar/data/75677/000119312526074129/pkg-20251231.htm",
+     "source_name": "Packaging Corp of America 10-K (fiscal 2025)",
+     "evidence": "Fiber is the largest raw material cost to manufacture containerboard. We consume both virgin wood fiber and re",
      "second_reader": "confirmed",
-     "seen": "Fiber is the largest raw material cost to manufacture containerboard."
+     "seen": "Fiber is the largest raw material cost to manufacture containerboard. We consume both virgin wood fiber and recycled fiber in our containerboard mills",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/75677/000095017023003990/pkg-20221231.htm"
     },
     {
      "driver": "containerboard",
      "key": null,
      "role": "sells",
-     "why": "Earnings follow published prices for containerboard, the paper used in boxes.",
-     "source": "https://www.sec.gov/Archives/edgar/data/75677/000095017023003990/pkg-20221231.htm",
-     "source_name": "Packaging Corp of America 10-K (SEC)",
-     "evidence": "lower prices for our containerboard and corrugated products and lower profitability",
-     "second_reader": "confirmed",
-     "seen": "our selling prices are influenced by price levels determined and published by trade publications"
+     "why": "Its selling prices are influenced by published prices for containerboard, the paper used in boxes.",
+     "source": "https://www.sec.gov/Archives/edgar/data/75677/000119312526074129/pkg-20251231.htm",
+     "source_name": "Packaging Corp of America 10-K (fiscal 2025)",
+     "evidence": "many of our customer contracts include price adjustment provisions based upon published surveyed prices for co",
+     "second_reader": "confirmed after rewording",
+     "seen": "many of our customer contracts include price adjustment provisions based upon published surveyed prices for containerboard",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/75677/000095017023003990/pkg-20221231.htm"
     },
     {
      "driver": "natural gas",
      "key": "gas",
      "role": "buys",
-     "why": "Its paper mills burn natural gas, most of their purchased fuel.",
-     "source": "https://www.sec.gov/Archives/edgar/data/75677/000095017023003990/pkg-20221231.htm",
-     "source_name": "Packaging Corp of America 10-K (SEC)",
-     "evidence": "Of the purchased fuels, 73% was from natural gas",
+     "why": "Its mills burn natural gas, most of the fuel they purchase.",
+     "source": "https://www.sec.gov/Archives/edgar/data/75677/000119312526074129/pkg-20251231.htm",
+     "source_name": "Packaging Corp of America 10-K (fiscal 2025)",
+     "evidence": "Of the purchased fuels, 76% was from natural gas",
      "second_reader": "confirmed",
-     "seen": "Of the purchased fuels, 73% was from natural gas, 25% was from purchased wood waste"
+     "seen": "Of the purchased fuels, 76% was from natural gas",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/75677/000095017023003990/pkg-20221231.htm"
     }
    ]
   },
@@ -1964,12 +2340,13 @@
      "driver": "titanium dioxide",
      "key": null,
      "role": "buys",
-     "why": "Titanium dioxide, a white pigment, is among its most significant raw materials.",
-     "source": "https://www.sec.gov/Archives/edgar/data/79879/000007987920000008/ppg201910k.htm",
-     "source_name": "PPG 10-K (SEC)",
-     "evidence": "epoxy and other resins, titanium dioxide and other pigments, and solvents",
-     "second_reader": "confirmed",
-     "seen": "most significant raw materials are epoxy and other resins, titanium dioxide and other pigments, and solvents"
+     "why": "Titanium dioxide is among its most significant raw materials.",
+     "source": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000046/ppg-20251231.htm",
+     "source_name": "PPG 10-K (fiscal 2025)",
+     "evidence": "most significant raw materials include resins, solvents, reactants, titanium dioxide, additives, epoxy and pig",
+     "second_reader": "confirmed after rewording",
+     "seen": "most significant raw materials include resins, solvents, reactants, titanium dioxide, additives, epoxy and pigments",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/79879/000007987920000008/ppg201910k.htm"
     }
    ]
   },
@@ -1985,6 +2362,32 @@
      "evidence": "fuel prices have and could continue to materially and adversely affect",
      "second_reader": "confirmed after rewording",
      "seen": "Increases in fuel prices have and could continue to materially and adversely affect our business"
+    }
+   ]
+  },
+  "RSG": {
+   "links": [
+    {
+     "driver": "diesel fuel",
+     "key": "oil",
+     "role": "buys",
+     "why": "It buys fuel on the open market for its trucks and charges customers a fuel recovery fee.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm",
+     "source_name": "Republic Services 10-K (fiscal 2025)",
+     "evidence": "We depend on fuel purchased in the open market to operate our collection and transfer trucks",
+     "second_reader": "confirmed after rewording",
+     "seen": "We depend on fuel purchased in the open market to operate our collection and transfer trucks ... Offsetting these changes in fuel expense would be changes in our fuel recovery fee charged to our customers"
+    },
+    {
+     "driver": "recycled materials",
+     "key": null,
+     "role": "sells",
+     "why": "A $10-a-ton change in recycled commodity prices changes its annual revenue by about $13 million.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1060391/000106039126000094/rsg-20251231.htm",
+     "source_name": "Republic Services 10-K (fiscal 2025)",
+     "evidence": "a $10 per ton change in the price of recycled commodities would change both annual revenue and operating incom",
+     "second_reader": "confirmed",
+     "seen": "a $10 per ton change in the price of recycled commodities would change both annual revenue and operating income by approximately $13 million"
     }
    ]
   },
@@ -2034,11 +2437,12 @@
      "key": null,
      "role": "buys",
      "why": "Titanium dioxide is among the raw materials it purchases.",
-     "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980022000007/shw-20211231.htm",
-     "source_name": "Sherwin-Williams 10-K (SEC)",
-     "evidence": "raw materials (including titanium dioxide and petrochemical feedstock sources, such as propylene",
-     "second_reader": "confirmed after rewording",
-     "seen": "We purchase raw materials (including titanium dioxide and petrochemical feedstock sources, such as propylene and ethylene)"
+     "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm",
+     "source_name": "Sherwin-Williams 10-K (fiscal 2025)",
+     "evidence": "We purchase raw materials (including petrochemical-derived resins, latex and solvents, titanium dioxide and va",
+     "second_reader": "confirmed",
+     "seen": "We purchase raw materials (including petrochemical-derived resins, latex and solvents, titanium dioxide and various additives)",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/89800/000008980022000007/shw-20211231.htm"
     }
    ]
   },
@@ -2083,6 +2487,21 @@
     }
    ]
   },
+  "SWK": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Its products are made from metals including steel, zinc, copper, brass, aluminum and nickel.",
+     "source": "https://www.sec.gov/Archives/edgar/data/93556/000009355626000009/swk-20260103.htm",
+     "source_name": "Stanley Black & Decker 10-K (fiscal 2025)",
+     "evidence": "products are manufactured using resins, ferrous and non-ferrous metals including, but not limited to, steel, z",
+     "second_reader": "confirmed",
+     "seen": "products are manufactured using resins, ferrous and non-ferrous metals including, but not limited to, steel, zinc, copper, brass, aluminum and nickel"
+    }
+   ]
+  },
   "TEL": {
    "links": [
     {
@@ -2124,22 +2543,24 @@
      "key": "oil",
      "role": "tied",
      "why": "It collects royalties on oil that other companies produce from its land.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1811074/000181107424000015/tpl-20231231.htm",
-     "source_name": "Texas Pacific Land 10-K (2023)",
-     "evidence": "oil and gas royalties are dependent upon the market prices",
+     "source": "https://www.sec.gov/Archives/edgar/data/1811074/000181107426000018/tpl-20251231.htm",
+     "source_name": "Texas Pacific Land 10-K (fiscal 2025)",
+     "evidence": "While we are not an oil and gas producer",
      "second_reader": "confirmed",
-     "seen": "Our oil and gas royalties are dependent upon the market prices of oil and gas which fluctuate."
+     "seen": "While we are not an oil and gas producer ... Our oil and gas royalties are dependent upon the market prices of oil and gas which fluctuate",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1811074/000181107424000015/tpl-20231231.htm"
     },
     {
      "driver": "natural gas",
      "key": "gas",
      "role": "tied",
      "why": "Its royalties also cover natural gas produced from its land.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1811074/000181107424000015/tpl-20231231.htm",
-     "source_name": "Texas Pacific Land 10-K (2023)",
-     "evidence": "segment consist primarily of royalties from oil and gas",
+     "source": "https://www.sec.gov/Archives/edgar/data/1811074/000181107426000018/tpl-20251231.htm",
+     "source_name": "Texas Pacific Land 10-K (fiscal 2025)",
+     "evidence": "Our oil and gas royalties are dependent upon the market prices of oil and gas which fluctuate",
      "second_reader": "confirmed",
-     "seen": "The revenue streams of this segment consist primarily of royalties from oil and gas"
+     "seen": "Our oil and gas royalties are dependent upon the market prices of oil and gas which fluctuate",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/1811074/000181107424000015/tpl-20231231.htm"
     }
    ]
   },
@@ -2220,6 +2641,58 @@
     }
    ]
   },
+  "TT": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Steel is among the principal commodities it buys to make components.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026005731/tt-20251231.htm",
+     "source_name": "Trane Technologies 10-K (fiscal 2025)",
+     "evidence": "we are required to source a wide variety of commodities such as steel, copper, and aluminum. These principal c",
+     "second_reader": "confirmed",
+     "seen": "we are required to source a wide variety of commodities such as steel, copper, and aluminum. These principal commodities are purchased from a large number of independent sources"
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Copper is another principal commodity it buys.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026005731/tt-20251231.htm",
+     "source_name": "Trane Technologies 10-K (fiscal 2025)",
+     "evidence": "we are required to source a wide variety of commodities such as steel, copper, and aluminum. These principal c",
+     "second_reader": "confirmed",
+     "seen": "we are required to source a wide variety of commodities such as steel, copper, and aluminum. These principal commodities are purchased from a large number of independent sources"
+    },
+    {
+     "driver": "aluminum",
+     "key": null,
+     "role": "buys",
+     "why": "It also buys aluminum for the components it makes.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026005731/tt-20251231.htm",
+     "source_name": "Trane Technologies 10-K (fiscal 2025)",
+     "evidence": "we are required to source a wide variety of commodities such as steel, copper, and aluminum. These principal c",
+     "second_reader": "confirmed",
+     "seen": "we are required to source a wide variety of commodities such as steel, copper, and aluminum. These principal commodities are purchased from a large number of independent sources"
+    }
+   ]
+  },
+  "UPS": {
+   "links": [
+    {
+     "driver": "jet and diesel fuel",
+     "key": "oil",
+     "role": "buys",
+     "why": "Its aircraft and delivery vehicles need significant quantities of fuel, exposing it to changes in market fuel prices.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1090727/000162828026008432/ups-20251231.htm",
+     "source_name": "UPS 10-K (fiscal 2025)",
+     "evidence": "We require significant quantities of fuel for our aircraft and delivery vehicles and are exposed to the risks ",
+     "second_reader": "confirmed after rewording",
+     "seen": "We require significant quantities of fuel for our aircraft and delivery vehicles and are exposed to the risks associated with variations in the market price for petroleum products, including gasoline, diesel and jet fuel"
+    }
+   ]
+  },
   "WAB": {
    "links": []
   },
@@ -2229,12 +2702,39 @@
      "driver": "lumber and wood products",
      "key": null,
      "role": "sells",
-     "why": "It grows timber and makes lumber; revenue follows volatile wood prices.",
-     "source": "https://www.sec.gov/Archives/edgar/data/106535/000010653519000014/wy-123118x10k.htm",
-     "source_name": "Weyerhaeuser 10-K (SEC)",
-     "evidence": "Many of our products are commodities... price changes, which often are volatile",
+     "why": "Its lumber, plywood and oriented strand board are commodities, sold at fluctuating market prices.",
+     "source": "https://www.sec.gov/Archives/edgar/data/106535/000119312526051422/wy-20251231.htm",
+     "source_name": "Weyerhaeuser 10-K (fiscal 2025)",
+     "evidence": "Some of our wood products, such as lumber, veneer, plywood and oriented strand board, are commodities and are ",
      "second_reader": "confirmed",
-     "seen": "we have little influence over the timing and extent of price changes, which often are volatile"
+     "seen": "Some of our wood products, such as lumber, veneer, plywood and oriented strand board, are commodities and are subject to fluctuations in market pricing",
+     "was_source": "https://www.sec.gov/Archives/edgar/data/106535/000010653519000014/wy-123118x10k.htm"
+    }
+   ]
+  },
+  "YUM": {
+   "links": [
+    {
+     "driver": "chicken",
+     "key": null,
+     "role": "buys",
+     "why": "Chicken is a principal item it and its franchisees purchase, at prices that fluctuate.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1041061/000104106126000084/yum-20251231.htm",
+     "source_name": "Yum! Brands 10-K (fiscal 2025)",
+     "evidence": "The principal items purchased include chicken, cheese, beef and pork products, paper and packaging materials. ",
+     "second_reader": "confirmed",
+     "seen": "The principal items purchased include chicken, cheese, beef and pork products, paper and packaging materials. Prices paid for these supplies fluctuate"
+    },
+    {
+     "driver": "beef",
+     "key": null,
+     "role": "buys",
+     "why": "Beef is another principal purchase, with cheese and pork.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1041061/000104106126000084/yum-20251231.htm",
+     "source_name": "Yum! Brands 10-K (fiscal 2025)",
+     "evidence": "The principal items purchased include chicken, cheese, beef and pork products, paper and packaging materials. ",
+     "second_reader": "confirmed",
+     "seen": "The principal items purchased include chicken, cheese, beef and pork products, paper and packaging materials. Prices paid for these supplies fluctuate"
     }
    ]
   }
@@ -2242,7 +2742,7 @@
  "checked": {
   "LULU": "A modest documented cost link, not a revenue link: its 10-K says its synthetic fabrics are made from petroleum-based raw materials and names petroleum among raw-material cost risks (https://www.sec.gov/Archives/edgar/data/1397187/000139718726000020/lulu-20260201.htm); the share-price co-movement may still be coincidence.",
   "SN": "No business link found: the SharkNinja filings located cite only generic raw-material, energy and transportation costs and name no specific commodity.",
-  "HD": "No business link to crude oil found; the commodity Home Depot's 10-K names is lumber (https://www.sec.gov/Archives/edgar/data/354950/000035495024000062/hd-20240128.htm).",
+  "HD": "No business link to crude oil found; the commodity Home Depot's 10-K names is lumber (https://www.sec.gov/Archives/edgar/data/354950/000162828026019436/hd-20260201.htm).",
   "ADM": "Documented reason: ADM makes ethanol and biodiesel, which its 10-K says are closely related to or substitutable for petroleum products, with selling prices affected by gasoline and diesel prices (https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm).",
   "APA": "Documented: an oil and gas producer whose revenues 'depend highly upon the prices it receives for its sales of crude oil, natural gas, and NGL products' (APA 10-K 2025, https://www.sec.gov/Archives/edgar/data/1841666/000184166626000015/apa-20251231.htm).",
   "EOG": "Documented: an oil and gas producer whose 'cash flows, financial condition and results of operations depend to a great extent on prevailing commodity prices' (EOG 10-K 2025, https://www.sec.gov/Archives/edgar/data/821189/000082118926000054/eog-20251231.htm).",
@@ -2339,5 +2839,5 @@
    "reason": "a relative-price advantage, not a price the business is tied to one way"
   }
  ],
- "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page. 2026-12-14 (06:00): the 13 links that waited on a newer filing were read on it, moved, and given to a second reader; 11 confirmed as written, 2 rewritten down to what the page says (ADM's soybeans, McCormick's spices), 2 reworded to the newer page before reading (Brown-Forman's agave and wood)."
+ "second_reader": "2026-12-14: every cited page was given to a second reader with the address and the claim only. Each link's second_reader field says what that reader found; 'seen' is the phrase on the page. 2026-12-14 (06:00): the 13 links that waited on a newer filing were read on it, moved, and given to a second reader; 11 confirmed as written, 2 rewritten down to what the page says (ADM's soybeans, McCormick's spices), 2 reworded to the newer page before reading (Brown-Forman's agave and wood). 2026-12-14 (evening): the 28 links still on a 2017-2024 filing were read on the company's current 10-K and moved (was_source keeps the old address), and 22 companies that showed their industry's sentence from another company's filing were pinned to their own (35 links). A second reader had each filing and the sentence only: 54 confirmed, 9 said more than the page and were rewritten down to it, 3 more reworded to the filing's own words, none refuted."
 }

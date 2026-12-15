@@ -63,7 +63,7 @@ import numpy as np
 import pandas as pd
 
 LINKS_PATH = Path(__file__).with_name("industry_links.json")
-ROLES = ("sells", "buys", "tied")     # its price is revenue; it is a major cost; another documented tie
+ROLES = ("sells", "buys", "tied")     # its price is revenue; it is a cost; another documented tie
 
 OIL_ID = "DCOILWTICO"
 OIL_LABEL = "Crude oil"

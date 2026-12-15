@@ -200,7 +200,7 @@ def test_costs_and_other_ties_are_worded_as_such_and_a_link_with_no_price_series
     assert _text(got["bits"][0]) == "Costs tied to jet fuel, tied to lithium"
     assert _text(got["note"]) == "Costs tied to jet fuel, tied to lithium" + NOTE_TAIL
     assert _text(got["card"]) == (
-        HEAD + "Jet fuel a major cost 28% −10.8% Fuel is one of its largest costs. Its price has moved against crude oil. BTS "
+        HEAD + "Jet fuel a cost 28% −10.8% Fuel is one of its largest costs. Its price has moved against crude oil. BTS "
         "Lithium tied to it Its batteries need lithium. USGS "
         "Fixture Airlines its industry — +3.1% 2 companies in this run, too few to measure against. See the industry" + GLOSS)
     assert got["card"].count("mv-against") == 1 and got["card"].count("mv-nobar") == 1 and got["card"].count("mv-plain") == 1
@@ -210,7 +210,7 @@ def test_a_company_pinned_apart_from_its_industry_shows_its_own_links(page, fixt
     got = page.evaluate(CARD_JS, fixture[5])
     assert _text(got["bits"][0]) == "Costs tied to gold" and "jet fuel" not in _text(got["card"])
     assert _text(got["card"]).startswith(
-        HEAD + "Gold a major cost 31% −6.4% It uses gold in its products. Its price has moved with gold. Company filing "
+        HEAD + "Gold a cost 31% −6.4% It uses gold in its products. Its price has moved with gold. Company filing "
         "Fixture Airlines its industry") and _text(got["card"]).endswith(GLOSS_OWN)
 
 

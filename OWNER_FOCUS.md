@@ -48,8 +48,11 @@ Two things still outrank this file, and neither is negotiable:
   pages (`industry_links.json`, 150 sourced links); a commodity is named only where a source explains
   it, so the three he named are gone; one card, What moves this stock, with a bar per link.
   **Second reader done 2026-12-14:** all 150 links read twice; none refuted, 25 sentences rewritten down to what the page says (`research/2026-12-13-commodity-ties.md` section 10). ~~Open: 13 links wait on a newer filing~~ - **moved 2026-12-14 (06:00)**, each read on the newer filing
-  and by a second reader (2 sentences narrowed to the page). Open: 14 links still cite a 2017-2022
-  filing - `plan/industry-view.md` queue item 0.
+  and by a second reader (2 sentences narrowed to the page). ~~Open: 14 links still cite a 2017-2022
+  filing~~ - **done 2026-12-14 (evening):** every link that cites a filing now cites one filed in 2025 or 2026
+  (28 moved), and 22 companies that showed their industry's sentence from another company's filing are
+  pinned to their own (185 links, 74 companies); second reader on all 63, 12 reworded, none refuted. A cost
+  link's tag reads "a cost", not "a major cost". Open: `plan/industry-view.md` queue items 0 and 10.
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from
