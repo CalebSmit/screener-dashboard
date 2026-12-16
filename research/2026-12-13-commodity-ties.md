@@ -613,7 +613,11 @@ its page (`2026-12-16-links-to-the-current-10k.py verify`: 0 missing).
 
 **What changed for a reader:** 21 companies' cards and the four industry rows that a company inherits
 (Allegion, Constellation, FedEx, Kinder Morgan; the Packaged Foods and Household rows show only in the
-Industries section). No link added or removed, no commodity tie changed. Display only.
+Industries section). No link added or removed, no commodity tie changed (rehearsed run: crude 44, gas
+52, gold 4, copper 16, as published). Display only. Words in every link's sentence 4,006 -> 4,007 (the 15
+that changed length 190 -> 191, `2026-12-16-link-words.py`). Card at 1440px / 375px, published ->
+rehearsed (`2026-12-16-shot-moves-card.py`): TE 498 -> 517 / 694 -> 713px (the copper sentence is a line
+longer), Allegion 478 / 613 and Kinder Morgan 407 / 600 unchanged; the page stays 375 wide.
 
 **Checked across the whole file, not just the links moved:** of 286 sec.gov links (149 companies), 283
 cite the company's newest 10-K or a later filing (`2026-12-16-every-link-on-the-newest-10k.py`, one

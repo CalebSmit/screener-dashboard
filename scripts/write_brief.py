@@ -750,6 +750,11 @@ COMING_UP = (
                    "count (1, Citigroup, on 2026-11-19): the co-registrant follow was built and "
                    "verified on 10-Qs only.",
      "research/2026-11-18-combined-filings-under-a-co-registrant.md"),
+    ("2027-03-02", "The calendar-year companies' fiscal 2026 10-Ks are filed by now: re-run "
+                   "`research/measurements/2026-12-16-every-link-on-the-newest-10k.py` and move each "
+                   "commodity link it names to the new filing only after reading the page (a second "
+                   "reader for any sentence that changes).",
+     "research/2026-12-13-commodity-ties.md"),
 )
 COMING_UP_DAYS = 14
 
