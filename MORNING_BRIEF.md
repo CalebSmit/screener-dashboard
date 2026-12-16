@@ -1,4 +1,4 @@
-# Morning Brief - Wednesday 16 December 2026, 06:52
+# Morning Brief - Wednesday 16 December 2026, 13:47
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | APA, HST, EXPE, EG, BBY |
 | Ranking's lean on growth | -0.010 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 30 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
+| Shipped to readers | 26 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (68 rows, but overlapping windows are not independent; 182 rows across all horizons), newest 1m run date 2026-11-13 (33 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 458/458 within 0.5%; operating cash flow 444/445 within 0.5%; net income 432/456 within 0.5%; market value 449/486 within 5%; 28 scored a quarter behind a filing over 30 days old; 2 with no filing in the cache for 165 days; filings cached 5 days ago |
@@ -38,6 +38,13 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `f718e7f log: 2026-12-16 13:00 - commodity links on each company's current 10-K, second-read`
+- `5ab5c15 note: the 10-K re-check's date, which the brief's entry names`
+- `5790479 industry view: queue item 0 done - plan, owner item, note's page measurements; brief reminds of the 2027 10-K re-check`
+- `976fa50 note: commodity ties section 16 - every filing link on the current 10-K, second reader's record`
+- `2d7caeb industry links: 36 links on each company's current 10-K, second-read; 17 sentences narrowed to the page`
+- `6e1f78c wip: commodity links on a 2025 filing moved to each company's current 10-K (33 links, 21 filings); second reader pending`
+- `a21c91e brief: code session 2026-12-16`
 - `652c0c3 log: 2026-12-16 06:00 synthesis`
 - `c5b12b2 page: rebuilt from the generator (the commodity card's Valuation sentence reads ctx.vf); payload byte-identical`
 - `d02a2a4 synthesis 2026-12-16: filed revenue read against the other categories; share rule kept and sourced`
@@ -46,61 +53,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `9395baf brief: data run 2026-12-16`
 - `14f9d6a data: screener run 2026-12-16 - 498 scored, top: APA HST EXPE EG BBY`
 - `fd811cc log: after-the-merge note for the 2026-12-15 16:30 owner session`
-- `ab63fd9 log: 2026-12-15 16:30 owner session - the industry rows checked, one link moved`
-- `6aab396 industry links: the Packaged Foods row's grains link moved to General Mills's fiscal 2026 10-K`
-- `8b4056d brief: code session 2026-12-15-midday`
-- `a28044a log: 2026-12-15 13:00 gate results`
-- `5a30a42 log: 2026-12-15 13:00 - checked companies pinned to their own 10-K (queue 10 b)`
-- `a0603d6 commodity ties: note section 15, plan and owner item for queue item 10 (b)`
-- `994d14f industry links: 11 checked companies and ConocoPhillips pinned to their own fiscal 2025 10-K (queue item 10 b)`
 
 ## The session's own account
 
-> 2026-12-16 - SYNTHESIS. Filed revenue read against the other categories as it has published: the within-category share rule tested and sourced (kept), and the commodity card's Valuation sentence, false for APA (#1) and XOM, fixed
+> 2026-12-16 (13:00, midday) - QUEUE: the commodity item's last open step - every link on the company's current 10-K, read again (`plan/industry-view.md` queue item 0)
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-15_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-16_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (68 rows, but overlapping windows are not independent; 182 rows across all horizons), newest 1m run date 2026-11-13 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **65 days**; a standing programme, last advanced **21 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 63d. Shipped to readers: 29 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
-> **Tests:** before 4905 passed / 1 skipped (runner baseline, GREEN); after 4907 passed / 1 skipped (+2 new).
-> **Owner queue / rotation:** the rotation's synthesis. Stash list empty; no open proposals; no owner session.
-> The owner items (commodity view, fewer words) were not advanced as items - this session's fix lands on
-> the commodity card, but as a page-truth defect, not queue work. The lab's clock reads 21 days, at its
-> bound; Friday 2026-12-18 is its day (EarningsSurprise), so it is not late yet.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-16_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-16_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (68 rows, but overlapping windows are not independent; 182 rows across all horizons), newest 1m run date 2026-11-13 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **65 days**; a standing programme, last advanced **21 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 63d. Shipped to readers: 26 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+> **Tests:** before 4907 passed / 1 skipped (runner baseline, GREEN); after 4907 passed / 1 skipped. Dry run exit 0; rehearsal (gate 5) PASSED. `node --check` is refused by this session's tool guard; no payload file is in the branch's diff.
+> **Owner queue / rotation:** the 06:00 session's Next items are Friday's (lab), tomorrow's (after the 02:00 run) and a Monday's, so I took the top open owner item: the commodity view, whose one named open step was `plan/industry-view.md` queue item 0. Stash list empty; no open proposals; no owner session; nothing held back. The lab's clock is at its 21-day bound, not past it - Friday 2026-12-18 is its day.
 > 
 > ### Did
-> - **Subject:** every methodology change since the 2026-11-25 synthesis. Only one touches the score - the
->   2026-12-10 filed-revenue switch - and the 12-09 session had read it as a proposal. Read it as published
->   (seven pages, all on filed revenue) and against the 12-14 commodity card, the other change about the
->   same numbers. Note: `research/2026-12-16-synthesis-filed-revenue-and-the-commodity-card.md`.
-> - **Measured:** 5 non-financial stocks have none of the four revenue metrics (APA, CPT, DTE, VMRK, XEL);
->   LHX and XOM lack the twelve-month figure. APA was #2-#4 on Yahoo's revenue and is #1 on filings, its
->   Valuation 85 -> 92 once EV/sales went and its weight was shared. The five moved more than everyone in
->   every revenue category (median Growth 8.1 vs 0.8).
-> - **The share rule, tested and sourced, kept (no methodology change):** premise (the category's other
->   metrics are informative) holds for EV/sales +0.57 and revenue growth +0.50, weak for 3-year CAGR +0.29,
->   fails for Beneish -0.05; filling Beneish at 50 instead would move no composite more than 0.77 points.
->   Practice read in the PDFs this session: Barra USE4 notes (2011) p. 9, MSCI Quality Indexes Methodology
->   (May 2025) Appendix II p. 10 - both use the remaining variables. The 11-19 note's unsourced "Practice"
->   paragraph now points to them; the 12-10 changelog entry has a "Read back" paragraph.
-> - **Defect fixed (display only):** the 12-14 sentence "Its Valuation score reads its latest year's
->   revenue, earnings and cash flow" was false for APA and XOM from the day it shipped - their Valuation
->   read no revenue. Its claim was checked against the weight profile, not the stock.
->   `industry_view.valuation_flows` -> `ctx.vf`; the card names only the flows read. 2 of the 32 sells-linked
->   stocks change. Claim `context.sells_valuation` widened, two tests (one in the browser with a positive
->   control). The industry fixture now states `ctx.vf` instead of inheriting it from row 1 - the rehearsal
->   caught that (APA is row 1). Seen on the rehearsed page at 1440px: APA "earnings and cash flow", CVX
->   unchanged; scrollWidth 1440. At 375px the text is the same (card under the folded section). The 375px
->   page height is unchanged - one sentence shortened by two words on two stocks. **Words:** -2 on 2 cards.
->   `ctx.vf` reaches the live page with the 02:00 run; until then the card falls back to the old sentence.
+> - **Every commodity link that cites a filing now cites the company's newest 10-K.** Re-counted first: 33 links
+>   on 21 filings made in 2025 (the plan's "40" had shrunk) and 6 on pages not on sec.gov. Fetched each
+>   company's newest 10-K (one request every 1.5 s, no refusal). 22 links had every `evidence`/`seen` fragment
+>   on the new page word for word; 11 were read and their phrases replaced with the page's (TE's purchases are
+>   fiscal 2026's; Tesla's list lost cobalt; Albemarle and Deere from an earnings release, A. O. Smith and Copart
+>   from a 10-Q). Kinder Morgan's two moved from its PDF copy to the same filing on sec.gov.
+> - **Aptiv's copper link** (already on its current filing) quoted "are copper and resins" where the page says
+>   "include" - a paraphrase in the `evidence` field; corrected.
+> - **Second reader** (four agents, filing as text and sentence only): 35 sentences for 36 links - 25 confirmed,
+>   10 partly, 0 refuted. All 10 rewritten down to the reader's quote, and 7 confirmed ones narrowed on the
+>   reader's note. Examples: TE's copper is for "cable, contacts, and other parts" (the filing never says
+>   "connectors"); Hormel's filing never says "processed meat"; Royal Caribbean's never says "significant cost";
+>   Kinder Morgan's "low prices slow drilling" is not in the filing (it says low prices "could result in a
+>   slowing of supply to our pipelines") - **confirmed on 12-14 against the same words, refuted in part today**.
+>   Every fragment of all 36 is on its page afterwards (`verify`: 0 missing).
+> - **Checked across the whole file, not just the links moved:** 283 of 286 sec.gov links cite the newest 10-K or
+>   later. The other 3 are the Copper row's, on Freeport's January 2026 results release - its 2026 cash-flow
+>   sensitivities, kept. The three EIA pages and NAHB's answer and still carry their words.
+> - **Seen on the rehearsed page:** TE, Allegion (inherits its industry row) and Kinder Morgan (inherits
+>   Midstream) at 1440 and 375px - each sentence reads as written, the page stays 375 wide, no JS error. Card
+>   heights published -> rehearsed: TE 498 -> 517 / 694 -> 713px (the copper sentence is a line longer);
+>   Allegion 478 / 613 and Kinder Morgan 407 / 600 unchanged. **Words:** every link sentence 4,006 -> 4,007.
+>   No tie changed (crude 44, gas 52, gold 4, copper 16). Reaches readers with the 02:00 run.
+> - Plan queue item 0 marked done with a Progress bullet; the owner item's "Open:" line now names queue item 10;
+>   the brief carries a 2027-03-02 reminder to re-run the newest-10-K check when the calendar-year 10-Ks are in.
+>   Note: `research/2026-12-13-commodity-ties.md` section 16.
 > 
 > ### Evidence / research
-> - Menchero, Orr & Wang (2011), *Barra USE4 Methodology Notes*, p. 9 (read): non-missing descriptors
->   within a style factor are used; imputation only when all are missing.
-> - MSCI (2025), *Quality Indexes Methodology*, Appendix II p. 10 (read): missing earnings variability ->
->   scored on ROE and D/E; missing ROE or D/E -> not scored. June 2017 version averaged what was present.
-> - Measurements: `research/measurements/2026-12-16-*.py` (six scripts, read-only).
+> - The companies' own current 10-Ks (21 + Kinder Morgan's), addresses in `industry_links.json` and
+>   `data/sec/filings_10c/index.json`; scripts `research/measurements/2026-12-16-*.py` (fetch, check, apply,
+>   verify, second-reader list, whole-file newest-10-K check, agency pages, card shots, word count).
 > 
 > ### Methodology changed
-> - None. A "Read back 2026-12-16" paragraph under the 2026-12-10 entry records the test and its result.
+> - None. Display only (context, never score).
 > 
+> ### Tried and rejected
+> - **Moving Freeport's three Copper links to its 10-K:** the release is three weeks older than the 10-K and
+>   carries the forward sensitivities a reader wants; a 10-K is not better for that number.
 > ...
 
 ---
