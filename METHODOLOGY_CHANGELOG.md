@@ -6084,3 +6084,13 @@ the two pages are at least a session apart. The methodology version moves back o
 **Applied by:** 06:00 session, 2026-12-10 (steps 2 and 3 of note section 9.5). **Rollback:** revert
 the commit that wired `filed_revenue.wire` into `run_screener.py`; with Yahoo still out, the run is
 then refused as before, which is the safe failure.
+
+**Read back 2026-12-16 (synthesis; no change).** Seven pages published on the switch. Five non-financial
+stocks have none of the four revenue metrics (APA, CPT, DTE, VMRK, XEL) and two lack the twelve-month
+figure (LHX, XOM); their weights are shared within each category, as for any missing metric. That rule
+was tested where the switch leans on it and **kept**: its premise holds for EV/sales (+0.57 against the
+rest of Valuation) and revenue growth (+0.50), not for Beneish (-0.05; filling it at 50 instead would
+move no composite more than 0.77 points), and documented practice shares a missing secondary variable
+(Barra USE4 notes 2011 p. 9; MSCI Quality Indexes Methodology May 2025 Appendix II p. 10). One display
+defect it exposed is fixed: the commodity card told APA (#1) and XOM their Valuation read revenue; it
+now names only the flows the stock's own score read. `research/2026-12-16-synthesis-filed-revenue-and-the-commodity-card.md`.

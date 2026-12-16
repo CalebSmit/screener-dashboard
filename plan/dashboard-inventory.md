@@ -15,7 +15,8 @@
   (`.mv-row`: name, role, bar, share, the commodity's month; then the sentence, a verdict on the
   price, the source link), a row for its industry and for another industry, then - for a company with
   a `sells` link, not a bank - one sentence that its Valuation reads the latest year's flows
-  (`SELLS_VALUATION`, claim `context.sells_valuation`, 2026-12-14), the definition folded
+  (`sellsValuation`, claim `context.sells_valuation`, 2026-12-14; since 2026-12-16 it names only the
+  flows the stock's own score read, from `ctx.vf` / `industry_view.valuation_flows`), the definition folded
   under "How this is worked out" (`.ctx-why`), the caveat always shown. `tieCard` and `industryCard` are gone.
 - **Home:** the commodity table's Stocks column counts companies with a link; an industry's row
   carries its links as a tag and, opened, a line per link with its source.

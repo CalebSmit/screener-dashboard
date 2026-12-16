@@ -77,6 +77,12 @@ cross-sectional mean; on this screener's 0-100 sector-percentile scale the equiv
 sourced to a named vendor document tonight* - MSCI's factor-index methodologies were searched and
 the snippets did not show their missing-descriptor rule. The equivalence (z = 0 is the mean) is
 arithmetic, and the argument above does not depend on any vendor doing it.
+*Sourced 2026-12-16* (`research/2026-12-16-synthesis-filed-revenue-and-the-commodity-card.md` section 2):
+Barra USE4 Methodology Notes (2011) p. 9 uses a stock's non-missing descriptors within a style factor
+and imputes only when all are missing; MSCI Quality Indexes Methodology (May 2025) Appendix II p. 10
+scores on the remaining variables when a secondary one is missing. The within-category premise was
+measured there too: it holds for EV/sales (+0.57) and revenue growth (+0.50), not for Beneish (-0.05;
+bound 0.77 composite points, rule kept).
 
 ## 4. The rule built
 
