@@ -16082,3 +16082,65 @@ bound; Friday 2026-12-18 is its day (EarningsSurprise), so it is not late yet.
    card reads "earnings and cash flow".
 3. A Monday: which concept APA, DTE and XEL file revenue under, with an admission rule written before
    looking at which stocks it rescues; and Piotroski's missing signals.
+
+## 2026-12-16 (13:00, midday) - QUEUE: the commodity item's last open step - every link on the company's current 10-K, read again (`plan/industry-view.md` queue item 0)
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-16_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-16_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (68 rows, but overlapping windows are not independent; 182 rows across all horizons), newest 1m run date 2026-11-13 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **65 days**; a standing programme, last advanced **21 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 63d. Shipped to readers: 26 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
+**Tests:** before 4907 passed / 1 skipped (runner baseline, GREEN); after 4907 passed / 1 skipped. Dry run exit 0; rehearsal (gate 5) PASSED. `node --check` is refused by this session's tool guard; no payload file is in the branch's diff.
+**Owner queue / rotation:** the 06:00 session's Next items are Friday's (lab), tomorrow's (after the 02:00 run) and a Monday's, so I took the top open owner item: the commodity view, whose one named open step was `plan/industry-view.md` queue item 0. Stash list empty; no open proposals; no owner session; nothing held back. The lab's clock is at its 21-day bound, not past it - Friday 2026-12-18 is its day.
+
+### Did
+- **Every commodity link that cites a filing now cites the company's newest 10-K.** Re-counted first: 33 links
+  on 21 filings made in 2025 (the plan's "40" had shrunk) and 6 on pages not on sec.gov. Fetched each
+  company's newest 10-K (one request every 1.5 s, no refusal). 22 links had every `evidence`/`seen` fragment
+  on the new page word for word; 11 were read and their phrases replaced with the page's (TE's purchases are
+  fiscal 2026's; Tesla's list lost cobalt; Albemarle and Deere from an earnings release, A. O. Smith and Copart
+  from a 10-Q). Kinder Morgan's two moved from its PDF copy to the same filing on sec.gov.
+- **Aptiv's copper link** (already on its current filing) quoted "are copper and resins" where the page says
+  "include" - a paraphrase in the `evidence` field; corrected.
+- **Second reader** (four agents, filing as text and sentence only): 35 sentences for 36 links - 25 confirmed,
+  10 partly, 0 refuted. All 10 rewritten down to the reader's quote, and 7 confirmed ones narrowed on the
+  reader's note. Examples: TE's copper is for "cable, contacts, and other parts" (the filing never says
+  "connectors"); Hormel's filing never says "processed meat"; Royal Caribbean's never says "significant cost";
+  Kinder Morgan's "low prices slow drilling" is not in the filing (it says low prices "could result in a
+  slowing of supply to our pipelines") - **confirmed on 12-14 against the same words, refuted in part today**.
+  Every fragment of all 36 is on its page afterwards (`verify`: 0 missing).
+- **Checked across the whole file, not just the links moved:** 283 of 286 sec.gov links cite the newest 10-K or
+  later. The other 3 are the Copper row's, on Freeport's January 2026 results release - its 2026 cash-flow
+  sensitivities, kept. The three EIA pages and NAHB's answer and still carry their words.
+- **Seen on the rehearsed page:** TE, Allegion (inherits its industry row) and Kinder Morgan (inherits
+  Midstream) at 1440 and 375px - each sentence reads as written, the page stays 375 wide, no JS error. Card
+  heights published -> rehearsed: TE 498 -> 517 / 694 -> 713px (the copper sentence is a line longer);
+  Allegion 478 / 613 and Kinder Morgan 407 / 600 unchanged. **Words:** every link sentence 4,006 -> 4,007.
+  No tie changed (crude 44, gas 52, gold 4, copper 16). Reaches readers with the 02:00 run.
+- Plan queue item 0 marked done with a Progress bullet; the owner item's "Open:" line now names queue item 10;
+  the brief carries a 2027-03-02 reminder to re-run the newest-10-K check when the calendar-year 10-Ks are in.
+  Note: `research/2026-12-13-commodity-ties.md` section 16.
+
+### Evidence / research
+- The companies' own current 10-Ks (21 + Kinder Morgan's), addresses in `industry_links.json` and
+  `data/sec/filings_10c/index.json`; scripts `research/measurements/2026-12-16-*.py` (fetch, check, apply,
+  verify, second-reader list, whole-file newest-10-K check, agency pages, card shots, word count).
+
+### Methodology changed
+- None. Display only (context, never score).
+
+### Tried and rejected
+- **Moving Freeport's three Copper links to its 10-K:** the release is three weeks older than the 10-K and
+  carries the forward sensitivities a reader wants; a 10-K is not better for that number.
+- **Leaving "confirmed" sentences alone when a reader's note said they were broader than the page** (Deere,
+  Eaton, LyondellBasell, P&G, Tesla): the standing rule is to say only what the page says, so they were narrowed.
+
+### Set aside
+- 06:00's Next 1 (Friday's lab experiment, EarningsSurprise): Friday's work, not today's.
+- 06:00's Next 2 (confirm `ctx.vf` on the live page): needs the 02:00 run of 2026-12-17.
+- 06:00's Next 3 (APA/DTE/XEL revenue concepts; Piotroski's missing signals): a Monday's research.
+- "Fewer words" phase 3 step 4 (Design decisions, Defensibility, Bank-specific scoring): the commodity item
+  was above it in `OWNER_FOCUS.md`.
+
+### Next
+1. Friday 2026-12-18 is the lab's (its clock is at 21 days).
+2. After the 02:00 run: on the live `dashboard_context.js`, confirm TE's card reads "cable and contacts" and
+   ctx.vf is on APA and XOM (06:00's Next 2).
+3. A non-Friday session: the commodity item's queue item 10 - the industries the research left thin
+   (Specialty Industrial Machinery, 17 companies, empty; Aerospace & Defense) - or "fewer words" step 4.

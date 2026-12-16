@@ -65,7 +65,11 @@ Two things still outrank this file, and neither is negotiable:
   Occidental, Diamondback, Devon, Chevron, Marathon, Phillips 66, Southwest, United) and ConocoPhillips now
   read their own 2025 10-K, and say how much: crude oil is 80% of Apache's production revenue, gas 11%.
   Diamondback no longer shows natural gas (3% of its revenue). Queue item 10 (b), done.
-  Open: `plan/industry-view.md` queue item 0.
+  **2026-12-16 (13:00):** every link that cites a filing now cites the company's newest 10-K (33 moved
+  from 2025 filings; 283 of 286 checked against sec.gov) and was read again by a second reader: 17
+  sentences narrowed to what the filing says (TE's copper is for "cable and contacts", not
+  "connectors"; Hormel's filing never says "processed meat"), none refuted, no tie changed.
+  Open: `plan/industry-view.md` queue item 10, the industries the research left thin.
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from

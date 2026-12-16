@@ -74,9 +74,14 @@ The bullets below describe the first two passes where they still hold.
    14 and the 14 on fiscal-2022/2023 filings (Union Pacific, Old Dominion, Packaging Corp 3, Mosaic 4,
    Nucor, Home Depot, Micron, Texas Pacific Land 2) were read on the current 10-K and moved - 28 links;
    every filing cited was filed in 2025 or 2026 (136 links in 2026, 40 in 2025, 9 not on sec.gov).
-   **Still left:** the 40 links on a filing made in 2025 where a fiscal-2025 10-K now exists; the 6
+   ~~Still left: the 40 links on a filing made in 2025 where a fiscal-2025 10-K now exists; the 6
    links on pages not on sec.gov (EIA 3, NAHB, Kinder Morgan 2; Coca-Cola's and General Mills's moved 2026-12-15) checked for a newer
-   edition. One request every 1.5 s fetched 51 filings with no refusal. The method, for a new link: work through `industry_links.json` a batch at
+   edition.~~ **DONE 2026-12-16 (13:00)**, note section 16: 33 links (the 40 had shrunk) moved to
+   their company's current 10-K and Kinder Morgan's 2 from its PDF to sec.gov; second reader 25
+   confirmed, 10 rewritten down, 7 narrowed on a note, 0 refuted. 283 of 286 sec.gov links cite the
+   newest 10-K (Freeport's January 2026 release kept). EIA and NAHB pages live and unchanged.
+   **Recurring:** re-run `research/measurements/2026-12-16-every-link-on-the-newest-10k.py` once the
+   calendar-year 10-Ks are filed (from late January 2027) and read each new page before moving. One request every 1.5 s fetched 51 filings with no refusal. The method, for a new link: work through `industry_links.json` a batch at
    a time: open the page, find the words under `evidence`, replace a filing older than three years
    with the current one, replace the four third-party copies with the filing itself. Record what
    was read in the file. A link whose page does not say it comes out.
@@ -176,3 +181,10 @@ The bullets below describe the first two passes where they still hold.
   2025 10-K: 21 links (131 companies). Second reader 18 confirmed, 2 rewritten down, none refuted.
   Diamondback's natural gas left out (3% of its revenue); gas ties 53 -> 52. Note section 15. Next:
   queue item 0's 40 links on a 2025 filing.
+- **2026-12-16 (13:00):** queue item 0 finished. 33 links moved from a 2025 filing to the current 10-K,
+  Kinder Morgan's 2 to sec.gov; second reader on all 36: 25 confirmed, 17 sentences narrowed to the
+  page (TE's "connectors" and Hormel's "processed meat" are not in the filings; Kinder Morgan's "slow
+  drilling" was not either - confirmed on 12-14, refuted in part by a stricter reader). Aptiv's copper
+  evidence was a paraphrase; now the page's words. No tie changed. TE's card +19px at both widths.
+  Note section 16. Next: queue item 10's thin industries (Specialty Industrial Machinery, Aerospace &
+  Defense) or item 2 (log the tie per run).
