@@ -37,6 +37,9 @@ PAGES = {
     "ETN": "1551182", "FDX": "1048911", "HPQ": "47217", "HRL": "48465", "SJM": "91419",
     "LYB": "1489393", "PG": "80424", "RCL": "884887", "SNDK": "2023554", "TEL": "1385157",
     "TSLA": "1318605",
+    # Not a 2025 sec.gov page: Kinder Morgan's two Midstream links cite the 10-K as a PDF on the
+    # company's own site; fetched to see whether the filing itself says the same words.
+    "KMI": "1506307",
 }
 ACC = re.compile(r"/Archives/edgar/data/0*(\d+)/(\d{10})(\d{2})(\d{6})/")
 BLOCK = re.compile(r"<(?:/?(?:p|div|td|th|tr|li|br|h[1-6]|table|tbody|ul|ol)\b)[^>]*>", re.I)

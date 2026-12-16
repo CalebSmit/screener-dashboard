@@ -88,9 +88,6 @@ EDITS = {
     },
 }
 
-# Filled in after the second reader: (where, name, driver) -> verdict. Empty means "pending".
-SECOND_READER: dict[tuple[str, str, str], str] = {}
-
 
 def fiscal_label(t: str, period: str) -> str:
     y = int(period[:4])
@@ -117,13 +114,80 @@ def main() -> int:
                     lk.update(EDITS.get((t, lk["driver"]), {}))
                     lk["second_reader"] = "pending"
                     moved += 1
-                key = (sec, name, lk["driver"])
-                if key in SECOND_READER and lk["source"] == cur["url"]:
-                    lk["second_reader"] = SECOND_READER[key]
     path.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"moved {moved} links")
     return 0
 
 
+# The second reader (four sub-agents, 2026-12-16 13:00), each given the filing as text and the sentence
+# only - never `evidence` or `seen`. 35 sentences for 36 links (P&G's resin sentence is the same on its
+own card and its industry row): 25 CONFIRMED, 10 PARTLY, 0 NOT FOUND. Every PARTLY
+# sentence is rewritten down to the reader's quote; five CONFIRMED ones carried a reader's note that the
+# sentence was broader than the page (Deere "its equipment" where the page says agricultural equipment;
+# Eaton's two tie a material to product lines the page does not name; LyondellBasell's "costs follow
+# their prices" is said of energy costs; P&G "significant cost" where the page says "significant
+# exposures"; Tesla "vehicles" where the page says "products") and are narrowed the same way.
+# Kinder Morgan's two links moved from the company's PDF copy to the same 10-K on sec.gov (same words).
+# (where, name, driver) -> (verdict, new sentence or None, extra fields or None)
+P, C = "confirmed after rewording", "confirmed"
+REREAD = {
+    ("industries", "Security & Protection Services", "brass and zinc"): (P, "It buys brass and zinc, and some materials it uses are priced at market prices.", None),
+    ("industries", "Security & Protection Services", "steel"): (P, "It buys steel, and higher commodity prices could lower its gross profit.",
+        {"seen": "We purchase a wide range of raw material, including steel, zinc, brass and other non-ferrous metals"}),
+    ("stocks", "CMG", "avocados"): (P, "Avocados are among its most critical ingredients, and their prices fluctuate.", None),
+    ("stocks", "TEL", "copper"): (P, "Copper is a principal raw material for its cable and contacts; it bought about 194 million pounds in fiscal 2026.",
+        {"seen": "other metals such as copper, aluminum, brass, and steel for manufacturing cable, contacts, and other parts"}),
+    ("stocks", "TEL", "gold"): (P, "Gold is used for plating; it bought about 106,000 troy ounces in fiscal 2026.",
+        {"seen": "106,000 troy ounces of gold"}),
+    ("stocks", "TEL", "silver"): (P, "Silver is also used for plating; it bought about 1.8 million troy ounces in fiscal 2026.",
+        {"seen": "1.8 million troy ounces of silver"}),
+    ("industries", "Packaged Foods", "meat"): (P, "Hormel's principal raw materials include pork, turkey, beef and chicken.",
+        {"seen": "The principal raw materials used by the Company include pork, turkey, beef, chicken, and nuts."}),
+    ("stocks", "HRL", "pork"): (P, "Pork is one of its principal raw materials.",
+        {"seen": "The principal raw materials used by the Company include pork, turkey, beef, chicken, and nuts."}),
+    ("stocks", "RCL", "ship fuel"): (P, "Its fuel costs move with fuel prices, and increases have materially hurt its business.",
+        {"seen": "Increases in fuel prices have and could continue to materially and adversely affect our business"}),
+    ("industries", "Oil & Gas Midstream", "crude oil"): (P, "Declining or low commodity prices could slow the supply reaching its pipelines and terminals.", None),
+    ("stocks", "DE", "farm commodity prices"): (P, "Farm commodity prices affect demand for its agricultural equipment.", None),
+    ("stocks", "ETN", "copper"): (P, "Copper is among its major raw materials.",
+        {"seen": "Eaton's major requirements for raw materials include iron, steel, copper"}),
+    ("stocks", "ETN", "steel"): (P, "Iron and steel are among its major raw materials.",
+        {"seen": "Eaton's major requirements for raw materials include iron, steel, copper"}),
+    ("stocks", "LYB", "crude oil and natural gas liquids"): (P, "Natural gas liquids and crude oil derivatives are its feedstocks; raw materials are a substantial part of its costs.",
+        {"seen": "the cost of raw materials represents a substantial portion of our operating expenses"}),
+    ("industries", "Household & Personal Products", "plastic resins"): (P, "Oil-derived resins are a significant exposure; their price directly affects its costs.", None),
+    ("stocks", "PG", "plastic resins"): (P, "Oil-derived resins are a significant exposure; their price directly affects its costs.", None),
+    ("stocks", "TSLA", "steel"): (P, "Steel is one of the raw materials in its products.", None),
+}
+
+
+def second_reader() -> int:
+    """Write the second reader's verdicts: REREAD's rewrites, "confirmed" for every other pending link
+    and for Aptiv's copper link (its evidence was corrected to the page's words this session)."""
+    path = ROOT / "industry_links.json"
+    d = json.loads(path.read_text(encoding="utf-8"))
+    n = {"rewritten": 0, "confirmed": 0}
+    for sec in ("industries", "stocks"):
+        for name, v in d[sec].items():
+            for lk in v.get("links", []):
+                key = (sec, name, lk["driver"])
+                aptv = key == ("stocks", "APTV", "copper")
+                if lk.get("second_reader") != "pending" and not aptv:
+                    continue
+                if key in REREAD:
+                    verdict, why, extra = REREAD[key]
+                    lk["why"] = why
+                    lk.update(extra or {})
+                    lk["second_reader"] = verdict
+                    n["rewritten"] += 1
+                else:
+                    lk["second_reader"] = C
+                    n["confirmed"] += 1
+    path.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(n)
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+    raise SystemExit(second_reader() if sys.argv[1:] == ["second-reader"] else main())
