@@ -628,4 +628,4 @@ they stay. Deere's newest 10-K is the one filed in December 2025.
 
 **Still left of this kind:** none. The next reason to move a link is a new annual filing: Deere's
 fiscal 2026 10-K in December 2026, calendar-year companies' from late January 2027 - re-run the
-last script then, and move a link only after reading its new page.
+last script by 2027-03-02, when they are all filed, and move a link only after reading its new page.
