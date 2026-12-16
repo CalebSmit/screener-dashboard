@@ -563,3 +563,65 @@ Diamondback's Valuation note is still on the card. Display only.
 
 **Still left of this kind:** none on another company's sentence among the `checked`. Queue item 0's 40
 links on a 2025 filing where a fiscal-2025 10-K exists, and the 9 pages not on sec.gov, are as before.
+
+## 16. Every filing link on the company's current 10-K (2026-12-16, 13:00 session)
+
+Queue item 0's remainder, re-counted before starting
+(`research/measurements/2026-12-16-links-on-a-2025-filing.py`): **33 links on 21 filings made in 2025**
+(the plan's "40" had shrunk as sessions 11-15 moved links) and **6 links on pages not on sec.gov**
+(EIA 3, NAHB 1, Kinder Morgan 2). Method as section 15, written into the fetch script before any page
+was read: the newest form 10-K from each company's submissions, one request every 1.5 s, no refusal.
+Every current 10-K was filed between 2025-12-18 (Deere, fiscal year to 2 November 2025) and 2026-12-04
+(HP, fiscal 2026).
+
+**Matched, then read.** 22 of the 33 links had every fragment of `evidence` and `seen` on the current
+10-K word for word; the other 11 were read on the new page and their phrases replaced with the page's
+(Tesla's list lost cobalt; TE's purchases are fiscal 2026's, 194 million pounds of copper where 2025 was
+191; Albemarle's and Deere's moved from an earnings release to the 10-K, A. O. Smith's and Copart's from a
+10-Q). Kinder Morgan's two Midstream links moved from the company's PDF copy to the same 10-K on sec.gov,
+whose words are identical. **Found on the way:** Aptiv's copper link, already on its current filing,
+quoted "are copper and resins" where the page says "include copper and resins" - the only one of the 36
+whose `evidence` was not the page's own words; corrected. After the move every fragment of all 36 is on
+its page (`2026-12-16-links-to-the-current-10k.py verify`: 0 missing).
+
+**Second reader** (four agents; the filing as text and the sentence only):
+
+| | links | sentences read | confirmed | rewritten down | refuted |
+|---|---|---|---|---|---|
+| Queue item 0 | 36 | 35 | 25 | 10 + 7 narrowed on a note | 0 |
+
+- **Rewritten down (10):** Allegion's two (the page says "market prices", not metal markets, and lists
+  steel without saying locks are made from it); Chipotle's avocados ("guacamole" is on the page only as a
+  menu item it might stop serving; "fluctuate", not "volatile"); TE's three ("connectors" is not on the
+  page - copper is for "cable, contacts, and other parts", gold and silver "for plating"); Hormel's two
+  ("processed meat" appears nowhere in the filing - "principal raw materials ... include pork, turkey,
+  beef, chicken"); Royal Caribbean ("significant cost" is not there; "increases in fuel prices have ...
+  materially and adversely affect[ed] our business" is); Kinder Morgan's crude-oil link (the filing never
+  says low prices slow drilling - it says low commodity prices "could result in a slowing of supply to
+  our pipelines"). That last one had been **confirmed** on 2026-12-14 against the PDF: the same words, a
+  stricter reader.
+- **Narrowed on a reader's note (7):** confirmed sentences a reader flagged as broader than the page -
+  Deere "its equipment" (the page: agricultural equipment), Eaton's two (the page lists major raw
+  materials for the company, not by product line), LyondellBasell ("follow price trends" is said of
+  energy costs), P&G's two ("significant exposures", not "significant cost"), Tesla's steel ("products",
+  not vehicles).
+- **The six pages not on sec.gov:** the two Kinder Morgan links moved (above). The three EIA pages and
+  the NAHB page answer (HTTP 200) and still carry their `evidence` words
+  (`2026-12-16-agency-pages-still-say-it.py`); EIA's two articles are dated 2011 and 2022 and are the
+  agency's explanation of a mechanism (ammonia from natural gas; refining margins), not a figure that
+  ages, so they stay.
+
+**What changed for a reader:** 21 companies' cards and the four industry rows that a company inherits
+(Allegion, Constellation, FedEx, Kinder Morgan; the Packaged Foods and Household rows show only in the
+Industries section). No link added or removed, no commodity tie changed. Display only.
+
+**Checked across the whole file, not just the links moved:** of 286 sec.gov links (149 companies), 283
+cite the company's newest 10-K or a later filing (`2026-12-16-every-link-on-the-newest-10k.py`, one
+submissions request per company, no refusal). The other three are the Copper row's, on Freeport's
+fourth-quarter 2025 results release (8-K, 2026-01-22), three weeks before its 10-K: the release's cash-flow
+sensitivities ($330 million per $0.10 a pound of copper) are the estimate for 2026 that a reader wants, so
+they stay. Deere's newest 10-K is the one filed in December 2025.
+
+**Still left of this kind:** none. The next reason to move a link is a new annual filing: Deere's
+fiscal 2026 10-K in December 2026, calendar-year companies' from late January 2027 - re-run the
+last script then, and move a link only after reading its new page.
