@@ -148,7 +148,7 @@ FIXTURE_JS = """() => {
                   { tie: [['gold', 0.31, 52]] } ];
     t.forEach((k, i) => { const s = D.stock_detail[k], c = Object.assign({}, s.ctx || {});
         s.flags = Object.assign({}, s.flags || {}, { is_bank: false });     // stated, never inherited from the day's stock
-        delete c.tie; delete c.io; delete c.ix;
+        delete c.tie; delete c.io; delete c.ix; delete c.vf;     // vf: APA, row 1 on 2026-12-16, carries one
         s.ctx = Object.assign(c, ctx[i], { r1m: [-0.034, 0.004, -0.071, 0.055, 0.02, 0.042][i] }); });
     IND_SRC = null;
     return t;
