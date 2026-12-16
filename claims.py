@@ -1718,13 +1718,17 @@ CLAIMS: tuple[Claim, ...] = (
             "revenue, earnings and cash flow, so a strong year for what it sells can raise that "
             "score. True because every metric with weight in the generic Valuation profile is a "
             "trailing-twelve-month flow over enterprise value or market cap, none averaged over a "
-            "cycle; the bank profile (P/B and earnings yield) is left out. Context only; never an "
+            "cycle; the bank profile (P/B and earnings yield) is left out. Where the stock's own "
+            "score had no figure for a metric (APA and XOM had no EV/sales on filed revenue, "
+            "2026-12-16), the sentence names only the flows it did read. Context only; never an "
             "input to the score."
         ),
         made_true_by="factor_engine:metric_weight_profiles",
         checked_by=(
             "tests/test_industry_view_page.py::test_a_company_that_sells_a_commodity_is_told_its_valuation_reads_the_latest_year",
             "tests/test_industry_view_page.py::test_the_valuation_the_sentence_describes_is_flows_over_the_latest_year",
+            "tests/test_industry_view_page.py::test_the_valuation_sentence_names_only_the_flows_the_stocks_own_score_read",
+            "tests/test_industry_view_page.py::test_valuation_flows_reads_the_stocks_own_percentiles",
         ),
     ),
     Claim(

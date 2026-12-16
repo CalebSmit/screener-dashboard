@@ -246,6 +246,35 @@ def test_a_company_that_sells_a_commodity_is_told_its_valuation_reads_the_latest
     assert not __import__("stock_summary").advice_terms_in(VAL)
 
 
+def test_the_valuation_sentence_names_only_the_flows_the_stocks_own_score_read(page, fixture):
+    """Synthesis 2026-12-16: with revenue read from the filings, APA's and XOM's Valuation had no
+    EV/sales, so "reads its latest year's revenue" was false for them. ``ctx.vf`` (written by
+    ``industry_view.valuation_flows``) names the flows read; absent, all three were."""
+    t = fixture[0]
+    page.evaluate("t => { D.stock_detail[t].ctx.vf = ['earnings', 'cash flow']; }", t)
+    card = _text(page.evaluate(CARD_JS, t)["card"])
+    assert ("Its Valuation score reads its latest year’s earnings and cash flow, so a strong year for what it "
+            "sells can raise that score.") in card and "revenue, earnings" not in card
+    page.evaluate("t => { D.stock_detail[t].ctx.vf = ['cash flow']; }", t)
+    assert "reads its latest year’s cash flow, so" in _text(page.evaluate(CARD_JS, t)["card"])
+    page.evaluate("t => { D.stock_detail[t].ctx.vf = []; }", t)
+    assert "Valuation score" not in _text(page.evaluate(CARD_JS, t)["card"]), "read no flow: says nothing"
+    page.evaluate("t => { delete D.stock_detail[t].ctx.vf; }", t)
+    assert VAL.strip() in _text(page.evaluate(CARD_JS, t)["card"]), "positive control: all three read"
+
+
+def test_valuation_flows_reads_the_stocks_own_percentiles():
+    import industry_view as iv
+    full = {"pct": {"ev_sales": 40, "earnings_yield": 70, "ev_ebitda": 60, "fcf_yield": 80}}
+    assert iv.valuation_flows(full) is None
+    no_rev = {"pct": {"ev_sales": None, "earnings_yield": 70, "ev_ebitda": 60, "fcf_yield": 80}}
+    assert iv.valuation_flows(no_rev) == ["earnings", "cash flow"]
+    assert iv.valuation_flows({"pct": {"fcf_yield": 80}}) == ["cash flow"]
+    assert iv.valuation_flows({"pct": {}}) == []
+    assert iv.valuation_flows({**no_rev, "wp": {"valuation": "bank"}}) is None, "a bank's card says nothing"
+    assert iv.valuation_flows({**no_rev, "wp": {"quality": "pio_lowval"}}) == ["earnings", "cash flow"]
+
+
 def test_the_valuation_the_sentence_describes_is_flows_over_the_latest_year():
     """What makes context.sells_valuation true: every metric with weight in the generic Valuation
     profile divides by (or into) revenue, earnings or cash flow measured over the trailing twelve
@@ -262,6 +291,9 @@ def test_the_valuation_the_sentence_describes_is_flows_over_the_latest_year():
         assert flows[m] in [i[1] for i in ml.LINEAGE[m]["inputs"]], m
         assert re.search(r"(?i)trailing-12-month|\(TTM\)", (ml.LINEAGE[m]["how"] or "") + " ".join(i[0] for i in ml.LINEAGE[m]["inputs"])), m
     assert prof["bank"]["pb_ratio"] > 0, "the bank exception is the reason the card checks is_bank"
+    import industry_view as iv
+    assert sorted(iv.VALUATION_FLOWS) == weighted, "valuation_flows must name every weighted metric's flow"
+    assert iv.VALUATION_FLOWS["ev_sales"] == "revenue" and set(iv.VALUATION_FLOWS.values()) == set(iv.FLOW_ORDER)
 
 
 def test_a_price_pattern_alone_names_nothing(page, fixture):

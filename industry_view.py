@@ -86,6 +86,28 @@ MIN_OTHERS = 3           # an industry's median needs this many stocks other tha
 STALE_DAYS = 4           # a week whose newest commodity price is older than this is not used
 KEEP_DAYS = 430          # daily history kept in data/market_context.json for the generator
 
+# The flow each weighted metric of the generic Valuation profile divides by or into (claim
+# context.sells_valuation), and the order the card names them in.
+VALUATION_FLOWS = {"ev_sales": "revenue", "earnings_yield": "earnings", "ev_ebitda": "earnings",
+                   "fcf_yield": "cash flow"}
+FLOW_ORDER = ("revenue", "earnings", "cash flow")
+
+
+def valuation_flows(detail: dict) -> list[str] | None:
+    """The flows a stock's own Valuation score read, when that is fewer than all three; else None.
+
+    A metric the stock has no percentile for carried no weight in its score (its weight went to
+    the category's other metrics), so the flow it divides by was not read. Synthesis 2026-12-16:
+    with revenue read from the filings, APA's and XOM's Valuation read no revenue at all while
+    the card said it did. Only for the generic Valuation profile; the card says nothing for a
+    bank's. Display only - reads the payload, never the scorer."""
+    if (detail.get("wp") or {}).get("valuation", "generic") != "generic":
+        return None
+    pct = detail.get("pct") or {}
+    read = {VALUATION_FLOWS[m] for m in VALUATION_FLOWS if pct.get(m) is not None}
+    words = [w for w in FLOW_ORDER if w in read]
+    return None if len(words) == len(FLOW_ORDER) else words
+
 
 # --------------------------------------------------------------------------- the researched links
 def load_links(path: Path | None = None) -> dict:
