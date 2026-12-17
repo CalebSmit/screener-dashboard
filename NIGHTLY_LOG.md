@@ -16148,7 +16148,9 @@ bound; Friday 2026-12-18 is its day (EarningsSurprise), so it is not late yet.
 ## 2026-12-17 - BUILD. No methodology change was justified this week, so the owner queue: "fewer words" phase 3 step 4 (Methodology), and a false line found on the way
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-16_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-17_020002.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (69 rows, but overlapping windows are not independent; 185 rows across all horizons), newest 1m run date 2026-11-16 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **66 days**; a standing programme, last advanced **22 days** ago per `plan/factor-lab.md` (bound 21) - **past its 21-day bound**); also open: 0.14 64d. Shipped to readers: 26 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-**Tests:** before 4907 passed / 1 skipped (my baseline, GREEN, 280 s); after: see the gates line at the end.
+**Tests:** before 4907 passed / 1 skipped (my baseline, GREEN, 280 s); after 4911 passed / 1 skipped (+4: three
+section budgets, one overclaim test). Dry run exit 0; rehearsal (gate 5) PASSED; `index.html` 1,041,926 bytes;
+payload files identical to `origin/main` (`node --check` is refused by this session's tool guard - the runner runs it).
 **Owner queue / rotation:** Thursday's build. The week's research justified no change (Monday 12-14: score
 does not correct for commodity exposure; Wednesday 12-16: the share rule kept), so per the prompt I took the
 owner queue, not an invented build. Stash list empty; no open proposals; no owner session; nothing held back.
@@ -16163,10 +16165,10 @@ experiment, the next session must resolve it.
   "cable and contacts".
 - **"Fewer words" phase 3 step 4 (`plan/methodology-fewer-words.md`), DONE.** Pins measured before any cut
   (`research/measurements/2026-12-17-step4-pins.py`; then every candidate phrase grepped in the tests).
-  Words (`_h2_block` count): **Bank-specific scoring 991 -> 913, Defensibility 1,026 -> 919, Design decisions
-  1,020 -> 918**; whole Methodology 15,560 -> 15,273. On screen, opened (Playwright,
-  `research/measurements/2026-12-17-step4-on-screen.py`, committed page vs rebuilt): Bank 761 -> 683 words,
-  **3,409 -> 2,968px at 375** (1,883 -> 1,810 at 1440); Design decisions 943 -> 841 words, **5,408 -> 4,784px
+  Words (`_h2_block` count): **Bank-specific scoring 991 -> 924, Defensibility 1,026 -> 919, Design decisions
+  1,020 -> 922**; whole Methodology 15,560 -> 15,288. On screen, opened (Playwright,
+  `research/measurements/2026-12-17-step4-on-screen.py`, committed page vs rebuilt): Bank 761 -> 694 words,
+  **3,409 -> 3,115px at 375** (1,883 -> 1,761 at 1440); Design decisions 943 -> 845 words, **5,408 -> 4,888px
   at 375** (2,280 -> 2,176 at 1440); scrollWidth 1440 / 375, no sideways scroll. Looked at the screenshots at
   both widths: the table and the bank list read cleanly. What went: the pre-2026-10-09 bank-rule history and
   the EPS flag's pre-2026-11-19 history (both in the changelog), page self-praise, and table "Why" cells that
@@ -16189,6 +16191,11 @@ experiment, the next session must resolve it.
 - None. Text of the Methodology only; no weight, metric or threshold.
 
 ### Tried and rejected
+- **Cutting "Its only reader was a dashboard function that was never called."** - gate 1 refused it
+  (`tests/test_dead_badges.py::test_the_overview_does_not_claim_the_caveat_flag`, claim
+  `overview.no_financial_sector_flag`). My phrase grep had listed that file among seven for "never called"
+  and I read past it: a pinned sentence, restored. Lesson for step 5: grep each phrase *inside the
+  section's own tests*, not just "is it anywhere".
 - Cutting Bank-specific scoring's Damodaran paragraph (106 words, "free" by the five-word test): its sources
   are asserted by `tests/test_bank_pb_roe_identity.py` and claim text - pinned by name, not by run.
 - Linking "(Step 3)" etc. as anchors inside table cells: the reference is a heading name a reader can find in

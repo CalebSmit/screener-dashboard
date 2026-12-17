@@ -295,10 +295,10 @@ dozen registered claims, one at a time, each with its test - two or three sessio
 - **2026-12-17 (06:00): phase 3, step 4 - DONE.** Pins measured first
   (`research/measurements/2026-12-17-step4-pins.py`: free at most Bank 381, Defensibility 451, Design
   decisions 542), then every candidate phrase grepped in the tests. Words in the document (the test's
-  `_h2_block` count): **Bank-specific scoring 991 -> 913, Defensibility and transparency 1,026 -> 919,
-  Design decisions 1,020 -> 918**; whole document 15,560 -> 15,273. On screen opened
-  (`research/measurements/2026-12-17-step4-on-screen.py`): Bank 761 -> 683 words, 1,883 -> 1,810px at
-  1440 and 3,409 -> 2,968px at 375; Design decisions 943 -> 841 words, 2,280 -> 2,176px and 5,408 ->
+  `_h2_block` count): **Bank-specific scoring 991 -> 924, Defensibility and transparency 1,026 -> 919,
+  Design decisions 1,020 -> 922**; whole document 15,560 -> 15,288. On screen opened
+  (`research/measurements/2026-12-17-step4-on-screen.py`): Bank 761 -> 694 words, 1,883 -> 1,761px at
+  1440 and 3,409 -> 3,115px at 375; Design decisions 943 -> 845 words, 2,280 -> 2,176px and 5,408 ->
   4,784px; Defensibility opens to its sub-headings (29 -> 16 words; METHOD_SUBHEADS). No sideways
   scroll at either width. What went: two dated histories the changelog carries (the bank rule before
   2026-10-09; the EPS flag's test before 2026-11-19, with its SanDisk/Cincinnati figures), sentences

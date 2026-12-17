@@ -162,9 +162,9 @@ Two things still outrank this file, and neither is negotiable:
      303, Investment 165 -> 140; 70 to 220px shorter each on a phone. Small on purpose: what is left is
      figures and large-company caveats with tests of their own. Analyst Surprise's table cell, cut off
      at "max(" since the page began, is whole again.
-     **Step 4 - DONE 2026-12-17 (06:00):** Bank-specific scoring 991 -> 913 words, Defensibility 1,026
-     -> 919, Design decisions 1,020 -> 918 (on a phone, opened: Bank 3,409 -> 2,968px, Design decisions
-     5,408 -> 4,784px). Dated histories the changelog keeps, self-praise and table cells that retold
+     **Step 4 - DONE 2026-12-17 (06:00):** Bank-specific scoring 991 -> 924 words, Defensibility 1,026
+     -> 919, Design decisions 1,020 -> 922 (on a phone, opened: Bank 3,409 -> 3,115px, Design decisions
+     5,408 -> 4,888px). Dated histories the changelog keeps, self-praise and table cells that retold
      another section went; every tested sentence stayed. One false line fixed on the way: the table
      called Valuation and Quality "the two most robust factors in academic literature", which their
      own sections contradict among large companies. Next: step 5, the Excel and command-line sections.
