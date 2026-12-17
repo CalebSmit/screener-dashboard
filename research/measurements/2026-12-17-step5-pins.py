@@ -59,7 +59,7 @@ def main() -> None:
                     print(f"  {'P' if pin else 'F'} {n:>3}  {s.strip()[:150]}")
         print(f"  -> pinned {p}, free {f}")
         total += mw.words(sec)
-    print(f"\nthree sections: {total} words; whole document {mw.words(doc)}")
+    print(f"\nthese sections: {total} words; whole document {mw.words(doc)}")
 
 
 if __name__ == "__main__":
