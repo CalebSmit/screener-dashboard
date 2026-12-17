@@ -191,7 +191,7 @@ heading stay there. `tests/test_phone_pass.py::test_the_methodology_opens_to_its
 (`strong.m-lead`, its chevron on `span.m-tail` so it never wraps alone). Six rules also name the
 words that end the first sentence, which then stays on screen. `METHOD_KEEP` names the long
 paragraphs that stay whole and why, `METHOD_WHOLE` the sections where nothing folds (Overview,
-Limitations), `METHOD_SUBHEADS` the sections whose `h3`s open like the categories (Defensibility).
+Limitations), `METHOD_SUBHEADS` the sections whose `h3`s open like the categories (Defensibility; If you run the code, 2026-12-17).
 No sentence is rewritten, "Open all sections" opens every paragraph, print shows all. A new
 paragraph over 100 words has to go on one of the two lists (`tests/test_overview_reading_order.py`).
 **Since 2026-12-10 both folds are at every width** (owner, 2026-12-09 "fewer words"): on
@@ -1310,10 +1310,11 @@ nothing else, How to use it, What it cannot do, What it measures, In seven
 steps), Words this page uses (a glossary), Data sources, all 8 factor
 categories with weights, Bank-specific scoring, How the score is calculated
 (six steps), Piotroski conditional weighting, Data quality safeguards,
-Value-trap and Growth-trap detection, Portfolio construction, Outputs (the
-workbook's sheets), Factor-exposure diagnostics, Reproducibility,
-Defensibility and transparency, Design decisions, Limitations, Running it
-yourself. The closing "Summary" moved into the Overview on 2026-10-27.
+Value-trap and Growth-trap detection, Defensibility and transparency, Design
+decisions, Limitations, If you run the code (since 2026-12-17 one closing section
+whose five sub-headings open: the Excel workbook's sheets, the model portfolio,
+reproducibility, factor-exposure diagnostics, commands - formerly five sections).
+The closing "Summary" moved into the Overview on 2026-10-27.
 
 This is **an asset for the investment-club audience and the main reason the
 tool is defensible** - do not delete it.

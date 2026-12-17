@@ -6356,70 +6356,6 @@
 <p>Each flagged stock also receives a <strong>Growth Trap Severity</strong> score (0-100): how far beyond each of the three thresholds the stock falls (zero where it does not cross one), averaged over the three. Higher severity means deeper in trap territory.</p>
 <p>By default, growth-trap-flagged stocks are <strong>excluded</strong> from the model portfolio (configurable to flag-only mode).</p>
 <hr />
-<h2>Portfolio construction</h2>
-<p><strong>This is an Excel/artifact output, not a dashboard feature.</strong> The dashboard was
-never the place for it and stopped showing it on 2026-08-26: a named, fixed list
-of holdings published to a public site reads as a recommendation, and this tool
-is decision support – it shows you <em>why</em> a stock ranks where it does and leaves
-the buy/sell/size judgement to you. The ranking on the dashboard is the product.
-What follows describes the <code>ModelPortfolio</code> sheet in the generated workbook, for
-research use by the owner.</p>
-<p>After scoring and ranking, the screener builds a <strong>model portfolio</strong> from the top-ranked stocks:</p>
-<ul>
-<li><strong>Number of holdings:</strong> Top 25 stocks (configurable)</li>
-<li><strong>Weighting:</strong> Equal weight (each stock gets ~4%)</li>
-<li><strong>Sector cap:</strong> Maximum 8 stocks from any single sector, to avoid overconcentration</li>
-<li><strong>Position limits:</strong> No single stock above 5.0% – not binding under equal weighting, where every position is 4.00%. It would bind only below 20 holdings.</li>
-<li><strong>Liquidity filter:</strong> Stocks with less than $10M average daily dollar volume (63-day average) are excluded from the portfolio. Stocks with missing volume data are also excluded (conservative default).</li>
-<li><strong>Trap exclusions:</strong> Value-trap and growth-trap flagged stocks are excluded (unless configured as flag-only)</li>
-</ul>
-<p>If a sector would exceed its cap, the excess stocks are dropped and replaced by the next-highest-ranked stocks from other sectors. Weights are redistributed proportionally.</p>
-<hr />
-<h2>Outputs</h2>
-<p>The screener produces an <strong>Excel workbook</strong> (<code>factor_output.xlsx</code>) with up to 7 sheets (a ReadMe/Disclaimers sheet leads the workbook):</p>
-<h3>Sheet 1: Factor Scores</h3>
-<p>Every stock in the universe with its 8 category scores, the composite, <code>Composite_Pct</code>, a confidence figure and its rank; each category's contribution to the composite in points; the value-trap and growth-trap flags with their severity (0-100); the Beneish flag; the financial-sector caveat; and the bank classification. Raw metric values are not on this sheet: they are in the scored Parquet file below and, for the top 10, on the DataValidation sheet. Score columns use quartile-based coloring (Q1=red, Q2=yellow, Q3=light green, Q4=green) for at-a-glance assessment.</p>
-<h3>Sheet 2: Screener Dashboard</h3>
-<p>The top 25 stocks by composite, formatted for quick review: rank, sector, composite (quartile-colored), the Valuation, Quality and Momentum scores and the value-trap flag. Below them, a sector summary (average composite, number of stocks, number in the top 25) and the distribution of composites in ten-point bands.</p>
-<h3>Sheet 3: Model Portfolio</h3>
-<p>The final portfolio with ticker, sector, composite score, position weights, and portfolio-level statistics (weighted average beta, dividend yield, sector allocation breakdown).</p>
-<h3>Sheet 4: DataValidation</h3>
-<p>The top 10 stocks of the ranking with raw metric values, price and analyst target displayed for manual spot-checking, and their data-quality flags highlighted – see DataValidation Sheet under Defensibility and transparency below. Also includes a sector context table showing 25th/median/75th percentile for 8 key metrics in each of those stocks' sectors.</p>
-<h3>Sheet 5: Weight Sensitivity (when available)</h3>
-<p>Results of the weight sensitivity analysis. For each factor category, the sheet shows what happens to the top-20 ranking when that category's weight is moved 5 percentage points up and down. Jaccard similarity measures how stable the ranking is – higher values (≥0.85) mean the ranking is robust to small weight changes. Color-coded: green (≥0.85), yellow (0.70–0.84), red (&lt;0.70).</p>
-<h3>Sheet 6: Factor Correlation (when available)</h3>
-<p>Spearman rank correlation matrix of the sector-relative percentiles of every metric in the registry, across the universe – metric against metric, not category against category. Highlights potential double-counting: correlations above 0.6 (orange) or 0.8 (red) indicate overlapping metrics. Useful for understanding the effective number of independent signals.</p>
-<p>Additional outputs:</p>
-<ul>
-<li><strong>Parquet cache</strong> (<code>cache/factor_scores_&lt;hash&gt;_&lt;date&gt;.parquet</code>) – the scored dataset (every column except the internal ones whose names begin with an underscore) for programmatic access, tagged with a config hash for reproducibility.</li>
-<li><strong>Data quality log</strong> (<code>validation/data_quality_log.csv</code>) – every data issue encountered during the run.</li>
-<li><strong>Run artifacts</strong> (<code>runs/&lt;run_id&gt;/</code>) – raw fetch data, scored data, and config snapshot for each run, enabling full reproducibility via <code>RunContext</code>.</li>
-</ul>
-<hr />
-<h2>Factor-exposure diagnostics</h2>
-<p>A standalone script (<code>factor_exposure.py</code>) is available for analyzing how much of the portfolio's returns are explained by known academic risk factors. It runs a Fama-French 5-factor + Momentum (UMD) regression:</p>
-<pre><code>Portfolio_ExcessReturn ~ Mkt-RF + SMB + HML + RMW + CMA + UMD
-</code></pre>
-<p>This tells you:</p>
-<ul>
-<li><strong>Alpha</strong> – returns not explained by any known factor (genuine stock selection skill)</li>
-<li><strong>Factor betas</strong> – how much the portfolio tilts toward market risk, size, value, profitability, investment, and momentum</li>
-<li><strong>R-squared</strong> – what fraction of portfolio return variation is explained by the factors</li>
-</ul>
-<p>Usage:</p>
-<pre><code class="language-bash">python factor_exposure.py
-python factor_exposure.py --start 2024-01-01 --end 2025-12-31
-</code></pre>
-<p>Requires: <code>pandas-datareader</code> and <code>statsmodels</code> (listed in <code>requirements.txt</code>).</p>
-<hr />
-<h2>Reproducibility</h2>
-<p>Every screener run is assigned a unique run ID and tracked via <code>RunContext</code>. This provides:</p>
-<ul>
-<li><strong>Run artifacts:</strong> Raw fetch data, scored results, and the config snapshot used are saved to <code>runs/&lt;run_id&gt;/</code>.</li>
-<li><strong>Config-aware caching:</strong> Cache filenames include a hash of the scoring configuration, so changing weights or thresholds automatically invalidates stale caches.</li>
-<li><strong>Deterministic scoring:</strong> Given the same input data and configuration, the scoring pipeline produces identical results.</li>
-</ul>
-<hr />
 <h2>Defensibility and transparency</h2>
 <h3>Weight sensitivity</h3>
 <p>After scoring, the pipeline moves each factor category weight up and down by 5 percentage points, one category at a time, with the other categories rescaled in proportion so the weights still sum to 100 – Size's 5% is tried at 0% and 10% – and measures how much the top-20 ranking changes using <strong>Jaccard similarity</strong> (intersection / union of the two top-20 sets). A Jaccard of 1.0 means the ranking is unchanged; below 0.70 suggests it is sensitive to that factor's weight. Results go to the Weight Sensitivity Excel sheet.</p>
@@ -6578,22 +6514,42 @@ python factor_exposure.py --start 2024-01-01 --end 2025-12-31
 </li>
 </ol>
 <hr />
-<h2>Running it yourself</h2>
-<pre><code class="language-bash"># Run the screener on the full S&amp;P 500
+<h2>If you run the code</h2>
+<p>What the code writes besides this website, for anyone who runs it. The checks under Defensibility and transparency write their results to the workbook.</p>
+<h3>The Excel workbook</h3>
+<p><code>factor_output.xlsx</code>, up to 7 sheets, a ReadMe/Disclaimers sheet first:</p>
+<ul>
+<li><strong>Factor Scores:</strong> every stock with its 8 category scores, the composite, <code>Composite_Pct</code>, a confidence figure, its rank, each category's contribution in points, the value-trap and growth-trap flags with their severity (0-100), the Beneish flag, the financial-sector caveat and the bank classification. Raw metric values are not on this sheet: they are in the scored Parquet file below and, for the top 10, on the DataValidation sheet. Scores are coloured by quartile (red, yellow, light green, green).</li>
+<li><strong>Screener Dashboard:</strong> The top 25 stocks by composite, formatted for quick review: rank, sector, composite (quartile-colored), the Valuation, Quality and Momentum scores and the value-trap flag. Below them, a sector summary (average composite, number of stocks, number in the top 25) and the distribution of composites in ten-point bands.</li>
+<li><strong>Model Portfolio:</strong> the portfolio below, with position weights, weighted average beta, dividend yield and sector allocation.</li>
+<li><strong>DataValidation:</strong> the sheet described under Defensibility and transparency above, with a table of each of those stocks' sectors (25th percentile, median and 75th percentile of 8 key metrics).</li>
+<li><strong>Weight Sensitivity</strong> (when available): the test described under Defensibility and transparency, one row per category; Jaccard 0.85 or more green, 0.70-0.84 yellow, below 0.70 red.</li>
+<li><strong>Factor Correlation</strong> (when available): Spearman rank correlation of the sector-relative percentiles of every metric in the registry – metric against metric, not category against category. Above 0.6 is orange and above 0.8 red: two metrics that measure nearly the same thing.</li>
+</ul>
+<p>Also written: the scored dataset as Parquet (<code>cache/factor_scores_&lt;hash&gt;_&lt;date&gt;.parquet</code>, every column except the internal ones beginning with an underscore), every data issue of the run (<code>validation/data_quality_log.csv</code>), and each run's raw fetch, scored data and config snapshot (<code>runs/&lt;run_id&gt;/</code>).</p>
+<h3>The model portfolio</h3>
+<p>The workbook's Model Portfolio sheet, for the owner's research. The dashboard has not shown it since 2026-08-26: a fixed list of holdings on a public site reads as a recommendation, and this tool is decision support – it shows you <em>why</em> a stock ranks where it does and leaves the buy/sell/size judgement to you. It is built from the ranking:</p>
+<ul>
+<li><strong>Number of holdings:</strong> Top 25 stocks (configurable)</li>
+<li><strong>Weighting:</strong> Equal weight (each stock gets ~4%)</li>
+<li><strong>Sector cap:</strong> Maximum 8 stocks from any single sector; the excess is replaced by the next-highest-ranked stocks from other sectors</li>
+<li><strong>Position limits:</strong> No single stock above 5.0% – not binding under equal weighting, where every position is 4.00%. It would bind only below 20 holdings.</li>
+<li><strong>Liquidity filter:</strong> Stocks with less than $10M average daily dollar volume (63-day average) are excluded from the portfolio. Stocks with missing volume data are also excluded (conservative default).</li>
+<li><strong>Trap exclusions:</strong> Value-trap and growth-trap flagged stocks are excluded (unless configured as flag-only)</li>
+</ul>
+<h3>Reproducibility</h3>
+<p>Every run has its own ID (<code>RunContext</code>) and saves what it read and wrote to <code>runs/&lt;run_id&gt;/</code>. Cache filenames carry a hash of the scoring configuration, so a change of weight or threshold never reads a stale cache, and the same inputs and configuration score identically.</p>
+<h3>Factor-exposure diagnostics</h3>
+<p><code>factor_exposure.py</code> regresses the portfolio's excess return on the Fama-French five factors and momentum (<code>Mkt-RF + SMB + HML + RMW + CMA + UMD</code>): the alpha is the return those six do not explain, the betas the portfolio's tilt toward each, and R-squared how much of its variation they explain. It needs <code>pandas-datareader</code> and <code>statsmodels</code>.</p>
+<h3>Commands</h3>
+<pre><code class="language-bash"># the full S&amp;P 500, fresh data
 py run_screener.py --refresh
-
-# Run on specific tickers only
-py run_screener.py --refresh --tickers AAPL,MSFT,GOOGL,AMZN,META
-
-# Use cached data (no new downloads)
+# some tickers only
+py run_screener.py --refresh --tickers AAPL,MSFT
+# cached data, no downloads
 py run_screener.py
-
-# Skip portfolio construction (scoring only)
+# scoring only, no portfolio
 py run_screener.py --no-portfolio
-
-# Output: factor_output.xlsx (up to 7 sheets, incl. a ReadMe/Disclaimers sheet)
-
-# Run factor-exposure diagnostics on the latest portfolio
 py factor_exposure.py --start 2024-01-01 --end 2025-12-31
 </code></pre>
                 </template>
@@ -13731,7 +13687,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
     // phase 2). Both lists are the generator's; nothing here rewrites a sentence - what follows
     // the lead (or the first sentence, where that is the page's verdict) is wrapped in a span.
     const METHOD_FOLD = [["Rerun the research.", null], ["Among large companies.", "is mostly a small-company result."], ["Among large companies.", "This is the weaker half of the evidence."], ["What Quality is for, among large companies.", "supports them unequally."], ["What the research says, and what this category does.", "no published return premium behind it."], ["So how strong is the tilt?", "Stronger than the metric's name suggests."], ["How bank P/B is computed.", null], ["How bank ROE and ROA are computed.", null], ["Momentum regime rule", null], ["One company, one line.", null], ["A category a stock cannot be scored on counts at 50", null], ["The composite is cardinal, and it is not a percentile.", null], ["Coverage discount:", "receive a mild composite discount."], ["A quarter the source never published:", null], ["Why the weight stays at", null], ["Why not Sharpe and Sortino?", null], ["Why not operating leverage?", null], ["Which asset-growth measure, and why it matters.", null], ["What this category does jointly with Growth.", null], ["Why it is its own category", null], ["This is the design, and it is deliberate.", null]];
-    const METHOD_SUBHEADS = ["Defensibility and transparency"];
+    const METHOD_SUBHEADS = ["Defensibility and transparency", "If you run the code"];
     const METHOD_WHOLE = ["Overview", "Limitations"];          // sections where no paragraph is ever folded
     function methSetPara(p, open) {
         p.classList.toggle('m-open', open);

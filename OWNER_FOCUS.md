@@ -167,7 +167,13 @@ Two things still outrank this file, and neither is negotiable:
      5,408 -> 4,888px). Dated histories the changelog keeps, self-praise and table cells that retold
      another section went; every tested sentence stayed. One false line fixed on the way: the table
      called Valuation and Quality "the two most robust factors in academic literature", which their
-     own sections contradict among large companies. Next: step 5, the Excel and command-line sections.
+     own sections contradict among large companies.
+     **Step 5 - DONE 2026-12-17 (13:00):** the five sections about the Excel file and the command line
+     are one closing section, "If you run the code", whose five sub-headings open: 917 -> 639 words in
+     the document; fully opened 872 -> 614 words on screen, 4,916 -> 3,187px on a phone. One overclaim
+     fixed: the factor-exposure regression's alpha was called "genuine stock selection skill".
+     **Phase 3 is finished** (document 16,345 -> 15,010 words; the rest is pinned by tests).
+     Phase 4 is your choice above - nothing else in this item is open.
   **What a word count may never do:** shorten a caveat until it stops saying the thing. "Read with
   care", the hero's tested line, "too short to judge" and the disclaimers are edited by reading them.
 

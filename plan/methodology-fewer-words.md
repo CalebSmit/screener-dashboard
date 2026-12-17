@@ -312,4 +312,21 @@ dozen registered claims, one at a time, each with its test - two or three sessio
   coverage under Step 4 and Data quality safeguards was not re-examined (step 1 already cut it).
   **Next: phase 3, step 5** - the five sections about the Excel file and the command line under one
   closing heading, "If you run the code" (rule 7's features are described there: fold, never drop).
-
+- **2026-12-17 (13:00): phase 3, step 5 - DONE.** Pins measured first
+  (`research/measurements/2026-12-17-step5-pins.py`: 917 words in the five sections, 175 pinned).
+  Portfolio construction, Outputs, Factor-exposure diagnostics, Reproducibility and Running it
+  yourself are one closing section, **"If you run the code"**, whose five sub-headings open
+  (`METHOD_SUBHEADS`): words in the document **917 -> 639**; whole document 15,288 -> 15,010. On screen
+  (`research/measurements/2026-12-17-step5-on-screen.py`, committed page vs rebuilt): the section opens
+  to 34 words and five headings; everything opened, **872 -> 614 words, 3,089 -> 1,933px at 1440 and
+  4,916 -> 3,187px at 375**; no sideways scroll. What went: what Defensibility already says about the
+  Weight Sensitivity, Factor Correlation and DataValidation sheets (each now points to it), run
+  artifacts said twice (Outputs and Reproducibility), the workbook's sheet count said twice, and the
+  regression's code block. **Fixed on the way:** the factor-exposure alpha was "genuine stock selection
+  skill" - an overclaim on a page whose framing is no return claim (0.15); it is now "the return those
+  six do not explain". Every pinned sentence kept word for word (the workbook claim, the correlation
+  claim, the liquidity bar); rule 7's features stay described in Defensibility, unchanged. Budget in
+  `METHOD_SECTION_BUDGETS` (650).
+  **Phase 3 is done** (five steps). The document is 15,010 words against the plan's ~14,000 aim, for
+  the reason step 3 recorded: what is left is pinned. **Next: nothing in phase 3; phase 4 waits on
+  the owner's choice** (the history of decisions: leave it folded, or publish the changelog as a page).
