@@ -1,4 +1,4 @@
-# Morning Brief - Thursday 17 December 2026, 02:28
+# Morning Brief - Thursday 17 December 2026, 06:44
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | HST, APA, EG, EXPE, CF |
 | Ranking's lean on growth | -0.032 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 25 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 26 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (69 rows, but overlapping windows are not independent; 185 rows across all horizons), newest 1m run date 2026-11-16 (31 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 458/458 within 0.5%; operating cash flow 444/445 within 0.5%; net income 432/456 within 0.5%; market value 449/486 within 5%; 28 scored a quarter behind a filing over 30 days old; 2 with no filing in the cache for 165 days; filings cached 6 days ago |
@@ -34,10 +34,15 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 ## Things that needed attention
 
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
-- GATE 5 note: ENGINE CHANGED since run b7d5dba47b3e was scored (industry_view.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
+- GATE 5 note: ENGINE CHANGED since run f6119fddb924 was scored (run_screener.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `55897a4 Restore the bank section's 'never called' sentence a registered claim holds; figures recounted`
+- `95b815e log: 2026-12-17 06:00 - fewer-words step 4, a false Design decisions line fixed`
+- `e5cd3b2 Design decisions no longer calls Valuation and Quality 'the two most robust factors'`
+- `597a412 Methodology phase 3 step 4: Bank-specific scoring, Defensibility, Design decisions in fewer words`
+- `8e5bb67 brief: data run 2026-12-17`
 - `269eb27 data: screener run 2026-12-17 - 498 scored, top: HST APA EG EXPE CF`
 - `37f1d90 brief: code session 2026-12-16-midday`
 - `f718e7f log: 2026-12-16 13:00 - commodity links on each company's current 10-K, second-read`
@@ -48,59 +53,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `6e1f78c wip: commodity links on a 2025 filing moved to each company's current 10-K (33 links, 21 filings); second reader pending`
 - `a21c91e brief: code session 2026-12-16`
 - `652c0c3 log: 2026-12-16 06:00 synthesis`
-- `c5b12b2 page: rebuilt from the generator (the commodity card's Valuation sentence reads ctx.vf); payload byte-identical`
-- `d02a2a4 synthesis 2026-12-16: filed revenue read against the other categories; share rule kept and sourced`
-- `d53d1b9 wip: the industry fixture states ctx.vf instead of inheriting it from row 1 (rehearsal passes)`
-- `1787d2f wip: the sells-a-commodity card names only the Valuation flows the stock's own score read`
-- `9395baf brief: data run 2026-12-16`
 
 ## The session's own account
 
-> 2026-12-16 (13:00, midday) - QUEUE: the commodity item's last open step - every link on the company's current 10-K, read again (`plan/industry-view.md` queue item 0)
+> 2026-12-17 - BUILD. No methodology change was justified this week, so the owner queue: "fewer words" phase 3 step 4 (Methodology), and a false line found on the way
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-16_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-16_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (68 rows, but overlapping windows are not independent; 182 rows across all horizons), newest 1m run date 2026-11-13 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **65 days**; a standing programme, last advanced **21 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 63d. Shipped to readers: 26 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days.
-> **Tests:** before 4907 passed / 1 skipped (runner baseline, GREEN); after 4907 passed / 1 skipped. Dry run exit 0; rehearsal (gate 5) PASSED. `node --check` is refused by this session's tool guard; no payload file is in the branch's diff.
-> **Owner queue / rotation:** the 06:00 session's Next items are Friday's (lab), tomorrow's (after the 02:00 run) and a Monday's, so I took the top open owner item: the commodity view, whose one named open step was `plan/industry-view.md` queue item 0. Stash list empty; no open proposals; no owner session; nothing held back. The lab's clock is at its 21-day bound, not past it - Friday 2026-12-18 is its day.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-16_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-17_020002.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (69 rows, but overlapping windows are not independent; 185 rows across all horizons), newest 1m run date 2026-11-16 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **66 days**; a standing programme, last advanced **22 days** ago per `plan/factor-lab.md` (bound 21) - **past its 21-day bound**); also open: 0.14 64d. Shipped to readers: 26 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Tests:** before 4907 passed / 1 skipped (my baseline, GREEN, 280 s); after 4911 passed / 1 skipped (+4: three
+> section budgets, one overclaim test). Dry run exit 0; rehearsal (gate 5) PASSED; `index.html` 1,041,926 bytes;
+> payload files identical to `origin/main` (`node --check` is refused by this session's tool guard - the runner runs it).
+> **Owner queue / rotation:** Thursday's build. The week's research justified no change (Monday 12-14: score
+> does not correct for commodity exposure; Wednesday 12-16: the share rule kept), so per the prompt I took the
+> owner queue, not an invented build. Stash list empty; no open proposals; no owner session; nothing held back.
+> **The lab is past its bound for the first time (22 days).** Its day is tomorrow, Friday 2026-12-18 (a lab Friday:
+> the last retrospective was 2026-12-11, 7 days before, under the 13-day rule); this is the first session past the bound, so the streak is 1, and
+> I did not take the lab today because Friday's session is the one built for it. If Friday does not ship an
+> experiment, the next session must resolve it.
 > 
 > ### Did
-> - **Every commodity link that cites a filing now cites the company's newest 10-K.** Re-counted first: 33 links
->   on 21 filings made in 2025 (the plan's "40" had shrunk) and 6 on pages not on sec.gov. Fetched each
->   company's newest 10-K (one request every 1.5 s, no refusal). 22 links had every `evidence`/`seen` fragment
->   on the new page word for word; 11 were read and their phrases replaced with the page's (TE's purchases are
->   fiscal 2026's; Tesla's list lost cobalt; Albemarle and Deere from an earnings release, A. O. Smith and Copart
->   from a 10-Q). Kinder Morgan's two moved from its PDF copy to the same filing on sec.gov.
-> - **Aptiv's copper link** (already on its current filing) quoted "are copper and resins" where the page says
->   "include" - a paraphrase in the `evidence` field; corrected.
-> - **Second reader** (four agents, filing as text and sentence only): 35 sentences for 36 links - 25 confirmed,
->   10 partly, 0 refuted. All 10 rewritten down to the reader's quote, and 7 confirmed ones narrowed on the
->   reader's note. Examples: TE's copper is for "cable, contacts, and other parts" (the filing never says
->   "connectors"); Hormel's filing never says "processed meat"; Royal Caribbean's never says "significant cost";
->   Kinder Morgan's "low prices slow drilling" is not in the filing (it says low prices "could result in a
->   slowing of supply to our pipelines") - **confirmed on 12-14 against the same words, refuted in part today**.
->   Every fragment of all 36 is on its page afterwards (`verify`: 0 missing).
-> - **Checked across the whole file, not just the links moved:** 283 of 286 sec.gov links cite the newest 10-K or
->   later. The other 3 are the Copper row's, on Freeport's January 2026 results release - its 2026 cash-flow
->   sensitivities, kept. The three EIA pages and NAHB's answer and still carry their words.
-> - **Seen on the rehearsed page:** TE, Allegion (inherits its industry row) and Kinder Morgan (inherits
->   Midstream) at 1440 and 375px - each sentence reads as written, the page stays 375 wide, no JS error. Card
->   heights published -> rehearsed: TE 498 -> 517 / 694 -> 713px (the copper sentence is a line longer);
->   Allegion 478 / 613 and Kinder Morgan 407 / 600 unchanged. **Words:** every link sentence 4,006 -> 4,007.
->   No tie changed (crude 44, gas 52, gold 4, copper 16). Reaches readers with the 02:00 run.
-> - Plan queue item 0 marked done with a Progress bullet; the owner item's "Open:" line now names queue item 10;
->   the brief carries a 2027-03-02 reminder to re-run the newest-10-K check when the calendar-year 10-Ks are in.
->   Note: `research/2026-12-13-commodity-ties.md` section 16.
+> - **Next 2 of both 12-16 entries, confirmed on the live site** (compressed fetch, as a browser asks):
+>   `dashboard_context.js` carries `ctx.vf` = ["earnings", "cash flow"] on APA and XOM, and TE's card says
+>   "cable and contacts".
+> - **"Fewer words" phase 3 step 4 (`plan/methodology-fewer-words.md`), DONE.** Pins measured before any cut
+>   (`research/measurements/2026-12-17-step4-pins.py`; then every candidate phrase grepped in the tests).
+>   Words (`_h2_block` count): **Bank-specific scoring 991 -> 924, Defensibility 1,026 -> 919, Design decisions
+>   1,020 -> 922**; whole Methodology 15,560 -> 15,288. On screen, opened (Playwright,
+>   `research/measurements/2026-12-17-step4-on-screen.py`, committed page vs rebuilt): Bank 761 -> 694 words,
+>   **3,409 -> 3,115px at 375** (1,883 -> 1,761 at 1440); Design decisions 943 -> 845 words, **5,408 -> 4,888px
+>   at 375** (2,280 -> 2,176 at 1440); scrollWidth 1440 / 375, no sideways scroll. Looked at the screenshots at
+>   both widths: the table and the bank list read cleanly. What went: the pre-2026-10-09 bank-rule history and
+>   the EPS flag's pre-2026-11-19 history (both in the changelog), page self-praise, and table "Why" cells that
+>   retold Step 2 / Step 3 / Bank-specific scoring, which now name that section. Kept whole: the bank P/B-ROE
+>   subsection, every registered claim, Limitation 2. Budgets added to `METHOD_SECTION_BUDGETS`. Text only;
+>   `scripts/rebuild_page.py` reports the payload byte-identical.
+> - **A false line fixed (page truth, not methodology).** Design decisions gave the 22% weights' reason as
+>   "These are the two most robust factors in academic literature" and called Growth and Momentum "powerful but
+>   noisier". The page's own Valuation section says the value premium among large companies is "mostly a
+>   small-company result" (Israel & Moskowitz 2013, Asness et al. 2015), and Momentum's that it "holds up best
+>   in the largest stocks". Same class as the low-volatility overclaim removed 2026-10-12. The cell now points
+>   to each category's evidence section; a test keeps both phrases out and checks the three "each" pairs share
+>   a weight. Weights untouched.
+> - `OWNER_FOCUS.md` (fewer words item) and the plan's Progress updated.
 > 
 > ### Evidence / research
-> - The companies' own current 10-Ks (21 + Kinder Morgan's), addresses in `industry_links.json` and
->   `data/sec/filings_10c/index.json`; scripts `research/measurements/2026-12-16-*.py` (fetch, check, apply,
->   verify, second-reader list, whole-file newest-10-K check, agency pages, card shots, word count).
+> - None new. The fix rests on the page's own sourced sections (`research/2026-10-12-value-and-momentum-among-large-companies.md`).
 > 
 > ### Methodology changed
-> - None. Display only (context, never score).
+> - None. Text of the Methodology only; no weight, metric or threshold.
 > 
-> ### Tried and rejected
-> - **Moving Freeport's three Copper links to its 10-K:** the release is three weeks older than the 10-K and
->   carries the forward sensitivities a reader wants; a 10-K is not better for that number.
 > ...
 
 ---
