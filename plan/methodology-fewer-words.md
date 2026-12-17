@@ -292,4 +292,24 @@ dozen registered claims, one at a time, each with its test - two or three sessio
   column at 375px; the phone test now asserts the opened Methodology never scrolls sideways.)
   **Next: phase 3, step 4** - Design decisions, Defensibility, Bank-specific scoring, and the ideas
   said twice. Run `pins`-style greps first: count as free only a sentence no test quotes any part of.
+- **2026-12-17 (06:00): phase 3, step 4 - DONE.** Pins measured first
+  (`research/measurements/2026-12-17-step4-pins.py`: free at most Bank 381, Defensibility 451, Design
+  decisions 542), then every candidate phrase grepped in the tests. Words in the document (the test's
+  `_h2_block` count): **Bank-specific scoring 991 -> 924, Defensibility and transparency 1,026 -> 919,
+  Design decisions 1,020 -> 922**; whole document 15,560 -> 15,288. On screen opened
+  (`research/measurements/2026-12-17-step4-on-screen.py`): Bank 761 -> 694 words, 1,883 -> 1,761px at
+  1440 and 3,409 -> 3,115px at 375; Design decisions 943 -> 845 words, 2,280 -> 2,176px and 5,408 ->
+  4,784px; Defensibility opens to its sub-headings (29 -> 16 words; METHOD_SUBHEADS). No sideways
+  scroll at either width. What went: two dated histories the changelog carries (the bank rule before
+  2026-10-09; the EPS flag's test before 2026-11-19, with its SanDisk/Cincinnati figures), sentences
+  praising the page ("a key requirement for any defensible quantitative process"), and "Why" cells
+  that retold Step 2, Step 3 or Bank-specific scoring - each now names the section. The bank P/B-ROE
+  subsection, every registered claim and Limitation 2 untouched. Budgets in `METHOD_SECTION_BUDGETS`.
+  **Found by reading, fixed:** the Valuation + Quality row said they were "the two most robust factors
+  in academic literature" and Momentum "powerful but noisier", against the page's own large-company
+  sections; it now points to them (`tests/test_large_company_evidence.py`).
+  **The ideas said twice:** EPS basis now tells its fallback once, as a pointer to Limitation 2;
+  coverage under Step 4 and Data quality safeguards was not re-examined (step 1 already cut it).
+  **Next: phase 3, step 5** - the five sections about the Excel file and the command line under one
+  closing heading, "If you run the code" (rule 7's features are described there: fold, never drop).
 

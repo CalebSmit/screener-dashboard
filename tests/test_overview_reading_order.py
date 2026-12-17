@@ -418,10 +418,19 @@ def test_the_sentence_a_fold_keeps_on_screen_is_the_paragraphs_first(page):
 #   Data quality safeguards      1,062 ->   999 (2026-12-12: LTM/MRQ said once, a developer-only bullet)
 #   Words this page uses           667 ->   572 (2026-12-12 13:00: one line a term; the abbreviations
 #                                entry 116 -> 98 words, each abbreviation in bold)
+#   Bank-specific scoring          991 ->   924 (2026-12-17: the opening restated as one sentence; the
+#                                pre-2026-10-09 history, which the changelog carries)
+#   Defensibility and transparency 1,026 -> 919 (2026-12-17: the EPS flag's pre-2026-11-19 history;
+#                                sentences about the page praising itself)
+#   Design decisions             1,020 ->   922 (2026-12-17: a "Why" that repeats Step 2, Step 3 or
+#                                Bank-specific scoring points to it; three Excel/beta cells said once)
 METHOD_SECTION_BUDGETS = {
     "How the score is calculated": 1480,
     "Data quality safeguards": 1020,
     "Words this page uses": 585,
+    "Bank-specific scoring": 935,
+    "Defensibility and transparency": 940,
+    "Design decisions": 940,
 }
 
 
