@@ -1,4 +1,4 @@
-# Morning Brief - Wednesday 16 December 2026, 13:47
+# Morning Brief - Thursday 17 December 2026, 02:28
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -9,27 +9,27 @@ history is in `NIGHTLY_LOG.md`.
 |---|---|
 | Data run (2 AM) | **completed** - last ran today |
 | Code session (latest) | **completed** - last ran today |
-| Dashboard data from | 2026-12-16 02:00 |
+| Dashboard data from | 2026-12-17 02:00 |
 | Stocks scored | 498 |
 | With a price | 498/498 |
 | With an analyst target | 496/498 |
-| Top 5 | APA, HST, EXPE, EG, BBY |
-| Ranking's lean on growth | -0.010 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 26 commit(s) changed what a reader sees, 1 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 6 of 8 needed at the 1m horizon (68 rows, but overlapping windows are not independent; 182 rows across all horizons), newest 1m run date 2026-11-13 (33 days ago, bound 40) |
+| Top 5 | HST, APA, EG, EXPE, CF |
+| Ranking's lean on growth | -0.032 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
+| Shipped to readers | 25 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Evidence for weight changes | 6 of 8 needed at the 1m horizon (69 rows, but overlapping windows are not independent; 185 rows across all horizons), newest 1m run date 2026-11-16 (31 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 458/458 within 0.5%; operating cash flow 444/445 within 0.5%; net income 432/456 within 0.5%; market value 449/486 within 5%; 28 scored a quarter behind a filing over 30 days old; 2 with no filing in the cache for 165 days; filings cached 5 days ago |
-| Top 25, worth a look | HST (#2: net income 1.29x after-tax operating income); EXPE (#3: equity 6.2% of assets); BBY (#5: a period behind its filings); CF (#7: net income 15% off the filing); DXCM (#11: operating cash flow 36% off the filing); PSX (#13: net income 1.28x after-tax operating income); NTAP (#14: a period behind its filings); TPR (#19: equity 5.2% of assets); ES (#25: a period behind its filings) |
-| Data run timing | **21 min** total; slowest `fetch.tickers` 652 s, `fetch.retry` 122 s, `context.sec_insider` 120 s; **33 tickers rate-limited** |
-| Code-session login | 2026-12-30 20:32 (14 days) |
-| Context coverage | options usable 454/498 (44 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
+| Inputs vs SEC filings | total assets 458/458 within 0.5%; operating cash flow 444/445 within 0.5%; net income 432/456 within 0.5%; market value 449/486 within 5%; 28 scored a quarter behind a filing over 30 days old; 2 with no filing in the cache for 165 days; filings cached 6 days ago |
+| Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); EXPE (#4: equity 6.2% of assets); CF (#5: net income 15% off the filing); BBY (#6: a period behind its filings); DXCM (#11: operating cash flow 36% off the filing); PSX (#12: net income 1.28x after-tax operating income); NTAP (#13: a period behind its filings); TPR (#18: equity 5.2% of assets); ES (#19: a period behind its filings) |
+| Data run timing | **22 min** total; slowest `fetch.tickers` 635 s, `fetch.retry` 146 s, `snapshot` 132 s; **44 tickers rate-limited** |
+| Code-session login | 2026-12-30 20:32 (13 days) |
+| Context coverage | options usable 460/498 (38 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
 
 ## Coming up
 
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-28 (in 12 days) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
+- 2026-12-28 (in 11 days) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
 
 ## Things that needed attention
 
@@ -38,6 +38,8 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `269eb27 data: screener run 2026-12-17 - 498 scored, top: HST APA EG EXPE CF`
+- `37f1d90 brief: code session 2026-12-16-midday`
 - `f718e7f log: 2026-12-16 13:00 - commodity links on each company's current 10-K, second-read`
 - `5ab5c15 note: the 10-K re-check's date, which the brief's entry names`
 - `5790479 industry view: queue item 0 done - plan, owner item, note's page measurements; brief reminds of the 2027 10-K re-check`
@@ -51,8 +53,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `d53d1b9 wip: the industry fixture states ctx.vf instead of inheriting it from row 1 (rehearsal passes)`
 - `1787d2f wip: the sells-a-commodity card names only the Valuation flows the stock's own score read`
 - `9395baf brief: data run 2026-12-16`
-- `14f9d6a data: screener run 2026-12-16 - 498 scored, top: APA HST EXPE EG BBY`
-- `fd811cc log: after-the-merge note for the 2026-12-15 16:30 owner session`
 
 ## The session's own account
 
@@ -109,4 +109,4 @@ If a run says **refused by its publish gates** or **held back by its gates**, th
 gates working: the live dashboard was left untouched rather than published with bad data.
 `logs/` has the detail, and `ROLLBACK.md` covers undoing anything.
 
-<!-- run-status {"date":"2026-12-16","published":true,"v":1} -->
+<!-- run-status {"date":"2026-12-17","published":true,"v":1} -->
