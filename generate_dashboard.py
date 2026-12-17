@@ -16150,7 +16150,7 @@ METHOD_KEEP = {
 }
 METHOD_WHOLE = ("Overview", "Limitations")          # no paragraph inside these is ever folded
 # Sections whose sub-headings are headings that open, as the eight numbered categories are.
-METHOD_SUBHEADS = ("Defensibility and transparency",)
+METHOD_SUBHEADS = ("Defensibility and transparency", "If you run the code")
 
 
 def _js_phone() -> str:

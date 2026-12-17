@@ -424,7 +424,12 @@ def test_the_sentence_a_fold_keeps_on_screen_is_the_paragraphs_first(page):
 #                                sentences about the page praising itself)
 #   Design decisions             1,020 ->   922 (2026-12-17: a "Why" that repeats Step 2, Step 3 or
 #                                Bank-specific scoring points to it; three Excel/beta cells said once)
+#   If you run the code          917 ->   637 (2026-12-17 13:00: five sections - Portfolio construction,
+#                                Outputs, Factor-exposure diagnostics, Reproducibility, Running it
+#                                yourself - under one closing heading; what Defensibility already
+#                                says about a sheet is pointed to, not retold; run artifacts said once)
 METHOD_SECTION_BUDGETS = {
+    "If you run the code": 650,
     "How the score is calculated": 1480,
     "Data quality safeguards": 1020,
     "Words this page uses": 585,
