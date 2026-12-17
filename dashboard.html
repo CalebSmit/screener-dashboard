@@ -6542,10 +6542,14 @@
 <h3>Factor-exposure diagnostics</h3>
 <p><code>factor_exposure.py</code> regresses the portfolio's excess return on the Fama-French five factors and momentum (<code>Mkt-RF + SMB + HML + RMW + CMA + UMD</code>): the alpha is the return those six do not explain, the betas the portfolio's tilt toward each, and R-squared how much of its variation they explain. It needs <code>pandas-datareader</code> and <code>statsmodels</code>.</p>
 <h3>Commands</h3>
-<pre><code class="language-bash">py run_screener.py --refresh                     # the full S&amp;P 500, fresh data
-py run_screener.py --refresh --tickers AAPL,MSFT # some tickers only
-py run_screener.py                               # cached data, no downloads
-py run_screener.py --no-portfolio                # scoring only
+<pre><code class="language-bash"># the full S&amp;P 500, fresh data
+py run_screener.py --refresh
+# some tickers only
+py run_screener.py --refresh --tickers AAPL,MSFT
+# cached data, no downloads
+py run_screener.py
+# scoring only, no portfolio
+py run_screener.py --no-portfolio
 py factor_exposure.py --start 2024-01-01 --end 2025-12-31
 </code></pre>
                 </template>

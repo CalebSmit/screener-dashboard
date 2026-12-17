@@ -571,9 +571,13 @@ Every run has its own ID (`RunContext`) and saves what it read and wrote to `run
 ### Commands
 
 ```bash
-py run_screener.py --refresh                     # the full S&P 500, fresh data
-py run_screener.py --refresh --tickers AAPL,MSFT # some tickers only
-py run_screener.py                               # cached data, no downloads
-py run_screener.py --no-portfolio                # scoring only
+# the full S&P 500, fresh data
+py run_screener.py --refresh
+# some tickers only
+py run_screener.py --refresh --tickers AAPL,MSFT
+# cached data, no downloads
+py run_screener.py
+# scoring only, no portfolio
+py run_screener.py --no-portfolio
 py factor_exposure.py --start 2024-01-01 --end 2025-12-31
 ```
