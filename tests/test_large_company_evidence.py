@@ -132,6 +132,22 @@ def test_quality_no_longer_overstates_its_sources(overview):
     assert "weak among the largest third of companies" in overview
 
 
+def test_design_decisions_does_not_rank_the_categories_evidence_against_their_own_sections(overview):
+    """Until 2026-12-17 the Design decisions table gave the reason for the two 22% weights as "These are
+    the two most robust factors in academic literature" and called Growth and Momentum "powerful but
+    noisier" - while Valuation's own section says the value premium is "mostly a small-company result"
+    and Momentum's that it is the factor that "holds up best in the largest stocks". The row now points
+    to each category's section. It also says "each" of three pairs, so the pairs must share a weight."""
+    for stale in ("two most robust factors in academic literature", "powerful but noisier"):
+        assert stale not in overview, stale
+    row = next(ln for ln in overview.splitlines() if "**Valuation + Quality as the two largest categories**" in ln)
+    assert "evidence among large companies" in row and "(Valuation's is)" in row
+    assert "mostly a small-company result" in section(overview, "### 1. Valuation", "### 2.")
+    fw = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))["factor_weights"]
+    assert fw["valuation"] == fw["quality"] and fw["growth"] == fw["momentum"] and fw["size"] == fw["investment"], fw
+    assert max(fw, key=fw.get) in ("valuation", "quality")
+
+
 def test_the_note_keeps_the_weights_and_says_why():
     note = NOTE.read_text(encoding="utf-8")
     assert "**No weight is proposed to change.**" in note
