@@ -16144,3 +16144,64 @@ bound; Friday 2026-12-18 is its day (EarningsSurprise), so it is not late yet.
    ctx.vf is on APA and XOM (06:00's Next 2).
 3. A non-Friday session: the commodity item's queue item 10 - the industries the research left thin
    (Specialty Industrial Machinery, 17 companies, empty; Aerospace & Defense) - or "fewer words" step 4.
+
+## 2026-12-17 - BUILD. No methodology change was justified this week, so the owner queue: "fewer words" phase 3 step 4 (Methodology), and a false line found on the way
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-16_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-17_020002.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (69 rows, but overlapping windows are not independent; 185 rows across all horizons), newest 1m run date 2026-11-16 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **66 days**; a standing programme, last advanced **22 days** ago per `plan/factor-lab.md` (bound 21) - **past its 21-day bound**); also open: 0.14 64d. Shipped to readers: 26 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4907 passed / 1 skipped (my baseline, GREEN, 280 s); after: see the gates line at the end.
+**Owner queue / rotation:** Thursday's build. The week's research justified no change (Monday 12-14: score
+does not correct for commodity exposure; Wednesday 12-16: the share rule kept), so per the prompt I took the
+owner queue, not an invented build. Stash list empty; no open proposals; no owner session; nothing held back.
+**The lab is past its bound for the first time (22 days).** Its day is tomorrow, Friday 2026-12-18 (a lab Friday:
+the last retrospective was 2026-12-11, 7 days before, under the 13-day rule); this is the first session past the bound, so the streak is 1, and
+I did not take the lab today because Friday's session is the one built for it. If Friday does not ship an
+experiment, the next session must resolve it.
+
+### Did
+- **Next 2 of both 12-16 entries, confirmed on the live site** (compressed fetch, as a browser asks):
+  `dashboard_context.js` carries `ctx.vf` = ["earnings", "cash flow"] on APA and XOM, and TE's card says
+  "cable and contacts".
+- **"Fewer words" phase 3 step 4 (`plan/methodology-fewer-words.md`), DONE.** Pins measured before any cut
+  (`research/measurements/2026-12-17-step4-pins.py`; then every candidate phrase grepped in the tests).
+  Words (`_h2_block` count): **Bank-specific scoring 991 -> 913, Defensibility 1,026 -> 919, Design decisions
+  1,020 -> 918**; whole Methodology 15,560 -> 15,273. On screen, opened (Playwright,
+  `research/measurements/2026-12-17-step4-on-screen.py`, committed page vs rebuilt): Bank 761 -> 683 words,
+  **3,409 -> 2,968px at 375** (1,883 -> 1,810 at 1440); Design decisions 943 -> 841 words, **5,408 -> 4,784px
+  at 375** (2,280 -> 2,176 at 1440); scrollWidth 1440 / 375, no sideways scroll. Looked at the screenshots at
+  both widths: the table and the bank list read cleanly. What went: the pre-2026-10-09 bank-rule history and
+  the EPS flag's pre-2026-11-19 history (both in the changelog), page self-praise, and table "Why" cells that
+  retold Step 2 / Step 3 / Bank-specific scoring, which now name that section. Kept whole: the bank P/B-ROE
+  subsection, every registered claim, Limitation 2. Budgets added to `METHOD_SECTION_BUDGETS`. Text only;
+  `scripts/rebuild_page.py` reports the payload byte-identical.
+- **A false line fixed (page truth, not methodology).** Design decisions gave the 22% weights' reason as
+  "These are the two most robust factors in academic literature" and called Growth and Momentum "powerful but
+  noisier". The page's own Valuation section says the value premium among large companies is "mostly a
+  small-company result" (Israel & Moskowitz 2013, Asness et al. 2015), and Momentum's that it "holds up best
+  in the largest stocks". Same class as the low-volatility overclaim removed 2026-10-12. The cell now points
+  to each category's evidence section; a test keeps both phrases out and checks the three "each" pairs share
+  a weight. Weights untouched.
+- `OWNER_FOCUS.md` (fewer words item) and the plan's Progress updated.
+
+### Evidence / research
+- None new. The fix rests on the page's own sourced sections (`research/2026-10-12-value-and-momentum-among-large-companies.md`).
+
+### Methodology changed
+- None. Text of the Methodology only; no weight, metric or threshold.
+
+### Tried and rejected
+- Cutting Bank-specific scoring's Damodaran paragraph (106 words, "free" by the five-word test): its sources
+  are asserted by `tests/test_bank_pb_roe_identity.py` and claim text - pinned by name, not by run.
+- Linking "(Step 3)" etc. as anchors inside table cells: the reference is a heading name a reader can find in
+  the contents rail; an in-table link is new markup for no measured gain.
+
+### Set aside
+- 12-16 06:00 Next 1 / 13:00 Next 1 (Friday's lab experiment): Friday's work - see the lab note above.
+- 12-16 Next 3 (APA/DTE/XEL revenue concepts; Piotroski's missing signals): a Monday's research.
+- 12-16 13:00 Next 3, commodity queue item 10 (thin industries): I took its alternative, fewer-words step 4,
+  which had been set aside four sessions running.
+- "Ideas said twice": coverage in Step 4 vs Data quality safeguards not re-examined (step 1 already cut it).
+
+### Next
+1. **Friday 2026-12-18: the Factor Lab** (EarningsSurprise, `plan/factor-lab.md`) - the clock is past 21 days.
+2. A non-Friday session: "fewer words" phase 3 step 5 (the Excel / command-line sections under one heading,
+   rule 7's features folded never dropped) or commodity queue item 10.
