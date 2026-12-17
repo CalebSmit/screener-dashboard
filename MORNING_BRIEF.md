@@ -1,4 +1,4 @@
-# Morning Brief - Thursday 17 December 2026, 06:44
+# Morning Brief - Thursday 17 December 2026, 13:40
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -38,6 +38,10 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `519016e log: 2026-12-17 13:00 - fewer-words phase 3 step 5, phase 3 finished; plan, inventory, owner focus`
+- `6a43eb6 If you run the code: each command under its own comment line (wrapped badly at 375px); on-screen measurement`
+- `921d4ba Methodology phase 3 step 5: the Excel and command-line sections under one heading, 'If you run the code'`
+- `5c08565 brief: code session 2026-12-17`
 - `55897a4 Restore the bank section's 'never called' sentence a registered claim holds; figures recounted`
 - `95b815e log: 2026-12-17 06:00 - fewer-words step 4, a false Design decisions line fixed`
 - `e5cd3b2 Design decisions no longer calls Valuation and Quality 'the two most robust factors'`
@@ -49,58 +53,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `5ab5c15 note: the 10-K re-check's date, which the brief's entry names`
 - `5790479 industry view: queue item 0 done - plan, owner item, note's page measurements; brief reminds of the 2027 10-K re-check`
 - `976fa50 note: commodity ties section 16 - every filing link on the current 10-K, second reader's record`
-- `2d7caeb industry links: 36 links on each company's current 10-K, second-read; 17 sentences narrowed to the page`
-- `6e1f78c wip: commodity links on a 2025 filing moved to each company's current 10-K (33 links, 21 filings); second reader pending`
-- `a21c91e brief: code session 2026-12-16`
-- `652c0c3 log: 2026-12-16 06:00 synthesis`
 
 ## The session's own account
 
-> 2026-12-17 - BUILD. No methodology change was justified this week, so the owner queue: "fewer words" phase 3 step 4 (Methodology), and a false line found on the way
+> 2026-12-17 (13:00, midday) - QUEUE: "fewer words" phase 3 step 5, the 06:00 entry's Next 2 - phase 3 finished
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-16_130002-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-17_020002.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (69 rows, but overlapping windows are not independent; 185 rows across all horizons), newest 1m run date 2026-11-16 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **66 days**; a standing programme, last advanced **22 days** ago per `plan/factor-lab.md` (bound 21) - **past its 21-day bound**); also open: 0.14 64d. Shipped to readers: 26 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-> **Tests:** before 4907 passed / 1 skipped (my baseline, GREEN, 280 s); after 4911 passed / 1 skipped (+4: three
-> section budgets, one overclaim test). Dry run exit 0; rehearsal (gate 5) PASSED; `index.html` 1,041,926 bytes;
-> payload files identical to `origin/main` (`node --check` is refused by this session's tool guard - the runner runs it).
-> **Owner queue / rotation:** Thursday's build. The week's research justified no change (Monday 12-14: score
-> does not correct for commodity exposure; Wednesday 12-16: the share rule kept), so per the prompt I took the
-> owner queue, not an invented build. Stash list empty; no open proposals; no owner session; nothing held back.
-> **The lab is past its bound for the first time (22 days).** Its day is tomorrow, Friday 2026-12-18 (a lab Friday:
-> the last retrospective was 2026-12-11, 7 days before, under the 13-day rule); this is the first session past the bound, so the streak is 1, and
-> I did not take the lab today because Friday's session is the one built for it. If Friday does not ship an
-> experiment, the next session must resolve it.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-17_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-17_020002.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (69 rows, but overlapping windows are not independent; 185 rows across all horizons), newest 1m run date 2026-11-16 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **66 days**; a standing programme, last advanced **22 days** ago per `plan/factor-lab.md` (bound 21) - **past its 21-day bound**); also open: 0.14 64d. Shipped to readers: 26 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> (Health line run again at the end names `origin/nightly/2026-12-17` as held back: that is this session's own pushed branch, waiting for the runner's gates - not refused work.)
+> **Tests:** before 4911 passed / 1 skipped (GREEN, 332 s); after 4912 passed / 1 skipped (+1: the new section's
+> budget). Dry run exit 0 before and after; rehearsal (gate 5) PASSED; payload byte-identical (`rebuild_page.py`).
+> **Owner queue / rotation:** a second session; carried on from the 06:00 entry's Next 2 (Next 1 is Friday's lab).
+> Stash list empty; no open proposals; no owner session. The lab is past its 21-day bound by one day: its day is
+> tomorrow (Friday 2026-12-18, not a retrospective), so a Thursday session has not deferred it - the 06:00 entry
+> counted the streak at 1, and this session does not add to it under the 2026-11-17 standing-programme rule.
 > 
 > ### Did
-> - **Next 2 of both 12-16 entries, confirmed on the live site** (compressed fetch, as a browser asks):
->   `dashboard_context.js` carries `ctx.vf` = ["earnings", "cash flow"] on APA and XOM, and TE's card says
->   "cable and contacts".
-> - **"Fewer words" phase 3 step 4 (`plan/methodology-fewer-words.md`), DONE.** Pins measured before any cut
->   (`research/measurements/2026-12-17-step4-pins.py`; then every candidate phrase grepped in the tests).
->   Words (`_h2_block` count): **Bank-specific scoring 991 -> 924, Defensibility 1,026 -> 919, Design decisions
->   1,020 -> 922**; whole Methodology 15,560 -> 15,288. On screen, opened (Playwright,
->   `research/measurements/2026-12-17-step4-on-screen.py`, committed page vs rebuilt): Bank 761 -> 694 words,
->   **3,409 -> 3,115px at 375** (1,883 -> 1,761 at 1440); Design decisions 943 -> 845 words, **5,408 -> 4,888px
->   at 375** (2,280 -> 2,176 at 1440); scrollWidth 1440 / 375, no sideways scroll. Looked at the screenshots at
->   both widths: the table and the bank list read cleanly. What went: the pre-2026-10-09 bank-rule history and
->   the EPS flag's pre-2026-11-19 history (both in the changelog), page self-praise, and table "Why" cells that
->   retold Step 2 / Step 3 / Bank-specific scoring, which now name that section. Kept whole: the bank P/B-ROE
->   subsection, every registered claim, Limitation 2. Budgets added to `METHOD_SECTION_BUDGETS`. Text only;
->   `scripts/rebuild_page.py` reports the payload byte-identical.
-> - **A false line fixed (page truth, not methodology).** Design decisions gave the 22% weights' reason as
->   "These are the two most robust factors in academic literature" and called Growth and Momentum "powerful but
->   noisier". The page's own Valuation section says the value premium among large companies is "mostly a
->   small-company result" (Israel & Moskowitz 2013, Asness et al. 2015), and Momentum's that it "holds up best
->   in the largest stocks". Same class as the low-volatility overclaim removed 2026-10-12. The cell now points
->   to each category's evidence section; a test keeps both phrases out and checks the three "each" pairs share
->   a weight. Weights untouched.
-> - `OWNER_FOCUS.md` (fewer words item) and the plan's Progress updated.
+> - **"Fewer words" phase 3 step 5 (`plan/methodology-fewer-words.md`) - DONE, and with it phase 3.** Pins
+>   measured before any cut (`research/measurements/2026-12-17-step5-pins.py`: 917 words in the five sections,
+>   175 pinned), then each pinned phrase read with its test (`overview.workbook_sheets`,
+>   `overview.factor_correlation`, the liquidity-bar test). Portfolio construction, Outputs, Factor-exposure
+>   diagnostics, Reproducibility and Running it yourself are one closing section, **"If you run the code"**,
+>   whose five sub-headings open (`METHOD_SUBHEADS`). Words in the document **917 -> 639**; Methodology
+>   15,288 -> 15,010. On screen (`research/measurements/2026-12-17-step5-on-screen.py`, committed page vs
+>   rebuilt): the section opens to 34 words and five headings; everything opened **872 -> 614 words,
+>   3,089 -> 1,933px at 1440 and 4,916 -> 3,187px at 375**; scrollWidth 1440 / 375. Looked at both widths:
+>   at 1440 a clean list of five headings under the contents rail's new last entry; at 375 the command block's
+>   inline comments wrapped mid-command, so each comment now sits on its own line (as the old block had).
+>   What went: the sheet descriptions that retold Defensibility (each now points to it), run artifacts said
+>   twice, the sheet count said twice, the regression's separate code block. Budget 650 in
+>   `METHOD_SECTION_BUDGETS`.
+> - **An overclaim fixed on the way:** the factor-exposure regression's alpha was "returns not explained by
+>   any known factor (genuine stock selection skill)". On a page whose framing is a teaching tool with no
+>   return claim (0.15, `research/2026-11-19-what-the-ranking-is-for.md`), and with no regression ever run on
+>   a window long enough to tell skill from luck, that parenthesis says what the regression cannot. It is now
+>   "the return those six do not explain".
+> - `plan/dashboard-inventory.md` (the Methodology's section list, `METHOD_SUBHEADS`), the plan's Progress and
+>   `OWNER_FOCUS.md` updated. The fewer-words item stays open only for phase 4, which is the owner's choice.
 > 
 > ### Evidence / research
-> - None new. The fix rests on the page's own sourced sections (`research/2026-10-12-value-and-momentum-among-large-companies.md`).
+> - None new: a text edit justified by the owner's 2026-12-09 direction and the plan; the alpha wording rests on
+>   the 0.15 decision.
 > 
 > ### Methodology changed
-> - None. Text of the Methodology only; no weight, metric or threshold.
+> - None. Methodology text only; no weight, metric or threshold.
 > 
+> ### Tried and rejected
+> - Deleting the five sections: the plan forbids removing a section rather than folding it, and the workbook
+>   sheets carry two registered claims.
+> - Each workbook sheet as its own `###` heading under the new section: with `METHOD_SUBHEADS` every `h3` opens,
 > ...
 
 ---
