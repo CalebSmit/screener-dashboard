@@ -70,6 +70,10 @@ Two things still outrank this file, and neither is negotiable:
   sentences narrowed to what the filing says (TE's copper is for "cable and contacts", not
   "connectors"; Hormel's filing never says "processed meat"), none refuted, no tie changed.
   Open: `plan/industry-view.md` queue item 10, the industries the research left thin.
+  **2026-12-18 (13:00):** Specialty Industrial Machinery read company by company: 8 more cards say what
+  their own 10-K calls a main raw material (steel, copper, aluminum - Generac, Parker-Hannifin, Ingersoll
+  Rand, Dover, Emerson, Illinois Tool Works, Otis, Pentair); 7 filings name none, and their cards still say
+  so. Next in item 10: Aerospace & Defense.
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from
