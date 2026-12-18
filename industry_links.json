@@ -1358,6 +1358,21 @@
     }
    ]
   },
+  "BA": {
+   "links": [
+    {
+     "driver": "aluminum and titanium",
+     "key": null,
+     "role": "buys",
+     "why": "Aluminum, titanium and composites are the most important raw materials for its aerospace products.",
+     "source": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+     "source_name": "Boeing 10-K (fiscal 2025)",
+     "evidence": "The most important raw materials required for our aerospace products are aluminum (sheet, plate, forgings and extrusions), titanium (sheet, plate, forgings and extrusions) and composites",
+     "second_reader": "confirmed",
+     "seen": "if one or more of the raw materials on which we depend (such as aluminum, titanium or composites) becomes unavailable"
+    }
+   ]
+  },
   "BALL": {
    "links": [
     {
@@ -4372,7 +4387,17 @@
   "XYL": "No main commodity named: steel, brass, nickel, copper, aluminum, rare earth minerals and plastics appear in a list of parts and commodities 'commonly used' in its products (https://www.sec.gov/Archives/edgar/data/1524472/000152447226000012/xyl-20251231.htm).",
   "NDSN": "No main commodity named: its principal materials are parts (sheet metal, castings, forgings, tubing, plastic parts); natural gas and electricity are named only as its primary energy sources (https://www.sec.gov/Archives/edgar/data/72331/000007233126000087/ndsn-20261031.htm).",
   "CMI": "No main commodity named: it fixes the price of some platinum, palladium and iridium it buys ($65 million committed at end-2025), and does not call them principal (https://www.sec.gov/Archives/edgar/data/26172/000002617226000009/cmi-20251231.htm).",
-  "GEV": "No main commodity named: its 10-K says fluctuations in commodity prices can impact its cost of equipment sold, and names ferrous, non-ferrous, precious-metal and energy commodities only as groups (https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/gev-20251231.htm)."
+  "GEV": "No main commodity named: its 10-K says fluctuations in commodity prices can impact its cost of equipment sold, and names ferrous, non-ferrous, precious-metal and energy commodities only as groups (https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/gev-20251231.htm).",
+  "HWM": "No main commodity named: its raw material purchase obligations 'consist mostly of aluminum, titanium, cobalt, nickel, and various other metals'; no metal is called its main cost (https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm).",
+  "LMT": "No main commodity named: aluminum, titanium and specialty steel are 'other important materials and components, on which certain of our products rely' (https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm).",
+  "RTX": "No main commodity named: cobalt, tantalum, chromium, rhenium, nickel and titanium are listed as raw materials it sources abroad; its 2024 titanium charges came from changing suppliers under sanctions, not a price move (https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm).",
+  "GD": "No commodity named: its 10-K says it depends on suppliers for raw materials and does not expect commodity prices to have a material impact on its results (https://www.sec.gov/Archives/edgar/data/40533/000004053326000006/gd-20251231.htm).",
+  "HII": "No commodity named as a raw material or cost in its 10-K (https://www.sec.gov/Archives/edgar/data/1501585/000150158526000006/hii-20251231.htm).",
+  "LHX": "No main commodity named: metals and plastics appear only in a list of materials it sources (https://www.sec.gov/Archives/edgar/data/202058/000020205826000015/hrs-20260102.htm).",
+  "NOC": "No commodity named: its 10-K describes access to raw materials in general terms (https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm).",
+  "TDG": "No commodity named: its 10-K says it uses various raw materials and that most contracts do not let it recover raw material price increases (https://www.sec.gov/Archives/edgar/data/1260221/000126022126000077/tdg-20260930.htm).",
+  "TXT": "No commodity named as a raw material or cost in its 10-K (https://www.sec.gov/Archives/edgar/data/217346/000021734626000006/txt-20260103.htm).",
+  "AXON": "No main commodity named: it says a significant number of its raw materials or components comprise petroleum-based products, without calling oil a main cost (https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm)."
  },
  "dropped": [
   {
