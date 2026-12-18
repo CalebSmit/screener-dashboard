@@ -3479,8 +3479,8 @@ BOOK_TO_MARKET = {
     },
     "claim": ("Sorting companies into ten groups by book value of equity divided by market value, the "
               "group with the highest book-to-market averaged about 1.9% a month from 1963 to 1990 and "
-              "the group with the lowest about 0.5%, rising step by step in between - the widest gap "
-              "of any single variable in the paper."),
+              "the group with the lowest about 0.5%, rising step by step in between - nearly twice the gap "
+              "of the earnings-yield sort in the same table."),
     "reference": {
         "source": ("The published article, Table IV, Panel A (page 442): average monthly returns of "
                    "portfolios formed on book-to-market equity, equal-weighted, July 1963 to December "
@@ -3502,7 +3502,7 @@ BOOK_TO_MARKET = {
             {"key": "spread", "label": "Highest book-to-market minus lowest, a month (%)", "paper": 1.382, "tolerance": 0.08, "where": "Table IV A, derived"},
         ],
     },
-    "verdict_note": ("Five of eleven, at the bottom of the five to eight predicted before the run. The middle "
+    "verdict_note": ("At the bottom of the five to eight predicted before the run. The middle "
                      "groups match; both ends and the gap miss, in the direction expected: the rise from group "
                      "to group reproduces, but the gap between the ends is about 1.03% a month against the "
                      "paper's 1.38%."),
