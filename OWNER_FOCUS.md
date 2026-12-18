@@ -426,7 +426,8 @@ Add items below. Anything under this heading is unclaimed work.
   not work on (CLAUDE.md "Downstream consumer"); its own next steps are in its `ROADMAP.md`.
   **Progress:** the dated bullets in `plan/factor-lab.md` are the live record (the health line
   reads them). Twenty experiments to 2026-11-25 (the twentieth: the volatility paper's own
-  headline sort - the raw gap does not reproduce, about half of the risk-adjusted one does).
+  headline sort - the raw gap does not reproduce, about half of the risk-adjusted one does). Twenty-one since 2026-12-18 (book-to-market, Fama & French 1992's
+  other panel: 5 of 11 within; the gap since 2007 is not distinguishable from zero).
   History to 2026-11-19: `log-archive/OWNER_FOCUS-item-histories-2026-11-19.md`.
 
 ---

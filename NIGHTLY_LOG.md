@@ -16272,3 +16272,74 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 1. **Friday 2026-12-18: the Factor Lab** - one finished experiment (`plan/factor-lab.md`); the clock is past
    21 days, and if Friday ships nothing the next session must resolve it.
 2. A non-Friday session: `plan/industry-view.md` queue item 10 (the industries the research left thin).
+
+## 2026-12-18 - THE FACTOR LAB. Experiment 21: Fama & French (1992), the book-to-market sort - 5 of 11 within, second-read
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-17_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **67 days**; a standing programme, last advanced **23 days** ago at session start - past its 21-day bound - and **0 days** ago after this session); also open: 0.14 65d. Shipped to readers: 22 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before - no separate baseline taken at session start (the runner's own baseline is in its log); the first full run, after the experiment's first commit, was 4,911 passed / 1 failed (`test_rebuild_page`, caused by this session's methodology-paragraph change; fixed by `scripts/rebuild_page.py`). After: **4,912 passed, 1 skipped, 0 failed**. Gate 2 dry run exit 0; gate 3 `node --check` on all three payload files and the two lab files; gate 5 `rehearse_publish.py --changed-since origin/main` PASSED; tree clean.
+**Owner queue / rotation:** Friday, not a retrospective - the lab's day, and the lab was 2 days past its 21-day bound, so this is the work (the 12-17 13:00 entry's Next 1). Owner items: none taken; the commodity item's queue item 10 is a non-Friday session's (see Set aside). No open proposals (`write_brief.open_proposals()` = []). `git stash list`: empty.
+
+### Did
+- **Experiment 21, `book-to-market`:** Fama & French (1992) Table IV Panel A on the French library's BE-ME
+  deciles - queue row 6b's open panel, beside experiment 6 (Panel B, earnings yield). The queue's
+  `EarningsSurprise` was not taken: Foster, Olsen & Shevlin (1984) still has no open copy, and the lab reads
+  the table before writing a tolerance.
+- **Read:** an open scan of the article (ivey.uwo.ca) with no text layer; Panel A read from the page image
+  and a zoomed crop (returns and firm counts in the note, section 2). Panel B on the facing page matched
+  experiment 6's recorded figures, a check that the table is read the same way.
+- **Pre-registered** in `23e0292`, before the library file was downloaded: experiment 6's tolerances (0.05 a
+  decile, 0.08 the spread), prediction 5-8 of 11, the null matching 0 of 11 (rule 8).
+- **Result: 5 of 11 within** - deciles 3, 5, 6, 7, 9; both ends miss toward the middle; spread 1.03 (t 5.0)
+  against 1.38. After the paper: equally weighted 0.93 (t 4.3) since 1991, 0.37 (t 1.3) since 2007; by market
+  value 0.27 (t 1.1) and -0.20 (t -0.5) - the same turn as earnings yield's.
+- **Second reader:** a subagent given only the page image, the library file and the claimed figures, no
+  `factor_lab` import: every paper figure, the 5 of 11, and every spread and t to within 0.005.
+- **The five things moved together:** `EXPERIMENTS` (+ `SORTS`, `FRENCH_FILES`, the after-the-paper list),
+  `TAKEAWAYS`, `CATEGORY_MAP` (Valuation), the methodology's "Rerun the research" paragraph
+  (`run_screener.py`; `SCREENER_OVERVIEW.md` regenerated from the generator; `index.html`/`dashboard.html`
+  rebuilt by `scripts/rebuild_page.py`, payload byte-identical), `ASSET_VERSION` 33 with all four `?v=` tags.
+  Two test pins extended for the new experiment (its figure count, 11; its null count, 0) - additions, no
+  bar moved.
+- **Looked at** `lab.html#book-to-market` at 1440 and 375 px: renders, no console errors, no sideways scroll
+  at 375 (scrollWidth 375). Two sentences tightened after reading it: the verdict note repeated the count
+  printed above it, and the claim said "the widest gap of any single variable in the paper", which I had not
+  checked against the paper's text - it now says what Table IV shows ("nearly twice the gap of the
+  earnings-yield sort in the same table", 1.38 vs 0.75).
+- Lab totals: **21 experiments, 160 of 244 figures within.** `plan/factor-lab.md` queue row 6b and Progress,
+  `OWNER_FOCUS.md` lab line updated.
+
+### Evidence / research
+- Fama, E. F. & French, K. R. (1992), "The cross-section of expected stock returns", *Journal of Finance*
+  47(2), 427-465, doi:10.1111/j.1540-6261.1992.tb04398.x - Table IV Panel A, p. 442, read from the scan.
+- Note: `research/2026-12-18-lab-book-to-market.md`. Its reading for the screener: nothing moves a weight;
+  the value-weighted column is the one that speaks to a large-company book, and there the book-value gap,
+  like the earnings-yield gap, has not been distinguishable from zero since 1991. It is **not** evidence that
+  yields beat book value among large companies (an all-market sort; experiment 15 is the mega-cap one).
+
+### Methodology changed
+- None. The methodology page gained one link (to the new experiment) in its "Rerun the research" paragraph;
+  no weight, metric, threshold or claim.
+
+### Tried and rejected
+- Refreshing all French files to align their end month: the BE-ME file was downloaded today and ends 2026-10,
+  one month past the others (2026-09, the 12-04 refresh). A full refresh moves after-the-paper sentences that
+  tests pin (the 12-04 refresh rewrote four), which is a first-Friday job, not this one. Disclosed in the
+  note and the plan.
+- A note sentence calling this "the strongest after-the-paper result of any sort in the lab": checked
+  against the table before committing - analyst revisions is stronger (t 4.54 vs 4.31); reworded.
+
+### Set aside
+- 12-17 Next 2 (`plan/industry-view.md` queue item 10, the thin industries): a non-Friday session's, by
+  that entry's own wording.
+- 12-16 Next 3 (APA/DTE/XEL revenue concepts; Piotroski's missing signals): a Monday's research.
+- "Ideas said twice" in the Methodology (coverage under Step 4 and Data quality safeguards): still not
+  re-examined - small.
+- Queue item `EarningsSurprise`: blocked on obtaining Foster, Olsen & Shevlin (1984); not attempted again
+  today.
+
+### Next
+1. A non-Friday session: `plan/industry-view.md` queue item 10 (the industries the research left thin).
+2. The next first-Friday refresh (2027-01-01 is a holiday; take the first lab Friday of January):
+   `python factor_lab.py --fetch --build` aligns the BE-ME file's end month with the rest.
+3. For a later lab Friday: the mega-cap question this note leaves open - does book value add to the yields
+   among the largest companies? (experiment 15's size-group files).

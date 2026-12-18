@@ -168,13 +168,14 @@ def test_the_comparison_with_the_paper_is_computed_not_typed(published):
     totals = {x["id"]: x["result"]["total"] for x in published["experiments"]}
     assert [totals[x["id"]] for x in fl.EXPERIMENTS
             if x["id"] not in ("size-given-profitability", "piotroski", "revisions", "mohanram",
-                               "idiosyncratic-volatility")] == [
+                               "idiosyncratic-volatility", "book-to-market")] == [
         14, 15, 21, 11, 11, 11, 11, 18, 12, 6, 11, 11, 10, 24, 10]
     assert totals["size-given-profitability"] == 17
     assert totals["piotroski"] == 4
     assert totals["revisions"] == 3
     assert totals["mohanram"] == 7                       # six score groups and the gap between its ends
     assert totals["idiosyncratic-volatility"] == 6       # five means and the gap; volatilities not scored (rule 8)
+    assert totals["book-to-market"] == 11                # ten deciles and the gap, as experiment 6 (Panel B)
     crash = published["experiments"][1]["result"]
     again = fl.reproduce_crashes(published["momentum"], published["market"], fl.EXPERIMENTS[1])
     assert [(c["n"], c["mean"]) for c in again["cells"]] == [(c["n"], pytest.approx(c["mean"])) for c in crash["cells"]]
@@ -1820,7 +1821,10 @@ def test_what_a_result_of_no_effect_would_match_is_published_beside_every_verdic
         "mohanram": 3,
         # experiment 20: only the five means and the spread are scored (the volatilities a null
         # keeps are not); a null at their average, 0.85, matches the fourth fifth (0.87) alone
-        "idiosyncratic-volatility": 1}
+        "idiosyncratic-volatility": 1,
+        # experiment 21: a null at the paper's average across the deciles, 1.225, is 0.055 from the
+        # fifth and 0.075 from the sixth - it matches none of the eleven
+        "book-to-market": 0}
     # every sort whose paper claims an effect: the null misses the spread between the ends
     for exp in fl.EXPERIMENTS:
         if exp["kind"] == "sort" and exp["id"] != "market-beta":                      # beta's claim is "no effect"
