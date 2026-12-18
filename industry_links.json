@@ -1358,6 +1358,21 @@
     }
    ]
   },
+  "BA": {
+   "links": [
+    {
+     "driver": "aluminum and titanium",
+     "key": null,
+     "role": "buys",
+     "why": "Aluminum, titanium and composites are the most important raw materials for its aerospace products.",
+     "source": "https://www.sec.gov/Archives/edgar/data/12927/000162828026004357/ba-20251231.htm",
+     "source_name": "Boeing 10-K (fiscal 2025)",
+     "evidence": "The most important raw materials required for our aerospace products are aluminum (sheet, plate, forgings and extrusions), titanium (sheet, plate, forgings and extrusions) and composites",
+     "second_reader": "confirmed",
+     "seen": "if one or more of the raw materials on which we depend (such as aluminum, titanium or composites) becomes unavailable"
+    }
+   ]
+  },
   "BALL": {
    "links": [
     {
@@ -1870,6 +1885,32 @@
     }
    ]
   },
+  "DOV": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Its raw materials are primarily metals and components; prices of steel, copper and aluminum can be volatile.",
+     "source": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm",
+     "source_name": "Dover 10-K (fiscal 2025)",
+     "evidence": "We use a wide variety of raw materials, primarily metals and semi-processed or finished components ... commodity pricing can be volatile, particularly for various grades of steel, copper, aluminum",
+     "second_reader": "confirmed after rewording",
+     "seen": "our operating results are exposed to such fluctuations"
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Copper is among the metals whose volatile prices its operating results are exposed to.",
+     "source": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm",
+     "source_name": "Dover 10-K (fiscal 2025)",
+     "evidence": "commodity pricing can be volatile, particularly for various grades of steel, copper, aluminum and select other commodities",
+     "second_reader": "confirmed",
+     "seen": "our operating results are exposed to such fluctuations"
+    }
+   ]
+  },
   "DPZ": {
    "links": [
     {
@@ -2033,6 +2074,21 @@
   },
   "EL": {
    "links": []
+  },
+  "EMR": {
+   "links": [
+    {
+     "driver": "steel and aluminum",
+     "key": null,
+     "role": "buys",
+     "why": "Steel, cast iron and aluminum are among its major raw materials.",
+     "source": "https://www.sec.gov/Archives/edgar/data/32604/000003260426000054/emr-20260930.htm",
+     "source_name": "Emerson 10-K (fiscal 2026)",
+     "evidence": "major requirements for basic raw materials include steel, cast iron, electronics, rare earth metals, aluminum and brass",
+     "second_reader": "confirmed",
+     "seen": "The Company's major requirements for basic raw materials include steel, cast iron"
+    }
+   ]
   },
   "EOG": {
    "links": [
@@ -2371,6 +2427,32 @@
     }
    ]
   },
+  "GNRC": {
+   "links": [
+    {
+     "driver": "steel and aluminum",
+     "key": null,
+     "role": "buys",
+     "why": "Steel, copper and aluminum are its primary raw material inputs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1474735/000143774926004568/gnrc20251231_10k.htm",
+     "source_name": "Generac 10-K (fiscal 2025)",
+     "evidence": "Our primary raw material inputs are steel, copper and aluminum",
+     "second_reader": "confirmed after rewording",
+     "seen": "The principal sourced raw materials used in the manufacturing process are steel, copper and aluminum"
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Copper is among its principal raw materials, and swings in its cost affect cost of goods sold.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1474735/000143774926004568/gnrc20251231_10k.htm",
+     "source_name": "Generac 10-K (fiscal 2025)",
+     "evidence": "The principal sourced raw materials used in the manufacturing process are steel, copper and aluminum. We are susceptible to fluctuations in the cost of these commodities, impacting our costs of goods sold",
+     "second_reader": "confirmed",
+     "seen": "We are susceptible to fluctuations in the cost of these commodities"
+    }
+   ]
+  },
   "HAL": {
    "links": [
     {
@@ -2492,6 +2574,47 @@
      "second_reader": "confirmed",
      "seen": "energy sources (principally biomass, natural gas, electricity and fuel oil)",
      "was_source": "https://www.sec.gov/Archives/edgar/data/51434/000005143419000007/a10-k123118.htm"
+    }
+   ]
+  },
+  "IR": {
+   "links": [
+    {
+     "driver": "steel and aluminum",
+     "key": null,
+     "role": "buys",
+     "why": "Cast iron, aluminum and steel are its most significant commodity exposures.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1699150/000162828026008617/iri-20251231.htm",
+     "source_name": "Ingersoll Rand 10-K (fiscal 2025)",
+     "evidence": "Our most significant commodity exposures are to cast iron, aluminum and steel",
+     "second_reader": "confirmed",
+     "seen": "Our primary raw materials, directly and indirectly, are cast iron, aluminum and steel"
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "It buys many motors, so it is exposed to the price of copper, a primary component of motors.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1699150/000162828026008617/iri-20251231.htm",
+     "source_name": "Ingersoll Rand 10-K (fiscal 2025)",
+     "evidence": "we purchase a large number of motors and, therefore, are also exposed to changes in the price of copper, which is a primary component of motors",
+     "second_reader": "confirmed",
+     "seen": "exposed to changes in the price of copper"
+    }
+   ]
+  },
+  "ITW": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Its raw materials are primarily steel, resins and chemicals.",
+     "source": "https://www.sec.gov/Archives/edgar/data/49826/000004982626000008/itw-20251231.htm",
+     "source_name": "Illinois Tool Works 10-K (fiscal 2025)",
+     "evidence": "The Company uses raw materials of various types, primarily steel, resins and chemicals",
+     "second_reader": "confirmed",
+     "seen": "primarily steel, resins and chemicals, that are available from numerous commercial sources"
     }
    ]
   },
@@ -3210,6 +3333,21 @@
     }
    ]
   },
+  "OTIS": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Lower commodity prices, primarily steel, helped offset its rising costs in 2024.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1781335/000178133526000011/otis-20251231.htm",
+     "source_name": "Otis 10-K (fiscal 2025)",
+     "evidence": "partially offset by productivity and lower commodity prices, primarily steel",
+     "second_reader": "confirmed after rewording",
+     "seen": "price increases or decreased availability of raw materials or commodities (particularly steel)"
+    }
+   ]
+  },
   "OXY": {
    "links": [
     {
@@ -3379,6 +3517,32 @@
     }
    ]
   },
+  "PH": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Steel is among the principal raw materials in its products.",
+     "source": "https://www.sec.gov/Archives/edgar/data/76334/000007633426000105/ph-20260630.htm",
+     "source_name": "Parker-Hannifin 10-K (fiscal 2026)",
+     "evidence": "We primarily use steel, brass, copper, aluminum, nickel, rubber and thermoplastic materials and chemicals as the principal raw materials in our products",
+     "second_reader": "confirmed",
+     "seen": "as the principal raw materials in our products"
+    },
+    {
+     "driver": "copper",
+     "key": "copper",
+     "role": "buys",
+     "why": "Copper is among the principal raw materials in its products.",
+     "source": "https://www.sec.gov/Archives/edgar/data/76334/000007633426000105/ph-20260630.htm",
+     "source_name": "Parker-Hannifin 10-K (fiscal 2026)",
+     "evidence": "We primarily use steel, brass, copper, aluminum, nickel, rubber and thermoplastic materials and chemicals as the principal raw materials in our products",
+     "second_reader": "confirmed",
+     "seen": "as the principal raw materials in our products"
+    }
+   ]
+  },
   "PHM": {
    "links": [
     {
@@ -3431,6 +3595,21 @@
      "second_reader": "confirmed",
      "seen": "Of the purchased fuels, 76% was from natural gas",
      "was_source": "https://www.sec.gov/Archives/edgar/data/75677/000095017023003990/pkg-20221231.htm"
+    }
+   ]
+  },
+  "PNR": {
+   "links": [
+    {
+     "driver": "steel",
+     "key": null,
+     "role": "buys",
+     "why": "Mild and stainless steel are among the principal materials in its products.",
+     "source": "https://www.sec.gov/Archives/edgar/data/77360/000007736026000007/pnr-20251231.htm",
+     "source_name": "Pentair 10-K (fiscal 2025)",
+     "evidence": "The principal materials we use in manufacturing our products are mild steel, stainless steel",
+     "second_reader": "confirmed",
+     "seen": "electronic components (including drives and motors), plastics (resins, fiberglass, epoxies), metals and paint"
     }
    ]
   },
@@ -4201,7 +4380,24 @@
   "LYB": "Oil: documented. LyondellBasell's raw material and energy costs follow crude oil, natural gas liquids and natural gas, and it benefits when oil is high relative to U.S. natural gas (https://www.sec.gov/Archives/edgar/data/1489393/000148939325000008/lyb-20241231.htm).",
   "SHW": "Oil (moved opposite): documented cost link. A significant portion of Sherwin-Williams' raw materials come from petrochemical feedstocks such as propylene (https://www.sec.gov/Archives/edgar/data/89800/000008980022000007/shw-20211231.htm).",
   "ALB": "Gold and copper: no business link found. Albemarle's results follow lithium market prices; its results release mentions neither metal (https://www.sec.gov/Archives/edgar/data/915913/000091591325000160/a3q25earningsreleaseex991.htm).",
-  "ECL": "Oil: no business link found. Ecolab's 10-K lists organic and inorganic chemicals as raw materials and refiners among its customers, but states no tie between its costs or sales and oil prices (https://www.sec.gov/Archives/edgar/data/31462/000155837025001263/ecl-20241231x10k.htm)."
+  "ECL": "Oil: no business link found. Ecolab's 10-K lists organic and inorganic chemicals as raw materials and refiners among its customers, but states no tie between its costs or sales and oil prices (https://www.sec.gov/Archives/edgar/data/31462/000155837025001263/ecl-20241231x10k.htm).",
+  "AME": "No main commodity named: its 10-K says only that base metals and certain steel components come from a limited number of suppliers and are subject to commodity market fluctuations (https://www.sec.gov/Archives/edgar/data/1037868/000103786826000016/ame-20251231.htm).",
+  "ROK": "No main commodity named: its 10-K says it buys electronic components, finished products and commodities, and names none (https://www.sec.gov/Archives/edgar/data/1024478/000102447826000048/rok-20260930.htm).",
+  "IEX": "No main commodity named: its 10-K says it uses a wide variety of raw materials and is exposed to commodity pricing, naming none (https://www.sec.gov/Archives/edgar/data/832101/000083210126000003/iex-20251231.htm).",
+  "XYL": "No main commodity named: steel, brass, nickel, copper, aluminum, rare earth minerals and plastics appear in a list of parts and commodities 'commonly used' in its products (https://www.sec.gov/Archives/edgar/data/1524472/000152447226000012/xyl-20251231.htm).",
+  "NDSN": "No main commodity named: its principal materials are parts (sheet metal, castings, forgings, tubing, plastic parts); natural gas and electricity are named only as its primary energy sources (https://www.sec.gov/Archives/edgar/data/72331/000007233126000087/ndsn-20261031.htm).",
+  "CMI": "No main commodity named: it fixes the price of some platinum, palladium and iridium it buys ($65 million committed at end-2025), and does not call them principal (https://www.sec.gov/Archives/edgar/data/26172/000002617226000009/cmi-20251231.htm).",
+  "GEV": "No main commodity named: its 10-K says fluctuations in commodity prices can impact its cost of equipment sold, and names ferrous, non-ferrous, precious-metal and energy commodities only as groups (https://www.sec.gov/Archives/edgar/data/1996810/000199681026000015/gev-20251231.htm).",
+  "HWM": "No main commodity named: its raw material purchase obligations 'consist mostly of aluminum, titanium, cobalt, nickel, and various other metals'; no metal is called its main cost (https://www.sec.gov/Archives/edgar/data/4281/000000428126000012/hwm-20251231.htm).",
+  "LMT": "No main commodity named: aluminum, titanium and specialty steel are 'other important materials and components, on which certain of our products rely' (https://www.sec.gov/Archives/edgar/data/936468/000162828026004195/lmt-20251231.htm).",
+  "RTX": "No main commodity named: cobalt, tantalum, chromium, rhenium, nickel and titanium are listed as raw materials it sources abroad; its 2024 titanium charges came from changing suppliers under sanctions, not a price move (https://www.sec.gov/Archives/edgar/data/101829/000010182926000006/rtx-20251231.htm).",
+  "GD": "No commodity named: its 10-K says it depends on suppliers for raw materials and does not expect commodity prices to have a material impact on its results (https://www.sec.gov/Archives/edgar/data/40533/000004053326000006/gd-20251231.htm).",
+  "HII": "No commodity named as a raw material or cost in its 10-K (https://www.sec.gov/Archives/edgar/data/1501585/000150158526000006/hii-20251231.htm).",
+  "LHX": "No main commodity named: metals and plastics appear only in a list of materials it sources (https://www.sec.gov/Archives/edgar/data/202058/000020205826000015/hrs-20260102.htm).",
+  "NOC": "No commodity named: its 10-K describes access to raw materials in general terms (https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm).",
+  "TDG": "No commodity named: its 10-K says it uses various raw materials and that most contracts do not let it recover raw material price increases (https://www.sec.gov/Archives/edgar/data/1260221/000126022126000077/tdg-20260930.htm).",
+  "TXT": "No commodity named as a raw material or cost in its 10-K (https://www.sec.gov/Archives/edgar/data/217346/000021734626000006/txt-20260103.htm).",
+  "AXON": "No main commodity named: it says a significant number of its raw materials or components comprise petroleum-based products, without calling oil a main cost (https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm)."
  },
  "dropped": [
   {

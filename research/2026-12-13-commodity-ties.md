@@ -629,3 +629,78 @@ they stay. Deere's newest 10-K is the one filed in December 2025.
 **Still left of this kind:** none. The next reason to move a link is a new annual filing: Deere's
 fiscal 2026 10-K in December 2026, calendar-year companies' from late January 2027 - re-run the
 last script by 2027-03-02, when they are all filed, and move a link only after reading its new page.
+
+## 17. Specialty Industrial Machinery, read company by company (2026-12-18, 13:00 session)
+
+`plan/industry-view.md` queue item 10 named this industry first: 17 members in the run, an empty
+industry row, only Eaton and A. O. Smith pinned. The other 15 were read on their own current 10-K
+(`research/measurements/2026-12-18-specialty-machinery-own-filings.py`; fiscal 2025 for 13, fiscal
+2026 for Emerson and Parker-Hannifin, filed 2026-01-29..2026-12-16; one request every 1.5 s, no
+refusal). **The bar was written into the script before a page was read** - plan rule 4: the filing
+calls the commodity a main, major, principal or primary raw material or its most significant exposure,
+or says its price moved results in a named year. A commodity in a list of things used does not count.
+
+| | companies | links | confirmed | rewritten down | refuted |
+|---|---|---|---|---|---|
+| Pinned | 8 | 12 | 9 | 3 | 0 |
+| None found (`checked`) | 7 | - | 7 of 7 agreed by a second reader | - | - |
+
+- **Pinned** (`2026-12-18-apply-specialty-machinery.py`): Emerson ("major requirements for basic raw
+  materials include steel, cast iron ... aluminum"), Dover (raw materials "primarily metals"; steel,
+  copper, aluminum named as the volatile ones, "our operating results are exposed"), Ingersoll Rand
+  ("most significant commodity exposures are to cast iron, aluminum and steel"; copper "a primary
+  component of motors"), Illinois Tool Works ("primarily steel, resins and chemicals"), Parker-Hannifin
+  (steel and copper among "the principal raw materials in our products"), Generac ("primary raw material
+  inputs are steel, copper and aluminum", which affect "our costs of goods sold"), Otis (2024 costs
+  "partially offset by ... lower commodity prices, primarily steel"), Pentair ("principal materials ...
+  mild steel, stainless steel"). Four copper links carry the copper price series (copper ties 16 -> 20).
+- **Rewritten down on the second reader's note (3):** Dover's "mainly metals, and steel prices in
+  particular" - the page names metals *and components*, and steel, copper and aluminum together; Generac's
+  ordering made plain; Otis's credit is to "commodity prices, primarily steel", not to steel alone.
+- **None found (7), each in `checked` with what the filing does say:** AMETEK (base metals from limited
+  suppliers), Rockwell (names no commodity), IDEX (names none), Xylem (seven commodities in a list of
+  what is "commonly used"), Nordson (its principal materials are parts; gas and electricity named only as
+  energy sources), Cummins (forward purchases of platinum, palladium and iridium, $65 million committed,
+  never called principal), GE Vernova (commodity groups only). A second reader, given the seven filings
+  and the question but not this reading, found the same for all seven; it called Cummins the closest.
+- **The industry row stays empty.** Ten of 17 members now carry their own links; the row describes
+  none of the seven others, so their cards keep "No commodity link was found for this industry."
+- **Found on the way, not acted on:** this reading is stricter than some links written on 2026-12-13/14.
+  Stanley Black & Decker's steel ("made from metals including steel, zinc, copper ..."), Vertiv's steel
+  ("a variety of raw materials, including steel") and Carrier's two ("raw materials such as") read like
+  lists, which rule 4 says do not count, though a second reader confirmed each sentence against its page.
+  A later session should re-read those four against the rule, not the sentence.
+
+**What changed for a reader:** 8 cards gain links. 157 companies carry a researched link (149 in the
+published run); copper ties 20 (16), crude 44, gas 52, gold 4, as published. Card at 1440px / 375px,
+published -> rehearsed (`2026-12-18-shot-moves-card.py`): Generac 344 -> 459 / 443 -> 667px, Dover
+273 -> 407 / 310 -> 554px, Xylem 273 / 310 unchanged; the page stays 375 wide. Display only.
+
+**Still left in queue item 10:** Engineering & Construction (4), data-centre REITs' electricity, Berkshire
+and Loews (Aerospace & Defense: section 18).
+
+## 18. Aerospace & Defense, read company by company (the same session)
+
+The 12 members of the run, read on their current 10-K by the same script and the same bar
+(`2026-12-18-aerospace-defense-own-filings.py`; "titanium" and "fuel" added to the search words before a
+page was read). GE was already in `checked` for oil (its customers' fuel, not its own cost); its 10-K
+names no main raw material either, so its note stands.
+
+- **Pinned (1): Boeing** - "The most important raw materials required for our aerospace products are
+  aluminum ... titanium ... and composites". Second reader: confirmed.
+- **Not pinned: Howmet.** The first reading proposed "raw material purchase commitments are mostly
+  aluminum, titanium, cobalt and nickel". The second reader found the page says "consist mostly of
+  aluminum, titanium, cobalt, nickel, *and various other metals*" - "mostly" covers the whole list, so it
+  names no main metal. It goes to `checked` with the page's words; the bar is not bent for a company whose
+  business is plainly metal parts.
+- **None found (9 more, all in `checked`)**, a second reader agreeing on every one: Lockheed (aluminum,
+  titanium, specialty steel are "other important materials ... on which certain of our products rely"),
+  RTX (six metals sourced abroad; its 2024 titanium charges came from changing suppliers under sanctions,
+  not a price), General Dynamics (expects no material impact from commodity prices), L3Harris (metals in a
+  list), Northrop, Huntington Ingalls, TransDigm, Textron (none named), Axon (petroleum-based components,
+  not called a main cost).
+
+**What changed for a reader:** Boeing's card gains a link (273 -> 315px at 1440, 310 -> 394px at 375). The
+industry row stays empty, so the other 11 cards still say "No commodity link was found for this
+industry" - now true of each company's own filing as well as the row. No price series added (aluminum and
+titanium have none; plan rule 5). The rehearsal's line: 158 companies with a researched link.

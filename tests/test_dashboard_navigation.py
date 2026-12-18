@@ -469,6 +469,10 @@ def test_the_workings_csv_redoes_the_arithmetic_on_its_own(browser, tmp_path):
     try:
         page.evaluate("openStockDetail('JPM')")
         page.wait_for_selector("#stock-modal .modal-body", state="visible")
+        # The file's metric rows come from dashboard_detail.js (pct, raw, inp); downloaded before it
+        # lands they are missing. Failed once in the 2026-12-18 13:00 gate 1, never alone.
+        from tests import sheet_warm
+        sheet_warm.detail_loaded(page)
         with page.expect_download() as dl:
             page.click("#modal-categories .wk-download")
         path = tmp_path / "w.csv"

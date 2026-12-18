@@ -118,8 +118,10 @@ The bullets below describe the first two passes where they still hold.
    behind "How this is worked out".
 9. **More price series**, where links name a driver with a free daily price (aluminum, corn, wheat,
    soybeans, lumber): rule 5.
-10. **Industries the research left thin:** Specialty Industrial Machinery (17 companies, empty; only
-   Eaton and A. O. Smith pinned), Aerospace & Defense, Engineering & Construction, data-centre
+10. **Industries the research left thin:** ~~Specialty Industrial Machinery (17 companies, empty; only
+   Eaton and A. O. Smith pinned)~~ **done 2026-12-18 (13:00)**, note section 17: 8 more pinned on their own
+   10-K (12 links), 7 in `checked` with none found; ~~Aerospace & Defense~~ **done the same session**,
+   section 18: Boeing pinned, 11 checked; next Engineering & Construction, data-centre
    REITs' electricity, Berkshire and Loews. ~~And the members that inherit an industry link without
    having been read by name.~~ **2026-12-14 (evening):** 22 of them read on their own 10-K and pinned
    (Trane, Johnson Controls, UPS, CSX, Norfolk Southern, Republic, J.B. Hunt, FedEx Freight, Yum,
@@ -188,3 +190,11 @@ The bullets below describe the first two passes where they still hold.
   evidence was a paraphrase; now the page's words. No tie changed. TE's card +19px at both widths.
   Note section 16. Next: queue item 10's thin industries (Specialty Industrial Machinery, Aerospace &
   Defense) or item 2 (log the tie per run).
+- **2026-12-18 (13:00):** queue item 10, Specialty Industrial Machinery. The 15 unread members read on their
+  own current 10-K under a bar written first: 8 pinned (12 links: Emerson, Dover, Ingersoll Rand, Illinois
+  Tool Works, Parker-Hannifin, Generac, Otis, Pentair), 7 none found and in `checked`. Second reader 9
+  confirmed, 3 rewritten down, 0 refuted; a second reader agreed on all 7 none-found. Copper ties 16 -> 20;
+  157 companies linked. Generac's card 443 -> 667px at 375. Note section 17, which also flags four older
+  links (SWK, VRT steel, CARR x2) that read like lists. Then Aerospace & Defense, section 18: Boeing pinned
+  (aluminum and titanium), Howmet and nine more in `checked` (Howmet's "mostly" covers "various other
+  metals"; second reader). Next: Engineering & Construction, or re-reading the four list-like links.

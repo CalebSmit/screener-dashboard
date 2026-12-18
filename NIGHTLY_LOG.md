@@ -16343,3 +16343,72 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
    `python factor_lab.py --fetch --build` aligns the BE-ME file's end month with the rest.
 3. For a later lab Friday: the mega-cap question this note leaves open - does book value add to the yields
    among the largest companies? (experiment 15's size-group files).
+
+## 2026-12-18 (13:00, midday) - QUEUE: the 06:00 entry's Next 1 - `plan/industry-view.md` queue item 10, the industries the research left thin
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-18_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **67 days**; a standing programme, last advanced **0 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 65d. Shipped to readers: 23 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,912 passed / 1 skipped / 0 failed (taken at session start). Mid-session gate 1: 1 failed (`test_dashboard_navigation.py::test_the_workings_csv_redoes_the_arithmetic_on_its_own`) - passed alone and in its module; a race, fixed below. After: **4,912 passed, 1 skipped, 0 failed**. Gate 2 dry run exit 0. Gate 3: no published artifact changed on the branch (`git diff origin/main` on the five files is empty); `node --check` is refused by this session's tool guard, the runner runs it. Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED (twice, after each industry); it printed `ENGINE CHANGED` for `run_screener.py` - the 06:00 session's methodology-paragraph edit, prose, not this session's. Gate 4 clean at the end.
+**Owner queue / rotation:** the 06:00 entry's Next 1, which is the open owner item of 2026-12-13 (commodity ties), queue item 10. No open proposals; `git stash list` empty; no branch held back.
+
+### Did
+- **Specialty Industrial Machinery, read company by company.** The 15 members not yet read on their own
+  filing (Eaton and A. O. Smith were) were fetched at their current 10-K (one request every 1.5 s, no
+  refusal) and read under a bar written into the fetch script before any page was read: the filing calls
+  the commodity a main / major / principal / primary raw material or its most significant exposure, or
+  says its price moved results in a named year. A list does not count (plan rule 4).
+- **8 pinned, 12 links:** Emerson, Dover, Ingersoll Rand, Illinois Tool Works, Parker-Hannifin, Generac,
+  Otis, Pentair (steel, aluminum, copper). **7 none found**, each in `checked` with what its filing does
+  say: AMETEK, Rockwell, IDEX, Xylem, Nordson, Cummins, GE Vernova.
+- **Second reader** (three agents, the filing and the sentence or question only): 9 confirmed, 3 rewritten
+  down (Dover named metals *and components*; Otis's 2024 offset is "commodity prices, primarily steel";
+  Generac's order made plain), 0 refuted; all 7 none-found agreed. Every `evidence` and `seen` fragment is
+  on its page (`... own-filings.py verify`: 0 missing).
+- **Looked at the cards** on the rehearsed page (`2026-12-18-shot-moves-card.py`): Generac 344 -> 459px at
+  1440, 443 -> 667px at 375; Dover 273 -> 407 / 310 -> 554; Xylem unchanged 273 / 310 and still says "No
+  commodity link was found for this industry". No JS error; page 375 wide. The rehearsal's "Industry view:"
+  line: 157 companies with a researched link (149 published), copper 20 (16), crude 44, gas 52, gold 4.
+- **Aerospace & Defense, the same way** (time allowed a second industry of the same queue item): the 12
+  members read on their own 10-K. **Boeing pinned** ("The most important raw materials required for our
+  aerospace products are aluminum ... titanium ... and composites"; second reader confirmed). **Howmet not
+  pinned:** my first reading said its purchase obligations are "mostly aluminum, titanium, cobalt and
+  nickel"; the second reader found "and various other metals" inside the "mostly", so the filing names no
+  main metal - it went to `checked`. Nine more in `checked`, the reader agreeing on all; GE's oil note
+  stands. Boeing's card 273 -> 315px at 1440, 310 -> 394px at 375; Lockheed's still says none found.
+  Rehearsal: 158 companies with a researched link.
+- **A test race fixed:** the workings-CSV test downloaded JPM's file without waiting for
+  `dashboard_detail.js`, whose metric rows the file carries; its module passed the sheet-warm sweep only
+  because a different test in it waits. It now calls `sheet_warm.detail_loaded(page)`. No bar moved.
+- Note sections 17 and 18 (`research/2026-12-13-commodity-ties.md`), plan Progress and queue item 10, and
+  the owner item's lines in `OWNER_FOCUS.md` (item stays open - item 10 is not finished).
+
+### Evidence / research
+- The 15 companies' own 10-Ks (addresses in `industry_links.json` and `data/sec/filings_10b/index.json`);
+  the phrases quoted in note section 17.
+
+### Methodology changed
+- None. Display only (settled row "ctx"; no scoring module reads `industry_links.json`).
+
+### Tried and rejected
+- Linking Xylem, AMETEK and Cummins on their lists (Xylem names seven commodities "commonly used"; Cummins
+  fixes some platinum and palladium prices): none is called a main cost, and rule 4 says a list does not
+  count. A second reader, not told my reading, agreed on all seven.
+- Writing an industry row for either industry: it would describe none of the members whose filings name
+  nothing.
+- Pinning Howmet on its purchase-obligations sentence (above): the page's "mostly" includes "various
+  other metals".
+
+### Set aside
+- 06:00 Next 2 (first-Friday French-file refresh): January, by its own wording.
+- 06:00 Next 3 (book value among mega-caps): a lab Friday's.
+- Note section 17's finding that four older links (SWK, VRT steel, CARR x2) read like lists: a re-read
+  against rule 4 is a session's work of its own; not started.
+- 12-16 Next 3 (APA/DTE/XEL revenue concepts; Piotroski's missing signals): a Monday's research.
+- A third industry (Engineering & Construction): left for the next session rather than squeezed in.
+- Deleting two scratch files the second readers left outside the repo (`AppData\Local\Temp\ctx_extract.py`,
+  `kw_snip.py`, never run): the tool guard asks approval for paths outside the repo.
+
+### Next
+1. `plan/industry-view.md` queue item 10: Engineering & Construction (EME, FIX, J, PWR), then data-centre
+   REITs' electricity (DLR, EQIX), then Berkshire and Loews - by the two 2026-12-18 scripts' method.
+2. Re-read the four list-like links note section 17 names (SWK, VRT steel, CARR x2) against rule 4, not
+   against their sentence.
