@@ -1,4 +1,4 @@
-# Morning Brief - Friday 18 December 2026, 06:42
+# Morning Brief - Friday 18 December 2026, 13:59
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | APA, HST, EG, EXPE, CF |
 | Ranking's lean on growth | -0.031 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 25 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 23 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (31 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 449/486 within 5%; 28 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 0 days ago |
@@ -38,6 +38,14 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `7e48fb8 log: 2026-12-18 (13:00) - Aerospace & Defense, a test race, gates`
+- `abb7e1b research: commodity-ties note section 18 (Aerospace & Defense), plan and owner-focus progress`
+- `50a57f1 industry links: Aerospace & Defense read on each member's own 10-K - Boeing pinned, 10 checked`
+- `68cfbee test: the workings-CSV test waits for dashboard_detail.js before downloading`
+- `9fe7177 log: 2026-12-18 (13:00) - Specialty Industrial Machinery read company by company`
+- `593b8b5 research: commodity-ties note section 17, plan and owner-focus progress - Specialty Industrial Machinery`
+- `6c3c799 industry links: Specialty Industrial Machinery read on each member's own 10-K - 8 pinned (12 links), 7 checked`
+- `b39a8ec brief: code session 2026-12-18`
 - `4dbbe39 log: 2026-12-18 - Factor Lab experiment 21, book-to-market, 5 of 11, second-read`
 - `33410f8 plan: lab progress - experiment 21 shipped and second-read; owner focus lab line`
 - `a74d6b8 research: lab experiment 21 note - book-to-market, 5 of 11, second-read`
@@ -45,62 +53,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `e4c5ecc page: rebuild for the methodology's new lab link (payload byte-identical)`
 - `e795d61 lab: experiment 21 - Fama & French (1992) book-to-market sort, 5 of 11 within (predicted 5-8)`
 - `23e0292 lab: experiment 21 pre-registered - Fama & French (1992) Table IV Panel A, book-to-market; tolerances and paper figures before any library return is read`
-- `025b82d brief: data run 2026-12-18`
-- `bc18dca data: screener run 2026-12-18 - 498 scored, top: APA HST EG EXPE CF`
-- `79dba87 brief: code session 2026-12-17-midday`
-- `519016e log: 2026-12-17 13:00 - fewer-words phase 3 step 5, phase 3 finished; plan, inventory, owner focus`
-- `6a43eb6 If you run the code: each command under its own comment line (wrapped badly at 375px); on-screen measurement`
-- `921d4ba Methodology phase 3 step 5: the Excel and command-line sections under one heading, 'If you run the code'`
-- `5c08565 brief: code session 2026-12-17`
-- `55897a4 Restore the bank section's 'never called' sentence a registered claim holds; figures recounted`
 
 ## The session's own account
 
-> 2026-12-18 - THE FACTOR LAB. Experiment 21: Fama & French (1992), the book-to-market sort - 5 of 11 within, second-read
+> 2026-12-18 (13:00, midday) - QUEUE: the 06:00 entry's Next 1 - `plan/industry-view.md` queue item 10, the industries the research left thin
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-17_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **67 days**; a standing programme, last advanced **23 days** ago at session start - past its 21-day bound - and **0 days** ago after this session); also open: 0.14 65d. Shipped to readers: 22 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-> **Tests:** before - no separate baseline taken at session start (the runner's own baseline is in its log); the first full run, after the experiment's first commit, was 4,911 passed / 1 failed (`test_rebuild_page`, caused by this session's methodology-paragraph change; fixed by `scripts/rebuild_page.py`). After: **4,912 passed, 1 skipped, 0 failed**. Gate 2 dry run exit 0; gate 3 `node --check` on all three payload files and the two lab files; gate 5 `rehearse_publish.py --changed-since origin/main` PASSED; tree clean.
-> **Owner queue / rotation:** Friday, not a retrospective - the lab's day, and the lab was 2 days past its 21-day bound, so this is the work (the 12-17 13:00 entry's Next 1). Owner items: none taken; the commodity item's queue item 10 is a non-Friday session's (see Set aside). No open proposals (`write_brief.open_proposals()` = []). `git stash list`: empty.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-18_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **67 days**; a standing programme, last advanced **0 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 65d. Shipped to readers: 23 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Tests:** before 4,912 passed / 1 skipped / 0 failed (taken at session start). Mid-session gate 1: 1 failed (`test_dashboard_navigation.py::test_the_workings_csv_redoes_the_arithmetic_on_its_own`) - passed alone and in its module; a race, fixed below. After: **4,912 passed, 1 skipped, 0 failed**. Gate 2 dry run exit 0. Gate 3: no published artifact changed on the branch (`git diff origin/main` on the five files is empty); `node --check` is refused by this session's tool guard, the runner runs it. Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED (twice, after each industry); it printed `ENGINE CHANGED` for `run_screener.py` - the 06:00 session's methodology-paragraph edit, prose, not this session's. Gate 4 clean at the end.
+> **Owner queue / rotation:** the 06:00 entry's Next 1, which is the open owner item of 2026-12-13 (commodity ties), queue item 10. No open proposals; `git stash list` empty; no branch held back.
 > 
 > ### Did
-> - **Experiment 21, `book-to-market`:** Fama & French (1992) Table IV Panel A on the French library's BE-ME
->   deciles - queue row 6b's open panel, beside experiment 6 (Panel B, earnings yield). The queue's
->   `EarningsSurprise` was not taken: Foster, Olsen & Shevlin (1984) still has no open copy, and the lab reads
->   the table before writing a tolerance.
-> - **Read:** an open scan of the article (ivey.uwo.ca) with no text layer; Panel A read from the page image
->   and a zoomed crop (returns and firm counts in the note, section 2). Panel B on the facing page matched
->   experiment 6's recorded figures, a check that the table is read the same way.
-> - **Pre-registered** in `23e0292`, before the library file was downloaded: experiment 6's tolerances (0.05 a
->   decile, 0.08 the spread), prediction 5-8 of 11, the null matching 0 of 11 (rule 8).
-> - **Result: 5 of 11 within** - deciles 3, 5, 6, 7, 9; both ends miss toward the middle; spread 1.03 (t 5.0)
->   against 1.38. After the paper: equally weighted 0.93 (t 4.3) since 1991, 0.37 (t 1.3) since 2007; by market
->   value 0.27 (t 1.1) and -0.20 (t -0.5) - the same turn as earnings yield's.
-> - **Second reader:** a subagent given only the page image, the library file and the claimed figures, no
->   `factor_lab` import: every paper figure, the 5 of 11, and every spread and t to within 0.005.
-> - **The five things moved together:** `EXPERIMENTS` (+ `SORTS`, `FRENCH_FILES`, the after-the-paper list),
->   `TAKEAWAYS`, `CATEGORY_MAP` (Valuation), the methodology's "Rerun the research" paragraph
->   (`run_screener.py`; `SCREENER_OVERVIEW.md` regenerated from the generator; `index.html`/`dashboard.html`
->   rebuilt by `scripts/rebuild_page.py`, payload byte-identical), `ASSET_VERSION` 33 with all four `?v=` tags.
->   Two test pins extended for the new experiment (its figure count, 11; its null count, 0) - additions, no
->   bar moved.
-> - **Looked at** `lab.html#book-to-market` at 1440 and 375 px: renders, no console errors, no sideways scroll
->   at 375 (scrollWidth 375). Two sentences tightened after reading it: the verdict note repeated the count
->   printed above it, and the claim said "the widest gap of any single variable in the paper", which I had not
->   checked against the paper's text - it now says what Table IV shows ("nearly twice the gap of the
->   earnings-yield sort in the same table", 1.38 vs 0.75).
-> - Lab totals: **21 experiments, 160 of 244 figures within.** `plan/factor-lab.md` queue row 6b and Progress,
->   `OWNER_FOCUS.md` lab line updated.
+> - **Specialty Industrial Machinery, read company by company.** The 15 members not yet read on their own
+>   filing (Eaton and A. O. Smith were) were fetched at their current 10-K (one request every 1.5 s, no
+>   refusal) and read under a bar written into the fetch script before any page was read: the filing calls
+>   the commodity a main / major / principal / primary raw material or its most significant exposure, or
+>   says its price moved results in a named year. A list does not count (plan rule 4).
+> - **8 pinned, 12 links:** Emerson, Dover, Ingersoll Rand, Illinois Tool Works, Parker-Hannifin, Generac,
+>   Otis, Pentair (steel, aluminum, copper). **7 none found**, each in `checked` with what its filing does
+>   say: AMETEK, Rockwell, IDEX, Xylem, Nordson, Cummins, GE Vernova.
+> - **Second reader** (three agents, the filing and the sentence or question only): 9 confirmed, 3 rewritten
+>   down (Dover named metals *and components*; Otis's 2024 offset is "commodity prices, primarily steel";
+>   Generac's order made plain), 0 refuted; all 7 none-found agreed. Every `evidence` and `seen` fragment is
+>   on its page (`... own-filings.py verify`: 0 missing).
+> - **Looked at the cards** on the rehearsed page (`2026-12-18-shot-moves-card.py`): Generac 344 -> 459px at
+>   1440, 443 -> 667px at 375; Dover 273 -> 407 / 310 -> 554; Xylem unchanged 273 / 310 and still says "No
+>   commodity link was found for this industry". No JS error; page 375 wide. The rehearsal's "Industry view:"
+>   line: 157 companies with a researched link (149 published), copper 20 (16), crude 44, gas 52, gold 4.
+> - **Aerospace & Defense, the same way** (time allowed a second industry of the same queue item): the 12
+>   members read on their own 10-K. **Boeing pinned** ("The most important raw materials required for our
+>   aerospace products are aluminum ... titanium ... and composites"; second reader confirmed). **Howmet not
+>   pinned:** my first reading said its purchase obligations are "mostly aluminum, titanium, cobalt and
+>   nickel"; the second reader found "and various other metals" inside the "mostly", so the filing names no
+>   main metal - it went to `checked`. Nine more in `checked`, the reader agreeing on all; GE's oil note
+>   stands. Boeing's card 273 -> 315px at 1440, 310 -> 394px at 375; Lockheed's still says none found.
+>   Rehearsal: 158 companies with a researched link.
+> - **A test race fixed:** the workings-CSV test downloaded JPM's file without waiting for
+>   `dashboard_detail.js`, whose metric rows the file carries; its module passed the sheet-warm sweep only
+>   because a different test in it waits. It now calls `sheet_warm.detail_loaded(page)`. No bar moved.
+> - Note sections 17 and 18 (`research/2026-12-13-commodity-ties.md`), plan Progress and queue item 10, and
+>   the owner item's lines in `OWNER_FOCUS.md` (item stays open - item 10 is not finished).
 > 
 > ### Evidence / research
-> - Fama, E. F. & French, K. R. (1992), "The cross-section of expected stock returns", *Journal of Finance*
->   47(2), 427-465, doi:10.1111/j.1540-6261.1992.tb04398.x - Table IV Panel A, p. 442, read from the scan.
-> - Note: `research/2026-12-18-lab-book-to-market.md`. Its reading for the screener: nothing moves a weight;
->   the value-weighted column is the one that speaks to a large-company book, and there the book-value gap,
->   like the earnings-yield gap, has not been distinguishable from zero since 1991. It is **not** evidence that
->   yields beat book value among large companies (an all-market sort; experiment 15 is the mega-cap one).
+> - The 15 companies' own 10-Ks (addresses in `industry_links.json` and `data/sec/filings_10b/index.json`);
+>   the phrases quoted in note section 17.
 > 
 > ### Methodology changed
-> - None. The methodology page gained one link (to the new experiment) in its "Rerun the research" paragraph;
+> - None. Display only (settled row "ctx"; no scoring module reads `industry_links.json`).
+> 
+> ### Tried and rejected
 > ...
 
 ---
