@@ -58,6 +58,7 @@ FRENCH_FILES = {
     "variance_portfolios": ("Portfolios_Formed_on_VAR_CSV.zip", "Value Weighted Returns -- Monthly"),
     "residual_variance_portfolios": ("Portfolios_Formed_on_RESVAR_CSV.zip", "Value Weighted Returns -- Monthly"),
     "earnings_yield_portfolios": ("Portfolios_Formed_on_E-P_CSV.zip", "Value Weight Returns -- Monthly"),
+    "book_to_market_portfolios": ("Portfolios_Formed_on_BE-ME_CSV.zip", "Value Weight Returns -- Monthly"),
     "beta_portfolios": ("Portfolios_Formed_on_BETA_CSV.zip", "Value Weighted Returns -- Monthly"),
     "profitability_portfolios": ("Portfolios_Formed_on_OP_CSV.zip", "Average Value Weight Returns -- Monthly"),
     "cash_flow_yield_portfolios": ("Portfolios_Formed_on_CF-P_CSV.zip", "Value Weight Returns -- Monthly"),
@@ -99,6 +100,10 @@ SORTS = {
                                  "columns": [0, 1, 2, 3, 4]},
     # the file's last ten columns are the deciles; the first is companies with losses
     "earnings-yield": {"file": "earnings_yield_portfolios", "ew": "Equal Weight Returns -- Monthly",
+                       "columns": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18]},
+    # the same layout as earnings yield: negative book equity first, then terciles, quintiles and
+    # the ten deciles (experiment 21, Fama & French 1992 Table IV Panel A)
+    "book-to-market": {"file": "book_to_market_portfolios", "ew": "Equal Weight Returns -- Monthly",
                        "columns": [9, 10, 11, 12, 13, 14, 15, 16, 17, 18]},
     # five quintiles first, then the ten deciles
     "market-beta": {"file": "beta_portfolios", "ew": "Equal Weighted Returns -- Monthly",
@@ -3432,6 +3437,119 @@ IDIOSYNCRATIC_VOL = {
 }
 
 EXPERIMENTS.append(IDIOSYNCRATIC_VOL)
+
+
+# Experiment 21 (2026-12-18, 06:00 session): Fama & French (1992), Table IV Panel A - stocks sorted
+# on book-to-market equity. Experiment 6 reran Panel B of the same table (earnings yield) and its
+# record listed this panel as still open (plan/factor-lab.md queue row 6b). Same paper, same table,
+# same construction differences, so the same tolerances as experiment 6: 0.05 a decile, 0.08 the
+# spread.
+#
+# Written BEFORE the comparison was run. What had been seen first, disclosed: the paper's Table IV
+# (printed page 442; the open copy is a scan with no text layer, so the figures were read from the
+# page image and checked on a zoomed crop); experiment 6's result on Panel B (7 of 11 within, the
+# misses at the two ends). No return in the library's book-to-market file had been read, and the
+# file had not been downloaded.
+#
+# The paper splits the lowest and highest tenths in half (1A/1B, 10A/10B); as in experiment 6 they
+# are combined by the paper's own average number of firms: decile 1 = (0.30 x 89 + 0.67 x 98) / 187
+# = 0.494; decile 10 = (1.92 x 120 + 1.83 x 117) / 237 = 1.876; spread 1.382.
+#
+# Expected beforehand: the same shape as experiment 6 - the middle deciles within, the two ends and
+# the spread the likeliest to miss, because the paper draws its dividing lines across all its stocks
+# and drops financial companies, while the library draws them on New York Stock Exchange stocks and
+# keeps financials (and defines book equity as Fama & French 1993 do). A spread narrower than the
+# paper's 1.38 is the likelier direction. Prediction: 5 to 8 of 11 within.
+#
+# Rule 8: the null (every decile at the paper's average, 1.225) is 0.055 from the fifth decile and
+# 0.075 from the sixth, so it matches none of the 11 figures.
+BOOK_TO_MARKET = {
+    "id": "book-to-market",
+    "group": "Value",
+    "kind": "sort",
+    "topic": "Valuation",
+    "title": "Does a high book-to-market pay?",
+    "tab": "Book-to-market",
+    "paper": {
+        "authors": "Eugene F. Fama and Kenneth R. French",
+        "year": 1992,
+        "title": "The cross-section of expected stock returns",
+        "journal": "Journal of Finance 47(2), 427-465",
+        "doi": "10.1111/j.1540-6261.1992.tb04398.x",
+    },
+    "claim": ("Sorting companies into ten groups by book value of equity divided by market value, the "
+              "group with the highest book-to-market averaged about 1.9% a month from 1963 to 1990 and "
+              "the group with the lowest about 0.5%, rising step by step in between - the widest gap "
+              "of any single variable in the paper."),
+    "reference": {
+        "source": ("The published article, Table IV, Panel A (page 442): average monthly returns of "
+                   "portfolios formed on book-to-market equity, equal-weighted, July 1963 to December "
+                   "1990. The paper splits the lowest and highest tenths in half; those halves are "
+                   "combined here by the number of firms in each."),
+        "start": "196307", "end": "199012", "weighting": "ew",
+        "tolerances_written": "before",
+        "figures": [
+            {"key": "mean1", "label": "Lowest book-to-market: average month (%)", "paper": 0.494, "tolerance": 0.05, "where": "Table IV A (its two halves, averaged by number of firms)"},
+            {"key": "mean2", "label": "Book-to-market decile 2: average month (%)", "paper": 0.87, "tolerance": 0.05, "where": "Table IV A"},
+            {"key": "mean3", "label": "Book-to-market decile 3: average month (%)", "paper": 0.97, "tolerance": 0.05, "where": "Table IV A"},
+            {"key": "mean4", "label": "Book-to-market decile 4: average month (%)", "paper": 1.04, "tolerance": 0.05, "where": "Table IV A"},
+            {"key": "mean5", "label": "Book-to-market decile 5: average month (%)", "paper": 1.17, "tolerance": 0.05, "where": "Table IV A"},
+            {"key": "mean6", "label": "Book-to-market decile 6: average month (%)", "paper": 1.30, "tolerance": 0.05, "where": "Table IV A"},
+            {"key": "mean7", "label": "Book-to-market decile 7: average month (%)", "paper": 1.44, "tolerance": 0.05, "where": "Table IV A"},
+            {"key": "mean8", "label": "Book-to-market decile 8: average month (%)", "paper": 1.50, "tolerance": 0.05, "where": "Table IV A"},
+            {"key": "mean9", "label": "Book-to-market decile 9: average month (%)", "paper": 1.59, "tolerance": 0.05, "where": "Table IV A"},
+            {"key": "mean10", "label": "Highest book-to-market: average month (%)", "paper": 1.876, "tolerance": 0.05, "where": "Table IV A (its two halves, averaged by number of firms)"},
+            {"key": "spread", "label": "Highest book-to-market minus lowest, a month (%)", "paper": 1.382, "tolerance": 0.08, "where": "Table IV A, derived"},
+        ],
+    },
+    "verdict_note": "",
+    "sort": {
+        "data": "book-to-market",
+        "groups": ["Lowest book-to-market", "Decile 2", "Decile 3", "Decile 4", "Decile 5", "Decile 6", "Decile 7", "Decile 8", "Decile 9", "Highest book-to-market"],
+        "ends": ["lowest book-to-market", "highest"],
+        "low": "group with the lowest book-to-market", "high": "group with the highest",
+        "spread": "Highest book-to-market minus lowest",
+        "accent": [9],
+        "key_accent": "The highest book-to-market - the cheap end on book value",
+        "key_rest": "The other nine groups",
+        "chart": "by book-to-market",
+        "presets": [["The paper · 1963–1990", "196307", "199012"],
+                    ["After the paper · 1991–now", "199101", "LAST"],
+                    ["Since 2007", "200701", "LAST"], ["Everything", "FIRST", "LAST"]],
+        "weightings": [["ew", "Equally · paper"], ["vw", "By market value"]],
+    },
+    "conditions": [
+        ["Portfolios", "Each June, companies with positive book equity are put in one of ten groups by "
+                       "book equity for the last fiscal year divided by market value at the end of "
+                       "December."],
+        ["Data", "Kenneth R. French's Data Library, \"Portfolios Formed on Book-to-Market\". The dividing "
+                 "lines between the groups are set on New York Stock Exchange stocks only."],
+        ["Weighting", "Equal-weighted, as in the paper's table. The value-weighted version is one "
+                      "click away."],
+        ["Left out", "Companies with negative book equity. The library reports them as a separate "
+                     "group; they are not shown here."],
+        ["Costs", "None. These are paper portfolios."],
+    ],
+    "open_details": [
+        "The paper draws the lines between groups across all the stocks in its sample and leaves out "
+        "financial companies; the library draws them on New York Stock Exchange stocks and keeps "
+        "financials. The end groups are where that matters most.",
+        "The lowest and highest tenths are combined from the paper's halves by its own count of firms, "
+        "which approximates what it would have printed for the whole tenth.",
+        "The paper's copy read here is a scan with no text layer; the figures were read from the page "
+        "image.",
+        "The paper's main result on book-to-market is in its regressions: with size, book-to-market "
+        "absorbs the roles of leverage and earnings yield. That is not reproduced here.",
+    ],
+    "in_the_screener": (
+        "The screener gives book-to-market no weight for most companies: its Valuation category is built "
+        "from earnings, cash flow and sales against the value of the whole business, compared within "
+        "sectors. Price-to-book carries weight only for banks, whose book value is most of what they "
+        "own. Set this sort beside the earnings-yield one from the same table to see why the screener "
+        "leans on the yields."),
+}
+
+EXPERIMENTS.append(BOOK_TO_MARKET)
 
 
 # One sentence per experiment for the lab's front page. Each is a statement about what the
