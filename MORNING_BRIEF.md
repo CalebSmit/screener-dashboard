@@ -1,4 +1,4 @@
-# Morning Brief - Friday 18 December 2026, 02:34
+# Morning Brief - Friday 18 December 2026, 06:42
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | APA, HST, EG, EXPE, CF |
 | Ranking's lean on growth | -0.031 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 22 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 25 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (31 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 449/486 within 5%; 28 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 0 days ago |
@@ -34,10 +34,18 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 ## Things that needed attention
 
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
-- GATE 5 note: ENGINE CHANGED since run f6119fddb924 was scored (run_screener.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
+- GATE 5 note: ENGINE CHANGED since run 585a887cae6d was scored (run_screener.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `4dbbe39 log: 2026-12-18 - Factor Lab experiment 21, book-to-market, 5 of 11, second-read`
+- `33410f8 plan: lab progress - experiment 21 shipped and second-read; owner focus lab line`
+- `a74d6b8 research: lab experiment 21 note - book-to-market, 5 of 11, second-read`
+- `9a7000a lab: experiment 21's claim says only what Table IV shows; verdict note no longer repeats the count`
+- `e4c5ecc page: rebuild for the methodology's new lab link (payload byte-identical)`
+- `e795d61 lab: experiment 21 - Fama & French (1992) book-to-market sort, 5 of 11 within (predicted 5-8)`
+- `23e0292 lab: experiment 21 pre-registered - Fama & French (1992) Table IV Panel A, book-to-market; tolerances and paper figures before any library return is read`
+- `025b82d brief: data run 2026-12-18`
 - `bc18dca data: screener run 2026-12-18 - 498 scored, top: APA HST EG EXPE CF`
 - `79dba87 brief: code session 2026-12-17-midday`
 - `519016e log: 2026-12-17 13:00 - fewer-words phase 3 step 5, phase 3 finished; plan, inventory, owner focus`
@@ -45,59 +53,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `921d4ba Methodology phase 3 step 5: the Excel and command-line sections under one heading, 'If you run the code'`
 - `5c08565 brief: code session 2026-12-17`
 - `55897a4 Restore the bank section's 'never called' sentence a registered claim holds; figures recounted`
-- `95b815e log: 2026-12-17 06:00 - fewer-words step 4, a false Design decisions line fixed`
-- `e5cd3b2 Design decisions no longer calls Valuation and Quality 'the two most robust factors'`
-- `597a412 Methodology phase 3 step 4: Bank-specific scoring, Defensibility, Design decisions in fewer words`
-- `8e5bb67 brief: data run 2026-12-17`
-- `269eb27 data: screener run 2026-12-17 - 498 scored, top: HST APA EG EXPE CF`
 
 ## The session's own account
 
-> 2026-12-17 (13:00, midday) - QUEUE: "fewer words" phase 3 step 5, the 06:00 entry's Next 2 - phase 3 finished
+> 2026-12-18 - THE FACTOR LAB. Experiment 21: Fama & French (1992), the book-to-market sort - 5 of 11 within, second-read
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-17_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-17_020002.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (69 rows, but overlapping windows are not independent; 185 rows across all horizons), newest 1m run date 2026-11-16 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **66 days**; a standing programme, last advanced **22 days** ago per `plan/factor-lab.md` (bound 21) - **past its 21-day bound**); also open: 0.14 64d. Shipped to readers: 26 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-> (Health line run again at the end names `origin/nightly/2026-12-17` as held back: that is this session's own pushed branch, waiting for the runner's gates - not refused work.)
-> **Tests:** before 4911 passed / 1 skipped (GREEN, 332 s); after 4912 passed / 1 skipped (+1: the new section's
-> budget). Dry run exit 0 before and after; rehearsal (gate 5) PASSED; payload byte-identical (`rebuild_page.py`).
-> **Owner queue / rotation:** a second session; carried on from the 06:00 entry's Next 2 (Next 1 is Friday's lab).
-> Stash list empty; no open proposals; no owner session. The lab is past its 21-day bound by one day: its day is
-> tomorrow (Friday 2026-12-18, not a retrospective), so a Thursday session has not deferred it - the 06:00 entry
-> counted the streak at 1, and this session does not add to it under the 2026-11-17 standing-programme rule.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-17_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **67 days**; a standing programme, last advanced **23 days** ago at session start - past its 21-day bound - and **0 days** ago after this session); also open: 0.14 65d. Shipped to readers: 22 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Tests:** before - no separate baseline taken at session start (the runner's own baseline is in its log); the first full run, after the experiment's first commit, was 4,911 passed / 1 failed (`test_rebuild_page`, caused by this session's methodology-paragraph change; fixed by `scripts/rebuild_page.py`). After: **4,912 passed, 1 skipped, 0 failed**. Gate 2 dry run exit 0; gate 3 `node --check` on all three payload files and the two lab files; gate 5 `rehearse_publish.py --changed-since origin/main` PASSED; tree clean.
+> **Owner queue / rotation:** Friday, not a retrospective - the lab's day, and the lab was 2 days past its 21-day bound, so this is the work (the 12-17 13:00 entry's Next 1). Owner items: none taken; the commodity item's queue item 10 is a non-Friday session's (see Set aside). No open proposals (`write_brief.open_proposals()` = []). `git stash list`: empty.
 > 
 > ### Did
-> - **"Fewer words" phase 3 step 5 (`plan/methodology-fewer-words.md`) - DONE, and with it phase 3.** Pins
->   measured before any cut (`research/measurements/2026-12-17-step5-pins.py`: 917 words in the five sections,
->   175 pinned), then each pinned phrase read with its test (`overview.workbook_sheets`,
->   `overview.factor_correlation`, the liquidity-bar test). Portfolio construction, Outputs, Factor-exposure
->   diagnostics, Reproducibility and Running it yourself are one closing section, **"If you run the code"**,
->   whose five sub-headings open (`METHOD_SUBHEADS`). Words in the document **917 -> 639**; Methodology
->   15,288 -> 15,010. On screen (`research/measurements/2026-12-17-step5-on-screen.py`, committed page vs
->   rebuilt): the section opens to 34 words and five headings; everything opened **872 -> 614 words,
->   3,089 -> 1,933px at 1440 and 4,916 -> 3,187px at 375**; scrollWidth 1440 / 375. Looked at both widths:
->   at 1440 a clean list of five headings under the contents rail's new last entry; at 375 the command block's
->   inline comments wrapped mid-command, so each comment now sits on its own line (as the old block had).
->   What went: the sheet descriptions that retold Defensibility (each now points to it), run artifacts said
->   twice, the sheet count said twice, the regression's separate code block. Budget 650 in
->   `METHOD_SECTION_BUDGETS`.
-> - **An overclaim fixed on the way:** the factor-exposure regression's alpha was "returns not explained by
->   any known factor (genuine stock selection skill)". On a page whose framing is a teaching tool with no
->   return claim (0.15, `research/2026-11-19-what-the-ranking-is-for.md`), and with no regression ever run on
->   a window long enough to tell skill from luck, that parenthesis says what the regression cannot. It is now
->   "the return those six do not explain".
-> - `plan/dashboard-inventory.md` (the Methodology's section list, `METHOD_SUBHEADS`), the plan's Progress and
->   `OWNER_FOCUS.md` updated. The fewer-words item stays open only for phase 4, which is the owner's choice.
+> - **Experiment 21, `book-to-market`:** Fama & French (1992) Table IV Panel A on the French library's BE-ME
+>   deciles - queue row 6b's open panel, beside experiment 6 (Panel B, earnings yield). The queue's
+>   `EarningsSurprise` was not taken: Foster, Olsen & Shevlin (1984) still has no open copy, and the lab reads
+>   the table before writing a tolerance.
+> - **Read:** an open scan of the article (ivey.uwo.ca) with no text layer; Panel A read from the page image
+>   and a zoomed crop (returns and firm counts in the note, section 2). Panel B on the facing page matched
+>   experiment 6's recorded figures, a check that the table is read the same way.
+> - **Pre-registered** in `23e0292`, before the library file was downloaded: experiment 6's tolerances (0.05 a
+>   decile, 0.08 the spread), prediction 5-8 of 11, the null matching 0 of 11 (rule 8).
+> - **Result: 5 of 11 within** - deciles 3, 5, 6, 7, 9; both ends miss toward the middle; spread 1.03 (t 5.0)
+>   against 1.38. After the paper: equally weighted 0.93 (t 4.3) since 1991, 0.37 (t 1.3) since 2007; by market
+>   value 0.27 (t 1.1) and -0.20 (t -0.5) - the same turn as earnings yield's.
+> - **Second reader:** a subagent given only the page image, the library file and the claimed figures, no
+>   `factor_lab` import: every paper figure, the 5 of 11, and every spread and t to within 0.005.
+> - **The five things moved together:** `EXPERIMENTS` (+ `SORTS`, `FRENCH_FILES`, the after-the-paper list),
+>   `TAKEAWAYS`, `CATEGORY_MAP` (Valuation), the methodology's "Rerun the research" paragraph
+>   (`run_screener.py`; `SCREENER_OVERVIEW.md` regenerated from the generator; `index.html`/`dashboard.html`
+>   rebuilt by `scripts/rebuild_page.py`, payload byte-identical), `ASSET_VERSION` 33 with all four `?v=` tags.
+>   Two test pins extended for the new experiment (its figure count, 11; its null count, 0) - additions, no
+>   bar moved.
+> - **Looked at** `lab.html#book-to-market` at 1440 and 375 px: renders, no console errors, no sideways scroll
+>   at 375 (scrollWidth 375). Two sentences tightened after reading it: the verdict note repeated the count
+>   printed above it, and the claim said "the widest gap of any single variable in the paper", which I had not
+>   checked against the paper's text - it now says what Table IV shows ("nearly twice the gap of the
+>   earnings-yield sort in the same table", 1.38 vs 0.75).
+> - Lab totals: **21 experiments, 160 of 244 figures within.** `plan/factor-lab.md` queue row 6b and Progress,
+>   `OWNER_FOCUS.md` lab line updated.
 > 
 > ### Evidence / research
-> - None new: a text edit justified by the owner's 2026-12-09 direction and the plan; the alpha wording rests on
->   the 0.15 decision.
+> - Fama, E. F. & French, K. R. (1992), "The cross-section of expected stock returns", *Journal of Finance*
+>   47(2), 427-465, doi:10.1111/j.1540-6261.1992.tb04398.x - Table IV Panel A, p. 442, read from the scan.
+> - Note: `research/2026-12-18-lab-book-to-market.md`. Its reading for the screener: nothing moves a weight;
+>   the value-weighted column is the one that speaks to a large-company book, and there the book-value gap,
+>   like the earnings-yield gap, has not been distinguishable from zero since 1991. It is **not** evidence that
+>   yields beat book value among large companies (an all-market sort; experiment 15 is the mega-cap one).
 > 
 > ### Methodology changed
-> - None. Methodology text only; no weight, metric or threshold.
-> 
-> ### Tried and rejected
-> - Deleting the five sections: the plan forbids removing a section rather than folding it, and the workbook
->   sheets carry two registered claims.
-> - Each workbook sheet as its own `###` heading under the new section: with `METHOD_SUBHEADS` every `h3` opens,
+> - None. The methodology page gained one link (to the new experiment) in its "Rerun the research" paragraph;
 > ...
 
 ---
