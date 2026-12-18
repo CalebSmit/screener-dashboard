@@ -517,7 +517,7 @@ MISSING = -99.0                      # the library marks missing data -99.99 or 
 # 32 = the December 2026 library refresh (September 2026 added to every series). No shape changed, but
 #      lab_data.js carries each experiment's expected result and the parts carry the series, so a
 #      browser holding the old one must not meet the new other.
-ASSET_VERSION = 32
+ASSET_VERSION = 33
 
 # Trading-day windows the page offers for the volatility forecast. 126 is the paper's.
 VOL_WINDOWS = (21, 63, 126, 252)
@@ -3502,7 +3502,10 @@ BOOK_TO_MARKET = {
             {"key": "spread", "label": "Highest book-to-market minus lowest, a month (%)", "paper": 1.382, "tolerance": 0.08, "where": "Table IV A, derived"},
         ],
     },
-    "verdict_note": "",
+    "verdict_note": ("Five of eleven, at the bottom of the five to eight predicted before the run. The middle "
+                     "groups match; both ends and the gap miss, in the direction expected: the rise from group "
+                     "to group reproduces, but the gap between the ends is about 1.03% a month against the "
+                     "paper's 1.38%."),
     "sort": {
         "data": "book-to-market",
         "groups": ["Lowest book-to-market", "Decile 2", "Decile 3", "Decile 4", "Decile 5", "Decile 6", "Decile 7", "Decile 8", "Decile 9", "Highest book-to-market"],
@@ -3510,7 +3513,7 @@ BOOK_TO_MARKET = {
         "low": "group with the lowest book-to-market", "high": "group with the highest",
         "spread": "Highest book-to-market minus lowest",
         "accent": [9],
-        "key_accent": "The highest book-to-market - the cheap end on book value",
+        "key_accent": "The highest book-to-market - the end the value factor holds",
         "key_rest": "The other nine groups",
         "chart": "by book-to-market",
         "presets": [["The paper · 1963–1990", "196307", "199012"],
@@ -3623,6 +3626,10 @@ TAKEAWAYS = {
                  "year in the paper's years, equally weighted - below the paper's 21.4% and outside its "
                  "tolerance, because the public construction's weak end lost nothing. Unusually here, the "
                  "gap survived the paper: about 5% a year since, and 6-7% since 2007."),
+    "book-to-market": ("Returns rose with book-to-market in the paper's sample, by about three-quarters of the "
+                       "paper's gap between the ends, and equally weighted the gap held for decades after it. "
+                       "Since 2007 it cannot be told from zero, and weighted by market value it has been below "
+                       "zero - the same turn as earnings yield's."),
     "market-beta": ("From the lowest-beta group to the highest, average returns were flat in the paper's "
                     "sample, and the difference has not been distinguishable from zero since - while the "
                     "highest-beta group has been about twice as volatile."),
@@ -3634,10 +3641,10 @@ TAKEAWAYS = {
 # exists, and every category of the screener's config appears exactly once.
 CATEGORY_MAP = [
     {"category": "Valuation", "key": "valuation",
-     "experiments": ["earnings-yield", "cash-flow-yield", "value-and-momentum", "five-factors", "big-and-small", "largest-fifth",
+     "experiments": ["earnings-yield", "cash-flow-yield", "book-to-market", "value-and-momentum", "five-factors", "big-and-small", "largest-fifth",
                      "replication-crisis"],
-     "has": "Stocks sorted by earnings yield and by cash-flow yield, and the value factor (book value "
-            "against price).",
+     "has": "Stocks sorted by earnings yield, by cash-flow yield and by book-to-market, and the value "
+            "factor (book value against price).",
      "gap": "The screener's heaviest valuation measure is free cash flow (after capital spending) against "
             "the value of the whole business, compared within sectors. The public sorts use cash flow "
             "before capital spending against the shares alone, across the whole market."},
@@ -3859,7 +3866,7 @@ def after_the_paper(mom: dict, market: dict, factors: dict, size: dict, sorts: d
         cell(a["small_big"]["mean"], len(a["months"]), a["small_big"]["t"]),
         cell(b["small_big"]["mean"], len(b["months"]), b["small_big"]["t"]))
 
-    for exp_id, sign in (("low-volatility", -1), ("idiosyncratic-volatility", -1), ("earnings-yield", 1), ("market-beta", 0),
+    for exp_id, sign in (("low-volatility", -1), ("idiosyncratic-volatility", -1), ("earnings-yield", 1), ("book-to-market", 1), ("market-beta", 0),
                          ("profitability", 1), ("cash-flow-yield", 1), ("accruals", 1), ("asset-growth", 1),
                          ("piotroski", 1), ("revisions", 1), ("mohanram", 1)):
         x = exps[exp_id]
