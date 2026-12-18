@@ -676,5 +676,31 @@ published run); copper ties 20 (16), crude 44, gas 52, gold 4, as published. Car
 published -> rehearsed (`2026-12-18-shot-moves-card.py`): Generac 344 -> 459 / 443 -> 667px, Dover
 273 -> 407 / 310 -> 554px, Xylem 273 / 310 unchanged; the page stays 375 wide. Display only.
 
-**Still left in queue item 10:** Aerospace & Defense (12 members, empty row; GE checked), Engineering &
-Construction (4), data-centre REITs' electricity, Berkshire and Loews.
+**Still left in queue item 10:** Engineering & Construction (4), data-centre REITs' electricity, Berkshire
+and Loews (Aerospace & Defense: section 18).
+
+## 18. Aerospace & Defense, read company by company (the same session)
+
+The 12 members of the run, read on their current 10-K by the same script and the same bar
+(`2026-12-18-aerospace-defense-own-filings.py`; "titanium" and "fuel" added to the search words before a
+page was read). GE was already in `checked` for oil (its customers' fuel, not its own cost); its 10-K
+names no main raw material either, so its note stands.
+
+- **Pinned (1): Boeing** - "The most important raw materials required for our aerospace products are
+  aluminum ... titanium ... and composites". Second reader: confirmed.
+- **Not pinned: Howmet.** The first reading proposed "raw material purchase commitments are mostly
+  aluminum, titanium, cobalt and nickel". The second reader found the page says "consist mostly of
+  aluminum, titanium, cobalt, nickel, *and various other metals*" - "mostly" covers the whole list, so it
+  names no main metal. It goes to `checked` with the page's words; the bar is not bent for a company whose
+  business is plainly metal parts.
+- **None found (9 more, all in `checked`)**, a second reader agreeing on every one: Lockheed (aluminum,
+  titanium, specialty steel are "other important materials ... on which certain of our products rely"),
+  RTX (six metals sourced abroad; its 2024 titanium charges came from changing suppliers under sanctions,
+  not a price), General Dynamics (expects no material impact from commodity prices), L3Harris (metals in a
+  list), Northrop, Huntington Ingalls, TransDigm, Textron (none named), Axon (petroleum-based components,
+  not called a main cost).
+
+**What changed for a reader:** Boeing's card gains a link (273 -> 315px at 1440, 310 -> 394px at 375). The
+industry row stays empty, so the other 11 cards still say "No commodity link was found for this
+industry" - now true of each company's own filing as well as the row. No price series added (aluminum and
+titanium have none; plan rule 5). The rehearsal's line: 158 companies with a researched link.

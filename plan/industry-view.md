@@ -120,7 +120,8 @@ The bullets below describe the first two passes where they still hold.
    soybeans, lumber): rule 5.
 10. **Industries the research left thin:** ~~Specialty Industrial Machinery (17 companies, empty; only
    Eaton and A. O. Smith pinned)~~ **done 2026-12-18 (13:00)**, note section 17: 8 more pinned on their own
-   10-K (12 links), 7 in `checked` with none found; next Aerospace & Defense, Engineering & Construction, data-centre
+   10-K (12 links), 7 in `checked` with none found; ~~Aerospace & Defense~~ **done the same session**,
+   section 18: Boeing pinned, 11 checked; next Engineering & Construction, data-centre
    REITs' electricity, Berkshire and Loews. ~~And the members that inherit an industry link without
    having been read by name.~~ **2026-12-14 (evening):** 22 of them read on their own 10-K and pinned
    (Trane, Johnson Controls, UPS, CSX, Norfolk Southern, Republic, J.B. Hunt, FedEx Freight, Yum,
@@ -194,4 +195,6 @@ The bullets below describe the first two passes where they still hold.
   Tool Works, Parker-Hannifin, Generac, Otis, Pentair), 7 none found and in `checked`. Second reader 9
   confirmed, 3 rewritten down, 0 refuted; a second reader agreed on all 7 none-found. Copper ties 16 -> 20;
   157 companies linked. Generac's card 443 -> 667px at 375. Note section 17, which also flags four older
-  links (SWK, VRT steel, CARR x2) that read like lists. Next: Aerospace & Defense.
+  links (SWK, VRT steel, CARR x2) that read like lists. Then Aerospace & Defense, section 18: Boeing pinned
+  (aluminum and titanium), Howmet and nine more in `checked` (Howmet's "mostly" covers "various other
+  metals"; second reader). Next: Engineering & Construction, or re-reading the four list-like links.

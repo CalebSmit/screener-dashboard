@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "logs" / "rehearse-publish" / "site" / "dashboard.html"
 OUT = ROOT / "logs" / "design"
 WIDTHS = {"desktop": (1440, 1000), "mobile": (375, 812)}
-TICKERS = ("GNRC", "DOV", "XYL")
+TICKERS = tuple(sys.argv[2].split(",")) if len(sys.argv) > 2 else ("GNRC", "DOV", "XYL")
 
 
 def main():
