@@ -272,11 +272,12 @@
      "driver": "sugar",
      "key": null,
      "role": "buys",
-     "why": "Sugar is purchased in large quantities for candy, chocolate and biscuits.",
+     "why": "Sugar is among its most significant raw material requirements, beside cocoa.",
      "source": "https://www.sec.gov/Archives/edgar/data/0000047111/000162828026008586/hsy-20251231.htm",
      "source_name": "Hershey 10-K",
-     "evidence": "We also use substantial quantities of sugar, corn products",
-     "second_reader": "confirmed"
+     "evidence": "Our most significant raw material requirements include cocoa products, sugar, corn products, dairy products, wheat, peanuts and almonds.",
+     "second_reader": "confirmed after re-pinning (2026-12-19, section 24)",
+     "seen": "Our most significant raw material requirements include cocoa products, sugar, corn products, dairy products, wheat, peanuts and almonds."
     }
    ]
   },
@@ -686,18 +687,6 @@
   },
   "Packaged Foods": {
    "links": [
-    {
-     "driver": "wheat, oats and corn",
-     "key": null,
-     "role": "buys",
-     "why": "Grains (wheat, oats and corn) and meat are among the principal raw materials it uses.",
-     "source": "https://www.sec.gov/Archives/edgar/data/40704/000162828026046466/gis-20260531.htm",
-     "source_name": "General Mills 10-K (fiscal 2026)",
-     "evidence": "The principal raw materials that we use are grains (wheat, oats, and corn), meat, vegetable oils, sugar, veget",
-     "second_reader": "confirmed",
-     "seen": "The principal raw materials that we use are grains (wheat, oats, and corn), meat, vegetable oils, sugar, vegetables, fruits, nuts",
-     "was_source": "https://s29.q4cdn.com/993087495/files/doc_financials/2025/ar/GIS009_10K_2025_Bookmarked.pdf"
-    },
     {
      "driver": "dairy products",
      "key": null,
@@ -2218,19 +2207,7 @@
    ]
   },
   "GIS": {
-   "links": [
-    {
-     "driver": "grains and meat",
-     "key": null,
-     "role": "buys",
-     "why": "Grains (wheat, oats and corn) and meat are among the principal raw materials it uses.",
-     "source": "https://www.sec.gov/Archives/edgar/data/40704/000162828026046466/gis-20260531.htm",
-     "source_name": "General Mills 10-K (fiscal 2026)",
-     "evidence": "The principal raw materials that we use are grains (wheat, oats, and corn), meat, vegetable oils, sugar, veget",
-     "second_reader": "confirmed",
-     "seen": "The principal raw materials that we use are grains (wheat, oats, and corn), meat, vegetable oils, sugar, vegetables, fruits, nuts"
-    }
-   ]
+   "links": []
   },
   "GM": {
    "links": [
@@ -2332,24 +2309,12 @@
      "driver": "pork",
      "key": null,
      "role": "buys",
-     "why": "Pork is one of its principal raw materials.",
+     "why": "Pork is one of its principal raw materials; favorable pork input costs raised its fiscal 2026 gross margin.",
      "source": "https://www.sec.gov/Archives/edgar/data/48465/000004846526000071/hrl-20261025.htm",
      "source_name": "Hormel Foods 10-K (fiscal 2026)",
-     "evidence": "principal raw materials used by the Company include pork, turkey, beef",
-     "second_reader": "confirmed after rewording",
-     "seen": "The principal raw materials used by the Company include pork, turkey, beef, chicken, and nuts.",
-     "was_source": "https://www.sec.gov/Archives/edgar/data/48465/000004846525000059/hrl-20251026.htm"
-    },
-    {
-     "driver": "feed grain",
-     "key": null,
-     "role": "buys",
-     "why": "It raises turkeys, so grain feed prices change its production costs.",
-     "source": "https://www.sec.gov/Archives/edgar/data/48465/000004846526000071/hrl-20261025.htm",
-     "source_name": "Hormel Foods 10-K (fiscal 2026)",
-     "evidence": "raising turkeys are subject to fluctuations in input costs, including grain prices",
-     "second_reader": "confirmed",
-     "seen": "Production costs from raising turkeys are subject to fluctuations in input costs, including grain prices and fuel costs.",
+     "evidence": "The principal raw materials used by the Company include pork, turkey, beef, chicken, and nuts.",
+     "second_reader": "confirmed after re-pinning (2026-12-19, section 24)",
+     "seen": "Gross profit as a percent of net sales increased to 16.0 percent from 15.6 percent in the prior year, as favorable pork input costs were partially offset by higher beef input costs",
      "was_source": "https://www.sec.gov/Archives/edgar/data/48465/000004846525000059/hrl-20251026.htm"
     }
    ]
@@ -4073,7 +4038,8 @@
   "DOV": "No main commodity named: it uses 'a wide variety of raw materials, primarily metals and semi-processed or finished components', and 'commodity pricing can be volatile, particularly for various grades of steel, copper, aluminum and select other commodities' - a list (https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm).",
   "APH": "No main commodity named: it 'purchases a wide variety of raw materials ... including (i) precious metals such as gold, silver and palladium, (ii) aluminum, steel, copper, titanium and metal alloy products (iii) copper wire and optical fiber, and (iv) plastic materials' - a list (https://www.sec.gov/Archives/edgar/data/820313/000110465926013549/aph-20251231x10k.htm).",
   "KDP": "No main commodity named: its 'principal raw materials' list runs from green coffee and water to cans, bottles, sweeteners, fruit, cocoa, teas and juices (about 55% of cost of sales), and its 'principal commodities risks' list names nine; coffee has its own sourcing paragraph on price volatility, but the filing does not call it a main cost (https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm).",
-  "PHM": "No main commodity named: 'the cost of certain building materials, especially lumber, steel, concrete, resin, copper, and petroleum-based materials, is influenced by changes in global commodity prices' - six items (https://www.sec.gov/Archives/edgar/data/822416/000082241626000007/phm-20251231.htm)."
+  "PHM": "No main commodity named: 'the cost of certain building materials, especially lumber, steel, concrete, resin, copper, and petroleum-based materials, is influenced by changes in global commodity prices' - six items (https://www.sec.gov/Archives/edgar/data/822416/000082241626000007/phm-20251231.htm).",
+  "GIS": "No main commodity named: its 'principal raw materials ... are grains (wheat, oats, and corn), meat, vegetable oils, sugar, vegetables, fruits, nuts, and other agricultural products', and it hedges 'some of our principal ingredient and energy costs, including grains'; it runs a grain merchandising operation, but no year's grain price is named as moving results (https://www.sec.gov/Archives/edgar/data/40704/000162828026046466/gis-20260531.htm)."
  },
  "dropped": [
   {
