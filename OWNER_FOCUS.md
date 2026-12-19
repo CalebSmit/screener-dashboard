@@ -91,6 +91,12 @@ Two things still outrank this file, and neither is negotiable:
   and chicken markets "particularly volatile", which is not the same as a main cost). None of the removed
   sentences was false; the bar is that the filing must single the commodity out. 152 companies carry a
   researched link; the rest of that check is queued (`plan/industry-view.md` item 11).
+  **2026-12-19 (13:00):** six more companies the same way. Dover, Amphenol, PulteGroup and Keurig Dr Pepper
+  name their metals, lumber, cans, corn and coffee only in lists of what they buy, so their cards no longer
+  name a commodity; Mondelez's sugar and Kraft Heinz's meat went for the same reason. What stays now says
+  why, in the filing's words: cocoa is "a critical raw material" for Mondelez and drove its higher 2025
+  costs; Kraft Heinz calls dairy "one of our key commodities" and raised some 2025 prices because of coffee.
+  148 companies carry a researched link.
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from

@@ -841,3 +841,45 @@ that lists a metal among ten things it buys has not told a reader that metal mov
 says nothing is the honest result, and plan rule 3 already says a stock without a mark can still depend on
 a commodity.
 
+## 23. Queue item 11, third batch: Dover, Amphenol, Kraft Heinz, Mondelez, PulteGroup, Keurig Dr Pepper (2026-12-19, 13:00 session)
+
+The census flags whose sentence was written from a list of materials, Dover's copper (section 22's close
+call) first. Same bar as sections 20-22, written into `research/measurements/2026-12-19-item11-batch3-passages.py`
+before a passage was read; the current 10-Ks (the filings the links already cited), passages around each
+commodity's name, the MD&A searched for a named year. Applied by
+`research/measurements/2026-12-19-apply-item11-batch3.py`.
+
+| Link | Strongest page words | Reading | Second reader |
+|---|---|---|---|
+| Dover, steel and copper | "commodity pricing can be volatile, particularly for various grades of steel, copper, aluminum and select other commodities" (Item 1); Item 7A: "such as aluminum, steel, copper and various precious metals, among others" | a list - out (section 22's close call; the steel link, not flagged, is the same sentence) | does not meet; no year in which a metal moved results |
+| Amphenol, copper and gold | "a wide variety of raw materials ... including (i) precious metals such as gold, silver and palladium, (ii) aluminum, steel, copper, titanium and metal alloy products (iii) copper wire and optical fiber, and (iv) plastic materials" | a list - out | does not meet (both); Item 7's "Inflation and Costs" names no metal |
+| PulteGroup, lumber | "especially lumber, steel, concrete, resin, copper, and petroleum-based materials" | six items - out, as Lennar's was (section 21) | does not meet; Item 7 puts 2025's margin fall on incentives, land and impairments |
+| Mondelez, cocoa | "cocoa, which is a critical raw material for our chocolate and biscuits & baked snacks portfolios" (1A); "higher overall raw material (particularly cocoa)" (Item 7, 2025) | **meets** - re-pinned from the list sentence ("buys and uses large quantities") | meets; sentence supported |
+| Mondelez, sugar | the same list; 2025: "partially offset by lower sugar, grains and energy costs" | a list - out | does not meet |
+| Kraft Heinz, dairy products (and the Packaged Foods row's dairy, the same sentence) | "hedging our costs for one of our key commodities, dairy products, is difficult" (1A) | **meets** - re-pinned; "major ingredients" was not on the page | meets; sentence supported (dairy costs fell in 2025 - the card does not say they rose) |
+| Kraft Heinz, meat | "particularly for coffee, meats, and eggs" (Item 7, 2025) | a "particularly" list of three - out | does not meet (borderline) |
+| Kraft Heinz, coffee beans | "Higher pricing was taken in certain categories to mitigate higher input costs, primarily in coffee" (Item 7, North America, 2025) | **meets** - re-pinned from "it hedges coffee bean prices" | meets; **"offset" overstated** (the same paragraph says costs "more than offset higher pricing") - the card says "mitigate" |
+| Keurig Dr Pepper, aluminum and corn (and the Beverages - Non-Alcoholic row's aluminum, the same sentence) | "principal raw materials ... approximately 55% of our cost of sales ... green coffee, water, aluminum cans and ends, PET bottles ..." (some fifteen items); Item 7A's "principal commodities risks" names nine | "principal" over everything it buys, as Hubbell's "primarily" over ten (section 22) - out | does not meet (both) |
+| Keurig Dr Pepper, coffee (not flagged by the census) | the same lists; Item 1 gives green coffee its own sourcing paragraph, 1A one on "volatility in coffee prices" | first reading: keep, on the subsection | **close call, strictly does not meet**: the filing never calls coffee key or principal outside the lists, and Item 7 puts 2025's U.S. Coffee profit fall on "ingredients, materials, and productivity, inclusive of tariffs" without naming coffee. **Out** - a paragraph on how volatile a price is was refused for McDonald's (section 22) |
+
+**Rows:** Beverages - Non-Alcoholic loses its aluminum link (Keurig Dr Pepper's sentence); its two Coca-Cola
+sweetener links stand. Packaged Foods' dairy link was Kraft Heinz's list sentence written up as "major
+ingredients"; it is re-pinned to the same words as Kraft Heinz's card.
+
+Dover, Amphenol, PulteGroup and Keurig Dr Pepper keep an empty list and a `checked` line saying what
+their filing does say, so none falls back to an industry row written from another company's filing.
+
+**What changed for a reader** (rehearsed page, card height at 1440 / 375): Dover 407 -> 224 / 554 -> 262,
+Amphenol 519 -> 336 / 715 -> 416, PulteGroup 315 -> 224 / 414 -> 262, Keurig Dr Pepper 459 -> 224 / 581 ->
+262, Kraft Heinz 459 -> 387 / 581 -> 487, Mondelez 368 -> 315 / 487 -> 414. Page 375 wide each time, no JS
+error. The rehearsal's line: **148** companies with a researched link (152 before); copper 17 -> 15, gold 4 -> 3.
+Census: 49 of 273 links flagged (59 of 284 before).
+
+**Left in item 11:** the 49 flags, which are mostly sellers and processors of the commodity (miners,
+refiners, utilities' generating fuel). Two kinds not yet read and likeliest to fall: the "principal raw
+materials" list sentences the census does not flag because they carry the word "principal" (Packaged Foods'
+General Mills grains, Hormel's pork - five items, kept on section 22's reading of Illinois Tool Works's three,
+but read again against Keurig's fifteen), and Hershey's "substantial quantities of sugar, corn products" on
+the Confectioners row. Then the utilities' "uses natural gas" links (Duke, Edison, Entergy, Evergy,
+Pinnacle West, Southern, WEC), which name a fuel without calling it a main cost - though every one of those
+cards also carries the fuel-recovery link section 12 found in all 23 filings.
