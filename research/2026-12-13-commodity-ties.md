@@ -704,3 +704,53 @@ names no main raw material either, so its note stands.
 industry row stays empty, so the other 11 cards still say "No commodity link was found for this
 industry" - now true of each company's own filing as well as the row. No price series added (aluminum and
 titanium have none; plan rule 5). The rehearsal's line: 158 companies with a researched link.
+
+## 19. The last thin industries: Engineering & Construction, the data-centre REITs, Berkshire and Loews (2026-12-19, weekend 06:00)
+
+The eight companies queue item 10 still named, each read on its own current 10-K
+(`research/measurements/2026-12-19-thin-industries-own-filings.py`, fetched one request every 1.5 s,
+no refusal; fiscal 2025 for seven, fiscal 2026 for Jacobs). The bar was written into the script and
+committed before a page was read: rule 4 as on 2026-12-18, plus two clauses - electricity counts for a
+data-centre owner only if the filing calls power a main or significant cost or says its price moved
+results; for a conglomerate the commodity must move the whole company's results, not one subsidiary's
+line (`research/measurements/2026-12-19-apply-thin-industries.py` applies the reading).
+
+| | companies | links | confirmed | rewritten down | refuted |
+|---|---|---|---|---|---|
+| Pinned | 2 | 2 | 0 | 2 | 0 |
+| None found (`checked`) | 6 | - | 6 of 6 agreed by a second reader | - | - |
+
+- **Pinned: Equinix and Digital Realty, electricity** (role "a cost", no price series - plan rule 5).
+  Equinix: market risk from "fluctuations in the prices of certain commodities, primarily electricity",
+  and 2025's lower EMEA cost of revenues was "primarily due to lower utilities costs as a result of
+  decreases in power prices in Germany, Netherlands and the United Kingdom". Digital Realty: "utilities
+  expense, which is our largest expense category, the vast majority of the expense is passed directly
+  through to our customers". **Both rewritten down** on the second reader's note: Digital Realty's first
+  draft said utilities were "chiefly electric power" (the page never says power is most of it) and its
+  largest "expense" (the page: "expense category"); Equinix's said "main commodity" and "European
+  costs" (the page: "primarily electricity", "EMEA cost of revenues").
+- **None found (6), each in `checked`:** EMCOR (copper and steel are examples of its commodity price
+  risk; gasoline for its ~14,400 vehicles), Comfort Systems (commodities and finished products are
+  40-45% of average project cost, but no commodity is named in that share and the costs are "in many
+  cases" recoverable - the closest call, the second reader said), Jacobs (commodity prices move its
+  customers' investment), Quanta (copper, steel and aluminum in a list; customers typically supply most
+  materials), Berkshire (subsidiaries name their own - BNSF's fuel expense fell $256 million in 2025 on
+  lower fuel prices, Pilot's fuel sales, IMC's tungsten - none a main cost or revenue of the whole
+  company), Loews (Boardwalk has "little to no direct commodity price exposure"; Altium's resin is an
+  unconsolidated subsidiary's). The industry rows stay empty.
+- **A defect in the method, found and fixed.** The passage extractor reused from 2026-12-18 merged
+  each new window into the last span whenever it began before that span's end - true of every match
+  earlier in the page than one already seen - so a later search word's earlier passages were lost
+  (EMCOR: 1 passage where there are 18; its Item 7A copper-and-steel sentence was among those lost). My
+  first EMCOR note ("raw materials only as an inventory line") was written from the cut passages; the
+  second reader, searching the filing itself, quoted the missing sentence, and the note was rewritten.
+  The fetch script now carries a correct `spans_of`. **The 2026-12-18 readings were re-checked:** a
+  search of all 18 of that day's none-found filings for the phrases that would carry the bar
+  ("principal/primary/main/major/most important raw material", "most significant commodit", "largest
+  expense/cost", and others - `barcheck`) finds only Nordson's "principal materials" (parts, as section
+  17 says) and Huntington Ingalls' "key raw materials" (none named). That day's second readers had also
+  searched the filings themselves. No reading changes.
+
+**What changed for a reader:** two cards gain a link. Equinix's card 385 -> 427px at 1440, 464 -> 548px at
+375; Digital Realty's 385 -> 427px / 464 -> 567px; EMCOR's unchanged (273 / 310px), still "No commodity
+link was found for this industry". The page stays 375 wide. Display only. **Queue item 10 is finished.**

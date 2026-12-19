@@ -75,6 +75,12 @@ Two things still outrank this file, and neither is negotiable:
   Rand, Dover, Emerson, Illinois Tool Works, Otis, Pentair); 7 filings name none, and their cards still say
   so. Then Aerospace & Defense: Boeing's card now says aluminum and titanium are its most important raw
   materials; the other 11 filings name no main commodity. Next in item 10: Engineering & Construction.
+  **2026-12-19 (weekend 06:00):** the last thin industries. Equinix's and Digital Realty's cards now say
+  electricity is a cost, in their own 10-K's words (Equinix: its commodity price risk is "primarily
+  electricity", and lower power prices cut its 2025 EMEA costs; Digital Realty: utilities are its largest
+  expense category, mostly passed to customers). EMCOR, Comfort Systems, Jacobs, Quanta, Berkshire and
+  Loews name no main commodity; their cards still say so. 160 companies now carry a researched link.
+  Queue item 10 is finished.
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from

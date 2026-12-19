@@ -121,8 +121,10 @@ The bullets below describe the first two passes where they still hold.
 10. **Industries the research left thin:** ~~Specialty Industrial Machinery (17 companies, empty; only
    Eaton and A. O. Smith pinned)~~ **done 2026-12-18 (13:00)**, note section 17: 8 more pinned on their own
    10-K (12 links), 7 in `checked` with none found; ~~Aerospace & Defense~~ **done the same session**,
-   section 18: Boeing pinned, 11 checked; next Engineering & Construction, data-centre
-   REITs' electricity, Berkshire and Loews. ~~And the members that inherit an industry link without
+   section 18: Boeing pinned, 11 checked; ~~Engineering & Construction, data-centre
+   REITs' electricity, Berkshire and Loews~~ **done 2026-12-19 (weekend 06:00)**, section 19: Equinix and
+   Digital Realty pinned on electricity, the other six checked. **Item 10 is finished.** Left from it: the
+   four older links section 17 says read like lists (SWK, VRT steel, CARR x2), to re-read against rule 4. ~~And the members that inherit an industry link without
    having been read by name.~~ **2026-12-14 (evening):** 22 of them read on their own 10-K and pinned
    (Trane, Johnson Controls, UPS, CSX, Norfolk Southern, Republic, J.B. Hunt, FedEx Freight, Yum,
    Lowe's, NiSource, CRH, Martin Marietta, PACCAR, Ford, Stanley Black & Decker, Colgate, Church &
@@ -198,3 +200,10 @@ The bullets below describe the first two passes where they still hold.
   links (SWK, VRT steel, CARR x2) that read like lists. Then Aerospace & Defense, section 18: Boeing pinned
   (aluminum and titanium), Howmet and nine more in `checked` (Howmet's "mostly" covers "various other
   metals"; second reader). Next: Engineering & Construction, or re-reading the four list-like links.
+- **2026-12-19 (weekend 06:00):** queue item 10 finished. The eight companies it still named read on their own
+  current 10-K under a bar committed first: Equinix and Digital Realty pinned on electricity (second reader
+  rewrote both down to the page: "primarily electricity", "EMEA cost of revenues", "largest expense
+  category"); EMCOR, Comfort Systems, Jacobs, Quanta, Berkshire and Loews in `checked` (second reader agreed
+  on all six). The 12-18 passage extractor lost passages (a merge bug); fixed, and the 12-18 none-founds
+  re-checked by bar phrase - none changes. 160 companies with a researched link. Equinix's card 464 -> 548px
+  at 375. Note section 19. Next: re-read SWK, VRT steel and CARR x2 against rule 4, or queue item 2.
