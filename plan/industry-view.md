@@ -152,6 +152,18 @@ The bullets below describe the first two passes where they still hold.
    **Second batch done the same session** (section 22): Darden, McDonald's (the close call) and Hubbell out;
    the Restaurants, Electrical Equipment & Parts and Security & Protection Services rows empty. **Next:** the
    census's remaining flags, close calls first (Dover's copper); expect most to stand.
+   **Third batch done 2026-12-19 (13:00)** (section 23): Dover (steel, copper), Amphenol (copper, gold),
+   PulteGroup (lumber), Keurig Dr Pepper (aluminum, corn, and coffee - the reader's close call), Mondelez's sugar,
+   Kraft Heinz's meat and the Beverages - Non-Alcoholic row's aluminum out; Mondelez's cocoa and Kraft Heinz's
+   dairy (with the Packaged Foods row's) and coffee re-pinned to the words that single them out. 148 companies
+   with a researched link; census 49 of 273. ~~**Next:** the "principal raw materials" list sentences the census
+   cannot see (General Mills's grains on Packaged Foods, Hormel's pork), Hershey's sugar on Confectioners~~
+   **Fourth batch done the same session** (section 24): General Mills's grains (the reader's close call) and
+   meat, Hormel's feed grain and the Packaged Foods row's grains out; Hormel's pork (fiscal 2026 margin) and
+   Hershey's sugar ("most significant raw material requirements") re-pinned. 147 linked; census 48 of 270.
+   **Next:** the utilities' "uses natural gas" links (Duke, Edison, Entergy, Evergy, Pinnacle West, Southern,
+   WEC) - each card also carries the fuel-recovery link, so the question is whether the gas line adds anything
+   rule 4 allows; then the census's sellers and processors, expected to stand.
 
 ## Progress
 
@@ -236,3 +248,14 @@ The bullets below describe the first two passes where they still hold.
   Equipment & Parts and Security & Protection Services rows out (second reader agreed; McDonald's the close
   call). 152 companies linked, copper 17. Allegion's card 613 -> 436px at 375 and now says no link was found.
   Next: item 11's remaining census flags, Dover's copper first.
+- **2026-12-19 (13:00):** item 11, third batch (section 23), on six companies' current 10-Ks under a bar
+  committed first: 11 links out (Dover 2, Amphenol 2, PulteGroup, Keurig Dr Pepper 3, Mondelez's sugar, Kraft
+  Heinz's meat, the Beverages - Non-Alcoholic row's aluminum), 4 re-pinned (Mondelez's cocoa to "a critical raw
+  material", Kraft Heinz's dairy and the Packaged Foods row's to "one of our key commodities", Kraft Heinz's
+  coffee to its 2025 North American pricing). Second reader agreed on every verdict, called Keurig's coffee
+  "strictly does not meet" (out), and caught "offset" where the page says "mitigate". 148 companies linked,
+  copper 15, gold 3. Amphenol's card 715 -> 416px at 375. Next: the "principal" list sentences the census
+  cannot see, then the utilities' "uses natural gas" links.
+  Then the fourth batch (section 24): General Mills's two links, Hormel's feed grain and the Packaged Foods
+  row's grains out; Hormel's pork and Hershey's sugar re-pinned. 147 companies linked. Next: the utilities'
+  "uses natural gas" links.
