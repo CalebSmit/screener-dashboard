@@ -49,13 +49,64 @@ KEYS = ["raw material", "commodit", "steel", "copper", "aluminum", "fuel", "dies
         "input cost", "electricity", "power cost", "energy cost", "price of power", "utility cost",
         "natural gas", "crude oil"]
 
+def spans_of(page: str, keys: list[str], before: int = 450, after: int = 550) -> list[tuple[int, int]]:
+    """Every window around every key, merged only where windows overlap.
+
+    Replaces `ad18.passages`' merge, found wrong on 2026-12-19: it merged each new window into the
+    *last* span whenever the new window started before that span's end - true of any match earlier
+    in the page than one already seen - so a later key's earlier passages were folded into the wrong
+    span and lost (EMCOR: 1 passage where its 10-K has two on copper and steel).
+    """
+    import re
+    wins = sorted((max(0, m.start() - before), m.start() + after)
+                  for key in keys for m in re.finditer(re.escape(key), page, re.I))
+    merged: list[tuple[int, int]] = []
+    for a, b in wins:
+        if merged and a <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(b, merged[-1][1]))
+        else:
+            merged.append((a, b))
+    return merged
+
+
+def passages(tickers: list[str], keys: list[str]) -> int:
+    import json
+    index = json.loads((own15.CACHE / "index.json").read_text(encoding="utf-8"))
+    for t in tickers:
+        page = own15.text_of((own15.CACHE / f"{t}.htm").read_text(encoding="utf-8"))
+        merged = spans_of(page, keys)
+        out = [f"{t} {index[t]}"] + [f"\n--- [{a}] ...{page[a:b]}..." for a, b in merged]
+        (own15.CACHE / f"{t}.passages.txt").write_text("\n".join(out), encoding="utf-8")
+        print(f"{t}: {len(merged)} passages, {sum(b - a for a, b in merged):,} chars")
+    return 0
+
+
+# The words that would carry rule 4's bar, for re-checking a "none found" whose passages came from
+# the faulty merge (the 2026-12-18 industries): any hit is read; none means the reading stands.
+BAR = ["principal raw material", "primary raw material", "main raw material", "major raw material",
+       "most important raw material", "most significant raw material", "significant raw material",
+       "key raw material", "principal material", "most significant commodit", "primarily steel",
+       "primarily copper", "primarily aluminum", "largest expense", "largest cost"]
+
+
+def bar_check(tickers: list[str]) -> int:
+    import re
+    for t in tickers:
+        page = own15.text_of((own15.CACHE / f"{t}.htm").read_text(encoding="utf-8"))
+        hits = [(k, m.start()) for k in BAR for m in re.finditer(re.escape(k), page, re.I)]
+        print(f"{t}: {len(hits)} bar phrase(s)")
+        for k, h in hits[:4]:
+            print(f"   [{k}] ...{page[max(0, h - 250): h + 300]}...")
+    return 0
+
+
 if __name__ == "__main__":
     own15.TICKERS = TICKERS
-    ad18.TICKERS = TICKERS
-    ad18.KEYS = KEYS
     cmd = sys.argv[1] if len(sys.argv) > 1 else "fetch"
     if cmd == "passages":
-        raise SystemExit(ad18.passages())
+        raise SystemExit(passages(TICKERS, KEYS))
+    if cmd == "barcheck":
+        raise SystemExit(bar_check(sys.argv[2].split(",")))
     if cmd == "verify":
         raise SystemExit(own15.verify())
     raise SystemExit(own15.fetch())

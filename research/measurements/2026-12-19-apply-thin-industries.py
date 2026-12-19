@@ -43,7 +43,9 @@ LINKS = {
 }
 
 CHECKED = {
-    "EME": "No commodity named: its 10-K names raw materials only as an inventory line ({url}).",
+    # first draft "names raw materials only as an inventory line" - written from passages the faulty
+    # merge had cut (see the fetch script's spans_of); the second reader quoted the Item 7A sentence
+    "EME": "No main commodity named: copper and steel are examples of the commodity price risk on its materials, as is gasoline for its fleet of about 14,400 vehicles ({url}).",
     "FIX": "No main commodity named: commodities and finished products are 40-45% of its average project cost, but the materials are listed (ductwork, pipe, wire, fabricated steel and sheet metal), and it says the increased costs are in many cases recoverable and not expected to be material ({url}).",
     "J": "No commodity named as its own cost: commodity prices (oil, gas, battery materials, fertilizers) are named as affecting its customers' investment decisions ({url}).",
     "PWR": "No main commodity named: copper, steel and aluminum are listed among materials whose prices it can bear on fixed-price contracts ({url}).",
