@@ -16416,7 +16416,7 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 ## 2026-12-19 - WEEKEND: the owner's commodity item, `plan/industry-view.md` queue item 10 - the last thin industries, then the four list-like links
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-18_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **68 days**; a standing programme, last advanced **1 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 66d. Shipped to readers: 22 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-**Tests:** before 4,912 passed / 1 skipped / 0 failed (taken at session start, 4:51). After: see the end of this entry.
+**Tests:** before 4,912 passed / 1 skipped / 0 failed (taken at session start, 4:51). After: **4,912 passed, 1 skipped, 0 failed** (4:42, on the final tree). Gate 2 dry run exit 0. Gate 3: no published artifact changed on the branch (`git diff origin/main` on the five files is empty); `node --check` left to the runner (tool guard). Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED after each of the four changes to `industry_links.json` (claims gate 2,622 passed). Gate 4 clean.
 **Owner queue / rotation:** weekend - the top open owner item (2026-12-13, commodity ties), carrying on from the 12-18 (13:00) entry's Next 1 and 2. `git stash list` empty; no branch held back; no open proposals (`write_brief.open_proposals()` is empty).
 
 ### Did
@@ -16464,4 +16464,50 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
   554 -> 262, Vertiv 478 -> 426 / 687 -> 593, Ford 459 -> 224 / 627 -> 281, Tesla 550 -> 368 / 714 -> 527,
   Lennar 315 -> 224 / 394 -> 262, Sherwin-Williams 478 -> 387 / 667 -> 574, Smucker 407 / 487 -> 507. Page 375
   wide each time; no JS error. Companies with a researched link: 158 -> 160 -> 158 -> 156; copper 20 -> 18.
+- **Item 11, second batch** (section 22): Darden's beef and chicken, McDonald's beef and chicken (the close call:
+  "such as beef and chicken, are particularly volatile" ranks volatility, not cost - both readers refuse it under
+  rule 4 as written), Hubbell's steel and copper (ten items under "primarily include"), and the Restaurants,
+  Electrical Equipment & Parts and Security & Protection Services rows (the same sentences, plus Allegion's
+  "wide range of raw material, including steel, zinc, brass") out. Second reader agreed on all. Cards at 1440 /
+  375: Darden 315 -> 224 / 414 -> 262, McDonald's 315 -> 224 / 394 -> 262, Hubbell 498 -> 296 / 727 -> 435,
+  Allegion 478 -> 344 / 613 -> 436 (now "No commodity link was found for this industry"). **152** companies with
+  a researched link; copper ties 17.
+- Across the session: 2 links added, 21 removed (15 company, 6 industry-row), 1 re-pinned. None removed was
+  false - every sentence was on its page; what changed is reading rule 4 itself ("calls it a main cost or shows
+  its price moving results"), which the 12-14/15 passes had checked as "is the sentence on the page".
+
+### Evidence / research
+- The 20 companies' current 10-Ks (addresses in `industry_links.json` and `data/sec/filings_10b/index.json`),
+  quoted in note sections 19-22. Plan rule 4 is the standard; no new literature.
+
+### Methodology changed
+- None. Display only (settled row "ctx"; no scoring module reads `industry_links.json`).
+
+### Tried and rejected
+- Keeping Ford's steel and aluminum on "base metals such as steel and aluminum face tariff-related impacts ... the
+  net impact ... has been higher material costs": the rise is put on commodities as a group (second reader).
+- Keeping McDonald's beef on "particularly volatile": volatility is not a main cost, and "such as" gives examples.
+- Writing "second only to green coffee" for Smucker's peanuts: the page lists them, it does not say the list is
+  ranked.
+- Showing Stanley, Carrier, Ford, Lennar, Darden, McDonald's or Hubbell their industry row once their own link
+  went: each row was written from another company's filing (or the NAHB's); an empty list states nothing.
+
+### Set aside
+- 12-18 (13:00) Next 1's last items and Next 2: both **done** this session (sections 19, 20).
+- 12-18 (06:00) Next 2 (first-Friday French-file refresh): January, by its own wording.
+- 12-18 (06:00) Next 3 (book value among mega-caps): a lab Friday's.
+- 12-16 Next 3 (APA/DTE/XEL revenue concepts; Piotroski's missing signals): a Monday's research.
+- Item 11's remaining census flags (Dover's copper the closest call first): stopped after two batches so the
+  owner sees the direction - 21 links out under a stricter reading - before more go; the queue is written.
+- A card for a company with an empty list says nothing about commodities; a line such as "its own filing names
+  no main commodity" would be truer than silence, but it is a generator change with a claim to register - not
+  started.
+- The 12-18 second readers' scratch files outside the repo (`AppData\Local\Temp\ctx_extract.py`, `kw_snip.py`):
+  still outside the tool guard's reach.
+
+### Next
+1. `plan/industry-view.md` queue item 11: the remaining census flags, Dover's copper first (same scripts:
+   `2026-12-19-thin-industries-own-filings.py fetch|barcheck <T,...>`, a second reader, an apply script).
+2. Consider the empty-list card line above (one sentence, registered in `claims.py`, `tests/test_fewer_words.py`
+   bounds) - only if a reader would act on it.
 
