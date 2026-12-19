@@ -16581,4 +16581,4 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
    Pinnacle West, Southern, WEC) - each card also carries the fuel-recovery link, so ask whether the gas line
    says anything rule 4 allows. Same scripts (`2026-12-19-item11-batch3-passages.py` takes new keys), a second
    reader, an apply script.
-2. The empty-card line (06:00 Next 2), now on 17 companies' cards that say nothing about commodities.
+2. The empty-card line (06:00 Next 2): 15 companies now carry an empty list (counted from `industry_links.json`), five of them from this session.
