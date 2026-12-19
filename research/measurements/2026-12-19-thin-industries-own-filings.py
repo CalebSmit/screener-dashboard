@@ -100,7 +100,16 @@ def bar_check(tickers: list[str]) -> int:
     return 0
 
 
+# The same session's second task (plan queue item 10's remainder, note section 17's last bullet): the
+# four older links that read like lists - SWK steel, VRT steel, CARR steel-and-aluminum and copper -
+# re-read against rule 4 itself, not against their sentence. Same bar, same fetch; a link whose filing
+# says no more than a list comes out, and its filing's strongest words go in `checked` or stay beside a
+# link that does clear the bar. Usage: `fetch SWK,VRT,CARR`, `passages SWK,VRT,CARR`, `barcheck ...`.
+RECHECK = ["SWK", "VRT", "CARR"]
+
 if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] in ("fetch", "passages", "verify"):
+        TICKERS = sys.argv[2].split(",")
     own15.TICKERS = TICKERS
     cmd = sys.argv[1] if len(sys.argv) > 1 else "fetch"
     if cmd == "passages":
