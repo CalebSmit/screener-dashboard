@@ -16515,7 +16515,70 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 ## 2026-12-19 (13:00) - QUEUE: carrying on from the weekend 06:00 entry's Next 1 - `plan/industry-view.md` queue item 11, third batch
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-19_060002-weekend.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **68 days**; a standing programme, last advanced **1 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 66d. Shipped to readers: 22 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-**Tests:** before 4,912 passed / 1 skipped / 0 failed (4:42, session start). Dry run exit 0.
-**Owner queue / rotation:** QUEUE - the 06:00 entry's Next 1 (the owner's 2026-12-13 commodity item, item 11). `git stash list` empty; no branch held back; no open proposals.
+**Tests:** before 4,912 passed / 1 skipped / 0 failed (4:42, session start). After: **4,912 passed, 1 skipped, 0 failed** (4:51, on the final data tree; only prose followed). Gate 2 dry run exit 0. Gate 3: no published artifact differs from `origin/main`; `node --check` refused by the tool guard, left to the runner. Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED after batch 3 and, on a second run, after batch 4 (claims gate 2,622) - see Tried and rejected for the first batch-4 run. Gate 4 clean.
+**Owner queue / rotation:** QUEUE - the 06:00 entry's Next 1 (the owner's 2026-12-13 commodity item, `plan/industry-view.md` queue item 11). `git stash list` empty; no branch held back; no open proposals. The 06:00 entry had paused after two batches "so the owner sees the direction"; its own Next 1 says to carry on, and nothing from the owner has arrived since, so I did - under the same bar, with a second reader on every link.
 
-(in progress)
+### Did
+- **Item 11, third batch** (note section 23): the census flags written from a list of materials, Dover's copper
+  first. Six current 10-Ks (the filings the links already cite; one sec.gov request every 1.5 s, no refusal),
+  bar committed in `research/measurements/2026-12-19-item11-batch3-passages.py` before a passage was read.
+  **Out (11):** Dover steel and copper, Amphenol copper and gold, PulteGroup lumber (six items after "especially",
+  as Lennar's), Keurig Dr Pepper aluminum, corn and coffee, Mondelez sugar, Kraft Heinz meat, and the Beverages -
+  Non-Alcoholic row's aluminum (Keurig's sentence). **Re-pinned (4)** to the words that single the commodity out:
+  Mondelez cocoa ("a critical raw material"; "particularly cocoa" in 2025), Kraft Heinz dairy and the Packaged
+  Foods row's ("one of our key commodities" - "major ingredients" was not on the page), Kraft Heinz coffee
+  (2025 North American pricing "primarily in coffee"). Second reader, given the filings and the bar but not my
+  verdicts, agreed on all 12 I had decided; it called Keurig's coffee (which I had kept on its own sourcing
+  paragraph) "strictly does not meet" - out, as McDonald's was at 06:00 - and caught "offset" where the page
+  says "mitigate" (the same paragraph says costs "more than offset higher pricing").
+- **Item 11, fourth batch** (section 24): the "principal raw materials" sentences the census cannot flag.
+  General Mills grains and meat out (grains the reader's "close call, strictly does not meet"; out on the split
+  Ford's steel and Keurig's coffee went on), with the Packaged Foods row's grains; Hormel feed grain out; Hormel
+  pork re-pinned to its fiscal 2026 margin ("favorable pork input costs"); Hershey sugar on the Confectioners row
+  (Hershey inherits it) re-pinned to "most significant raw material requirements" - the old sentence's
+  "candy, chocolate and biscuits" was not Hershey's page.
+- **Cards seen** on the rehearsed page at 1440 / 375 (`2026-12-18-shot-moves-card.py`): Dover 407 -> 224 /
+  554 -> 262, Amphenol 519 -> 336 / 715 -> 416, PulteGroup 315 -> 224 / 414 -> 262, Keurig 459 -> 224 / 581 ->
+  262, Kraft Heinz 459 -> 387 / 581 -> 487, Mondelez 368 -> 315 / 487 -> 414, General Mills 315 -> 224 / 394 ->
+  262, Hormel 387 -> 315 / 468 -> 394, Hershey 368 / 487 (same height, truer sentence). Page 375 wide each
+  time, no JS error. A company left with no link shows its industry bar and nothing about commodities.
+- Across the session: 17 links removed (14 company, 3 industry-row), 7 re-pinned, none added. Companies with
+  a researched link **152 -> 147**; copper 17 -> 15, gold 4 -> 3. Census 59 of 284 -> 48 of 270. Note sections
+  23-24, plan item 11 and Progress, and the owner item's line in `OWNER_FOCUS.md` (item stays open).
+
+### Evidence / research
+- The nine companies' current 10-Ks (addresses in `industry_links.json` and `data/sec/filings_10b/index.json`),
+  quoted with their Item numbers in note sections 23-24. Plan rule 4 is the standard; no new literature.
+
+### Methodology changed
+- None. Display only (settled row "ctx"; no scoring module reads `industry_links.json`).
+
+### Tried and rejected
+- Keeping Keurig Dr Pepper's coffee on its "Green Coffee" sourcing paragraph and a 1A paragraph on coffee-price
+  volatility: the filing never calls coffee key or principal outside two lists of nine and fifteen items, and
+  Item 7 does not name it behind 2025's U.S. Coffee profit fall.
+- Keeping General Mills's grains on its grain merchandising operation and the short hedged list: "including",
+  "some of", and no year named.
+- Writing that Kraft Heinz's 2025 price rises "offset" coffee costs: the page says "mitigate", and that costs
+  more than offset pricing.
+- **The first batch-4 rehearsal failed** on `tests/test_page_shell.py::test_a_page_two_weekday_runs_behind_says_so_and_a_current_one_says_nothing`
+  inside the claims gate (parallel). It passed alone against the committed page and the whole rehearsal passed
+  when rerun unchanged; the change was `industry_links.json` alone, which that test does not read. Recorded as
+  an unreproduced flake; the rehearsal's output names the test but kept no traceback, so the cause is unknown.
+
+### Set aside
+- 06:00 Next 2 (a line on an empty card, "its own filing names no main commodity"): not started - a generator
+  change with a claim to register; section 24's last paragraph says why it now matters more (nine more empty
+  cards today).
+- 06:00 Set aside items carried there (the French-file refresh - January; book value among mega-caps - a lab
+  Friday's; APA/DTE/XEL revenue concepts and Piotroski's missing signals - a Monday's): unchanged, same reasons.
+- Item 11's remaining 48 flags: mostly sellers and processors (miners, refiners, utilities) expected to stand;
+  stopped at four batches for time.
+- The test_page_shell flake: not chased (no traceback; did not reproduce twice).
+
+### Next
+1. `plan/industry-view.md` item 11: the utilities' "uses natural gas" links (Duke, Edison, Entergy, Evergy,
+   Pinnacle West, Southern, WEC) - each card also carries the fuel-recovery link, so ask whether the gas line
+   says anything rule 4 allows. Same scripts (`2026-12-19-item11-batch3-passages.py` takes new keys), a second
+   reader, an apply script.
+2. The empty-card line (06:00 Next 2), now on 17 companies' cards that say nothing about commodities.
