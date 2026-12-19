@@ -811,3 +811,33 @@ links are recorded there beside the ones kept.
 11:** Darden's beef and chicken, the Restaurants, Electrical Equipment & Parts and Security & Protection
 Services rows, then the rest of the census's flags, which are mostly expected to stand.
 
+## 22. Queue item 11, second batch: Darden, McDonald's, Hubbell, Allegion and three industry rows (the same session)
+
+`research/measurements/2026-12-19-apply-item11-batch2.py`, on each company's current 10-K:
+
+| Link | Strongest page words | Reading | Second reader |
+|---|---|---|---|
+| Darden, beef and chicken (and the Restaurants row's chicken, the same sentence) | "food commodities, including beef, pork, chicken, seafood, cheese, butter, and produce"; hedges "principal ingredient, labor, and energy costs, including, but not limited to coffee, butter, wheat, soybean oil, pork, beef, diesel fuel, gasoline, and natural gas" | a list - out | agreed, "not a close call" |
+| McDonald's, beef and chicken (and the Restaurants row's beef, the same sentence) | "The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile" | **the close call**: two items, singled out - but "such as" gives examples, and the page ranks them by how volatile their markets are, not by how large a cost they are; no commodity is named behind its 2025 food and paper costs | refuse, leaning; it said this is the one pair that would pass if "named as particularly volatile" were to count. Out, under rule 4 as written. |
+| Hubbell, steel and copper (and the Electrical Equipment & Parts row's copper) | "Raw materials used in the manufacture of Hubbell products primarily include steel, aluminum, brass, copper, bronze, zinc, nickel, plastics, elastomers and petrochemicals" - ten items, everything it uses | a list - out (Illinois Tool Works's "primarily steel, resins and chemicals", three items, stays) | agreed |
+| Vertiv's steel sentence on the Electrical Equipment & Parts row | section 20 | out | agreed (section 20) |
+| Allegion, the Security & Protection Services row's steel, and brass and zinc | "We purchase a wide range of raw material, including steel, zinc, brass and other non-ferrous metals, and are exposed to volatility in the prices of these and other commodities" | a list - out | agreed; "closer than Hubbell" (the three metals recur in Items 1, 1A and 7A) |
+
+**Rows:** Restaurants, Electrical Equipment & Parts and Security & Protection Services are now empty -
+"researched, none found". Allegion, which inherited its row, now says "No commodity link was found for this
+industry"; the other members carry their own entries (Darden, McDonald's and Hubbell an empty list).
+
+**What changed for a reader:** Darden's card 315 -> 224px at 1440 (414 -> 262 at 375), McDonald's 315 -> 224
+(394 -> 262), Hubbell's 498 -> 296 (727 -> 435), Allegion's 478 -> 344 (613 -> 436). 152 companies with a
+researched link; copper 17. The census's other flags are expected mostly to stand (they carry words the
+screen did not list, or describe a company that sells or processes the commodity); a session reads them as
+it did these, the close calls first: Dover's copper ("among the metals whose volatile prices its operating
+results are exposed to").
+
+**A note on what the rule now does to the page.** Over sections 20-22, 21 links came out (15 company
+links, 6 on industry rows) and one was
+re-pinned; none was refuted as false - each sentence was on its page. What changed is the bar: a filing
+that lists a metal among ten things it buys has not told a reader that metal moves the stock. A card that
+says nothing is the honest result, and plan rule 3 already says a stock without a mark can still depend on
+a commodity.
+

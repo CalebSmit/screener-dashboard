@@ -86,8 +86,11 @@ Two things still outrank this file, and neither is negotiable:
   test on every "is among its raw materials" link: Ford's steel, aluminum and copper, Tesla's aluminum and
   steel, Sherwin-Williams's titanium dioxide and Lennar's lumber are gone for the same reason - their filings
   only list them. Smucker's peanuts stay: its filing names them among its most significant materials by
-  spend. 156 companies carry a researched link; the rest of that check is queued (`plan/industry-view.md`
-  item 11).
+  spend. Then Darden, McDonald's, Hubbell and Allegion the same way: each names beef, chicken or metals only
+  as examples in a list, so those links are gone too (McDonald's was the close call - its filing calls beef
+  and chicken markets "particularly volatile", which is not the same as a main cost). None of the removed
+  sentences was false; the bar is that the filing must single the commodity out. 152 companies carry a
+  researched link; the rest of that check is queued (`plan/industry-view.md` item 11).
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from

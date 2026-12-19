@@ -148,7 +148,10 @@ The bullets below describe the first two passes where they still hold.
    & Parts (steel) and Security & Protection Services rows. Same bar, a second reader, the same scripts.
    **First batch done 2026-12-19** (note section 21): Ford (all three), Tesla's aluminum and steel,
    Sherwin-Williams's titanium dioxide and Lennar's lumber out; Smucker's peanuts kept and re-pinned to "the
-   most significant of these materials, based on 2026 annual spend". **Next:** Darden, then the three rows.
+   most significant of these materials, based on 2026 annual spend". ~~**Next:** Darden, then the three rows.~~
+   **Second batch done the same session** (section 22): Darden, McDonald's (the close call) and Hubbell out;
+   the Restaurants, Electrical Equipment & Parts and Security & Protection Services rows empty. **Next:** the
+   census's remaining flags, close calls first (Dover's copper); expect most to stand.
 
 ## Progress
 
@@ -229,4 +232,7 @@ The bullets below describe the first two passes where they still hold.
   word that could meet rule 4), first batch (section 21): Ford's three links, Tesla's aluminum and steel,
   Sherwin-Williams's titanium dioxide and Lennar's lumber out (second reader agreed, Ford's a close call it
   decided); Smucker's peanuts re-pinned to "most significant ... by 2026 annual spend". 156 companies linked,
-  copper 18. Next: item 11's Darden and three industry rows.
+  copper 18. Second batch (section 22): Darden's, McDonald's and Hubbell's links and the Restaurants, Electrical
+  Equipment & Parts and Security & Protection Services rows out (second reader agreed; McDonald's the close
+  call). 152 companies linked, copper 17. Allegion's card 613 -> 436px at 375 and now says no link was found.
+  Next: item 11's remaining census flags, Dover's copper first.
