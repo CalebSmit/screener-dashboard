@@ -1,4 +1,4 @@
-# Morning Brief - Friday 18 December 2026, 13:59
+# Morning Brief - Saturday 19 December 2026, 07:29
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -7,7 +7,7 @@ history is in `NIGHTLY_LOG.md`.
 
 | | |
 |---|---|
-| Data run (2 AM) | **completed** - last ran today |
+| Data run (2 AM) | **failed** - last ran today |
 | Code session (latest) | **completed** - last ran today |
 | Dashboard data from | 2026-12-18 02:00 |
 | Stocks scored | 498 |
@@ -15,13 +15,9 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | APA, HST, EG, EXPE, CF |
 | Ranking's lean on growth | -0.031 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 23 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (31 days ago, bound 40) |
+| Shipped to readers | 22 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Evidence for weight changes | 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (32 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 449/486 within 5%; 28 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 0 days ago |
-| Top 25, worth a look | HST (#2: net income 1.29x after-tax operating income); EXPE (#4: equity 6.2% of assets); CF (#5: net income 15% off the filing); BBY (#6: a period behind its filings); DXCM (#10: operating cash flow 36% off the filing); PSX (#12: net income 1.28x after-tax operating income); ES (#13: a period behind its filings); TPR (#18: equity 5.2% of assets); NTAP (#19: a period behind its filings) |
-| Data run timing | **27 min** total; slowest `fetch.tickers` 636 s, `fetch.sec_roe_history` 291 s, `fetch.retry` 152 s; **46 tickers rate-limited** |
-| Code-session login | 2026-12-30 20:32 (12 days) |
 | Context coverage | options usable 458/498 (40 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
 
 ## Coming up
@@ -29,7 +25,7 @@ history is in `NIGHTLY_LOG.md`.
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-28 (in 10 days) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
+- 2026-12-28 (in 9 days) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
 
 ## Things that needed attention
 
@@ -38,69 +34,69 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `bf7e293 log: 2026-12-19 (weekend) - item 11 batch 2, gates, set aside, next`
+- `fc430ea industry links: item 11 batch 2 - Darden, McDonald's, Hubbell links and three industry rows out on rule 4; note section 22`
+- `1e4149f log: 2026-12-19 - list-like links and item 11 batch 1`
+- `9e3b970 industry links: queue item 11 first batch - 'among' links re-read against rule 4 (F x3, TSLA x2, SHW TiO2, LEN lumber out; SJM peanuts re-pinned); note section 21`
+- `b8e5238 plan: queue item 11 - a census of links that may read like lists (74 of 301 flagged, a screen not a verdict)`
+- `1803e0e industry links: four list-like links out (SWK steel, VRT steel, CARR x2) on a re-read against rule 4; note section 20`
+- `49f47f2 log: 2026-12-19 (weekend) - first half`
+- `1bf6f2b research: the four list-like links' re-read, bar stated before fetching`
+- `80f3379 research: commodity-ties note section 19 (the last thin industries), plan and owner-focus progress`
+- `651ae52 industry links: EMCOR's checked note corrected; the passage extractor's merge fixed and the 12-18 none-founds re-checked`
+- `487b0a4 industry links: Equinix and Digital Realty pinned on electricity from their own 10-K; E&C four, Berkshire, Loews checked`
+- `e8f2614 research: fetch script and bar for the last thin industries (queue item 10), written before reading`
+- `de4a73f brief: code session 2026-12-18-midday`
 - `7e48fb8 log: 2026-12-18 (13:00) - Aerospace & Defense, a test race, gates`
 - `abb7e1b research: commodity-ties note section 18 (Aerospace & Defense), plan and owner-focus progress`
-- `50a57f1 industry links: Aerospace & Defense read on each member's own 10-K - Boeing pinned, 10 checked`
-- `68cfbee test: the workings-CSV test waits for dashboard_detail.js before downloading`
-- `9fe7177 log: 2026-12-18 (13:00) - Specialty Industrial Machinery read company by company`
-- `593b8b5 research: commodity-ties note section 17, plan and owner-focus progress - Specialty Industrial Machinery`
-- `6c3c799 industry links: Specialty Industrial Machinery read on each member's own 10-K - 8 pinned (12 links), 7 checked`
-- `b39a8ec brief: code session 2026-12-18`
-- `4dbbe39 log: 2026-12-18 - Factor Lab experiment 21, book-to-market, 5 of 11, second-read`
-- `33410f8 plan: lab progress - experiment 21 shipped and second-read; owner focus lab line`
-- `a74d6b8 research: lab experiment 21 note - book-to-market, 5 of 11, second-read`
-- `9a7000a lab: experiment 21's claim says only what Table IV shows; verdict note no longer repeats the count`
-- `e4c5ecc page: rebuild for the methodology's new lab link (payload byte-identical)`
-- `e795d61 lab: experiment 21 - Fama & French (1992) book-to-market sort, 5 of 11 within (predicted 5-8)`
-- `23e0292 lab: experiment 21 pre-registered - Fama & French (1992) Table IV Panel A, book-to-market; tolerances and paper figures before any library return is read`
 
 ## The session's own account
 
-> 2026-12-18 (13:00, midday) - QUEUE: the 06:00 entry's Next 1 - `plan/industry-view.md` queue item 10, the industries the research left thin
+> 2026-12-19 - WEEKEND: the owner's commodity item, `plan/industry-view.md` queue item 10 - the last thin industries, then the four list-like links
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-18_060001.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **67 days**; a standing programme, last advanced **0 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 65d. Shipped to readers: 23 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-> **Tests:** before 4,912 passed / 1 skipped / 0 failed (taken at session start). Mid-session gate 1: 1 failed (`test_dashboard_navigation.py::test_the_workings_csv_redoes_the_arithmetic_on_its_own`) - passed alone and in its module; a race, fixed below. After: **4,912 passed, 1 skipped, 0 failed**. Gate 2 dry run exit 0. Gate 3: no published artifact changed on the branch (`git diff origin/main` on the five files is empty); `node --check` is refused by this session's tool guard, the runner runs it. Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED (twice, after each industry); it printed `ENGINE CHANGED` for `run_screener.py` - the 06:00 session's methodology-paragraph edit, prose, not this session's. Gate 4 clean at the end.
-> **Owner queue / rotation:** the 06:00 entry's Next 1, which is the open owner item of 2026-12-13 (commodity ties), queue item 10. No open proposals; `git stash list` empty; no branch held back.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-18_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **68 days**; a standing programme, last advanced **1 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 66d. Shipped to readers: 22 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Tests:** before 4,912 passed / 1 skipped / 0 failed (taken at session start, 4:51). After: **4,912 passed, 1 skipped, 0 failed** (4:42, on the final tree). Gate 2 dry run exit 0. Gate 3: no published artifact changed on the branch (`git diff origin/main` on the five files is empty); `node --check` left to the runner (tool guard). Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED after each of the four changes to `industry_links.json` (claims gate 2,622 passed). Gate 4 clean.
+> **Owner queue / rotation:** weekend - the top open owner item (2026-12-13, commodity ties), carrying on from the 12-18 (13:00) entry's Next 1 and 2. `git stash list` empty; no branch held back; no open proposals (`write_brief.open_proposals()` is empty).
 > 
 > ### Did
-> - **Specialty Industrial Machinery, read company by company.** The 15 members not yet read on their own
->   filing (Eaton and A. O. Smith were) were fetched at their current 10-K (one request every 1.5 s, no
->   refusal) and read under a bar written into the fetch script before any page was read: the filing calls
->   the commodity a main / major / principal / primary raw material or its most significant exposure, or
->   says its price moved results in a named year. A list does not count (plan rule 4).
-> - **8 pinned, 12 links:** Emerson, Dover, Ingersoll Rand, Illinois Tool Works, Parker-Hannifin, Generac,
->   Otis, Pentair (steel, aluminum, copper). **7 none found**, each in `checked` with what its filing does
->   say: AMETEK, Rockwell, IDEX, Xylem, Nordson, Cummins, GE Vernova.
-> - **Second reader** (three agents, the filing and the sentence or question only): 9 confirmed, 3 rewritten
->   down (Dover named metals *and components*; Otis's 2024 offset is "commodity prices, primarily steel";
->   Generac's order made plain), 0 refuted; all 7 none-found agreed. Every `evidence` and `seen` fragment is
->   on its page (`... own-filings.py verify`: 0 missing).
-> - **Looked at the cards** on the rehearsed page (`2026-12-18-shot-moves-card.py`): Generac 344 -> 459px at
->   1440, 443 -> 667px at 375; Dover 273 -> 407 / 310 -> 554; Xylem unchanged 273 / 310 and still says "No
->   commodity link was found for this industry". No JS error; page 375 wide. The rehearsal's "Industry view:"
->   line: 157 companies with a researched link (149 published), copper 20 (16), crude 44, gas 52, gold 4.
-> - **Aerospace & Defense, the same way** (time allowed a second industry of the same queue item): the 12
->   members read on their own 10-K. **Boeing pinned** ("The most important raw materials required for our
->   aerospace products are aluminum ... titanium ... and composites"; second reader confirmed). **Howmet not
->   pinned:** my first reading said its purchase obligations are "mostly aluminum, titanium, cobalt and
->   nickel"; the second reader found "and various other metals" inside the "mostly", so the filing names no
->   main metal - it went to `checked`. Nine more in `checked`, the reader agreeing on all; GE's oil note
->   stands. Boeing's card 273 -> 315px at 1440, 310 -> 394px at 375; Lockheed's still says none found.
->   Rehearsal: 158 companies with a researched link.
-> - **A test race fixed:** the workings-CSV test downloaded JPM's file without waiting for
->   `dashboard_detail.js`, whose metric rows the file carries; its module passed the sheet-warm sweep only
->   because a different test in it waits. It now calls `sheet_warm.detail_loaded(page)`. No bar moved.
-> - Note sections 17 and 18 (`research/2026-12-13-commodity-ties.md`), plan Progress and queue item 10, and
->   the owner item's lines in `OWNER_FOCUS.md` (item stays open - item 10 is not finished).
-> 
-> ### Evidence / research
-> - The 15 companies' own 10-Ks (addresses in `industry_links.json` and `data/sec/filings_10b/index.json`);
->   the phrases quoted in note section 17.
-> 
-> ### Methodology changed
-> - None. Display only (settled row "ctx"; no scoring module reads `industry_links.json`).
-> 
-> ### Tried and rejected
+> - **Queue item 10's last eight companies, each on its own current 10-K** (fetched one request every 1.5 s, no
+>   refusal), under a bar committed in `research/measurements/2026-12-19-thin-industries-own-filings.py` before a
+>   page was read (rule 4, plus: electricity counts for a data-centre owner only if called a main or significant
+>   cost or shown moving results; a conglomerate's commodity must move the whole company's results).
+>   - **Pinned (2): Equinix and Digital Realty, electricity** - Equinix's commodity price risk is "primarily
+>     electricity" and lower power prices cut its 2025 EMEA cost of revenues; Digital Realty's utilities are its
+>     "largest expense category", the vast majority passed through to customers. Second reader (filing and sentence
+>     only): both **rewritten down** - "chiefly electric power" and "largest expense" (DLR), "main commodity" and
+>     "European costs" (EQIX) said more than the page.
+>   - **None found (6), in `checked`:** EMCOR, Comfort Systems, Jacobs, Quanta, Berkshire, Loews. A second reader
+>     given the question but not my reading agreed on all six (Comfort Systems' 40-45% of project cost for
+>     "commodities and finished products" the closest call).
+> - **A defect in the reading method, found and fixed.** The 12-18 passage extractor (`ad18.passages`), which I
+>   reused, merged each match into the *last* span whenever it began before that span's end, so a later search
+>   word's earlier passages were lost - EMCOR's 1 passage is 18. My first EMCOR note was written from the cut
+>   passages and was wrong ("raw materials only as an inventory line"); the second reader quoted the missing
+>   Item 7A sentence, and the note now says copper and steel are examples of its commodity price risk. The fetch
+>   script carries a correct `spans_of`. **The 12-18 readings re-checked:** a bar-phrase search (`barcheck`) of
+>   that day's 18 none-found filings finds only Nordson's "principal materials" (parts) and Huntington Ingalls'
+>   unnamed "key raw materials"; that day's second readers had searched the filings themselves. No reading changes.
+> - **Looked at the cards** on the rehearsed page (`2026-12-18-shot-moves-card.py`): Equinix 385 -> 427px at 1440,
+>   464 -> 548px at 375; Digital Realty 385 -> 427 / 464 -> 567px; EMCOR unchanged (273 / 310) and still "No
+>   commodity link was found for this industry". Page 375 wide, no JS error. Equinix's card also shows it moved
+>   more with Independent Power Producers (34%) than with its own industry (22%). The rehearsal's line: **160**
+>   companies with a researched link (158 before).
+> - Note section 19, plan queue item 10 and Progress, the owner item's line in `OWNER_FOCUS.md` (item stays open:
+>   the list-like links and items 2/3/6/7/9 remain).
+> - **Then the four list-like links section 17 named, against rule 4** (12-18 Next 2): Stanley Black & Decker's
+>   steel, Vertiv's steel and Carrier's two are lists in their own filings - out; a second reader agreed on all
+>   four. Stanley and Carrier keep an empty list, so they do not fall back to Snap-on's and Lennox's sentences
+>   (`load_links`: "a company listed with no links ... the page then states nothing for it"). Vertiv keeps copper
+>   ("Primary commodity exposures are ... copper and aluminum"); the reader called it a close "does not meet"
+>   having missed that sentence - recorded in note section 20 rather than settled silently.
+> - **Queue item 11 opened: a census** (`2026-12-19-list-like-links-census.py`) - 74 of 301 links carry no word
+>   that could meet rule 4. A loose screen; most of its flags plainly stand. **First batch** (section 21): Ford's
+>   steel, aluminum and copper, Tesla's aluminum and steel, Sherwin-Williams's titanium dioxide and Lennar's
+>   lumber out; Smucker's peanuts re-pinned to "The most significant of these materials, based on 2026 annual
+>   spend". The second reader agreed on all; Ford's steel and aluminum were the close call - I had proposed
 > ...
 
 ---
