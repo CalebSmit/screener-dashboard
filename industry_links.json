@@ -351,30 +351,7 @@
    "links": []
   },
   "Electrical Equipment & Parts": {
-   "links": [
-    {
-     "driver": "steel",
-     "key": null,
-     "role": "buys",
-     "why": "Its products rely on steel, among other raw materials whose prices swing.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm",
-     "source_name": "Vertiv 10-K (FY2025)",
-     "evidence": "products rely on raw materials and components, including steel, copper, aluminum",
-     "second_reader": "confirmed after rewording",
-     "seen": "Our products rely on a variety of raw materials and components, including steel, copper, aluminum"
-    },
-    {
-     "driver": "copper",
-     "key": "copper",
-     "role": "buys",
-     "why": "Copper is among the raw materials it uses, and significant price increases could raise its costs.",
-     "source": "https://www.sec.gov/Archives/edgar/data/48898/000162828026007500/hubb-20251231.htm",
-     "source_name": "Hubbell 10-K (fiscal 2025)",
-     "evidence": "We use a variety of raw materials in the production of our products including steel, aluminum, brass, copper, ",
-     "second_reader": "confirmed",
-     "seen": "We use a variety of raw materials in the production of our products including steel, aluminum, brass, copper, bronze, zinc, nickel, plastics, elastomers and petrochemicals. ... Significant shortages in the availability of these materials or significant price increases could increase our operating costs"
-    }
-   ]
+   "links": []
   },
   "Electronic Components": {
    "links": []
@@ -830,63 +807,13 @@
    "links": []
   },
   "Restaurants": {
-   "links": [
-    {
-     "driver": "beef",
-     "key": null,
-     "role": "buys",
-     "why": "Beef is an ingredient whose market price is especially volatile.",
-     "source": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
-     "source_name": "McDonald's 10-K (fiscal 2025)",
-     "evidence": "The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile",
-     "second_reader": "confirmed",
-     "seen": "The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile",
-     "was_source": "https://www.sec.gov/Archives/edgar/data/63908/000006390820000022/mcd-12312019x10k.htm"
-    },
-    {
-     "driver": "chicken",
-     "key": null,
-     "role": "buys",
-     "why": "Chicken is among the food commodities whose prices affect its restaurants' margins.",
-     "source": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000025/dri-20260531.htm",
-     "source_name": "Darden Restaurants 10-K (fiscal 2026)",
-     "evidence": "Operating margins for our restaurants are subject to changes in the price and availability of food commodities",
-     "second_reader": "confirmed",
-     "seen": "Operating margins for our restaurants are subject to changes in the price and availability of food commodities, including beef, pork, chicken, seafood, cheese, butter, and produce",
-     "was_source": "https://www.sec.gov/Archives/edgar/data/0000940944/000094094418000050/dri-201810xk.htm"
-    }
-   ]
+   "links": []
   },
   "Scientific & Technical Instruments": {
    "links": []
   },
   "Security & Protection Services": {
-   "links": [
-    {
-     "driver": "steel",
-     "key": null,
-     "role": "buys",
-     "why": "It buys steel, and higher commodity prices could lower its gross profit.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1579241/000157924126000007/alle-20251231.htm",
-     "source_name": "Allegion 10-K (fiscal 2025)",
-     "evidence": "We purchase a wide range of raw materials, including steel, zinc, brass",
-     "second_reader": "confirmed after rewording",
-     "seen": "We purchase a wide range of raw material, including steel, zinc, brass and other non-ferrous metals",
-     "was_source": "https://www.sec.gov/Archives/edgar/data/1579241/000157924125000008/alle-20241231.htm"
-    },
-    {
-     "driver": "brass and zinc",
-     "key": null,
-     "role": "buys",
-     "why": "It buys brass and zinc, and some materials it uses are priced at market prices.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1579241/000157924126000007/alle-20251231.htm",
-     "source_name": "Allegion 10-K (fiscal 2025)",
-     "evidence": "pricing of some materials, parts and components ... is based on market prices",
-     "second_reader": "confirmed after rewording",
-     "seen": "The pricing of some materials, parts and components we use is based on market prices.",
-     "was_source": "https://www.sec.gov/Archives/edgar/data/1579241/000157924125000008/alle-20241231.htm"
-    }
-   ]
+   "links": []
   },
   "Semiconductor Equipment & Materials": {
    "links": []
@@ -1469,30 +1396,7 @@
    ]
   },
   "CARR": {
-   "links": [
-    {
-     "driver": "steel and aluminum",
-     "key": null,
-     "role": "buys",
-     "why": "It relies on suppliers and commodity markets for raw materials such as steel and aluminum.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1783180/000178318026000008/carr-20251231.htm",
-     "source_name": "Carrier 10-K (fiscal 2025)",
-     "evidence": "We rely on suppliers and commodity markets to secure components and raw materials such as copper, aluminum and",
-     "second_reader": "confirmed",
-     "seen": "We rely on suppliers and commodity markets to secure components and raw materials such as copper, aluminum and steel."
-    },
-    {
-     "driver": "copper",
-     "key": "copper",
-     "role": "buys",
-     "why": "Its reliance on raw materials such as copper exposes it to volatility in their prices.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1783180/000178318026000008/carr-20251231.htm",
-     "source_name": "Carrier 10-K (fiscal 2025)",
-     "evidence": "Our reliance on suppliers and commodity markets to secure components (such as motors and valves), finished goo",
-     "second_reader": "confirmed",
-     "seen": "Our reliance on suppliers and commodity markets to secure components (such as motors and valves), finished goods (including products purchased directly from suppliers for resale), and raw materials (such as copper, aluminum and steel), as well as on service providers to deliver our products, exposes us to volatility in the prices and availability of these materials, products, and services."
-    }
-   ]
+   "links": []
   },
   "CASY": {
    "links": [
@@ -1885,6 +1789,21 @@
     }
    ]
   },
+  "DLR": {
+   "links": [
+    {
+     "driver": "electricity",
+     "key": null,
+     "role": "buys",
+     "why": "Utilities, power among them, are its largest expense category; it passes the vast majority through to customers.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
+     "source_name": "Digital Realty 10-K (fiscal 2025)",
+     "evidence": "With regard to utilities expense, which is our largest expense category, the vast majority of the expense is passed directly through to our customers",
+     "second_reader": "confirmed after rewording",
+     "seen": "the cost of electric power and other utilities is a significant component of operating expenses"
+    }
+   ]
+  },
   "DOV": {
    "links": [
     {
@@ -1928,19 +1847,7 @@
    ]
   },
   "DRI": {
-   "links": [
-    {
-     "driver": "beef and chicken",
-     "key": null,
-     "role": "buys",
-     "why": "Beef and chicken are among the food commodities whose price and availability affect its restaurants' operating margins.",
-     "source": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000025/dri-20260531.htm",
-     "source_name": "Darden Restaurants 10-K (fiscal 2026)",
-     "evidence": "Operating margins for our restaurants are subject to changes in the price and availability of food commodities",
-     "second_reader": "confirmed",
-     "seen": "Operating margins for our restaurants are subject to changes in the price and availability of food commodities, including beef, pork, chicken, seafood, cheese, butter, and produce."
-    }
-   ]
+   "links": []
   },
   "DTE": {
    "links": [
@@ -2113,6 +2020,21 @@
      "evidence": "Natural gas revenues in 2025 increased $1,240 million, or 80%, to $2,791 million",
      "second_reader": "confirmed after rewording",
      "seen": "Natural gas revenues in 2025 increased $1,240 million, or 80%, to $2,791 million from $1,551 million in 2024 primarily due to a higher composite natural gas price ($783 million) and an increase in natural gas deliveries ($457 million)"
+    }
+   ]
+  },
+  "EQIX": {
+   "links": [
+    {
+     "driver": "electricity",
+     "key": null,
+     "role": "buys",
+     "why": "Electricity is the primary commodity price it names; lower power prices cut its 2025 EMEA cost of revenues.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000032/eqix-20251231.htm",
+     "source_name": "Equinix 10-K (fiscal 2025)",
+     "evidence": "fluctuations in the prices of certain commodities, primarily electricity",
+     "second_reader": "confirmed after rewording",
+     "seen": "EMEA cost of revenues was primarily due to lower utilities costs as a result of decreases in power prices in Germany, Netherlands and the United Kingdom"
     }
    ]
   },
@@ -2294,41 +2216,7 @@
    ]
   },
   "F": {
-   "links": [
-    {
-     "driver": "steel",
-     "key": null,
-     "role": "buys",
-     "why": "Steel is among the base metals it buys to build vehicles.",
-     "source": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm",
-     "source_name": "Ford 10-K (fiscal 2025)",
-     "evidence": "These materials include base metals (e.g., steel and aluminum)",
-     "second_reader": "confirmed",
-     "seen": "These materials include base metals (e.g., steel and aluminum)"
-    },
-    {
-     "driver": "aluminum",
-     "key": null,
-     "role": "buys",
-     "why": "Aluminum is among the base metals it buys to build vehicles.",
-     "source": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm",
-     "source_name": "Ford 10-K (fiscal 2025)",
-     "evidence": "These materials include base metals (e.g., steel and aluminum)",
-     "second_reader": "confirmed after rewording",
-     "seen": "These materials include base metals (e.g., steel and aluminum)"
-    },
-    {
-     "driver": "copper",
-     "key": "copper",
-     "role": "buys",
-     "why": "Copper is among the commodities whose prices can move its results.",
-     "source": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm",
-     "source_name": "Ford 10-K (fiscal 2025)",
-     "evidence": "changes in the prices of commodities used in the manufacture of our products, such as base metals (e.g., steel",
-     "second_reader": "confirmed",
-     "seen": "changes in the prices of commodities used in the manufacture of our products, such as base metals (e.g., steel, copper, and aluminum)"
-    }
-   ]
+   "links": []
   },
   "FANG": {
    "links": [
@@ -2524,30 +2412,7 @@
    ]
   },
   "HUBB": {
-   "links": [
-    {
-     "driver": "steel",
-     "key": null,
-     "role": "buys",
-     "why": "Steel is among the primary raw materials used to manufacture its products.",
-     "source": "https://www.sec.gov/Archives/edgar/data/48898/000162828026007500/hubb-20251231.htm",
-     "source_name": "Hubbell 10-K (fiscal 2025)",
-     "evidence": "Raw materials used in the manufacture of Hubbell products primarily include steel, aluminum, brass, copper, br",
-     "second_reader": "confirmed",
-     "seen": "Raw materials used in the manufacture of Hubbell products primarily include steel, aluminum, brass, copper, bronze, zinc, nickel, plastics, elastomers and petrochemicals."
-    },
-    {
-     "driver": "copper",
-     "key": "copper",
-     "role": "buys",
-     "why": "Copper is among the raw materials it uses, and significant price increases could raise its costs.",
-     "source": "https://www.sec.gov/Archives/edgar/data/48898/000162828026007500/hubb-20251231.htm",
-     "source_name": "Hubbell 10-K (fiscal 2025)",
-     "evidence": "We use a variety of raw materials in the production of our products including steel, aluminum, brass, copper, ",
-     "second_reader": "confirmed",
-     "seen": "We use a variety of raw materials in the production of our products including steel, aluminum, brass, copper, bronze, zinc, nickel, plastics, elastomers and petrochemicals. ... Significant shortages in the availability of these materials or significant price increases could increase our operating costs"
-    }
-   ]
+   "links": []
   },
   "IP": {
    "links": [
@@ -2797,19 +2662,7 @@
    ]
   },
   "LEN": {
-   "links": [
-    {
-     "driver": "lumber",
-     "key": null,
-     "role": "buys",
-     "why": "Lumber is among the imported materials used in its homes on which tariffs have increased costs.",
-     "source": "https://www.sec.gov/Archives/edgar/data/920760/000162828026003870/len-20251130.htm",
-     "source_name": "Lennar 10-K (fiscal 2025)",
-     "evidence": "tariffs on an array of imported materials and products that are used in the homes we build, including lumber, ",
-     "second_reader": "confirmed",
-     "seen": "tariffs on an array of imported materials and products that are used in the homes we build, including lumber, steel, aluminum, solar panels and washing machines, which increases the costs of those items."
-    }
-   ]
+   "links": []
   },
   "LII": {
    "links": [
@@ -2966,19 +2819,7 @@
    ]
   },
   "MCD": {
-   "links": [
-    {
-     "driver": "beef and chicken",
-     "key": null,
-     "role": "buys",
-     "why": "Beef and chicken are ingredients whose commodity markets it describes as particularly volatile.",
-     "source": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
-     "source_name": "McDonald's 10-K (fiscal 2025)",
-     "evidence": "The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile",
-     "second_reader": "confirmed",
-     "seen": "The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile"
-    }
-   ]
+   "links": []
   },
   "MDLZ": {
    "links": [
@@ -3801,18 +3642,6 @@
      "was_source": "https://www.sec.gov/Archives/edgar/data/89800/000008980022000007/shw-20211231.htm",
      "second_reader": "confirmed",
      "seen": "A significant portion of these raw materials are derived from various upstream petrochemical and related commodity feedstocks, notably propylene."
-    },
-    {
-     "driver": "titanium dioxide",
-     "key": null,
-     "role": "buys",
-     "why": "Titanium dioxide is among the raw materials it purchases.",
-     "source": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm",
-     "source_name": "Sherwin-Williams 10-K (fiscal 2025)",
-     "evidence": "We purchase raw materials (including petrochemical-derived resins, latex and solvents, titanium dioxide and va",
-     "second_reader": "confirmed",
-     "seen": "We purchase raw materials (including petrochemical-derived resins, latex and solvents, titanium dioxide and various additives)",
-     "was_source": "https://www.sec.gov/Archives/edgar/data/89800/000008980022000007/shw-20211231.htm"
     }
    ]
   },
@@ -3834,12 +3663,12 @@
      "driver": "peanuts",
      "key": null,
      "role": "buys",
-     "why": "Peanuts are among the raw materials it uses in large quantities.",
+     "why": "Peanuts are among the most significant raw materials it buys, by fiscal 2026 spend.",
      "source": "https://www.sec.gov/Archives/edgar/data/91419/000009141926000050/sjm-20260430.htm",
      "source_name": "J.M. Smucker 10-K (fiscal 2026)",
-     "evidence": "Green coffee, peanuts, flour, sugar, oils, fats, fruit, and other ingredients are obtained from various suppliers",
+     "evidence": "The most significant of these materials, based on 2026 annual spend, are green coffee, peanuts, oils, fats, flour, sugar, and fruit",
      "second_reader": "confirmed",
-     "seen": "purchase and use large quantities of many different commodities and agricultural products in the manufacturing of our products, including green coffee, peanuts",
+     "seen": "The most significant of these materials, based on 2026 annual spend, are green coffee, peanuts, oils, fats, flour, sugar, and fruit.",
      "was_source": "https://www.sec.gov/Archives/edgar/data/91419/000009141925000056/sjm-20250430.htm"
     }
    ]
@@ -3924,19 +3753,7 @@
    ]
   },
   "SWK": {
-   "links": [
-    {
-     "driver": "steel",
-     "key": null,
-     "role": "buys",
-     "why": "Its products are made from metals including steel, zinc, copper, brass, aluminum and nickel.",
-     "source": "https://www.sec.gov/Archives/edgar/data/93556/000009355626000009/swk-20260103.htm",
-     "source_name": "Stanley Black & Decker 10-K (fiscal 2025)",
-     "evidence": "products are manufactured using resins, ferrous and non-ferrous metals including, but not limited to, steel, z",
-     "second_reader": "confirmed",
-     "seen": "products are manufactured using resins, ferrous and non-ferrous metals including, but not limited to, steel, zinc, copper, brass, aluminum and nickel"
-    }
-   ]
+   "links": []
   },
   "TEL": {
    "links": [
@@ -4044,30 +3861,6 @@
      "evidence": "raw materials including aluminum, steel, lithium, nickel and copper",
      "second_reader": "confirmed",
      "seen": "battery cells ... depends in part upon the prices and availability of raw materials such as lithium",
-     "was_source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm"
-    },
-    {
-     "driver": "aluminum",
-     "key": null,
-     "role": "buys",
-     "why": "Aluminum is among its raw materials, priced by market conditions.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
-     "source_name": "Tesla 10-K (fiscal 2025)",
-     "evidence": "raw materials including aluminum, steel, lithium, nickel and copper",
-     "second_reader": "confirmed",
-     "seen": "Our products use various raw materials including aluminum, steel, lithium, nickel and copper.",
-     "was_source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm"
-    },
-    {
-     "driver": "steel",
-     "key": null,
-     "role": "buys",
-     "why": "Steel is one of the raw materials in its products.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
-     "source_name": "Tesla 10-K (fiscal 2025)",
-     "evidence": "Pricing for these materials is governed by market conditions",
-     "second_reader": "confirmed after rewording",
-     "seen": "Our products use various raw materials including aluminum, steel, lithium, nickel and copper.",
      "was_source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm"
     }
    ]
@@ -4181,17 +3974,6 @@
   },
   "VRT": {
    "links": [
-    {
-     "driver": "steel",
-     "key": null,
-     "role": "buys",
-     "why": "Its products rely on a variety of raw materials, including steel.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1674101/000167410126000008/vrt-20251231.htm",
-     "source_name": "Vertiv 10-K (fiscal 2025)",
-     "evidence": "Our products rely on a variety of raw materials and components, including steel, copper, aluminum and various ",
-     "second_reader": "confirmed",
-     "seen": "Our products rely on a variety of raw materials and components, including steel, copper, aluminum and various electronic components."
-    },
     {
      "driver": "copper",
      "key": "copper",
@@ -4378,7 +4160,7 @@
   "NEM": "Gold and copper: documented. Newmont says its revenue depends on commodity prices, primarily gold, as well as copper, silver, lead and zinc (https://www.sec.gov/Archives/edgar/data/1164727/000116472726000043/R28.htm).",
   "PPG": "Oil (moved opposite): documented cost link. PPG's coatings raw materials are primarily petroleum-derived and it cites volatility in oil and oil-based derivatives (https://www.sec.gov/Archives/edgar/data/79879/000007987920000008/ppg201910k.htm).",
   "LYB": "Oil: documented. LyondellBasell's raw material and energy costs follow crude oil, natural gas liquids and natural gas, and it benefits when oil is high relative to U.S. natural gas (https://www.sec.gov/Archives/edgar/data/1489393/000148939325000008/lyb-20241231.htm).",
-  "SHW": "Oil (moved opposite): documented cost link. A significant portion of Sherwin-Williams' raw materials come from petrochemical feedstocks such as propylene (https://www.sec.gov/Archives/edgar/data/89800/000008980022000007/shw-20211231.htm).",
+  "SHW": "Oil-based raw materials kept; titanium dioxide appears only in a list of raw materials it purchases (https://www.sec.gov/Archives/edgar/data/89800/000008980026000008/shw-20251231.htm).",
   "ALB": "Gold and copper: no business link found. Albemarle's results follow lithium market prices; its results release mentions neither metal (https://www.sec.gov/Archives/edgar/data/915913/000091591325000160/a3q25earningsreleaseex991.htm).",
   "ECL": "Oil: no business link found. Ecolab's 10-K lists organic and inorganic chemicals as raw materials and refiners among its customers, but states no tie between its costs or sales and oil prices (https://www.sec.gov/Archives/edgar/data/31462/000155837025001263/ecl-20241231x10k.htm).",
   "AME": "No main commodity named: its 10-K says only that base metals and certain steel components come from a limited number of suppliers and are subject to commodity market fluctuations (https://www.sec.gov/Archives/edgar/data/1037868/000103786826000016/ame-20251231.htm).",
@@ -4397,7 +4179,22 @@
   "NOC": "No commodity named: its 10-K describes access to raw materials in general terms (https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm).",
   "TDG": "No commodity named: its 10-K says it uses various raw materials and that most contracts do not let it recover raw material price increases (https://www.sec.gov/Archives/edgar/data/1260221/000126022126000077/tdg-20260930.htm).",
   "TXT": "No commodity named as a raw material or cost in its 10-K (https://www.sec.gov/Archives/edgar/data/217346/000021734626000006/txt-20260103.htm).",
-  "AXON": "No main commodity named: it says a significant number of its raw materials or components comprise petroleum-based products, without calling oil a main cost (https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm)."
+  "AXON": "No main commodity named: it says a significant number of its raw materials or components comprise petroleum-based products, without calling oil a main cost (https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm).",
+  "EME": "No main commodity named: copper and steel are examples of the commodity price risk on its materials, as is gasoline for its fleet of about 14,400 vehicles (https://www.sec.gov/Archives/edgar/data/105634/000010563426000025/eme-20251231.htm).",
+  "FIX": "No main commodity named: commodities and finished products are 40-45% of its average project cost, but the materials are listed (ductwork, pipe, wire, fabricated steel and sheet metal), and it says the increased costs are in many cases recoverable and not expected to be material (https://www.sec.gov/Archives/edgar/data/1035983/000110465926017530/fix-20251231x10k.htm).",
+  "J": "No commodity named as its own cost: commodity prices (oil, gas, battery materials, fertilizers) are named as affecting its customers' investment decisions (https://www.sec.gov/Archives/edgar/data/52988/000162828026075495/jec-20261002.htm).",
+  "PWR": "No main commodity named: copper, steel and aluminum are listed among materials whose prices it can bear on fixed-price contracts (https://www.sec.gov/Archives/edgar/data/1050915/000105091526000006/pwr-20251231.htm).",
+  "BRK-B": "No commodity is a main cost or revenue of the whole company: subsidiaries name their own (BNSF's fuel expense fell $256 million in 2025 on lower fuel prices; Pilot's fuel sales; Marmon's copper), each a small part of its results (https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm).",
+  "L": "No commodity named: its pipeline subsidiary, Boardwalk, says its businesses have little to no direct commodity price exposure (https://www.sec.gov/Archives/edgar/data/60086/000006008626000008/l-20251231.htm).",
+  "SWK": "No main commodity named: its products are made from 'resins, ferrous and non-ferrous metals including, but not limited to, steel, zinc, copper, brass, aluminum and nickel', and its commodity price exposure is 'particularly brass, nickel, resin, aluminum, copper, zinc, steel, and energy' - lists (https://www.sec.gov/Archives/edgar/data/93556/000009355626000009/swk-20260103.htm).",
+  "CARR": "No main commodity named: it relies on commodity markets for 'raw materials such as copper, aluminum and steel', which exposes it to price volatility - a list; no commodity is called principal or shown moving results (https://www.sec.gov/Archives/edgar/data/1783180/000178318026000008/carr-20251231.htm).",
+  "F": "No main commodity named: steel, aluminum and copper are listed among base metals it buys and in its commodity price risk; 'base metals such as steel and aluminum face tariff-related impacts', but the higher material costs it reports are put on commodities as a group; material and commodity costs together are its largest cost (https://www.sec.gov/Archives/edgar/data/37996/000003799626000015/f-20251231.htm).",
+  "TSLA": "Lithium kept; aluminum and steel appear only in 'Our products use various raw materials including aluminum, steel, lithium, nickel and copper' (https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm).",
+  "LEN": "No main commodity named: lumber, steel and aluminum appear in a list of imported materials on which tariffs raised costs (https://www.sec.gov/Archives/edgar/data/920760/000162828026003870/len-20251130.htm).",
+  "MCD": "No main commodity named: 'The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile' - examples, ranked by volatility, not by cost; no commodity is named behind its food and paper costs (https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm).",
+  "DRI": "No main commodity named: beef, pork, chicken, seafood, cheese, butter and produce are listed as food commodities whose prices affect its margins, and beef is one of nine costs it may hedge (https://www.sec.gov/Archives/edgar/data/940944/000094094426000025/dri-20260531.htm).",
+  "HUBB": "No main commodity named: its raw materials 'primarily include steel, aluminum, brass, copper, bronze, zinc, nickel, plastics, elastomers and petrochemicals' - ten items, everything it uses (https://www.sec.gov/Archives/edgar/data/48898/000162828026007500/hubb-20251231.htm).",
+  "ALLE": "No main commodity named: it purchases 'a wide range of raw material, including steel, zinc, brass and other non-ferrous metals', and higher commodity prices could lower gross profit (https://www.sec.gov/Archives/edgar/data/1579241/000157924126000007/alle-20251231.htm)."
  },
  "dropped": [
   {

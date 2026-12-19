@@ -704,3 +704,140 @@ names no main raw material either, so its note stands.
 industry row stays empty, so the other 11 cards still say "No commodity link was found for this
 industry" - now true of each company's own filing as well as the row. No price series added (aluminum and
 titanium have none; plan rule 5). The rehearsal's line: 158 companies with a researched link.
+
+## 19. The last thin industries: Engineering & Construction, the data-centre REITs, Berkshire and Loews (2026-12-19, weekend 06:00)
+
+The eight companies queue item 10 still named, each read on its own current 10-K
+(`research/measurements/2026-12-19-thin-industries-own-filings.py`, fetched one request every 1.5 s,
+no refusal; fiscal 2025 for seven, fiscal 2026 for Jacobs). The bar was written into the script and
+committed before a page was read: rule 4 as on 2026-12-18, plus two clauses - electricity counts for a
+data-centre owner only if the filing calls power a main or significant cost or says its price moved
+results; for a conglomerate the commodity must move the whole company's results, not one subsidiary's
+line (`research/measurements/2026-12-19-apply-thin-industries.py` applies the reading).
+
+| | companies | links | confirmed | rewritten down | refuted |
+|---|---|---|---|---|---|
+| Pinned | 2 | 2 | 0 | 2 | 0 |
+| None found (`checked`) | 6 | - | 6 of 6 agreed by a second reader | - | - |
+
+- **Pinned: Equinix and Digital Realty, electricity** (role "a cost", no price series - plan rule 5).
+  Equinix: market risk from "fluctuations in the prices of certain commodities, primarily electricity",
+  and 2025's lower EMEA cost of revenues was "primarily due to lower utilities costs as a result of
+  decreases in power prices in Germany, Netherlands and the United Kingdom". Digital Realty: "utilities
+  expense, which is our largest expense category, the vast majority of the expense is passed directly
+  through to our customers". **Both rewritten down** on the second reader's note: Digital Realty's first
+  draft said utilities were "chiefly electric power" (the page never says power is most of it) and its
+  largest "expense" (the page: "expense category"); Equinix's said "main commodity" and "European
+  costs" (the page: "primarily electricity", "EMEA cost of revenues").
+- **None found (6), each in `checked`:** EMCOR (copper and steel are examples of its commodity price
+  risk; gasoline for its ~14,400 vehicles), Comfort Systems (commodities and finished products are
+  40-45% of average project cost, but no commodity is named in that share and the costs are "in many
+  cases" recoverable - the closest call, the second reader said), Jacobs (commodity prices move its
+  customers' investment), Quanta (copper, steel and aluminum in a list; customers typically supply most
+  materials), Berkshire (subsidiaries name their own - BNSF's fuel expense fell $256 million in 2025 on
+  lower fuel prices, Pilot's fuel sales, IMC's tungsten - none a main cost or revenue of the whole
+  company), Loews (Boardwalk has "little to no direct commodity price exposure"; Altium's resin is an
+  unconsolidated subsidiary's). The industry rows stay empty.
+- **A defect in the method, found and fixed.** The passage extractor reused from 2026-12-18 merged
+  each new window into the last span whenever it began before that span's end - true of every match
+  earlier in the page than one already seen - so a later search word's earlier passages were lost
+  (EMCOR: 1 passage where there are 18; its Item 7A copper-and-steel sentence was among those lost). My
+  first EMCOR note ("raw materials only as an inventory line") was written from the cut passages; the
+  second reader, searching the filing itself, quoted the missing sentence, and the note was rewritten.
+  The fetch script now carries a correct `spans_of`. **The 2026-12-18 readings were re-checked:** a
+  search of all 18 of that day's none-found filings for the phrases that would carry the bar
+  ("principal/primary/main/major/most important raw material", "most significant commodit", "largest
+  expense/cost", and others - `barcheck`) finds only Nordson's "principal materials" (parts, as section
+  17 says) and Huntington Ingalls' "key raw materials" (none named). That day's second readers had also
+  searched the filings themselves. No reading changes.
+
+**What changed for a reader:** two cards gain a link. Equinix's card 385 -> 427px at 1440, 464 -> 548px at
+375; Digital Realty's 385 -> 427px / 464 -> 567px; EMCOR's unchanged (273 / 310px), still "No commodity
+link was found for this industry". The page stays 375 wide. Display only. **Queue item 10 is finished.**
+
+## 20. The four links that read like lists, re-read against rule 4 (the same session)
+
+Section 17 found four links, written 2026-12-14/15, whose sentences a second reader had confirmed were
+on their pages - but "is it on the page" is not rule 4's question, which is whether the page calls the
+commodity a main cost or shows its price moving results. Each was re-read on the company's current
+10-K against the rule (`research/measurements/2026-12-19-apply-list-like-links.py`; the fetch and
+`barcheck` from section 19, the bar stated in the fetch script before the pages were fetched).
+
+| Link | What the filing says | Reading | Second reader |
+|---|---|---|---|
+| Stanley Black & Decker, steel | made from "resins, ferrous and non-ferrous metals including, but not limited to, steel, zinc, copper, brass, aluminum and nickel"; commodity exposure "particularly brass, nickel, resin, aluminum, copper, zinc, steel, and energy" | a list - **out** | agreed |
+| Vertiv, steel | "a variety of raw materials and components, including steel, copper, aluminum"; Item 7A the same list | a list - **out** | agreed |
+| Carrier, steel and aluminum | "raw materials such as copper, aluminum and steel" (Item 1 and a risk factor); Item 7A names no metal and no hedge | a list - **out** | agreed |
+| Carrier, copper | the same two lists | a list - **out** | agreed |
+| Vertiv, copper (kept, for comparison) | "Primary commodity exposures are price fluctuations on forecasted purchases of copper and aluminum and related products" (its hedging note); it hedges copper and aluminum | meets "primary ... exposure" - **kept** | called it a close "does not meet": it searched the lists and Item 7A and did not find the hedging-note sentence. The sentence is on the page (`verify`), and it is the one the link quotes, so the link stays; the disagreement is recorded rather than settled by me alone. |
+
+Stanley and Carrier now carry an empty list in `stocks` - `load_links` keeps a company listed with no
+links and the page then states nothing for it - rather than falling back to their industry rows, which
+were written from Snap-on's and Lennox's filings and do not describe them. What their filings do say is
+in `checked`.
+
+**What changed for a reader:** Stanley's card 387 -> 296px at 1440 (547 -> 414px at 375), Carrier's 407 ->
+224px (554 -> 262px), Vertiv's 478 -> 426px (687 -> 593px). Copper ties 20 -> 19 (Carrier); 158 companies
+with a researched link (160 after section 19). **Found, not acted on:** the Electrical Equipment & Parts
+industry row still carries the Vertiv steel sentence and Hubbell's "copper is among the raw materials" -
+both lists; no member inherits the row (all three are pinned), but the home page's Industries section
+shows it. A re-read of the industry rows against rule 4, as this section did for company links, is the
+next piece of this work.
+
+## 21. Queue item 11, first batch: the "among its raw materials" links (the same session)
+
+After section 20, `research/measurements/2026-12-19-list-like-links-census.py` screened every link for a
+word that could carry rule 4 (a rank, a share, a dependence, a year's move, a pass-through) and flagged
+**74 of 301** with none - a loose screen, most of whose hits plainly meet the rule (a miner's copper, a
+fertilizer maker's potash). The first batch read is the links whose own sentence says "among" or "one of",
+on five companies' current 10-Ks (`research/measurements/2026-12-19-apply-among-links.py`):
+
+| Link | Strongest page words | Reading | Second reader |
+|---|---|---|---|
+| Ford, steel and aluminum | "base metals such as steel and aluminum face tariff-related impacts ... Overall, the net impact on us and our suppliers has been higher material costs" | first reading: keep, re-pinned to that sentence | **does not meet (close)**: the cost rise is put on commodities as a group, beside battery metals and palladium - **out**, as Howmet's "mostly" was |
+| Ford, copper | Item 7A's list only | out | agreed |
+| Tesla, aluminum and steel | "Our products use various raw materials including aluminum, steel, lithium, nickel and copper" | out (lithium kept) | agreed |
+| Sherwin-Williams, titanium dioxide | a risk factor's list of raw materials | out (oil-based raw materials kept: "a significant portion ... derived from ... petrochemical ... feedstocks, notably propylene") | agreed |
+| Lennar, lumber | a list of five imported materials on which tariffs raised costs | out | agreed |
+| Smucker, peanuts | "The most significant of these materials, based on 2026 annual spend, are green coffee, peanuts, oils, fats, flour, sugar, and fruit" | **meets** - re-pinned to this sentence; the card says "among the most significant ... by fiscal 2026 spend", not "second", since the page does not say the list is ranked | meets (close) |
+
+Ford and Lennar keep an empty list so they do not fall back to their industry rows (another company's
+filing, or the NAHB's); what each filing says is in `checked`, and Tesla's and Sherwin-Williams's dropped
+links are recorded there beside the ones kept.
+
+**What changed for a reader:** Ford's card 459 -> 224px at 1440 (627 -> 281px at 375), Tesla's 550 -> 368px
+(714 -> 527), Lennar's 315 -> 224 (394 -> 262), Sherwin-Williams's 478 -> 387 (667 -> 574), Smucker's 407
+(487 -> 507 at 375, the longer sentence). 156 companies with a researched link; copper 18. **Left in item
+11:** Darden's beef and chicken, the Restaurants, Electrical Equipment & Parts and Security & Protection
+Services rows, then the rest of the census's flags, which are mostly expected to stand.
+
+## 22. Queue item 11, second batch: Darden, McDonald's, Hubbell, Allegion and three industry rows (the same session)
+
+`research/measurements/2026-12-19-apply-item11-batch2.py`, on each company's current 10-K:
+
+| Link | Strongest page words | Reading | Second reader |
+|---|---|---|---|
+| Darden, beef and chicken (and the Restaurants row's chicken, the same sentence) | "food commodities, including beef, pork, chicken, seafood, cheese, butter, and produce"; hedges "principal ingredient, labor, and energy costs, including, but not limited to coffee, butter, wheat, soybean oil, pork, beef, diesel fuel, gasoline, and natural gas" | a list - out | agreed, "not a close call" |
+| McDonald's, beef and chicken (and the Restaurants row's beef, the same sentence) | "The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile" | **the close call**: two items, singled out - but "such as" gives examples, and the page ranks them by how volatile their markets are, not by how large a cost they are; no commodity is named behind its 2025 food and paper costs | refuse, leaning; it said this is the one pair that would pass if "named as particularly volatile" were to count. Out, under rule 4 as written. |
+| Hubbell, steel and copper (and the Electrical Equipment & Parts row's copper) | "Raw materials used in the manufacture of Hubbell products primarily include steel, aluminum, brass, copper, bronze, zinc, nickel, plastics, elastomers and petrochemicals" - ten items, everything it uses | a list - out (Illinois Tool Works's "primarily steel, resins and chemicals", three items, stays) | agreed |
+| Vertiv's steel sentence on the Electrical Equipment & Parts row | section 20 | out | agreed (section 20) |
+| Allegion, the Security & Protection Services row's steel, and brass and zinc | "We purchase a wide range of raw material, including steel, zinc, brass and other non-ferrous metals, and are exposed to volatility in the prices of these and other commodities" | a list - out | agreed; "closer than Hubbell" (the three metals recur in Items 1, 1A and 7A) |
+
+**Rows:** Restaurants, Electrical Equipment & Parts and Security & Protection Services are now empty -
+"researched, none found". Allegion, which inherited its row, now says "No commodity link was found for this
+industry"; the other members carry their own entries (Darden, McDonald's and Hubbell an empty list).
+
+**What changed for a reader:** Darden's card 315 -> 224px at 1440 (414 -> 262 at 375), McDonald's 315 -> 224
+(394 -> 262), Hubbell's 498 -> 296 (727 -> 435), Allegion's 478 -> 344 (613 -> 436). 152 companies with a
+researched link; copper 17. The census's other flags are expected mostly to stand (they carry words the
+screen did not list, or describe a company that sells or processes the commodity); a session reads them as
+it did these, the close calls first: Dover's copper ("among the metals whose volatile prices its operating
+results are exposed to").
+
+**A note on what the rule now does to the page.** Over sections 20-22, 21 links came out (15 company
+links, 6 on industry rows) and one was
+re-pinned; none was refuted as false - each sentence was on its page. What changed is the bar: a filing
+that lists a metal among ten things it buys has not told a reader that metal moves the stock. A card that
+says nothing is the honest result, and plan rule 3 already says a stock without a mark can still depend on
+a commodity.
+

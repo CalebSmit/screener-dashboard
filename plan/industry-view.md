@@ -121,8 +121,13 @@ The bullets below describe the first two passes where they still hold.
 10. **Industries the research left thin:** ~~Specialty Industrial Machinery (17 companies, empty; only
    Eaton and A. O. Smith pinned)~~ **done 2026-12-18 (13:00)**, note section 17: 8 more pinned on their own
    10-K (12 links), 7 in `checked` with none found; ~~Aerospace & Defense~~ **done the same session**,
-   section 18: Boeing pinned, 11 checked; next Engineering & Construction, data-centre
-   REITs' electricity, Berkshire and Loews. ~~And the members that inherit an industry link without
+   section 18: Boeing pinned, 11 checked; ~~Engineering & Construction, data-centre
+   REITs' electricity, Berkshire and Loews~~ **done 2026-12-19 (weekend 06:00)**, section 19: Equinix and
+   Digital Realty pinned on electricity, the other six checked. **Item 10 is finished.** ~~Left from it: the
+   four older links section 17 says read like lists (SWK, VRT steel, CARR x2)~~ **re-read the same session,
+   section 20: all four out** (lists; second reader agreed), Vertiv's copper kept. **Next of this kind:** the
+   industry rows against rule 4 - Electrical Equipment & Parts carries two list sentences (Vertiv steel,
+   Hubbell copper), shown in the Industries section though no member inherits them. ~~And the members that inherit an industry link without
    having been read by name.~~ **2026-12-14 (evening):** 22 of them read on their own 10-K and pinned
    (Trane, Johnson Controls, UPS, CSX, Norfolk Southern, Republic, J.B. Hunt, FedEx Freight, Yum,
    Lowe's, NiSource, CRH, Martin Marietta, PACCAR, Ford, Stanley Black & Decker, Colgate, Church &
@@ -132,6 +137,21 @@ The bullets below describe the first two passes where they still hold.
    sentence is the NAHB's), and the 23 regulated electric utilities, which share one EIA sentence about
    generating fuel though several (Con Edison, Eversource, Exelon, PPL, CenterPoint) mostly deliver
    power rather than generate it - read those first.
+
+11. **Re-read the links that may read like lists** (opened 2026-12-19, after note section 20 removed four).
+   `research/measurements/2026-12-19-list-like-links-census.py` screens every link for any word that could
+   carry rule 4 and flags those with none: **74 of 301** (55 company links, 19 industry rows). The screen is
+   loose on purpose - most flagged links plainly meet the rule (Freeport mines copper, Mosaic sells potash,
+   Nucor's metal margin) - so it is a queue, not a verdict. Read first the ones that say "among" or "one of":
+   Ford (steel, aluminum, copper), Tesla (aluminum, steel), Sherwin-Williams (titanium dioxide), Smucker
+   (peanuts), Lennar (lumber), Darden (beef and chicken), and the Restaurants (chicken), Electrical Equipment
+   & Parts (steel) and Security & Protection Services rows. Same bar, a second reader, the same scripts.
+   **First batch done 2026-12-19** (note section 21): Ford (all three), Tesla's aluminum and steel,
+   Sherwin-Williams's titanium dioxide and Lennar's lumber out; Smucker's peanuts kept and re-pinned to "the
+   most significant of these materials, based on 2026 annual spend". ~~**Next:** Darden, then the three rows.~~
+   **Second batch done the same session** (section 22): Darden, McDonald's (the close call) and Hubbell out;
+   the Restaurants, Electrical Equipment & Parts and Security & Protection Services rows empty. **Next:** the
+   census's remaining flags, close calls first (Dover's copper); expect most to stand.
 
 ## Progress
 
@@ -198,3 +218,21 @@ The bullets below describe the first two passes where they still hold.
   links (SWK, VRT steel, CARR x2) that read like lists. Then Aerospace & Defense, section 18: Boeing pinned
   (aluminum and titanium), Howmet and nine more in `checked` (Howmet's "mostly" covers "various other
   metals"; second reader). Next: Engineering & Construction, or re-reading the four list-like links.
+- **2026-12-19 (weekend 06:00):** queue item 10 finished. The eight companies it still named read on their own
+  current 10-K under a bar committed first: Equinix and Digital Realty pinned on electricity (second reader
+  rewrote both down to the page: "primarily electricity", "EMEA cost of revenues", "largest expense
+  category"); EMCOR, Comfort Systems, Jacobs, Quanta, Berkshire and Loews in `checked` (second reader agreed
+  on all six). The 12-18 passage extractor lost passages (a merge bug); fixed, and the 12-18 none-founds
+  re-checked by bar phrase - none changes. 160 companies with a researched link. Equinix's card 464 -> 548px
+  at 375. Note section 19. Then the four list-like links (section 20): Stanley's steel, Vertiv's steel and
+  Carrier's two come out (second reader agreed on all four); Stanley and Carrier carry an empty list so they do
+  not fall back to Snap-on's and Lennox's sentences; Vertiv keeps copper ("Primary commodity exposures ...
+  copper and aluminum" - the reader missed that sentence; recorded). 158 companies linked, copper 19. Carrier's
+  card 554 -> 262px at 375. Then queue item 11 (opened the same session, a census: 74 of 301 links carry no
+  word that could meet rule 4), first batch (section 21): Ford's three links, Tesla's aluminum and steel,
+  Sherwin-Williams's titanium dioxide and Lennar's lumber out (second reader agreed, Ford's a close call it
+  decided); Smucker's peanuts re-pinned to "most significant ... by 2026 annual spend". 156 companies linked,
+  copper 18. Second batch (section 22): Darden's, McDonald's and Hubbell's links and the Restaurants, Electrical
+  Equipment & Parts and Security & Protection Services rows out (second reader agreed; McDonald's the close
+  call). 152 companies linked, copper 17. Allegion's card 613 -> 436px at 375 and now says no link was found.
+  Next: item 11's remaining census flags, Dover's copper first.
