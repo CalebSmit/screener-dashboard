@@ -16447,4 +16447,21 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
   companies with a researched link (158 before).
 - Note section 19, plan queue item 10 and Progress, the owner item's line in `OWNER_FOCUS.md` (item stays open:
   the list-like links and items 2/3/6/7/9 remain).
+- **Then the four list-like links section 17 named, against rule 4** (12-18 Next 2): Stanley Black & Decker's
+  steel, Vertiv's steel and Carrier's two are lists in their own filings - out; a second reader agreed on all
+  four. Stanley and Carrier keep an empty list, so they do not fall back to Snap-on's and Lennox's sentences
+  (`load_links`: "a company listed with no links ... the page then states nothing for it"). Vertiv keeps copper
+  ("Primary commodity exposures are ... copper and aluminum"); the reader called it a close "does not meet"
+  having missed that sentence - recorded in note section 20 rather than settled silently.
+- **Queue item 11 opened: a census** (`2026-12-19-list-like-links-census.py`) - 74 of 301 links carry no word
+  that could meet rule 4. A loose screen; most of its flags plainly stand. **First batch** (section 21): Ford's
+  steel, aluminum and copper, Tesla's aluminum and steel, Sherwin-Williams's titanium dioxide and Lennar's
+  lumber out; Smucker's peanuts re-pinned to "The most significant of these materials, based on 2026 annual
+  spend". The second reader agreed on all; Ford's steel and aluminum were the close call - I had proposed
+  keeping them on "steel and aluminum face tariff-related impacts ... the net impact ... has been higher
+  material costs", and it pointed out the rise is put on commodities as a group. Out, as Howmet was.
+- **Cards seen** on the rehearsed page at 1440 / 375: Stanley 387 -> 296 / 547 -> 414px, Carrier 407 -> 224 /
+  554 -> 262, Vertiv 478 -> 426 / 687 -> 593, Ford 459 -> 224 / 627 -> 281, Tesla 550 -> 368 / 714 -> 527,
+  Lennar 315 -> 224 / 394 -> 262, Sherwin-Williams 478 -> 387 / 667 -> 574, Smucker 407 / 487 -> 507. Page 375
+  wide each time; no JS error. Companies with a researched link: 158 -> 160 -> 158 -> 156; copper 20 -> 18.
 
