@@ -1885,6 +1885,21 @@
     }
    ]
   },
+  "DLR": {
+   "links": [
+    {
+     "driver": "electricity",
+     "key": null,
+     "role": "buys",
+     "why": "Utilities, power among them, are its largest expense category; it passes the vast majority through to customers.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
+     "source_name": "Digital Realty 10-K (fiscal 2025)",
+     "evidence": "With regard to utilities expense, which is our largest expense category, the vast majority of the expense is passed directly through to our customers",
+     "second_reader": "confirmed after rewording",
+     "seen": "the cost of electric power and other utilities is a significant component of operating expenses"
+    }
+   ]
+  },
   "DOV": {
    "links": [
     {
@@ -2113,6 +2128,21 @@
      "evidence": "Natural gas revenues in 2025 increased $1,240 million, or 80%, to $2,791 million",
      "second_reader": "confirmed after rewording",
      "seen": "Natural gas revenues in 2025 increased $1,240 million, or 80%, to $2,791 million from $1,551 million in 2024 primarily due to a higher composite natural gas price ($783 million) and an increase in natural gas deliveries ($457 million)"
+    }
+   ]
+  },
+  "EQIX": {
+   "links": [
+    {
+     "driver": "electricity",
+     "key": null,
+     "role": "buys",
+     "why": "Electricity is the primary commodity price it names; lower power prices cut its 2025 EMEA cost of revenues.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1101239/000110123926000032/eqix-20251231.htm",
+     "source_name": "Equinix 10-K (fiscal 2025)",
+     "evidence": "fluctuations in the prices of certain commodities, primarily electricity",
+     "second_reader": "confirmed after rewording",
+     "seen": "EMEA cost of revenues was primarily due to lower utilities costs as a result of decreases in power prices in Germany, Netherlands and the United Kingdom"
     }
    ]
   },
@@ -4397,7 +4427,13 @@
   "NOC": "No commodity named: its 10-K describes access to raw materials in general terms (https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm).",
   "TDG": "No commodity named: its 10-K says it uses various raw materials and that most contracts do not let it recover raw material price increases (https://www.sec.gov/Archives/edgar/data/1260221/000126022126000077/tdg-20260930.htm).",
   "TXT": "No commodity named as a raw material or cost in its 10-K (https://www.sec.gov/Archives/edgar/data/217346/000021734626000006/txt-20260103.htm).",
-  "AXON": "No main commodity named: it says a significant number of its raw materials or components comprise petroleum-based products, without calling oil a main cost (https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm)."
+  "AXON": "No main commodity named: it says a significant number of its raw materials or components comprise petroleum-based products, without calling oil a main cost (https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm).",
+  "EME": "No commodity named: its 10-K names raw materials only as an inventory line (https://www.sec.gov/Archives/edgar/data/105634/000010563426000025/eme-20251231.htm).",
+  "FIX": "No main commodity named: commodities and finished products are 40-45% of its average project cost, but the materials are listed (ductwork, pipe, wire, fabricated steel and sheet metal), and it says the increased costs are in many cases recoverable and not expected to be material (https://www.sec.gov/Archives/edgar/data/1035983/000110465926017530/fix-20251231x10k.htm).",
+  "J": "No commodity named as its own cost: commodity prices (oil, gas, battery materials, fertilizers) are named as affecting its customers' investment decisions (https://www.sec.gov/Archives/edgar/data/52988/000162828026075495/jec-20261002.htm).",
+  "PWR": "No main commodity named: copper, steel and aluminum are listed among materials whose prices it can bear on fixed-price contracts (https://www.sec.gov/Archives/edgar/data/1050915/000105091526000006/pwr-20251231.htm).",
+  "BRK-B": "No commodity is a main cost or revenue of the whole company: subsidiaries name their own (BNSF's fuel expense fell $256 million in 2025 on lower fuel prices; Pilot's fuel sales; Marmon's copper), each a small part of its results (https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm).",
+  "L": "No commodity named: its pipeline subsidiary, Boardwalk, says its businesses have little to no direct commodity price exposure (https://www.sec.gov/Archives/edgar/data/60086/000006008626000008/l-20251231.htm)."
  },
  "dropped": [
   {
