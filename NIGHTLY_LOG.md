@@ -16412,3 +16412,39 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
    REITs' electricity (DLR, EQIX), then Berkshire and Loews - by the two 2026-12-18 scripts' method.
 2. Re-read the four list-like links note section 17 names (SWK, VRT steel, CARR x2) against rule 4, not
    against their sentence.
+
+## 2026-12-19 - WEEKEND: the owner's commodity item, `plan/industry-view.md` queue item 10 - the last thin industries, then the four list-like links
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-18_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **68 days**; a standing programme, last advanced **1 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 66d. Shipped to readers: 22 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,912 passed / 1 skipped / 0 failed (taken at session start, 4:51). After: see the end of this entry.
+**Owner queue / rotation:** weekend - the top open owner item (2026-12-13, commodity ties), carrying on from the 12-18 (13:00) entry's Next 1 and 2. `git stash list` empty; no branch held back; no open proposals (`write_brief.open_proposals()` is empty).
+
+### Did
+- **Queue item 10's last eight companies, each on its own current 10-K** (fetched one request every 1.5 s, no
+  refusal), under a bar committed in `research/measurements/2026-12-19-thin-industries-own-filings.py` before a
+  page was read (rule 4, plus: electricity counts for a data-centre owner only if called a main or significant
+  cost or shown moving results; a conglomerate's commodity must move the whole company's results).
+  - **Pinned (2): Equinix and Digital Realty, electricity** - Equinix's commodity price risk is "primarily
+    electricity" and lower power prices cut its 2025 EMEA cost of revenues; Digital Realty's utilities are its
+    "largest expense category", the vast majority passed through to customers. Second reader (filing and sentence
+    only): both **rewritten down** - "chiefly electric power" and "largest expense" (DLR), "main commodity" and
+    "European costs" (EQIX) said more than the page.
+  - **None found (6), in `checked`:** EMCOR, Comfort Systems, Jacobs, Quanta, Berkshire, Loews. A second reader
+    given the question but not my reading agreed on all six (Comfort Systems' 40-45% of project cost for
+    "commodities and finished products" the closest call).
+- **A defect in the reading method, found and fixed.** The 12-18 passage extractor (`ad18.passages`), which I
+  reused, merged each match into the *last* span whenever it began before that span's end, so a later search
+  word's earlier passages were lost - EMCOR's 1 passage is 18. My first EMCOR note was written from the cut
+  passages and was wrong ("raw materials only as an inventory line"); the second reader quoted the missing
+  Item 7A sentence, and the note now says copper and steel are examples of its commodity price risk. The fetch
+  script carries a correct `spans_of`. **The 12-18 readings re-checked:** a bar-phrase search (`barcheck`) of
+  that day's 18 none-found filings finds only Nordson's "principal materials" (parts) and Huntington Ingalls'
+  unnamed "key raw materials"; that day's second readers had searched the filings themselves. No reading changes.
+- **Looked at the cards** on the rehearsed page (`2026-12-18-shot-moves-card.py`): Equinix 385 -> 427px at 1440,
+  464 -> 548px at 375; Digital Realty 385 -> 427 / 464 -> 567px; EMCOR unchanged (273 / 310) and still "No
+  commodity link was found for this industry". Page 375 wide, no JS error. Equinix's card also shows it moved
+  more with Independent Power Producers (34%) than with its own industry (22%). The rehearsal's line: **160**
+  companies with a researched link (158 before).
+- Note section 19, plan queue item 10 and Progress, the owner item's line in `OWNER_FOCUS.md` (item stays open:
+  the list-like links and items 2/3/6/7/9 remain).
+
