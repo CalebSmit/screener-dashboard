@@ -79,8 +79,11 @@ Two things still outrank this file, and neither is negotiable:
   electricity is a cost, in their own 10-K's words (Equinix: its commodity price risk is "primarily
   electricity", and lower power prices cut its 2025 EMEA costs; Digital Realty: utilities are its largest
   expense category, mostly passed to customers). EMCOR, Comfort Systems, Jacobs, Quanta, Berkshire and
-  Loews name no main commodity; their cards still say so. 160 companies now carry a researched link.
-  Queue item 10 is finished.
+  Loews name no main commodity; their cards still say so. Queue item 10 is finished. Then four older links
+  were read again against the rule they should have met, not just checked for being on the page: Stanley
+  Black & Decker's steel, Vertiv's steel and Carrier's steel, aluminum and copper only appear in lists of
+  materials, so they are gone; Vertiv keeps copper, which its filing calls a primary exposure. 158 companies
+  carry a researched link.
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from

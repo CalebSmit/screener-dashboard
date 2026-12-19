@@ -123,8 +123,11 @@ The bullets below describe the first two passes where they still hold.
    10-K (12 links), 7 in `checked` with none found; ~~Aerospace & Defense~~ **done the same session**,
    section 18: Boeing pinned, 11 checked; ~~Engineering & Construction, data-centre
    REITs' electricity, Berkshire and Loews~~ **done 2026-12-19 (weekend 06:00)**, section 19: Equinix and
-   Digital Realty pinned on electricity, the other six checked. **Item 10 is finished.** Left from it: the
-   four older links section 17 says read like lists (SWK, VRT steel, CARR x2), to re-read against rule 4. ~~And the members that inherit an industry link without
+   Digital Realty pinned on electricity, the other six checked. **Item 10 is finished.** ~~Left from it: the
+   four older links section 17 says read like lists (SWK, VRT steel, CARR x2)~~ **re-read the same session,
+   section 20: all four out** (lists; second reader agreed), Vertiv's copper kept. **Next of this kind:** the
+   industry rows against rule 4 - Electrical Equipment & Parts carries two list sentences (Vertiv steel,
+   Hubbell copper), shown in the Industries section though no member inherits them. ~~And the members that inherit an industry link without
    having been read by name.~~ **2026-12-14 (evening):** 22 of them read on their own 10-K and pinned
    (Trane, Johnson Controls, UPS, CSX, Norfolk Southern, Republic, J.B. Hunt, FedEx Freight, Yum,
    Lowe's, NiSource, CRH, Martin Marietta, PACCAR, Ford, Stanley Black & Decker, Colgate, Church &
@@ -206,4 +209,9 @@ The bullets below describe the first two passes where they still hold.
   category"); EMCOR, Comfort Systems, Jacobs, Quanta, Berkshire and Loews in `checked` (second reader agreed
   on all six). The 12-18 passage extractor lost passages (a merge bug); fixed, and the 12-18 none-founds
   re-checked by bar phrase - none changes. 160 companies with a researched link. Equinix's card 464 -> 548px
-  at 375. Note section 19. Next: re-read SWK, VRT steel and CARR x2 against rule 4, or queue item 2.
+  at 375. Note section 19. Then the four list-like links (section 20): Stanley's steel, Vertiv's steel and
+  Carrier's two come out (second reader agreed on all four); Stanley and Carrier carry an empty list so they do
+  not fall back to Snap-on's and Lennox's sentences; Vertiv keeps copper ("Primary commodity exposures ...
+  copper and aluminum" - the reader missed that sentence; recorded). 158 companies linked, copper 19. Carrier's
+  card 554 -> 262px at 375. Next: the industry rows against rule 4 (Electrical Equipment & Parts first), or
+  queue item 2.

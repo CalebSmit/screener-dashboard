@@ -754,3 +754,33 @@ line (`research/measurements/2026-12-19-apply-thin-industries.py` applies the re
 **What changed for a reader:** two cards gain a link. Equinix's card 385 -> 427px at 1440, 464 -> 548px at
 375; Digital Realty's 385 -> 427px / 464 -> 567px; EMCOR's unchanged (273 / 310px), still "No commodity
 link was found for this industry". The page stays 375 wide. Display only. **Queue item 10 is finished.**
+
+## 20. The four links that read like lists, re-read against rule 4 (the same session)
+
+Section 17 found four links, written 2026-12-14/15, whose sentences a second reader had confirmed were
+on their pages - but "is it on the page" is not rule 4's question, which is whether the page calls the
+commodity a main cost or shows its price moving results. Each was re-read on the company's current
+10-K against the rule (`research/measurements/2026-12-19-apply-list-like-links.py`; the fetch and
+`barcheck` from section 19, the bar stated in the fetch script before the pages were fetched).
+
+| Link | What the filing says | Reading | Second reader |
+|---|---|---|---|
+| Stanley Black & Decker, steel | made from "resins, ferrous and non-ferrous metals including, but not limited to, steel, zinc, copper, brass, aluminum and nickel"; commodity exposure "particularly brass, nickel, resin, aluminum, copper, zinc, steel, and energy" | a list - **out** | agreed |
+| Vertiv, steel | "a variety of raw materials and components, including steel, copper, aluminum"; Item 7A the same list | a list - **out** | agreed |
+| Carrier, steel and aluminum | "raw materials such as copper, aluminum and steel" (Item 1 and a risk factor); Item 7A names no metal and no hedge | a list - **out** | agreed |
+| Carrier, copper | the same two lists | a list - **out** | agreed |
+| Vertiv, copper (kept, for comparison) | "Primary commodity exposures are price fluctuations on forecasted purchases of copper and aluminum and related products" (its hedging note); it hedges copper and aluminum | meets "primary ... exposure" - **kept** | called it a close "does not meet": it searched the lists and Item 7A and did not find the hedging-note sentence. The sentence is on the page (`verify`), and it is the one the link quotes, so the link stays; the disagreement is recorded rather than settled by me alone. |
+
+Stanley and Carrier now carry an empty list in `stocks` - `load_links` keeps a company listed with no
+links and the page then states nothing for it - rather than falling back to their industry rows, which
+were written from Snap-on's and Lennox's filings and do not describe them. What their filings do say is
+in `checked`.
+
+**What changed for a reader:** Stanley's card 387 -> 296px at 1440 (547 -> 414px at 375), Carrier's 407 ->
+224px (554 -> 262px), Vertiv's 478 -> 426px (687 -> 593px). Copper ties 20 -> 19 (Carrier); 158 companies
+with a researched link (160 after section 19). **Found, not acted on:** the Electrical Equipment & Parts
+industry row still carries the Vertiv steel sentence and Hubbell's "copper is among the raw materials" -
+both lists; no member inherits the row (all three are pinned), but the home page's Industries section
+shows it. A re-read of the industry rows against rule 4, as this section did for company links, is the
+next piece of this work.
+
