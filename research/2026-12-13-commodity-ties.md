@@ -784,3 +784,30 @@ both lists; no member inherits the row (all three are pinned), but the home page
 shows it. A re-read of the industry rows against rule 4, as this section did for company links, is the
 next piece of this work.
 
+## 21. Queue item 11, first batch: the "among its raw materials" links (the same session)
+
+After section 20, `research/measurements/2026-12-19-list-like-links-census.py` screened every link for a
+word that could carry rule 4 (a rank, a share, a dependence, a year's move, a pass-through) and flagged
+**74 of 301** with none - a loose screen, most of whose hits plainly meet the rule (a miner's copper, a
+fertilizer maker's potash). The first batch read is the links whose own sentence says "among" or "one of",
+on five companies' current 10-Ks (`research/measurements/2026-12-19-apply-among-links.py`):
+
+| Link | Strongest page words | Reading | Second reader |
+|---|---|---|---|
+| Ford, steel and aluminum | "base metals such as steel and aluminum face tariff-related impacts ... Overall, the net impact on us and our suppliers has been higher material costs" | first reading: keep, re-pinned to that sentence | **does not meet (close)**: the cost rise is put on commodities as a group, beside battery metals and palladium - **out**, as Howmet's "mostly" was |
+| Ford, copper | Item 7A's list only | out | agreed |
+| Tesla, aluminum and steel | "Our products use various raw materials including aluminum, steel, lithium, nickel and copper" | out (lithium kept) | agreed |
+| Sherwin-Williams, titanium dioxide | a risk factor's list of raw materials | out (oil-based raw materials kept: "a significant portion ... derived from ... petrochemical ... feedstocks, notably propylene") | agreed |
+| Lennar, lumber | a list of five imported materials on which tariffs raised costs | out | agreed |
+| Smucker, peanuts | "The most significant of these materials, based on 2026 annual spend, are green coffee, peanuts, oils, fats, flour, sugar, and fruit" | **meets** - re-pinned to this sentence; the card says "among the most significant ... by fiscal 2026 spend", not "second", since the page does not say the list is ranked | meets (close) |
+
+Ford and Lennar keep an empty list so they do not fall back to their industry rows (another company's
+filing, or the NAHB's); what each filing says is in `checked`, and Tesla's and Sherwin-Williams's dropped
+links are recorded there beside the ones kept.
+
+**What changed for a reader:** Ford's card 459 -> 224px at 1440 (627 -> 281px at 375), Tesla's 550 -> 368px
+(714 -> 527), Lennar's 315 -> 224 (394 -> 262), Sherwin-Williams's 478 -> 387 (667 -> 574), Smucker's 407
+(487 -> 507 at 375, the longer sentence). 156 companies with a researched link; copper 18. **Left in item
+11:** Darden's beef and chicken, the Restaurants, Electrical Equipment & Parts and Security & Protection
+Services rows, then the rest of the census's flags, which are mostly expected to stand.
+

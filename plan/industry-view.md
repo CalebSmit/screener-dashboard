@@ -146,6 +146,9 @@ The bullets below describe the first two passes where they still hold.
    Ford (steel, aluminum, copper), Tesla (aluminum, steel), Sherwin-Williams (titanium dioxide), Smucker
    (peanuts), Lennar (lumber), Darden (beef and chicken), and the Restaurants (chicken), Electrical Equipment
    & Parts (steel) and Security & Protection Services rows. Same bar, a second reader, the same scripts.
+   **First batch done 2026-12-19** (note section 21): Ford (all three), Tesla's aluminum and steel,
+   Sherwin-Williams's titanium dioxide and Lennar's lumber out; Smucker's peanuts kept and re-pinned to "the
+   most significant of these materials, based on 2026 annual spend". **Next:** Darden, then the three rows.
 
 ## Progress
 
@@ -222,5 +225,8 @@ The bullets below describe the first two passes where they still hold.
   Carrier's two come out (second reader agreed on all four); Stanley and Carrier carry an empty list so they do
   not fall back to Snap-on's and Lennox's sentences; Vertiv keeps copper ("Primary commodity exposures ...
   copper and aluminum" - the reader missed that sentence; recorded). 158 companies linked, copper 19. Carrier's
-  card 554 -> 262px at 375. Next: the industry rows against rule 4 (Electrical Equipment & Parts first), or
-  queue item 2.
+  card 554 -> 262px at 375. Then queue item 11 (opened the same session, a census: 74 of 301 links carry no
+  word that could meet rule 4), first batch (section 21): Ford's three links, Tesla's aluminum and steel,
+  Sherwin-Williams's titanium dioxide and Lennar's lumber out (second reader agreed, Ford's a close call it
+  decided); Smucker's peanuts re-pinned to "most significant ... by 2026 annual spend". 156 companies linked,
+  copper 18. Next: item 11's Darden and three industry rows.

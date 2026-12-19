@@ -82,8 +82,12 @@ Two things still outrank this file, and neither is negotiable:
   Loews name no main commodity; their cards still say so. Queue item 10 is finished. Then four older links
   were read again against the rule they should have met, not just checked for being on the page: Stanley
   Black & Decker's steel, Vertiv's steel and Carrier's steel, aluminum and copper only appear in lists of
-  materials, so they are gone; Vertiv keeps copper, which its filing calls a primary exposure. 158 companies
-  carry a researched link.
+  materials, so they are gone; Vertiv keeps copper, which its filing calls a primary exposure. Then the same
+  test on every "is among its raw materials" link: Ford's steel, aluminum and copper, Tesla's aluminum and
+  steel, Sherwin-Williams's titanium dioxide and Lennar's lumber are gone for the same reason - their filings
+  only list them. Smucker's peanuts stay: its filing names them among its most significant materials by
+  spend. 156 companies carry a researched link; the rest of that check is queued (`plan/industry-view.md`
+  item 11).
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from
