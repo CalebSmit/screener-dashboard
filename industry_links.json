@@ -114,17 +114,6 @@
   "Beverages - Non-Alcoholic": {
    "links": [
     {
-     "driver": "aluminum",
-     "key": null,
-     "role": "buys",
-     "why": "Drinks are packed in aluminum cans, and can prices follow the aluminum market.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm",
-     "source_name": "Keurig Dr Pepper 10-K",
-     "evidence": "price we pay fluctuates ... aluminum in the case of cans",
-     "second_reader": "confirmed",
-     "seen": "the price we pay fluctuates ... such as aluminum in the case of cans and ends"
-    },
-    {
      "driver": "corn syrup",
      "key": null,
      "role": "buys",
@@ -713,12 +702,12 @@
      "driver": "dairy products",
      "key": null,
      "role": "buys",
-     "why": "Milk and cheese are major ingredients, so their prices change production costs.",
+     "why": "It calls dairy products one of its key commodities, and hard to hedge.",
      "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
      "source_name": "Kraft Heinz 10-K (2025)",
-     "evidence": "including dairy products, meat products, sugar and other sweeteners, coffee, tomato products",
-     "second_reader": "confirmed",
-     "seen": "We purchase and use large quantities of commodities, including dairy products, meat products, sugar and other sweeteners, coffee"
+     "evidence": "hedging our costs for one of our key commodities, dairy products, is difficult because dairy futures markets are not as liquid",
+     "second_reader": "confirmed after re-pinning (2026-12-19, section 23)",
+     "seen": "For example, hedging our costs for one of our key commodities, dairy products, is difficult because dairy futures markets are not as liquid as many other commodities futures markets."
     },
     {
      "driver": "meat",
@@ -1217,30 +1206,7 @@
    ]
   },
   "APH": {
-   "links": [
-    {
-     "driver": "copper",
-     "key": "copper",
-     "role": "buys",
-     "why": "Its connectors and cables are made with copper and copper wire.",
-     "source": "https://www.sec.gov/Archives/edgar/data/820313/000110465926013549/aph-20251231x10k.htm",
-     "source_name": "Amphenol 10-K (FY2025)",
-     "evidence": "increased commodity prices may impact the cost ... of certain raw materials",
-     "second_reader": "confirmed",
-     "seen": "raw materials for the manufacture of its products, including ... aluminum, steel, copper ... copper wire and optical fiber"
-    },
-    {
-     "driver": "gold",
-     "key": "gold",
-     "role": "buys",
-     "why": "It uses gold and other precious metals in making its connectors.",
-     "source": "https://www.sec.gov/Archives/edgar/data/820313/000110465926013549/aph-20251231x10k.htm",
-     "source_name": "Amphenol 10-K (FY2025)",
-     "evidence": "raw materials ... including precious metals such as gold, silver and palladium",
-     "second_reader": "confirmed",
-     "seen": "raw materials for the manufacture of its products, including (i) precious metals such as gold, silver and palladium"
-    }
-   ]
+   "links": []
   },
   "APTV": {
    "links": [
@@ -1805,30 +1771,7 @@
    ]
   },
   "DOV": {
-   "links": [
-    {
-     "driver": "steel",
-     "key": null,
-     "role": "buys",
-     "why": "Its raw materials are primarily metals and components; prices of steel, copper and aluminum can be volatile.",
-     "source": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm",
-     "source_name": "Dover 10-K (fiscal 2025)",
-     "evidence": "We use a wide variety of raw materials, primarily metals and semi-processed or finished components ... commodity pricing can be volatile, particularly for various grades of steel, copper, aluminum",
-     "second_reader": "confirmed after rewording",
-     "seen": "our operating results are exposed to such fluctuations"
-    },
-    {
-     "driver": "copper",
-     "key": "copper",
-     "role": "buys",
-     "why": "Copper is among the metals whose volatile prices its operating results are exposed to.",
-     "source": "https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm",
-     "source_name": "Dover 10-K (fiscal 2025)",
-     "evidence": "commodity pricing can be volatile, particularly for various grades of steel, copper, aluminum and select other commodities",
-     "second_reader": "confirmed",
-     "seen": "our operating results are exposed to such fluctuations"
-    }
-   ]
+   "links": []
   },
   "DPZ": {
    "links": [
@@ -2536,41 +2479,7 @@
    ]
   },
   "KDP": {
-   "links": [
-    {
-     "driver": "coffee",
-     "key": null,
-     "role": "buys",
-     "why": "Green coffee for its Keurig pods is one of its principal ingredients.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm",
-     "source_name": "Keurig Dr Pepper 10-K",
-     "evidence": "principal ingredients and materials include green coffee, aluminum cans and PET bottles",
-     "second_reader": "confirmed",
-     "seen": "principal raw materials ... include green coffee, water, aluminum cans and ends, PET bottles and caps"
-    },
-    {
-     "driver": "aluminum",
-     "key": null,
-     "role": "buys",
-     "why": "Its soft drinks are packed in aluminum cans, whose price follows the aluminum market.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm",
-     "source_name": "Keurig Dr Pepper 10-K",
-     "evidence": "such as aluminum in the case of cans and ends",
-     "second_reader": "confirmed",
-     "seen": "such as aluminum in the case of cans and ends"
-    },
-    {
-     "driver": "corn",
-     "key": null,
-     "role": "buys",
-     "why": "The price it pays for sweeteners moves with the price of corn.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm",
-     "source_name": "Keurig Dr Pepper 10-K",
-     "evidence": "corn in the case of sweeteners",
-     "second_reader": "confirmed",
-     "seen": "corn in the case of sweeteners, and pulp in the case of paperboard packaging"
-    }
-   ]
+   "links": []
   },
   "KHC": {
    "links": [
@@ -2578,34 +2487,23 @@
      "driver": "dairy products",
      "key": null,
      "role": "buys",
-     "why": "Cheese and other dairy are major ingredients, so dairy prices move its costs.",
+     "why": "It calls dairy products one of its key commodities, and hard to hedge.",
      "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
      "source_name": "Kraft Heinz 10-K (2025)",
-     "evidence": "including dairy products, meat products, sugar and other sweeteners, coffee, tomato products",
-     "second_reader": "confirmed",
-     "seen": "We purchase and use large quantities of commodities, including dairy products, meat products, sugar and other sweeteners, coffee"
-    },
-    {
-     "driver": "meat",
-     "key": null,
-     "role": "buys",
-     "why": "Meat is a major ingredient in its packaged meat products.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
-     "source_name": "Kraft Heinz 10-K (2025)",
-     "evidence": "including dairy products, meat products, sugar and other sweeteners, coffee, tomato products",
-     "second_reader": "confirmed",
-     "seen": "We purchase and use large quantities of commodities, including dairy products, meat products, sugar and other sweeteners, coffee"
+     "evidence": "hedging our costs for one of our key commodities, dairy products, is difficult because dairy futures markets are not as liquid",
+     "second_reader": "confirmed after re-pinning (2026-12-19, section 23)",
+     "seen": "For example, hedging our costs for one of our key commodities, dairy products, is difficult because dairy futures markets are not as liquid as many other commodities futures markets."
     },
     {
      "driver": "coffee beans",
      "key": null,
      "role": "buys",
-     "why": "It also makes packaged coffee, and it hedges coffee bean prices.",
+     "why": "In 2025 it raised some North American prices to mitigate higher input costs, mainly coffee.",
      "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
      "source_name": "Kraft Heinz 10-K (2025)",
-     "evidence": "input costs, including dairy products, vegetable oils, coffee beans",
-     "second_reader": "confirmed",
-     "seen": "economically hedge the price of certain input costs, including dairy products, vegetable oils, coffee beans"
+     "evidence": "Higher pricing was taken in certain categories to mitigate higher input costs, primarily in coffee.",
+     "second_reader": "confirmed after re-pinning (2026-12-19, section 23)",
+     "seen": "Higher pricing was taken in certain categories to mitigate higher input costs, primarily in coffee."
     }
    ]
   },
@@ -2827,23 +2725,12 @@
      "driver": "cocoa",
      "key": null,
      "role": "buys",
-     "why": "It buys and uses large quantities of cocoa.",
+     "why": "Cocoa is a critical raw material for its chocolate and biscuits; cocoa in particular raised its costs in 2025.",
      "source": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
      "source_name": "Mondelez 10-K (fiscal 2025)",
-     "evidence": "We purchase and use large quantities of commodities, including cocoa, dairy, wheat, edible oils, sugar and oth",
-     "second_reader": "confirmed",
-     "seen": "We purchase and use large quantities of commodities, including cocoa, dairy, wheat, edible oils, sugar and other sweeteners"
-    },
-    {
-     "driver": "sugar",
-     "key": null,
-     "role": "buys",
-     "why": "Sugar and other sweeteners are also bought in large quantities.",
-     "source": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
-     "source_name": "Mondelez 10-K (fiscal 2025)",
-     "evidence": "We purchase and use large quantities of commodities, including cocoa, dairy, wheat, edible oils, sugar and oth",
-     "second_reader": "confirmed",
-     "seen": "We purchase and use large quantities of commodities, including cocoa, dairy, wheat, edible oils, sugar and other sweeteners"
+     "evidence": "cocoa, which is a critical raw material for our chocolate and biscuits & baked snacks portfolios",
+     "second_reader": "confirmed after re-pinning (2026-12-19, section 23)",
+     "seen": "We experienced significantly higher operating costs, including higher overall raw material (particularly cocoa) that have continued to rise."
     }
    ]
   },
@@ -3385,19 +3272,7 @@
    ]
   },
   "PHM": {
-   "links": [
-    {
-     "driver": "lumber",
-     "key": null,
-     "role": "buys",
-     "why": "The cost of certain building materials, especially lumber, steel, concrete and others, is influenced by global commodity prices and tariffs.",
-     "source": "https://www.sec.gov/Archives/edgar/data/822416/000082241626000007/phm-20251231.htm",
-     "source_name": "PulteGroup 10-K (fiscal 2025)",
-     "evidence": "the cost of certain building materials, especially lumber, steel, concrete, resin, copper, and petroleum-based",
-     "second_reader": "confirmed after rewording",
-     "seen": "the cost of certain building materials, especially lumber, steel, concrete, resin, copper, and petroleum-based materials, is influenced by changes in global commodity prices, national tariffs, and other trade factors."
-    }
-   ]
+   "links": []
   },
   "PKG": {
    "links": [
@@ -4194,7 +4069,11 @@
   "MCD": "No main commodity named: 'The commodity markets for some of the ingredients we use, such as beef and chicken, are particularly volatile' - examples, ranked by volatility, not by cost; no commodity is named behind its food and paper costs (https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm).",
   "DRI": "No main commodity named: beef, pork, chicken, seafood, cheese, butter and produce are listed as food commodities whose prices affect its margins, and beef is one of nine costs it may hedge (https://www.sec.gov/Archives/edgar/data/940944/000094094426000025/dri-20260531.htm).",
   "HUBB": "No main commodity named: its raw materials 'primarily include steel, aluminum, brass, copper, bronze, zinc, nickel, plastics, elastomers and petrochemicals' - ten items, everything it uses (https://www.sec.gov/Archives/edgar/data/48898/000162828026007500/hubb-20251231.htm).",
-  "ALLE": "No main commodity named: it purchases 'a wide range of raw material, including steel, zinc, brass and other non-ferrous metals', and higher commodity prices could lower gross profit (https://www.sec.gov/Archives/edgar/data/1579241/000157924126000007/alle-20251231.htm)."
+  "ALLE": "No main commodity named: it purchases 'a wide range of raw material, including steel, zinc, brass and other non-ferrous metals', and higher commodity prices could lower gross profit (https://www.sec.gov/Archives/edgar/data/1579241/000157924126000007/alle-20251231.htm).",
+  "DOV": "No main commodity named: it uses 'a wide variety of raw materials, primarily metals and semi-processed or finished components', and 'commodity pricing can be volatile, particularly for various grades of steel, copper, aluminum and select other commodities' - a list (https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm).",
+  "APH": "No main commodity named: it 'purchases a wide variety of raw materials ... including (i) precious metals such as gold, silver and palladium, (ii) aluminum, steel, copper, titanium and metal alloy products (iii) copper wire and optical fiber, and (iv) plastic materials' - a list (https://www.sec.gov/Archives/edgar/data/820313/000110465926013549/aph-20251231x10k.htm).",
+  "KDP": "No main commodity named: its 'principal raw materials' list runs from green coffee and water to cans, bottles, sweeteners, fruit, cocoa, teas and juices (about 55% of cost of sales), and its 'principal commodities risks' list names nine; coffee has its own sourcing paragraph on price volatility, but the filing does not call it a main cost (https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm).",
+  "PHM": "No main commodity named: 'the cost of certain building materials, especially lumber, steel, concrete, resin, copper, and petroleum-based materials, is influenced by changes in global commodity prices' - six items (https://www.sec.gov/Archives/edgar/data/822416/000082241626000007/phm-20251231.htm)."
  },
  "dropped": [
   {
