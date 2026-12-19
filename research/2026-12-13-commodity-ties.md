@@ -883,3 +883,32 @@ but read again against Keurig's fifteen), and Hershey's "substantial quantities 
 the Confectioners row. Then the utilities' "uses natural gas" links (Duke, Edison, Entergy, Evergy,
 Pinnacle West, Southern, WEC), which name a fuel without calling it a main cost - though every one of those
 cards also carries the fuel-recovery link section 12 found in all 23 filings.
+
+## 24. Queue item 11, fourth batch: the "principal" list sentences - General Mills, Hormel, Hershey (the same session)
+
+The census cannot flag a sentence that carries "principal", so a list called principal passed it. Same bar,
+same passages script (keys added before reading), applied by
+`research/measurements/2026-12-19-apply-item11-batch4.py`:
+
+| Link | Strongest page words | Reading | Second reader |
+|---|---|---|---|
+| General Mills, grains (and the Packaged Foods row's, the same sentence) | "The principal raw materials that we use are grains (wheat, oats, and corn), meat, vegetable oils, sugar, vegetables, fruits, nuts, and other agricultural products" (Item 1); "some of our principal ingredient and energy costs, including grains ..." (1A, 7A); "a grain merchandising operation ... principally wheat and oats" | first reading: keep (close), on the short hedged list and the grain operation | **close call, strictly does not meet**: "including", "some of", and no year in which a grain price moved results (Item 7 says only "input cost inflation"). **Out** - the split Ford's steel (section 21) and Keurig's coffee (section 23) went out on |
+| General Mills, meat | only the nine-item principal list | out | does not meet |
+| Hormel, pork | "The principal raw materials used by the Company include pork, turkey, beef, chicken, and nuts" (Item 1); "Gross profit as a percent of net sales increased to 16.0 percent from 15.6 percent ... as favorable pork input costs were partially offset by higher beef input costs" (Item 7, fiscal 2026) | **meets** - re-pinned to add the year | meets; sentence supported |
+| Hormel, feed grain | "Production costs from raising turkeys are subject to fluctuations in input costs, including grain prices and fuel costs" | a list - out | does not meet |
+| Packaged Foods row, meat (Hormel's principal list) | four of the five principal items are meats | kept | meets |
+| Hershey, sugar (the Confectioners row, which Hershey inherits) | "Our most significant raw material requirements include cocoa products, sugar, corn products, dairy products, wheat, peanuts and almonds" (Item 7); sugar has its own Item 7 price paragraph | **meets (close)**, Smucker's reading (section 21) - re-pinned; the old sentence's "candy, chocolate and biscuits" was not Hershey's page | close call; sentence supported word for word; Item 1 puts sugar below cocoa, which the card says ("beside cocoa") |
+| Hershey, cocoa | "the most significant raw materials we use to produce our chocolate products"; 2025 gross margin 47.3% -> 33.5% on "higher commodity costs from cocoa" | kept as written | meets |
+
+General Mills keeps an empty list and a `checked` line. **What changed for a reader** (1440 / 375): General
+Mills 315 -> 224 / 394 -> 262, Hormel 387 -> 315 / 468 -> 394, Hershey 368 / 487 (the same height, a truer
+sentence). The rehearsal's line: **147** companies with a researched link. Census: 48 of 270.
+
+**A note on close calls across sections 20-24.** Five times the first reader and the second split, the first
+keeping and the second calling it "strictly does not meet" (Ford's steel, Vertiv's copper the other way,
+McDonald's, Keurig's coffee, General Mills's grains); each was decided for the stricter reading but Vertiv's,
+where the reader had missed a sentence. The rule doing the work is rule 4's "calls it a main ... cost", read
+literally. A food company whose 10-K never ranks its ingredients now shows no commodity even where a reader
+would guess one (General Mills and grain); plan rule 3's sentence that a stock without a mark can still depend
+on a commodity is what covers that, and the 06:00 session's idea of a line on an empty card ("its own filing
+names no main commodity") would say it on the card itself.

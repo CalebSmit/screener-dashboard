@@ -96,7 +96,9 @@ Two things still outrank this file, and neither is negotiable:
   name a commodity; Mondelez's sugar and Kraft Heinz's meat went for the same reason. What stays now says
   why, in the filing's words: cocoa is "a critical raw material" for Mondelez and drove its higher 2025
   costs; Kraft Heinz calls dairy "one of our key commodities" and raised some 2025 prices because of coffee.
-  148 companies carry a researched link.
+  Then General Mills (its grains and meat are only in a list of everything it buys) and Hormel's feed grain
+  went; Hormel's pork now says cheaper pork raised its 2026 margin, and Hershey's sugar says it is among its
+  most significant raw materials, beside cocoa. 147 companies carry a researched link.
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from
