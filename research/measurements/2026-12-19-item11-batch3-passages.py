@@ -32,6 +32,13 @@ KEYS = {
     "MDLZ": ["cocoa", "sugar", "commodit"],
     "PHM": ["lumber", "building material"],
     "KDP": ["aluminum", "corn", "sweetener", "principal raw", "commodit", "coffee cost", "green coffee"],
+    # Fourth batch, the same session (note section 24), same bar: the "principal raw materials" list
+    # sentences the census cannot flag because they carry "principal" - General Mills's grains and meat
+    # (and the Packaged Foods row), Hormel's pork and feed grain (and the row's meat) - and Hershey's
+    # sugar on the Confectioners row (its cocoa read alongside, since Hershey inherits both).
+    "GIS": ["wheat", "oats", "grain", "meat", "principal raw", "commodit"],
+    "HRL": ["pork", "hog", "turkey", "grain", "feed", "principal raw"],
+    "HSY": ["cocoa", "sugar", "most significant raw", "commodit"],
 }
 
 
