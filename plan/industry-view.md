@@ -138,6 +138,15 @@ The bullets below describe the first two passes where they still hold.
    generating fuel though several (Con Edison, Eversource, Exelon, PPL, CenterPoint) mostly deliver
    power rather than generate it - read those first.
 
+11. **Re-read the links that may read like lists** (opened 2026-12-19, after note section 20 removed four).
+   `research/measurements/2026-12-19-list-like-links-census.py` screens every link for any word that could
+   carry rule 4 and flags those with none: **74 of 301** (55 company links, 19 industry rows). The screen is
+   loose on purpose - most flagged links plainly meet the rule (Freeport mines copper, Mosaic sells potash,
+   Nucor's metal margin) - so it is a queue, not a verdict. Read first the ones that say "among" or "one of":
+   Ford (steel, aluminum, copper), Tesla (aluminum, steel), Sherwin-Williams (titanium dioxide), Smucker
+   (peanuts), Lennar (lumber), Darden (beef and chicken), and the Restaurants (chicken), Electrical Equipment
+   & Parts (steel) and Security & Protection Services rows. Same bar, a second reader, the same scripts.
+
 ## Progress
 
 - **2026-12-13 (owner-run):** v1 shipped. 497 stocks measured, 29 at or above 0.20 (16 with, 13
