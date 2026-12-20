@@ -969,3 +969,48 @@ two out (Edison, Evergy). This batch went the other way from sections 20-24, whe
 a utility's 10-K prints its fuel mix, so where a food company's lists gave no ranking, these tables gave one.
 Both readers' reversals of a first reading (WEC, Alliant) went toward keeping, on figures the first reading had
 not found or had weighed differently; both were checked on the page before they were taken.
+
+## 27. Queue item 11, seventh batch: the sellers, processors and service companies (2026-12-20, 13:00)
+
+The census (`2026-12-19-list-like-links-census.py`) still flagged 39 links after section 26: 26 company links, 13
+industry rows. The bar and a triage were committed before any page was read
+(`research/measurements/2026-12-20-item11-sellers-processors.py`): a SELLS link needs a segment, a revenue share
+or words saying the commodity's price moves results; a BUYS link needs the filing to single it out, a cost share
+or a named year; a TIED link needs a reported business whose demand the commodity's price or volume moves. Lists
+and a bare "may" do not count.
+
+**Triage - 35 of the 39 flags stand on the words already pinned, not re-read this session:** the company's own
+product, processing or margin (ADM soybeans and ethanol, Bunge's soybean processing, Mosaic's product prices, Nucor's metal margin, Phillips 66 and Marathon's
+refining margins, Vistra and Constellation's power prices, Packaging Corp's containerboard price provisions, the
+Copper and Farm Products rows, the Independent Power Producers row); a customer-spending line that names the
+commodity's price (Baker Hughes, Halliburton, the Oil & Gas Equipment & Services and Midstream rows); a
+pass-through line (Exelon, Alliant's gas rates, the Regulated Gas row, the Regulated Electric row's EIA sentence,
+section 13); figures pinned in section 26 (FirstEnergy, Alliant); a word the census does not list but the bar
+accepts (Copart "particularly the per ton price for crushed car bodies", HP "especially ... increasing memory and
+storage costs", Royal Caribbean "have ... materially and adversely affect[ed]", Occidental "to a lesser extent"
+beside its oil line, Expeditors and FedEx Freight on fuel and surcharges, the Waste Management rows, the
+Integrated Freight row, Brown-Forman's "most significant commodities exposures" on the Wineries & Distilleries row,
+Dow's "generally follow price trends in crude oil and natural gas" under the Chemicals row's feedstock line).
+
+**Read on the current 10-K (8 links): four census flags (Procter & Gamble, Carnival, Weyerhaeuser, ONEOK) and four
+list sentences the census cannot see because they carry "primarily" or "principal" or sit beside a flagged line
+(Bunge's corn and wheat, ADM's corn, the Chemicals row's gas). All meet the bar; none comes out.** Applied by
+`research/measurements/2026-12-20-apply-item11-batch7.py`.
+
+| Link | Pinned words before | Page words that meet the bar | Second reader |
+|---|---|---|---|
+| Procter & Gamble, pulp | "resins and paper-based materials like pulp" | "significant exposures to certain commodities ... in particular certain oil-derived materials like resins and paper-based materials like pulp" (bar 2) | meets; rests on "in particular" alone, no cost share |
+| Carnival, ship fuel | "Increases in fuel costs ... may adversely impact" | consolidated 2025 operating expenses "partially offset by: $109 million - lower fuel prices including the impact of the cost of emission allowances" (bar 2, named year) | meets; **reworded** - the $109m includes emission allowances, and it offset a $309m rise rather than cutting expenses |
+| Bunge, corn | "primarily consisting of corn, wheat, barley, cotton, pulses, and sugar" | 2025: "higher sales prices and volumes in our global corn business"; 2024: "lower average sales prices in our global corn and wheat businesses" (bar 1) | close call, meets; **reworded** to "sales prices" (its own, not the market's). Against: only net sales move (pass-through is mechanical for a merchandiser); the 2025 rise was mainly Viterra |
+| Bunge, wheat | the same list | 2025: "partially offset by lower average sales prices in our global wheat business"; 2024 as above (bar 1) | the same close call; **reworded** so 2025 reads as an offset |
+| ADM, corn | "principal raw materials: oilseeds, corn, wheat, and other grains" | my reading: corn 13% of 2025 revenue ("Concentration of Revenues by Product") | meets, **on other words**: 13% is sells evidence on a buys link; 2025's "EMEA was impacted by higher corn costs" (bar 2, named year) - checked on the page (MD&A overview, "current year") and taken; wheat kept beside corn, ethanol dropped (it is fermented, not milled) |
+| Weyerhaeuser, lumber and wood products | "Some of our wood products, such as lumber ..." | Wood Products "Total segment net sales $ 4,957" of "Net sales $ 6,905"; "$217 million decrease in oriented strand board sales attributable to a 25 percent decrease in sales realizations" (bar 1) | meets clearly. Against: structural lumber, the largest line, rose $131m; $565m is bought-in building products |
+| ONEOK, crude oil | "Lower commodity prices could reduce crude oil, natural gas and NGL production" | "Our Refined Products and Crude segment is exposed to volumetric risk due to demand for Refined Products and crude oil" (bar 3) | close call, meets on volume. Against: earnings ~90% fee-based; refined-products demand "historically been stable" |
+| Chemicals row (Dow), natural gas | "purchases natural gas, primarily to generate electricity" | "Feedstock and energy costs generally follow price trends in crude oil and natural gas" (bar 2) | close call, leans meets. Against: Dow's feedstocks are NGLs and naphtha, gas is one of six key raw materials, no cost share; one company's page standing for an industry row (the convention since section 13) |
+
+No role changed: Bunge's corn stays "tied" and ADM's corn "buys", so no card gains or loses the sells-valuation
+sentence (claim `context.sells_valuation`). Census after: 36 of 268 - Procter & Gamble, Carnival and Weyerhaeuser leave it; ONEOK's re-pinned line has no
+word from its list and stays flagged, read.
+**Across section 27:** item 11 is finished. The census's remaining flags are what the census was expected to
+leave - links whose words meet rule 4 without using one of its listed words. Sections 21-27 read its close calls and the list sentences
+it could not see; the 36 it still flags have each been read, here or in an earlier section, against rule 4.
