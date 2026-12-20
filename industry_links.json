@@ -241,12 +241,12 @@
      "driver": "natural gas",
      "key": "gas",
      "role": "buys",
-     "why": "It uses natural gas, mainly to generate the electricity its plants run on.",
+     "why": "Its feedstock and energy costs generally follow natural gas and crude oil prices; it buys gas mainly for electricity.",
      "source": "https://www.sec.gov/Archives/edgar/data/29915/000175178826000018/dow-20251231.htm",
      "source_name": "Dow 10-K (SEC)",
-     "evidence": "purchases natural gas, primarily to generate electricity",
-     "second_reader": "confirmed",
-     "seen": "The Company purchases natural gas, primarily to generate electricity."
+     "evidence": "Feedstock and energy costs generally follow price trends in crude oil and natural gas",
+     "second_reader": "confirmed after re-pinning (2026-12-20, section 27)",
+     "seen": "The Company also purchases natural gas, primarily to generate electricity, electric power to supplement internal generation, and steam. Feedstock and energy costs generally follow price trends in crude oil and natural gas"
     }
    ]
   },
@@ -1018,13 +1018,13 @@
      "driver": "corn",
      "key": null,
      "role": "buys",
-     "why": "It mills corn into sweeteners, starches and ethanol.",
+     "why": "It mills corn and wheat into sweeteners and starches; higher corn costs hurt its European sweeteners business in 2025.",
      "source": "https://www.sec.gov/Archives/edgar/data/7084/000000708426000011/adm-20251231.htm",
      "source_name": "Archer-Daniels-Midland 10-K (fiscal 2025)",
-     "evidence": "principal raw materials: oilseeds, corn, wheat, and other grains",
+     "evidence": "Europe, the Middle East, and Africa (EMEA) was impacted by higher corn costs and increased competition.",
      "was_source": "https://www.sec.gov/Archives/edgar/data/7084/000000708422000008/adm-20211231.htm",
-     "second_reader": "confirmed",
-     "seen": "converts corn and wheat into ... sweeteners, starches"
+     "second_reader": "confirmed after re-pinning (2026-12-20, section 27)",
+     "seen": "For the Starches and Sweeteners subsegment ... Europe, the Middle East, and Africa (EMEA) was impacted by higher corn costs and increased competition. ... The segment converts corn and wheat into products and ingredients used in food and beverage applications, including sweeteners, starches"
     },
     {
      "driver": "crude oil",
@@ -1303,23 +1303,23 @@
      "driver": "corn",
      "key": null,
      "role": "tied",
-     "why": "Its grain business purchases, stores and markets corn and other crops.",
+     "why": "Higher corn sales prices and volumes helped raise its grain segment's 2025 sales; lower corn sales prices cut 2024's.",
      "source": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026009842/bg-20251231.htm",
      "source_name": "Bunge 10-K (fiscal 2025)",
-     "evidence": "involves the purchase, storage, transportation, distribution, and marketing of certain commodities primarily c",
-     "second_reader": "confirmed",
-     "seen": "involves the purchase, storage, transportation, distribution, and marketing of certain commodities primarily consisting of corn, wheat, barley, cotton, pulses, and sugar ... In 2025, we completed the sale of our corn milling business in North America."
+     "evidence": "higher sales prices and volumes in our global corn business",
+     "second_reader": "confirmed after re-pinning (2026-12-20, section 27)",
+     "seen": "Grain Merchandising and Milling segment Net sales increased 80% ... primarily due to Net sales contributions from the Viterra Acquisition, in addition to higher sales prices and volumes in our global corn business ... 2024 Compared to 2023 ... lower average sales prices in our global corn and wheat businesses"
     },
     {
      "driver": "wheat",
      "key": null,
      "role": "buys",
-     "why": "Wheat is among the main grains it handles and mills.",
+     "why": "Lower wheat sales prices partly offset its grain segment's 2025 sales growth and helped cut its 2024 sales.",
      "source": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026009842/bg-20251231.htm",
      "source_name": "Bunge 10-K (fiscal 2025)",
-     "evidence": "commodities primarily consisting of corn, wheat, barley, cotton, pulses, and sugar; activities also include th",
-     "second_reader": "confirmed",
-     "seen": "commodities primarily consisting of corn, wheat, barley, cotton, pulses, and sugar; activities also include the milling of wheat and sugar",
+     "evidence": "partially offset by lower average sales prices in our global wheat business",
+     "second_reader": "confirmed after re-pinning (2026-12-20, section 27)",
+     "seen": "The increase was partially offset by lower average sales prices in our global wheat business ... 2024 Compared to 2023 ... The decrease was primarily due to lower average sales prices in our global corn and wheat businesses",
      "was_source": "https://www.sec.gov/Archives/edgar/data/1144519/000114451919000006/bg-12312018x10k.htm"
     }
    ]
@@ -1375,13 +1375,13 @@
      "driver": "ship fuel",
      "key": "oil",
      "role": "buys",
-     "why": "A rise in fuel prices increases the cost of running its cruise ships.",
+     "why": "Lower fuel prices, with emission-allowance costs, offset $109 million of its 2025 operating expenses; higher prices raise ship costs.",
      "source": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000007/ccl-20251130.htm",
      "source_name": "Carnival 10-K (fiscal 2025)",
-     "evidence": "Increases in fuel costs ... may adversely impact",
+     "evidence": "$109 million - lower fuel prices including the impact of the cost of emission allowances",
      "was_source": "https://www.boardroomalpha.com/sec/ccl-10-k-2026-01-27-0000815097-26-000007",
-     "second_reader": "confirmed after rewording",
-     "seen": "Future increases in the global price of fuel would increase the cost of our cruise ship operations"
+     "second_reader": "confirmed after re-pinning (2026-12-20, section 27)",
+     "seen": "Consolidated Operating expenses increased by $309 million ... partially offset by: $109 million - lower fuel prices including the impact of the cost of emission allowances ... Future increases in the global price of fuel would increase the cost of our cruise ship operations"
     }
    ]
   },
@@ -2995,12 +2995,12 @@
      "driver": "crude oil",
      "key": "oil",
      "role": "tied",
-     "why": "Lower commodity prices could reduce crude oil, natural gas and NGL production, which could decrease the demand for its services.",
+     "why": "Its Refined Products and Crude segment is exposed to volume risk from demand for refined products and crude oil.",
      "source": "https://www.sec.gov/Archives/edgar/data/1039684/000103968426000006/oke-20251231.htm",
      "source_name": "ONEOK 10-K (fiscal 2025)",
-     "evidence": "Lower commodity prices could reduce crude oil, natural gas and NGL production",
-     "second_reader": "confirmed",
-     "seen": "Lower commodity prices could reduce crude oil, natural gas and NGL production, which could decrease the demand for our services"
+     "evidence": "Our Refined Products and Crude segment is exposed to volumetric risk due to demand for Refined Products and crude oil in the markets we serve.",
+     "second_reader": "confirmed after re-pinning (2026-12-20, section 27)",
+     "seen": "Our Refined Products and Crude segment is exposed to volumetric risk due to demand for Refined Products and crude oil in the markets we serve."
     }
    ]
   },
@@ -3178,12 +3178,12 @@
      "driver": "pulp",
      "key": null,
      "role": "buys",
-     "why": "Paper-based materials such as pulp are a cost it names as exposed to price swings.",
+     "why": "Paper-based materials like pulp are, with oil-derived resins, the commodity exposures it singles out as significant.",
      "source": "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm",
      "source_name": "Procter & Gamble 10-K (fiscal 2026)",
-     "evidence": "certain petroleum-derived materials like resins and paper-based materials like pulp",
-     "second_reader": "confirmed",
-     "seen": "certain oil-derived materials like resins and paper-based materials like pulp",
+     "evidence": "We have significant exposures to certain commodities and input materials, in particular certain oil-derived materials like resins and paper-based materials like pulp.",
+     "second_reader": "confirmed after re-pinning (2026-12-20, section 27)",
+     "seen": "We have significant exposures to certain commodities and input materials, in particular certain oil-derived materials like resins and paper-based materials like pulp.",
      "was_source": "https://www.sec.gov/Archives/edgar/data/80424/000008042425000076/pg-20250630.htm"
     }
    ]
@@ -3881,12 +3881,12 @@
      "driver": "lumber and wood products",
      "key": null,
      "role": "sells",
-     "why": "Its lumber, plywood and oriented strand board are commodities, sold at fluctuating market prices.",
+     "why": "Wood products were $4.96 billion of its $6.91 billion 2025 sales; lower OSB prices cut them.",
      "source": "https://www.sec.gov/Archives/edgar/data/106535/000119312526051422/wy-20251231.htm",
      "source_name": "Weyerhaeuser 10-K (fiscal 2025)",
-     "evidence": "Some of our wood products, such as lumber, veneer, plywood and oriented strand board, are commodities and are ",
-     "second_reader": "confirmed",
-     "seen": "Some of our wood products, such as lumber, veneer, plywood and oriented strand board, are commodities and are subject to fluctuations in market pricing",
+     "evidence": "a $217 million decrease in oriented strand board sales attributable to a 25 percent decrease in sales realizations",
+     "second_reader": "confirmed after re-pinning (2026-12-20, section 27)",
+     "seen": "Total segment net sales $ 4,957 ... Net sales $ 6,905 ... a $217 million decrease in oriented strand board sales attributable to a 25 percent decrease in sales realizations",
      "was_source": "https://www.sec.gov/Archives/edgar/data/106535/000010653519000014/wy-123118x10k.htm"
     }
    ]
