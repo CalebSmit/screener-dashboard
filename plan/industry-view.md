@@ -262,3 +262,12 @@ The bullets below describe the first two passes where they still hold.
   Then the fourth batch (section 24): General Mills's two links, Hormel's feed grain and the Packaged Foods
   row's grains out; Hormel's pork and Hershey's sugar re-pinned. 147 companies linked. Next: the utilities'
   "uses natural gas" links.
+- **2026-12-20 (weekend 06:00):** item 11, fifth and sixth batches (sections 25-26), ten utility links on their
+  current 10-Ks under a bar committed first (a share of energy, generation or owned capacity that makes the fuel
+  the largest, or a named year, or a main revenue driver). Re-pinned to that figure: Duke, Southern, Entergy,
+  Pinnacle West, WEC, FirstEnergy (coal), Alliant (gas share), PSEG (gas sets what generators are paid). Out:
+  Edison's and Evergy's gas. Two second readers; the first reversed my WEC (kept, on capacity), the second
+  reversed my Alliant (kept, on a printed energy table) and struck my WEC caveat as misleading. 147 linked;
+  natural gas 50; census 41 of 268 before batch 6. Cards at 1440 / 375: Edison and Evergy 407 -> 315 / 554 ->
+  394, Duke 407 -> 426 / 573, Entergy and Alliant 426 / 573 and 554, the rest unchanged in height. Next: the
+  census's sellers and processors, expected to stand.
