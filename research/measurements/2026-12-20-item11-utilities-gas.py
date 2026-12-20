@@ -64,8 +64,60 @@ def passages(tickers: list[str]) -> int:
     return 0
 
 
+BAR = re.compile(r"(?i)(primary fuel|principal fuel|largest|main source|primary source|fuel mix|generation mix"
+                 r"|energy mix|% of|percent of|natural gas prices|price of natural gas|prices of natural gas"
+                 r"|natural gas costs|cost of natural gas|higher natural gas|lower natural gas|gas margin|majority)")
+
+
+def sentences(tickers: list[str]) -> int:
+    """The sentences of each <T>.b5.txt that name gas and carry a bar phrase - the reading list."""
+    for t in tickers:
+        s = (own15.CACHE / f"{t}.b5.txt").read_text(encoding="utf-8")
+        found = sorted({x.strip()[:450] for x in re.split(r"(?<=[.;])\s+", s)
+                        if re.search(r"(?i)natural gas|gas-fired|gas generation", x) and BAR.search(x)
+                        and len(x) < 700})
+        print(f"===== {t} {len(found)}")
+        for x in found:
+            print("-", x)
+    return 0
+
+
+def shares(tickers: list[str]) -> int:
+    """Generation / fuel / capacity share tables: 'Natural gas ... NN %' within 200 characters (bar 1's
+    'largest single fuel' arm), printed with their context."""
+    for t in tickers:
+        page = own15.text_of((own15.CACHE / f"{t}.htm").read_text(encoding="utf-8"))
+        print(f"===== {t}")
+        seen = 0
+        for m in re.finditer(r"(?i)(natural gas|gas-fired)[^.]{0,200}?\d{1,3}(\.\d)? ?%", page):
+            ctx = page[max(0, m.start() - 300): m.end() + 200]
+            if re.search(r"(?i)generat|fuel|capacity|energy mix|mwh|kwh", ctx):
+                print(f"- [{m.start()}] ...{ctx}...")
+                seen += 1
+            if seen >= 8:
+                break
+    return 0
+
+
+def around(t: str, phrase: str, after: int = 1800, n: int = 2) -> int:
+    """The first n places a phrase occurs, with what follows - for a section the share search missed."""
+    page = own15.text_of((own15.CACHE / f"{t}.htm").read_text(encoding="utf-8"))
+    for k, m in enumerate(re.finditer(re.escape(phrase), page)):
+        if k >= n:
+            break
+        print(f"- [{m.start()}] {page[m.start(): m.start() + after]}\n")
+    return 0
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "passages"
+    if cmd == "around":
+        raise SystemExit(around(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 1800,
+                                int(sys.argv[5]) if len(sys.argv) > 5 else 2))
+    if cmd == "shares":
+        raise SystemExit(shares(sys.argv[2].split(",") if len(sys.argv) > 2 else TICKERS))
+    if cmd == "sentences":
+        raise SystemExit(sentences(sys.argv[2].split(",") if len(sys.argv) > 2 else TICKERS))
     tickers = sys.argv[2].split(",") if len(sys.argv) > 2 else TICKERS
     if cmd == "fetch":
         own15.TICKERS = tickers
