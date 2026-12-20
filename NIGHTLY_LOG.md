@@ -16582,3 +16582,12 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
    says anything rule 4 allows. Same scripts (`2026-12-19-item11-batch3-passages.py` takes new keys), a second
    reader, an apply script.
 2. The empty-card line (06:00 Next 2): 15 companies now carry an empty list (counted from `industry_links.json`), five of them from this session.
+
+
+## 2026-12-20 - WEEKEND: the owner's commodity item, `plan/industry-view.md` queue item 11, fifth batch - the utilities' "uses natural gas" links
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-19_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **69 days**; a standing programme, last advanced **2 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 67d. Shipped to readers: 20 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,912 passed / 1 skipped / 0 failed (4:37, session start). After: (in progress)
+**Owner queue / rotation:** weekend - the top open owner item (2026-12-13, commodity ties), the 12-19 (13:00) entry's Next 1. `git stash list` empty; no branch held back; no open proposals; data loop last published Friday 12-18 (no weekend runs), `1m` newest 33 days, inside 40.
+
+(entry in progress)
