@@ -16659,3 +16659,65 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
    second reader.
 2. The empty-card line: read CHRW, EL and WAB on their own 10-Ks (record `checked`), then decide whether to
    reverse the tested silence for a company read and found to name none.
+
+## 2026-12-20 (13:00) - QUEUE: carrying on from the weekend 06:00 entry's Next 1 - `plan/industry-view.md` item 11, the census's sellers and processors
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-20_060002-weekend.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **69 days**; a standing programme, last advanced **2 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 67d. Shipped to readers: 18 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,912 passed / 1 skipped / 0 failed (4:45, session start). After: **4,912 passed, 1 skipped, 0 failed** (4:58, on the final data tree; only the log followed). Gate 2 dry run completed normally. Gate 3: no published artifact touched by this branch. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED** (page tests, claims gate, files restored byte for byte). Gate 4 clean.
+**Owner queue / rotation:** the top open owner item (2026-12-13, commodity ties), the 06:00 entry's Next 1. `git stash list` empty; no branch held back; no open proposals; no owner-session marker; data loop last published Fri 12-18 (weekend), `1m` newest 33 days, inside 40.
+
+### Did
+- **Item 11, seventh batch (note section 27) - item 11 is finished.** The census printed 39 flags. Bar and triage
+  committed before any page was read (`research/measurements/2026-12-20-item11-sellers-processors.py`, commit
+  `measurement: item 11 batch 7 bar ...`): 35 flags stand on their pinned words (own product or margin,
+  customer spending naming the commodity's price, pass-through lines, a bar word the census does not list -
+  "particularly", "especially", "have ... affected"); 8 links whose pinned words were a list or a bare "may"
+  read on the current 10-K - four census flags (P&G pulp, Carnival fuel, Weyerhaeuser, ONEOK crude) and four
+  list sentences the census cannot see (Bunge corn and wheat, ADM corn, the Chemicals row's gas).
+- **All eight meet the bar; none comes out; all re-pinned** to a figure or a named year: Carnival's 2025
+  operating expenses offset $109m by lower fuel prices; Weyerhaeuser's wood products $4,957m of $6,905m 2025
+  sales, OSB realizations down 25%; Bunge's grain-segment sales moved by its corn and wheat sales prices in 2025
+  and 2024; ADM's 2025 "EMEA was impacted by higher corn costs"; P&G's "in particular ... pulp"; ONEOK's Refined
+  Products and Crude segment's volume risk; Dow's "feedstock and energy costs generally follow ... natural gas".
+- **Second reader** (given the bar, the filings and the sentences): all eight meet; four reworded and taken -
+  Carnival (the $109m includes emission allowances and offset a rise), Bunge x2 ("sales prices", not market
+  prices; wheat's 2025 effect was an offset), and **ADM, where it caught my evidence on the wrong arm**: the 13%
+  revenue share is sells evidence on a buys link. Its replacement checked on the page (MD&A overview, "current
+  year") before it was taken. No role, tie or link count changed, so no card gains or loses the sells-valuation
+  sentence.
+- **Two counts I had written into section 27 without measuring** ("31 triaged", "26 links came out") were caught
+  on re-reading against the census output and corrected in the next commit (35 triaged; the removal count
+  dropped, not computed).
+- **Cards seen** on the rehearsed page, 1440 / 375: Carnival 407 / 593, Weyerhaeuser 371 / 470, ADM 570 / 859,
+  Bunge 498 / 639 (after only; the sentences are one to three words longer or shorter than before); page 375
+  wide each time. Read Carnival's shot at 375: the ship-fuel line, its 13% bar and "Its price has not followed
+  crude oil this year" read correctly.
+- Census 39 -> 36 of 268 (P&G, Carnival, Weyerhaeuser leave it; ONEOK's new line still has no listed word).
+  Plan item 11 and Progress, owner item line in `OWNER_FOCUS.md` (item stays open).
+- **Word count** (fewer words): the eight sentences 103 words before -> 144 after. Up, knowingly: each now
+  carries the figure or year that makes it meet rule 4, inside the 20-word bound; nothing was cut to match.
+
+### Evidence / research
+- The seven companies' current 10-Ks (addresses in `industry_links.json`), quoted in note section 27. Plan rule
+  4 is the standard; no new literature.
+
+### Methodology changed
+- None. Display only (settled row "ctx"; no scoring module reads `industry_links.json`).
+
+### Tried and rejected
+- ADM's corn on its 13% revenue share: right figure, wrong role (second reader). Relabelling the link "sells"
+  would have moved ADM into the sells-valuation sentence's population - a card change beyond this batch.
+- Dow's gas out as a use statement ("purchases natural gas, primarily to generate electricity"): the same page
+  names gas as one of the two prices its feedstock and energy costs follow; kept, the reader's close call.
+
+### Set aside
+- 06:00 Next 2 (the empty-card line, after reading CHRW, EL and WAB): not started - one item end to end; it is
+  now the top of this kind.
+- Carried from earlier entries, unchanged and for the same reasons: the French-file refresh (January), book
+  value among mega-caps (a lab Friday's), APA/DTE/XEL revenue concepts and Piotroski's missing signals (a
+  Monday's), the 12-19 test_page_shell flake (did not recur in either suite run or the rehearsal today).
+
+### Next
+1. The empty-card line: read CHRW, EL and WAB on their own 10-Ks (record `checked`), then decide whether to
+   reverse the tested silence (`tests/test_industry_view_page.py` lines 229-232) for a company read and found
+   to name none.
