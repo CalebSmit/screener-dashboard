@@ -912,3 +912,60 @@ literally. A food company whose 10-K never ranks its ingredients now shows no co
 would guess one (General Mills and grain); plan rule 3's sentence that a stock without a mark can still depend
 on a commodity is what covers that, and the 06:00 session's idea of a line on an empty card ("its own filing
 names no main commodity") would say it on the card itself.
+
+## 25. Queue item 11, fifth batch: the regulated utilities' "uses natural gas" links (2026-12-20, weekend 06:00)
+
+Seven utility cards (Duke, Edison, Entergy, Evergy, Pinnacle West, Southern, WEC) each carried a gas line
+saying the company uses or buys gas, beside a fuel-recovery line saying the cost is passed to customers. The
+bar, committed in `research/measurements/2026-12-20-item11-utilities-gas.py` before a page was read: the gas
+line stays only where the company's own 10-K singles gas out - names it the primary / largest fuel, or gives a
+share of generation, fuel cost or owned capacity that makes it the largest single fuel, or says its price moved
+reported results in a named year. A list of fuels or plants does not count, nor does fuel expense or revenue
+moving with a pass-through cost; a gas-distribution business counts only if gas prices move its results. The
+seven current 10-Ks are the filings the links already cited (one request every 1.5 s, no refusal). Applied by
+`research/measurements/2026-12-20-apply-item11-batch5.py`.
+
+| Link | Strongest page words | Reading | Second reader |
+|---|---|---|---|
+| Duke | "Natural gas and fuel oil 33.5 %", nuclear 27.5 %, coal 14.5 %, purchased power 22.5 % of "Total sources of energy" (Item 1, its electric utilities); price sentences in Item 7 explain fuel expense, which is recovered; gas distribution: "changes in natural gas costs ... have no material impact on operating results" | **meets** (the figure includes fuel oil) - re-pinned from the fuel list ("coal, hydroelectric, natural gas, oil ...") | meets; **reworded**: 33.5% is of all energy sources including power bought in, not of generation, and the table is the electric segment's |
+| Southern | "a mix of 20% coal, 51% natural gas, and 19% nuclear in 2025"; Item 1: "Southern Power's supply of electricity is primarily fueled by natural gas"; gas distribution costs "do not affect net income" | **meets** - re-pinned | meets; sentence confirmed |
+| Entergy | 2025 sources of generation, Utility row: CT / CCGT 38 %, Legacy Gas 8 %, nuclear 28 %; footnote (b) "Represents natural gas sourced for Simple Cycle Combustion Turbine units and Combined Cycle Gas Turbine units" | **meets** - re-pinned; 46% is the sum of the two, shown with its parts | meets; **reworded**: "legacy gas" is not "turbines", and the table is sources of generation, 18% of it purchases |
+| Pinnacle West | Item 2 "Owned Capacity (MW)": Total Combined Cycle 2,014 (both plants gas), Total Combustion Turbine 1,708 (72 MW oil), nuclear 1,146, coal 970, Total Capacity 6,257; its 2025 energy mix is a chart with no text figures | **meets on capacity** - re-pinned from "six natural gas power plants" | meets on capacity; by energy it cannot be confirmed (58% of 2025 supply was "clean resources") |
+| WEC | Item 2: "Total natural gas-fired plants 44 4,193", coal 2,695, "We own 8,375 MWs"; by 2025 sales coal 30.5 % is the largest single row (gas combined cycle 24.1 %, steam 0.8 %, gas/oil peakers 7.9 %) | first reading: **out**, on the energy table | **close call, leans meets** on capacity, which is the bar's own arm and Pinnacle West's ground. **Kept.** An energy caveat I added ("coal ... was its largest single 2025 source") was struck by the section 26 reader: the filing's gas rows together are 32.8% of 2025 sales, above coal's 30.5%, so the caveat misled. The card says capacity only |
+| Edison | "SCE requires natural gas to fuel its Mountainview and peaker plants"; "approximately 15% of power delivered to SCE's customers in 2025 came from SCE's own generating facilities"; "exposure to commodity prices is not expected to impact earnings" | **out** - a description of plants | does not meet |
+| Evergy | 2025 fuel mix: coal 47 %, "Natural gas and oil 7"; 2026 capacity: coal 37 %, natural gas and oil 27 % | **out** - a list, gas a minor fuel | does not meet |
+
+The second reader was given the bar and the filings but not my verdicts; its WEC reading reversed mine, and
+taking it keeps one rule for capacity across Pinnacle West and WEC. The 20-word bound on a link's sentence
+(`tests/test_industry_view.py`) shortened four sentences after the reader saw them; the shortened ones went to
+the sixth batch's reader (section 26). Edison and Evergy keep their fuel-recovery line, so neither card is
+empty and neither falls back to the Regulated Electric row (a company's own list replaces its industry's).
+
+**What it does not change.** Every kept card still carries the line saying fuel cost is recovered from
+customers; the gas line now says *how much* of the company runs on gas, which is what a reader needs to judge
+whether the gas bar beside it means anything. The Regulated Electric industry row (EIA's "fuel prices, natural
+gas among them") is an agency row, kept by section 13, and no company inherits it.
+
+## 26. Queue item 11, sixth batch: FirstEnergy, Alliant, PSEG (the same session)
+
+The three other utility links the census flags, under the same bar with an addendum committed before their
+pages were read ("could" in a risk factor is not a named year). A fresh second reader took these and the five
+section 25 sentences the 20-word bound had shortened. Applied by
+`research/measurements/2026-12-20-apply-item11-batch6.py`.
+
+| Link | Strongest page words | Reading | Second reader |
+|---|---|---|---|
+| FirstEnergy, coal | Item 2, "FirstEnergy controls the following generation sources": "Coal-fired:" Harrison 1,984, Fort Martin 1,098, OVEC 78 - 3,160 of "Total 3,677" MW (net generation 17,277 of 18,028 thousand MWh); "Due to the ENEC, fuel expense has no material impact to earnings" | **meets on capacity** - re-pinned from "owns coal-fired ... facilities", keeping the no-earnings-impact clause | meets; **reworded** "owns" -> "controls" (OVEC is an entitlement) |
+| Alliant, generation fuel | "a fuel mix that includes natural gas, renewable resources and coal" (Item 1); "We may not be able to pass on all of the changes in costs" (1A) | first reading: **out** - a list and a "may" | **close call; the gas half meets**: Item 1's printed sources of electric energy for 2025, "Gas 12,440 ... Coal 7,724 ... Total 33,822" (thousand MWh) - gas the largest row (owned and bought wind together 9,535). Checked on the page; **re-pinned to gas's share**, coal named as the next fuel. The sentence is mine on the reader's finding, checked against the table |
+| PSEG, natural gas | "In the competitive markets where we operate ... natural gas prices have a major impact on the price that generators receive for their output" (1A, stated as fact); Item 1: "a major influence on the price that generators will receive" | **meets** on rule 4's revenue arm - re-pinned from the risk factor's "could reduce our margins" | **close call, leans meets**; against: the nuclear production tax credit "help[s] to mitigate the exposure to potential downside market volatility" (it paid nothing in 2025: gross receipts were too high), and no named year in which gas prices moved results |
+
+Section 25's shortened sentences: Duke, Entergy, Pinnacle West and Southern confirmed; WEC's caveat struck (row
+above). Pinnacle West's sentence understates gas (its gas peakers add 1,636 MW) without being wrong.
+
+**Across sections 25-26.** Ten utility links read: eight kept and re-pinned to a figure on their own page that
+makes the commodity their largest source of energy, generation or owned capacity (Duke, Southern, Entergy,
+Pinnacle West, WEC, FirstEnergy, Alliant) or calls its price a major driver of what the company is paid (PSEG);
+two out (Edison, Evergy). This batch went the other way from sections 20-24, where most list sentences came out:
+a utility's 10-K prints its fuel mix, so where a food company's lists gave no ranking, these tables gave one.
+Both readers' reversals of a first reading (WEC, Alliant) went toward keeping, on figures the first reading had
+not found or had weighed differently; both were checked on the page before they were taken.

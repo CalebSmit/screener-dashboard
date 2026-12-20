@@ -161,9 +161,12 @@ The bullets below describe the first two passes where they still hold.
    **Fourth batch done the same session** (section 24): General Mills's grains (the reader's close call) and
    meat, Hormel's feed grain and the Packaged Foods row's grains out; Hormel's pork (fiscal 2026 margin) and
    Hershey's sugar ("most significant raw material requirements") re-pinned. 147 linked; census 48 of 270.
-   **Next:** the utilities' "uses natural gas" links (Duke, Edison, Entergy, Evergy, Pinnacle West, Southern,
+   ~~**Next:** the utilities' "uses natural gas" links (Duke, Edison, Entergy, Evergy, Pinnacle West, Southern,
    WEC) - each card also carries the fuel-recovery link, so the question is whether the gas line adds anything
-   rule 4 allows; then the census's sellers and processors, expected to stand.
+   rule 4 allows~~ **Fifth batch done 2026-12-20** (section 25): Duke, Southern, Entergy, Pinnacle West and WEC
+   re-pinned to the share that makes gas their largest source (energy, generation or owned capacity); Edison
+   and Evergy out. **Sixth batch, the same session** (section 26): FirstEnergy's coal, Alliant's generation
+   fuel and PSEG's gas. **Next:** the census's sellers and processors, expected to stand.
 
 ## Progress
 
@@ -259,3 +262,13 @@ The bullets below describe the first two passes where they still hold.
   Then the fourth batch (section 24): General Mills's two links, Hormel's feed grain and the Packaged Foods
   row's grains out; Hormel's pork and Hershey's sugar re-pinned. 147 companies linked. Next: the utilities'
   "uses natural gas" links.
+- **2026-12-20 (weekend 06:00):** item 11, fifth and sixth batches (sections 25-26), ten utility links on their
+  current 10-Ks under a bar committed first (a share of energy, generation or owned capacity that makes the fuel
+  the largest, or a named year, or a main revenue driver). Re-pinned to that figure: Duke, Southern, Entergy,
+  Pinnacle West, WEC, FirstEnergy (coal), Alliant (gas share), PSEG (gas sets what generators are paid). Out:
+  Edison's and Evergy's gas. Two second readers; the first reversed my WEC (kept, on capacity), the second
+  reversed my Alliant (kept, on a printed energy table) and struck my WEC caveat as misleading. 147 linked;
+  natural gas 50; census 41 of 268 before batch 6. Cards at 1440 / 375: Edison and Evergy 407 -> 315 / 554 ->
+  394, Duke 407 -> 426 / 573, Entergy 407 -> 426 / 554 -> 573, Pinnacle West 407 -> 426 / 554, Southern and WEC
+  unchanged (WEC 573 at 375); FirstEnergy, Alliant, PSEG after only (407, 426, 407 / 487, 554, 554). Next: the
+  census's sellers and processors, expected to stand.

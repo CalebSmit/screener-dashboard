@@ -99,6 +99,12 @@ Two things still outrank this file, and neither is negotiable:
   Then General Mills (its grains and meat are only in a list of everything it buys) and Hormel's feed grain
   went; Hormel's pork now says cheaper pork raised its 2026 margin, and Hershey's sugar says it is among its
   most significant raw materials, beside cocoa. 147 companies carry a researched link.
+  **2026-12-20 (weekend 06:00):** ten utilities' fuel lines. Each card already says fuel cost is passed to
+  customers; the gas or coal line now says how much of the company runs on it, from its own 10-K: gas was 51%
+  of Southern's 2025 generation, 46% of Entergy's, Alliant's largest source; Duke's, Pinnacle West's and WEC's
+  largest fuel or plant group; FirstEnergy's plants are mostly coal (fuel cost still does not touch its
+  earnings); PSEG's filing says gas prices drive what its power plants are paid. Edison and Evergy only listed
+  gas (7% of Evergy's fuel), so those lines are gone. Two second readers; both of their changes are taken.
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from
