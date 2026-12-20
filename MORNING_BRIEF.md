@@ -1,4 +1,4 @@
-# Morning Brief - Sunday 20 December 2026, 06:51
+# Morning Brief - Sunday 20 December 2026, 13:40
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | APA, HST, EG, EXPE, CF |
 | Ranking's lean on growth | -0.031 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 20 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 18 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (33 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Context coverage | options usable 458/498 (40 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
@@ -34,69 +34,69 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `433920c log: drop an unmeasured clause`
+- `e3d63e2 log: word count measured`
+- `ed4498e log: 2026-12-20 (13:00) - item 11 batch 7, item 11 finished`
+- `796962e plan and owner item: item 11 batch 7, item 11 finished`
+- `7776933 note section 27: counts corrected to what was read`
+- `58ea1c6 note section 27: item 11 batch 7, the census's sellers and processors`
+- `eb05a5f industry links: item 11 batch 7 - eight census flags re-pinned, none out (second reader)`
+- `7edffbe measurement: item 11 batch 7 bar, committed before reading (sellers and processors)`
+- `0ab5d1b brief: code session 2026-12-20-weekend`
 - `5f48fa9 log: 2026-12-20 (weekend) - item 11 batches 5 and 6, gates, set aside, next`
 - `ad555b2 owner item and plan: item 11 batches 5-6`
 - `07a8822 note section 26: item 11 batch 6; section 25's WEC caveat struck`
 - `5f5c331 industry links: item 11 batch 6 (FE coal, LNT gas share, PEG gas re-pinned); WEC reworded on the second reader`
 - `707339f note section 25: item 11 batch 5, the utilities' gas links`
 - `4168853 industry links: batch 5 sentences within the 20-word bound`
-- `2bf9113 industry links: item 11 batch 5 - utilities' gas links re-pinned to a share (DUK, SO, ETR, PNW, WEC), EIX and EVRG out`
-- `fcf0f08 measurement: item 11 batch 6 bar (FE coal, LNT generation fuel, PEG gas), before reading`
-- `e0d8dc1 wip: log 2026-12-20 entry started`
-- `3048156 measurement: item 11 batch 5 reading helpers (sentences, shares, around)`
-- `e43e2ea measurement: item 11 batch 5 bar (utilities' gas links), written before reading`
-- `745a28e brief: code session 2026-12-19-midday`
-- `16f2b58 log: correct the empty-list count (15, counted)`
-- `84a912b log: 2026-12-19 (13:00) - item 11 batches 3 and 4, gates, set aside, next`
-- `4fcfc2a note section 24, plan item 11 and owner item: item 11 batch 4`
 
 ## The session's own account
 
-> 2026-12-20 - WEEKEND: the owner's commodity item, `plan/industry-view.md` queue item 11, fifth batch - the utilities' "uses natural gas" links
+> 2026-12-20 (13:00) - QUEUE: carrying on from the weekend 06:00 entry's Next 1 - `plan/industry-view.md` item 11, the census's sellers and processors
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-19_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **69 days**; a standing programme, last advanced **2 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 67d. Shipped to readers: 20 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-> **Tests:** before 4,912 passed / 1 skipped / 0 failed (4:37, session start). After: **4,912 passed, 1 skipped, 0 failed** (4:43, on the final data tree; only prose followed). Gate 2 dry run exit 0. Gate 3: no published artifact differs from `origin/main`; `node --check` left to the runner (tool guard). Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED after batch 5 and again after batch 6 (claims gate 2,622). It printed `ENGINE CHANGED ... (run_screener.py)`: this branch does not touch `run_screener.py` (`git diff origin/main` on it is empty), so the line is about the newest run predating an earlier session's commit, not this work. Gate 4 clean.
-> **Owner queue / rotation:** weekend - the top open owner item (2026-12-13, commodity ties), the 12-19 (13:00) entry's Next 1. `git stash list` empty; no branch held back; no open proposals; data loop last published Friday 12-18 (no weekend runs), `1m` newest 33 days, inside 40.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-20_060002-weekend.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **69 days**; a standing programme, last advanced **2 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 67d. Shipped to readers: 18 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Tests:** before 4,912 passed / 1 skipped / 0 failed (4:45, session start). After: **4,912 passed, 1 skipped, 0 failed** (4:58, on the final data tree; only the log followed). Gate 2 dry run completed normally. Gate 3: no published artifact touched by this branch. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED** (page tests, claims gate, files restored byte for byte). Gate 4 clean.
+> **Owner queue / rotation:** the top open owner item (2026-12-13, commodity ties), the 06:00 entry's Next 1. `git stash list` empty; no branch held back; no open proposals; no owner-session marker; data loop last published Fri 12-18 (weekend), `1m` newest 33 days, inside 40.
 > 
 > ### Did
-> - **Item 11, fifth batch (note section 25): the seven utilities' "uses natural gas" links.** Bar committed in
->   `research/measurements/2026-12-20-item11-utilities-gas.py` before a page was read: a utility's gas line stays
->   only if its own 10-K gives a share of energy, generation or owned capacity that makes gas its largest fuel, or
->   names a year gas prices moved results; a fuel list, a plant list or a pass-through cost does not count. The
->   seven current 10-Ks (the filings already cited; one request every 1.5 s, no refusal). **Re-pinned** to the
->   figure: Duke (gas and fuel oil 33.5% of its electric utilities' 2025 energy sources), Southern (51% of its 2025
->   mix), Entergy (gas plants 38% + 8% of its utilities' sources, against 28% nuclear), Pinnacle West
->   (combined-cycle gas its largest group of owned capacity), WEC (gas-fired 4,193 of 8,375 MW owned). **Out:**
->   Edison (gas fuels its peakers; 15% of what it delivered came from its own plants) and Evergy (gas and oil 7%
->   of its 2025 fuel mix). Both keep their fuel-recovery line, so neither card is empty.
-> - **Item 11, sixth batch (section 26), the same bar with an addendum committed before reading:** FirstEnergy's
->   coal (3,160 of the 3,677 MW it controls; fuel cost still has no material impact on earnings), Alliant's
->   generation fuel (gas 12,440 of 33,822 thousand MWh in 2025, its largest source) and PSEG's gas (its filing
->   says gas prices "have a major impact on the price that generators receive") - all three re-pinned.
-> - **Two second readers**, each given the bar and the filings but not my verdicts. The first reversed my WEC
->   (I had it out on the energy table; it is in on owned capacity, the bar's own arm and Pinnacle West's ground)
->   and reworded Duke (33.5% is of all energy sources, incl. 22.5% bought in) and Entergy. The second reversed my
->   Alliant (it found the printed energy table I had missed; I checked it on the page), reworded FirstEnergy
->   ("owns" -> "controls": OVEC is an entitlement), and **struck an energy caveat I had added to WEC** ("coal ...
->   was its largest single 2025 source") as misleading - the filing's gas rows together are 32.8% of sales, above
->   coal's 30.5%. Every change they asked for is taken.
-> - **The 20-word bound caught me once**: `tests/test_industry_view.py` failed on Duke's 26-word sentence after a
->   `&&` chain had already committed it (commit `industry links: item 11 batch 5 ...`); the next commit fixes it,
->   and the shortened sentences went to the second reader before they stood.
-> - **Cards seen** on the rehearsed page (`2026-12-18-shot-moves-card.py`), 1440 / 375: Edison and Evergy 407 ->
->   315 / 554 -> 394, Duke 407 -> 426 / 573, Entergy 407 -> 426 / 554 -> 573, Pinnacle West 407 -> 426 / 554,
->   Southern and WEC unchanged; page 375 wide each time, no JS error. Read two shots: WEC's gas line now sits
->   beside its own capacity figure and "Its price has not followed natural gas this year" (1% share); Edison shows
->   only its pass-through line and its industry bar.
-> - Totals from the rehearsal: 147 companies with a researched link (unchanged); natural gas 50; census 48 -> 39
->   of 268 flags. Note sections 25-26, plan item 11 and Progress, owner item line in `OWNER_FOCUS.md` (stays open).
-> - **Word count** (rule "fewer words"; `2026-12-20-item11-utilities-gas.py words`): the ten cards' link sentences
->   319 words in 20 links -> 320 words in 18. Level: two lines went, and the eight kept now carry a figure.
+> - **Item 11, seventh batch (note section 27) - item 11 is finished.** The census printed 39 flags. Bar and triage
+>   committed before any page was read (`research/measurements/2026-12-20-item11-sellers-processors.py`, commit
+>   `measurement: item 11 batch 7 bar ...`): 35 flags stand on their pinned words (own product or margin,
+>   customer spending naming the commodity's price, pass-through lines, a bar word the census does not list -
+>   "particularly", "especially", "have ... affected"); 8 links whose pinned words were a list or a bare "may"
+>   read on the current 10-K - four census flags (P&G pulp, Carnival fuel, Weyerhaeuser, ONEOK crude) and four
+>   list sentences the census cannot see (Bunge corn and wheat, ADM corn, the Chemicals row's gas).
+> - **All eight meet the bar; none comes out; all re-pinned** to a figure or a named year: Carnival's 2025
+>   operating expenses offset $109m by lower fuel prices; Weyerhaeuser's wood products $4,957m of $6,905m 2025
+>   sales, OSB realizations down 25%; Bunge's grain-segment sales moved by its corn and wheat sales prices in 2025
+>   and 2024; ADM's 2025 "EMEA was impacted by higher corn costs"; P&G's "in particular ... pulp"; ONEOK's Refined
+>   Products and Crude segment's volume risk; Dow's "feedstock and energy costs generally follow ... natural gas".
+> - **Second reader** (given the bar, the filings and the sentences): all eight meet; four reworded and taken -
+>   Carnival (the $109m includes emission allowances and offset a rise), Bunge x2 ("sales prices", not market
+>   prices; wheat's 2025 effect was an offset), and **ADM, where it caught my evidence on the wrong arm**: the 13%
+>   revenue share is sells evidence on a buys link. Its replacement checked on the page (MD&A overview, "current
+>   year") before it was taken. No role, tie or link count changed, so no card gains or loses the sells-valuation
+>   sentence.
+> - **Two counts I had written into section 27 without measuring** ("31 triaged", "26 links came out") were caught
+>   on re-reading against the census output and corrected in the next commit (35 triaged; the removal count
+>   dropped, not computed).
+> - **Cards seen** on the rehearsed page, 1440 / 375: Carnival 407 / 593, Weyerhaeuser 371 / 470, ADM 570 / 859,
+>   Bunge 498 / 639 (after only; no before measured); page 375
+>   wide each time. Read Carnival's shot at 375: the ship-fuel line, its 13% bar and "Its price has not followed
+>   crude oil this year" read correctly.
+> - Census 39 -> 36 of 268 (P&G, Carnival, Weyerhaeuser leave it; ONEOK's new line still has no listed word).
+>   Plan item 11 and Progress, owner item line in `OWNER_FOCUS.md` (item stays open).
+> - **Word count** (fewer words): the eight sentences 104 words before -> 145 after (measured against `origin/main`'s `industry_links.json`). Up, knowingly: each now
+>   carries the figure or year that makes it meet rule 4, inside the 20-word bound; nothing was cut to match.
 > 
 > ### Evidence / research
-> - The ten companies' fiscal 2025 10-Ks (addresses in `industry_links.json`), quoted with offsets in note
->   sections 25-26. Plan rule 4 is the standard; no new literature.
+> - The seven companies' current 10-Ks (addresses in `industry_links.json`), quoted in note section 27. Plan rule
+>   4 is the standard; no new literature.
 > 
+> ### Methodology changed
+> - None. Display only (settled row "ctx"; no scoring module reads `industry_links.json`).
+> 
+> ### Tried and rejected
 > ...
 
 ---
