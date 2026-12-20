@@ -979,8 +979,8 @@ or words saying the commodity's price moves results; a BUYS link needs the filin
 or a named year; a TIED link needs a reported business whose demand the commodity's price or volume moves. Lists
 and a bare "may" do not count.
 
-**Triage - stand on the words already pinned, not re-read this session (31):** the company's own product or
-margin (ADM soybeans and ethanol, Mosaic's product prices, Nucor's metal margin, Phillips 66 and Marathon's
+**Triage - 35 of the 39 flags stand on the words already pinned, not re-read this session:** the company's own
+product, processing or margin (ADM soybeans and ethanol, Bunge's soybean processing, Mosaic's product prices, Nucor's metal margin, Phillips 66 and Marathon's
 refining margins, Vistra and Constellation's power prices, Packaging Corp's containerboard price provisions, the
 Copper and Farm Products rows, the Independent Power Producers row); a customer-spending line that names the
 commodity's price (Baker Hughes, Halliburton, the Oil & Gas Equipment & Services and Midstream rows); a
@@ -989,9 +989,12 @@ section 13); figures pinned in section 26 (FirstEnergy, Alliant); a word the cen
 accepts (Copart "particularly the per ton price for crushed car bodies", HP "especially ... increasing memory and
 storage costs", Royal Caribbean "have ... materially and adversely affect[ed]", Occidental "to a lesser extent"
 beside its oil line, Expeditors and FedEx Freight on fuel and surcharges, the Waste Management rows, the
-Integrated Freight row, Brown-Forman's "most significant commodities exposures" on the Wineries & Distilleries row).
+Integrated Freight row, Brown-Forman's "most significant commodities exposures" on the Wineries & Distilleries row,
+Dow's "generally follow price trends in crude oil and natural gas" under the Chemicals row's feedstock line).
 
-**Read on the current 10-K (8 links); all meet the bar, none comes out.** Applied by
+**Read on the current 10-K (8 links): four census flags (Procter & Gamble, Carnival, Weyerhaeuser, ONEOK) and four
+list sentences the census cannot see because they carry "primarily" or "principal" or sit beside a flagged line
+(Bunge's corn and wheat, ADM's corn, the Chemicals row's gas). All meet the bar; none comes out.** Applied by
 `research/measurements/2026-12-20-apply-item11-batch7.py`.
 
 | Link | Pinned words before | Page words that meet the bar | Second reader |
@@ -1006,7 +1009,8 @@ Integrated Freight row, Brown-Forman's "most significant commodities exposures" 
 | Chemicals row (Dow), natural gas | "purchases natural gas, primarily to generate electricity" | "Feedstock and energy costs generally follow price trends in crude oil and natural gas" (bar 2) | close call, leans meets. Against: Dow's feedstocks are NGLs and naphtha, gas is one of six key raw materials, no cost share; one company's page standing for an industry row (the convention since section 13) |
 
 No role changed: Bunge's corn stays "tied" and ADM's corn "buys", so no card gains or loses the sells-valuation
-sentence (claim `context.sells_valuation`). Census after: 36 of 268 (the three re-pinned with a bar word drop out).
+sentence (claim `context.sells_valuation`). Census after: 36 of 268 - Procter & Gamble, Carnival and Weyerhaeuser leave it; ONEOK's re-pinned line has no
+word from its list and stays flagged, read.
 **Across section 27:** item 11 is finished. The census's remaining flags are what the census was expected to
-leave - links whose words meet rule 4 without using one of its listed words. Of the 74 it first flagged, 26 links
-came out (sections 20-25) and the rest stand, most re-pinned to a figure or a named year.
+leave - links whose words meet rule 4 without using one of its listed words. Sections 21-27 read its close calls and the list sentences
+it could not see; the 36 it still flags have each been read, here or in an earlier section, against rule 4.
