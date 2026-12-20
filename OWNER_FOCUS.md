@@ -105,6 +105,10 @@ Two things still outrank this file, and neither is negotiable:
   largest fuel or plant group; FirstEnergy's plants are mostly coal (fuel cost still does not touch its
   earnings); PSEG's filing says gas prices drive what its power plants are paid. Edison and Evergy only listed
   gas (7% of Evergy's fuel), so those lines are gone. Two second readers; both of their changes are taken.
+  **2026-12-20 (13:00):** the last links the list check flagged - eight more read on their own 10-K, all kept and
+  now saying why with a figure or a year: Carnival's lower 2025 fuel prices offset $109 million of its costs;
+  wood products were $4.96 billion of Weyerhaeuser's $6.91 billion 2025 sales; higher corn costs hurt ADM's
+  European sweeteners in 2025; Bunge's corn and wheat prices moved its grain sales. That check is finished.
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from

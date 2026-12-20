@@ -166,7 +166,11 @@ The bullets below describe the first two passes where they still hold.
    rule 4 allows~~ **Fifth batch done 2026-12-20** (section 25): Duke, Southern, Entergy, Pinnacle West and WEC
    re-pinned to the share that makes gas their largest source (energy, generation or owned capacity); Edison
    and Evergy out. **Sixth batch, the same session** (section 26): FirstEnergy's coal, Alliant's generation
-   fuel and PSEG's gas. **Next:** the census's sellers and processors, expected to stand.
+   fuel and PSEG's gas. ~~**Next:** the census's sellers and processors, expected to stand.~~ **Seventh batch done
+   2026-12-20 (13:00)** (section 27): 35 of the 39 flags stand on their pinned words (triage committed first); 8 read
+   on the page - Procter & Gamble's pulp, Carnival's fuel, Weyerhaeuser, ONEOK's crude, Bunge's corn and wheat, ADM's
+   corn, the Chemicals row's gas - all meet the bar and are re-pinned (a figure or a named year); none out. **Item 11
+   is finished.** Census 36 of 268, every one read. Left of this kind: the empty-card line (12-20 Next 2).
 
 ## Progress
 
@@ -272,3 +276,8 @@ The bullets below describe the first two passes where they still hold.
   394, Duke 407 -> 426 / 573, Entergy 407 -> 426 / 554 -> 573, Pinnacle West 407 -> 426 / 554, Southern and WEC
   unchanged (WEC 573 at 375); FirstEnergy, Alliant, PSEG after only (407, 426, 407 / 487, 554, 554). Next: the
   census's sellers and processors, expected to stand.
+- **2026-12-20 (13:00):** item 11, seventh batch (section 27) - item 11 finished. Bar and triage committed before
+  reading; 35 census flags stand on their pinned words; 8 links read on the current 10-K, all meet the bar, all
+  re-pinned (Carnival's to its 2025 $109m fuel-price offset, ADM's corn to 2025's higher European corn costs on the
+  second reader's finding, Weyerhaeuser's to its segment's 72% of sales). Second reader reworded four. No link
+  added or removed, no role or tie changed. Next: the empty-card line.
