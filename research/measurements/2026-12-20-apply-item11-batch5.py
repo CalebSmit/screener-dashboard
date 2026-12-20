@@ -25,7 +25,7 @@ REMOVE_STOCK = {"EIX": {"natural gas"}, "EVRG": {"natural gas"}}
 
 REPIN_STOCK = {
     ("DUK", "natural gas"): {
-        "why": "Natural gas and fuel oil were 33.5% of its electric utilities' energy sources in 2025, more than nuclear (27.5%) or coal (14.5%); 22.5% was bought in.",
+        "why": "Natural gas and fuel oil were 33.5% of its electric utilities' 2025 energy sources, ahead of nuclear (27.5%) and coal.",
         "evidence": "Natural gas and fuel oil(a) 33.5 % 34.7 % 33.3 %",
         "seen": "Generation by Source ... 2025 ... Natural gas and fuel oil(a) 33.5 % ... Nuclear(a) 27.5 % ... Coal(a) 14.5 % ... Purchased power and net interchange 22.5 % Total sources of energy 100.0 %",
     },
@@ -35,17 +35,17 @@ REPIN_STOCK = {
         "seen": "The Southern Company system has transitioned from an electric generating mix of 70% coal, 15% natural gas, and 14% nuclear in 2007 to a mix of 20% coal, 51% natural gas, and 19% nuclear in 2025.",
     },
     ("ETR", "natural gas"): {
-        "why": "Gas plants were 46% of its utilities' 2025 sources of generation (38% combustion-turbine and combined-cycle, 8% legacy gas), against 28% nuclear.",
+        "why": "Gas plants were 46% of its utilities' 2025 sources of generation (38% turbines and combined-cycle, 8% legacy), against 28% nuclear.",
         "evidence": "Utility 38 % 8 % 28 % 5 % 3 % 4 % 14 %",
         "seen": "2025 CT / CCGT (b) Legacy Gas Nuclear (c) Coal Renewables (c) (d) Purchased Power (e) MISO Purchases (f) ... Utility 38 % 8 % 28 % 5 % 3 % 4 % 14 % ... (b)Represents natural gas sourced for Simple Cycle Combustion Turbine units and Combined Cycle Gas Turbine units.",
     },
     ("PNW", "natural gas"): {
-        "why": "Its gas-fired combined-cycle plants, 2,014 MW, are the largest group in the 6,257 MW it owns, ahead of nuclear (1,146 MW) and coal (970 MW).",
+        "why": "Its combined-cycle gas plants, 2,014 MW, are the largest group of the 6,257 MW it owns; nuclear is 1,146 MW.",
         "evidence": "Total Combined Cycle 2,014",
         "seen": "Nuclear: Palo Verde ... Total Nuclear 1,146 Steam: Four Corners 4, 5 ... Coal ... Total Steam 970 Combined Cycle: Redhawk 2 Gas Load Following 1,140 West Phoenix 5 Gas Load Following 874 Total Combined Cycle 2,014 Combustion Turbine: ... Total Combustion Turbine 1,708 ... Total Solar 419 Total Capacity 6,257",
     },
     ("WEC", "natural gas"): {
-        "why": "Its gas-fired plants are 4,193 MW of the 8,375 MW it owns, against 2,695 MW of coal, though coal supplied the largest single share of its 2025 sales (30.5%).",
+        "why": "Gas-fired plants are 4,193 of the 8,375 MW it owns; coal, 2,695 MW, was its largest single 2025 source.",
         "evidence": "Total natural gas-fired plants 44 4,193",
         "seen": "We own 8,375 MWs of generation capacity ... Total natural gas-fired plants 44 4,193 ... Total coal-fired plants 8 2,695 ... Company-owned generation: Coal 30.7 % 30.5 % ... Natural gas: Combined cycle 27.7 % 24.1 % ... Natural gas/oil peaking units 5.0 % 7.9 %",
     },
