@@ -912,3 +912,36 @@ literally. A food company whose 10-K never ranks its ingredients now shows no co
 would guess one (General Mills and grain); plan rule 3's sentence that a stock without a mark can still depend
 on a commodity is what covers that, and the 06:00 session's idea of a line on an empty card ("its own filing
 names no main commodity") would say it on the card itself.
+
+## 25. Queue item 11, fifth batch: the regulated utilities' "uses natural gas" links (2026-12-20, weekend 06:00)
+
+Seven utility cards (Duke, Edison, Entergy, Evergy, Pinnacle West, Southern, WEC) each carried a gas line
+saying the company uses or buys gas, beside a fuel-recovery line saying the cost is passed to customers. The
+bar, committed in `research/measurements/2026-12-20-item11-utilities-gas.py` before a page was read: the gas
+line stays only where the company's own 10-K singles gas out - names it the primary / largest fuel, or gives a
+share of generation, fuel cost or owned capacity that makes it the largest single fuel, or says its price moved
+reported results in a named year. A list of fuels or plants does not count, nor does fuel expense or revenue
+moving with a pass-through cost; a gas-distribution business counts only if gas prices move its results. The
+seven current 10-Ks are the filings the links already cited (one request every 1.5 s, no refusal). Applied by
+`research/measurements/2026-12-20-apply-item11-batch5.py`.
+
+| Link | Strongest page words | Reading | Second reader |
+|---|---|---|---|
+| Duke | "Natural gas and fuel oil 33.5 %", nuclear 27.5 %, coal 14.5 %, purchased power 22.5 % of "Total sources of energy" (Item 1, its electric utilities); price sentences in Item 7 explain fuel expense, which is recovered; gas distribution: "changes in natural gas costs ... have no material impact on operating results" | **meets** (the figure includes fuel oil) - re-pinned from the fuel list ("coal, hydroelectric, natural gas, oil ...") | meets; **reworded**: 33.5% is of all energy sources including power bought in, not of generation, and the table is the electric segment's |
+| Southern | "a mix of 20% coal, 51% natural gas, and 19% nuclear in 2025"; Item 1: "Southern Power's supply of electricity is primarily fueled by natural gas"; gas distribution costs "do not affect net income" | **meets** - re-pinned | meets; sentence confirmed |
+| Entergy | 2025 sources of generation, Utility row: CT / CCGT 38 %, Legacy Gas 8 %, nuclear 28 %; footnote (b) "Represents natural gas sourced for Simple Cycle Combustion Turbine units and Combined Cycle Gas Turbine units" | **meets** - re-pinned; 46% is the sum of the two, shown with its parts | meets; **reworded**: "legacy gas" is not "turbines", and the table is sources of generation, 18% of it purchases |
+| Pinnacle West | Item 2 "Owned Capacity (MW)": Total Combined Cycle 2,014 (both plants gas), Total Combustion Turbine 1,708 (72 MW oil), nuclear 1,146, coal 970, Total Capacity 6,257; its 2025 energy mix is a chart with no text figures | **meets on capacity** - re-pinned from "six natural gas power plants" | meets on capacity; by energy it cannot be confirmed (58% of 2025 supply was "clean resources") |
+| WEC | Item 2: "Total natural gas-fired plants 44 4,193", coal 2,695, "We own 8,375 MWs"; by 2025 sales coal 30.5 % is the largest single row (gas combined cycle 24.1 %, steam 0.8 %, gas/oil peakers 7.9 %) | first reading: **out**, on the energy table | **close call, leans meets** on capacity, which is the bar's own arm and Pinnacle West's ground. **Kept**, with the energy caveat on the card ("coal ... was its largest single 2025 source") |
+| Edison | "SCE requires natural gas to fuel its Mountainview and peaker plants"; "approximately 15% of power delivered to SCE's customers in 2025 came from SCE's own generating facilities"; "exposure to commodity prices is not expected to impact earnings" | **out** - a description of plants | does not meet |
+| Evergy | 2025 fuel mix: coal 47 %, "Natural gas and oil 7"; 2026 capacity: coal 37 %, natural gas and oil 27 % | **out** - a list, gas a minor fuel | does not meet |
+
+The second reader was given the bar and the filings but not my verdicts; its WEC reading reversed mine, and
+taking it keeps one rule for capacity across Pinnacle West and WEC. The 20-word bound on a link's sentence
+(`tests/test_industry_view.py`) shortened four sentences after the reader saw them; the shortened ones went to
+the sixth batch's reader (section 26). Edison and Evergy keep their fuel-recovery line, so neither card is
+empty and neither falls back to the Regulated Electric row (a company's own list replaces its industry's).
+
+**What it does not change.** Every kept card still carries the line saying fuel cost is recovered from
+customers; the gas line now says *how much* of the company runs on gas, which is what a reader needs to judge
+whether the gas bar beside it means anything. The Regulated Electric industry row (EIA's "fuel prices, natural
+gas among them") is an agency row, kept by section 13, and no company inherits it.
