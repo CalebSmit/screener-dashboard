@@ -16587,7 +16587,75 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 ## 2026-12-20 - WEEKEND: the owner's commodity item, `plan/industry-view.md` queue item 11, fifth batch - the utilities' "uses natural gas" links
 
 **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-19_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-18_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **69 days**; a standing programme, last advanced **2 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 67d. Shipped to readers: 20 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-**Tests:** before 4,912 passed / 1 skipped / 0 failed (4:37, session start). After: (in progress)
+**Tests:** before 4,912 passed / 1 skipped / 0 failed (4:37, session start). After: **4,912 passed, 1 skipped, 0 failed** (4:43, on the final data tree; only prose followed). Gate 2 dry run exit 0. Gate 3: no published artifact differs from `origin/main`; `node --check` left to the runner (tool guard). Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED after batch 5 and again after batch 6 (claims gate 2,622). It printed `ENGINE CHANGED ... (run_screener.py)`: this branch does not touch `run_screener.py` (`git diff origin/main` on it is empty), so the line is about the newest run predating an earlier session's commit, not this work. Gate 4 clean.
 **Owner queue / rotation:** weekend - the top open owner item (2026-12-13, commodity ties), the 12-19 (13:00) entry's Next 1. `git stash list` empty; no branch held back; no open proposals; data loop last published Friday 12-18 (no weekend runs), `1m` newest 33 days, inside 40.
 
-(entry in progress)
+### Did
+- **Item 11, fifth batch (note section 25): the seven utilities' "uses natural gas" links.** Bar committed in
+  `research/measurements/2026-12-20-item11-utilities-gas.py` before a page was read: a utility's gas line stays
+  only if its own 10-K gives a share of energy, generation or owned capacity that makes gas its largest fuel, or
+  names a year gas prices moved results; a fuel list, a plant list or a pass-through cost does not count. The
+  seven current 10-Ks (the filings already cited; one request every 1.5 s, no refusal). **Re-pinned** to the
+  figure: Duke (gas and fuel oil 33.5% of its electric utilities' 2025 energy sources), Southern (51% of its 2025
+  mix), Entergy (gas plants 38% + 8% of its utilities' sources, against 28% nuclear), Pinnacle West
+  (combined-cycle gas its largest group of owned capacity), WEC (gas-fired 4,193 of 8,375 MW owned). **Out:**
+  Edison (gas fuels its peakers; 15% of what it delivered came from its own plants) and Evergy (gas and oil 7%
+  of its 2025 fuel mix). Both keep their fuel-recovery line, so neither card is empty.
+- **Item 11, sixth batch (section 26), the same bar with an addendum committed before reading:** FirstEnergy's
+  coal (3,160 of the 3,677 MW it controls; fuel cost still has no material impact on earnings), Alliant's
+  generation fuel (gas 12,440 of 33,822 thousand MWh in 2025, its largest source) and PSEG's gas (its filing
+  says gas prices "have a major impact on the price that generators receive") - all three re-pinned.
+- **Two second readers**, each given the bar and the filings but not my verdicts. The first reversed my WEC
+  (I had it out on the energy table; it is in on owned capacity, the bar's own arm and Pinnacle West's ground)
+  and reworded Duke (33.5% is of all energy sources, incl. 22.5% bought in) and Entergy. The second reversed my
+  Alliant (it found the printed energy table I had missed; I checked it on the page), reworded FirstEnergy
+  ("owns" -> "controls": OVEC is an entitlement), and **struck an energy caveat I had added to WEC** ("coal ...
+  was its largest single 2025 source") as misleading - the filing's gas rows together are 32.8% of sales, above
+  coal's 30.5%. Every change they asked for is taken.
+- **The 20-word bound caught me once**: `tests/test_industry_view.py` failed on Duke's 26-word sentence after a
+  `&&` chain had already committed it (commit `industry links: item 11 batch 5 ...`); the next commit fixes it,
+  and the shortened sentences went to the second reader before they stood.
+- **Cards seen** on the rehearsed page (`2026-12-18-shot-moves-card.py`), 1440 / 375: Edison and Evergy 407 ->
+  315 / 554 -> 394, Duke 407 -> 426 / 573, Entergy 407 -> 426 / 554 -> 573, Pinnacle West 407 -> 426 / 554,
+  Southern and WEC unchanged; page 375 wide each time, no JS error. Read two shots: WEC's gas line now sits
+  beside its own capacity figure and "Its price has not followed natural gas this year" (1% share); Edison shows
+  only its pass-through line and its industry bar.
+- Totals from the rehearsal: 147 companies with a researched link (unchanged); natural gas 50; census 48 -> 39
+  of 268 flags. Note sections 25-26, plan item 11 and Progress, owner item line in `OWNER_FOCUS.md` (stays open).
+- **Word count** (rule "fewer words"; `2026-12-20-item11-utilities-gas.py words`): the ten cards' link sentences
+  319 words in 20 links -> 320 words in 18. Level: two lines went, and the eight kept now carry a figure.
+
+### Evidence / research
+- The ten companies' fiscal 2025 10-Ks (addresses in `industry_links.json`), quoted with offsets in note
+  sections 25-26. Plan rule 4 is the standard; no new literature.
+
+### Methodology changed
+- None. Display only (settled row "ctx"; no scoring module reads `industry_links.json`).
+
+### Tried and rejected
+- WEC out on its energy table (coal 30.5% the largest row): the bar's capacity arm keeps it, as it keeps
+  Pinnacle West, whose energy mix is a chart with no text figures.
+- A WEC caveat saying coal was its largest 2025 source: true of a row, false of gas as a whole (32.8%).
+- Alliant out as a list and a "may": its Item 1 prints a 2025 energy table in which gas is the largest row.
+- Adding PSEG's nuclear tax credit to its sentence: the 20-word bound has no room, and the page does not tie
+  the credit to gas prices in words; section 26 records it (it paid nothing in 2025).
+- **The empty-card line** (12-19 Next 2, "no commodity link was found in its own filing"): not built. Counted:
+  12 of the 15 empty lists carry a `checked` reading, but CHRW, EL and WAB do not, so the line would overstate
+  for three; and the silence is pinned on purpose by `tests/test_industry_view_page.py` (lines 229-232), a
+  12-13 decision. It needs those three read first and an argument for reversing the test, not a quick edit.
+
+### Set aside
+- 12-19 (13:00) Next 2 (the empty-card line): above, with the count that blocks it.
+- The census's remaining 39 flags (sellers and processors - ADM, Mosaic, Nucor, refiners, the IPP and Regulated
+  Gas rows), expected to stand: not reached; the plan's item 11 says so.
+- The Regulated Electric row's EIA gas sentence: an agency row kept by note section 13; no company inherits it.
+- Carried from earlier entries, unchanged and for the same reasons: the French-file refresh (January), book
+  value among mega-caps (a lab Friday's), APA/DTE/XEL revenue concepts and Piotroski's missing signals (a
+  Monday's), the 12-19 test_page_shell flake (did not recur in either of today's two rehearsals or the suite).
+
+### Next
+1. `plan/industry-view.md` item 11: the census's remaining 39 flags - read the sellers and processors (ADM's
+   ethanol line and Mosaic first, where a "results move with" sentence may lack a year), same scripts and a
+   second reader.
+2. The empty-card line: read CHRW, EL and WAB on their own 10-Ks (record `checked`), then decide whether to
+   reverse the tested silence for a company read and found to name none.

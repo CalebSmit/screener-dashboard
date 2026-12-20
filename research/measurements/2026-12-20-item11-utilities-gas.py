@@ -122,8 +122,24 @@ def around(t: str, phrase: str, after: int = 1800, n: int = 2) -> int:
     return 0
 
 
+def words(ref: str = "origin/main") -> int:
+    """Words in the ten cards' link sentences, at <ref> and in the working tree (the fewer-words log line)."""
+    import subprocess
+    root = HERE.parents[1]
+    old = json.loads(subprocess.run(["git", "show", f"{ref}:industry_links.json"], cwd=root, capture_output=True,
+                                    check=True).stdout.decode("utf-8"))
+    new = json.loads((root / "industry_links.json").read_text(encoding="utf-8"))
+    for label, d in (("before", old), ("after", new)):
+        st = d["stocks"]
+        links = [x for t in TICKERS + TICKERS6 for x in st[t]["links"]]
+        print(label, len(links), "links,", sum(len(x["why"].split()) for x in links), "words")
+    return 0
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "passages"
+    if cmd == "words":
+        raise SystemExit(words())
     if cmd == "around":
         raise SystemExit(around(sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 1800,
                                 int(sys.argv[5]) if len(sys.argv) > 5 else 2))

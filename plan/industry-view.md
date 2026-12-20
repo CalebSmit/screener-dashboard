@@ -269,5 +269,6 @@ The bullets below describe the first two passes where they still hold.
   Edison's and Evergy's gas. Two second readers; the first reversed my WEC (kept, on capacity), the second
   reversed my Alliant (kept, on a printed energy table) and struck my WEC caveat as misleading. 147 linked;
   natural gas 50; census 41 of 268 before batch 6. Cards at 1440 / 375: Edison and Evergy 407 -> 315 / 554 ->
-  394, Duke 407 -> 426 / 573, Entergy and Alliant 426 / 573 and 554, the rest unchanged in height. Next: the
+  394, Duke 407 -> 426 / 573, Entergy 407 -> 426 / 554 -> 573, Pinnacle West 407 -> 426 / 554, Southern and WEC
+  unchanged (WEC 573 at 375); FirstEnergy, Alliant, PSEG after only (407, 426, 407 / 487, 554, 554). Next: the
   census's sellers and processors, expected to stand.
