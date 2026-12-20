@@ -16694,7 +16694,7 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
   crude oil this year" read correctly.
 - Census 39 -> 36 of 268 (P&G, Carnival, Weyerhaeuser leave it; ONEOK's new line still has no listed word).
   Plan item 11 and Progress, owner item line in `OWNER_FOCUS.md` (item stays open).
-- **Word count** (fewer words): the eight sentences 103 words before -> 144 after. Up, knowingly: each now
+- **Word count** (fewer words): the eight sentences 104 words before -> 145 after (measured against `origin/main`'s `industry_links.json`). Up, knowingly: each now
   carries the figure or year that makes it meet rule 4, inside the 20-word bound; nothing was cut to match.
 
 ### Evidence / research
