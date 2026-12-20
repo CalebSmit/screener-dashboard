@@ -17,6 +17,14 @@ utility):
 4. A link that stays is re-pinned to the words that meet the bar; one that goes leaves the company with
    its fuel-recovery link, which already names fuel cost.
 
+Sixth batch, the same session, written before its pages were read: the three other utility links the census
+flags - FirstEnergy's coal ("owns coal-fired power plants"), Alliant's generation fuel ("requires natural
+gas and coal") and PSEG's natural gas ("lower natural gas prices often bring lower electricity prices, which
+could reduce margins on its nuclear generation"). The same bar, with "natural gas" read as the link's own
+commodity: arm 1's share or a named year's result; "could" in a risk factor is not a named year. Alliant's
+own gas-distribution link (rates adjust for the cost of gas) is a pass-through statement and is not in this
+batch. Keys: KEYS6.
+
 Pages are the current 10-Ks the links already cite, fetched by 2026-12-19-thin-industries-own-filings.py's
 fetch (one request every 1.5 s) into the gitignored data/sec/filings_10b/ (untrusted; read as text).
 Usage: `fetch` then `passages`. Writes <T>.b5.txt there; nothing in the repo.
@@ -44,6 +52,11 @@ KEYS = [
     "natural gas prices", "price of natural gas", "prices of natural gas", "natural gas costs",
     "cost of natural gas", "higher natural gas", "lower natural gas", "gas margin",
 ]
+
+
+TICKERS6 = ["FE", "LNT", "PEG"]
+KEYS6 = KEYS + ["coal-fired", "coal prices", "price of coal", "coal costs", "fuel costs", "nuclear generation",
+                "power prices", "energy prices", "gross margin"]
 
 
 def passages(tickers: list[str]) -> int:
