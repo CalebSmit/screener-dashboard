@@ -2175,12 +2175,12 @@
      "driver": "coal",
      "key": null,
      "role": "tied",
-     "why": "It owns coal-fired power plants in West Virginia, and fuel expense has no material impact on earnings.",
+     "why": "Coal plants are 3,160 of the 3,677 MW it controls; fuel expense has no material impact on earnings.",
      "source": "https://www.sec.gov/Archives/edgar/data/1031296/000103129626000046/fe-20251231.htm",
      "source_name": "FirstEnergy 10-K (fiscal 2025)",
-     "evidence": "MP owns and maintains coal-fired electric generation facilities located in West Virginia.",
-     "second_reader": "confirmed",
-     "seen": "MP owns and maintains coal-fired electric generation facilities located in West Virginia. ... Due to the ENEC, fuel expense has no material impact to earnings."
+     "evidence": "Coal-fired: Harrison Power Station (Haywood, WV) 1-3 1,984",
+     "second_reader": "confirmed after rewording (2026-12-20, section 26)",
+     "seen": "Coal-fired: Harrison Power Station ... 1,984 ... Fort Martin Power Station ... 1,098 ... OVEC ... 78 ... 3,160 ... Total 3,677 ... Due to the ENEC, fuel expense has no material impact to earnings."
     }
    ]
   },
@@ -2565,12 +2565,12 @@
      "driver": "generation fuel",
      "key": null,
      "role": "buys",
-     "why": "It requires natural gas and coal to generate electricity, and may be unable to pass on all cost changes.",
+     "why": "Natural gas supplied 12,440 of its 33,822 thousand MWh in 2025, its largest source; coal supplied 7,724.",
      "source": "https://www.sec.gov/Archives/edgar/data/352541/000035254126000007/lnt-20251231.htm",
      "source_name": "Alliant Energy 10-K (fiscal 2025)",
-     "evidence": "We have natural gas and coal supply and transportation contracts in place for some of the natural gas and coal",
-     "second_reader": "confirmed",
-     "seen": "We have natural gas and coal supply and transportation contracts in place for some of the natural gas and coal we require to generate electricity. ... We may not be able to pass on all of the changes in costs to our customers"
+     "evidence": "Gas 12,440 13,883 14,764",
+     "second_reader": "re-pinned on the reader's finding (2026-12-20, section 26)",
+     "seen": "Gas 12,440 13,883 14,764 Purchased power: Wind (b) 4,165 ... Other (b) 1,121 ... Wind (b) 5,370 ... Solar (b) 2,811 ... Coal 7,724 ... Other (b) 191 ... Total 33,822"
     },
     {
      "driver": "natural gas",
@@ -3103,12 +3103,12 @@
      "driver": "natural gas",
      "key": "gas",
      "role": "tied",
-     "why": "Lower natural gas prices often bring lower electricity prices, which could reduce margins on its nuclear generation.",
+     "why": "In the markets where it sells power, natural gas prices have a major impact on the price generators receive.",
      "source": "https://www.sec.gov/Archives/edgar/data/788784/000119312526077446/peg-20251231.htm",
      "source_name": "PSEG 10-K (fiscal 2025)",
-     "evidence": "Lower natural gas prices often result in lower electricity prices, which could reduce our margins where our nu",
-     "second_reader": "confirmed",
-     "seen": "Lower natural gas prices often result in lower electricity prices, which could reduce our margins where our nuclear generation costs may not have declined similarly."
+     "evidence": "natural gas prices have a major impact on the price that generators receive for their output",
+     "second_reader": "close call, leans meets (2026-12-20, section 26)",
+     "seen": "In the competitive markets where we operate, participants are not guaranteed any specific rate of return on their capital investments and natural gas prices have a major impact on the price that generators receive for their output."
     },
     {
      "driver": "electricity",
@@ -3840,11 +3840,11 @@
      "driver": "natural gas",
      "key": "gas",
      "role": "buys",
-     "why": "Gas-fired plants are 4,193 of the 8,375 MW it owns; coal, 2,695 MW, was its largest single 2025 source.",
+     "why": "Gas-fired plants are 4,193 of the 8,375 MW it owns, more than coal's 2,695 MW.",
      "source": "https://www.sec.gov/Archives/edgar/data/783325/000078332526000018/wec-20251231.htm",
      "source_name": "WEC Energy 10-K (fiscal 2025)",
      "evidence": "Total natural gas-fired plants 44 4,193",
-     "second_reader": "close call, meets on capacity; energy caveat added (2026-12-20, section 25)",
+     "second_reader": "close call, meets on capacity; reworded by the section 26 reader (2026-12-20, sections 25-26)",
      "seen": "We own 8,375 MWs of generation capacity ... Total natural gas-fired plants 44 4,193 ... Total coal-fired plants 8 2,695 ... Company-owned generation: Coal 30.7 % 30.5 % ... Natural gas: Combined cycle 27.7 % 24.1 % ... Natural gas/oil peaking units 5.0 % 7.9 %"
     },
     {

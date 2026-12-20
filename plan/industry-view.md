@@ -161,9 +161,12 @@ The bullets below describe the first two passes where they still hold.
    **Fourth batch done the same session** (section 24): General Mills's grains (the reader's close call) and
    meat, Hormel's feed grain and the Packaged Foods row's grains out; Hormel's pork (fiscal 2026 margin) and
    Hershey's sugar ("most significant raw material requirements") re-pinned. 147 linked; census 48 of 270.
-   **Next:** the utilities' "uses natural gas" links (Duke, Edison, Entergy, Evergy, Pinnacle West, Southern,
+   ~~**Next:** the utilities' "uses natural gas" links (Duke, Edison, Entergy, Evergy, Pinnacle West, Southern,
    WEC) - each card also carries the fuel-recovery link, so the question is whether the gas line adds anything
-   rule 4 allows; then the census's sellers and processors, expected to stand.
+   rule 4 allows~~ **Fifth batch done 2026-12-20** (section 25): Duke, Southern, Entergy, Pinnacle West and WEC
+   re-pinned to the share that makes gas their largest source (energy, generation or owned capacity); Edison
+   and Evergy out. **Sixth batch, the same session** (section 26): FirstEnergy's coal, Alliant's generation
+   fuel and PSEG's gas. **Next:** the census's sellers and processors, expected to stand.
 
 ## Progress
 
