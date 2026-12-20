@@ -16689,7 +16689,7 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
   on re-reading against the census output and corrected in the next commit (35 triaged; the removal count
   dropped, not computed).
 - **Cards seen** on the rehearsed page, 1440 / 375: Carnival 407 / 593, Weyerhaeuser 371 / 470, ADM 570 / 859,
-  Bunge 498 / 639 (after only; the sentences are one to three words longer or shorter than before); page 375
+  Bunge 498 / 639 (after only; no before measured); page 375
   wide each time. Read Carnival's shot at 375: the ship-fuel line, its 13% bar and "Its price has not followed
   crude oil this year" read correctly.
 - Census 39 -> 36 of 268 (P&G, Carnival, Weyerhaeuser leave it; ONEOK's new line still has no listed word).
