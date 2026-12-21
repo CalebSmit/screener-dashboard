@@ -1,0 +1,43 @@
+{
+ "run": "2aebaca6a413",
+ "n_nonfin": 424,
+ "roic_present": 424,
+ "ic_floored": 6,
+ "corr_within_sector": {
+  "roic": {
+   "roic": 1.0,
+   "gross_profit_assets": 0.63,
+   "ebit_at": 0.88,
+   "ocf_at": 0.74,
+   "accruals": 0.02
+  },
+  "gross_profit_assets": {
+   "roic": 0.63,
+   "gross_profit_assets": 1.0,
+   "ebit_at": 0.71,
+   "ocf_at": 0.69,
+   "accruals": -0.08
+  },
+  "ebit_at": {
+   "roic": 0.88,
+   "gross_profit_assets": 0.71,
+   "ebit_at": 1.0,
+   "ocf_at": 0.8,
+   "accruals": 0.07
+  },
+  "ocf_at": {
+   "roic": 0.74,
+   "gross_profit_assets": 0.69,
+   "ebit_at": 0.8,
+   "ocf_at": 1.0,
+   "accruals": -0.3
+  },
+  "accruals": {
+   "roic": 0.02,
+   "gross_profit_assets": -0.08,
+   "ebit_at": 0.07,
+   "ocf_at": -0.3,
+   "accruals": 1.0
+  }
+ }
+}
