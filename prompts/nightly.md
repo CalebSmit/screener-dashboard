@@ -317,7 +317,8 @@ import it. Three things to know before you start:
   stays. Questions 1, 2 and 4 are answered (Growth 13 and Momentum kept, 2026-10-13; Size kept
   at 5%, 2026-10-20), and so are 3 (Investment stays standalone, 2026-11-04) and 5 (Quality's
   weight and composition kept, 2026-12-07). **All five are answered**; a Monday may take a
-  question one of those notes left open (e.g. the form of profitability, 2026-12-07 note section 10).
+  question one of those notes left open (the form of profitability was taken 2026-12-21, weights
+  kept - `research/2026-12-21-the-form-of-profitability.md` section 8.4 says what reopens it).
 - **A lab session is one finished experiment**: tolerances written into `factor_lab.py`
   *before* the comparison is run, a failed replication published as one, and five things
   moved together or the suite fails - `EXPERIMENTS`, `TAKEAWAYS`, `CATEGORY_MAP`, the

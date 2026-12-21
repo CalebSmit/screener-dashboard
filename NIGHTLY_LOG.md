@@ -16721,3 +16721,69 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 1. The empty-card line: read CHRW, EL and WAB on their own 10-Ks (record `checked`), then decide whether to
    reverse the tested silence (`tests/test_industry_view_page.py` lines 229-232) for a company read and found
    to name none.
+
+## 2026-12-21 - RESEARCH: the form of profitability - ROIC, gross profit, operating profit, or cash? (the 12-07 note's "best next Monday")
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-20_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-21_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (71 rows, but overlapping windows are not independent; 190 rows across all horizons), newest 1m run date 2026-11-18 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **70 days**; a standing programme, last advanced **3 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 68d. Shipped to readers: 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,912 passed / 1 skipped / 0 failed (4:43, session start). After: **4,912 passed, 1 skipped, 0 failed** (4:56, on the final tree but this log). Gate 2 dry run completed normally. Gate 3: no published artifact touched. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED** (page tests, claims gate, files restored byte for byte). Gate 4 clean.
+**Owner queue / rotation:** Monday's rotation (research). `git stash list` empty; no branch held back; no open proposals on arrival; no owner-session marker; data loop published 02:00 today, `1m` newest 33 days, inside 40. The top open owner item (2026-12-13, commodity ties) is being worked by the queue sessions; its next step (the empty-card line, 12-20 13:00 Next 1) is left for today's 13:00 session - Monday's 06:00 slot is the rotation's only research day and a deferral of the research would have been the third Monday running on other work (12-14 took the commodity question).
+
+### Did
+- **`research/2026-12-21-the-form-of-profitability.md`**, complete: the question the 12-07 note named as the
+  best next Monday - is Quality's 51 points of profitability (`roic` 29, `gross_profit_assets` 22, both
+  accrual-basis) in the right form for 500 large companies?
+- **Measured** (read-only, `research/measurements/2026-12-21-*.py` + `.json`): (1) eleven profitability forms
+  on the JKP mega- and large-cap factor portfolios, 1972-2020 and 2001-2020, with spanning regressions;
+  (2) `roic` against EBIT/assets, OCF/assets and gross profit within sector on today's run (+0.88 with
+  EBIT/assets, +0.63 with gross profit; IC floor bound for 6 of 424).
+- **Finding:** among large companies the ROIC analogue (EBIT / book enterprise value) and gross profit are
+  one premium - neither has an alpha on the other in any window. Cash forms (Ball et al.'s cash-based OP,
+  OCF/assets) span both over 1972-2020 (alpha 0.24-0.43%/mo, t 4-6) but **not 2001-2020** (every form
+  equal, no alpha anywhere), matching Ball et al.'s own Figure 1. ROIC's direct return evidence is the
+  thinnest of any form: Novy-Marx (2014) Russell 1000 raw 0.66%/yr (t 0.52), and gross profit subsumes it
+  (Table 3); HXZ's annual RNOA does not replicate (0.34, t 1.09). No factor provider read defines
+  profitability on invested capital; ROIC's home is valuation practice.
+- **Decision: no weight or composition change** (the reading rules: lab and literature must point the
+  same way; they do not, on either the ROIC-to-gross-profit shift or a cash form). **One proposal OPEN,
+  wording only**: the Quality Rationale sentence (`run_screener.py` line 909) lends ROIC gross profit's
+  published evidence (note section 8.2, suggested wording there).
+- Not registered in the research engine, with the reason (note 8.3: the engine cannot hold a cash metric,
+  and a registry edit stales all 34 rows for a result the note predicts).
+- Pointers: `prompts/nightly.md`'s example of an open Monday question and the 12-07 note's section 10 now
+  name today's answer (rule 9).
+
+### Evidence / research
+- Read and spot-checked in the PDFs (tables named in note section 9): Ball, Gerakos, Linnainmaa &
+  Nikolaev (2015, 2016, working-paper versions); Novy-Marx (2013, 2014); Hou, Xue & Zhang (2020, NBER WP);
+  Asness, Frazzini & Pedersen (2019). Fama & French (2015) via a sub-agent, not re-checked.
+- **Not read**, marked in the note: Fama & French (2018) *Choosing factors* (every route refused), Soliman
+  (2008), Gray & Carlisle, McKinsey *Valuation*, S&P Quality (403). Barra FaCS and FTSE ground rules read only
+  through a sub-agent's text extractor.
+- Three sub-agents read papers in parallel, told the question and not the expected answer; every headline
+  figure used was re-read in the PDF by this session, and one claim was corrected on checking (Ball 2015's
+  "cash flow" is earnings plus depreciation and deferred taxes, not GAAP OCF).
+
+### Methodology changed
+- None. No changelog entry (nothing that scores a stock moved).
+
+### Tried and rejected
+- **Moving 3 points from `roic` to `gross_profit_assets`** (the literature's direction): the large-company
+  data shows the two as equals, so lab and literature do not point the same way.
+- **A cash-based profitability metric** in place of an accrual one: the large-company premium for it is
+  flat 2001-2020; practice split. Reopen conditions in note 8.4 (Fama-French 2018 read in full; a post-2000
+  large-company test; JKP files past 2020).
+- **Dropping `roic`** for its weak direct evidence: it carries the premium among large companies as well as
+  any form, and it is the form students are taught.
+
+### Set aside
+- 12-20 (13:00) Next 1, the empty-card line (CHRW, EL, WAB): not today's focus (Monday research); the 13:00
+  session's queue.
+- Carried, unchanged: the French-file refresh (January), book value among mega-caps (a lab Friday's),
+  APA/DTE/XEL revenue concepts and Piotroski's missing signals (a Monday's - today's Monday took the form of
+  profitability, the older-named question), the 12-19 test_page_shell flake (did not recur in either
+  suite run today).
+
+### Next
+1. **Today's 13:00 session: decide the OPEN proposal** (note section 8.2 - reword one methodology
+   sentence; needs a reader who did not write it), then the empty-card line.
+2. A Monday: APA/DTE/XEL revenue concepts with an admission rule written first, and Piotroski's missing signals.
