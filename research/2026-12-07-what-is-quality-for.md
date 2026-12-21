@@ -469,7 +469,9 @@ section 8, not the absence of a backtest.
 - **The form of profitability** is the best next Monday from this note: `roic` (29) against
   operating or cash-based operating profitability (Ball et al. 2015, 2016), which Dimensional and
   the Fama-French RMW factor use. It is a definitional question with an answer in the sources, like
-  questions 6 and 7 in the plan.
+  questions 6 and 7 in the plan. **Taken 2026-12-21** (`research/2026-12-21-the-form-of-profitability.md`):
+  weights kept - among large companies ROIC and gross profit are one premium, and the cash forms'
+  lead held 1972-2000 but not 2001-2020; the leverage trip-wire above does not fire.
 - **Piotroski's 16 points** reopen if the lab's queued large-company split of the score becomes
   possible (OSAP publishes no size cut for `PS`; `research/2026-10-20-lab-osap.md` section 6).
 - **Category weight**: only by question 5's rule - "only worth asking about its weight once 1-4 free
