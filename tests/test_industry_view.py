@@ -267,6 +267,18 @@ def test_the_committed_links_are_complete_sourced_and_free_of_advice_language():
     assert used <= keys and "oil" in used
 
 
+def test_every_company_set_apart_with_no_link_had_its_own_filing_read():
+    """The page says "No commodity link was found in its own filing" for a company set apart with an
+    empty list (2026-12-21). That is a finding only if the filing was read: each such company needs a
+    `checked` reading saying what its filing does name, with the page's address. (Until 2026-12-21 the
+    page stated nothing for these, because three - CHRW, EL, WAB - had not been read.)"""
+    raw = json.loads(iv.LINKS_PATH.read_text(encoding="utf-8"))
+    empty = [t for t, v in raw["stocks"].items() if not v["links"]]
+    assert empty, "no company set apart with an empty list - the premise of the page's line is gone"
+    unread = [t for t in empty if "https://" not in str(raw["checked"].get(t) or "")]
+    assert not unread, f"set apart with no link and no `checked` reading of its own filing: {unread}"
+
+
 # --------------------------------------------------------------------------- the generator's side
 LOADS = {"OILA": ("oil", 0.6), "OILB": ("oil", 0.5), "OILC": ("oil", 0.4), "OILD": ("oil", 0.45),
          "AIRA": ("oil", -0.5), "GOLDA": ("gold", 0.9), "MIXA": ("both", 0.5)}

@@ -116,8 +116,10 @@ def load_links(path: Path | None = None) -> dict:
     its key in ``COMMODITIES`` when there is a price series for it (else ``None``), ``r`` one of
     ``ROLES``, ``w`` one sentence saying why, ``s`` / ``sn`` the source's address and name. A link
     without a source, a sentence or a known role is dropped: an unsourced link is an opinion. A
-    company listed with no links is kept: it is in an industry whose links do not describe it (a
-    freight broker among truckers), and the page then states nothing for it. A missing or
+    company listed with no links is kept: its industry's links do not describe it and its own filing
+    was read and names no main commodity (the file's ``checked`` block says what it does name - a
+    test fails on an empty list without one), so the page says none was found in its own filing
+    (2026-12-21; until then it stated nothing, when three such lists had not been read). A missing or
     unreadable file is no links at all, never a failed build."""
     out = {"industries": {}, "stocks": {}, "researched": None}
     try:

@@ -226,10 +226,15 @@ def test_a_researched_industry_with_no_link_says_none_was_found_and_an_unresearc
     txt = _text(page.evaluate(CARD_JS, fixture[3])["card"])
     assert "No commodity link" not in txt and txt.startswith(HEAD + "Fixture Pipelines its industry"), \
         "none found is a finding; not researched is not"
-    # a company set apart from its industry with no link of its own: nothing is stated for it
+    # a company set apart from its industry with no link of its own: its own filing was read and named
+    # none (tests/test_industry_view.py::test_every_company_set_apart_with_no_link_had_its_own_filing_read),
+    # so that is said - and its industry's links are not (until 2026-12-21 nothing was stated here)
     page.evaluate("t => { D.industries.stocks[t] = []; }", fixture[0])
     got = page.evaluate(CARD_JS, fixture[0])
-    assert got["note"] == "" and _text(got["card"]).startswith(HEAD + "Fixture Drillers its industry 83%")
+    txt = _text(got["card"])
+    assert got["note"] == "" and txt.startswith(
+        HEAD + "No commodity link was found in its own filing. Fixture Drillers its industry 83%")
+    assert "for this industry" not in txt and txt.endswith(GLOSS_NONE)
 
 
 # --------------------------------------------------------------------------- context.sells_valuation
