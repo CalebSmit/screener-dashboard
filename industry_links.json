@@ -1462,7 +1462,19 @@
    ]
   },
   "CHRW": {
-   "links": []
+   "links": [
+    {
+     "driver": "diesel fuel",
+     "key": "oil",
+     "role": "tied",
+     "why": "It passes truckload fuel through as surcharges; lower 2025 diesel prices cut its North American revenue and costs.",
+     "source": "https://www.sec.gov/Archives/edgar/data/1043277/000104327726000009/chrw-20251231.htm",
+     "source_name": "C.H. Robinson 10-K (fiscal 2025)",
+     "evidence": "we believe fuel costs essentially act as a pass-through cost to our truckload business",
+     "second_reader": "confirmed after rewording",
+     "seen": "NAST total revenues and direct costs decreased primarily due to lower fuel surcharges driven by a year-over-year decrease in diesel fuel prices"
+    }
+   ]
   },
   "CL": {
    "links": [
@@ -4014,6 +4026,8 @@
   "HUBB": "No main commodity named: its raw materials 'primarily include steel, aluminum, brass, copper, bronze, zinc, nickel, plastics, elastomers and petrochemicals' - ten items, everything it uses (https://www.sec.gov/Archives/edgar/data/48898/000162828026007500/hubb-20251231.htm).",
   "ALLE": "No main commodity named: it purchases 'a wide range of raw material, including steel, zinc, brass and other non-ferrous metals', and higher commodity prices could lower gross profit (https://www.sec.gov/Archives/edgar/data/1579241/000157924126000007/alle-20251231.htm).",
   "DOV": "No main commodity named: it uses 'a wide variety of raw materials, primarily metals and semi-processed or finished components', and 'commodity pricing can be volatile, particularly for various grades of steel, copper, aluminum and select other commodities' - a list (https://www.sec.gov/Archives/edgar/data/29905/000002990526000009/dov-20251231.htm).",
+  "EL": "No main commodity named: its 'principal raw materials ... are essential oils, alcohols and specialty chemicals', with no cost share or price effect; commodity prices appear only in a list of supply risks, and its market-risk section covers currencies (https://www.sec.gov/Archives/edgar/data/1001250/000100125026000041/el-20260630.htm).",
+  "WAB": "No main commodity named: it buys 'energy, steel, aluminum, copper, rubber and rubber-based materials, chemicals, polymers and other key manufacturing inputs' - a list; its results discussion names 'metals, energy and other commodity costs' only as a group, and Item 7A names no commodity (https://www.sec.gov/Archives/edgar/data/943452/000162828026008067/wab-20251231.htm).",
   "APH": "No main commodity named: it 'purchases a wide variety of raw materials ... including (i) precious metals such as gold, silver and palladium, (ii) aluminum, steel, copper, titanium and metal alloy products (iii) copper wire and optical fiber, and (iv) plastic materials' - a list (https://www.sec.gov/Archives/edgar/data/820313/000110465926013549/aph-20251231x10k.htm).",
   "KDP": "No main commodity named: its 'principal raw materials' list runs from green coffee and water to cans, bottles, sweeteners, fruit, cocoa, teas and juices (about 55% of cost of sales), and its 'principal commodities risks' list names nine; coffee has its own sourcing paragraph on price volatility, but the filing does not call it a main cost (https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm).",
   "PHM": "No main commodity named: 'the cost of certain building materials, especially lumber, steel, concrete, resin, copper, and petroleum-based materials, is influenced by changes in global commodity prices' - six items (https://www.sec.gov/Archives/edgar/data/822416/000082241626000007/phm-20251231.htm).",

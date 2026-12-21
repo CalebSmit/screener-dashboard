@@ -27,13 +27,14 @@ screener measuring profitability in the right form for 500 large companies?
    Ball et al. report the same drift themselves (t-values toward zero after about 2004, Figure 1).
    By the reading rules (`plan/factor-lab.md`) a twenty-year window is not "under twenty years", so
    this is a real weakening, not noise to discount.
-4. **ROIC's own published evidence is thin; its practice is valuation, not screening.** (Section 4.)
+4. **ROIC's own published evidence is thin; its practice is mostly valuation, not screening.** (Section 4;
+   one provider quality index on ROIC was found by the second reader, section 8.2.1.)
 5. **Decision: no weight or composition change today.** The full-sample evidence and the literature
    point to a cash-based form; the most recent twenty years among large companies do not; and a
    change needs the lab and the literature pointing the same way. ROIC stays at 29 and gross profit
    at 22: the literature favours gross profit, but among large companies the two are equals.
 6. **One proposal, wording only** (section 8.2): the methodology's Quality rationale lends ROIC the
-   published evidence of gross profit. **Proposal status is in section 8.2.**
+   published evidence of gross profit. **ACCEPTED and built, reworded, 2026-12-21 (section 8.2.1).**
 
 No production code. Measurements: `research/measurements/2026-12-21-profitability-forms-jkp.py` and
 `research/measurements/2026-12-21-roic-against-other-forms.py` (both read-only; `.json` beside each).
@@ -225,7 +226,8 @@ but nothing anywhere finds ROIC carrying information gross profit or cash profit
 | **Greenblatt, magic formula** | return on capital = EBIT / (net working capital + net fixed assets), combined with EBIT/EV | Novy-Marx (2014) p. 6, read; the book not read |
 
 **What practice says.** No quantitative index or factor provider read here defines profitability on
-*invested capital*. They use equity (MSCI, S&P, Dimensional), total assets (FTSE, Barra, AQR), gross
+*invested capital* (corrected by the second reader: Hsu, Kalesnik & Kose 2019 Table 1 surveys one
+provider quality index, unnamed, that does - section 8.2.1). They use equity (MSCI, S&P, Dimensional), total assets (FTSE, Barra, AQR), gross
 profit (Barra, AQR) or cash (AQR's CFOA and ACC; FTSE's leverage on operating cash flow). ROIC's home
 is **fundamental valuation** - McKinsey's value-driver framework, Morningstar-style moat analysis,
 Greenblatt - where it answers "does this business earn more than its capital costs?", a different
@@ -335,7 +337,7 @@ What this says, in order of confidence:
 
 | Question | Literature | Practice | Large-company data (section 5) | Verdict |
 |---|---|---|---|---|
-| ROIC as a return predictor | weak: raw t 0.52 in the Russell 1000; Rna fails replication; subsumed by gross profit (Novy-Marx 2014) | absent from every factor provider; central to valuation practice | equal to gross profit, neither spans the other | **disagree** (on usefulness, not on the number) |
+| ROIC as a return predictor | weak: raw t 0.52 in the Russell 1000; Rna fails replication; subsumed by gross profit (Novy-Marx 2014) | absent from every factor provider read, one provider quality index aside (8.2.1); central to valuation practice | equal to gross profit, neither spans the other | **disagree** (on usefulness, not on the number) |
 | Gross profit vs operating profit | OP beats GP (Ball 2015, t 9.05 vs 5.20) | Dimensional and Fama-French use OP; AQR and Barra use GP | OP and GP equivalent among megas; OP after GP not tested here | agree in direction, small among large firms |
 | Accrual vs cash-based profitability | cash subsumes accrual and accruals (Ball 2016); Cop/Cla replicate (HXZ) | AQR includes cash measures; Dimensional reportedly not (not read) | cash dominates 1972-2020, **not 2001-2020** | **lab's recent window disagrees** |
 | Deflator: assets vs equity | assets beats book equity beats market (Ball 2015 Table 3) | split: MSCI, S&P, Dimensional on equity; FTSE, AQR, Barra on assets | `ope_be` no better than `op_at` | agree with the screener (which uses capital and assets, not equity) |
@@ -409,8 +411,45 @@ sentence (grepped `tests/` and `claims.py`); `tests/test_large_company_evidence.
 with the strongest" as a phrase that must not return, in the commit that changes it. The generator
 is production code, so this Monday does not build it.
 
-**Proposal status: OPEN** - reword the Quality Rationale sentence in `run_screener.py` (section 8.2) so
-it no longer lends ROIC gross profit's published evidence; wording only.
+**Proposal status: ACCEPTED and BUILT 2026-12-21 (13:00 session), reworded** - see section 8.2.1.
+
+#### 8.2.1 Second reader's decision (2026-12-21, 13:00 session)
+
+Accepted: the defect is real. Novy-Marx (2013) is *The other side of value: the gross profitability
+premium* - its sorts are on gross profit over assets, so the old sentence put a gross-profit result
+behind ROIC.
+
+**Re-checked in the PDF, and it changes the wording and section 4.** Hsu, Kalesnik & Kose (2019)
+(`data/papers/ra-what-is-quality-faj-2019.pdf`, read this session):
+
+- Table 3 (p. 50) lists **seven profitability definitions they test, ROIC among them** (operating
+  profitability, gross profitability, ROE, ROA, ROIC, cash flow profitability, gross margins). Their
+  verdict, "Robust" (Table 5, p. 54), is for the category; per-variable results are in an online
+  supplement (Table S1) **not obtained**. US profitability measures: 43% significant on raw return,
+  100% on four-factor alpha (Table 4, p. 52) - "robust benefits, but mainly on a risk-adjusted basis"
+  (p. 54).
+- Table 1 (p. 45): **one of the six provider quality indexes they survey ("Index 4", unnamed) defines
+  profitability as ROIC**, with accruals - and they call that pairing one of "the two ... most robust in
+  this roster" (p. 54).
+
+So the suggested wording above ("gross profit over assets, the form that evidence is for") would have
+been wrong in its turn: one of the two cited papers does test ROIC. And section 4's "no quantitative
+index or factor provider read here defines profitability on invested capital" is **corrected**: at least
+one provider quality index does (anonymised; which provider not established). Section 7's "absent from
+every factor provider" row reads accordingly. Neither correction touches section 8.1 - both, if anything,
+support keeping `roic`.
+
+**Built** (`run_screener.py`, the Quality Rationale; overview and page regenerated):
+
+> Profitability, measured here by gross profit over assets and ROIC, has the strongest published
+> evidence in quality (Novy-Marx 2013, on gross profit; Hsu, Kalesnik & Kose 2019); a bank's invested
+> capital is mostly deposits, so ROE and ROA replace it there.
+
+The evidence is stated for profitability, both measures are named, and Novy-Marx's measure is named.
+Shorter than the suggestion because the Quality section is under a word budget
+(`tests/test_overview_reading_order.py`, 1,065): 1,051 -> 1,059 words. Guard:
+`tests/test_large_company_evidence.py::test_quality_does_not_lend_roic_gross_profits_evidence`. No
+changelog entry: no weight, metric or rule moved.
 
 ### 8.3 Not registered in the research engine
 

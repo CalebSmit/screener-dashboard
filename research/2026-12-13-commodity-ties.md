@@ -1014,3 +1014,40 @@ word from its list and stays flagged, read.
 **Across section 27:** item 11 is finished. The census's remaining flags are what the census was expected to
 leave - links whose words meet rule 4 without using one of its listed words. Sections 21-27 read its close calls and the list sentences
 it could not see; the 36 it still flags have each been read, here or in an earlier section, against rule 4.
+
+## 28. The empty card: the three set-apart companies never read, and what a read empty list says (2026-12-21, 13:00)
+
+**The gap.** 15 companies were set apart with an empty list. 12 had a `checked` reading of their own filing;
+C.H. Robinson, Estée Lauder and Wabtec - the three set apart on 2026-12-13 because their industry's sentence
+did not describe them (section 9: a freight broker among carriers, a locomotive builder among railroads, a
+cosmetics maker among paper-goods makers) - had none. The page stated nothing for all 15, a rule pinned
+that night because those three had not been read. So a reader of Darden's or McDonald's card - where beef
+is the first thing a student would expect - could not tell "read, none found" from "never looked".
+
+**Read on the current 10-K** (fetched one page at a time; a second reader given only the addresses, the
+bar and the sentences):
+
+| Company | What the filing says | Verdict | Second reader |
+|---|---|---|---|
+| C.H. Robinson (fiscal 2025) | "NAST total revenues and direct costs decreased primarily due to lower fuel surcharges driven by a year-over-year decrease in diesel fuel prices"; "we believe fuel costs essentially act as a pass-through cost to our truckload business" | **meets the bar** (bar 2, a named year's results moved by the price) - pinned `tied`, diesel, key oil, as Expeditors is | confirmed after rewording: "contract carriers", not "truckers it hires", and pass-through is truckload only. Taken: "It passes truckload fuel through as surcharges; lower 2025 diesel prices cut its North American revenue and costs." |
+| Estée Lauder (fiscal 2026) | "The principal raw materials ... are essential oils, alcohols and specialty chemicals" - no cost share, no price effect; commodity prices only in a list of supply risks; gross margin put on "inflation ... as well as tariffs" | none found - `checked` | confirmed; its Item 7A (not reached by the reader) was read here: currency forwards only |
+| Wabtec (fiscal 2025) | "We purchase energy, steel, aluminum, copper, rubber and rubber-based materials, chemicals, polymers and other key manufacturing inputs"; results name "metals, energy and other commodity costs" as a group | none found - `checked` | confirmed; Item 7A names interest rates and currencies only |
+
+**The line.** With every empty list read, "none found" is the same finding for a company that the page already
+prints for a researched industry, and rule 4's own reason for silence ("none found is a finding; not
+researched is not") now points the other way. The card of a company set apart with an empty list says "No
+commodity link was found in its own filing." Two guards keep it from outrunning the reading:
+
+- the build publishes `industries.read` - the set-apart, empty companies with a `checked` reading carrying an
+  address - and the page prints the line only for those. A company set apart and not read still gets nothing;
+- `tests/test_industry_view.py` fails if any empty list lacks such a reading.
+
+The first guard also matters for timing: the published payload still listed CHRW as empty, so a page change
+keyed on the empty list alone would have told CHRW's readers "none found" between the merge and the 02:00 run.
+Keyed on `read`, an older payload stays silent.
+
+**What changed for a reader.** 14 cards gain one line (Darden 224 -> 273px at 1440; Wabtec 336 -> 385; at 375 the
+card sits in a folded section and was read as text). C.H. Robinson's card gains a diesel row with its sentence
+and filing; its price has not followed crude oil this year (tie 1%), and the card says so. Word count: one
+nine-word sentence on 14 cards, nothing removed; the CHRW sentence is 18 words, inside the 20-word bound.
+Display only (settled row "ctx").

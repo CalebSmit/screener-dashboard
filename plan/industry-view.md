@@ -51,7 +51,8 @@ The bullets below describe the first two passes where they still hold.
    came from; the source has to call it a main driver of revenue or a main cost, not list it. **A
    price pattern alone names nothing** - no rule on the series separates Moderna-gold from
    Exxon-oil (note section 9). A link is added, changed or removed by editing that file with its
-   source, never by a threshold. "None found" is printed only for an industry that was researched.
+   source, never by a threshold. "None found" is printed only for an industry that was researched, or
+   (2026-12-21) a company set apart whose own filing was read - `industries.read`, from `checked`.
 5. **A new price series** needs a free daily source, the same statistic, and researched links that
    name it (natural gas joined on 20 links). It is not added because it flags stocks. Aluminum,
    corn, wheat, soybeans, lumber, steel: links name them, no series is shown yet - queue item 9.
@@ -170,7 +171,9 @@ The bullets below describe the first two passes where they still hold.
    2026-12-20 (13:00)** (section 27): 35 of the 39 flags stand on their pinned words (triage committed first); 8 read
    on the page - Procter & Gamble's pulp, Carnival's fuel, Weyerhaeuser, ONEOK's crude, Bunge's corn and wheat, ADM's
    corn, the Chemicals row's gas - all meet the bar and are re-pinned (a figure or a named year); none out. **Item 11
-   is finished.** Census 36 of 268, every one read. Left of this kind: the empty-card line (12-20 Next 2).
+   is finished.** Census 36 of 268, every one read. ~~Left of this kind: the empty-card line (12-20 Next 2).~~
+   **Done 2026-12-21 (13:00)** (note section 28): CHRW pinned to diesel, EL and WAB in `checked`; the 14 read
+   and found to name none now say so on their card.
 
 ## Progress
 
@@ -281,3 +284,12 @@ The bullets below describe the first two passes where they still hold.
   re-pinned (Carnival's to its 2025 $109m fuel-price offset, ADM's corn to 2025's higher European corn costs on the
   second reader's finding, Weyerhaeuser's to its segment's 72% of sales). Second reader reworded four. No link
   added or removed, no role or tie changed. Next: the empty-card line.
+- **2026-12-21 (13:00):** the empty-card line (note section 28). The three unread empty lists read on their
+  current 10-K: C.H. Robinson **does** meet the bar (2025 NAST revenue and costs fell "primarily due to lower
+  fuel surcharges driven by" lower diesel prices) and is pinned `tied`, like Expeditors; Estée Lauder and
+  Wabtec name lists only and go to `checked`. Second reader: CHRW confirmed after rewording, EL and WAB
+  confirmed. The build publishes `industries.read` (set apart, empty, read) and only those 14 cards say "No
+  commodity link was found in its own filing"; a payload without `read` stays silent, so the live page
+  says nothing false between the merge and the 02:00 run. 148 companies with a researched link on the
+  rehearsed page (the build's own count, CHRW included). Next: none
+  queued of this kind; the queue's remaining items above.

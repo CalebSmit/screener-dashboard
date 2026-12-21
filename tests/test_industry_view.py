@@ -267,6 +267,18 @@ def test_the_committed_links_are_complete_sourced_and_free_of_advice_language():
     assert used <= keys and "oil" in used
 
 
+def test_every_company_set_apart_with_no_link_had_its_own_filing_read():
+    """The page says "No commodity link was found in its own filing" for a company set apart with an
+    empty list (2026-12-21). That is a finding only if the filing was read: each such company needs a
+    `checked` reading saying what its filing does name, with the page's address. (Until 2026-12-21 the
+    page stated nothing for these, because three - CHRW, EL, WAB - had not been read.)"""
+    raw = json.loads(iv.LINKS_PATH.read_text(encoding="utf-8"))
+    empty = [t for t, v in raw["stocks"].items() if not v["links"]]
+    assert empty, "no company set apart with an empty list - the premise of the page's line is gone"
+    unread = [t for t in empty if "https://" not in str(raw["checked"].get(t) or "")]
+    assert not unread, f"set apart with no link and no `checked` reading of its own filing: {unread}"
+
+
 # --------------------------------------------------------------------------- the generator's side
 LOADS = {"OILA": ("oil", 0.6), "OILB": ("oil", 0.5), "OILC": ("oil", 0.4), "OILD": ("oil", 0.45),
          "AIRA": ("oil", -0.5), "GOLDA": ("gold", 0.9), "MIXA": ("both", 0.5)}
@@ -418,6 +430,22 @@ def test_industry_figures_are_medians_members_are_in_rank_order_and_links_are_th
     assert by["Software"]["lk"] == [], "researched, none found: a finding the page may state"
     assert "lk" not in by["Farm Products"], "never researched: the page says nothing rather than 'none found'"
     assert all("tie" not in r for r in block["list"]), "an industry's mark is its researched link, not a count of prices"
+
+
+def test_a_company_set_apart_with_no_link_is_published_as_read_only_when_its_filing_was():
+    """`read` (2026-12-21) is what lets the page say "No commodity link was found in its own filing":
+    only a company set apart with an empty list whose own filing was read - never one with links, and
+    never one not read (the page states nothing for that, as it did for every empty list before)."""
+    detail, table, market = _universe()
+    links = _links()
+    assert "read" not in iv.attach(detail, table, market, links)
+    detail, table, market = _universe()
+    links = dict(_links(), read=["OILD", "MKT7", "OILA"])      # empty + read; has links; not set apart
+    assert iv.attach(detail, table, market, links)["read"] == ["OILD"]
+    got = iv.load_links()
+    raw = json.loads(iv.LINKS_PATH.read_text(encoding="utf-8"))
+    assert got["read"] and set(got["read"]) <= set(raw["checked"])
+    assert all("https://" in raw["checked"][t] for t in got["read"])
 
 
 def test_without_a_price_series_or_any_research_the_industries_and_their_ties_are_still_there():

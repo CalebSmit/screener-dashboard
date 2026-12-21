@@ -8,7 +8,8 @@
 - **Payload:** `ctx.tie` is now written only for a commodity the stock's links name, at any size, in
   link order. `industries.list[].lk` (the industry's links; `[]` = researched, none found; absent =
   not researched) replaces the count-based `tie` mark; `industries.stocks` (companies set apart; `[]`
-  = set apart, nothing stated), `industries.tied` (companies with a link), `price_only`,
+  = set apart; listed in `industries.read` too = its own filing read, the card says "No commodity link was
+  found in its own filing"; not listed = nothing stated - 2026-12-21), `industries.tied` (companies with a link), `price_only`,
   `researched`. `market.commodities` gains natural gas; its `tied` counts links, not prices.
 - **Sheet:** `tieNote(s)` (first screen: "Revenue tied to crude oil and natural gas"), one card
   `movesCard` (`#ctx-tie`, "What moves this stock", every stock with an industry): a row per link
