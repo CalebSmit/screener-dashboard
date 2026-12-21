@@ -1,4 +1,4 @@
-# Morning Brief - Monday 21 December 2026, 06:43
+# Morning Brief - Monday 21 December 2026, 13:44
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | APA, HST, EG, EXPE, BBY |
 | Ranking's lean on growth | -0.029 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 13 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (71 rows, but overlapping windows are not independent; 190 rows across all horizons), newest 1m run date 2026-11-18 (33 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 448/486 within 5%; 28 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 3 days ago |
@@ -23,13 +23,6 @@ history is in `NIGHTLY_LOG.md`.
 | Data run timing | **20 min** total; slowest `fetch.tickers` 640 s, `fetch.retry` 141 s, `context.market_backdrop` 113 s; **45 tickers rate-limited** |
 | Code-session login | 2026-12-30 20:32 (9 days) |
 | Context coverage | options usable 446/498 (52 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
-
-## Waiting for a decision
-
-A session researched these, proposed a change and left it for review. The next
-session decides and records why; you can also answer in `OWNER_FOCUS.md`.
-
-- **reword the Quality Rationale sentence in `run_screener.py` (section 8.2) so it no longer lends ROIC gross profit's published evidence** - open today - `research/2026-12-21-the-form-of-profitability.md`
 
 ## Coming up
 
@@ -41,9 +34,16 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 ## Things that needed attention
 
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
+- GATE 5 note: ENGINE CHANGED since run 2aebaca6a413 was scored (industry_view.py, run_screener.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `0a941b0 log: 2026-12-21 (13:00) - profitability wording decided; the empty-card line`
+- `5d383ae docs: the empty-card line - note section 28, plan, inventory, owner item`
+- `d9d1296 industry view: CHRW pinned to diesel; EL and WAB read; a company read and found to name none says so`
+- `4655618 wip: a company set apart with no link says none was found in its own filing`
+- `8c8b874 methodology page: Quality's rationale no longer lends ROIC gross profit's evidence`
+- `e0fcd05 brief: code session 2026-12-21`
 - `2d7a3cb log: 2026-12-21 research session - the form of profitability`
 - `c7a02d2 docs: the 12-07 note points at the 12-21 answer`
 - `b5b2209 docs: point the 12-07 note and the prompt at the form-of-profitability answer`
@@ -53,60 +53,54 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `7b32f91 wip: measurements for the form-of-profitability note (JKP size groups, roic against other forms)`
 - `a97e71c brief: data run 2026-12-21`
 - `d2ba529 data: screener run 2026-12-21 - 498 scored, top: APA HST EG EXPE BBY`
-- `cbf02fa brief: code session 2026-12-20-midday`
-- `433920c log: drop an unmeasured clause`
-- `e3d63e2 log: word count measured`
-- `ed4498e log: 2026-12-20 (13:00) - item 11 batch 7, item 11 finished`
-- `796962e plan and owner item: item 11 batch 7, item 11 finished`
-- `7776933 note section 27: counts corrected to what was read`
 
 ## The session's own account
 
-> 2026-12-21 - RESEARCH: the form of profitability - ROIC, gross profit, operating profit, or cash? (the 12-07 note's "best next Monday")
+> 2026-12-21 (13:00) - QUEUE: carrying on from the 06:00 entry's Next 1 - decide the form-of-profitability proposal, then the empty-card line
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-20_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-21_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (71 rows, but overlapping windows are not independent; 190 rows across all horizons), newest 1m run date 2026-11-18 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **70 days**; a standing programme, last advanced **3 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 68d. Shipped to readers: 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-> **Tests:** before 4,912 passed / 1 skipped / 0 failed (4:43, session start). After: **4,912 passed, 1 skipped, 0 failed** (4:56, on the final tree but this log). Gate 2 dry run completed normally. Gate 3: no published artifact touched. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED** (page tests, claims gate, files restored byte for byte). Gate 4 clean.
-> **Owner queue / rotation:** Monday's rotation (research). `git stash list` empty; no branch held back; no open proposals on arrival; no owner-session marker; data loop published 02:00 today, `1m` newest 33 days, inside 40. The top open owner item (2026-12-13, commodity ties) is being worked by the queue sessions; its next step (the empty-card line, 12-20 13:00 Next 1) is left for today's 13:00 session - Monday's 06:00 slot is the rotation's only research day and a deferral of the research would have been the third Monday running on other work (12-14 took the commodity question).
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-21_060000.log` (completed). Data loop published? yes - `logs/datarun-2026-12-21_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (71 rows, but overlapping windows are not independent; 190 rows across all horizons), newest 1m run date 2026-11-18 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **70 days**; a standing programme, last advanced **3 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 68d. Shipped to readers: 13 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Tests:** before 4,912 passed / 1 skipped / 0 failed (4:40, session start). After: **4,915 passed, 1 skipped, 0 failed** (4:53; three new tests), on the code tree - only docs and this log followed. Gate 2 dry run completed normally. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED** (page tests, claims gate, files restored byte for byte); it printed ENGINE CHANGED (`industry_view.py`, `run_screener.py`) - handled per section 4: the old "nothing is stated" assertion is rewritten, and a browser test sets the new payload field `industries.read` both ways. Gate 3: pages rebuilt with `scripts/rebuild_page.py`, payload byte-identical. Gate 4 clean.
+> **Owner queue / rotation:** the 06:00 entry's Next 1 (decide the OPEN proposal - the brief's "Waiting for a decision" item), then the top open owner item's next step (2026-12-13 commodity ties: the empty-card line). `git stash list` empty; no branch held back; no owner-session marker; data loop published 02:00 today; `1m` newest 33 days, inside 40.
 > 
 > ### Did
-> - **`research/2026-12-21-the-form-of-profitability.md`**, complete: the question the 12-07 note named as the
->   best next Monday - is Quality's 51 points of profitability (`roic` 29, `gross_profit_assets` 22, both
->   accrual-basis) in the right form for 500 large companies?
-> - **Measured** (read-only, `research/measurements/2026-12-21-*.py` + `.json`): (1) eleven profitability forms
->   on the JKP mega- and large-cap factor portfolios, 1972-2020 and 2001-2020, with spanning regressions;
->   (2) `roic` against EBIT/assets, OCF/assets and gross profit within sector on today's run (+0.88 with
->   EBIT/assets, +0.63 with gross profit; IC floor bound for 6 of 424).
-> - **Finding:** among large companies the ROIC analogue (EBIT / book enterprise value) and gross profit are
->   one premium - neither has an alpha on the other in any window. Cash forms (Ball et al.'s cash-based OP,
->   OCF/assets) span both over 1972-2020 (alpha 0.24-0.43%/mo, t 4-6) but **not 2001-2020** (every form
->   equal, no alpha anywhere), matching Ball et al.'s own Figure 1. ROIC's direct return evidence is the
->   thinnest of any form: Novy-Marx (2014) Russell 1000 raw 0.66%/yr (t 0.52), and gross profit subsumes it
->   (Table 3); HXZ's annual RNOA does not replicate (0.34, t 1.09). No factor provider read defines
->   profitability on invested capital; ROIC's home is valuation practice.
-> - **Decision: no weight or composition change** (the reading rules: lab and literature must point the
->   same way; they do not, on either the ROIC-to-gross-profit shift or a cash form). **One proposal OPEN,
->   wording only**: the Quality Rationale sentence (`run_screener.py` line 909) lends ROIC gross profit's
->   published evidence (note section 8.2, suggested wording there).
-> - Not registered in the research engine, with the reason (note 8.3: the engine cannot hold a cash metric,
->   and a registry edit stales all 34 rows for a result the note predicts).
-> - Pointers: `prompts/nightly.md`'s example of an open Monday question and the 12-07 note's section 10 now
->   name today's answer (rule 9).
+> - **Decided `research/2026-12-21-the-form-of-profitability.md` section 8.2: ACCEPTED, reworded** (section 8.2.1).
+>   The defect is real - Novy-Marx (2013) is the gross profitability premium, so "ROIC measures profitability,
+>   the part of quality with the strongest published evidence (Novy-Marx 2013; ...)" put a gross-profit result
+>   behind ROIC. **But the suggested replacement was wrong in its turn**: re-reading Hsu, Kalesnik & Kose
+>   (2019) in the PDF, ROIC is one of their seven profitability definitions (Table 3, p. 50) and one of the six
+>   provider quality indexes they survey uses ROIC (Table 1, p. 45; "the two ... most robust", p. 54). So
+>   "gross profit, the form that evidence is for" would have misstated one of the two citations, and the note's
+>   practice section ("no provider defines profitability on invested capital") is corrected in place. Built:
+>   "Profitability, measured here by gross profit over assets and ROIC, has the strongest published evidence
+>   in quality (Novy-Marx 2013, on gross profit; Hsu, Kalesnik & Kose 2019)". Overview and page regenerated;
+>   guard test added. Quality section 1,051 -> 1,059 words (budget 1,065; the first draft at 1,076 failed the
+>   budget test and was cut, not the budget raised).
+> - **The empty-card line** (12-20 13:00 Next 1; note `research/2026-12-13-commodity-ties.md` section 28).
+>   Read CHRW, EL and WAB on their current 10-Ks. **C.H. Robinson meets the bar** - "NAST total revenues and
+>   direct costs decreased primarily due to lower fuel surcharges driven by a year-over-year decrease in
+>   diesel fuel prices" - and is pinned `tied` to diesel like Expeditors; Estée Lauder (essential oils,
+>   alcohols, specialty chemicals; no price effect) and Wabtec (a list) go to `checked`. Second reader: CHRW
+>   confirmed after rewording (taken), EL and WAB confirmed; I read EL's market-risk section myself where the
+>   reader could not reach it (currencies only).
+> - With every empty list now read, the 12-13 silence (pinned because three were unread) is reversed: the
+>   card of a company set apart and read says **"No commodity link was found in its own filing."** - the same
+>   finding the page already printed for a researched industry. Keyed on a new payload field,
+>   `industries.read` (built from the links file's `checked` block), not on the empty list alone: **caught
+>   before shipping** that the live payload still lists CHRW as empty until 02:00, so the first version would
+>   have told CHRW's readers "none found" for ten hours. An invariant test fails if an empty list lacks a
+>   reading. Claim `context.researched_links` reworded and given both new tests.
+> - **Looked at the rehearsed page** (its `dashboard.html`; the folder's `index.html` is a stale copy - noted
+>   for anyone else screenshotting there): at 1440 Darden 224 -> 273px and Wabtec 336 -> 385 with the line;
+>   CHRW 335px with its diesel row, sentence, filing link and "Its price has not followed crude oil this year"
+>   (tie 1%). At 375 the card is in a folded section, so read as text: the line and CHRW's row read correctly.
+> - Word counts: the methodology +8 (above); the card line is 9 words on 14 cards, nothing removed; CHRW's
+>   sentence 18 words (bound 20).
 > 
 > ### Evidence / research
-> - Read and spot-checked in the PDFs (tables named in note section 9): Ball, Gerakos, Linnainmaa &
->   Nikolaev (2015, 2016, working-paper versions); Novy-Marx (2013, 2014); Hou, Xue & Zhang (2020, NBER WP);
->   Asness, Frazzini & Pedersen (2019). Fama & French (2015) via a sub-agent, not re-checked.
-> - **Not read**, marked in the note: Fama & French (2018) *Choosing factors* (every route refused), Soliman
->   (2008), Gray & Carlisle, McKinsey *Valuation*, S&P Quality (403). Barra FaCS and FTSE ground rules read only
->   through a sub-agent's text extractor.
-> - Three sub-agents read papers in parallel, told the question and not the expected answer; every headline
->   figure used was re-read in the PDF by this session, and one claim was corrected on checking (Ball 2015's
->   "cash flow" is earnings plus depreciation and deferred taxes, not GAAP OCF).
-> 
-> ### Methodology changed
-> - None. No changelog entry (nothing that scores a stock moved).
-> 
-> ### Tried and rejected
+> - Hsu, Kalesnik & Kose (2019), *What Is Quality?*, FAJ 75(2) 44-61, doi:10.1080/0015198X.2019.1567194 -
+>   read this session in `data/papers/ra-what-is-quality-faj-2019.pdf`, Tables 1, 3, 4, 5 (pp. 45, 50, 52, 54).
+>   Per-variable results (online Table S1) **not obtained**.
+> - Novy-Marx (2013) - the title and sorts are gross profit; not re-read beyond that.
 > ...
 
 ---
