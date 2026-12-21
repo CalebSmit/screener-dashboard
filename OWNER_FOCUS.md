@@ -109,6 +109,10 @@ Two things still outrank this file, and neither is negotiable:
   now saying why with a figure or a year: Carnival's lower 2025 fuel prices offset $109 million of its costs;
   wood products were $4.96 billion of Weyerhaeuser's $6.91 billion 2025 sales; higher corn costs hurt ADM's
   European sweeteners in 2025; Bunge's corn and wheat prices moved its grain sales. That check is finished.
+  **2026-12-21 (13:00):** 14 companies (Darden, McDonald's, Ford, Wabtec, Estée Lauder and nine more) had their
+  own filing read and found to name no main commodity, but their card said nothing at all. It now says "No
+  commodity link was found in its own filing." C.H. Robinson, read for this, does name one: its 2025 North
+  American revenue fell mainly on lower diesel prices passed through as surcharges, so its card now says so.
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from
