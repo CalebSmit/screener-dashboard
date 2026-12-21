@@ -132,6 +132,18 @@ def test_quality_no_longer_overstates_its_sources(overview):
     assert "weak among the largest third of companies" in overview
 
 
+def test_quality_does_not_lend_roic_gross_profits_evidence(overview):
+    """`research/2026-12-21-the-form-of-profitability.md` section 8.2, decided by its second reader the
+    same day: "ROIC measures profitability, the part of quality with the strongest published evidence
+    (Novy-Marx 2013; ...)" lent ROIC the evidence of gross profit - Novy-Marx (2013) sorts on gross
+    profit over assets, and his 2014 head-to-head finds gross profit subsumes ROIC. The evidence is
+    stated for profitability, and each cited paper's measure is named."""
+    sec = section(overview, "### 2. Quality", "### 3.")
+    assert "ROIC measures profitability, the part of quality with the strongest" not in overview
+    assert "Profitability, measured here by gross profit over assets and ROIC, has the strongest" in sec
+    assert "(Novy-Marx 2013, on gross profit;" in sec
+
+
 def test_design_decisions_does_not_rank_the_categories_evidence_against_their_own_sections(overview):
     """Until 2026-12-17 the Design decisions table gave the reason for the two 22% weights as "These are
     the two most robust factors in academic literature" and called Growth and Momentum "powerful but
