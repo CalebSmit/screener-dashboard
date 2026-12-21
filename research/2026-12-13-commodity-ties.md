@@ -1049,5 +1049,5 @@ Keyed on `read`, an older payload stays silent.
 **What changed for a reader.** 14 cards gain one line (Darden 224 -> 273px at 1440; Wabtec 336 -> 385; at 375 the
 card sits in a folded section and was read as text). C.H. Robinson's card gains a diesel row with its sentence
 and filing; its price has not followed crude oil this year (tie 1%), and the card says so. Word count: one
-eight-word sentence on 14 cards, nothing removed; the CHRW sentence is 18 words, inside the 20-word bound.
+nine-word sentence on 14 cards, nothing removed; the CHRW sentence is 18 words, inside the 20-word bound.
 Display only (settled row "ctx").
