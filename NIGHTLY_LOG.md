@@ -16721,3 +16721,9 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 1. The empty-card line: read CHRW, EL and WAB on their own 10-Ks (record `checked`), then decide whether to
    reverse the tested silence (`tests/test_industry_view_page.py` lines 229-232) for a company read and found
    to name none.
+
+## 2026-12-21 - RESEARCH: the form of profitability - ROIC, gross profit, operating profit, or cash? (the 12-07 note's "best next Monday")
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-20_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-21_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (71 rows, but overlapping windows are not independent; 190 rows across all horizons), newest 1m run date 2026-11-18 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **70 days**; a standing programme, last advanced **3 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 68d. Shipped to readers: 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,912 passed / 1 skipped / 0 failed (4:43, session start). After: (in progress)
+**Owner queue / rotation:** in progress.
