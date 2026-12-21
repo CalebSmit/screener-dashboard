@@ -11767,9 +11767,9 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
                 '<p class="mv-why">' + escapeHtml(x.w) + linkVerdict(x, t, thr) + ' <a href="' + escapeHtml(x.s) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(x.sn) + '</a></p>';
         });
         // "none found" is a finding: said only for an industry the research covered, or for a company
-        // set apart whose own filing was read (every empty list has a `checked` reading - tested)
-        const own = I.stocks && I.stocks[ticker];
-        if (!links.length && (own || r.lk)) h += '<p class="mv-why mv-nolink">No commodity link was found ' + (own ? 'in its own filing' : 'for this industry') + '.</p>';
+        // set apart whose own filing was read (`read`, from the links file's `checked` block)
+        const own = I.stocks && I.stocks[ticker], read = own && (I.read || []).includes(ticker);
+        if (!links.length && (read || (r.lk && !own))) h += '<p class="mv-why mv-nolink">No commodity link was found ' + (read ? 'in its own filing' : 'for this industry') + '.</p>';
         h += mvRow(escapeHtml(r.n), 'its industry', c.io ? Math.max(c.io[0], 0) : null, r.t.length > 1 ? r.r1m : null, '') +
             '<p class="mv-why">' + inCompanies(r.t.length) + ' in this run' + (c.io ? '' : ', too few to measure against') + '. <button type="button" class="ctx-ind-go" data-ind="' + escapeHtml(r.n) + '" onclick="goToIndustry(this.dataset.ind)">See the industry</button></p>';
         if (c.ix) {

@@ -116,10 +116,11 @@ def load_links(path: Path | None = None) -> dict:
     its key in ``COMMODITIES`` when there is a price series for it (else ``None``), ``r`` one of
     ``ROLES``, ``w`` one sentence saying why, ``s`` / ``sn`` the source's address and name. A link
     without a source, a sentence or a known role is dropped: an unsourced link is an opinion. A
-    company listed with no links is kept: its industry's links do not describe it and its own filing
-    was read and names no main commodity (the file's ``checked`` block says what it does name - a
-    test fails on an empty list without one), so the page says none was found in its own filing
-    (2026-12-21; until then it stated nothing, when three such lists had not been read). A missing or
+    company listed with no links is kept: its industry's links do not describe it. ``read`` lists the
+    companies whose own filing was read (the file's ``checked`` block, each with what the filing does
+    name and its address); a company set apart with no link *and* read is published under the block's
+    ``read`` and the page says none was found in its own filing (2026-12-21). One not read gets
+    nothing stated, as every empty list did until then, when three had not been read. A missing or
     unreadable file is no links at all, never a failed build."""
     out = {"industries": {}, "stocks": {}, "researched": None}
     try:
@@ -141,6 +142,8 @@ def load_links(path: Path | None = None) -> dict:
         for name, v in (raw.get(field) or {}).items():
             out[field][name] = clean((v or {}).get("links") if isinstance(v, dict) else v)
     out["researched"] = raw.get("researched")
+    # companies whose own filing was read, with what it names and where (the file's `checked` block)
+    out["read"] = sorted(t for t, v in (raw.get("checked") or {}).items() if "https://" in str(v or ""))
     return out
 
 
@@ -436,6 +439,10 @@ def attach(stock_detail: dict, table_data: list, market: dict | None, links: dic
     apart = {t: links["stocks"][t] for t in own if t in links["stocks"]}
     if apart:
         block["stocks"] = apart
+    # set apart with no link, and its own filing read: the page says none was found in it
+    read = sorted(t for t, lk in apart.items() if not lk and t in set(links.get("read") or ()))
+    if read:
+        block["read"] = read
     block["measured"] = len({t for got in measured.values() for t in got})
     block["tied"] = sum(1 for lk in of.values() if lk)
     block["price_only"] = price_only

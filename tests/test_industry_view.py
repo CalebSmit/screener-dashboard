@@ -432,6 +432,22 @@ def test_industry_figures_are_medians_members_are_in_rank_order_and_links_are_th
     assert all("tie" not in r for r in block["list"]), "an industry's mark is its researched link, not a count of prices"
 
 
+def test_a_company_set_apart_with_no_link_is_published_as_read_only_when_its_filing_was():
+    """`read` (2026-12-21) is what lets the page say "No commodity link was found in its own filing":
+    only a company set apart with an empty list whose own filing was read - never one with links, and
+    never one not read (the page states nothing for that, as it did for every empty list before)."""
+    detail, table, market = _universe()
+    links = _links()
+    assert "read" not in iv.attach(detail, table, market, links)
+    detail, table, market = _universe()
+    links = dict(_links(), read=["OILD", "MKT7", "OILA"])      # empty + read; has links; not set apart
+    assert iv.attach(detail, table, market, links)["read"] == ["OILD"]
+    got = iv.load_links()
+    raw = json.loads(iv.LINKS_PATH.read_text(encoding="utf-8"))
+    assert got["read"] and set(got["read"]) <= set(raw["checked"])
+    assert all("https://" in raw["checked"][t] for t in got["read"])
+
+
 def test_without_a_price_series_or_any_research_the_industries_and_their_ties_are_still_there():
     detail, table, _ = _universe()
     market = {"series": {}}

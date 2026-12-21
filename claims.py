@@ -1605,6 +1605,7 @@ CLAIMS: tuple[Claim, ...] = (
             "tests/test_industry_view.py::test_a_link_needs_a_source_a_sentence_and_a_known_role_or_it_is_dropped",
             "tests/test_industry_view.py::test_the_committed_links_are_complete_sourced_and_free_of_advice_language",
             "tests/test_industry_view.py::test_every_company_set_apart_with_no_link_had_its_own_filing_read",
+            "tests/test_industry_view.py::test_a_company_set_apart_with_no_link_is_published_as_read_only_when_its_filing_was",
             "tests/test_industry_view.py::test_a_tie_is_written_only_for_a_commodity_research_pins_and_at_any_size",
             "tests/test_industry_view.py::test_industry_figures_are_medians_members_are_in_rank_order_and_links_are_the_researched_ones",
             "tests/test_industry_view.py::test_without_a_price_series_or_any_research_the_industries_and_their_ties_are_still_there",
