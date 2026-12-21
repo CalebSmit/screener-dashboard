@@ -429,6 +429,55 @@
     0.59
    ],
    "months": 588
+  },
+  "ocf_at ~ cop_at": {
+   "alpha_pct": 0.119,
+   "alpha_t": 2.17,
+   "betas": [
+    0.77
+   ],
+   "months": 588
+  },
+  "cop_at ~ ocf_at": {
+   "alpha_pct": 0.066,
+   "alpha_t": 1.19,
+   "betas": [
+    0.77
+   ],
+   "months": 588
+  },
+  "ocf_at ~ ebit_bev+gp_at": {
+   "alpha_pct": 0.298,
+   "alpha_t": 4.16,
+   "betas": [
+    0.23,
+    0.27
+   ],
+   "months": 588
+  },
+  "ebit_bev ~ ocf_at": {
+   "alpha_pct": 0.011,
+   "alpha_t": 0.13,
+   "betas": [
+    0.54
+   ],
+   "months": 588
+  },
+  "gp_at ~ ocf_at": {
+   "alpha_pct": -0.024,
+   "alpha_t": -0.26,
+   "betas": [
+    0.63
+   ],
+   "months": 588
+  },
+  "oaccruals_at ~ ocf_at": {
+   "alpha_pct": -0.243,
+   "alpha_t": -3.25,
+   "betas": [
+    -0.41
+   ],
+   "months": 588
   }
  },
  "spanning_large": {
@@ -576,6 +625,55 @@
    "betas": [
     0.35,
     0.5
+   ],
+   "months": 588
+  },
+  "ocf_at ~ cop_at": {
+   "alpha_pct": -0.01,
+   "alpha_t": -0.12,
+   "betas": [
+    0.88
+   ],
+   "months": 588
+  },
+  "cop_at ~ ocf_at": {
+   "alpha_pct": 0.289,
+   "alpha_t": 4.87,
+   "betas": [
+    0.51
+   ],
+   "months": 588
+  },
+  "ocf_at ~ ebit_bev+gp_at": {
+   "alpha_pct": 0.309,
+   "alpha_t": 4.05,
+   "betas": [
+    0.67,
+    -0.13
+   ],
+   "months": 588
+  },
+  "ebit_bev ~ ocf_at": {
+   "alpha_pct": -0.08,
+   "alpha_t": -0.92,
+   "betas": [
+    0.75
+   ],
+   "months": 588
+  },
+  "gp_at ~ ocf_at": {
+   "alpha_pct": 0.124,
+   "alpha_t": 1.25,
+   "betas": [
+    0.3
+   ],
+   "months": 588
+  },
+  "oaccruals_at ~ ocf_at": {
+   "alpha_pct": -0.403,
+   "alpha_t": -4.95,
+   "betas": [
+    0.08
    ],
    "months": 588
   }
@@ -859,6 +957,55 @@
    "betas": [
     0.45,
     0.65
+   ],
+   "months": 240
+  },
+  "ocf_at ~ cop_at": {
+   "alpha_pct": 0.014,
+   "alpha_t": 0.22,
+   "betas": [
+    0.91
+   ],
+   "months": 240
+  },
+  "cop_at ~ ocf_at": {
+   "alpha_pct": 0.049,
+   "alpha_t": 0.77,
+   "betas": [
+    0.89
+   ],
+   "months": 240
+  },
+  "ocf_at ~ ebit_bev+gp_at": {
+   "alpha_pct": -0.019,
+   "alpha_t": -0.2,
+   "betas": [
+    0.31,
+    0.53
+   ],
+   "months": 240
+  },
+  "ebit_bev ~ ocf_at": {
+   "alpha_pct": 0.168,
+   "alpha_t": 1.78,
+   "betas": [
+    0.57
+   ],
+   "months": 240
+  },
+  "gp_at ~ ocf_at": {
+   "alpha_pct": 0.172,
+   "alpha_t": 1.69,
+   "betas": [
+    0.78
+   ],
+   "months": 240
+  },
+  "oaccruals_at ~ ocf_at": {
+   "alpha_pct": -0.031,
+   "alpha_t": -0.3,
+   "betas": [
+    -0.5
    ],
    "months": 240
   }

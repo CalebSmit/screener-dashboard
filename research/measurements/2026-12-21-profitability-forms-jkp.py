@@ -104,6 +104,10 @@ def main() -> None:
         ("oaccruals_at", ["ebit_bev"]),
         ("ebit_bev", ["cop_at", "gp_at"]), ("cop_at", ["ebit_bev", "gp_at"]),
         ("gp_at", ["ebit_bev", "cop_at"]),
+        # operating cash flow / assets: the cash measure the fetch already carries
+        ("ocf_at", ["cop_at"]), ("cop_at", ["ocf_at"]),
+        ("ocf_at", ["ebit_bev", "gp_at"]), ("ebit_bev", ["ocf_at"]), ("gp_at", ["ocf_at"]),
+        ("oaccruals_at", ["ocf_at"]),
     ]
     for size, key in (("mega", "spanning_mega"), ("large", "spanning_large")):
         print(f"\nSpanning regressions, {size}: alpha of y after x (monthly %, t)")
