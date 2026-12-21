@@ -1,4 +1,4 @@
-# Morning Brief - Sunday 20 December 2026, 13:40
+# Morning Brief - Monday 21 December 2026, 02:25
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -7,25 +7,29 @@ history is in `NIGHTLY_LOG.md`.
 
 | | |
 |---|---|
-| Data run (2 AM) | **failed** - last ran yesterday |
+| Data run (2 AM) | **completed** - last ran today |
 | Code session (latest) | **completed** - last ran today |
-| Dashboard data from | 2026-12-18 02:00 |
+| Dashboard data from | 2026-12-21 02:00 |
 | Stocks scored | 498 |
 | With a price | 498/498 |
 | With an analyst target | 496/498 |
-| Top 5 | APA, HST, EG, EXPE, CF |
-| Ranking's lean on growth | -0.031 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 18 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 6 of 8 needed at the 1m horizon (70 rows, but overlapping windows are not independent; 188 rows across all horizons), newest 1m run date 2026-11-17 (33 days ago, bound 40) |
+| Top 5 | APA, HST, EG, EXPE, BBY |
+| Ranking's lean on growth | -0.029 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
+| Shipped to readers | 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Evidence for weight changes | 6 of 8 needed at the 1m horizon (71 rows, but overlapping windows are not independent; 190 rows across all horizons), newest 1m run date 2026-11-18 (33 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Context coverage | options usable 458/498 (40 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
+| Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 448/486 within 5%; 28 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 3 days ago |
+| Top 25, worth a look | HST (#2: net income 1.29x after-tax operating income); EXPE (#4: equity 6.2% of assets); BBY (#5: a period behind its filings); CF (#7: net income 15% off the filing); DXCM (#9: operating cash flow 36% off the filing); PSX (#12: net income 1.28x after-tax operating income); ES (#15: a period behind its filings); TPR (#20: equity 5.2% of assets); NTAP (#24: a period behind its filings) |
+| Data run timing | **20 min** total; slowest `fetch.tickers` 640 s, `fetch.retry` 141 s, `context.market_backdrop` 113 s; **45 tickers rate-limited** |
+| Code-session login | 2026-12-30 20:32 (9 days) |
+| Context coverage | options usable 446/498 (52 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
 
 ## Coming up
 
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-28 (in 8 days) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
+- 2026-12-28 (in 7 days) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
 
 ## Things that needed attention
 
@@ -34,6 +38,8 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `d2ba529 data: screener run 2026-12-21 - 498 scored, top: APA HST EG EXPE BBY`
+- `cbf02fa brief: code session 2026-12-20-midday`
 - `433920c log: drop an unmeasured clause`
 - `e3d63e2 log: word count measured`
 - `ed4498e log: 2026-12-20 (13:00) - item 11 batch 7, item 11 finished`
@@ -47,8 +53,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `ad555b2 owner item and plan: item 11 batches 5-6`
 - `07a8822 note section 26: item 11 batch 6; section 25's WEC caveat struck`
 - `5f5c331 industry links: item 11 batch 6 (FE coal, LNT gas share, PEG gas re-pinned); WEC reworded on the second reader`
-- `707339f note section 25: item 11 batch 5, the utilities' gas links`
-- `4168853 industry links: batch 5 sentences within the 20-word bound`
 
 ## The session's own account
 
@@ -105,4 +109,4 @@ If a run says **refused by its publish gates** or **held back by its gates**, th
 gates working: the live dashboard was left untouched rather than published with bad data.
 `logs/` has the detail, and `ROLLBACK.md` covers undoing anything.
 
-<!-- run-status {"date":"2026-12-18","published":true,"v":1} -->
+<!-- run-status {"date":"2026-12-21","published":true,"v":1} -->
