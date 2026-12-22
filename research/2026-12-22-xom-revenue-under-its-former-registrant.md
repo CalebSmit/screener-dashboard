@@ -71,7 +71,8 @@ session that wants the change.
   coupling the guard exists to prevent.
 - It fixes one stock, only while Yahoo serves no revenue, and only until ExxonMobil Holdings files its
   first 10-K (fiscal 2026, due about late February 2027), which carries FY2025 and FY2024 as
-  comparatives under the new CIK. The gap closes by itself then.
+  comparatives under the new CIK. The gap closes by itself then - checked on 2027-03-02 (the brief's
+  Coming up).
 - Production has its own mechanism for filings under another registrant
   (`sec_fundamentals._facts_filed_under_a_co_registrant`, 2026-11-18). A reorganisation could be
   followed there - but production has no source for a *former* CIK except the backtest's history,
