@@ -82,9 +82,39 @@ session that wants the change.
 months. But the person who wrote the guard was protecting against restated history, and these rows
 are not that; a second reader may weigh it the other way.
 
-**Proposal status: OPEN** - let `filed_revenue.load_facts` join `data/sec/pit/facts_predecessor.parquet` (XOM's 10-Ks; the measured effect above), which needs `tests/test_v2_data_fixes.py::test_the_side_file_is_in_no_production_path` to allow `filed_revenue.py` - or refuse, and the gap closes with ExxonMobil Holdings' first 10-K.
+Proposal as written (decided in section 4): let `filed_revenue.load_facts` join `data/sec/pit/facts_predecessor.parquet` (XOM's 10-Ks; the measured effect above), which needs `tests/test_v2_data_fixes.py::test_the_side_file_is_in_no_production_path` to allow `filed_revenue.py` - or refuse, and the gap closes with ExxonMobil Holdings' first 10-K.
 
 If accepted: the code is three lines in `load_facts` plus an unreadable-file guard (both in this
 session's history, commit `bc36a7f`), the two tests from that commit, a changelog entry quoting
 section 2, and the guard test's allowed list widened by that one file with this note cited.
 `kpis.methodology_version` does not move (`filed_revenue.VERSION_TAG` is unchanged).
+
+## 4. Decision - REFUSED (2026-12-22, 13:00 session, a reader who did not write the proposal)
+
+Re-checked before deciding, not taken from sections 2-3:
+
+- **Who maintains each file.** `facts.parquet` is a production cache: `sec_fundamentals.refresh_companyfacts`
+  rewrites it at most weekly (on disk 2026-12-18 02:18). `facts_predecessor.parquet` was written once,
+  2026-10-24 13:16, by `research/measurements/2026-10-24-predecessor-facts.py`, is gitignored, and no
+  production step refreshes, checks or records it. The admission bounds that make it safe ("a row filed
+  after today's first filing is dropped", the tenure bound) are applied **at build time** in that script
+  (`admit`, `tests/test_v2_data_fixes.py`), against the `facts.parquet` of that day. Reading it live would
+  make a research script's build-time rule part of the live run's inputs, with no production test of it.
+  That is the coupling the guard names, and it is a stronger point than "a backtest session might rebuild
+  it": nothing would notice if it were rebuilt, deleted or went stale.
+- **What the reader gains.** One stock, mid-table (XOM 230 -> 218 on the re-score), no top-25 change, no
+  exposure step, for the weeks until ExxonMobil Holdings' first 10-K (due about late February 2027) - and
+  only while the filings route is switched on at all. The page already says how many metrics each stock
+  rests on, so the gap is disclosed, not hidden.
+- **The project's standing direction on holes.** Twice a hole in the revenue series has been refused a
+  patch from a second source (2026-10-15 section 3c; 2026-11-30 section 10). This would be a fallback
+  inside the fallback, for one company.
+
+The proposal's own reading of the rows is right - they are Exxon Mobil Corp's 10-K facts as filed, not a
+restatement, and look-ahead does not arise. That is why this is a refusal on ownership and benefit, not on
+correctness. **Reopen if** a second established company in the universe loses its annual filings to a
+reorganisation while the filings route is on (then the fix serves a class, and production should own the
+former-CIK fetch itself, refreshed with `facts.parquet`, rather than read the research file), or if the
+2027-03-02 check finds ExxonMobil Holdings' 10-K still does not carry fiscal 2025.
+
+**Proposal status: REFUSED** - 2026-12-22 (13:00): production would read a research-built side file nothing in production maintains, for one mid-table stock for about ten weeks; the gap closes with ExxonMobil Holdings' first 10-K (checked 2027-03-02).

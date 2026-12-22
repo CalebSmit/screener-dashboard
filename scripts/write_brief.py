@@ -757,7 +757,7 @@ COMING_UP = (
      "research/2026-12-13-commodity-ties.md"),
     ("2027-03-02", "ExxonMobil Holdings' first 10-K (fiscal 2026) is due by now. If Yahoo still serves no "
                    "revenue, check XOM is gone from `kpis.revenue_source.left_out`; if it is not, the "
-                   "predecessor-filings proposal's case is stronger than that note judged.",
+                   "refused predecessor-filings proposal reopens (that note, section 4).",
      "research/2026-12-22-xom-revenue-under-its-former-registrant.md"),
 )
 COMING_UP_DAYS = 14
