@@ -6138,8 +6138,9 @@ construction. `kpis.methodology_version` does not move (`filed_revenue.VERSION_T
 **Not fixed by this, and why:** APA, DTE and XEL file revenue under concepts outside the six tags
 (DTE and XEL under `RegulatedAndUnregulatedOperatingRevenue`; APA under none the concept census
 holds since 2021) - a tag question, left for research by the 2026-12-11 refusal; LHX's fiscal-2025
-revenue appears in the cache only on a 90-day period (start 2025-10-04, from the 10-K) carrying the
-full year's $21.865B - not yet traced to the filing itself - so no
+revenue is tagged in the 10-K itself on a 90-day period (start 2025-10-04) carrying the full year's
+$21.865B - SEC's own companyconcept record says so (accession 0000202058-26-000015, frame
+CY2025Q4), so the cache is faithful and the mis-tag is the filer's - and no
 340-380-day figure exists for the reader to take; the banks are not scored on revenue.
 
 **Validated by:** `tests/test_filed_revenue.py` (two new tests: a reorganised filer whose 10-Ks sit
