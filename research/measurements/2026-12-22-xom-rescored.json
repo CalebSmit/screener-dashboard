@@ -1,0 +1,88 @@
+{
+ "run": "e62e2ac52c07",
+ "revenue_fields_changed": [
+  "XOM"
+ ],
+ "xom_metrics": {
+  "ev_sales": [
+   null,
+   1.6761
+  ],
+  "roic": [
+   0.1239,
+   0.1231
+  ],
+  "operating_leverage": [
+   null,
+   2.904
+  ],
+  "piotroski_f_score": [
+   6.0,
+   6.0
+  ],
+  "beneish_m_score": [
+   null,
+   -2.7111
+  ],
+  "revenue_growth": [
+   0.3268,
+   0.3268
+  ],
+  "revenue_cagr_3yr": [
+   null,
+   -0.0705
+  ],
+  "operating_margin": [
+   null,
+   0.1217
+  ]
+ },
+ "xom_before": {
+  "rank": 230,
+  "composite": 51.31,
+  "valuation": 40.5,
+  "quality": 57.9,
+  "growth": 48.4,
+  "momentum": 60.5,
+  "risk": 77.9,
+  "revisions": 46.1,
+  "size": 2.4,
+  "investment": 59.5
+ },
+ "xom_after": {
+  "rank": 218,
+  "composite": 51.64,
+  "valuation": 44.2,
+  "quality": 56.7,
+  "growth": 46.8,
+  "momentum": 60.5,
+  "risk": 77.9,
+  "revisions": 46.1,
+  "size": 2.4,
+  "investment": 59.5
+ },
+ "spearman_composites": 0.99999,
+ "stocks_whose_rank_moved": 16,
+ "max_rank_move": 12,
+ "top25_changed": [],
+ "exposure_before": {
+  "valuation": 0.6016,
+  "quality": 0.5936,
+  "growth": -0.0492,
+  "momentum": 0.4415,
+  "risk": 0.3633,
+  "revisions": 0.2689,
+  "size": 0.154,
+  "investment": 0.2527
+ },
+ "exposure_after": {
+  "valuation": 0.6017,
+  "quality": 0.5939,
+  "growth": -0.0494,
+  "momentum": 0.4415,
+  "risk": 0.3635,
+  "revisions": 0.2688,
+  "size": 0.1537,
+  "investment": 0.2527
+ }
+}
