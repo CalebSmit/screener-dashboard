@@ -16855,3 +16855,38 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 1. The 02:00 run is the first to publish `industries.read` and CHRW's link: confirm in the published
    `dashboard_context.js` that `read` lists the 14 and that CHRW's card shows the diesel row.
 2. `plan/industry-view.md`'s remaining queue items (the commodity-ties owner item stays open).
+
+
+## 2026-12-22 - PRODUCT, THROUGH THE NUMBERS. The #1 stock is scored without revenue: twelve stocks' causes found; XOM's fix built, refused by a guard test, reverted and proposed
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-21_130000-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-22_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (73 rows, but overlapping windows are not independent; 195 rows across all horizons), newest 1m run date 2026-11-20 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **71 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 69d. Shipped to readers: 12 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,915 passed / 1 skipped / 0 failed (4:55, session start). After: 4,914 passed / 1 skipped / 1 failed on the tree before the last note edit - `test_morning_brief::...carried_by_the_file_it_names` (my new COMING_UP entry's date was not in the note; fixed, that module 64/64); the final full run is below. Gate 2 dry run PASSED. Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED (page tests, claims gate, files restored byte for byte; published files unchanged). Gate 3: the payload is main's byte for byte; `node --check` is refused in this shell, so the runner's gate 3 is the check. Gate 4 clean.
+**Owner queue / rotation:** Tuesday focus taken. The 12-21 (13:00) entry's Next 1 done first (below). No open proposal on arrival; `git stash list` empty; no branch held back; no owner-session marker; `1m` newest 32 days, inside 40. Owner items: the commodity-ties item has no queued step left (`plan/industry-view.md` items 2, 3, 6, 7, 9 remain, none urgent); fewer-words and the others not touched - see Set aside.
+
+### Did
+- **Next 1 of 12-21 (13:00), confirmed on the published payload:** `dashboard_context.js` `industries.read` lists the 14 (APH CARR DOV DRI EL F GIS HUBB KDP LEN MCD PHM SWK WAB); CHRW carries its diesel link (`tied`, C.H. Robinson 10-K fiscal 2025) and a 1% crude tie.
+- **Read the top of the page as a user.** APA, #1, "rests on 23 of 27 metrics": EV/sales, revenue growth, 3-year growth and Beneish are empty because the filed-revenue reader finds no revenue for it. Twelve stocks are in that state on every switched page (`kpis.revenue_source.left_out`). Their causes, measured in the facts cache, the concept census and SEC's own record (note section 1):
+  DTE and XEL file under `RegulatedAndUnregulatedOperatingRevenue`, outside the six tags, and APA has no us-gaap revenue concept in the census since 2021 (a tag question the 12-11 refusal leaves to research). L3Harris's 10-K tags its fiscal-2025 revenue ($21.865B) on a 90-day period - confirmed in SEC's `companyconcept` record, accession 0000202058-26-000015 - so the cache is faithful. The banks are scored on no revenue metric. HONA, VMRK and VYLR have only begun filing.
+  **XOM** files as ExxonMobil Holdings Corp (new CIK) from August 2026, so `facts.parquet` (fetched by today's CIK) has its 2026 10-Qs and none of Exxon Mobil Corp's 10-Ks.
+- **XOM's fix: built, measured, then reverted.** `filed_revenue.load_facts` joining `data/sec/pit/facts_predecessor.parquet` (the backtest's side file since 2026-10-24). Measured on all 503 tickers: **XOM alone changes, every field empty -> filled**, and its figures match Exxon's reported totals (FY2024 $349.585B, FY2022 $413.680B). Re-scored offline on today's run, with controls that first reproduce the run's metrics, composites and ranks exactly: XOM #230 -> #218, no top-25 change, every exposure within 0.0003. **The full suite then failed `tests/test_v2_data_fixes.py::test_the_side_file_is_in_no_production_path`** ("a point-in-time rebuild must never become an input to the live run"). I did not widen it. The reader, its tests and the changelog entry are back to main's version, and the change is now an **OPEN proposal** with the case argued both ways: `research/2026-12-22-xom-revenue-under-its-former-registrant.md`. My reading is against, narrowly - the side file is built by a research script, the fix covers one stock, and the gap closes with ExxonMobil Holdings' first 10-K around late February 2027. A `COMING_UP` check is set for 2027-03-02.
+- Drilldowns: today's run reproduced its own 498 composites and ranks offline (K2), and its own build's `calc_trace` gate passed at 02:00; no methodology change since the last check.
+
+### Evidence / research
+- Primary data only: SEC `companyfacts` / `companyconcept` (L3Harris, one request), the cached facts and concept census, `data/sec/company_tickers.json` (XOM's CIK 2115436). Measurements: `research/measurements/2026-12-22-filed-revenue-predecessor.py`, `research/measurements/2026-12-22-xom-rescored.py` / `.json`.
+
+### Methodology changed
+- None. (An entry was written and removed with the revert; nothing shipped.)
+
+### Tried and rejected
+- Widening `test_the_side_file_is_in_no_production_path` to allow `filed_revenue.py`: that is the decision the proposal asks a second reader to make, not one for the session that wants the change.
+- Adding `RegulatedAndUnregulatedOperatingRevenue` for DTE/XEL: a tag picked after seeing who it rescues (the 12-11 refusal).
+
+### Set aside
+- 12-21 (13:00) Next 2 (`plan/industry-view.md` remaining items): none due; the day's focus went to the revenue gap on the #1 stock.
+- 12-21 (06:00) Next 2 (APA/DTE/XEL revenue concepts; Piotroski's missing signals): still a Monday's research. Today's note narrows it - APA is not recoverable from us-gaap concepts at all.
+- Carried, unchanged: the French-file refresh (January), book value among mega-caps (a lab Friday's), the 12-19 test_page_shell flake (did not recur in today's three suite runs).
+- Owner item 2026-12-09 (fewer words): not taken today; nothing in today's work added words to a page.
+
+### Next
+1. **Decide the OPEN proposal** (`research/2026-12-22-xom-revenue-under-its-former-registrant.md`) - a reader who did not write it; the brief lists it.
+2. A Monday: the reader's revenue concepts (DTE, XEL), with a rule written from practice before counting who it rescues.
