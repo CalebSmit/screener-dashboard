@@ -394,7 +394,9 @@ afternoon the split into small bundles was measured before building: bundling by
 made opening one stock fetch five bundles (its peers live elsewhere), while bundling each sector by
 company size keeps a stock and its peers together - one stock's opening drops from 1,075 KB to a
 median 69 KB, and stays there however large the universe grows. **Next in phase 1:** building that,
-in four steps (`plan/universe-expansion.md`).
+in four steps (`plan/universe-expansion.md`). **2026-12-22 (13:00):** step 1 built - each stock carries
+its bucket (`db`, +1 KB gzipped); on today's run a sheet with its peers would read one of 17 files
+for 461 stocks and two for 37. Nothing reads it yet; step 2 is the loader.
   **2026-12-01, owner: phase 2 onward waits for his word** - *"i plan to widen the universe in a few
   months i think. once i am fully happy with how this is going."* The 2026-11-21 "pause is lifted"
   above no longer stands: no shadow run of the S&P 400 + 600 and nothing published beyond the

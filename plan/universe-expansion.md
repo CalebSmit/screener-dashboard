@@ -175,6 +175,19 @@ but measure that before choosing it over "fetch the rows' buckets".
    - the 2026-10-16 lesson. This is the step that changes the data loop; give it a 06:00 session.
 4. The calendar's `eq4`: measured, then a bounded copy or a multi-bucket fetch.
 
+**Progress, 2026-12-22 (13:00 session): step 1 BUILT.** `generate_dashboard.detail_buckets` assigns each
+stock its bucket where the peer groups are built, and `stock_detail[t].db` carries it in first paint
+(not in `DETAIL_KEYS`); the shard is still one file and nothing reads `db`. The rule as built: sectors
+in name order, the peer rule's own column (`_mcap`, else `_mc`) largest first, missing last, ties by
+ticker, `max(1, round(n / 32))` near-equal runs, numbered from 0 across sectors; **no market-cap column,
+no buckets** (a ticker-order fallback scattered peer sets - the first measurement below ran on the
+scored frame, which has no `_mcap`, and read 3 files for 64 sheets). Measured on the 2026-12-22 02:00
+run (`research/measurements/2026-12-22-detail-buckets-step1.py`, read-only, against the published peer
+lists): **17 buckets of 19-39 stocks; a sheet with its default peers reads 1 file for 461 stocks and 2
+for 37, never 3; `db` costs +968 bytes gzipped in first paint (+0.2%).** `tests/test_detail_buckets.py`
+(11): the rule, and through the generator that every stock's peers sit in at most two buckets, one its
+own. **Next: step 2, the loader per bucket** (still one file on the wire).
+
 **Progress, 2026-11-28 (06:00 weekend session): `summary` leaves first paint, the holdings' six
 kinds stay as `hsum` - 494,961 -> 426,815 bytes gzipped, -68 KB, -13.8%.** Re-measured first
 (`logs/summary_weights.py` on the 11-27 payload): `summary` 69.6 KB gzipped, of which the six
