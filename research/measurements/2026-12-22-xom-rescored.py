@@ -1,10 +1,11 @@
 """Today's ranking re-scored with the predecessor filings joined (XOM's revenue), offline.
 
-Read-only measurement for the 2026-12-22 changelog entry. Takes the published run of 2026-12-22
+Read-only measurement for the 2026-12-22 proposal. Takes the published run of 2026-12-22
 (``RUN``), its records as scored (``00_raw_fetch`` with the run's own ``00_filed_revenue`` laid over,
 ``filed_revenue.overlay``), and changes one thing: every ticker's revenue fields from
-``filed_revenue.revenue_for`` on ``load_facts()`` - which since today joins the predecessor
-registrants' filings. Same day, same prices, same config, same momentum regime.
+``filed_revenue.revenue_for`` on ``facts.parquet`` joined with ``facts_predecessor.parquet`` (the
+proposal in ``research/2026-12-22-xom-revenue-under-its-former-registrant.md``; not what production
+reads). Same day, same prices, same config, same momentum regime.
 
 Controls, run first; the comparison is not run if either fails (the 2026-12-08 rescoring's K1/K2):
     K1  compute_metrics on the run's own scored records reproduces its 01_raw_metrics on every
@@ -101,7 +102,9 @@ def main() -> int:
         print("A control failed: the comparison is not run.")
         return 1
 
-    filed = fr.revenue_for([r["Ticker"] for r in recs], AS_OF, fr.load_facts())
+    facts = fr.load_facts()
+    pred = pd.read_parquet(ROOT / "data/sec/pit/facts_predecessor.parquet")[list(facts.columns)]
+    filed = fr.revenue_for([r["Ticker"] for r in recs], AS_OF, pd.concat([facts, pred], ignore_index=True))
     swapped, changed = [], []
     for r in recs:
         new = dict(r)

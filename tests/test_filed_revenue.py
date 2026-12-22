@@ -110,41 +110,6 @@ def test_apply_filed_empties_a_guarded_or_missing_stock_and_never_keeps_yahoos()
     assert recs[0]["totalRevenue"] == 7.0                       # the input records are not mutated
 
 
-def _write(df, path):
-    out = df.copy()
-    for c in ("start", "end", "filed"):
-        out[c] = out[c].astype(str)
-    out.assign(fp=None).to_parquet(path)
-
-
-def test_a_reorganised_company_reads_its_predecessor_registrants_10ks(tmp_path):
-    """2026-12-22: ExxonMobil Holdings Corp files from August 2026 under a new CIK, so the facts cache
-    (fetched by today's CIK) held its 10-Qs but none of Exxon Mobil Corp's 10-Ks - quarters, no fiscal
-    year, no twelve-month revenue. The predecessor side file the backtest joins carries them."""
-    full = _company()
-    is_10k = full["form"] == "10-K"
-    _write(full[~is_10k], tmp_path / "facts.parquet")         # the new registrant: 10-Qs only
-    _write(full[is_10k], tmp_path / "pred.parquet")           # the old one: every 10-K
-    alone = fr.load_facts(tmp_path / "facts.parquet", predecessor=tmp_path / "absent.parquet")
-    assert len(alone) == (~is_10k).sum()                      # an absent side file is no error
-    (tmp_path / "broken.parquet").write_bytes(b"not a parquet file")
-    assert len(fr.load_facts(tmp_path / "facts.parquet", predecessor=tmp_path / "broken.parquet")) == len(alone)
-    assert np.isnan(fr.revenue_fields(alone, "2026-12-01").get("totalRevenue", np.nan))   # the premise
-    joined = fr.load_facts(tmp_path / "facts.parquet", predecessor=tmp_path / "pred.parquet")
-    r = fr.revenue_fields(joined, "2026-12-01")
-    assert r["totalRevenue"] == pytest.approx(840 + 1000 - 740)
-    assert r["totalRevenue_annual"] == 1000 and r["totalRevenue_annual_prior"] == 900
-    assert fr.revenue_fields(joined, "2026-12-01") == fr.revenue_fields(full, "2026-12-01")
-
-
-def test_the_side_file_is_the_one_the_backtest_joins():
-    """One predecessor file for both readers, so the run and the backtest cannot disagree about whose
-    filings a company has. Read by path, never by importing backtest_v2 (test below)."""
-    src = (ROOT / "backtest_v2.py").read_text(encoding="utf-8")
-    assert 'PREDECESSOR_FACTS = Path("data") / "sec" / "pit" / "facts_predecessor.parquet"' in src
-    assert fr.PREDECESSOR_PATH == ROOT / "data" / "sec" / "pit" / "facts_predecessor.parquet"
-
-
 def test_reader_imports_no_backtest_code():
     tree = ast.parse((ROOT / "filed_revenue.py").read_text(encoding="utf-8"))
     names = {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}

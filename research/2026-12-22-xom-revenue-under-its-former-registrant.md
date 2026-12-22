@@ -1,0 +1,89 @@
+# XOM's revenue sits under its former registrant (2026-12-22)
+
+**Tuesday, product through the numbers.** Reading the top of today's page as a user would, the #1
+stock (APA) rests on 23 of 27 metrics: its revenue metrics are empty. So are twelve stocks' in all,
+every switched page since 2026-12-10 (`kpis.revenue_source.left_out`, `NO_CURRENT_NOTE`). This note
+finds each one's cause, and for one of them - ExxonMobil - a fix, which it proposes rather than
+builds, because building it crosses a guard a test was written to hold.
+
+## 1. Why the twelve have no revenue
+
+Read in `data/sec/pit/facts.parquet`, the concept census (`data/sec/pit/concept_census/`) and, for
+LHX, SEC's own `companyconcept` record:
+
+| Cause | Stocks | What the page can do about it |
+|---|---|---|
+| Revenue filed under a concept outside the reader's six tags | DTE, XEL (`RegulatedAndUnregulatedOperatingRevenue`); APA (no us-gaap revenue concept in the census since 2021-06) | A tag question - the 2026-12-11 refusal and the 12-16 synthesis (section 5) leave it to research written before looking at who it rescues. Not touched here. |
+| The filer tagged the full year on a 90-day period | LHX: fiscal-2025 revenue $21.865B, start 2025-10-04, end 2026-01-02 (accession 0000202058-26-000015, frame CY2025Q4) | Nothing: the cache is faithful to the filing. Its quarters are read, so revenue growth is scored. |
+| A holding-company reorganisation | **XOM** - section 2 | The proposal below. |
+| Banks and new listings | FITB, RF, SYF, TFC (the bank profile scores no revenue metric); HONA, VMRK, VYLR (filings start in 2026) | Nothing to fix. |
+
+## 2. ExxonMobil
+
+ExxonMobil files as **ExxonMobil Holdings Corp (CIK 2115436) from August 2026**
+(`data/sec/company_tickers.json`). `facts.parquet` is fetched by today's CIK, so it holds XOM's two
+2026 10-Qs - 162 rows, the fewest of any established company - and none of Exxon Mobil Corp's 10-Ks.
+With quarters and no fiscal year the reader forms no twelve-month or annual revenue. Every switched
+page has scored XOM, the index's largest energy company, without EV/sales, Beneish or 3-year growth.
+
+Those 10-Ks are already on this machine: `data/sec/pit/facts_predecessor.parquet`, which
+`backtest_v2._load_facts` has joined since 2026-10-24 (written by
+`research/measurements/2026-10-24-predecessor-facts.py`: for every ticker in today's universe, every
+CIK the membership history recorded for it; no list of companies).
+
+**Measured** (both read-only, committed with this note):
+
+- `research/measurements/2026-12-22-filed-revenue-predecessor.py` - the reader on all 503 tickers,
+  with and without the side file: **one ticker changes, XOM, every field empty -> filled**; no other
+  ticker's revenue moves by any amount. XOM's figures match Exxon's reported "Total revenues and other
+  income": FY2024 $349.585B, FY2022 $413.680B; FY2025 $332.238B; twelve months to 2026-09-30
+  $396.627B. The fragment guard passes it.
+- `research/measurements/2026-12-22-xom-rescored.py` / `.json` - today's published run re-scored
+  offline with that one change. Controls first: the run's own metrics on all eight revenue-reading
+  columns and its 498 composites and ranks are reproduced exactly. Then: XOM EV/sales 1.68, 3-year
+  revenue growth -7.1% a year, Beneish -2.71; Valuation 40.5 -> 44.2, Quality 57.9 -> 56.7, Growth
+  48.4 -> 46.8; composite 51.31 -> 51.64, **rank 230 -> 218**. Spearman 0.99999, no top-25 change,
+  every factor exposure within 0.0003.
+
+**Built, then reverted the same session.** `filed_revenue.load_facts` joining the side file passed
+its own tests and failed `tests/test_v2_data_fixes.py::test_the_side_file_is_in_no_production_path`:
+*"v2 and its research engine only. The same rule as `lookahead.py`: a point-in-time rebuild must
+never become an input to the live run."* Widening that test's allowed list is not a call for the
+session that wants the change.
+
+## 3. The case each way
+
+**For reading it in production:**
+
+- The rows are ExxonMobil's own 10-K facts as filed, in the same eight columns as `facts.parquet`, and
+  the reader's rule already picks among filings by filed date. Nothing in them is restated or
+  reconstructed; the look-ahead concern `lookahead.py` guards (restating history at a past price)
+  does not arise.
+- Production already reads the `pit/` cache for revenue (`facts.parquet`, 2026-12-10 entry), so the
+  boundary in force is "no backtest *code*" (`test_reader_imports_no_backtest_code`), and that would hold.
+- The measured effect is one stock, empty -> filled, 12 places, and no exposure step.
+
+**Against:**
+
+- The side file is written by a research script from the backtest's membership history
+  (`ciks_by_month.json`), with admission bounds argued there. A backtest session that rebuilds it
+  under a different rule would change the live run's inputs with no production test noticing - the
+  coupling the guard exists to prevent.
+- It fixes one stock, only while Yahoo serves no revenue, and only until ExxonMobil Holdings files its
+  first 10-K (fiscal 2026, due about late February 2027), which carries FY2025 and FY2024 as
+  comparatives under the new CIK. The gap closes by itself then.
+- Production has its own mechanism for filings under another registrant
+  (`sec_fundamentals._facts_filed_under_a_co_registrant`, 2026-11-18). A reorganisation could be
+  followed there - but production has no source for a *former* CIK except the backtest's history,
+  which is the same coupling by another route.
+
+**My reading:** against, narrowly. The coupling is real and the benefit is one stock for about two
+months. But the person who wrote the guard was protecting against restated history, and these rows
+are not that; a second reader may weigh it the other way.
+
+**Proposal status: OPEN** - let `filed_revenue.load_facts` join `data/sec/pit/facts_predecessor.parquet` (XOM's 10-Ks; the measured effect above), which needs `tests/test_v2_data_fixes.py::test_the_side_file_is_in_no_production_path` to allow `filed_revenue.py` - or refuse, and the gap closes with ExxonMobil Holdings' first 10-K.
+
+If accepted: the code is three lines in `load_facts` plus an unreadable-file guard (both in this
+session's history, commit `bc36a7f`), the two tests from that commit, a changelog entry quoting
+section 2, and the guard test's allowed list widened by that one file with this note cited.
+`kpis.methodology_version` does not move (`filed_revenue.VERSION_TAG` is unchanged).
