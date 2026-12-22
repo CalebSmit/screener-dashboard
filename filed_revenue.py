@@ -42,6 +42,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 FACTS_PATH = ROOT / "data" / "sec" / "pit" / "facts.parquet"
+# Each company's filings under the registrant it had before a holding-company reorganisation or a
+# redomicile (written by research/measurements/2026-10-24-predecessor-facts.py; see ``load_facts``).
+PREDECESSOR_PATH = ROOT / "data" / "sec" / "pit" / "facts_predecessor.parquet"
 
 FORMS = ("10-K", "10-Q", "10-K/A", "10-Q/A")
 TOL = pd.Timedelta(days=10)          # period ends drift by days (52/53-week years)
@@ -258,8 +261,30 @@ def apply_filed(records, filed: dict) -> tuple[list[dict], dict]:
     return out, {"guarded": dict(sorted(guarded.items())), "no_filing": sorted(none)}
 
 
-def load_facts(path: Path = FACTS_PATH) -> pd.DataFrame | None:
-    return pd.read_parquet(path) if Path(path).exists() else None
+def load_facts(path: Path = FACTS_PATH, predecessor: Path = PREDECESSOR_PATH) -> pd.DataFrame | None:
+    """The filings the reader reads: ``facts.parquet`` plus each company's predecessor registrant's.
+
+    ``facts.parquet`` is fetched by today's CIK, so a company that reorganised under a new holding
+    company has none of its earlier 10-Ks there. On 2026-12-22 that mattered for ExxonMobil alone
+    (ExxonMobil Holdings Corp files from August 2026; every 10-K is Exxon Mobil Corp's), left with quarters but
+    no fiscal year, so no twelve-month revenue (``research/measurements/2026-12-22-filed-revenue-
+    predecessor.py``: joining the side file changes XOM alone, every field empty -> filled). The side
+    file is the one ``backtest_v2`` has joined since 2026-10-24, read the same way and not imported
+    from it (production imports nothing from the backtests). Its rows are the company's own filings as
+    filed, so the reader's rule picks among them by filed date exactly as before. **Absent is normal**:
+    no side file means no predecessors, never an error."""
+    if not Path(path).exists():
+        return None
+    facts = pd.read_parquet(path)
+    if predecessor is not None and Path(predecessor).is_file():
+        try:
+            pred = pd.read_parquet(predecessor)
+        except Exception as e:  # noqa: BLE001 - an unreadable side file costs a few stocks, never the run
+            print(f"  WARNING: predecessor filings not read ({type(e).__name__}: {e})")
+            return facts
+        if not pred.empty and set(facts.columns) <= set(pred.columns):
+            return pd.concat([facts, pred[list(facts.columns)]], ignore_index=True)
+    return facts
 
 
 # The suffix folded into the run's methodology version (``kpis.methodology_version``) while the
