@@ -6094,3 +6094,49 @@ move no composite more than 0.77 points), and documented practice shares a missi
 (Barra USE4 notes 2011 p. 9; MSCI Quality Indexes Methodology May 2025 Appendix II p. 10). One display
 defect it exposed is fixed: the commodity card told APA (#1) and XOM their Valuation read revenue; it
 now names only the flows the stock's own score read. `research/2026-12-16-synthesis-filed-revenue-and-the-commodity-card.md`.
+
+## 2026-12-22 - Filed revenue reads a reorganised company's 10-Ks under its former registrant (XOM)
+**Area:** input data (the filed-revenue reader of the 2026-12-10 entry; no weight, formula, rule or
+threshold)
+
+**Changed:** `filed_revenue.load_facts` now joins `data/sec/pit/facts_predecessor.parquet` - each
+company's filings under the registrant it had before a holding-company reorganisation or redomicile -
+to `facts.parquet`, the same side file, read the same way, that `backtest_v2._load_facts` has joined
+since 2026-10-24 (not imported from it). The reader's rule, the six tags, the fragment guard and the
+switch are untouched; `tests/test_filed_revenue.py` still holds the reader to `pit_record` field by
+field. An absent or unreadable side file is no predecessors, never a failed run.
+
+**Evidence:** a documented failure. `facts.parquet` is fetched by today's CIK, and ExxonMobil files
+as ExxonMobil Holdings Corp (CIK 2115436) only from August 2026, so the cache held XOM's two 2026
+10-Qs (162 rows, the fewest of any established company) and none of Exxon Mobil Corp's 10-Ks. With
+quarters and no fiscal year the reader could form no twelve-month or annual revenue, and every
+switched page since 2026-12-10 has scored XOM - the S&P 500's largest energy company - with no
+EV/sales, no Beneish score and no 3-year revenue growth (the page said so: `NO_CURRENT_NOTE`). The
+filings are the company's own and were public when filed, which is the argument the 2026-10-24
+backtest decision rests on (`backtest_v2._load_facts` docstring). Measured
+(`research/measurements/2026-12-22-filed-revenue-predecessor.py`, all 503 tickers, as of today):
+joining the file changes **one ticker, XOM, every field empty -> filled**, and no other ticker's
+revenue field by any amount. XOM's filed figures check against Exxon's reported "Total revenues and
+other income": FY2024 $349.585B, FY2022 $413.680B; FY2025 $332.238B; twelve months to 2026-09-30
+$396.627B (nine months $314.319B + FY2025 - nine months 2025 $249.930B). The fragment guard passes
+it (gross profit $71.2B, the largest referee line). No return, IC or backtest figure is used.
+
+**Expected effect:** XOM gains EV/sales (Valuation, 10 of 100), 3-year revenue growth (Growth, 15)
+and its Beneish score (Quality, 8); the weights those had shared across its other metrics go back.
+No other stock's inputs move, so the composite's factor exposures move by one stock of 498 - not
+measured with a throwaway full run (it would rewrite the evidence files for one stock's sake); the
+02:00 run's numbers are read by the next session instead. The commodity card's Valuation sentence
+(`ctx.vf`) and the page's revenue note are computed from the stock's own figures and follow by
+construction. `kpis.methodology_version` does not move (`filed_revenue.VERSION_TAG` is unchanged).
+**Not fixed by this, and why:** APA, DTE and XEL file revenue under concepts outside the six tags
+(DTE and XEL under `RegulatedAndUnregulatedOperatingRevenue`; APA under none the concept census
+holds since 2021) - a tag question, left for research by the 2026-12-11 refusal; LHX's fiscal-2025
+revenue appears in the cache only on a 90-day period (start 2025-10-04, from the 10-K) carrying the
+full year's $21.865B - not yet traced to the filing itself - so no
+340-380-day figure exists for the reader to take; the banks are not scored on revenue.
+
+**Validated by:** `tests/test_filed_revenue.py` (two new tests: a reorganised filer whose 10-Ks sit
+only in the side file gets exactly the fields it would have with one registrant, and an absent or
+broken side file reads `facts.parquet` alone; the side file is asserted to be the backtest's);
+the measurement above. **Applied by:** 06:00 session, 2026-12-22. **Rollback:** revert the
+`load_facts` change; XOM's revenue metrics go back to empty, as on 2026-12-10..22.
