@@ -978,6 +978,47 @@ FIRST_PAINT_COPIES = tuple(FIRST_PAINT_RAW.values()) + ("hsum",)
 PROSE_KEYS = ("about", "industry")
 
 
+# Stocks per detail bucket, the target (plan/universe-expansion.md phase 1, bucketing step 1,
+# measured 2026-11-28: research/measurements/2026-11-28-detail-shard-buckets.py - ~32-stock runs
+# make a sheet with its peers read one file, a median 69 KB against 1,075 KB for the whole shard).
+DETAIL_BUCKET_SIZE = 32
+
+
+def detail_buckets(df: pd.DataFrame, size: int = DETAIL_BUCKET_SIZE) -> dict:
+    """Each stock's detail bucket: its sector cut into contiguous market-cap runs of about ``size``.
+
+    The peer table reads the five stocks nearest by market cap inside the sector (``_get_peers``),
+    which is always a contiguous window of the sector in market-cap order - so cutting that order into
+    runs puts a stock and its default peers in one bucket, or two at a run boundary. A ticker hash
+    would scatter them over five (the 2026-11-28 measurement). Rules, all fixed here and published as
+    the stock's ``db``, never re-derived by the page (row 0.8's rule): sectors in name order; within a
+    sector the peer rule's own column (``_mcap``, else ``_mc``), largest first, a missing value last,
+    ties by ticker; no market-cap column at all, no buckets; ``max(1, round(n / size))`` runs of near-equal length; buckets numbered from 0
+    across sectors. A stock with no sector gets no bucket."""
+    if df is None or df.empty or "Ticker" not in df.columns or "Sector" not in df.columns:
+        return {}
+    mcap_col = "_mcap" if "_mcap" in df.columns else ("_mc" if "_mc" in df.columns else None)
+    if mcap_col is None:
+        # No market cap, no peer order to follow: runs cut in ticker order would scatter every
+        # peer set (the first measurement of this function did exactly that, on a frame without
+        # `_mcap`). No bucket at all is the honest answer - the loader reads the whole shard.
+        return {}
+    out, nxt = {}, 0
+    for sector in sorted(s for s in df["Sector"].dropna().unique() if str(s).strip()):
+        grp = df[df["Sector"] == sector]
+        keys = []
+        for _, r in grp.iterrows():
+            m = pd.to_numeric(r.get(mcap_col), errors="coerce")
+            keys.append((pd.isna(m), -(m if pd.notna(m) else 0.0), str(r["Ticker"])))
+        keys.sort()
+        n = len(keys)
+        runs = max(1, int(round(n / size)))
+        for i, (_, _, t) in enumerate(keys):
+            out[t] = nxt + (i * runs) // n
+        nxt += runs
+    return out
+
+
 def _has_content(v) -> bool:
     """Is there anything here worth putting on the wire?
 
@@ -1496,6 +1537,8 @@ def prepare_dashboard_data(run_data: dict) -> str:
             grp = grp.sort_values(mcap_col, ascending=False, na_position="last")
         _sector_groups[sector] = grp[_peer_cols_present + [mcap_col]].copy() if mcap_col in grp.columns else grp[_peer_cols_present].copy()
 
+    _detail_buckets = detail_buckets(df)
+
     def _get_peers(ticker, sector, n=5):
         """Get n closest peers by market cap in the same sector."""
         grp = _sector_groups.get(sector)
@@ -1770,6 +1813,11 @@ def prepare_dashboard_data(run_data: dict) -> str:
 
         # --- Sector Peers ---
         detail["peers"] = _get_peers(ticker, row.get("Sector", ""))
+        # The stock's detail bucket (plan/universe-expansion.md phase 1, bucketing step 1): which
+        # part of the detail shard holds it once the shard is cut. Published, never re-derived by
+        # the page. Nothing reads it yet - step 2 is the loader; the shard is still one file.
+        if ticker in _detail_buckets:
+            detail["db"] = _detail_buckets[ticker]
         # There is no `self_metrics` block here (removed 2026-11-08). The peer table's nine
         # columns used to be built two ways: the open stock's own row from a precomputed
         # `self_metrics`, every peer's row from `buildPeerRow` in JS over `raw` + `financials`.
