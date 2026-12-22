@@ -6123,9 +6123,16 @@ it (gross profit $71.2B, the largest referee line). No return, IC or backtest fi
 
 **Expected effect:** XOM gains EV/sales (Valuation, 10 of 100), 3-year revenue growth (Growth, 15)
 and its Beneish score (Quality, 8); the weights those had shared across its other metrics go back.
-No other stock's inputs move, so the composite's factor exposures move by one stock of 498 - not
-measured with a throwaway full run (it would rewrite the evidence files for one stock's sake); the
-02:00 run's numbers are read by the next session instead. The commodity card's Valuation sentence
+No other stock's inputs move. **Measured offline on today's published run**
+(`research/measurements/2026-12-22-xom-rescored.py` and `.json`: same prices, config and regime; its
+controls first reproduce the run's own metrics on all eight revenue-reading columns and its 498
+composites and ranks exactly): XOM's EV/sales 1.68, 3-year revenue growth -7.1% a year, Beneish
+-2.71 (ROIC 12.39% -> 12.31%); Valuation 40.5 -> 44.2, Quality 57.9 -> 56.7, Growth 48.4 -> 46.8;
+composite 51.31 -> 51.64, **rank 230 -> 218**. Spearman of composites 0.99999; 16 ranks move (XOM
+and the 15 it passes), no top-25 change. **Factor exposures** (composite against each category,
+Spearman): every category within 0.0003 (growth -0.0492 -> -0.0494) - no step for the brief's lean
+series to read as drift. Not a throwaway full run: it would rewrite the evidence files for one
+stock's sake. The commodity card's Valuation sentence
 (`ctx.vf`) and the page's revenue note are computed from the stock's own figures and follow by
 construction. `kpis.methodology_version` does not move (`filed_revenue.VERSION_TAG` is unchanged).
 **Not fixed by this, and why:** APA, DTE and XEL file revenue under concepts outside the six tags
