@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "written_by": "scripts/data-run.ps1",
-  "run_date": "2026-12-21",
-  "run_timestamp": "2026-12-21T02:00:04.367070",
-  "run_id": "2aebaca6a413",
-  "git_sha": "cbf02fadeaa9a9bdb3a0b5e5880651d2a788d8f4",
+  "run_date": "2026-12-22",
+  "run_timestamp": "2026-12-22T02:00:04.641389",
+  "run_id": "e62e2ac52c07",
+  "git_sha": "07d93cebdcfa482f1ac3ceade14d7ec368abedf7",
   "methodology_version": "e7f02ac078ff",
-  "raw_sha256": "6f4c39edc0e5f75b3eabf1409542f1c028fc292fd1bfa1754d2b8eceb6b6689e",
+  "raw_sha256": "1a1cf6502ffb2c6142e3a1b6cd99622dd57532f8e1be52cf2ac176555cc6bdba",
   "universe_size": 498,
   "stocks_scored": 498,
   "gates": {
@@ -25,402 +25,402 @@
     {
       "rank": 1,
       "ticker": "APA",
-      "composite": 74.12,
+      "composite": 73.97,
       "sector": "Energy",
       "value_trap": false,
       "growth_trap": false,
-      "price": 40.28,
-      "price_date": "2026-12-18"
+      "price": 40.82,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 2,
       "ticker": "HST",
-      "composite": 73.3,
+      "composite": 72.74,
       "sector": "Real Estate",
       "value_trap": false,
       "growth_trap": false,
-      "price": 24.03,
-      "price_date": "2026-12-18"
+      "price": 23.85,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 3,
       "ticker": "EG",
-      "composite": 70.79,
+      "composite": 71.16,
       "sector": "Financials",
       "value_trap": false,
       "growth_trap": false,
-      "price": 389.61,
-      "price_date": "2026-12-18"
+      "price": 391.17,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 4,
-      "ticker": "EXPE",
-      "composite": 69.51,
+      "ticker": "BBY",
+      "composite": 69.42,
       "sector": "Consumer Discretionary",
       "value_trap": false,
       "growth_trap": false,
-      "price": 234.95,
-      "price_date": "2026-12-18"
+      "price": 91.88,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 5,
-      "ticker": "BBY",
-      "composite": 68.87,
+      "ticker": "EXPE",
+      "composite": 69.19,
       "sector": "Consumer Discretionary",
       "value_trap": false,
       "growth_trap": false,
-      "price": 95.92,
-      "price_date": "2026-12-18"
+      "price": 236.78,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 6,
+      "ticker": "CF",
+      "composite": 68.34,
+      "sector": "Materials",
+      "value_trap": false,
+      "growth_trap": false,
+      "price": 110.9,
+      "price_date": "2026-12-21"
+    },
+    {
+      "rank": 7,
       "ticker": "SNDK",
       "composite": 68.32,
       "sector": "Information Technology",
       "value_trap": false,
       "growth_trap": false,
-      "price": 92.32,
-      "price_date": "2026-12-18"
-    },
-    {
-      "rank": 7,
-      "ticker": "CF",
-      "composite": 68.12,
-      "sector": "Materials",
-      "value_trap": false,
-      "growth_trap": false,
-      "price": 108.95,
-      "price_date": "2026-12-18"
+      "price": 91.85,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 8,
       "ticker": "MPC",
-      "composite": 68.0,
+      "composite": 68.22,
       "sector": "Energy",
       "value_trap": false,
       "growth_trap": false,
-      "price": 359.81,
-      "price_date": "2026-12-18"
+      "price": 362.5,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 9,
       "ticker": "DXCM",
-      "composite": 67.81,
+      "composite": 67.77,
       "sector": "Health Care",
       "value_trap": false,
       "growth_trap": false,
-      "price": 79.15,
-      "price_date": "2026-12-18"
+      "price": 80.29,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 10,
       "ticker": "VLO",
+      "composite": 67.68,
+      "sector": "Energy",
+      "value_trap": false,
+      "growth_trap": false,
+      "price": 360.98,
+      "price_date": "2026-12-21"
+    },
+    {
+      "rank": 11,
+      "ticker": "PSX",
       "composite": 67.52,
       "sector": "Energy",
       "value_trap": false,
       "growth_trap": false,
-      "price": 357.36,
-      "price_date": "2026-12-18"
-    },
-    {
-      "rank": 11,
-      "ticker": "MU",
-      "composite": 67.43,
-      "sector": "Information Technology",
-      "value_trap": false,
-      "growth_trap": false,
-      "price": 806.37,
-      "price_date": "2026-12-18"
+      "price": 248.6,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 12,
-      "ticker": "PSX",
-      "composite": 66.72,
-      "sector": "Energy",
+      "ticker": "ES",
+      "composite": 67.25,
+      "sector": "Utilities",
       "value_trap": false,
       "growth_trap": false,
-      "price": 246.47,
-      "price_date": "2026-12-18"
+      "price": 68.85,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 13,
-      "ticker": "MAS",
-      "composite": 66.68,
-      "sector": "Industrials",
+      "ticker": "MU",
+      "composite": 67.23,
+      "sector": "Information Technology",
       "value_trap": false,
       "growth_trap": false,
-      "price": 77.47,
-      "price_date": "2026-12-18"
+      "price": 800.0,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 14,
-      "ticker": "ALL",
-      "composite": 66.6,
-      "sector": "Financials",
+      "ticker": "MAS",
+      "composite": 67.08,
+      "sector": "Industrials",
       "value_trap": false,
       "growth_trap": false,
-      "price": 256.24,
-      "price_date": "2026-12-18"
+      "price": 77.24,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 15,
-      "ticker": "ES",
-      "composite": 66.25,
-      "sector": "Utilities",
+      "ticker": "HAS",
+      "composite": 67.07,
+      "sector": "Consumer Discretionary",
       "value_trap": false,
       "growth_trap": false,
-      "price": 69.81,
-      "price_date": "2026-12-18"
+      "price": 105.07,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 16,
-      "ticker": "SWK",
-      "composite": 66.24,
-      "sector": "Industrials",
-      "value_trap": false,
-      "growth_trap": false,
-      "price": 99.47,
-      "price_date": "2026-12-18"
-    },
-    {
-      "rank": 17,
-      "ticker": "ED",
-      "composite": 66.23,
-      "sector": "Utilities",
-      "value_trap": false,
-      "growth_trap": false,
-      "price": 114.96,
-      "price_date": "2026-12-18"
-    },
-    {
-      "rank": 18,
-      "ticker": "EOG",
-      "composite": 66.19,
-      "sector": "Energy",
-      "value_trap": false,
-      "growth_trap": false,
-      "price": 141.44,
-      "price_date": "2026-12-18"
-    },
-    {
-      "rank": 19,
       "ticker": "ACGL",
-      "composite": 66.18,
+      "composite": 66.8,
       "sector": "Financials",
       "value_trap": false,
       "growth_trap": false,
-      "price": 100.19,
-      "price_date": "2026-12-18"
+      "price": 100.78,
+      "price_date": "2026-12-21"
     },
     {
-      "rank": 20,
-      "ticker": "TPR",
-      "composite": 66.1,
-      "sector": "Consumer Discretionary",
-      "value_trap": false,
-      "growth_trap": false,
-      "price": 121.13,
-      "price_date": "2026-12-18"
-    },
-    {
-      "rank": 21,
-      "ticker": "HAS",
-      "composite": 65.91,
-      "sector": "Consumer Discretionary",
-      "value_trap": false,
-      "growth_trap": false,
-      "price": 112.37,
-      "price_date": "2026-12-18"
-    },
-    {
-      "rank": 22,
+      "rank": 17,
       "ticker": "EXPD",
-      "composite": 65.57,
+      "composite": 66.72,
       "sector": "Industrials",
       "value_trap": false,
       "growth_trap": false,
-      "price": 199.45,
-      "price_date": "2026-12-18"
+      "price": 199.27,
+      "price_date": "2026-12-21"
     },
     {
-      "rank": 23,
+      "rank": 18,
+      "ticker": "ALL",
+      "composite": 66.48,
+      "sector": "Financials",
+      "value_trap": false,
+      "growth_trap": false,
+      "price": 257.79,
+      "price_date": "2026-12-21"
+    },
+    {
+      "rank": 19,
+      "ticker": "ED",
+      "composite": 66.45,
+      "sector": "Utilities",
+      "value_trap": false,
+      "growth_trap": false,
+      "price": 114.75,
+      "price_date": "2026-12-21"
+    },
+    {
+      "rank": 20,
+      "ticker": "SWK",
+      "composite": 66.37,
+      "sector": "Industrials",
+      "value_trap": false,
+      "growth_trap": false,
+      "price": 99.77,
+      "price_date": "2026-12-21"
+    },
+    {
+      "rank": 21,
+      "ticker": "EOG",
+      "composite": 65.94,
+      "sector": "Energy",
+      "value_trap": false,
+      "growth_trap": false,
+      "price": 143.57,
+      "price_date": "2026-12-21"
+    },
+    {
+      "rank": 22,
       "ticker": "DECK",
-      "composite": 65.34,
+      "composite": 65.81,
       "sector": "Consumer Discretionary",
       "value_trap": false,
       "growth_trap": false,
-      "price": 75.7,
-      "price_date": "2026-12-18"
+      "price": 75.68,
+      "price_date": "2026-12-21"
+    },
+    {
+      "rank": 23,
+      "ticker": "HIG",
+      "composite": 65.56,
+      "sector": "Financials",
+      "value_trap": false,
+      "growth_trap": false,
+      "price": 125.59,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 24,
       "ticker": "NTAP",
-      "composite": 65.07,
+      "composite": 65.4,
       "sector": "Information Technology",
       "value_trap": false,
       "growth_trap": false,
-      "price": 198.07,
-      "price_date": "2026-12-18"
+      "price": 198.4,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 25,
-      "ticker": "HIG",
-      "composite": 64.72,
-      "sector": "Financials",
-      "value_trap": false,
-      "growth_trap": false,
-      "price": 124.31,
-      "price_date": "2026-12-18"
-    },
-    {
-      "rank": 26,
       "ticker": "ALLE",
-      "composite": 64.56,
+      "composite": 65.03,
       "sector": "Industrials",
       "value_trap": false,
       "growth_trap": false,
-      "price": 181.35,
-      "price_date": "2026-12-18"
+      "price": 180.44,
+      "price_date": "2026-12-21"
+    },
+    {
+      "rank": 26,
+      "ticker": "IT",
+      "composite": 64.69,
+      "sector": "Information Technology",
+      "value_trap": false,
+      "growth_trap": false,
+      "price": 170.57,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 27,
-      "ticker": "IT",
-      "composite": 64.4,
-      "sector": "Information Technology",
+      "ticker": "TRV",
+      "composite": 64.68,
+      "sector": "Financials",
       "value_trap": false,
       "growth_trap": false,
-      "price": 174.4,
-      "price_date": "2026-12-18"
+      "price": 379.08,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 28,
-      "ticker": "CAH",
-      "composite": 64.2,
-      "sector": "Health Care",
+      "ticker": "TPR",
+      "composite": 64.67,
+      "sector": "Consumer Discretionary",
       "value_trap": false,
       "growth_trap": false,
-      "price": 268.2,
-      "price_date": "2026-12-18"
+      "price": 123.14,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 29,
-      "ticker": "TRV",
-      "composite": 64.19,
-      "sector": "Financials",
-      "value_trap": false,
-      "growth_trap": false,
-      "price": 380.27,
-      "price_date": "2026-12-18"
-    },
-    {
-      "rank": 30,
-      "ticker": "CL",
-      "composite": 64.13,
-      "sector": "Consumer Staples",
-      "value_trap": false,
-      "growth_trap": false,
-      "price": 95.2,
-      "price_date": "2026-12-18"
-    },
-    {
-      "rank": 31,
       "ticker": "CMCSA",
-      "composite": 64.08,
+      "composite": 64.36,
       "sector": "Communication Services",
       "value_trap": false,
       "growth_trap": false,
-      "price": 26.62,
-      "price_date": "2026-12-18"
+      "price": 26.23,
+      "price_date": "2026-12-21"
     },
     {
-      "rank": 32,
-      "ticker": "EVRG",
-      "composite": 64.06,
-      "sector": "Utilities",
-      "value_trap": false,
-      "growth_trap": false,
-      "price": 81.52,
-      "price_date": "2026-12-18"
-    },
-    {
-      "rank": 33,
+      "rank": 30,
       "ticker": "HPQ",
-      "composite": 64.0,
+      "composite": 64.27,
       "sector": "Information Technology",
       "value_trap": false,
       "growth_trap": false,
-      "price": 29.85,
-      "price_date": "2026-12-18"
+      "price": 31.09,
+      "price_date": "2026-12-21"
     },
     {
-      "rank": 34,
+      "rank": 31,
       "ticker": "ADBE",
-      "composite": 63.92,
+      "composite": 64.16,
       "sector": "Information Technology",
       "value_trap": true,
       "growth_trap": false,
-      "price": 205.09,
-      "price_date": "2026-12-18"
+      "price": 202.61,
+      "price_date": "2026-12-21"
     },
     {
-      "rank": 35,
+      "rank": 32,
       "ticker": "GDDY",
-      "composite": 63.73,
+      "composite": 64.02,
       "sector": "Information Technology",
       "value_trap": false,
       "growth_trap": false,
-      "price": 101.95,
-      "price_date": "2026-12-18"
+      "price": 101.27,
+      "price_date": "2026-12-21"
     },
     {
-      "rank": 36,
-      "ticker": "AIZ",
-      "composite": 63.6,
-      "sector": "Financials",
+      "rank": 33,
+      "ticker": "EVRG",
+      "composite": 63.97,
+      "sector": "Utilities",
       "value_trap": false,
       "growth_trap": false,
-      "price": 299.92,
-      "price_date": "2026-12-18"
+      "price": 82.46,
+      "price_date": "2026-12-21"
     },
     {
-      "rank": 37,
+      "rank": 34,
+      "ticker": "CAH",
+      "composite": 63.85,
+      "sector": "Health Care",
+      "value_trap": false,
+      "growth_trap": false,
+      "price": 270.18,
+      "price_date": "2026-12-21"
+    },
+    {
+      "rank": 35,
       "ticker": "NUE",
-      "composite": 63.59,
+      "composite": 63.76,
       "sector": "Materials",
       "value_trap": false,
       "growth_trap": false,
-      "price": 266.66,
-      "price_date": "2026-12-18"
+      "price": 265.7,
+      "price_date": "2026-12-21"
+    },
+    {
+      "rank": 36,
+      "ticker": "CL",
+      "composite": 63.73,
+      "sector": "Consumer Staples",
+      "value_trap": false,
+      "growth_trap": false,
+      "price": 94.53,
+      "price_date": "2026-12-21"
+    },
+    {
+      "rank": 37,
+      "ticker": "AIZ",
+      "composite": 63.51,
+      "sector": "Financials",
+      "value_trap": false,
+      "growth_trap": false,
+      "price": 300.49,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 38,
       "ticker": "FDX",
-      "composite": 63.21,
+      "composite": 63.34,
       "sector": "Industrials",
       "value_trap": false,
       "growth_trap": false,
-      "price": 301.16,
-      "price_date": "2026-12-18"
+      "price": 303.07,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 39,
-      "ticker": "WSM",
-      "composite": 62.81,
-      "sector": "Consumer Discretionary",
+      "ticker": "SJM",
+      "composite": 63.24,
+      "sector": "Consumer Staples",
       "value_trap": false,
       "growth_trap": false,
-      "price": 182.16,
-      "price_date": "2026-12-18"
+      "price": 124.48,
+      "price_date": "2026-12-21"
     },
     {
       "rank": 40,
-      "ticker": "CNC",
-      "composite": 62.38,
-      "sector": "Health Care",
+      "ticker": "TGT",
+      "composite": 62.68,
+      "sector": "Consumer Staples",
       "value_trap": false,
       "growth_trap": false,
-      "price": 62.35,
-      "price_date": "2026-12-18"
+      "price": 159.19,
+      "price_date": "2026-12-21"
     }
   ]
 }
