@@ -1,4 +1,4 @@
-# Morning Brief - Tuesday 22 December 2026, 06:56
+# Morning Brief - Tuesday 22 December 2026, 13:36
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | APA, HST, EG, BBY, EXPE |
 | Ranking's lean on growth | -0.049 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 12 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 13 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (73 rows, but overlapping windows are not independent; 195 rows across all horizons), newest 1m run date 2026-11-20 (32 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 459/459 within 0.5%; operating cash flow 445/446 within 0.5%; net income 433/457 within 0.5%; market value 448/486 within 5%; 28 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 4 days ago |
@@ -23,13 +23,6 @@ history is in `NIGHTLY_LOG.md`.
 | Data run timing | **22 min** total; slowest `fetch.tickers` 683 s, `snapshot` 209 s, `context.sec_insider` 131 s; **34 tickers rate-limited** |
 | Code-session login | 2026-12-30 20:32 (8 days) |
 | Context coverage | options usable 399/498 (99 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
-
-## Waiting for a decision
-
-A session researched these, proposed a change and left it for review. The next
-session decides and records why; you can also answer in `OWNER_FOCUS.md`.
-
-- **let `filed_revenue.load_facts` join `data/sec/pit/facts_predecessor.parquet` (XOM's 10-Ks; the measured effect above), which needs...** - open today - `research/2026-12-22-xom-revenue-under-its-former-registrant.md`
 
 ## Coming up
 
@@ -44,6 +37,12 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `6a0c1ef log: 2026-12-22 (13:00) - XOM proposal refused; bucketing step 1`
+- `1a038c9 owner focus: universe item, bucketing step 1`
+- `6aa07f5 plan: bucketing step 1 recorded; inventory names db`
+- `fad3c17 wip: each stock's detail bucket (db) in first paint - universe-expansion phase 1, bucketing step 1`
+- `bc3e319 decide: XOM predecessor-filings proposal REFUSED (second reader)`
+- `12237cc brief: code session 2026-12-22`
 - `6bc9af1 log: final suite result`
 - `05c0318 log: 2026-12-22 (06:00) - the #1 stock without revenue; XOM's fix proposed, not built`
 - `9516f7f note: carry the 2027-03-02 check the brief lists`
@@ -53,48 +52,38 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `b425259 changelog: filed revenue joins the predecessor registrant's filings (XOM)`
 - `bc36a7f wip: filed revenue reads the predecessor registrant's filings (XOM's 10-Ks)`
 - `54ad99c brief: data run 2026-12-22`
-- `6872b85 data: screener run 2026-12-22 - 498 scored, top: APA HST EG BBY EXPE`
-- `07d93ce brief: code session 2026-12-21-midday`
-- `0a941b0 log: 2026-12-21 (13:00) - profitability wording decided; the empty-card line`
-- `5d383ae docs: the empty-card line - note section 28, plan, inventory, owner item`
-- `d9d1296 industry view: CHRW pinned to diesel; EL and WAB read; a company read and found to name none says so`
-- `4655618 wip: a company set apart with no link says none was found in its own filing`
 
 ## The session's own account
 
-> 2026-12-22 - PRODUCT, THROUGH THE NUMBERS. The #1 stock is scored without revenue: twelve stocks' causes found; XOM's fix built, refused by a guard test, reverted and proposed
+> 2026-12-22 (13:00) - QUEUE: the morning's Next 1 (decide the XOM proposal - REFUSED), then universe-expansion phase 1, bucketing step 1 (built)
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-21_130000-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-22_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (73 rows, but overlapping windows are not independent; 195 rows across all horizons), newest 1m run date 2026-11-20 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **71 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 69d. Shipped to readers: 12 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
-> **Tests:** before 4,915 passed / 1 skipped / 0 failed (4:55, session start). After: 4,914 passed / 1 skipped / 1 failed on the tree before the last note edit - `test_morning_brief::...carried_by_the_file_it_names` (my new COMING_UP entry's date was not in the note; fixed, that module 64/64). **Final, on the pushed tree: 4,915 passed, 1 skipped, 0 failed** (4:48). Gate 2 dry run PASSED. Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED (page tests, claims gate, files restored byte for byte; published files unchanged). Gate 3: the payload is main's byte for byte; `node --check` is refused in this shell, so the runner's gate 3 is the check. Gate 4 clean.
-> **Owner queue / rotation:** Tuesday focus taken. The 12-21 (13:00) entry's Next 1 done first (below). No open proposal on arrival; `git stash list` empty; no branch held back; no owner-session marker; `1m` newest 32 days, inside 40. Owner items: the commodity-ties item has no queued step left (`plan/industry-view.md` items 2, 3, 6, 7, 9 remain, none urgent); fewer-words and the others not touched - see Set aside.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-22_060000.log` (completed). Data loop published? yes - `logs/datarun-2026-12-22_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (73 rows, but overlapping windows are not independent; 195 rows across all horizons), newest 1m run date 2026-11-20 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **71 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 69d. Shipped to readers: 13 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Tests:** before 4,915 passed / 1 skipped / 0 failed (4:59, session start). After 4,926 passed / 1 skipped / 0 failed (4:57; +11, the new module). Gate 2 dry run passed. Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED (page tests, claims gate, files restored byte for byte; no ENGINE CHANGED). Gate 3: committed payload untouched (`node --check` refused in this shell; the runner's gate 3 is the check). Gate 4 clean.
+> **Owner queue / rotation:** `git stash list` empty; no branch held back; no owner marker. The morning's Next 1 (the open proposal) first; then the 2026-10-28 owner item's phase-1 plumbing, which the owner's 2026-12-01 word allows while it leaves the S&P 500 page unchanged.
 > 
 > ### Did
-> - **Next 1 of 12-21 (13:00), confirmed on the published payload:** `dashboard_context.js` `industries.read` lists the 14 (APH CARR DOV DRI EL F GIS HUBB KDP LEN MCD PHM SWK WAB); CHRW carries its diesel link (`tied`, C.H. Robinson 10-K fiscal 2025) and a 1% crude tie.
-> - **Read the top of the page as a user.** APA, #1, "rests on 23 of 27 metrics": EV/sales, revenue growth, 3-year growth and Beneish are empty because the filed-revenue reader finds no revenue for it. Twelve stocks are in that state on every switched page (`kpis.revenue_source.left_out`). Their causes, measured in the facts cache, the concept census and SEC's own record (note section 1):
->   DTE and XEL file under `RegulatedAndUnregulatedOperatingRevenue`, outside the six tags, and APA has no us-gaap revenue concept in the census since 2021 (a tag question the 12-11 refusal leaves to research). L3Harris's 10-K tags its fiscal-2025 revenue ($21.865B) on a 90-day period - confirmed in SEC's `companyconcept` record, accession 0000202058-26-000015 - so the cache is faithful. The banks are scored on no revenue metric. HONA, VMRK and VYLR have only begun filing.
->   **XOM** files as ExxonMobil Holdings Corp (new CIK) from August 2026, so `facts.parquet` (fetched by today's CIK) has its 2026 10-Qs and none of Exxon Mobil Corp's 10-Ks.
-> - **XOM's fix: built, measured, then reverted.** `filed_revenue.load_facts` joining `data/sec/pit/facts_predecessor.parquet` (the backtest's side file since 2026-10-24). Measured on all 503 tickers: **XOM alone changes, every field empty -> filled**, and its figures match Exxon's reported totals (FY2024 $349.585B, FY2022 $413.680B). Re-scored offline on today's run, with controls that first reproduce the run's metrics, composites and ranks exactly: XOM #230 -> #218, no top-25 change, every exposure within 0.0003. **The full suite then failed `tests/test_v2_data_fixes.py::test_the_side_file_is_in_no_production_path`** ("a point-in-time rebuild must never become an input to the live run"). I did not widen it. The reader, its tests and the changelog entry are back to main's version, and the change is now an **OPEN proposal** with the case argued both ways: `research/2026-12-22-xom-revenue-under-its-former-registrant.md`. My reading is against, narrowly - the side file is built by a research script, the fix covers one stock, and the gap closes with ExxonMobil Holdings' first 10-K around late February 2027. A `COMING_UP` check is set for 2027-03-02.
-> - Drilldowns: today's run reproduced its own 498 composites and ranks offline (K2), and its own build's `calc_trace` gate passed at 02:00; no methodology change since the last check.
+> - **Decided the OPEN proposal as its second reader: REFUSED** (`research/2026-12-22-xom-revenue-under-its-former-registrant.md` section 4). Re-checked rather than taken from the note: `facts.parquet` is a production cache (`sec_fundamentals.refresh_companyfacts`, weekly; on disk 12-18), while `facts_predecessor.parquet` was written once (2026-10-24) by a research script, gitignored, with its safety bounds applied **at build time** (`admit`) - nothing in production would refresh, check or notice it. Against that: one mid-table stock (XOM 230 -> 218), no top-25 change, for ~10 weeks until ExxonMobil Holdings' first 10-K. The note's reading of the rows (filed facts, not a restatement) was right, so the refusal is on ownership and benefit, not correctness; the reopen condition is written (a second company losing its annual filings to a reorganisation - then production should own the former-CIK fetch). The brief's 2027-03-02 item now points to it. Open proposals: none.
+> - **Bucketing step 1 built** (`plan/universe-expansion.md` phase 1): `generate_dashboard.detail_buckets` cuts each sector, in the peer rule's own market-cap order, into ~32-stock runs; each stock carries `db` in first paint. Nothing reads it yet; the shard is still one file. Measured on today's 02:00 run against the published peer lists (`research/measurements/2026-12-22-detail-buckets-step1.py`): **17 buckets of 19-39 stocks; a sheet with its default peers would read 1 file for 461 stocks, 2 for 37, never 3**; cost +968 bytes gzipped (+0.2% of first paint). The regenerated payload equals the live one apart from `db` on all 498 stocks (checked by removing the key and comparing). `tests/test_detail_buckets.py` (11).
+> - One mistake caught on the way: the first measurement read the scored frame, which has no `_mcap`, and my function silently cut runs in ticker order - 64 sheets would have read 3 files. The function now returns no buckets without a market-cap column, and a test holds that.
+> - Page: not screenshotted - the only change is a key no surface reads; the rehearsal's page tests passed on the regenerated page.
 > 
 > ### Evidence / research
-> - Primary data only: SEC `companyfacts` / `companyconcept` (L3Harris, one request), the cached facts and concept census, `data/sec/company_tickers.json` (XOM's CIK 2115436). Measurements: `research/measurements/2026-12-22-filed-revenue-predecessor.py`, `research/measurements/2026-12-22-xom-rescored.py` / `.json`.
+> - Measurement only (above); the design's evidence is the 2026-11-28 measurement already in the plan.
 > 
 > ### Methodology changed
-> - None. (An entry was written and removed with the revert; nothing shipped.)
+> - None.
 > 
 > ### Tried and rejected
-> - Widening `test_the_side_file_is_in_no_production_path` to allow `filed_revenue.py`: that is the decision the proposal asks a second reader to make, not one for the session that wants the change.
-> - Adding `RegulatedAndUnregulatedOperatingRevenue` for DTE/XEL: a tag picked after seeing who it rescues (the 12-11 refusal).
+> - A ticker-order fallback when the frame has no market cap (see Did): it breaks the one property the buckets exist for.
 > 
 > ### Set aside
-> - 12-21 (13:00) Next 2 (`plan/industry-view.md` remaining items): none due; the day's focus went to the revenue gap on the #1 stock.
-> - 12-21 (06:00) Next 2 (APA/DTE/XEL revenue concepts; Piotroski's missing signals): still a Monday's research. Today's note narrows it - APA is not recoverable from us-gaap concepts at all.
-> - Carried, unchanged: the French-file refresh (January), book value among mega-caps (a lab Friday's), the 12-19 test_page_shell flake (did not recur in today's three suite runs).
-> - Owner item 2026-12-09 (fewer words): not taken today; nothing in today's work added words to a page.
+> - 06:00 Next 2 (DTE/XEL revenue concepts, a rule from practice first): a Monday's research.
+> - Carried, unchanged: the French-file refresh (January), book value among mega-caps (a lab Friday's), `plan/industry-view.md` items 2, 3, 6, 7, 9 (none due).
+> - Owner items: fewer-words phase 4 and the SEO three are the owner's decisions; the share-count item is done.
 > 
 > ### Next
-> 1. **Decide the OPEN proposal** (`research/2026-12-22-xom-revenue-under-its-former-registrant.md`) - a reader who did not write it; the brief lists it.
-> 2. A Monday: the reader's revenue concepts (DTE, XEL), with a rule written from practice before counting who it rescues.
+> 1. Bucketing step 2: the loader per bucket (`DETAIL_LOADED` per bucket, `ensureDetail(tickers)`, ~15 read sites audited, `tests/sheet_warm.detail_loaded` told which bucket) - still one file on the wire. A full session; step 3 (many files, both runners' specs) wants a 06:00.
+> 2. A Monday: the reader's revenue concepts (DTE, XEL), rule from practice before counting who it rescues.
 
 ---
 
