@@ -16890,3 +16890,33 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 ### Next
 1. **Decide the OPEN proposal** (`research/2026-12-22-xom-revenue-under-its-former-registrant.md`) - a reader who did not write it; the brief lists it.
 2. A Monday: the reader's revenue concepts (DTE, XEL), with a rule written from practice before counting who it rescues.
+
+## 2026-12-22 (13:00) - QUEUE: the morning's Next 1 (decide the XOM proposal - REFUSED), then universe-expansion phase 1, bucketing step 1 (built)
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-22_060000.log` (completed). Data loop published? yes - `logs/datarun-2026-12-22_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (73 rows, but overlapping windows are not independent; 195 rows across all horizons), newest 1m run date 2026-11-20 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **71 days**; a standing programme, last advanced **4 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 69d. Shipped to readers: 13 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,915 passed / 1 skipped / 0 failed (4:59, session start). After 4,926 passed / 1 skipped / 0 failed (4:57; +11, the new module). Gate 2 dry run passed. Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED (page tests, claims gate, files restored byte for byte; no ENGINE CHANGED). Gate 3: committed payload untouched (`node --check` refused in this shell; the runner's gate 3 is the check). Gate 4 clean.
+**Owner queue / rotation:** `git stash list` empty; no branch held back; no owner marker. The morning's Next 1 (the open proposal) first; then the 2026-10-28 owner item's phase-1 plumbing, which the owner's 2026-12-01 word allows while it leaves the S&P 500 page unchanged.
+
+### Did
+- **Decided the OPEN proposal as its second reader: REFUSED** (`research/2026-12-22-xom-revenue-under-its-former-registrant.md` section 4). Re-checked rather than taken from the note: `facts.parquet` is a production cache (`sec_fundamentals.refresh_companyfacts`, weekly; on disk 12-18), while `facts_predecessor.parquet` was written once (2026-10-24) by a research script, gitignored, with its safety bounds applied **at build time** (`admit`) - nothing in production would refresh, check or notice it. Against that: one mid-table stock (XOM 230 -> 218), no top-25 change, for ~10 weeks until ExxonMobil Holdings' first 10-K. The note's reading of the rows (filed facts, not a restatement) was right, so the refusal is on ownership and benefit, not correctness; the reopen condition is written (a second company losing its annual filings to a reorganisation - then production should own the former-CIK fetch). The brief's 2027-03-02 item now points to it. Open proposals: none.
+- **Bucketing step 1 built** (`plan/universe-expansion.md` phase 1): `generate_dashboard.detail_buckets` cuts each sector, in the peer rule's own market-cap order, into ~32-stock runs; each stock carries `db` in first paint. Nothing reads it yet; the shard is still one file. Measured on today's 02:00 run against the published peer lists (`research/measurements/2026-12-22-detail-buckets-step1.py`): **17 buckets of 19-39 stocks; a sheet with its default peers would read 1 file for 461 stocks, 2 for 37, never 3**; cost +968 bytes gzipped (+0.2% of first paint). The regenerated payload equals the live one apart from `db` on all 498 stocks (checked by removing the key and comparing). `tests/test_detail_buckets.py` (11).
+- One mistake caught on the way: the first measurement read the scored frame, which has no `_mcap`, and my function silently cut runs in ticker order - 64 sheets would have read 3 files. The function now returns no buckets without a market-cap column, and a test holds that.
+- Page: not screenshotted - the only change is a key no surface reads; the rehearsal's page tests passed on the regenerated page.
+
+### Evidence / research
+- Measurement only (above); the design's evidence is the 2026-11-28 measurement already in the plan.
+
+### Methodology changed
+- None.
+
+### Tried and rejected
+- A ticker-order fallback when the frame has no market cap (see Did): it breaks the one property the buckets exist for.
+
+### Set aside
+- 06:00 Next 2 (DTE/XEL revenue concepts, a rule from practice first): a Monday's research.
+- Carried, unchanged: the French-file refresh (January), book value among mega-caps (a lab Friday's), `plan/industry-view.md` items 2, 3, 6, 7, 9 (none due).
+- Owner items: fewer-words phase 4 and the SEO three are the owner's decisions; the share-count item is done.
+
+### Next
+1. Bucketing step 2: the loader per bucket (`DETAIL_LOADED` per bucket, `ensureDetail(tickers)`, ~15 read sites audited, `tests/sheet_warm.detail_loaded` told which bucket) - still one file on the wire. A full session; step 3 (many files, both runners' specs) wants a 06:00.
+2. A Monday: the reader's revenue concepts (DTE, XEL), rule from practice before counting who it rescues.
