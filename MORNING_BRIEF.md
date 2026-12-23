@@ -1,4 +1,4 @@
-# Morning Brief - Wednesday 23 December 2026, 02:24
+# Morning Brief - Wednesday 23 December 2026, 06:49
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -8,14 +8,14 @@ history is in `NIGHTLY_LOG.md`.
 | | |
 |---|---|
 | Data run (2 AM) | **refused by its publish gates (published-claims check failed)** - last ran today |
-| Code session (latest) | **completed** - last ran today |
+| Code session (latest) | **held back by its gates (work kept on its branch, not on main)** - last ran today |
 | Dashboard data from | 2026-12-22 02:00 |
 | Stocks scored | 498 |
 | With a price | 498/498 |
 | With an analyst target | 496/498 |
 | Top 5 | APA, HST, EG, BBY, EXPE |
 | Ranking's lean on growth | -0.049 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 13 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 12 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (73 rows, but overlapping windows are not independent; 195 rows across all horizons), newest 1m run date 2026-11-20 (33 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 457/457 within 0.5%; operating cash flow 443/444 within 0.5%; net income 431/455 within 0.5%; market value 446/484 within 5%; 28 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 5 days ago |
@@ -37,9 +37,17 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - Refusing to publish. The live site keeps the last good version.
 - Run discarded: published-claims check failed - fix the generator, not the file.
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
+- GATE 1 tests: FAIL (=========================== short test summary info =========================== FAILED tests/test_phone_pass.py::test_on_a_phone_the_summary_folds_two_groups_and_never_read_with_care 1 failed, 4929 passed, 1 skipped, 408 warnings in 290.59s (0:04:50))
+- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-12-23_060000.gate1.txt
+- GATE 1 attribution: 1 new, 0 inherited from a main that was already red.
+- new: tests/test_phone_pass.py::test_on_a_phone_the_summary_folds_two_groups_and_never_read_with_care
+- SHIP GATES FAILED: tests. Not merging.
+- Work pushed to nightly/2026-12-23 for inspection. origin/main verified clean (reverted if the earlier push had reached it).
+- Run finished with failing gates - see above.
 
 ## What changed in the repo
 
+- `f8140ce brief: data run 2026-12-23`
 - `ef46164 brief: code session 2026-12-22-midday`
 - `6a0c1ef log: 2026-12-22 (13:00) - XOM proposal refused; bucketing step 1`
 - `1a038c9 owner focus: universe item, bucketing step 1`
@@ -54,7 +62,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `9a49e18 changelog: LHX's 90-day full-year tag traced to SEC's own record`
 - `69ff55a measure: today's run rescored with XOM's filed revenue (230 -> 218, exposures within 0.0003)`
 - `b425259 changelog: filed revenue joins the predecessor registrant's filings (XOM)`
-- `bc36a7f wip: filed revenue reads the predecessor registrant's filings (XOM's 10-Ks)`
 
 ## The session's own account
 
