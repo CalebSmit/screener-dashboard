@@ -39,3 +39,25 @@ SHOW_ROW_SCORES_JS = """() => {
 
 def show_row_scores(page) -> str:
     return page.evaluate(SHOW_ROW_SCORES_JS)
+
+
+# Scroll a control inside the stock sheet into view and wait until the sheet's header has folded
+# (2026-12-23). Scrolling the sheet's body past 140px folds the header to one line on the next
+# animation frame (`sheetCompact`), which moves everything below it up - measured 161px for the
+# summary's "Show what changed and context" at 375px, against a 44px button. `page.click` scrolls
+# the target into view, computes a point and then dispatches; on a loaded machine the fold can land
+# in between and the tap hits whatever moved under the point instead
+# (`test_on_a_phone_the_summary_folds_two_groups_and_never_read_with_care`, gate 1 on 12-23, never
+# seen alone). Call this first; the click then needs no scroll and the point stays put.
+SETTLE_IN_SHEET_JS = """sel => new Promise(res => {
+    const e = document.querySelector(sel);
+    if (!e) return res(false);
+    e.scrollIntoView({block: 'center'});
+    requestAnimationFrame(() => requestAnimationFrame(() => res(true)));
+})"""
+
+
+def bring_into_view(page, selector: str) -> None:
+    assert page.evaluate(SETTLE_IN_SHEET_JS, selector), f"{selector} is not on the page"
+    # the fold may move the target off-centre but never out of view; re-centre once it has folded
+    assert page.evaluate(SETTLE_IN_SHEET_JS, selector)

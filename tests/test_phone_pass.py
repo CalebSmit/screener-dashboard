@@ -391,6 +391,9 @@ def test_on_a_phone_the_summary_folds_two_groups_and_never_read_with_care(browse
             assert got["btn"] is None, "a button with nothing behind it"
             return
         assert not any(got["folded"]) and got["btn"] == "Show what changed and context"
+        # let the sheet's header fold before tapping, or the tap can land on what moved (tests/phone.py)
+        from tests import phone as phone_taps
+        phone_taps.bring_into_view(page, "#summary-more-m")
         page.click("#summary-more-m")
         after = page.evaluate("""() => [[...document.querySelectorAll('#modal-summary-body p.summary-fold')].every(e => e.getClientRects().length > 0),
             document.getElementById('summary-more-m').textContent, document.getElementById('summary-more-m').getAttribute('aria-expanded')]""")
