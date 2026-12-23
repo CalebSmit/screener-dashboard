@@ -58,16 +58,20 @@ def settle(page) -> str:
 # opened before it lands draws its category workings as "Loading the sector percentiles…" and the
 # loader redraws them - a test that reads a metric row, a percentile or an unscored category's
 # reason right after opening a sheet is reading a race unless it waits for this first.
-DETAIL_JS = """() => {
+DETAIL_JS = """(tickers) => {
     if (typeof ensureDetail !== 'function') return 'absent';
-    return ensureDetail().then(ok => ok ? 'loaded' : 'failed');
+    return ensureDetail(tickers || undefined).then(ok => ok ? 'loaded' : 'failed');
 }"""
 
 
-def detail_loaded(page) -> str:
+def detail_loaded(page, tickers=None) -> str:
     """Wait for dashboard_detail.js to land on `page` (asking for it if nothing has yet). Returns
     'loaded', or 'absent' on a page that has no shard. A failed load fails the test: the tests
-    that call this read what the file carries."""
-    state = page.evaluate(DETAIL_JS)
+    that call this read what the file carries.
+
+    Since 2026-12-23 the page keeps the shard's state per bucket (`plan/universe-expansion.md`
+    phase 1, step 2): name `tickers` to wait only for the files holding those stocks; leave it out
+    to wait for every file, which is what every caller wanted while there is one."""
+    state = page.evaluate(DETAIL_JS, list(tickers) if tickers else None)
     assert state in ("loaded", "absent"), f"dashboard_detail.js did not load (state {state!r})"
     return state

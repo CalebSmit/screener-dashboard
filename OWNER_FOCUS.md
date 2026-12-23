@@ -397,6 +397,10 @@ median 69 KB, and stays there however large the universe grows. **Next in phase 
 in four steps (`plan/universe-expansion.md`). **2026-12-22 (13:00):** step 1 built - each stock carries
 its bucket (`db`, +1 KB gzipped); on today's run a sheet with its peers would read one of 17 files
 for 461 stocks and two for 37. Nothing reads it yet; step 2 is the loader.
+  **2026-12-23 (06:00):** step 2 built - the page keeps the detail file's state per bucket, and a
+  sheet, its peer table and the reporting calendar ask only for the buckets their stocks sit in. Still
+  one file on the wire, so nothing a reader sees changed. Step 3 (one file per bucket) changes the data
+  loop's publish list and wants a 06:00 session of its own.
   **2026-12-01, owner: phase 2 onward waits for his word** - *"i plan to widen the universe in a few
   months i think. once i am fully happy with how this is going."* The 2026-11-21 "pause is lifted"
   above no longer stands: no shadow run of the S&P 400 + 600 and nothing published beyond the

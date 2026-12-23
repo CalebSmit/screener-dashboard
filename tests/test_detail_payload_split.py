@@ -220,18 +220,19 @@ def test_the_file_is_not_fetched_before_first_paint(html):
     start = html.index("renderKPIs();")
     block = html[start:html.index("</script>", start)]
     assert "loadContext(" in block, "the start-up block is no longer where the context is loaded"
-    assert "loadDetail(" not in block, (
+    assert "loadDetail(" not in block and "requestDetail(" not in block, (
         "dashboard_detail.js is fetched from the page's start-up block - that puts the weight "
         "back on the critical path, which is the thing the split removed")
     about = html[html.index("function renderAbout"):]
-    assert "loadDetail(" in about[:about.index("function toggleAbout")]
+    # 2026-12-23: it asks for its own stock's bucket and its peers' (plan/universe-expansion.md step 2)
+    assert "requestDetail(" in about[:about.index("function toggleAbout")]
 
 
 def test_the_loader_merges_into_stock_detail_so_existing_readers_need_no_change(html):
     loader = html[html.index("function loadDetail"):]
     loader = loader[:loader.index("function loadContext")]
     assert "Object.assign(D.stock_detail[t], P[t])" in loader
-    assert "DETAIL_LOADED = true" in loader
+    assert "DETAIL_FILES[src] = 'loaded'" in loader    # per file since 2026-12-23
 
 
 def test_the_loader_cannot_request_the_file_twice(html):
@@ -240,7 +241,8 @@ def test_the_loader_cannot_request_the_file_twice(html):
     loader = loader[:loader.index("function loadContext")]
     # 2026-11-26: and not from inside a failed load's own redraw (DETAIL_NO_RETRY), which retried
     # in a tight loop (tests/test_percentiles_in_detail_shard.py) - a stricter guard, same first two
-    assert "if (DETAIL_LOADED || DETAIL_PENDING || DETAIL_NO_RETRY) return;" in loader
+    # 2026-12-23: the same guard, per file (plan/universe-expansion.md phase 1, step 2)
+    assert "if (state === 'loaded' || state === 'pending' || DETAIL_NO_RETRY) return;" in loader
 
 
 def test_the_block_says_which_state_it_is_in_while_it_waits(html):
@@ -250,7 +252,7 @@ def test_the_block_says_which_state_it_is_in_while_it_waits(html):
     about = about[:about.index("function toggleAbout")]
     assert "Loading the company description" in about
     assert "could not be loaded" in about
-    assert "DETAIL_FAILED" in about
+    assert "detailFailedFor(s)" in about               # its own stock's file, since 2026-12-23
 
 
 # --------------------------------------------------------------------------- 3. what is published

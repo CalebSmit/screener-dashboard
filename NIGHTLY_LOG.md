@@ -16920,3 +16920,34 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 ### Next
 1. Bucketing step 2: the loader per bucket (`DETAIL_LOADED` per bucket, `ensureDetail(tickers)`, ~15 read sites audited, `tests/sheet_warm.detail_loaded` told which bucket) - still one file on the wire. A full session; step 3 (many files, both runners' specs) wants a 06:00.
 2. A Monday: the reader's revenue concepts (DTE, XEL), rule from practice before counting who it rescues.
+
+## 2026-12-23 - SYNTHESIS (given way: nothing to synthesise, and the data loop refused). The 02:00 refusal was a test's premise (no report within 7 days over the holidays), fixed; then bucketing step 2, the detail loader per bucket
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-22_130000-midday.log` (completed). Data loop published? **no** - `logs/datarun-2026-12-23_020001.log` (refused by its publish gates (published-claims check failed); HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (73 rows, but overlapping windows are not independent; 195 rows across all horizons), newest 1m run date 2026-11-20 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **72 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 70d. Shipped to readers: 13 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,926 passed / 1 skipped / 0 failed (the runner's baseline, 06:05). After **4,930 passed / 1 skipped / 0 failed** (4:50; +4, the new module). Gate 2 dry run passed. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED** (page tests, claims gate 2,625 passed, files restored byte for byte; no ENGINE CHANGED). Gate 3: pages rebuilt with `scripts/rebuild_page.py`, payload byte-identical. Gate 4 clean.
+**Owner queue / rotation:** the stalled data loop first (it outranks everything). Then Wednesday's synthesis had no subject: `METHODOLOGY_CHANGELOG.md` has no entry after the 12-16 synthesis and no engine or config commit since (the 12-21 note kept every weight; its one page sentence was decided and built that day). So, per "do not manufacture work", the 12-22 (13:00) Next 1 instead - the 2026-10-28 owner item's phase-1 plumbing, bucketing step 2. `git stash list` empty; no branch held back on arrival; no owner marker; `1m` newest 33 days, inside 40.
+
+### Did
+- **The 02:00 refusal, found and fixed.** `check_published_claims` failed one test, `test_page_fourth_pass.py::test_desktop_reporting_soon_shows_the_columns_not_the_phone_line`; the page was right. The 12-23 run has **no scored company reporting within 7 days** (the holiday lull: the next date is 2027-01-06, exactly 14 days out), and the test waited 8 s for a row in the panel's default 7-day window. Reproduced with `rehearse_publish.py` from run 2439a219d717 (FAIL), fixed, re-rehearsed (PASS). Two more tests had the same premise and would have gone red on the next holiday page: the phone check (14 days - one row today, none tomorrow) and `test_dashboard_page_ui::test_an_open_section_is_not_cut_off` (asserted rows at 7 and 14), plus the navigation test's click at 14 days. Each now widens the window through the panel's own `setReporting` (60 days) - row "premise->red". The 18:00 retry reruns the day once the runner merges this; nothing machine-side to do.
+- **Bucketing step 2 built** (`plan/universe-expansion.md` phase 1; Progress line written). The detail loader keeps a state per file and `detailFileOf(bucket)` names a bucket's file - today the one `dashboard_detail.js` for all 17, so nothing on the wire changed and step 3 changes only that function. All 15 readers of the shard's state now ask about their own stock (`detailReady`, `detailFailedFor`, `detailInFlightFor`, `detailPending`); the sheet asks for its stock's and its default peers' buckets, the peer table for each row (so a custom peer fetches its own), the calendar for its rows' only; `ensureDetail(tickers)` resolves per ticker; `tests/sheet_warm.detail_loaded(page, tickers)` waits on named stocks. The page-wide flags stay as a summary for the tests that read them, and a source test fails if any reader outside the loader reads them again. `tests/test_detail_bucket_loader.py` (4) points one bucket at a refused file on the real page: only that bucket's stock fails, the other is ready, and naming one stock never asks for the other's file. Five structural assertions in four older modules re-pointed to the new names (same intent; listed in the commit).
+- **Looked at the page** (the rehearsed 12-23 run, real `db`, 17 buckets): opening the #1 stock's sheet at 1440 and 375px makes one request for the file, the description, Why it ranks here, the snapshot and the 7-row peer table fill with no "…" left, no page errors; the 375px screenshot reads as before. Height not re-measured - no element or text changed.
+- Word count: no reader-facing sentence added or removed.
+
+### Evidence / research
+- None needed for either change: a defect (the refused run, reproduced and then passing) and engineering under an owner item whose design was measured on 2026-11-28 and 2026-12-22.
+
+### Methodology changed
+- None.
+
+### Tried and rejected
+- Making the desktop test skip on an empty window: it would then test nothing over every holiday. Widening through the panel's own setter keeps it testing the columns every day.
+- Per-row "…" in the peer table (each row waiting on its own file): with one file it is indistinguishable from the table-wide wait, and it touches ten template lines; left for step 3, where it starts to matter.
+
+### Set aside
+- 12-22 (13:00) Next 2 / 12-22 (06:00) Next 2 (DTE/XEL revenue concepts, a rule from practice first): a Monday's research.
+- Carried, unchanged: the French-file refresh (January), book value among mega-caps (a lab Friday's), `plan/industry-view.md` items 2, 3, 6, 7, 9 (none due).
+- Owner items: fewer-words phase 4 and the SEO three wait on the owner; the commodity item has no queued step.
+
+### Next
+1. **Bucketing step 3, many files** - a 06:00 session: `dashboard_detail_<bucket>.js`, a stale-file sweep, `$DataArtifacts` as a glob, both runners' specs, `rehearse_publish`, `rebuild_page`, `check_published_claims.PUBLISHED_ARTIFACTS`, `check_run_health.fold_shards`, all in one commit. Decide first where the bucket count is published for the folder.
+2. Confirm the 18:00 retry published 12-23 (the brief and `logs/datarun-2026-12-23_180000.log`).

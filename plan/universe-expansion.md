@@ -188,6 +188,29 @@ for 37, never 3; `db` costs +968 bytes gzipped in first paint (+0.2%).** `tests/
 (11): the rule, and through the generator that every stock's peers sit in at most two buckets, one its
 own. **Next: step 2, the loader per bucket** (still one file on the wire).
 
+**Progress, 2026-12-23 (06:00 session): step 2 BUILT.** The loader keeps a state per file
+(`DETAIL_FILES`: pending / loaded / failed) and `detailFileOf(bucket)` names the file a bucket is in -
+today `DETAIL_SRC` for every bucket, so nothing on the wire changed; **step 3 changes only that
+function** (plus the publishing side). Every reader of the shard's state asks about its own stock:
+`detailReady(s)`, `detailFailedFor(s)`, `detailInFlightFor(s)`, `detailPending(s, k)`; the wait texts
+take the stock. The 15 sites audited: the about block, Why it ranks here, the Company snapshot, the
+peer table (waits while any row's file is in flight), the provenance EV sentence, the category
+workings, the quarters/ROE rows, the input rows, the workings CSV, the reporting calendar's column and
+its phone line, the case against. Who asks for what: a sheet its stock's and its default peers' buckets
+(`requestDetail`, in `renderAbout`); the peer table every row it shows, so a custom peer fetches its
+own; the calendar only its rows' (none whose file failed); `ensureDetail(tickers)` resolves per ticker.
+The loader redraws the sheet only when the file that landed holds the open stock or a row of its peer
+table. `DETAIL_LOADED` / `DETAIL_PENDING` / `DETAIL_FAILED` remain as the page-wide summary (every file
+landed / any in flight / any failed) for the tests that read them; **a source test fails if any reader
+outside the loader reads them again.** `tests/sheet_warm.detail_loaded(page, tickers)` waits on named
+stocks' files. `tests/test_detail_bucket_loader.py` (4) points one bucket at a refused file on the real
+page: only that bucket's stock fails, the other is ready, and naming one stock never asks for the
+other's file. On the rehearsed 12-23 run (17 buckets, real `db`) a sheet opens with one request and
+reads as before at 1440 and 375px. **Next: step 3, many files** - give it a 06:00 session (it changes
+`$DataArtifacts` and both runners' specs; see the list in step 3 above). Before it: decide the stale
+file sweep's rule and where the bucket count is published so `check_run_health.fold_shards` can fold
+the files back.
+
 **Progress, 2026-11-28 (06:00 weekend session): `summary` leaves first paint, the holdings' six
 kinds stay as `hsum` - 494,961 -> 426,815 bytes gzipped, -68 KB, -13.8%.** Re-measured first
 (`logs/summary_weights.py` on the 11-27 payload): `summary` 69.6 KB gzipped, of which the six
