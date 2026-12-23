@@ -125,7 +125,9 @@ def page(browser, tmp_path_factory):
     # trigger is a sheet being laid out, and `settle()` above *stops* the pre-warm that would have
     # done it - so waiting without this call waits for ever. The query string is cache-busting
     # only. Both halves are then awaited: the script evaluated, and a stock carrying the block.
-    pg.evaluate("loadDetail('./dashboard_detail.js')")
+    # The page's own name for the file (2026-12-23): its state is kept per file, and a bare
+    # './dashboard_detail.js' is a file no stock's bucket names.
+    pg.evaluate("loadDetail(DETAIL_SRC)")
     pg.wait_for_function("typeof DETAIL_LOADED !== 'undefined' && DETAIL_LOADED", timeout=60000)
     pg.wait_for_function("() => Object.values(D.stock_detail).some(s => s.financials)", timeout=60000)
     yield pg

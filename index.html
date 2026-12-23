@@ -7951,7 +7951,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
     }
     // Is the whole list still to come? Only while the detail file is unloaded and the stock has none.
     function summaryPending(s) {
-        return !!s && !Array.isArray(s.summary) && typeof DETAIL_LOADED !== 'undefined' && !DETAIL_LOADED;
+        return !!s && !Array.isArray(s.summary) && typeof detailReady === 'function' && !detailReady(s);
     }
 
     let holdings = [];
@@ -8609,17 +8609,19 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
     // description" - which is true of none of them.
     const DETAIL_SRC = "./dashboard_detail.js?v=5f6d5d67d358";
     function renderAbout(ticker, s) {
-        loadDetail(DETAIL_SRC);
+        // The sheet asks for its own stock's bucket and its default peers' (the peer table reads
+        // theirs): one file for nearly every stock, two at a run boundary (2026-12-23).
+        requestDetail([ticker].concat(((s && s.peers) || []).map(p => p.ticker)));
         const box = document.getElementById('modal-about');
         const txt = document.getElementById('modal-about-text');
         const btn = document.getElementById('modal-about-toggle');
         const ind = document.getElementById('modal-industry');
         const about = (s && s.about) ? String(s.about).trim() : '';
         ind.textContent = (s && s.industry) ? s.industry : '';
-        if (!about && !DETAIL_LOADED) {
+        if (!about && !detailReady(s)) {
             box.style.display = '';
             txt.classList.remove('clamped');
-            txt.textContent = DETAIL_FAILED ? 'The company description could not be loaded.'
+            txt.textContent = detailFailedFor(s) ? 'The company description could not be loaded.'
                                             : 'Loading the company description…';
             btn.style.display = 'none';
             return;
@@ -8651,7 +8653,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         // so rather than showing the holdings' six kinds as if they were the whole account.
         if (summaryPending(s)) {
             box.style.display = '';
-            body.innerHTML = '<p class="summary-fact summary-lead summary-wait">' + (DETAIL_FAILED
+            body.innerHTML = '<p class="summary-fact summary-lead summary-wait">' + (detailFailedFor(s)
                 ? 'Why it ranks here could not be shown: the detail data could not be loaded.'
                 : 'Loading why it ranks here…') + '</p>';
             const more0 = document.getElementById('summary-more-m');
@@ -9020,9 +9022,9 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         // "never published" are different states and the panel says which. For a wall of
         // figures an unexplained empty box is worse than for prose: it reads as a company that
         // files nothing, which is true of none of them.
-        if (!f && !DETAIL_LOADED) {
+        if (!f && !detailReady(s)) {
             container.innerHTML = '<p class="modal-note sheet-empty">' +
-                (DETAIL_FAILED ? 'The financial figures could not be loaded.'
+                (detailFailedFor(s) ? 'The financial figures could not be loaded.'
                                : 'Loading the financial figures…') + '</p>';
             return;
         }
@@ -9111,8 +9113,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         // since 2026-11-27). While it is in flight the table is still drawn - the tickers and
         // ranks are first paint - with every figure cell waiting (`waiting` below); the empty
         // state is only for a file that has landed, or failed, with nothing for this stock.
-        const detailInFlight = !DETAIL_LOADED && !DETAIL_FAILED;
-        if (!self || (!detailInFlight && !PEER_COLS.some(k => self[k] !== null && self[k] !== undefined))) {
+        if (!self || (!detailInFlightFor(s) && !PEER_COLS.some(k => self[k] !== null && self[k] !== undefined))) {
             container.innerHTML = '<p class="modal-note sheet-empty">No peer figures were published for this stock in this run.</p>';
             return; }
 
@@ -9122,6 +9123,11 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
             peerState.defaultPeers = (s.peers || []).map(p => p.ticker);
             peerState.customPeers = [...peerState.defaultPeers];
         }
+        // Every row reads its own stock's bucket: a custom peer may sit in any of them, so the
+        // table asks for each one it shows, and waits while any of them is on its way.
+        const tableTickers = [ticker].concat(peerState.customPeers);
+        requestDetail(tableTickers);
+        const detailInFlight = tableTickers.some(t => detailInFlightFor(D.stock_detail[t]));
 
         const fmtRG = (v) => {
             if (v === null || v === undefined) return '—';
@@ -9578,8 +9584,8 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
     // True while the workings on screen were drawn before the percentiles landed, so the loader
     // knows to draw them again (2026-11-26: `pct` is in dashboard_detail.js).
     let WK_PENDING = false;
-    function percentilesWaitText() {
-        return (typeof DETAIL_FAILED !== 'undefined' && DETAIL_FAILED)
+    function percentilesWaitText(s) {
+        return (typeof detailFailedFor === 'function' && detailFailedFor(s))
             ? 'The sector percentiles could not be loaded; reopen the sheet to try again.'
             : 'Loading the sector percentiles…';
     }
@@ -9615,7 +9621,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
                 if (wk.wp.pid !== 'generic') {
                     body += `<p class="wk-note wk-profile"><strong>Scored with different weights.</strong> ${escapeHtml(labels[wk.wp.pid] || wk.wp.pid)}.</p>`;
                 }
-                body += `<p class="wk-note wk-wait">${escapeHtml(percentilesWaitText())}</p>`;
+                body += `<p class="wk-note wk-wait">${escapeHtml(percentilesWaitText(s))}</p>`;
                 if (wk.notUsed.length) body += notUsedHtml(cat, wk);
             } else {
                 const generic = wk.wp.pid === 'generic';
@@ -9792,7 +9798,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
             h += `<div class="wk-k">Inputs, as reported</div><dl class="wk-inputs">` +
                 shown.map(x => `<div><dt>${escapeHtml(x[0])}</dt><dd>${fmtInput(inp[x[1]], x[2])}</dd></div>`).join('') + `</dl>`;
         } else if ((info.in || []).length && inputsPending(s)) {
-            h += `<div class="wk-k">Inputs, as reported</div><p class="wk-wait">${inputsWaitText()}</p>`;
+            h += `<div class="wk-k">Inputs, as reported</div><p class="wk-wait">${inputsWaitText(s)}</p>`;
         }
 
         // Components for the two scores that are sums of parts.
@@ -9830,10 +9836,10 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         } else if (['analyst_surprise', 'earnings_acceleration', 'consecutive_beat_streak'].indexOf(m) >= 0 && detailPending(s, 'eq4')) {
             // `eq4` is in dashboard_detail.js since 2026-11-22: say the quarters are on their way
             // rather than print the row as if none were published. The loader redraws open rows.
-            h += `<div class="wk-k">The last quarters, oldest first</div><p class="wk-wait">${DETAIL_FAILED ? 'The quarterly figures could not be loaded; reopen the sheet to try again.' : 'Loading the quarterly figures…'}</p>`;
+            h += `<div class="wk-k">The last quarters, oldest first</div><p class="wk-wait">${detailFailedFor(s) ? 'The quarterly figures could not be loaded; reopen the sheet to try again.' : 'Loading the quarterly figures…'}</p>`;
         }
         if (m === 'earnings_variability' && !s.roe5 && detailPending(s, 'roe5')) {
-            h += `<div class="wk-k">Return on equity, last five fiscal years</div><p class="wk-wait">${DETAIL_FAILED ? 'The five years of filings could not be loaded; reopen the sheet to try again.' : 'Loading the five years of filings…'}</p>`;
+            h += `<div class="wk-k">Return on equity, last five fiscal years</div><p class="wk-wait">${detailFailedFor(s) ? 'The five years of filings could not be loaded; reopen the sheet to try again.' : 'Loading the five years of filings…'}</p>`;
         }
         if (m === 'earnings_variability' && s.roe5 && s.roe5.length) {
             const pc = v => (v === null || v === undefined) ? '&ndash;' : pctPlain(v, 1);
@@ -9924,12 +9930,13 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
     function inputsPending(s) {
         return detailPending(s, 'inp');
     }
-    // The same question for any field in dashboard_detail.js (`eq4`, `roe5` since 2026-11-22).
+    // The same question for any field in dashboard_detail.js (`eq4`, `roe5` since 2026-11-22),
+    // asked of this stock's own bucket since 2026-12-23, never of the page as a whole.
     function detailPending(s, k) {
-        return !!s && !s[k] && typeof DETAIL_LOADED !== 'undefined' && !DETAIL_LOADED;
+        return !!s && !s[k] && typeof detailReady === 'function' && !detailReady(s);
     }
-    function inputsWaitText() {
-        return (typeof DETAIL_FAILED !== 'undefined' && DETAIL_FAILED)
+    function inputsWaitText(s) {
+        return (typeof detailFailedFor === 'function' && detailFailedFor(s))
             ? 'The reported figures could not be loaded; reopen the sheet to try again.'
             : 'Loading the reported figures…';
     }
@@ -9964,7 +9971,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         // metric with an equation says so, rather than falling through to a line with no figures
         // - which would read as "this stock's inputs were not published".
         if ((info.x || []).length && inputsPending(s))
-            return '<span class="wk-l wk-wait">' + inputsWaitText() + '</span> <span class="wk-op">&rarr;</span> ' + res;
+            return '<span class="wk-l wk-wait">' + inputsWaitText(s) + '</span> <span class="wk-op">&rarr;</span> ' + res;
         const tpl = pickTemplate(info, inp);
         if (tpl) {
             const fmtOf = inputFormats();
@@ -10624,7 +10631,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
             L.push(['INPUTS: as reported by the company and delivered by Yahoo Finance']);
             L.push(['Field', 'Value']);
             keys.sort().forEach(k => L.push([k, inp[k]]));
-        } else if (typeof DETAIL_FAILED !== 'undefined' && DETAIL_FAILED) {
+        } else if (typeof detailFailedFor === 'function' && detailFailedFor(s)) {
             // downloadWorkings waits for the inputs; this is only the case where they never came.
             L.push([]);
             L.push(['INPUTS: the reported figures could not be loaded - reopen the sheet and download again']);
@@ -10642,12 +10649,12 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         // read "no data" - so a file is never written before the shard has landed.
         if (detailPending(s0, 'pct') && typeof ensureDetail === 'function') {
             toast('Loading the sector percentiles…');
-            ensureDetail().then(ok => { if (ok) downloadWorkings(t); else toast(percentilesWaitText()); });
+            ensureDetail([t]).then(ok => { if (ok) downloadWorkings(t); else toast(percentilesWaitText(s0)); });
             return;
         }
-        if (inputsPending(s0) && !DETAIL_FAILED && typeof ensureDetail === 'function') {
+        if (inputsPending(s0) && !detailFailedFor(s0) && typeof ensureDetail === 'function') {
             toast('Loading the reported figures…');
-            ensureDetail().then(() => downloadWorkings(t));
+            ensureDetail([t]).then(() => downloadWorkings(t));
             return;
         }
         const blob = new Blob(['﻿' + workingsCsv(t)], { type: 'text/csv;charset=utf-8' });
@@ -12045,8 +12052,9 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         // The "Last quarter" column reads `eq4` from dashboard_detail.js (2026-11-22): a reader
         // who opens this section before any sheet has pulled the file asks for it here, so the
         // "…" it prints meanwhile is filled by the loader's redraw rather than by chance.
-        if (rows.length && typeof loadDetail === 'function' && !DETAIL_LOADED && !DETAIL_FAILED
-                && rows.some(x => detailPending(x.s, 'eq4'))) loadDetail(DETAIL_SRC);
+        // Only the rows' own buckets, and none that has failed (a failure is retried by a sheet).
+        const rpWant = rows.filter(x => detailPending(x.s, 'eq4') && !detailFailedFor(x.s)).map(x => x.r.Ticker);
+        if (rpWant.length && typeof requestDetail === 'function') requestDetail(rpWant);
         const seg = (k, opts) => '<div class="seg-control" role="group">' + opts.map(o =>
             '<button type="button" class="seg-btn' + (String(RP[k]) === String(o[0]) ? ' active' : '') + '" onclick="setReporting(\'' + k + '\',\'' + o[0] + '\')">' + o[1] + '</button>').join('') + '</div>';
         let h = '<div class="rp-controls">' + seg('days', [[7, 'Next 7 days'], [14, 'Next 14 days']]) +
@@ -12078,12 +12086,12 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
                 const lq = (x.s.eq4 || []).filter(q => q[3] !== null && q[3] !== undefined).slice(-1)[0];
                 const lqZ = lq ? pctNearZero(lq[3] * 100, 1) : null;
                 const lqTxt = lq ? (lqZ.zero ? '' : lq[3] > 0 ? '+' : '&minus;') + lqZ.mag + '%'
-                    : lqWait ? (DETAIL_FAILED ? '<span class="rp-none" title="The quarterly figures could not be loaded">&ndash;</span>' : '<span class="rp-none" title="Loading the quarterly figures">&hellip;</span>')
+                    : lqWait ? (detailFailedFor(x.s) ? '<span class="rp-none" title="The quarterly figures could not be loaded">&ndash;</span>' : '<span class="rp-none" title="Loading the quarterly figures">&hellip;</span>')
                     : '<span class="rp-none">&ndash;</span>';
                 // On a phone the last two columns do not fit; the same two figures ride under the
                 // company name instead (shown below 640px only), so nothing is withheld from a phone
                 // reader (ui-elevation fourth pass, 2026-10-27).
-                const mob = [(lq || (lqWait && !DETAIL_FAILED)) ? '<span class="rp-m-k">Last quarter vs estimate</span> ' + lqTxt : '',
+                const mob = [(lq || (lqWait && !detailFailedFor(x.s))) ? '<span class="rp-m-k">Last quarter vs estimate</span> ' + lqTxt : '',
                              (ins && ins.buy_n) ? '<span class="rp-m-k">Insiders</span> ' + ins.buy_people + ' bought' : ''].filter(Boolean);
                 h += '<tr class="rp-row" tabindex="0" onclick="openStockDetail(\'' + x.r.Ticker + '\')" onkeydown="if(event.key===\'Enter\')openStockDetail(\'' + x.r.Ticker + '\')">' +
                      '<td><span class="rp-tk">' + escapeHtml(x.r.Ticker) + '</span><span class="rp-co">' + escapeHtml(x.r.Company || '') + '</span>' +
@@ -12178,19 +12186,59 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
     // untouched page is the idle pre-warm - so it is requested after both payloads and never on
     // the critical path. It merges into D.stock_detail, so every existing reader of s.about /
     // s.industry keeps working unchanged once it lands.
+    // Since 2026-12-23 (plan/universe-expansion.md phase 1, step 2) the state is kept per file, and
+    // a reader asks about its own stock: each stock carries its bucket in first paint (`db`,
+    // generate_dashboard.detail_buckets, one computation, published) and detailFileOf names the
+    // file that holds a bucket. Today every bucket maps to the one dashboard_detail.js, so the
+    // states move together; step 3 gives each bucket its own file and changes only detailFileOf.
+    // DETAIL_LOADED / DETAIL_PENDING / DETAIL_FAILED remain, as the page-wide summary: every
+    // file landed / any in flight / any failed.
     let DETAIL_LOADED = false, DETAIL_PENDING = false, DETAIL_FAILED = false;
+    const DETAIL_FILES = {};   // file -> 'pending' | 'loaded' | 'failed'
     let DETAIL_WAITERS = [];
-    // A promise for the shard: resolves true once it has merged, false if it failed. For the
-    // workings download, and for a test that reads a real stock's sheet-only fields without
-    // opening its sheet. The page's state is also on <html data-detail="loaded|failed">.
-    function ensureDetail() {
-        if (DETAIL_LOADED) return Promise.resolve(true);
-        return new Promise(res => { DETAIL_WAITERS.push(res); loadDetail(DETAIL_SRC); });
+    function detailFileOf(bucket) { return DETAIL_SRC; }
+    function detailFileForStock(s) { return detailFileOf(s && s.db !== undefined && s.db !== null ? s.db : null); }
+    function detailReady(s) { return DETAIL_FILES[detailFileForStock(s)] === 'loaded'; }
+    function detailFailedFor(s) { return DETAIL_FILES[detailFileForStock(s)] === 'failed'; }
+    function detailInFlightFor(s) { const st = DETAIL_FILES[detailFileForStock(s)]; return st !== 'loaded' && st !== 'failed'; }
+    // The files that hold these tickers' figures; every file when no tickers are named.
+    function detailFilesFor(tickers) {
+        const list = Array.isArray(tickers) ? tickers : Object.keys(D.stock_detail || {});
+        const out = [];
+        list.forEach(t => { const f = detailFileForStock(D.stock_detail[t]); if (out.indexOf(f) < 0) out.push(f); });
+        if (!out.length && !Array.isArray(tickers)) out.push(DETAIL_SRC);
+        return out;
     }
-    function settleDetailWaiters(ok) {
-        document.documentElement.setAttribute('data-detail', ok ? 'loaded' : 'failed');
-        const w = DETAIL_WAITERS; DETAIL_WAITERS = [];
-        w.forEach(res => res(ok));
+    function requestDetail(tickers) { detailFilesFor(tickers).forEach(f => loadDetail(f)); }
+    function syncDetailFlags() {
+        const st = detailFilesFor(null).map(f => DETAIL_FILES[f]);
+        DETAIL_LOADED = st.every(x => x === 'loaded');
+        DETAIL_PENDING = st.some(x => x === 'pending');
+        DETAIL_FAILED = st.some(x => x === 'failed');
+    }
+    // A promise for the figures of `tickers` (every stock when none are named): resolves true once
+    // every file holding them has merged, false if any failed. For the workings download, and for a
+    // test that reads a real stock's sheet-only fields without opening its sheet. The page's state
+    // is also on <html data-detail="loaded|failed">.
+    function ensureDetail(tickers) {
+        const files = detailFilesFor(tickers);
+        if (files.every(f => DETAIL_FILES[f] === 'loaded')) return Promise.resolve(true);
+        return new Promise(res => {
+            DETAIL_WAITERS.push({ files: files, res: res });
+            files.forEach(f => loadDetail(f));
+            settleDetailWaiters();
+        });
+    }
+    function settleDetailWaiters() {
+        if (DETAIL_LOADED) document.documentElement.setAttribute('data-detail', 'loaded');
+        else if (DETAIL_FAILED && !DETAIL_PENDING) document.documentElement.setAttribute('data-detail', 'failed');
+        const keep = [];
+        DETAIL_WAITERS.forEach(w => {
+            const st = w.files.map(f => DETAIL_FILES[f]);
+            if (st.some(x => x !== 'loaded' && x !== 'failed')) keep.push(w);
+            else w.res(st.every(x => x === 'loaded'));
+        });
+        DETAIL_WAITERS = keep;
     }
     // Set while a failed load redraws the sheet: the redraw lays panels out again (renderAbout asks
     // for the file), and asking from inside it retried at once, forever - measured 2026-11-26 with
@@ -12198,8 +12246,11 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
     // failure is retried by the next sheet that opens, which is what the comment below promised.
     let DETAIL_NO_RETRY = false;
     function loadDetail(src) {
-        if (DETAIL_LOADED || DETAIL_PENDING || DETAIL_NO_RETRY) return;
-        DETAIL_PENDING = true; DETAIL_FAILED = false;
+        src = src || DETAIL_SRC;
+        const state = DETAIL_FILES[src];
+        if (state === 'loaded' || state === 'pending' || DETAIL_NO_RETRY) return;
+        DETAIL_FILES[src] = 'pending';
+        syncDetailFlags();
         const el = document.createElement('script');
         el.src = src;
         el.async = true;
@@ -12210,7 +12261,12 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
             // snapshot and by every row of the peer table (2026-11-08). renderPeerComparison
             // keeps the reader's custom peer list, because peerState.currentTicker is already
             // this ticker and it only resets on a change.
-            if (typeof UX !== 'undefined' && UX.current && D.stock_detail[UX.current]) {
+            // ...and only if this file holds the open stock or a stock its peer table shows.
+            const inFile = t => detailFileForStock(D.stock_detail[t]) === src;
+            const shown = (typeof UX !== 'undefined' && UX.current)
+                ? [UX.current].concat((typeof peerState !== 'undefined' && peerState.currentTicker === UX.current) ? peerState.customPeers : [])
+                : [];
+            if (shown.length && D.stock_detail[UX.current] && shown.some(inFile)) {
                 const s = D.stock_detail[UX.current];
                 renderAbout(UX.current, s);
                 if (typeof renderCompanySnapshot === 'function') renderCompanySnapshot(s);
@@ -12234,19 +12290,21 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         el.onload = () => {
             const P = (window.SCREENER_DETAIL || {}).detail || {};
             Object.keys(P).forEach(t => { if (D.stock_detail[t]) Object.assign(D.stock_detail[t], P[t]); });
-            DETAIL_LOADED = true; DETAIL_PENDING = false; DETAIL_FAILED = false;
+            DETAIL_FILES[src] = 'loaded';
+            syncDetailFlags();
             redraw();
-            settleDetailWaiters(true);
+            settleDetailWaiters();
         };
         el.onerror = () => {
             // A failure is said once, in each block that waited, and retried on the next sheet
             // that opens. It never blocks a score: every score, rank and percentile is in the
             // first-paint payload; only the reported figures behind the equations are here.
-            DETAIL_PENDING = false; DETAIL_FAILED = true;
+            DETAIL_FILES[src] = 'failed';
+            syncDetailFlags();
             el.remove();
             DETAIL_NO_RETRY = true;
             try { redraw(); } finally { DETAIL_NO_RETRY = false; }
-            settleDetailWaiters(false);
+            settleDetailWaiters();
         };
         document.body.appendChild(el);
     }
@@ -13202,7 +13260,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         if (caseNum(s.price) && s.price > 0 && caseNum(s.pt_mean)) {
             if (s.pt_mean < s.price) {
                 if (sm.target) items.push({ k: 'target', label: 'Analyst targets', go: 'section-price-targets', text: sm.target });
-                else if (smPending) wait = DETAIL_FAILED ? 'The analyst-target line could not be shown: the detail data could not be loaded.'
+                else if (smPending) wait = detailFailedFor(s) ? 'The analyst-target line could not be shown: the detail data could not be loaded.'
                                                          : 'Loading the analyst-target line…';
             }
             else clear.push('average analyst target at or above the price');
@@ -14376,11 +14434,11 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
             const evApi = fl.ev_api, evUsed = (s.inp || {}).ev_used;
             // `inp` arrives with dashboard_detail.js (2026-11-22), so until then the figure used
             // here is not known yet - which is not the same as there being none.
-            const evWait = !s.inp && typeof DETAIL_LOADED !== 'undefined' && !DETAIL_LOADED;
+            const evWait = !s.inp && typeof detailReady === 'function' && !detailReady(s);
             const pair = (evApi !== null && evApi !== undefined && evUsed !== null && evUsed !== undefined)
                 ? ' Its figure was ' + fmtBig(evApi) + ' against the ' + fmtBig(evUsed) + ' used here.'
                 : (evWait && evApi !== null && evApi !== undefined
-                    ? (DETAIL_FAILED ? ' The figure used here could not be loaded.' : ' Loading the figure used here…')
+                    ? (detailFailedFor(s) ? ' The figure used here could not be loaded.' : ' Loading the figure used here…')
                     : '');
             // The limit is 25% for financials and 10% for everyone else, so the sentence states
             // the one that applied to *this* stock. The first draft printed "the wider limit

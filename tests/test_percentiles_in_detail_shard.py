@@ -113,7 +113,7 @@ def test_the_loader_redraws_the_workings_and_the_csv_waits(page_src):
     assert "redrawPercentileSurfaces()" in loader
     assert loader.index("redrawPercentileSurfaces()") < loader.index("redrawOpenMetricDetails()")
     dl = page_src[page_src.index("function downloadWorkings("):][:1500]
-    assert "detailPending(s0, 'pct')" in dl and "ensureDetail()" in dl
+    assert "detailPending(s0, 'pct')" in dl and "ensureDetail([t])" in dl
 
 
 # ------------------------------------------------------------------ 2. the page, re-split
