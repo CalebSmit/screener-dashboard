@@ -16951,3 +16951,33 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 ### Next
 1. **Bucketing step 3, many files** - a 06:00 session: `dashboard_detail_<bucket>.js`, a stale-file sweep, `$DataArtifacts` as a glob, both runners' specs, `rehearse_publish`, `rebuild_page`, `check_published_claims.PUBLISHED_ARTIFACTS`, `check_run_health.fold_shards`, all in one commit. Decide first where the bucket count is published for the folder.
 2. Confirm the 18:00 retry published 12-23 (the brief and `logs/datarun-2026-12-23_180000.log`).
+
+## 2026-12-23 (13:00) - QUEUE: the gates held back the 06:00 branch on one phone test; the cause measured (a tap racing the sheet header's fold) and fixed in the test, the branch merged in
+
+**Health (rule 8, all five):** last code session ran? **held back by its gates (work kept on its branch, not on main)** - `logs/nightly-2026-12-23_060000.log` (held back by its gates (work kept on its branch, not on main): Run finished with failing gates - see above.). Data loop published? **no** - `logs/datarun-2026-12-23_020001.log` (refused by its publish gates (published-claims check failed); HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (73 rows, but overlapping windows are not independent; 195 rows across all horizons), newest 1m run date 2026-11-20 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **72 days**; a standing programme, last advanced **5 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 70d. Shipped to readers: 13 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days. **Held back by the gates, not on main:** `origin/nightly/2026-12-23` (3 commits, newest: nightly 2026-12-23: data-loop refusal fixed; bucketing step 2 (detail loader per bucket); ) - see prompts/nightly.md, "Work the gates held back".
+**Tests:** before: the runner's 06:00 baseline GREEN (4,926 passed / 1 skipped); the 06:00 gate 1 on its branch 1 failed / 4,929 passed. After (this branch, the 06:00 work merged in): **4,930 passed / 1 skipped / 0 failed** (5:00). Gate 2 dry run passed (it rewrote `sp500_tickers.json`, restored, not committed). Gate 3: the three payload files parse, `index.html` 1,043,857 bytes. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED** (page tests, claims gate, files restored byte for byte). Gate 4 clean.
+**Owner queue / rotation:** held-back work first, as the prompt orders - and it is also the stalled data loop: the morning's fix for the 02:00 refusal is on the held-back branch, so the 18:00 retry cannot publish today unless this branch merges. `git stash list` empty; no open proposals (`write_brief.open_proposals()` = []); `1m` newest 33 days, inside 40.
+
+### Did
+- **Why the gates held back the 06:00 branch, measured.** Gate 1 failed `tests/test_phone_pass.py::test_on_a_phone_the_summary_folds_two_groups_and_never_read_with_care`: after `page.click("#summary-more-m")` the button still read "Show what changed and context", `aria-expanded` false. It had never failed in any earlier log. Alone it passed 6 of 6; with the phone, navigation and bucket-loader modules at `-n 12` it passed 4 of 4; under 8x CPU throttling 3 of 3. Hypotheses ruled out by measurement: a redraw after the detail promise (the loader redraws synchronously *before* `settleDetailWaiters`, and nothing ever removes `sm-open`); the context file landing late (holding it blocks `load`, so it is always there first); the web font's swap (the button sits at 1,720px with the font and without it - the fallback is metric-matched). **The cause:** scrolling the sheet's body past 140px folds its header one animation frame later (`sheetCompact`), and that moved the button **161px up against its 44px height** (`{sync: [565, false], twoFrames: [404, true]}`). `page.click` scrolls, computes a point, then dispatches; on the loaded gate machine the fold landed in between. Tapping the pre-fold point reproduces the gate's exact state deterministically (`aria-expanded` false); after the fix the same tap opens it. Bucketing step 2 did not cause it - it changed the sheet's timing at most.
+- **Fixed in the test, not the page:** `tests/phone.py` gains `bring_into_view(page, selector)` (scroll into view, wait two frames for the fold, re-centre), called before the tap. The tap stays a real pointer event at the button's settled position, so the test still checks the button is reachable. A reader taps after scrolling, not mid-scroll, so the page has no defect here.
+- **Merged `origin/nightly/2026-12-23` into this branch** (the 02:00-refusal fix for the Reporting soon tests and bucketing step 2), so the runner judges both again with this fix. Nothing redone.
+
+### Evidence / research
+- None needed: a test defect, reproduced deterministically and then passing. Probes kept out of the repo (throwaway scripts in the temp folder).
+
+### Methodology changed
+- None.
+
+### Tried and rejected
+- Clicking through `element.click()` in `page.evaluate` (the module's helpers do that elsewhere): it would pass, but it would stop checking that a tap reaches the button. Waiting for the fold keeps the real tap.
+- Applying the helper to every `page.click` inside the sheet (about 15 across `test_dashboard_browser`, `test_drilldown_reading`, `test_sheet_round_three`, `test_case_against` and others): none has a recorded failure, and the fold moves content only on the first scroll past 140px. Left alone. **If another sheet tap ever fails with the target unchanged, this is the first suspect** - use `phone.bring_into_view`.
+
+### Set aside
+- 06:00 Next 1, bucketing step 3 (many files): the morning marked it for a 06:00 session. It touches both runners' specs, `rehearse_publish` and the claims gate in one commit, and a red gate on it would strand the 02:00-refusal fix again and cost today's 18:00 retry. So this branch ships small.
+- 06:00 Next 2, confirm the 18:00 retry published 12-23: it has not run yet. Inherited by tomorrow's 06:00 session (`logs/datarun-2026-12-23_180000.log`, the brief).
+- Carried, unchanged from the 06:00 entry: DTE/XEL revenue concepts (a Monday's), the French-file refresh (January), book value among mega-caps (a lab Friday's), `plan/industry-view.md` items 2, 3, 6, 7, 9; fewer-words phase 4 and the SEO three wait on the owner.
+
+### Next
+1. **Confirm the 18:00 retry published 12-23** - if this branch merged, it carries the Reporting soon fix; if the retry was refused again, read its claims-gate output before anything else.
+2. **Bucketing step 3, many files** (`plan/universe-expansion.md` phase 1) - a 06:00 session, per the 06:00 entry's Next 1.
