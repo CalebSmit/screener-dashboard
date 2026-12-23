@@ -702,7 +702,8 @@ def test_reporting_soon_is_a_calendar_not_a_leaderboard(browser):
             assert keys == sorted(keys)                        # date, then rank
         page.evaluate("localStorage.removeItem('screener_holdings_v1'); setReporting('scope', 'held')")
         assert "None of your saved holdings" in page.inner_text("#reporting-body")
-        page.evaluate("setReporting('scope', 'all'); setReporting('days', 14)")
+        # 60, not 14: on 2026-12-23 no company reported within 14 days (the holiday lull)
+        page.evaluate("setReporting('scope', 'all'); setReporting('days', 60)")
         first = page.evaluate("document.querySelector('#reporting-body .rp-row .rp-tk').textContent")
         page.click("#reporting-body .rp-row")
         page.wait_for_selector("#stock-modal .modal-body", state="visible")

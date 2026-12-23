@@ -60,13 +60,16 @@ def test_an_open_section_is_not_cut_off(browser, width):
         page.wait_for_function("window.SCREENER_CONTEXT !== undefined", timeout=30000)
         page.evaluate("goToSection('sec-reporting')")
         page.wait_for_timeout(400)
-        for days in (7, 14):
+        # 60 as well as the panel's own 7 and 14: on 2026-12-23 neither held a row (the holiday
+        # lull), so a fixed window measured an empty list. The premise is asserted on the widest.
+        for days in (7, 14, 60):
             page.evaluate(f"setReporting('days', {days})")
             page.wait_for_timeout(250)
             m = page.evaluate("""() => { const b = document.getElementById('sec-reporting-body');
                 return { scroll: b.scrollHeight, client: b.clientHeight,
                          rows: b.querySelectorAll('tr.rp-row').length }; }""")
-            assert m["rows"] > 0, m
+            if days == 60:
+                assert m["rows"] > 0, m
             assert m["client"] >= m["scroll"] - 1, (
                 f"{days}-day list: {m['scroll']}px of content in a {m['client']}px body - the rest is unreachable")
         assert errors == []
