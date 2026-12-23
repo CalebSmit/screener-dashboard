@@ -74,11 +74,18 @@ def _ctx_loaded(page):
 
 # --- 1. Reporting soon on a phone ------------------------------------------------------------------
 
+# A window wide enough to hold a report on any day of the year. The panel's own 7 and 14 days are a
+# property of the run date: the 2026-12-23 run had none within 7 and one at exactly 14, and the
+# desktop check's wait for a row refused the run (row "premise->red").
+_WIDE = 60
+
 def test_phone_reporting_soon_keeps_last_quarter_and_insiders(browser):
     ctx, page, errors = _open(browser, 375, 812)
     try:
         _ctx_loaded(page)
-        page.evaluate("goToSection('sec-reporting'); setReporting('days', 14)")
+        # The window is widened by the panel's own setter: 2026-12-23's run had no company
+        # reporting within 14 days (the holiday lull) and the fixed window discarded it.
+        page.evaluate(f"goToSection('sec-reporting'); setReporting('days', {_WIDE})")
         page.wait_for_function("document.querySelectorAll('#reporting-body tr.rp-row').length > 0", timeout=8000)
         rows = page.evaluate("""() => [...document.querySelectorAll('#reporting-body tr.rp-row')].map(tr => {
             const td = tr.querySelectorAll('td'), m = tr.querySelector('.rp-m');
@@ -105,7 +112,7 @@ def test_desktop_reporting_soon_shows_the_columns_not_the_phone_line(browser):
     ctx, page, errors = _open(browser)
     try:
         _ctx_loaded(page)
-        page.evaluate("goToSection('sec-reporting')")
+        page.evaluate(f"goToSection('sec-reporting'); setReporting('days', {_WIDE})")
         page.wait_for_function("document.querySelectorAll('#reporting-body tr.rp-row').length > 0", timeout=8000)
         shown = page.evaluate("""() => [...document.querySelectorAll('#reporting-body .rp-m')]
             .filter(m => getComputedStyle(m).display !== 'none').length""")

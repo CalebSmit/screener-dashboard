@@ -97,7 +97,7 @@ def test_each_reader_checks_whether_the_file_is_in_flight(page_src):
     assert "detailPending(s, 'eq4')" in body and "detailPending(s, 'roe5')" in body
     rep = page_src[page_src.index("function renderReporting("):][:9000]
     assert "detailPending(x.s, 'eq4')" in rep
-    assert "loadDetail(DETAIL_SRC)" in rep          # it asks for the file, it does not wait on luck
+    assert "requestDetail(rpWant)" in rep           # it asks for the rows' files, it does not wait on luck
     loader = page_src[page_src.index("function loadDetail("):][:3000]
     assert "renderReporting()" in loader            # and the loader redraws it
 
