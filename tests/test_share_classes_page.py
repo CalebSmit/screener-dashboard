@@ -24,6 +24,7 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+from tests.examples import payload_files as _payload_files  # noqa: E402 - every payload file, buckets included
 sys.path.insert(0, str(ROOT))
 
 import generate_dashboard as gd  # noqa: E402
@@ -310,14 +311,14 @@ def page(tmp_path_factory):
     """The generator's own page with the published payloads beside it."""
     if sync_api is None:
         pytest.skip("playwright not installed")
-    for f in ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js"):
+    for f in _payload_files():
         if not (ROOT / f).exists():
             pytest.skip(f"no published {f}")
     d = tmp_path_factory.mktemp("scpage")
     (d / "index.html").write_text(
         gd.generate_html(methodology_html="<p>m</p>", data_timestamp="t", data_version="v"),
         encoding="utf-8")
-    for f in ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js"):
+    for f in _payload_files():
         shutil.copy(ROOT / f, d / f)
     with sync_api.sync_playwright() as p:
         try:

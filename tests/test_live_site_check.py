@@ -183,7 +183,8 @@ def test_every_file_a_browser_or_the_bot_loads_is_asked_for():
     block = ps[ps.index("$DataArtifacts = @("):]
     block = block[:block.index("\n    )")]
     scripts = set(re.findall(r"'([\w./-]+\.js)'", block))            # every payload file the page loads
-    assert len(scripts) >= 3 and scripts <= set(cls.BROWSER_FILES), sorted(scripts - set(cls.BROWSER_FILES))
+    covered = set(cls.BROWSER_FILES) | set(cls.BROWSER_GLOBS)
+    assert len(scripts) >= 3 and scripts <= covered, sorted(scripts - covered)
     assert {"index.html", "signals.json"} <= set(cls.BROWSER_FILES)   # the page, and what the bot reads
     assert "'index.html'" in block and "'signals.json'" in block
 

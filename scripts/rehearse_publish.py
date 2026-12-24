@@ -37,6 +37,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRATCH = ROOT / "logs" / "rehearse-publish"
 PUBLISHED = ("dashboard.html", "index.html", "dashboard_data.js", "dashboard_context.js",
              "dashboard_detail.js")
+# The detail shards' per-bucket files (2026-12-24), installed by name as the generator writes them
+# and swept as the data loop sweeps them (regenerate): the pattern data-run.ps1 stages.
+PUBLISHED_GLOBS = ("dashboard_detail_*.js",)
 # The modules that read the generated page or payload. `--full` runs everything instead.
 PAGE_TESTS = ("tests/test_dashboard_browser.py", "tests/test_dashboard_navigation.py",
               "tests/test_dashboard_surfaces.py", "tests/test_dashboard_js.py",
@@ -287,9 +290,18 @@ def regenerate(run: Path, scratch: Path = SCRATCH) -> dict[str, bytes]:
     gd.generate_dashboard(copy, site / "dashboard.html")
     page = (site / "dashboard.html").read_bytes()
     out = {"dashboard.html": page, "index.html": page}
-    for name in ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js"):
+    for name in ("dashboard_data.js", "dashboard_context.js"):
         if (site / name).exists():
             out[name] = (site / name).read_bytes()
+    # The detail shards, one per bucket since 2026-12-24: every one the generator wrote, and every
+    # published one it did not write mapped to None - removed while the tests run, as the data
+    # loop's sweep would, and put back afterwards (with_installed restores both ways).
+    written = gd.detail_file_names(site)
+    for name in written:
+        out[name] = (site / name).read_bytes()
+    for name in gd.detail_file_names(ROOT):
+        if name not in written:
+            out[name] = None
     return out
 
 
@@ -324,6 +336,9 @@ def main(argv: list[str] | None = None) -> int:
     files = regenerate(run)
     for name, data in files.items():
         old = (ROOT / name).read_bytes() if (ROOT / name).exists() else b""
+        if data is None:
+            print(f"  {name}: removed for the rehearsal (the generator no longer writes it)")
+            continue
         print(f"  {name}: {len(data):,} bytes ({'unchanged' if data == old else 'differs from the published file'})")
 
     def tests() -> list[tuple[str, int]]:

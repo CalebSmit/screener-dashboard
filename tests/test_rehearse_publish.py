@@ -53,6 +53,10 @@ def test_a_file_an_earlier_rehearsal_left_in_the_scratch_run_is_not_read_as_this
         def generate_dashboard(run, out):
             seen.append(sorted(str(p.relative_to(run)).replace("\\", "/") for p in run.rglob("*") if p.is_file()))
             out.write_bytes(b"page")
+
+        @staticmethod
+        def detail_file_names(folder):      # the regenerated detail shards (2026-12-24): none here
+            return []
     monkeypatch.setitem(sys.modules, "generate_dashboard", FakeGD)
     scratch = tmp_path / "scratch"
     rp.regenerate(earlier, scratch)
@@ -101,7 +105,7 @@ def test_it_installs_every_payload_file_the_data_loop_publishes():
     runner = (ROOT / "scripts" / "data-run.ps1").read_text(encoding="utf-8")
     staged = sorted(set(re.findall(r"'([^']+\.js)'", runner)))
     assert staged, "could not read the staged .js artifacts - detector is blind"
-    missing = [n for n in staged if n not in rp.PUBLISHED]
+    missing = [n for n in staged if n not in rp.PUBLISHED and n not in rp.PUBLISHED_GLOBS]
     assert not missing, (f"the data loop publishes {missing}, which rehearse_publish does not "
                          "install - gate 5 would rehearse the committed copy instead")
 

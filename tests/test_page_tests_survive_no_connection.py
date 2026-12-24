@@ -18,6 +18,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+from tests.examples import payload_files as _payload_files  # noqa: E402 - every payload file, buckets included
 sys.path.insert(0, str(ROOT))
 
 import generate_dashboard as gd  # noqa: E402
@@ -40,7 +41,7 @@ def test_the_download_failure_test_pins_the_connection_it_asserts():
 def test_the_font_wait_ends_at_once_when_the_font_cannot_arrive(tmp_path):
     if sync_api is None:
         pytest.skip("playwright not installed")
-    for f in ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js"):
+    for f in _payload_files():
         if not (ROOT / f).exists():
             pytest.skip(f"MISSING DATA: no published {f}")
         shutil.copy(ROOT / f, tmp_path / f)

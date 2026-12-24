@@ -27,6 +27,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+from tests.examples import payload_files as _payload_files  # noqa: E402 - every payload file, buckets included
 sys.path.insert(0, str(ROOT))
 
 import claims  # noqa: E402
@@ -69,13 +70,13 @@ def ctx():
 
 
 def _site(tmp_path_factory) -> Path:
-    for f in ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js"):
+    for f in _payload_files():
         if not (ROOT / f).exists():
             pytest.skip(f"MISSING DATA: no published {f}")
     d = tmp_path_factory.mktemp("case")
     (d / "index.html").write_text(gd.generate_html(methodology_html="<p>m</p>", data_timestamp="t",
                                                    data_version="v"), encoding="utf-8")
-    for f in ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js"):
+    for f in _payload_files():
         shutil.copy(ROOT / f, d / f)
     return d
 

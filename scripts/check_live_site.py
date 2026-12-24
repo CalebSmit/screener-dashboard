@@ -37,6 +37,7 @@ cleared it in 71 seconds.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 import time
@@ -58,6 +59,26 @@ EMPTY = "ATTENTION - LIVE SITE SERVES AN EMPTY FILE"
 # against data-run.ps1's $DataArtifacts.
 BROWSER_FILES = ("index.html", "dashboard_data.js", "dashboard_context.js", "dashboard_detail.js",
                  "signals.json")
+# The per-bucket detail shards (2026-12-24): their names come from this run's own payload
+# (`detail_files`), so the pattern stands for them here; browser_files() expands it.
+BROWSER_GLOBS = ("dashboard_detail_*.js",)
+
+
+def browser_files(path: Path | None = None) -> tuple[str, ...]:
+    """BROWSER_FILES plus every bucket file this run's payload names. The one-file
+    ``dashboard_detail.js`` is asked for only where it exists locally (a run that split per bucket
+    and had no unbucketed stock removed it, and the site then rightly serves nothing for it)."""
+    path = path or ROOT / PAYLOAD
+    names = [n for n in BROWSER_FILES if n != "dashboard_detail.js" or (path.parent / n).exists()]
+    try:
+        text = path.read_text(encoding="utf-8")
+        payload = json.loads(text[text.index("{"):text.rindex("}") + 1])
+        for v in sorted((payload.get("detail_files") or {}).values()):
+            n = str(v).split("?", 1)[0]
+            names.append(n[2:] if n.startswith("./") else n)
+    except (OSError, ValueError):
+        pass
+    return tuple(dict.fromkeys(names))
 REBUILD = "gh api -X POST repos/CalebSmit/screener-dashboard/pages/builds"
 STAMP = re.compile(r'"run_timestamp"\s*:\s*"([^"]+)"')
 
@@ -104,9 +125,11 @@ def fetch_as_browser(name: str, timeout: float = 60.0) -> int | None:
 
 
 def empty_for_browsers(fetch: Callable[[str], int | None] = fetch_as_browser,
-                       names: tuple[str, ...] = BROWSER_FILES, again_after_s: float = INTERVAL_S,
+                       names: tuple[str, ...] | None = None, again_after_s: float = INTERVAL_S,
                        sleep: Callable[[float], None] = time.sleep) -> list[str]:
-    """The files a browser is sent nothing for - asked twice, so one bad answer is not an alarm."""
+    """The files a browser is sent nothing for - asked twice, so one bad answer is not an alarm.
+    By default every file this run publishes (``browser_files``: the bucket files included)."""
+    names = browser_files() if names is None else names
     empty = [n for n in names if fetch(n) == 0]
     if empty:
         sleep(again_after_s)

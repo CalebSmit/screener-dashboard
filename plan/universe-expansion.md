@@ -211,6 +211,40 @@ reads as before at 1440 and 375px. **Next: step 3, many files** - give it a 06:0
 file sweep's rule and where the bucket count is published so `check_run_health.fold_shards` can fold
 the files back.
 
+**Progress, 2026-12-24 (06:00 session): step 3 BUILT - one file per bucket.** The generator writes
+`dashboard_detail_<NN>.js` per bucket (`split_detail_files`; the name is a fixed function of the
+bucket number) and publishes each address with its own version in first paint, `detail_files`
+(`{"15": "./dashboard_detail_15.js?v=..."}`) - **that is where the bucket count is published**, so
+`check_run_health.fold_shards` reads every file the payload names and raises on a named file that
+is missing. A stock with no bucket still goes to `dashboard_detail.js`, which is written only when
+one needs it (a run with no market-cap column is the one-file form unchanged); `split_detail`
+alone still makes one shard and drops any `detail_files`, so a test rebuilding a page by hand is
+unaffected. **The sweep rule:** writing a run's files, and installing them at the root
+(`install_detail_files`, called by `run_screener.py`), removes every detail file of the pattern
+the run did not write - the one-file form included - and nothing else. On the page only
+`detailFileOf` changed (it reads `D.detail_files`). Publishing side, one commit:
+`data-run.ps1` stages `'dashboard_detail_*.js'` as a pathspec and now stages a tracked artifact
+the run removed (so the sweep's deletion is committed, not left dirty), parses and header-checks
+every shard with the 100,000-byte floor on their sum, cleans untracked bucket files on a refusal,
+and **after staging runs `scripts/check_detail_files.py --index`**: every file the staged payload
+names must be staged and no stale bucket file may be, or the run is refused (a pathspec that
+missed a file would otherwise publish a page asking Pages for files it does not have). The code
+loop's gate 3 checks the same, on the working tree. `rehearse_publish` installs the regenerated
+shards and removes the published ones the generator no longer writes (restoring both ways);
+`rebuild_page`, `check_live_site` (asks for every bucket file the payload names),
+`check_published_claims.PUBLISHED_ARTIFACTS`, `audit_stock` and 23 test fixtures read the files by
+pattern (`tests/examples.payload_files`). **Measured on the 2026-12-24 02:00 run: 17 files, a
+median 58 KB gzipped (39-80), 1,009 KB together; the idle pre-warm on an untouched page fetched
+one, `dashboard_detail_15.js`, 52 KB, where it fetched 1,016 KB before; opening the #1 stock's
+sheet fetched nothing more** (its peers share the bucket). Verified on that layout installed at
+the root: the whole suite in parallel (after fixing three page tests that waited on the page-wide
+"every file loaded" state - they now wait on the open stock's files), the claims gate (2,625
+passed), the detail-file check and the health fold (498 of 498 stocks). Not verifiable here:
+the PowerShell itself (no PowerShell in a scheduled session) - its first real run is the 02:00
+data run after the merge; the staged check is what stands between a wiring mistake there and the
+site. `tests/test_detail_bucket_files.py` (20). **Next: step 4, the calendar's `eq4`** - today the
+Reporting soon panel asks for the buckets of its rows (5 sectors at 14 days), measured first.
+
 **Progress, 2026-11-28 (06:00 weekend session): `summary` leaves first paint, the holdings' six
 kinds stay as `hsum` - 494,961 -> 426,815 bytes gzipped, -68 KB, -13.8%.** Re-measured first
 (`logs/summary_weights.py` on the 11-27 payload): `summary` 69.6 KB gzipped, of which the six

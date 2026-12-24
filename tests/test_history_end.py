@@ -18,13 +18,14 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+from tests.examples import payload_files as _payload_files  # noqa: E402 - every payload file, buckets included
 sys.path.insert(0, str(ROOT))
 
 import factor_engine as fe  # noqa: E402
 import generate_dashboard as gd  # noqa: E402
 from tests import sheet_warm  # noqa: E402
 
-FILES = ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js")
+FILES = _payload_files()
 HEND = {"end": "2026-11-19", "mkt": "2026-11-30", "m": list(gd.HISTORY_METRICS)}
 SENTENCE = ("The source’s daily prices for this stock stop at Nov 19, 2026; "
             "most stocks’ run to Nov 30, 2026.")
