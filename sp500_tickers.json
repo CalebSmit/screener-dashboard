@@ -78,12 +78,6 @@
     "SubIndustry": "Specialty Chemicals"
   },
   {
-    "Ticker": "ARE",
-    "Company": "Alexandria Real Estate Equities",
-    "Sector": "Real Estate",
-    "SubIndustry": "Office REITs"
-  },
-  {
     "Ticker": "ALGN",
     "Company": "Align Technology",
     "Sector": "Health Care",
@@ -580,6 +574,12 @@
     "Company": "Charter Communications",
     "Sector": "Communication Services",
     "SubIndustry": "Cable & Satellite"
+  },
+  {
+    "Ticker": "LNG",
+    "Company": "Cheniere Energy",
+    "Sector": "Energy",
+    "SubIndustry": "Oil & Gas Storage & Transportation"
   },
   {
     "Ticker": "CVX",
@@ -1920,12 +1920,6 @@
     "SubIndustry": "Investment Banking & Brokerage"
   },
   {
-    "Ticker": "MOS",
-    "Company": "Mosaic Company (The)",
-    "Sector": "Materials",
-    "SubIndustry": "Fertilizers & Agricultural Chemicals"
-  },
-  {
     "Ticker": "MSI",
     "Company": "Motorola Solutions",
     "Sector": "Information Technology",
@@ -2362,6 +2356,12 @@
     "Company": "Rockwell Automation",
     "Sector": "Industrials",
     "SubIndustry": "Electrical Components & Equipment"
+  },
+  {
+    "Ticker": "ROIV",
+    "Company": "Roivant Sciences",
+    "Sector": "Health Care",
+    "SubIndustry": "Biotechnology"
   },
   {
     "Ticker": "ROL",
