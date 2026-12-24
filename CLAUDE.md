@@ -454,8 +454,15 @@ outcome.
   not have it, that is by design, not a bug (a 2026-10-12 session lost time concluding the
   context layer published nothing). In a browser, wait on `window.SCREENER_CONTEXT`; the
   `CTX_LOADED` flag is closure-scoped and not visible from `page.evaluate`.
-- `dashboard_detail.js` - `window.SCREENER_DETAIL`, **the third payload file** (2026-11-08),
-  written by `generate_dashboard.split_detail()`: the fields only an open sheet reads, today
+- `dashboard_detail_<NN>.js` - `window.SCREENER_DETAIL`, **the third payload, one file per
+  bucket since 2026-12-24** (a sector cut into ~32-stock market-cap runs, `detail_buckets`; the
+  addresses, each with its version, are in first paint as `detail_files`; `dashboard_detail.js`
+  remains for a stock with no bucket and is swept otherwise - `split_detail_files`,
+  `write_detail_files`, `scripts/check_detail_files.py`, `tests/test_detail_bucket_files.py`).
+  Find the files by pattern or from `detail_files`, never by a hand-written name
+  (`tests/examples.payload_files`); a page test waits on its stock's files (`ensureDetail([t])`),
+  not on the page-wide "every file loaded". First written (2026-11-08) by
+  `generate_dashboard.split_detail()`: the fields only an open sheet reads, today
   `DETAIL_KEYS = ("about", "industry", "financials", "inp", "eq4", "roe5", "pct", "raw", "summary")` (slice by slice,
   with first-paint sizes: `plan/universe-expansion.md` phase 1 - 1.547 MB gzipped before the first,
   693 KB after `pct`, 494 KB after `raw`, whose volatility stays in first paint as `vol` for My Holdings, 427 KB after `summary`, whose six holdings kinds stay as `hsum` - `FIRST_PAINT_COPIES`). Loaded by the first sheet laid out (on an untouched page, the idle pre-warm),

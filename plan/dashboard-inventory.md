@@ -1,5 +1,13 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-12-24 (06:00; the detail shard is one file per bucket - nothing a reader sees changed):** the
+sheet-only fields ship as `dashboard_detail_<NN>.js`, one per bucket (17 on the 12-24 run), named with
+their versions in first paint (`detail_files`); `dashboard_detail.js` is written only for stocks with no
+bucket. A sheet fetches its own and its default peers' buckets (one file, ~58 KB gzipped, for nearly every
+stock, where it fetched ~1,016 KB); a custom peer and the Reporting soon rows fetch theirs. The page-wide
+`data-detail="loaded"` now means every bucket landed - a test waits on `ensureDetail([ticker])` instead.
+`plan/universe-expansion.md` phase 1, step 3.
+
 **2026-12-14 (owner-run; researched links - supersedes the tie and card details in the entry below):**
 
 - **`industry_links.json`** (tracked, hand-kept with sources; `industry_view.load_links`): each
