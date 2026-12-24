@@ -971,8 +971,46 @@ FIRST_PAINT_RAW = {"volatility": "vol"}
 # The summary's sentence kinds My Holdings prints (the page's HOLDINGS_FACTS is written from this
 # tuple), kept in first paint as `hsum`.
 HOLDINGS_FACTS = ("change", "change_driver", "input_churn", "flags", "confidence", "earnings")
+# `lq` (2026-12-24, plan/universe-expansion.md phase 1 step 4) - the one quarter of `eq4` the
+# Reporting soon panel prints ("Last quarter": the latest quarter with a surprise, as [date,
+# surprise]), for each stock whose next report is within REPORTING_COPY_DAYS of the run. Once the
+# shard became one file per bucket (step 3), opening that panel fetched the bucket file of every row:
+# in earnings season all 17 (~1 MB gzipped, 2026-10-14..11-03), which is what step 3 had saved. The
+# copy costs ~14 bytes gzipped a row, 4.6 KB at the busiest window sampled (347 rows, 2026-10-22):
+# `research/measurements/2026-12-24-reporting-eq4-buckets.py`. It is bounded by the calendar, not by
+# the universe. The window is the panel's longest ("Next 14 days"; a test holds the page to it) and
+# is published as `lq_days`, so the page knows a row inside it with no `lq` has no quarter to show.
+REPORTING_COPY_DAYS = 14
 # Every key split_detail writes into first paint: copies of part of a moved field, never new data.
-FIRST_PAINT_COPIES = tuple(FIRST_PAINT_RAW.values()) + ("hsum",)
+FIRST_PAINT_COPIES = tuple(FIRST_PAINT_RAW.values()) + ("hsum", "lq")
+
+
+def _run_day(data: dict):
+    """The run's calendar day, as the page's ``daysUntil`` reads it (``run_timestamp``'s first ten
+    characters), or None."""
+    import datetime as _dt
+    try:
+        return _dt.date.fromisoformat(str((data.get("kpis") or {}).get("run_timestamp") or "")[:10])
+    except ValueError:
+        return None
+
+
+def _reporting_copy(s: dict, eq4, run_day):
+    """``[date, surprise]`` of the latest quarter in ``eq4`` with a surprise - what Reporting soon's
+    "Last quarter" column prints - when the stock reports within REPORTING_COPY_DAYS of the run
+    (0..N days, the page's own rule); else None."""
+    import datetime as _dt
+    if run_day is None or not eq4:
+        return None
+    d = (s.get("earn") or {}).get("d") if isinstance(s.get("earn"), dict) else None
+    try:
+        n = (_dt.date.fromisoformat(str(d)) - run_day).days if d else None
+    except ValueError:
+        n = None
+    if n is None or not 0 <= n <= REPORTING_COPY_DAYS:
+        return None
+    q = [x for x in eq4 if isinstance(x, (list, tuple)) and len(x) > 3 and x[3] is not None]
+    return [q[-1][0], q[-1][3]] if q else None
 # The subset that is provider prose. The scoring-freedom rule applies to every key above; being
 # a string applies only to these (`tests/test_detail_payload_split.py`).
 PROSE_KEYS = ("about", "industry")
@@ -1072,6 +1110,13 @@ def split_detail(data: dict) -> dict:
     ``_has_content`` is what "nothing to say" means for each kind of value, so that adding a
     field whose value is a dict of numbers does not silently carry 500 empty entries."""
     out = {"detail": {}}
+    run_day = _run_day(data)
+    # The window the `lq` copies cover, stated in the payload so the page knows a stock inside it
+    # with no `lq` has no quarter to show, rather than one still in flight. No run date, no copies.
+    if run_day is not None:
+        data["lq_days"] = REPORTING_COPY_DAYS
+    else:
+        data.pop("lq_days", None)
     for t, s in (data.get("stock_detail") or {}).items():
         part = {k: s.pop(k) for k in DETAIL_KEYS if k in s}
         # The `raw` figures a first-paint surface prints stay behind under their own key, the
@@ -1085,6 +1130,11 @@ def split_detail(data: dict) -> dict:
         hsum = [f for f in (part.get("summary") or []) if isinstance(f, dict) and f.get("k") in HOLDINGS_FACTS]
         if hsum:
             s["hsum"] = hsum
+        # The last quarter Reporting soon prints stays behind as `lq` for a stock reporting inside
+        # the panel's longest window (2026-12-24; see REPORTING_COPY_DAYS). Copied from `eq4`.
+        lq = _reporting_copy(s, part.get("eq4"), run_day)
+        if lq is not None:
+            s["lq"] = lq
         # Per key, not per stock: a stock with a description and no figures should carry the
         # description and not an empty block beside it. Every reader treats a missing key and
         # an empty one the same (``renderAbout`` hides the block, ``renderCompanySnapshot``
@@ -12596,6 +12646,18 @@ def _js_context() -> str:
         RP[k] = (k === 'days') ? Number(v) : v;
         renderReporting();
     }
+    // Is this row's "Last quarter" in first paint? Inside the window the generator copied (`lq_days`,
+    // generate_dashboard.REPORTING_COPY_DAYS) the copy is the answer, and no `lq` means no quarter.
+    // A payload built by hand has no `lq_days` and reads `eq4` as before.
+    function rpCopied(x) {
+        return typeof D.lq_days === 'number' && x.d !== null && x.d >= 0 && x.d <= D.lq_days;
+    }
+    // [date, surprise] of the latest quarter with a surprise: the copy, else the shard's `eq4`.
+    function rpLastQuarter(x) {
+        if (rpCopied(x)) return x.s.lq || null;
+        const last = (x.s.eq4 || []).filter(q => q[3] !== null && q[3] !== undefined).slice(-1)[0];
+        return last ? [last[0], last[3]] : null;
+    }
     function renderReporting() {
         const host = document.getElementById('reporting-body');
         if (!host) return;
@@ -12604,7 +12666,9 @@ def _js_context() -> str:
         // who opens this section before any sheet has pulled the file asks for it here, so the
         // "…" it prints meanwhile is filled by the loader's redraw rather than by chance.
         // Only the rows' own buckets, and none that has failed (a failure is retried by a sheet).
-        const rpWant = rows.filter(x => detailPending(x.s, 'eq4') && !detailFailedFor(x.s)).map(x => x.r.Ticker);
+        // Since 2026-12-24 a row inside the payload's `lq_days` reads first paint's copy (`lq`) and
+        // asks for nothing: in earnings season the rows sat in every bucket file (~1 MB).
+        const rpWant = rows.filter(x => !rpCopied(x) && detailPending(x.s, 'eq4') && !detailFailedFor(x.s)).map(x => x.r.Ticker);
         if (rpWant.length && typeof requestDetail === 'function') requestDetail(rpWant);
         const seg = (k, opts) => '<div class="seg-control" role="group">' + opts.map(o =>
             '<button type="button" class="seg-btn' + (String(RP[k]) === String(o[0]) ? ' active' : '') + '" onclick="setReporting(\'' + k + '\',\'' + o[0] + '\')">' + o[1] + '</button>').join('') + '</div>';
@@ -12633,10 +12697,10 @@ def _js_context() -> str:
                 // metrics (eq4: [date, actual, estimate, surprise]) - context for the next report.
                 // eq4 is in dashboard_detail.js since 2026-11-22: "…" while it is in flight, as
                 // the options column does for the context file; the loader redraws this table.
-                const lqWait = detailPending(x.s, 'eq4');
-                const lq = (x.s.eq4 || []).filter(q => q[3] !== null && q[3] !== undefined).slice(-1)[0];
-                const lqZ = lq ? pctNearZero(lq[3] * 100, 1) : null;
-                const lqTxt = lq ? (lqZ.zero ? '' : lq[3] > 0 ? '+' : '&minus;') + lqZ.mag + '%'
+                const lq = rpLastQuarter(x);
+                const lqWait = !rpCopied(x) && detailPending(x.s, 'eq4');
+                const lqZ = lq ? pctNearZero(lq[1] * 100, 1) : null;
+                const lqTxt = lq ? (lqZ.zero ? '' : lq[1] > 0 ? '+' : '&minus;') + lqZ.mag + '%'
                     : lqWait ? (detailFailedFor(x.s) ? '<span class="rp-none" title="The quarterly figures could not be loaded">&ndash;</span>' : '<span class="rp-none" title="Loading the quarterly figures">&hellip;</span>')
                     : '<span class="rp-none">&ndash;</span>';
                 // On a phone the last two columns do not fit; the same two figures ride under the
