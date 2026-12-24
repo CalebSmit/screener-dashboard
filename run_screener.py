@@ -3374,9 +3374,10 @@ def main():
                 shutil.copy2(src_ctx_js, ROOT / "dashboard_context.js")
             # The sheet-only half of stock_detail, split off 2026-11-08 so first paint does
             # not carry it (plan/universe-expansion.md, phase 1).
-            src_det_js = ctx.run_dir / "dashboard_detail.js"
-            if src_det_js.exists():
-                shutil.copy2(src_det_js, ROOT / "dashboard_detail.js")
+            # One file per bucket since 2026-12-24: copy every shard the run wrote and sweep the
+            # ones it did not, or Pages keeps serving an old run's bucket.
+            from generate_dashboard import install_detail_files
+            install_detail_files(ctx.run_dir, ROOT)
             print(f"  Dashboard: {main_dash}")
     except Exception as e:
         print(f"  WARNING: Dashboard generation failed: {e}")

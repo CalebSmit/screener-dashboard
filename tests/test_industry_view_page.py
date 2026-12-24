@@ -35,6 +35,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+from tests.examples import payload_files as _payload_files  # noqa: E402 - every payload file, buckets included
 sys.path.insert(0, str(ROOT))
 
 import generate_dashboard as gd  # noqa: E402
@@ -46,7 +47,7 @@ try:
 except Exception:  # noqa: BLE001
     sync_api = None
 
-FILES = ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js")
+FILES = _payload_files()
 
 
 def _payload(name: str) -> dict:

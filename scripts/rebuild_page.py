@@ -26,7 +26,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-PAYLOADS = ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js")
+# Every payload file present, the detail shards found by name (one per bucket since 2026-12-24).
+def _payloads() -> list:
+    import generate_dashboard as gd
+    return [n for n in gd.payload_file_names(ROOT) if (ROOT / n).exists()]
 PAGES = ("index.html", "dashboard.html")
 
 
@@ -49,7 +52,10 @@ def build() -> str:
         raise SystemExit("index.html has no #gen-time - cannot recover the data timestamp")
     data_version = _version(ROOT / "dashboard_data.js", "window.SCREENER_DATA = ")
     context_version = _version(ROOT / gd.CONTEXT_FILE, "window.SCREENER_CONTEXT = ")
-    detail_version = _version(ROOT / gd.DETAIL_FILE, "window.SCREENER_DETAIL = ")
+    # The one-file address is versioned by that file where it exists, else by the generator's fixed
+    # token: every stock then reads its bucket's file, whose address the payload carries.
+    det = ROOT / gd.DETAIL_FILE
+    detail_version = _version(det, "window.SCREENER_DETAIL = ") if det.exists() else "none"
     if f"dashboard_data.js?v={data_version}" not in page:
         raise SystemExit("index.html does not reference the committed payload's version - "
                          "the page and payload are from different runs; rebuild with a full run")
@@ -63,7 +69,7 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true", help="compare only; write nothing")
     args = ap.parse_args(argv)
 
-    before = {n: _sha(ROOT / n) for n in PAYLOADS}
+    before = {n: _sha(ROOT / n) for n in _payloads()}
     html = build()
     if args.check:
         stale = [n for n in PAGES if (ROOT / n).read_text(encoding="utf-8") != html]
@@ -71,7 +77,7 @@ def main(argv=None) -> int:
         return 1 if stale else 0
     for n in PAGES:
         (ROOT / n).write_text(html, encoding="utf-8")
-    after = {n: _sha(ROOT / n) for n in PAYLOADS}
+    after = {n: _sha(ROOT / n) for n in _payloads()}
     if before != after:
         raise SystemExit("PAYLOAD CHANGED - this must never happen; restore it from git")
     print(f"Rebuilt {', '.join(PAGES)} ({len(html) / 1024:.0f} KB); payload byte-identical.")

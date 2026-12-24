@@ -95,7 +95,7 @@ function Stop-Run {
 # folders is this run's; ignored files are never touched.
 function Undo-RunArtifacts {
     Invoke-Native 'git' @('checkout', '--', '.') | Out-Null
-    Invoke-Native 'git' @('clean', '-fd', '--', 'improvement', 'validation', 'data/context_log') | Out-Null
+    Invoke-Native 'git' @('clean', '-fd', '--', 'improvement', 'validation', 'data/context_log', 'dashboard_detail_*.js') | Out-Null
 }
 
 # Writes MORNING_BRIEF.md and publishes it. Called from `finally`, so a summary
@@ -447,14 +447,27 @@ try {
     # tests/test_payload_parse_gate.py now refuses to let happen again.
     $dataPath = Join-Path $RepoPath 'dashboard_data.js'
     $ctxPath  = Join-Path $RepoPath 'dashboard_context.js'
-    $detPath  = Join-Path $RepoPath 'dashboard_detail.js'
     # file, size floor, expected opening assignment as a regex ('' = not a payload)
     $OutputChecks = @(
         @($idx,      50000,  ''),
         @($dataPath, 100000, '^window\.SCREENER_DATA='),
-        @($ctxPath,  100000, '^window\.SCREENER_CONTEXT='),
-        @($detPath,  100000, '^window\.SCREENER_DETAIL=')
+        @($ctxPath,  100000, '^window\.SCREENER_CONTEXT=')
     )
+    # The detail shards, 2026-12-24: 'dashboard_detail.js' (the one-file form) and one
+    # 'dashboard_detail_*.js' per bucket (plan/universe-expansion.md phase 1, step 3). Every one
+    # present is parsed and header-checked like the other payloads; the 100,000-byte floor
+    # applies to their sum, because one bucket of 19 stocks is legitimately small.
+    $detFiles = @(Get-ChildItem -Path $RepoPath -Filter 'dashboard_detail*' -File |
+        Where-Object { $_.Name -eq 'dashboard_detail.js' -or ($_.Name -like 'dashboard_detail_*.js' -and $_.Name -match '^dashboard_detail_\d+\.js$') } |
+        ForEach-Object { $_.FullName })
+    $detTotal = 0
+    foreach ($f in $detFiles) { $detTotal += (Get-Item $f).Length }
+    if ($detFiles.Count -eq 0 -or $detTotal -lt 100000) {
+        Write-Log "Detail shards look wrong ($($detFiles.Count) file(s), $detTotal bytes; expected >100000). Not publishing." 'ERROR'
+        Undo-RunArtifacts
+        Stop-Run "Refusing to publish a broken dashboard." 2
+    }
+    foreach ($f in $detFiles) { $OutputChecks += ,@($f, 1000, '^window\.SCREENER_DETAIL=') }
     foreach ($spec in $OutputChecks) {
         $p = $spec[0]; $min = $spec[1]
         if (-not (Test-Path $p) -or (Get-Item $p).Length -lt $min) {
@@ -599,6 +612,10 @@ try {
         'dashboard_data.js',
         'dashboard_context.js',
         'dashboard_detail.js',
+        # One detail shard per bucket since 2026-12-24 - a git pathspec glob, since the count
+        # follows the universe. Staged even when no file matches, so a swept file's deletion
+        # is committed - see the staging loop below.
+        'dashboard_detail_*.js',
         # The one ranking a downstream consumer may trade. Only this loop
         # writes it, and only after every gate above accepted the run.
         'signals.json',
@@ -615,9 +632,25 @@ try {
         'data/context_log'
     )
     foreach ($a in $DataArtifacts) {
-        if (Test-Path (Join-Path $RepoPath $a)) {
+        # A tracked artifact the run removed (the generator sweeps a detail shard it no longer
+        # writes, 2026-12-24) is staged too, so its deletion is published rather than left
+        # dirty in the tree and stale on the site. `git add -- <path>` stages a removal.
+        $tracked = (Invoke-Native 'git' @('ls-files', '--', $a)).Text.Trim()
+        if ((Test-Path (Join-Path $RepoPath $a)) -or $tracked) {
             Invoke-Native 'git' @('add', '--', $a) | Out-Null
         }
+    }
+
+    # Every detail file the staged payload names must be in the commit, or the live page asks
+    # for a file Pages does not have and every sheet in that bucket says its figures failed to
+    # load (2026-12-24). Checked against the index, which is what is about to be committed.
+    $detStaged = Invoke-Native 'python' @('scripts/check_detail_files.py', '--index')
+    Write-NativeOutput $detStaged
+    if ($detStaged.ExitCode -ne 0) {
+        Write-Log "The staged payload names detail files the commit would not carry. Not publishing." 'ERROR'
+        Invoke-Native 'git' @('reset', '-q') | Out-Null
+        Undo-RunArtifacts
+        Stop-Run "Refusing to publish a payload whose detail files are not all staged." 2
     }
 
     $staged = Invoke-Native 'git' @('diff', '--cached', '--name-only')

@@ -881,15 +881,33 @@ try {
     $indexPath = Join-Path $RepoPath 'index.html'
     $dataPath  = Join-Path $RepoPath 'dashboard_data.js'
     $ctxPath   = Join-Path $RepoPath 'dashboard_context.js'
-    $detPath   = Join-Path $RepoPath 'dashboard_detail.js'
     # file, size floor, expected opening assignment as a regex ('' = not a payload)
     $g3Files = @(
         @($indexPath, 50000,  ''),
         @($dataPath,  100000, '^window\.SCREENER_DATA='),
-        @($ctxPath,   100000, '^window\.SCREENER_CONTEXT='),
-        @($detPath,   100000, '^window\.SCREENER_DETAIL=')
+        @($ctxPath,   100000, '^window\.SCREENER_CONTEXT=')
     )
     $g3 = $true
+    # The detail shards, 2026-12-24: 'dashboard_detail.js' and one 'dashboard_detail_*.js' per
+    # bucket, as data-run.ps1 checks them - each parsed and header-checked, the 100,000-byte
+    # floor on their sum. scripts/check_detail_files.py then asks whether every file the payload
+    # names is there and no stale bucket file is.
+    $detFiles = @(Get-ChildItem -Path $RepoPath -Filter 'dashboard_detail*' -File |
+        Where-Object { $_.Name -eq 'dashboard_detail.js' -or ($_.Name -like 'dashboard_detail_*.js' -and $_.Name -match '^dashboard_detail_\d+\.js$') } |
+        ForEach-Object { $_.FullName })
+    $detTotal = 0
+    foreach ($f in $detFiles) { $detTotal += (Get-Item $f).Length }
+    if ($detFiles.Count -eq 0 -or $detTotal -lt 100000) {
+        Write-Log "GATE 3: detail shards look wrong ($($detFiles.Count) file(s), $detTotal bytes; expected >100000)" 'ERROR'
+        $g3 = $false
+    }
+    foreach ($f in $detFiles) { $g3Files += ,@($f, 1000, '^window\.SCREENER_DETAIL=') }
+    $detCheck = Invoke-Native 'python' @('scripts/check_detail_files.py')
+    if ($detCheck.ExitCode -ne 0) {
+        Write-Log "GATE 3: the payload's detail files do not match the files present" 'ERROR'
+        Write-NativeOutput $detCheck 'ERROR'
+        $g3 = $false
+    }
     foreach ($spec in $g3Files) {
         $p = $spec[0]; $min = $spec[1]
         if (-not (Test-Path $p)) { Write-Log "GATE 3: $p missing" 'ERROR'; $g3 = $false; continue }

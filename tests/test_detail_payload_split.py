@@ -61,6 +61,7 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+from tests.examples import payload_files as _payload_files  # noqa: E402 - every payload file, buckets included
 sys.path.insert(0, str(ROOT))
 
 import generate_dashboard as gd  # noqa: E402
@@ -262,13 +263,22 @@ def _published(path: Path, prefix: str) -> dict:
     return json.loads(txt[len(prefix):].rstrip().rstrip(";"))
 
 
+def _shards() -> list:
+    """Every published detail shard: the one-file form, or one file per bucket (2026-12-24)."""
+    return [ROOT / n for n in gd.detail_file_names(ROOT)]
+
+
 @pytest.fixture(scope="module")
 def live() -> tuple[dict, dict]:
-    for p in (PAYLOAD, DETAIL):
-        if not p.exists():
-            pytest.skip(f"MISSING DATA: no published {p.name}")
-    return (_published(PAYLOAD, "window.SCREENER_DATA = "),
-            _published(DETAIL, "window.SCREENER_DETAIL = "))
+    if not PAYLOAD.exists() or not _shards():
+        pytest.skip("MISSING DATA: no published payload or detail shard")
+    detail: dict = {"detail": {}}
+    for p in _shards():
+        part = _published(p, "window.SCREENER_DETAIL = ")["detail"]
+        twice = set(part) & set(detail["detail"])
+        assert not twice, f"{p.name}: {sorted(twice)[:5]} also in another shard"
+        detail["detail"].update(part)
+    return (_published(PAYLOAD, "window.SCREENER_DATA = "), detail)
 
 
 def test_the_published_payload_carries_none_of_the_detail_fields(live):
@@ -296,8 +306,9 @@ def test_the_two_files_do_not_describe_the_same_field_twice(live):
 def test_the_published_detail_file_is_framed_the_way_both_runners_check_for(live):
     """Both publish paths check the opening assignment and run ``node --check``; the regex they
     use is anchored, so a leading space or a renamed global would be refused at 02:00."""
-    first = DETAIL.read_text(encoding="utf-8")[:40].replace(" ", "")
-    assert re.match(r"^window\.SCREENER_DETAIL=", first)
+    for p in _shards():
+        first = p.read_text(encoding="utf-8")[:40].replace(" ", "")
+        assert re.match(r"^window\.SCREENER_DETAIL=", first), p.name
 
 
 def test_the_published_page_asks_for_the_version_it_published(live):
@@ -308,11 +319,19 @@ def test_the_published_page_asks_for_the_version_it_published(live):
     would be served yesterday's descriptions indefinitely. The same check `scripts/rebuild_page.py`
     makes before it rewrites the page; here it is a test, because a rebuild is not run every day.
     """
-    body = DETAIL.read_text(encoding="utf-8")[len("window.SCREENER_DETAIL = "):-1]
-    want = gd.hashlib.md5(body.encode("utf-8")).hexdigest()[:12]
+    def ver(p: Path) -> str:
+        body = p.read_text(encoding="utf-8")[len("window.SCREENER_DETAIL = "):-1]
+        return gd.hashlib.md5(body.encode("utf-8")).hexdigest()[:12]
+
     page = (ROOT / "index.html").read_text(encoding="utf-8")
-    assert f"dashboard_detail.js?v={want}" in page, (
-        "index.html does not ask for the committed detail file's version")
+    if DETAIL.exists():
+        assert f"dashboard_detail.js?v={ver(DETAIL)}" in page, (
+            "index.html does not ask for the committed detail file's version")
+    # Each bucket's file (2026-12-24) is asked for at the address first paint names for it.
+    data, _ = live
+    for b, addr in (data.get("detail_files") or {}).items():
+        name = addr.split("?", 1)[0].removeprefix("./")
+        assert addr == f"./{name}?v={ver(ROOT / name)}", (b, addr)
 
 
 def test_the_file_is_one_the_data_loop_publishes_and_both_runners_guard():
@@ -346,7 +365,7 @@ def page_and_ticker(tmp_path_factory):
     (d / "index.html").write_text(gd.generate_html(methodology_html="<p>m</p>", data_timestamp="t",
                                                    data_version="v", detail_version=version),
                                   encoding="utf-8")
-    for f in ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js"):
+    for f in _payload_files():
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, d / f)
     with sync_api.sync_playwright() as pw:

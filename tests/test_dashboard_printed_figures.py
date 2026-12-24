@@ -35,6 +35,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+from tests.examples import payload_files as _payload_files  # noqa: E402 - every payload file, buckets included
 sys.path.insert(0, str(ROOT))
 
 import generate_dashboard as gd  # noqa: E402
@@ -64,10 +65,11 @@ def data() -> dict:
     d = _payload("dashboard_data.js")
     # The sheet-only shard merged back, as the page's loader does: `inp`, which the equation
     # tests below hand to equationHtml, is in dashboard_detail.js since 2026-11-22.
-    if (ROOT / "dashboard_detail.js").exists():
-        for t, part in (_payload("dashboard_detail.js").get("detail") or {}).items():
-            if t in d.get("stock_detail", {}):
-                d["stock_detail"][t].update(part)
+    # Every shard, one file per bucket since 2026-12-24.
+    from tests import examples
+    for t, part in examples._detail().items():
+        if t in d.get("stock_detail", {}):
+            d["stock_detail"][t].update(part)
     return d
 
 
@@ -102,13 +104,13 @@ def browser():
 @pytest.fixture(scope="module")
 def page(browser, tmp_path_factory):
     """The generator's own page with the published payloads, context file loaded."""
-    for f in ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js"):
+    for f in _payload_files():
         if not (ROOT / f).exists():
             pytest.skip(f"MISSING DATA: no published {f}")
     d = tmp_path_factory.mktemp("printed")
     (d / "index.html").write_text(gd.generate_html(methodology_html="<p>m</p>", data_timestamp="t",
                                                    data_version="v"), encoding="utf-8")
-    for f in ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js"):
+    for f in _payload_files():
         shutil.copy(ROOT / f, d / f)
     pg = browser.new_page(viewport={"width": 1440, "height": 1000})
     errors: list[str] = []
@@ -125,9 +127,9 @@ def page(browser, tmp_path_factory):
     # trigger is a sheet being laid out, and `settle()` above *stops* the pre-warm that would have
     # done it - so waiting without this call waits for ever. The query string is cache-busting
     # only. Both halves are then awaited: the script evaluated, and a stock carrying the block.
-    # The page's own name for the file (2026-12-23): its state is kept per file, and a bare
-    # './dashboard_detail.js' is a file no stock's bucket names.
-    pg.evaluate("loadDetail(DETAIL_SRC)")
+    # The page's own loader, for every stock (2026-12-24: one file per bucket, named in the
+    # payload's detail_files, so no single address holds them all).
+    pg.evaluate("ensureDetail()")
     pg.wait_for_function("typeof DETAIL_LOADED !== 'undefined' && DETAIL_LOADED", timeout=60000)
     pg.wait_for_function("() => Object.values(D.stock_detail).some(s => s.financials)", timeout=60000)
     yield pg
@@ -2080,7 +2082,7 @@ def test_the_holdings_strip_prints_the_saved_names_ranks_of_the_number_ranked(pa
 # through the whole ranking, each button states how many rows it will add and the count it reaches
 # ---------------------------------------------------------------------------
 def test_the_phone_table_states_each_next_page_and_reaches_every_row(browser, data, tmp_path):
-    for f in ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js"):
+    for f in _payload_files():
         shutil.copy(ROOT / f, tmp_path / f)
     (tmp_path / "index.html").write_text(gd.generate_html(methodology_html="<p>m</p>", data_timestamp="t",
                                                           data_version="v"), encoding="utf-8")

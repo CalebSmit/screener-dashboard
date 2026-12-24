@@ -42,8 +42,11 @@ def load(path: Path) -> dict:
     # The reported figures (`inp`) the equations are recomputed from ship in the sheet-only shard
     # beside the payload since 2026-11-22, so fold it back - the published page, not half of it.
     # Read here rather than through check_run_health: this script shares no code on purpose.
-    shard = path.with_name("dashboard_detail.js")
-    if shard.exists():
+    # One file per bucket since 2026-12-24, beside the one-file form: read every shard there.
+    for shard in sorted(path.parent.glob("dashboard_detail*.js")):
+        stem = shard.name[len("dashboard_detail_"):-3] if shard.name.startswith("dashboard_detail_") else ""
+        if shard.name != "dashboard_detail.js" and not stem.isdigit():
+            continue
         st = shard.read_text(encoding="utf-8", errors="replace")
         part = json.loads(st[st.find("{"):st.rfind("}") + 1]).get("detail") or {}
         for t, extra in part.items():

@@ -16,6 +16,8 @@ def test_committed_page_is_what_the_generator_builds():
 
 
 def test_building_never_touches_the_payload():
-    before = {n: hashlib.sha256((ROOT / n).read_bytes()).hexdigest() for n in rp.PAYLOADS}
+    names = rp._payloads()
+    assert len(names) >= 3, names
+    before = {n: hashlib.sha256((ROOT / n).read_bytes()).hexdigest() for n in names}
     rp.build()
-    assert before == {n: hashlib.sha256((ROOT / n).read_bytes()).hexdigest() for n in rp.PAYLOADS}
+    assert before == {n: hashlib.sha256((ROOT / n).read_bytes()).hexdigest() for n in rp._payloads()}

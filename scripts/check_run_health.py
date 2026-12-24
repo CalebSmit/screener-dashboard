@@ -213,22 +213,51 @@ def fold_shards(payload: dict, read) -> dict:
     detail = payload.get("stock_detail")
     for file_attr, map_key, field, top_attr in SHARD_FOLD:
         name = getattr(G, file_attr, None)
-        text = read(name) if name else None
-        if text is None:
-            continue
-        shard = _payload_from_text(name, text) or {}
-        for t, part in (shard.get(map_key) or {}).items():
-            entry = (detail or {}).get(t)
-            if entry is None:
-                continue
-            if field is None:
-                entry.update(part)
-            else:
-                entry[field] = part
-        for k in (getattr(G, top_attr, ()) or ()) if top_attr else ():
-            if k in shard:
-                payload.setdefault(k, shard[k])
+        for name, text in _shard_texts(payload, file_attr, name, read):
+            _fold_one(payload, detail, name, text, map_key, field, top_attr, G)
     return payload
+
+
+def detail_shard_names(payload: dict) -> list:
+    """The bucket files the payload names in ``detail_files`` (2026-12-24), as file names."""
+    out = []
+    for v in (payload.get("detail_files") or {}).values():
+        n = str(v).split("?", 1)[0]
+        out.append(n[2:] if n.startswith("./") else n)
+    return sorted(set(out))
+
+
+def _shard_texts(payload, file_attr, name, read):
+    """Each (name, text) to fold for one SHARD_FOLD row. The detail row reads the one-file shard
+    where it exists and every bucket file the payload names; **a named bucket file that is absent
+    raises**, because the page would fail for its stocks and this gate may not judge half a
+    payload."""
+    out = []
+    text = read(name) if name else None
+    if text is not None:
+        out.append((name, text))
+    if file_attr == "DETAIL_FILE":
+        for n in detail_shard_names(payload):
+            t = read(n)
+            if t is None:
+                raise ValueError(f"{n} is named in the payload's detail_files and is not there")
+            out.append((n, t))
+    return out
+
+
+def _fold_one(payload, detail, name, text, map_key, field, top_attr, G) -> None:
+    shard = _payload_from_text(name, text) or {}
+    for t, part in (shard.get(map_key) or {}).items():
+        entry = (detail or {}).get(t)
+        if entry is None:
+            continue
+        if field is None:
+            entry.update(part)
+        else:
+            entry[field] = part
+    for k in (getattr(G, top_attr, ()) or ()) if top_attr else ():
+        if k in shard:
+            payload.setdefault(k, shard[k])
 
 
 def load_payload(run_dir: Path) -> dict | None:

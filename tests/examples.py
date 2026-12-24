@@ -42,10 +42,26 @@ def _detail() -> dict:
     loader merges the file into ``D.stock_detail`` - otherwise the premise below goes false for
     every stock at once and the four browser modules in the 02:00 publish gate fail, which
     discards the night's data (CLAUDE.md settled row "data->red")."""
-    if not DETAIL.exists():
-        return {}
-    txt = DETAIL.read_text(encoding="utf-8")
-    return (json.loads(txt[txt.index("{"):txt.rindex("}") + 1]) or {}).get("detail") or {}
+    # Every detail shard present - the one-file form and, since 2026-12-24, one file per bucket.
+    out: dict = {}
+    for p in sorted(ROOT.glob("dashboard_detail*.js")):
+        stem = p.name[len("dashboard_detail_"):-3] if p.name.startswith("dashboard_detail_") else ""
+        if p != DETAIL and not stem.isdigit():
+            continue
+        txt = p.read_text(encoding="utf-8")
+        out.update((json.loads(txt[txt.index("{"):txt.rindex("}") + 1]) or {}).get("detail") or {})
+    return out
+
+
+def payload_files(root: Path = ROOT) -> list:
+    """Every payload file of the published page, by name: first paint, the context layer and each
+    detail shard (one per bucket since 2026-12-24). A test that copies the page somewhere copies
+    these - never a hand-written list of three, which stopped being the page that day."""
+    import sys
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    import generate_dashboard as gd
+    return gd.payload_file_names(root)
 
 
 def sheet(ticker: str) -> dict:

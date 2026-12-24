@@ -12196,7 +12196,13 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
     let DETAIL_LOADED = false, DETAIL_PENDING = false, DETAIL_FAILED = false;
     const DETAIL_FILES = {};   // file -> 'pending' | 'loaded' | 'failed'
     let DETAIL_WAITERS = [];
-    function detailFileOf(bucket) { return DETAIL_SRC; }
+    // Step 3 (2026-12-24): each bucket has its own file, named with its version in the payload's
+    // own `detail_files` (generate_dashboard.split_detail_files - the page never builds a name). A
+    // payload with no such map - no buckets, or one shard built by hand - reads the one file.
+    function detailFileOf(bucket) {
+        const m = D.detail_files || null;
+        return (m && bucket !== null && bucket !== undefined && m[bucket]) ? m[bucket] : DETAIL_SRC;
+    }
     function detailFileForStock(s) { return detailFileOf(s && s.db !== undefined && s.db !== null ? s.db : null); }
     function detailReady(s) { return DETAIL_FILES[detailFileForStock(s)] === 'loaded'; }
     function detailFailedFor(s) { return DETAIL_FILES[detailFileForStock(s)] === 'failed'; }

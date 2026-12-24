@@ -24,6 +24,7 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
+from tests.examples import payload_files as _payload_files  # noqa: E402 - every payload file, buckets included
 sys.path.insert(0, str(ROOT))
 
 import filed_revenue as fr  # noqa: E402
@@ -185,7 +186,7 @@ def test_the_generator_reads_the_runs_own_filed_figures(tmp_path):
 
 
 # ---------------------------------------------------------------------------------- the page itself
-FILES = ("dashboard_data.js", "dashboard_context.js", "dashboard_detail.js")
+FILES = _payload_files()
 
 
 @pytest.fixture(scope="module")

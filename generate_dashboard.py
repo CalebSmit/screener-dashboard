@@ -1092,7 +1092,67 @@ def split_detail(data: dict) -> dict:
         part = {k: v for k, v in part.items() if _has_content(v)}
         if part:
             out["detail"][t] = part
+    # One shard holds every stock, so the page must read that one file: a manifest left over from
+    # a payload that was split per bucket (a published dashboard_data.js a test rebuilds from)
+    # would send it to files this shard is not in.
+    data.pop("detail_files", None)
     return out
+
+
+# One file per bucket (plan/universe-expansion.md phase 1, step 3, 2026-12-24). The name is a
+# fixed function of the bucket number, so a bucket that keeps its number keeps its address; the
+# writer sweeps every file of this pattern a run did not write (a run with fewer buckets would
+# otherwise leave Pages serving an old run's figures for a bucket no stock names).
+DETAIL_BUCKET_PREFIX = "dashboard_detail_"
+DETAIL_BUCKET_GLOB = DETAIL_BUCKET_PREFIX + "*.js"
+
+
+def detail_bucket_file(bucket: int) -> str:
+    return f"{DETAIL_BUCKET_PREFIX}{int(bucket):02d}.js"
+
+
+def is_detail_file(name: str) -> bool:
+    """Is ``name`` a detail shard - the one-file form or a bucket's file?"""
+    if name == DETAIL_FILE:
+        return True
+    stem = name[len(DETAIL_BUCKET_PREFIX):-3] if (name.startswith(DETAIL_BUCKET_PREFIX)
+                                                    and name.endswith(".js")) else ""
+    return stem.isdigit()
+
+
+def split_detail_files(data: dict) -> tuple[dict, dict]:
+    """``split_detail``, then one shard per bucket: ``(files, manifest)``.
+
+    ``files`` maps a file name to its shard (``{"detail": {...}}``). A stock with a bucket (``db``,
+    ``detail_buckets``) goes to its bucket's file; a stock without one to ``DETAIL_FILE``, which is
+    written only when some stock needs it (a run with no market-cap column has no buckets at all,
+    and then this is exactly the one-file form). ``manifest`` maps each bucket number (as a string,
+    JSON's key type) to its file name; the writer adds the version query and publishes it in first
+    paint as ``detail_files``, so the page never derives a file name (row 0.8's rule) and every
+    reader of the published payload - ``check_run_health.fold_shards`` included - finds the files
+    from the payload itself. A bucket whose stocks have nothing to put in the shard still gets its
+    file (an empty shard), so a named bucket always resolves."""
+    whole = split_detail(data)["detail"]
+    files: dict[str, dict] = {}
+    manifest: dict[str, str] = {}
+    for t, s in (data.get("stock_detail") or {}).items():
+        b = s.get("db")
+        if b is None:
+            name = DETAIL_FILE
+        else:
+            name = detail_bucket_file(b)
+            manifest[str(int(b))] = name
+        shard = files.setdefault(name, {"detail": {}})
+        if t in whole:
+            shard["detail"][t] = whole[t]
+    # Stocks in the shard with no row in stock_detail cannot happen (split_detail pops from it);
+    # an unbucketed stock with no content needs no file - unless there are no buckets at all, when
+    # the one file is the page's only address and is written even if it is empty.
+    if not manifest:
+        files.setdefault(DETAIL_FILE, {"detail": {}})
+    elif DETAIL_FILE in files and not files[DETAIL_FILE]["detail"]:
+        del files[DETAIL_FILE]
+    return files, manifest
 
 
 def _profiles_block(df: pd.DataFrame, weights: dict, cfg: dict) -> dict | None:
@@ -12687,7 +12747,13 @@ def _js_context() -> str:
     let DETAIL_LOADED = false, DETAIL_PENDING = false, DETAIL_FAILED = false;
     const DETAIL_FILES = {};   // file -> 'pending' | 'loaded' | 'failed'
     let DETAIL_WAITERS = [];
-    function detailFileOf(bucket) { return DETAIL_SRC; }
+    // Step 3 (2026-12-24): each bucket has its own file, named with its version in the payload's
+    // own `detail_files` (generate_dashboard.split_detail_files - the page never builds a name). A
+    // payload with no such map - no buckets, or one shard built by hand - reads the one file.
+    function detailFileOf(bucket) {
+        const m = D.detail_files || null;
+        return (m && bucket !== null && bucket !== undefined && m[bucket]) ? m[bucket] : DETAIL_SRC;
+    }
     function detailFileForStock(s) { return detailFileOf(s && s.db !== undefined && s.db !== null ? s.db : null); }
     function detailReady(s) { return DETAIL_FILES[detailFileForStock(s)] === 'loaded'; }
     function detailFailedFor(s) { return DETAIL_FILES[detailFileForStock(s)] === 'failed'; }
@@ -15974,13 +16040,22 @@ def generate_dashboard(run_dir: Path, output_path: Path = None) -> Path:
     # company prose in a third, fetched only when a sheet is first laid out.
     _full = json.loads(data_json)
     ctx_payload = split_context(_full)
-    detail_payload = split_detail(_full)
+    # One detail file per bucket since 2026-12-24 (split_detail_files); each file's version is in
+    # its address, and the addresses are published in first paint (`detail_files`), so the page
+    # fetches a changed bucket afresh and an unchanged one from cache.
+    detail_files, detail_manifest = split_detail_files(_full)
+    detail_texts = {name: payload_json(shard, separators=(",", ":")) for name, shard in detail_files.items()}
+    detail_ver = {name: hashlib.md5(txt.encode("utf-8")).hexdigest()[:12] for name, txt in detail_texts.items()}
+    if detail_manifest:
+        _full["detail_files"] = {b: f"./{name}?v={detail_ver[name]}" for b, name in sorted(
+            detail_manifest.items(), key=lambda kv: int(kv[0]))}
     data_json = payload_json(_full)
     ctx_json = payload_json(ctx_payload, separators=(",", ":"))
-    detail_json = payload_json(detail_payload, separators=(",", ":"))
     data_version = hashlib.md5(data_json.encode("utf-8")).hexdigest()[:12]
     context_version = hashlib.md5(ctx_json.encode("utf-8")).hexdigest()[:12]
-    detail_version = hashlib.md5(detail_json.encode("utf-8")).hexdigest()[:12]
+    # The one-file address (DETAIL_SRC) is kept for stocks with no bucket; its version is that
+    # file's when it is written, else a fixed token.
+    detail_version = detail_ver.get(DETAIL_FILE, "none")
     html = generate_html(methodology_html=methodology_html, data_timestamp=data_timestamp,
                          data_version=data_version, context_version=context_version,
                          detail_version=detail_version)
@@ -15996,11 +16071,62 @@ def generate_dashboard(run_dir: Path, output_path: Path = None) -> Path:
     ctx_js_path = output_path.parent / CONTEXT_FILE
     ctx_js_path.write_text(f"window.SCREENER_CONTEXT = {ctx_json};", encoding="utf-8")
     print(f"Context file:        {ctx_js_path} ({ctx_js_path.stat().st_size / 1024:.0f} KB)")
-    det_js_path = output_path.parent / DETAIL_FILE
-    det_js_path.write_text(f"window.SCREENER_DETAIL = {detail_json};", encoding="utf-8")
-    print(f"Detail file:         {det_js_path} ({det_js_path.stat().st_size / 1024:.0f} KB)")
+    write_detail_files(output_path.parent, detail_texts)
 
     return output_path
+
+
+def write_detail_files(folder: Path, texts: dict) -> list:
+    """Write each detail shard and sweep every detail file this run did not write.
+
+    The sweep is the half that keeps the site honest: a bucket number no stock names any more, or
+    the one-file ``dashboard_detail.js`` after a run that split per bucket, would otherwise stay on
+    Pages holding an old run's figures. Returns the names removed."""
+    folder = Path(folder)
+    for name, txt in sorted(texts.items()):
+        p = folder / name
+        p.write_text(f"window.SCREENER_DETAIL = {txt};", encoding="utf-8")
+    total = sum((folder / n).stat().st_size for n in texts)
+    print(f"Detail files:        {len(texts)} in {folder} ({total / 1024:.0f} KB)")
+    removed = []
+    for p in sorted(folder.glob("dashboard_detail*.js")):
+        if is_detail_file(p.name) and p.name not in texts:
+            p.unlink()
+            removed.append(p.name)
+    if removed:
+        print(f"Detail files swept:  {', '.join(removed)}")
+    return removed
+
+
+def install_detail_files(src: Path, dst: Path) -> list:
+    """Copy every detail shard in ``src`` to ``dst`` and remove from ``dst`` each one ``src`` does
+    not have. Does nothing where ``src`` has none (a run that wrote no page). Returns the names
+    removed from ``dst``."""
+    import shutil as _sh
+    names = detail_file_names(src)
+    if not names:
+        return []
+    for n in names:
+        _sh.copy2(Path(src) / n, Path(dst) / n)
+    removed = [n for n in detail_file_names(dst) if n not in names]
+    for n in removed:
+        (Path(dst) / n).unlink()
+    return removed
+
+
+def detail_file_names(folder: Path) -> list:
+    """The detail shards present in ``folder``, in name order - every reader of a published or
+    regenerated page that copies, restores or parses its files goes through this (or the payload's
+    own ``detail_files``), never a hand-written name."""
+    return sorted(p.name for p in Path(folder).glob("dashboard_detail*.js") if is_detail_file(p.name))
+
+
+def payload_file_names(folder: Path) -> list:
+    """Every payload file of the page in ``folder``: first paint, the context layer, and each
+    detail shard present. Where no detail shard is present ``DETAIL_FILE`` is named anyway, so a
+    caller that checks existence says the file is missing instead of passing on an empty list."""
+    det = detail_file_names(folder) or [DETAIL_FILE]
+    return ["dashboard_data.js", CONTEXT_FILE] + det
 
 
 def _css_phone() -> str:

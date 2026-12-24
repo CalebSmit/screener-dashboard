@@ -214,8 +214,14 @@ def test_every_js_payload_the_loop_publishes_is_folded_or_named():
     folded = {getattr(gd, attr) for attr, *_ in h.SHARD_FOLD}
     js = [a for a in _data_artifacts() if a.endswith(".js")]
     assert js, "no .js artifacts found - the derivation is broken, not the gate"
+    import fnmatch
     for name in js:
         if name == "dashboard_data.js":
+            continue
+        # A pathspec glob (the per-bucket detail shards, 2026-12-24) is folded when the files it
+        # stages are the generator's bucket files and the detail row is folded - fold_shards reads
+        # every bucket file the payload names.
+        if "*" in name and fnmatch.fnmatch(gd.detail_bucket_file(0), name) and gd.DETAIL_FILE in folded:
             continue
         assert name in folded or name in KNOWN_UNFOLDED, (
             f"{name} is published every weekday and the health gate does not fold it back. "

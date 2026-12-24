@@ -108,6 +108,9 @@ PUBLISHED_ARTIFACTS = (
     # paint does not carry it. Added here in the same commit that created it, which is the
     # lesson of the eight days dashboard_context.js was published unguarded.
     "dashboard_detail.js",
+    # One detail shard per bucket since 2026-12-24 (plan/universe-expansion.md phase 1, step 3),
+    # named here by the pattern data-run.ps1 stages, in the same commit that created them.
+    "dashboard_detail_*.js",
     "README.md",
 )
 
