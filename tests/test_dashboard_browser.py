@@ -274,8 +274,10 @@ def _open_stock(page, ticker):
     # Opening a sheet asks for dashboard_detail.js, which carries the reported figures (`inp`)
     # behind every equation since 2026-11-22; until it lands a metric row says "Loading". Wait
     # for it to settle either way - a failed load is the page's to say, and the test's to see.
-    page.wait_for_function("['loaded', 'failed'].includes(document.documentElement.dataset.detail)",
-                           timeout=30000)
+    # Since 2026-12-24 each bucket has its own file, so the page-wide state reads "loaded" only once
+    # every bucket has landed; wait for this stock's file and its peers' (what the sheet asked for).
+    page.evaluate("t => ensureDetail([t].concat(((D.stock_detail[t] || {}).peers || []).map(p => p.ticker)))",
+                  ticker)
     _animations_done(page)  # let the sheet finish sliding in before measuring it
 
 

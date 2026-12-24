@@ -205,6 +205,9 @@ def _detail_in(page, probe="JPM"):
     Both halves are waited on deliberately. ``DETAIL_LOADED`` says the script evaluated;
     ``financials`` being present on a stock says the *merge* ran, which is the step that would
     undo the write. Every stock has a ``financials`` block on a good run."""
+    # Every file asked for (one per bucket since 2026-12-24 - a test writing into any stock needs
+    # them all merged first), then the page-wide flag, then a stock carrying the block.
+    page.evaluate("ensureDetail()")
     page.wait_for_function("typeof DETAIL_LOADED !== 'undefined' && DETAIL_LOADED", timeout=WAIT)
     page.wait_for_function("(t) => !!(D.stock_detail[t] || {}).financials", arg=probe, timeout=WAIT)
 

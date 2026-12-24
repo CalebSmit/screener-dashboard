@@ -97,7 +97,8 @@ def test_a_refused_bucket_fails_only_its_own_stocks(browser):
         a, b = page.evaluate("D.table_data.slice().sort((x, y) => x.Rank - y.Rank).slice(0, 2).map(r => r.Ticker)")
         page.evaluate("""([a, b, refused]) => {
             D.stock_detail[a].db = 0; D.stock_detail[b].db = 1;
-            detailFileOf = bucket => bucket === 1 ? refused : DETAIL_SRC; }""", [a, b, REFUSED])
+            const real = detailFileOf;   // the page's own address for any other bucket (2026-12-24)
+            detailFileOf = bucket => bucket === 1 ? refused : real(bucket); }""", [a, b, REFUSED])
 
         assert page.evaluate("t => ensureDetail([t])", [a]) is True
         assert asked == [], "naming one stock asked for another bucket's file"
