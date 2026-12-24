@@ -120,13 +120,22 @@ def test_a_refused_bucket_fails_only_its_own_stocks(browser):
 
 
 def test_with_one_file_every_stock_moves_together(browser):
-    """Today's mapping: one file holds every bucket, so naming any stock lands every stock."""
+    """A payload with no `detail_files` (no buckets, or one shard built by hand): one file holds
+    every bucket, so naming any stock lands every stock. Since 2026-12-24 the published payload
+    names a file per bucket, so the map is removed here - the premise is the test's own; the
+    per-bucket layout is tests/test_detail_bucket_files.py's."""
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
     page = ctx.new_page()
     try:
         page.goto(PAGE.as_uri(), wait_until="load", timeout=60000)
         page.wait_for_function(READY, timeout=30000)
         sheet_warm.settle(page)
+        if page.evaluate("() => !!D.detail_files"):
+            # Only the one-file form is served beside a page without the map; a published page that
+            # has one serves no dashboard_detail.js, so this case is not reachable on it.
+            if not (ROOT / "dashboard_detail.js").exists():
+                pytest.skip("the published page is split per bucket and serves no one-file shard")
+            page.evaluate("() => { D.detail_files = null; }")
         t = page.evaluate("D.table_data.slice().sort((x, y) => x.Rank - y.Rank)[0].Ticker")
         assert sheet_warm.detail_loaded(page, [t]) == "loaded"
         st = page.evaluate("""() => ({ files: detailFilesFor(null).length, loaded: DETAIL_LOADED,
