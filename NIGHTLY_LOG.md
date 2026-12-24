@@ -17017,3 +17017,33 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 ### Next
 1. **Read the 02:00 data run of 2026-12-25 (or the next weekday's) for the new lines:** `DETAIL FILES: PASS (staged; 17 bucket file(s) named, 17 present)`, a `D dashboard_detail.js` in the data commit, 17 new `dashboard_detail_NN.js` files, `check_live_site` asking for each, and a clean tree after. If it refused, the log line says which step; fix it before anything else.
 2. Bucketing step 4 (`plan/universe-expansion.md`): the Reporting soon panel's `eq4` - measure how many buckets its rows pull at 7 and 14 days, then a bounded first-paint copy or the multi-bucket fetch it does today.
+
+## 2026-12-24 (13:00) - QUEUE: the morning's Next 2 - bucketing step 4, Reporting soon's Last quarter from a bounded first-paint copy
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-24_060000.log` (completed). Data loop published? yes - `logs/datarun-2026-12-24_020002.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (74 rows, but overlapping windows are not independent; 200 rows across all horizons), newest 1m run date 2026-11-23 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **73 days**; a standing programme, last advanced **6 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 71d. Shipped to readers: 10 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+**Tests:** before 4,946 passed / 1 skipped (the runner's 13:05 baseline, GREEN; the tree was main at fae4532). After: see below.
+**Owner queue / rotation:** `git stash list` empty; no branch held back (06:00's branch is merged - `origin/main` = fae4532); no open proposals; `1m` newest 31 days. Read the 06:00 entry first: its Next 1 (read the first per-bucket data run) cannot be done before the 02:00 run of 12-25, so Next 2, the 2026-10-28 owner item's phase-1 step 4, plumbing that leaves the S&P 500 page unchanged (owner, 2026-12-01).
+
+### Did
+- **Measured before choosing** (`research/measurements/2026-12-24-reporting-eq4-buckets.py`, every published payload with report dates, 2026-10-01..12-24, rows mapped to today's 17 bucket files): **in earnings season opening Reporting soon fetched all 17 files, ~1,009 KB gzipped** - at 14 days on every sampled date 10-09..11-03, at 7 days alone from 10-19 - i.e. the whole saving of step 3 came back for one figure a row. Ordinary weeks: 4-9 files, 300-570 KB. A copy of the column's one quarter costs ~14 B gzipped a row (priced on all 497 stocks with a quarter: +6,738 B): **4.6 KB at the busiest window sampled (347 rows, 10-22)**. Copy chosen - the plan's `vol`/`hsum` precedent, bounded by the calendar not the universe.
+- **Built:** `split_detail` keeps `lq = [date, surprise]` (the latest quarter with a surprise - exactly what the column printed from `eq4`) for each stock reporting 0..14 days after the run (`REPORTING_COPY_DAYS`, the page's own `daysUntil` rule), adds it to `FIRST_PAINT_COPIES`, and publishes the window as `lq_days` (no run date: neither). Page: `rpCopied(x)` / `rpLastQuarter(x)` - inside `lq_days` the copy is the answer and no file is asked for; past it, or on a payload without `lq_days`, the shard path as before.
+- **Seen:** today's payload split by the new code, every detail file held: STZ (the one stock inside 14 days) prints +5.5% at 1440 and 375px, on the row and in the phone line under the name, and the panel asked for no file. Layout unchanged (no text changed; 375px page 5,179px with the panel open, the same rows as before).
+- **Tests:** `tests/test_reporting_last_quarter_copy.py` (5) - the copy and its window (edges 0, 14, 15, -1, no quarter, no date), the page's longest window equals the copy's, and on a real page with all files held: figures printed, nothing asked, "–" for an in-window stock with no quarter, "…" and only its own file past the window, and identical figures by the shard path after the files land. `test_quarters_in_detail_shard`: `rpLastQuarter` joins the audited `eq4` readers, and its fixture removes the copy so it keeps testing the shard path. Page rebuilt (`scripts/rebuild_page.py`, payload byte-identical).
+- Docs: `plan/universe-expansion.md` progress (bucketing finished), `plan/dashboard-inventory.md`, OWNER_FOCUS 2026-10-28 item, CLAUDE.md front-end entry.
+
+### Evidence / research
+- The measurement above; no literature question. A defect-in-waiting fixed by measurement: the next earnings season (mid-January) would have sent ~1 MB to anyone opening the panel.
+
+### Methodology changed
+- None. No score, rank or sentence changes.
+
+### Tried and rejected
+- Writing `lq: null` for in-window stocks with no quarter instead of publishing `lq_days`: a null in first paint per stock, and no way for the page to tell an old payload from "no quarter". The window, stated once, does both.
+
+### Set aside
+- 06:00 Next 1 (read the 12-25 02:00 run's new detail-file lines): not possible before that run; carried unchanged below.
+- Carried, unchanged: DTE/XEL revenue concepts (a Monday's), the French-file refresh (January), book value among mega-caps (a lab Friday's), `plan/industry-view.md` items 2, 3, 6, 7, 9 (none due); fewer-words phase 4 and the SEO three wait on the owner.
+
+### Next
+1. **Read the next 02:00 data run (12-25 or the next weekday) for step 3's lines** - `DETAIL FILES: PASS (staged; ...)`, a `D dashboard_detail.js` in the data commit, 17 `dashboard_detail_NN.js`, `check_live_site` asking for each, a clean tree after - and that `lq_days` is in the published `dashboard_data.js`. If it refused, its log names the step; fix it first.
+2. Then the next open item: phase 1's bucketing is done and the universe waits for the owner, so the queue's top - the Factor Lab on Friday, or `plan/backtest-v2.md` / `plan/research-engine.md`.

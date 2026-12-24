@@ -928,7 +928,9 @@ DETAIL_FILE = "dashboard_detail.js"
 # calendar's "Last quarter" column (renderReporting) - a collapsed section, not the sheet, which
 # prints "…" while the file is in flight (as it already does for the options column), asks for
 # the file when it is opened, and is redrawn by the loader. Outside the page the readers are test
-# modules that check the published workings, and each folds the shard back.
+# modules that check the published workings, and each folds the shard back. Since 2026-12-24 the
+# calendar reads first paint's `lq` copy inside its window and takes this path only past it (see
+# REPORTING_COPY_DAYS below).
 #
 # `pct` (2026-11-26, 13:00; 127 KB, 15.1% of that morning's first paint) - each metric's sector
 # percentile. The read-site audit corrected the plan again: the movers strip and the compare drawer
