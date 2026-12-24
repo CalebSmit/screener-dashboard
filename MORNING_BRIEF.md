@@ -1,4 +1,4 @@
-# Morning Brief - Wednesday 23 December 2026, 13:37
+# Morning Brief - Wednesday 23 December 2026, 18:29
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -7,22 +7,22 @@ history is in `NIGHTLY_LOG.md`.
 
 | | |
 |---|---|
-| Data run (2 AM) | **refused by its publish gates (published-claims check failed)** - last ran today |
+| Data run (2 AM) | **completed** - last ran today |
 | Code session (latest) | **completed** - last ran today |
-| Dashboard data from | 2026-12-22 02:00 |
+| Dashboard data from | 2026-12-23 18:00 |
 | Stocks scored | 498 |
 | With a price | 498/498 |
 | With an analyst target | 496/498 |
-| Top 5 | APA, HST, EG, BBY, EXPE |
-| Ranking's lean on growth | -0.049 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
+| Top 5 | HST, APA, EG, BBY, EXPE |
+| Ranking's lean on growth | -0.040 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
 | Shipped to readers | 13 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (73 rows, but overlapping windows are not independent; 195 rows across all horizons), newest 1m run date 2026-11-20 (33 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 457/457 within 0.5%; operating cash flow 443/444 within 0.5%; net income 431/455 within 0.5%; market value 446/484 within 5%; 28 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 5 days ago |
-| Top 25, worth a look | HST (#2: net income 1.29x after-tax operating income); BBY (#4: a period behind its filings); EXPE (#5: equity 6.2% of assets); DXCM (#8: operating cash flow 36% off the filing); CF (#9: net income 15% off the filing); PSX (#11: net income 1.28x after-tax operating income); ES (#13: a period behind its filings); NTAP (#25: a period behind its filings) |
-| Data run timing | **20 min** total; slowest `fetch.tickers` 669 s, `context.sec_insider` 111 s, `fetch.retry` 109 s; **33 tickers rate-limited** |
+| Inputs vs SEC filings | total assets 457/457 within 0.5%; operating cash flow 443/444 within 0.5%; net income 431/455 within 0.5%; market value 445/484 within 5%; 28 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 6 days ago |
+| Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); BBY (#4: a period behind its filings); EXPE (#5: equity 6.2% of assets); DXCM (#6: operating cash flow 36% off the filing); ES (#9: a period behind its filings); PSX (#10: net income 1.28x after-tax operating income); CF (#13: net income 15% off the filing); NTAP (#24: a period behind its filings) |
+| Data run timing | **22 min** total; slowest `fetch.tickers` 661 s, `context.options_pass` 191 s, `fetch.retry` 126 s; **39 tickers rate-limited** |
 | Code-session login | 2026-12-30 20:32 (7 days) |
-| Context coverage | options usable 399/498 (99 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
+| Context coverage | options usable 393/498 - insider from SEC 498/498 - earnings variability 437 |
 
 ## Coming up
 
@@ -33,13 +33,12 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## Things that needed attention
 
-- The regenerated artifacts contradict claims this project asserts about them.
-- Refusing to publish. The live site keeps the last good version.
-- Run discarded: published-claims check failed - fix the generator, not the file.
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
 
 ## What changed in the repo
 
+- `9ebe87c data: screener run 2026-12-23 - 498 scored, top: HST APA EG BBY EXPE`
+- `96e69f4 brief: code session 2026-12-23-midday`
 - `c3a8cc7 log: 2026-12-23 (13:00) - held-back branch merged; phone summary tap race measured and fixed`
 - `9e4d869 tests: let the sheet header fold before the phone summary tap`
 - `4389613 brief: code session 2026-12-23`
@@ -53,8 +52,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `6aa07f5 plan: bucketing step 1 recorded; inventory names db`
 - `fad3c17 wip: each stock's detail bucket (db) in first paint - universe-expansion phase 1, bucketing step 1`
 - `bc3e319 decide: XOM predecessor-filings proposal REFUSED (second reader)`
-- `12237cc brief: code session 2026-12-22`
-- `6bc9af1 log: final suite result`
 
 ## The session's own account
 
@@ -94,4 +91,4 @@ If a run says **refused by its publish gates** or **held back by its gates**, th
 gates working: the live dashboard was left untouched rather than published with bad data.
 `logs/` has the detail, and `ROLLBACK.md` covers undoing anything.
 
-<!-- run-status {"date":"2026-12-23","kind":"page_checks","published":false,"v":1} -->
+<!-- run-status {"date":"2026-12-23","published":true,"v":1} -->
