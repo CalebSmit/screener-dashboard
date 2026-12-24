@@ -1,4 +1,4 @@
-# Morning Brief - Thursday 24 December 2026, 07:22
+# Morning Brief - Thursday 24 December 2026, 13:39
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -17,14 +17,14 @@ terminal on the PC and run:
 | | |
 |---|---|
 | Data run (2 AM) | **completed** - last ran today |
-| Code session (latest) | **completed** - last ran today |
+| Code session (latest) | **held back by its gates (work kept on its branch, not on main)** - last ran today |
 | Dashboard data from | 2026-12-24 02:00 |
 | Stocks scored | 498 |
 | With a price | 498/498 |
 | With an analyst target | 496/498 |
 | Top 5 | HST, APA, EG, BBY, MPC |
 | Ranking's lean on growth | -0.039 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 11 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
+| Shipped to readers | 9 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (74 rows, but overlapping windows are not independent; 200 rows across all horizons), newest 1m run date 2026-11-23 (31 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 457/457 within 0.5%; operating cash flow 443/444 within 0.5%; net income 431/455 within 0.5%; market value 445/484 within 5%; 30 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 6 days ago - **see the ATTENTION note below** |
@@ -45,9 +45,18 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - ATTENTION - CLI LOGIN EXPIRES 2026-12-30 20:32 (in 6 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
 - GATE 5 note: ENGINE CHANGED since run 602ff2ca26a3 was scored (run_screener.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
+- GATE 5 publish rehearsal: FAIL (REHEARSAL FAILED: fix it before the data loop publishes it.)
+- PUBLISHED CLAIMS: FAIL (pytest exit 1) [parallel, -n auto]
+- FAILED tests/test_page_shell.py::test_the_page_says_nothing_it_cannot_stand_behind_about_a_missing_run
+- FAIL  check_published_claims
+- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-12-24_130001-midday.gate5.txt
+- SHIP GATES FAILED: publish-rehearsal. Not merging.
+- Work pushed to nightly/2026-12-24 for inspection. origin/main verified clean (reverted if the earlier push had reached it).
+- Run finished with failing gates - see above.
 
 ## What changed in the repo
 
+- `fae4532 brief: code session 2026-12-24`
 - `81c12c0 log: 2026-12-24 06:00 - bucketing step 3`
 - `5a9aa62 docs: bucketing step 3 - plan progress, inventory, CLAUDE.md front-end entry, owner item`
 - `ad9fc99 wip: page tests wait for the open stock's bucket, not every bucket`
@@ -62,7 +71,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `c3a8cc7 log: 2026-12-23 (13:00) - held-back branch merged; phone summary tap race measured and fixed`
 - `9e4d869 tests: let the sheet header fold before the phone summary tap`
 - `4389613 brief: code session 2026-12-23`
-- `78038b3 nightly 2026-12-23: data-loop refusal fixed; bucketing step 2 (detail loader per bucket); log, plan, inventory, owner item`
 
 ## The session's own account
 
