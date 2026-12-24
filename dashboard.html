@@ -12045,6 +12045,18 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         RP[k] = (k === 'days') ? Number(v) : v;
         renderReporting();
     }
+    // Is this row's "Last quarter" in first paint? Inside the window the generator copied (`lq_days`,
+    // generate_dashboard.REPORTING_COPY_DAYS) the copy is the answer, and no `lq` means no quarter.
+    // A payload built by hand has no `lq_days` and reads `eq4` as before.
+    function rpCopied(x) {
+        return typeof D.lq_days === 'number' && x.d !== null && x.d >= 0 && x.d <= D.lq_days;
+    }
+    // [date, surprise] of the latest quarter with a surprise: the copy, else the shard's `eq4`.
+    function rpLastQuarter(x) {
+        if (rpCopied(x)) return x.s.lq || null;
+        const last = (x.s.eq4 || []).filter(q => q[3] !== null && q[3] !== undefined).slice(-1)[0];
+        return last ? [last[0], last[3]] : null;
+    }
     function renderReporting() {
         const host = document.getElementById('reporting-body');
         if (!host) return;
@@ -12053,7 +12065,9 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         // who opens this section before any sheet has pulled the file asks for it here, so the
         // "…" it prints meanwhile is filled by the loader's redraw rather than by chance.
         // Only the rows' own buckets, and none that has failed (a failure is retried by a sheet).
-        const rpWant = rows.filter(x => detailPending(x.s, 'eq4') && !detailFailedFor(x.s)).map(x => x.r.Ticker);
+        // Since 2026-12-24 a row inside the payload's `lq_days` reads first paint's copy (`lq`) and
+        // asks for nothing: in earnings season the rows sat in every bucket file (~1 MB).
+        const rpWant = rows.filter(x => !rpCopied(x) && detailPending(x.s, 'eq4') && !detailFailedFor(x.s)).map(x => x.r.Ticker);
         if (rpWant.length && typeof requestDetail === 'function') requestDetail(rpWant);
         const seg = (k, opts) => '<div class="seg-control" role="group">' + opts.map(o =>
             '<button type="button" class="seg-btn' + (String(RP[k]) === String(o[0]) ? ' active' : '') + '" onclick="setReporting(\'' + k + '\',\'' + o[0] + '\')">' + o[1] + '</button>').join('') + '</div>';
@@ -12082,10 +12096,10 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
                 // metrics (eq4: [date, actual, estimate, surprise]) - context for the next report.
                 // eq4 is in dashboard_detail.js since 2026-11-22: "…" while it is in flight, as
                 // the options column does for the context file; the loader redraws this table.
-                const lqWait = detailPending(x.s, 'eq4');
-                const lq = (x.s.eq4 || []).filter(q => q[3] !== null && q[3] !== undefined).slice(-1)[0];
-                const lqZ = lq ? pctNearZero(lq[3] * 100, 1) : null;
-                const lqTxt = lq ? (lqZ.zero ? '' : lq[3] > 0 ? '+' : '&minus;') + lqZ.mag + '%'
+                const lq = rpLastQuarter(x);
+                const lqWait = !rpCopied(x) && detailPending(x.s, 'eq4');
+                const lqZ = lq ? pctNearZero(lq[1] * 100, 1) : null;
+                const lqTxt = lq ? (lqZ.zero ? '' : lq[1] > 0 ? '+' : '&minus;') + lqZ.mag + '%'
                     : lqWait ? (detailFailedFor(x.s) ? '<span class="rp-none" title="The quarterly figures could not be loaded">&ndash;</span>' : '<span class="rp-none" title="Loading the quarterly figures">&hellip;</span>')
                     : '<span class="rp-none">&ndash;</span>';
                 // On a phone the last two columns do not fit; the same two figures ride under the
