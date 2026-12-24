@@ -635,7 +635,8 @@ def test_a_regenerated_page_attaches_the_uncapped_figure_to_the_stock(payload):
     body = files["dashboard_data.js"].decode("utf-8")
     fresh = json.loads(body[body.index("=") + 1:].rstrip().rstrip(";"))
     # the regenerated shards too (`inp` is in dashboard_detail.js since 2026-11-22)
-    fresh = _health.fold_shards(fresh, lambda name: files[name].decode("utf-8") if name in files else None)
+    # (a published shard the generator no longer writes is in `files` as None - removed, 2026-12-24)
+    fresh = _health.fold_shards(fresh, lambda name: files[name].decode("utf-8") if files.get(name) is not None else None)
     assert any(s.get("inp") for s in fresh["stock_detail"].values()), "the regenerated page carries no inputs"
     wrong = []
     for t, s in fresh["stock_detail"].items():
