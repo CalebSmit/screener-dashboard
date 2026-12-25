@@ -327,6 +327,14 @@ def _at(page_server, browser, now_iso: str, brief: str | None = None):
     return ctx, page, errors
 
 
+def _wait_for_brief_request(page, timeout_ms: int = WAIT):
+    """Pump the page until its route has seen the brief asked for, or ``timeout_ms`` passes."""
+    waited = 0
+    while not page.brief_requests and waited < timeout_ms:
+        page.wait_for_timeout(50)
+        waited += 50
+
+
 @needs_browser
 def test_staleness_counts_weekday_runs_and_never_trading_days(browser, server):
     """The data loop publishes every weekday, NYSE holidays included (the 2026-09-07 Labor Day run
@@ -498,6 +506,11 @@ def test_the_page_says_nothing_it_cannot_stand_behind_about_a_missing_run(browse
     for brief in silent:
         ctx, page, errors = _at(server, browser, nxt.replace(hour=15).isoformat(), brief=brief)
         try:
+            # Wait for the page to have asked (the route has answered by then), then give its handler
+            # a moment to (not) write. A bare 400 ms wait from load failed gate 5 on 2026-12-24 13:00
+            # under the parallel gate: the request need not have been made yet (2026-12-25 13:00).
+            # (Resource timing would be the page-side signal, but it records no entry for a routed answer.)
+            _wait_for_brief_request(page)
             page.wait_for_timeout(400)
             assert len(page.brief_requests) == 1, brief          # asked once, because one run is overdue
             assert page.evaluate("document.getElementById('stale-note')") is None, brief
