@@ -182,7 +182,10 @@ def test_every_file_a_browser_or_the_bot_loads_is_asked_for():
     ps = (ROOT / "scripts" / "data-run.ps1").read_text(encoding="utf-8-sig")
     block = ps[ps.index("$DataArtifacts = @("):]
     block = block[:block.index("\n    )")]
-    scripts = set(re.findall(r"'([\w./-]+\.js)'", block))            # every payload file the page loads
+    # every payload file the page loads, globs included - read by the one comment-aware parser
+    # (2026-12-25: `[\w./-]+` could not see `dashboard_detail_*.js`, so it was never checked here)
+    import runner_lists
+    scripts = {a for a in runner_lists.data_artifacts() if a.endswith(".js")}
     covered = set(cls.BROWSER_FILES) | set(cls.BROWSER_GLOBS)
     assert len(scripts) >= 3 and scripts <= covered, sorted(scripts - covered)
     assert {"index.html", "signals.json"} <= set(cls.BROWSER_FILES)   # the page, and what the bot reads

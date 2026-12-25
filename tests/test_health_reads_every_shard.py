@@ -198,10 +198,10 @@ def test_a_shard_that_is_there_and_does_not_parse_raises(run_dir: Path):
 
 # ------------------------------------------------------------------ 2. derived from $DataArtifacts
 def _data_artifacts() -> list[str]:
-    text = (ROOT / "scripts" / "data-run.ps1").read_text(encoding="utf-8")
-    block = re.search(r"\$DataArtifacts\s*=\s*@\((.*?)\)", text, re.S)
-    assert block, "could not find $DataArtifacts in data-run.ps1"
-    return re.findall(r"'([^']+)'", block.group(1))
+    # One comment-aware parser (scripts/runner_lists.py): until 2026-12-25 this read the array
+    # with comments in, and an apostrophe in one cost it every entry from the glob onwards.
+    import runner_lists
+    return runner_lists.data_artifacts()
 
 
 def test_every_js_payload_the_loop_publishes_is_folded_or_named():
