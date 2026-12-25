@@ -407,6 +407,10 @@ for 461 stocks and two for 37. Nothing reads it yet; step 2 is the loader.
   site with the first data run after this merges; that run is also the first test of the publishing
   script's new lines, and a check after staging refuses the run rather than publish a page whose
   files are not all there. Next: the Reporting soon panel's one figure from that file (step 4).
+  **2026-12-24 (13:00):** step 4 built - in earnings season, opening Reporting soon would have fetched
+  all 17 of those files (~1 MB) for one figure per row; that figure now rides with the page for the
+  companies reporting within 14 days (4.6 KB at the busiest week since October), so the panel fetches
+  nothing. Nothing on the page changed. The splitting of the stock details is finished.
   **2026-12-01, owner: phase 2 onward waits for his word** - *"i plan to widen the universe in a few
   months i think. once i am fully happy with how this is going."* The 2026-11-21 "pause is lifted"
   above no longer stands: no shadow run of the S&P 400 + 600 and nothing published beyond the

@@ -1,5 +1,11 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-12-24 (13:00; Reporting soon reads its Last quarter from first paint - nothing a reader sees
+changed):** a stock reporting within 14 days of the run carries `lq` (`[date, surprise]`, copied from
+`eq4` by `split_detail`; the window is `lq_days`), so opening Reporting soon fetches no detail file -
+in earnings season it had fetched all 17 (~1 MB gzipped). `plan/universe-expansion.md` phase 1, step 4;
+`tests/test_reporting_last_quarter_copy.py`.
+
 **2026-12-24 (06:00; the detail shard is one file per bucket - nothing a reader sees changed):** the
 sheet-only fields ship as `dashboard_detail_<NN>.js`, one per bucket (17 on the 12-24 run), named with
 their versions in first paint (`detail_files`); `dashboard_detail.js` is written only for stocks with no

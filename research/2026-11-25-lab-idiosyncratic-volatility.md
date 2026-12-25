@@ -210,3 +210,47 @@ years) is identical before and after the refresh, as is every other replication 
 (233 figures, compared line by line). Nothing here was ever scored, no tolerance existed for it,
 and section 6's conclusion - research only, no weight proposed - stands.
 
+## 9. Second reading (2026-12-25, 13:00 session - not the session that wrote this note)
+
+The four checks section 7 asks for, by
+`research/measurements/2026-12-25-lab-idiosyncratic-volatility-second-reading.py` (committed, with its
+`.json`), which does **not** import `factor_lab`: it parses the French zip files with `zipfile`/`csv`,
+fits with numpy least squares and takes the Newey-West errors from `statsmodels` (HAC, 6 lags, no small-
+sample correction) - a third implementation beside `factor_lab.ff3_alpha` and the 11-25 numpy check.
+
+1. **The paper, re-downloaded.** NBER answered the direct link with **HTTP 403** today, which was not worked
+   around. The Wayback Machine's archived copy of the same address came back: 301,287 bytes, `%PDF`,
+   57 pages, sha256 `1edc3dfb...f328` - **byte-identical** to the copy the first reader saved on 11-25
+   (`data/lab/papers/ahxz2006_w10852.pdf`), so the two readings read the same file, obtained twice by
+   different routes. Table VI Panel B is on PDF page 50 (printed 48), as the note says, and all six
+   reference figures are exact: 1.04, 1.16, 1.20, 0.87, -0.02 and 5-1 -1.06 [-3.10], with the FF-3
+   alphas 0.04 / 0.09 / 0.08 / -0.32 / -1.27 and 5-1 -1.31 [-7.00]. The text agrees: "The difference in raw
+   average returns between quintile portfolios 5 and 1 is -1.06% per month." The table's notes confirm
+   what section 2 says: value-weighted, total (not excess) simple returns, volatility from the previous
+   month's daily data, Newey-West t-statistics, July 1963 - December 2000.
+2. **The library figures, recomputed** (RESVAR file, built from the 202609 CRSP database):
+
+   | Figure | Section 5 | Recomputed |
+   |---|---|---|
+   | Five fifths, VW, 1963-07 - 2000-12 (450 months) | 1.07 / 1.10 / 1.25 / 1.25 / 0.76 | 1.0721 / 1.0990 / 1.2497 / 1.2488 / 0.7565 |
+   | Volatilities | 3.81 ... 7.45 | 3.810 ... 7.455 |
+   | Gap (t) | -0.32 (-1.18) | -0.3156 (-1.182, plain t) |
+   | Gap since 2001, VW (309) | +0.09 (0.24) | +0.0934 (0.237) |
+   | Gap since 2001, EW | -0.27 (-0.72) | -0.2648 (-0.718) |
+   | Gap since 2010, VW (201) | +0.24 (0.54) | +0.2359 (0.536) |
+
+   Against the paper's six at the pre-registered tolerances that is **3 of 6 within**, the same three.
+   **The alphas** (section 5b, and section 8's refreshed rows): three-factor file -0.562 (t -4.07) in the
+   paper's years; -0.564 (t -2.15) to August 2026 and -0.503 (t -1.86) to September 2026; the 2x3 file
+   -0.536 (t -3.71), -0.583 (t -2.23) and -0.519 (t -1.91). Every loading agrees to two decimals. So the
+   correction in section 8 is right as well: the 11-25 "since 2001" rows were 308 months ending August.
+3. **The pre-registration.** `1c9aa54` (13:07:14) adds the six paper figures and tolerances; the first
+   result is `8873be5` (13:10:59). No commit since touches a line carrying any of experiment 20's six
+   `"Table VI B"` figures or tolerances (the script diffs every later commit of `factor_lab.py`).
+4. **The published article** (*Journal of Finance* 61(1)): `doi.org` and Wiley's PDF address both
+   answered **HTTP 403**; not obtained, and not worked around. The page already says the working paper was read.
+
+**Nothing needed correcting** - on the page, in the record, or in sections 5, 5b and 8. Section 6's
+reading (research only, no weight proposed; the calm end is not penalised; no raw return claim for Risk)
+is therefore a checked one.
+

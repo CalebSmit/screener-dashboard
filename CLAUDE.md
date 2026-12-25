@@ -467,7 +467,7 @@ outcome.
   `generate_dashboard.split_detail()`: the fields only an open sheet reads, today
   `DETAIL_KEYS = ("about", "industry", "financials", "inp", "eq4", "roe5", "pct", "raw", "summary")` (slice by slice,
   with first-paint sizes: `plan/universe-expansion.md` phase 1 - 1.547 MB gzipped before the first,
-  693 KB after `pct`, 494 KB after `raw`, whose volatility stays in first paint as `vol` for My Holdings, 427 KB after `summary`, whose six holdings kinds stay as `hsum` - `FIRST_PAINT_COPIES`). Loaded by the first sheet laid out (on an untouched page, the idle pre-warm),
+  693 KB after `pct`, 494 KB after `raw`, whose volatility stays in first paint as `vol` for My Holdings, 427 KB after `summary`, whose six holdings kinds stay as `hsum` - `FIRST_PAINT_COPIES`; since 2026-12-24 also `lq`, Reporting soon's one quarter for stocks reporting within `lq_days`, so that panel fetches no file). Loaded by the first sheet laid out (on an untouched page, the idle pre-warm),
   after `dashboard_data.js` and `dashboard_context.js`, and merged into `D.stock_detail`. Because
   `pct` is in it, **no metric row exists until the file lands**, and its arrival redraws the sheet: **a browser
   module that opens a sheet calls `tests/sheet_warm.detail_loaded(page)`, or carries a `# detail:`
