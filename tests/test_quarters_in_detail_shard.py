@@ -52,7 +52,7 @@ PAYLOAD = ROOT / "dashboard_data.js"
 
 # The audited readers, per field. Adding a function here is a decision that it runs only in the
 # open sheet, or says it is waiting while the file is in flight and is redrawn when it lands.
-READERS = {"eq4": {"metricDetailHtml", "renderReporting"},
+READERS = {"eq4": {"metricDetailHtml", "renderReporting", "rpLastQuarter"},
            "roe5": {"metricDetailHtml"}}
 SURPRISE = ("analyst_surprise", "earnings_acceleration", "consecutive_beat_streak")
 
@@ -134,6 +134,12 @@ def site(tmp_path_factory):
     for k in READERS:
         assert not any(k in s for s in data["stock_detail"].values()), k
         assert any(k in v for v in detail["detail"].values()), k
+    # The calendar's first-paint copy (`lq`, 2026-12-24) is taken away here: this module tests the
+    # shard path, which a row past the copied window - or a payload without one - still takes.
+    # `tests/test_reporting_last_quarter_copy.py` tests the copy.
+    data.pop("lq_days", None)
+    for s in data["stock_detail"].values():
+        s.pop("lq", None)
     d = tmp_path_factory.mktemp("eq4_shard")
     det_text = "window.SCREENER_DETAIL = " + json.dumps(detail) + ";"
     (d / "dashboard_detail.js").write_text(det_text, encoding="utf-8")

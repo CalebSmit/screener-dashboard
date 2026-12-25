@@ -245,6 +245,28 @@ data run after the merge; the staged check is what stands between a wiring mista
 site. `tests/test_detail_bucket_files.py` (20). **Next: step 4, the calendar's `eq4`** - today the
 Reporting soon panel asks for the buckets of its rows (5 sectors at 14 days), measured first.
 
+**Progress, 2026-12-24 (13:00 session): step 4 BUILT - a bounded copy.** Measured first
+(`research/measurements/2026-12-24-reporting-eq4-buckets.py`: every published payload with report
+dates, 2026-10-01..12-24, its rows mapped to today's 17 bucket files): **in earnings season opening the
+panel fetched all 17 files, ~1,009 KB gzipped** - at 14 days on every sampled date 2026-10-09..11-03,
+and at 7 days alone from 10-19 - which is the whole of what step 3 saved; in an ordinary week 4-9
+files, 300-570 KB. The column prints one quarter (`[date, surprise]`, the latest with a surprise),
+which costs ~14 bytes gzipped a row in first paint: **4.6 KB at the busiest window sampled (347 rows,
+2026-10-22)**, ~0.3 KB in an ordinary week. Bounded by the calendar, not by the universe - at 1,500
+stocks the fetch would triple in files and the copy only in rows. So `split_detail` keeps `lq` for
+every stock reporting within `REPORTING_COPY_DAYS` (14, the panel's longest window - a test holds the
+page to it) of the run, copied from `eq4` (the `vol`/`hsum` precedent, `FIRST_PAINT_COPIES`), and
+publishes the window as `lq_days`, so the page knows a row inside it with no `lq` has no quarter
+rather than one in flight. The page (`rpCopied`, `rpLastQuarter`) reads the copy inside the window and
+asks for no file; past it (only reachable by widening the panel's own state) and on a payload with no
+`lq_days` it takes the shard path as before. Seen on today's run split by the new code with every
+detail file held: STZ, the one stock inside 14 days, prints +5.5% at 1440 and 375px and the panel asks
+for nothing. `tests/test_reporting_last_quarter_copy.py` (5): the copy and its window, the page's
+window, and on a real page with the files held - figures printed, nothing asked, "–" for a row with no
+quarter, "…" and its own file only past the window, and the same figures by the shard path once the
+files land. **Phase 1's bucketing is finished.** What is left of phase 1 is in its list above; the
+universe itself waits for the owner (2026-12-01).
+
 **Progress, 2026-11-28 (06:00 weekend session): `summary` leaves first paint, the holdings' six
 kinds stay as `hsum` - 494,961 -> 426,815 bytes gzipped, -68 KB, -13.8%.** Re-measured first
 (`logs/summary_weights.py` on the 11-27 payload): `summary` 69.6 KB gzipped, of which the six
