@@ -26,7 +26,6 @@ Not a test and not in any gate: it reports, and a session reads it.
 
 from __future__ import annotations
 
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -36,11 +35,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def data_artifacts() -> list[str]:
     """The literal list `data-run.ps1` stages, read from the runner rather than copied."""
-    src = (ROOT / "scripts" / "data-run.ps1").read_text(encoding="utf-8-sig")
-    m = re.search(r"\$DataArtifacts\s*=\s*@\((.*?)\n    \)", src, re.S)
-    if not m:
-        raise SystemExit("could not find $DataArtifacts in scripts/data-run.ps1")
-    return re.findall(r"'([^']+)'", m.group(1))
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import runner_lists  # the one comment-aware parser (2026-12-25)
+    try:
+        return runner_lists.data_artifacts()
+    except ValueError as exc:
+        raise SystemExit(f"could not read $DataArtifacts in scripts/data-run.ps1: {exc}")
 
 
 def gate_modules() -> set[str]:

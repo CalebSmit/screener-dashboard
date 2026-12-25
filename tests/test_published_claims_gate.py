@@ -521,6 +521,44 @@ def test_an_error_in_a_layout_test_with_no_failure_lines_still_refuses(monkeypat
     assert gate.run([]) == 1
 
 
+@pytest.fixture(autouse=True)
+def _transcripts_in_tmp(monkeypatch, tmp_path):
+    """No test here writes a failure transcript into the real logs/ folder."""
+    monkeypatch.setattr(gate, "TRANSCRIPT_DIR", tmp_path / "published-claims")
+
+
+def test_a_failed_run_keeps_its_tracebacks(monkeypatch, capsys, tmp_path):
+    """2026-12-25 retrospective: twice a failure in this gate was logged as 'cause unknown',
+    because only the FAILED lines were printed. The whole output is kept now, for both verdicts
+    that are not a pass, and its path is printed where the run log and gate 5's transcript see it."""
+    tb = "E       AssertionError: asked twice, because the page had not settled"
+    one = next(iter(gate.PRESENTATION))
+    for out, verdict in (
+        (f"{tb}\nFAILED tests/test_page_shell.py::test_x - AssertionError\n1 failed in 3.0s\n", 1),
+        (f"{tb}\nFAILED {one} - AssertionError\n1 failed in 3.0s\n", gate.PRESENTATION_ONLY),
+    ):
+        monkeypatch.setattr(subprocess, "run", lambda *a, _o=out, **k: _Proc(1, _o))
+        assert gate.run([]) == verdict
+        printed = capsys.readouterr().out
+        path = printed.split("full output (tracebacks): ")[1].splitlines()[0]
+        assert tb in Path(path).read_text(encoding="utf-8")
+        assert Path(path).parent == gate.TRANSCRIPT_DIR
+
+
+def test_a_transcript_that_cannot_be_written_never_changes_the_verdict(monkeypatch, capsys):
+    monkeypatch.setattr(gate, "save_transcript", lambda out: None)
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: _Proc(
+        1, "FAILED tests/test_page_shell.py::test_x - AssertionError\n1 failed in 3.0s\n"))
+    assert gate.run([]) == 1
+    assert "could not be saved" in capsys.readouterr().out
+
+
+def test_a_pass_writes_no_transcript(monkeypatch):
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: _Proc(0, "237 passed in 9.3s\n"))
+    assert gate.run([]) == 0
+    assert not gate.TRANSCRIPT_DIR.exists()
+
+
 def test_every_presentation_entry_names_a_real_test_in_the_gate():
     """A stale name would quietly stop matching; a name outside the gate would match nothing."""
     import re

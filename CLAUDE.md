@@ -292,7 +292,9 @@ The fix that night is a constraint too: **the Methodology dialog is filled on fi
 (`hydrateMethodology`); `.methodology-body` is empty before that by design.
 
 **Gate 3 is a real parse on both publish paths**, and **every `.js` file in `data-run.ps1`'s
-`$DataArtifacts` must be named in both runners' check specs** (settled row "gates").
+`$DataArtifacts` must be named in both runners' check specs** (settled row "gates"). A new reader of
+that list uses `scripts/runner_lists.py` - a comment's apostrophe once cut three derived checks short
+(2026-12-25, `tests/test_runner_lists.py`); a failed claims gate keeps its tracebacks in `logs/published-claims/`.
 `tests/test_payload_parse_gate.py`.
 
 ### The data loop's gates, and the asymmetry to keep checking
@@ -773,7 +775,7 @@ then the streak rule applies** - so keep adding a dated Progress bullet when an 
 does not reset the clock (2026-12-11).
 The per-experiment record is in `DECISIONS.md` (all eight categories have one since 2026-11-06).
 Every new experiment needs a **second reader** before it counts as checked (`OWNER_FOCUS.md`,
-2026-10-20 item 2); 18 and 19 have had theirs. The lab overview's phone budget is **per row**
+2026-10-20 item 2). The lab overview's phone budget is **per row**
 (150 px) and is measured only after the web font settles (`tests/test_lab_reading_and_access.py`).
 
 **The rules, which do not move:**

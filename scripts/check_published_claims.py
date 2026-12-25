@@ -88,6 +88,7 @@ import importlib.util
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -397,6 +398,24 @@ def result_line(stdout: str, stderr: str = "") -> str:
     return tail[-1] if tail else "no output"
 
 
+# Where a failed run's whole pytest output goes (2026-12-25 retrospective). The gate printed only
+# the FAILED lines, so on 2026-12-19 and 2026-12-24 a test_page_shell failure inside this gate -
+# once holding back a branch - was written up as "an unreproduced flake, cause unknown": the
+# traceback that said why had been thrown away. gitignored; never part of the verdict.
+TRANSCRIPT_DIR = ROOT / "logs" / "published-claims"
+
+
+def save_transcript(out: str) -> str | None:
+    """Write the full output of a failed run; return its path, or None if it could not be written."""
+    try:
+        TRANSCRIPT_DIR.mkdir(parents=True, exist_ok=True)
+        path = TRANSCRIPT_DIR / f"fail-{time.strftime('%Y%m%d_%H%M%S')}.txt"
+        path.write_text(out, encoding="utf-8")
+        return str(path)
+    except OSError:
+        return None
+
+
 def run(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Verify the claims in the artifacts about to be published.")
     ap.add_argument("--list", action="store_true", help="print the modules and exit")
@@ -489,6 +508,7 @@ def run(argv: list[str] | None = None) -> int:
               f"[{mode}] - every number and sentence check passed; these layout checks failed:")
         for ln in [ln for ln in tail if ln.startswith(("FAILED", "ERROR"))][-12:]:
             print(f"    {ln}")
+        _say_transcript(out)
         return PRESENTATION_ONLY
 
     print(f"PUBLISHED CLAIMS: FAIL (pytest exit {proc.returncode}) [{mode}]")
@@ -496,7 +516,14 @@ def run(argv: list[str] | None = None) -> int:
         print(f"    {ln}")
     if tail:
         print(f"    {result_line(proc.stdout, proc.stderr)}")
+    _say_transcript(out)
     return 1
+
+
+def _say_transcript(out: str) -> None:
+    path = save_transcript(out)
+    print(f"    full output (tracebacks): {path}" if path
+          else "    full output could not be saved (the verdict above stands)")
 
 
 if __name__ == "__main__":
