@@ -1,4 +1,4 @@
-# Morning Brief - Saturday 26 December 2026, 06:44
+# Morning Brief - Saturday 26 December 2026, 13:49
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -20,6 +20,13 @@ history is in `NIGHTLY_LOG.md`.
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Context coverage | options usable 397/498 - insider from SEC 498/498 - earnings variability 437 |
 
+## Waiting for a decision
+
+A session researched these, proposed a change and left it for review. The next
+session decides and records why; you can also answer in `OWNER_FOCUS.md`.
+
+- **add `RegulatedAndUnregulatedOperatingRevenue` to the filed-revenue reader's concept family, by rule R1-R3 of section 3** - open today - `research/2026-12-26-which-concepts-are-revenue.md`
+
 ## Coming up
 
 Dates the project has committed to. A past-due line stays until the session that
@@ -34,6 +41,12 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## What changed in the repo
 
+- `e2bdc46 log: 2026-12-26 13:00 - revenue concepts rule and measurement, proposal OPEN`
+- `592ac93 research: revenue concepts measured (co-registrant path corrected) - P1-P3 pass; proposal OPEN to admit RegulatedAndUnregulatedOperatingRevenue`
+- `1e221cc research: revenue-concepts first run (own records only; SRE paired across registrants - corrected next)`
+- `6ed037d research: which filed concepts are revenue - the rule (R1-R3) and criteria (P1-P3), committed before the count`
+- `ea19afd wip: revenue-concepts measurement script, controls only (no concept list yet)`
+- `36f9f06 brief: code session 2026-12-26-weekend`
 - `aa412df log: 2026-12-26 weekend - commodity and industry ties logged per run`
 - `3e31032 plan: industry-view item 2 done; brief's Coming up reads the tie record on 2027-01-28`
 - `62b67fd context log: record every commodity and industry tie per run (plan/industry-view.md item 2)`
@@ -43,45 +56,40 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `4a113ea test: wait for the brief request, not a fixed 400 ms, in the missing-run page test`
 - `9d4b75d brief: code session 2026-12-25`
 - `2748fb8 log: 2026-12-25 retrospective`
-- `ca5c3a7 retro: process docs - the parser lesson, the claims-gate transcript, running records`
-- `a54db7a retro: the claims gate keeps a failed run's whole output (tracebacks)`
-- `4148076 retro: one comment-aware reader of $DataArtifacts - an apostrophe had cut three derived checks short`
-- `628a58e brief: data run 2026-12-25`
-- `4fdba2e data: screener run 2026-12-25 - 498 scored, top: APA HST EG BBY MPC`
 
 ## The session's own account
 
-> 2026-12-26 - WEEKEND: the owner's commodity item, `plan/industry-view.md` queue item 2 - log every tie per run (and a claim it made true)
+> 2026-12-26 (13:00) - QUEUE: the revenue concepts DTE and XEL file under - a rule from practice written before the count; it also finds NEE's and SRE's live revenue growth reading a component. Proposal OPEN
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-25_130000-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-25_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 75 rows, newest `run_date` 2026-11-24 (**32 days** ago, bound 40), **6** effective of 8. Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **75 days**; a standing programme, last advanced **8 days** ago, bound 21); also open: 0.14, 73 days. Shipped to readers: 8 commits, 0 methodology changes, in the last 7 days. No held-back branch.
-> **Tests:** before 4,969 passed / 8 skipped (4:44); after **4,972 passed / 8 skipped / 0 failed** (4:53; +3, the new tests). Gate 2 dry run passed. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED** (page tests, claims gate, files restored byte for byte); it printed `ENGINE CHANGED` (`context_signals.py`, `industry_view.py`) - expected, see below. Gate 3: every payload file byte-identical to `main` (`node --check` refused in this shell; the runner's gate 3 is the parse), `index.html` 1,045,191 bytes. Gate 4 clean.
-> **Owner queue / rotation:** `git stash list` empty; no open proposals; no earlier entry today. Owner items: fewer-words phase 4, the SEO three and universe phase 2 wait on the owner; the instrument item's next steps are recorded as finished or deferred to a rebuild. The commodity item (the top open one with work a session can do) has `plan/industry-view.md` queue items 2, 3, 6, 7, 9 open; **item 2 was taken** because it was the only one a session can finish without the owner (7 is his call), without a month of data (3), and without a rule-5 series decision (9).
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-26_060001-weekend.log` (completed). Data loop published? yes - `logs/datarun-2026-12-25_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (75 rows, but overlapping windows are not independent; 203 rows across all horizons), newest 1m run date 2026-11-24 (32 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **75 days**; a standing programme, last advanced **8 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 73d. Shipped to readers: 8 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days.
+> **Tests:** before 4,972 passed / 8 skipped (runner baseline, GREEN); after **4,972 passed / 8 skipped / 0 failed** (4:44, on the pushed tree). Gate 2 dry run passed. Gate 5 `rehearse_publish.py --changed-since origin/main` PASSED (page tests, claims gate, files restored byte for byte). Gate 3: no payload or page file in the branch's diff. Gate 4 clean.
+> **Owner queue / rotation:** `git stash list` empty; no open proposal on arrival; no branch held back. The 06:00 entry's Next items are Monday's (read the 12-28 run's context log; then research). Every open owner item is waiting on the owner or on a month of data (06:00 entry, Set aside), so I took the oldest queued research item that a session can finish: **the revenue concepts APA, DTE and XEL file under**, carried in every Set aside since 12-16 as "a Monday's". Taking it on a Saturday leaves Monday free; it reverses no decision of today's.
 > 
 > ### Did
-> - **Every stock's commodity and industry ties are now in the daily context log.** `industry_view.record()` measures what `attach()` puts on the page - same weekly returns, market median, commodity series and industry groups - but unrounded and for every stock measured, plus the link keys in force that day (links are edited, so that is part of the record): 13 `_ctx_tie_*` columns. `context_signals.write_context_log` builds its input from the run's own files (the fetch's weekly closes, the scored table's ranks, `market_context.json`, which step 11.5 rebuilds just before step 12 generates the page). A failure costs the tie columns only. Nothing is evaluated: `context_eval` reads its explicit `SIGNALS` list, and a tie is not a return-predictor candidate.
-> - **Checked against the live page:** on run `74f54b93ca8d` all **599** published `tie`/`io`/`ix` figures equal the record after rounding, 0 mismatched. End to end on the same run into a scratch folder: 503 rows, 1.8 s, the day's log 158 -> 194 KB. At the page's 0.20 bar it records 30 oil, 0 gas, 4 gold and 5 copper followers (linked or not).
-> - **A claim it made true.** `context.logged_every_run` says "every per-stock field the payload publishes for the panel is a column of `data/context_log/`". For `tie`, `io` and `ix` (the What moves this stock card, under Before you decide) it was false since 2026-12-13: its test reads `gd.CTX_FIELDS`, the fields copied from the fetch, and these three are computed in the generator. The claim now names them and lists the two new tests; and `test_the_record_carries_the_pages_own_numbers_unrounded_for_every_stock` fails if `attach()` ever writes a computed field other than these three, so the next one cannot slip past the same way. (`vf`, the other generator-computed `ctx` key, says which inputs the score read - a fact about the score, not a reading.)
-> - Tests (3, `tests/test_industry_view.py`): the record equals the page's numbers and never writes the payload; it is empty without weekly closes and works without a series; the log carries it column for column and is still written when the series fails.
-> - `plan/industry-view.md` item 2 DONE and a Progress bullet; `OWNER_FOCUS.md`'s item has a dated line; `COMING_UP` in `scripts/write_brief.py` gains 2027-01-28 (a month of the record: names crossing 0.20, a linked tie that flips sign; then item 3).
-> - `ENGINE CHANGED` is expected and harmless here: neither module changes a payload field. Checked by regenerating the page with this code from the newest run: the only difference from the published payload is `lq_days` / STZ's `lq`, bucketing step 4, merged 12-25 13:00 after that run.
+> - **`research/2026-12-26-which-concepts-are-revenue.md`.** The 12-11 and 12-22 sessions refused to add a concept for named stocks; this note writes the rule first, from documented practice: a concept joins the filed-revenue reader only if (R1) the taxonomy defines it as the total, (R2) both published standardizers read it as a total - XBRL US/Hoffman's Fundamental Accounting Concepts map and edgartools' `_get_revenue` - and (R3) it is not deprecated. Applied to every concept either standardizer names, it admits one: `RegulatedAndUnregulatedOperatingRevenue` ("the total amount of operating revenues"; FAC try-order 12; edgartools puts it ahead of contract revenue because "a utility can report [contract revenue] as one of its components"). The note says plainly that the concept was known from the 12-22 note; the count was not.
+> - **Pre-registered, then measured.** Script committed with controls only (`ea19afd`; K1 metrics, K2 ranking, K3 filed revenue all exact on run `74f54b93ca8d`), rule and criteria P1-P3 committed next (`6ed037d`), then run. **Measurement defect found and corrected before reading the criteria:** the first run read each company's own SEC record only, but production follows co-registrants for 2026 10-Qs, so SRE paired a 2025 total with a 2026 component; the second run follows them as production does. No concept or criterion changed; both runs are committed.
+> - **Result: all three pass.** Eight tickers file the concept; six change. **Every changed figure equals Yahoo's own pre-outage figure** (FY and TTM to the dollar, growth quarters within 0.3%). DTE and XEL gain revenue. **And the live page is wrong for four stocks today:** NEE's twelve months are 6.7% short and SRE's 7.8% (the largest of the six concepts on their 2026 10-Qs is a component), so their revenue growth reads 9.5% and 9.9% where the companies' totals grew 1.7% and 1.3%. Ranking: Spearman 0.99988, no top-25 change, median move 0, largest DTE #304 -> #350.
+> - **Left OPEN, not built:** `**Proposal status: OPEN**` in section 5, with the build list. It is a scoring change on a concept two sessions declined, and building it edits `pit_record.py` (a `RESULT_PATHS` file: a full ledger rerun), so it gets a reader who did not write it. The brief's "Waiting for a decision" lists it (`write_brief.open_proposals()` checked).
 > 
 > ### Evidence / research
-> - None needed for the method: settled row "ctx" requires every context signal be logged per run, and claim `context.logged_every_run` said this one was. The measurement is the 599-of-599 parity above.
+> - Read this session (every quotation checked against the downloaded file): FAC concept map, 2016 and current versions; edgartools `concept_mappings.json` and `financials.py` lines 735-810; XBRL US revenue guidance; Calcbench's element page for the definition. **Not read:** the FASB viewer (script-only); the 2018 deprecations are second-hand. A research agent found the sources and was told the question, not the expected answer.
+> - Measured: SEC `frames` and `companyfacts`, one request a second; `research/measurements/2026-12-26-revenue-concepts.py` / `.json`.
 > 
 > ### Methodology changed
-> - None. Context only; no score, weight or page change.
+> - None. A proposal, not built.
 > 
 > ### Tried and rejected
-> - **Backfilling the earlier logs** (12-14..12-25). The weekly closes are in each run's fetch, but the commodity series of those days were not kept, and rewriting committed evidence files from today's `market_context.json` would record numbers no page printed. The record starts with the first run after the merge (Mon 2026-12-28).
+> - `GrossInvestmentIncomeOperating`, `OperatingRevenue`, FAC's long tail, `OilAndGasRevenue`, `ElectricUtilityRevenue`: each fails R2 (one standardizer) or R3. None would rescue APA, which files no us-gaap revenue concept since 2021.
 > 
 > ### Set aside
-> - 12-25 13:00 Next 1 (the lab's 2027-01-01 Friday: library refresh, then an experiment if time allows): that's a Friday's work, not today's.
-> - 12-25 13:00 Next 2 (the CLI login ends 2026-12-30 20:32): the owner's; nothing a session can do. **Still true - every scheduled code session from 12-30 evening fails until `claude.cmd auth login` is run.**
-> - Carried, unchanged: DTE/XEL revenue concepts (a Monday's), book value among mega-caps (a lab Friday's), `plan/industry-view.md` items 3 (waits on a month of this record), 6, 7 (owner's call), 9 (rule 5: a series is added for researched links, not because it flags); fewer-words phase 4, the SEO three and universe phase 2 wait on the owner.
+> - 06:00 Next 1 (confirm the 12-28 run's context log carries the 13 `_ctx_tie_*` columns): needs Monday's run.
+> - 06:00 Next 2 (the Monday rotation): Monday's.
+> - Carried, unchanged: book value among mega-caps (a lab Friday's), `plan/industry-view.md` items 3 (a month of the tie record), 6, 7 (owner's call), 9 (rule 5); Piotroski's missing signals under the switch (a Monday's); fewer-words phase 4, the SEO three and universe phase 2 wait on the owner. **The CLI login ends 2026-12-30 20:32** - the owner's.
+> - Note section 6, deliberately not decided: whether a fixed order (totals first, as both standardizers do) should replace "largest of" for the six concepts already read - NEE and SRE show how "largest" goes wrong when the total is not among them.
 > 
 > ### Next
-> 1. **Monday 2026-12-28's 02:00 run:** confirm `data/context_log/2026-12-28.parquet` carries the 13 `_ctx_tie_*` columns and no "commodity ties not recorded" line appears in the data-run log.
-> 2. Then the Monday rotation (research); the DTE/XEL revenue concepts are a candidate.
+> 1. **Decide the open proposal** (`research/2026-12-26-which-concepts-are-revenue.md` section 5) - re-run the script, check P1-P3 and the co-registrant correction, then build it (FACT_CONCEPTS, `pit_record.C["revenue"]`, `filed_revenue.REVENUE`, tests, changelog, ledger rerun `--jobs 4` + report) or refuse it in writing.
+> 2. Monday's 02:00 run: the 06:00 entry's Next 1 (the tie columns in `data/context_log/2026-12-28.parquet`).
 
 ---
 
