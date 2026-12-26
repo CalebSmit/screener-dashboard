@@ -742,6 +742,10 @@ COMING_UP = (
                    "`research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours "
                    "still covers about 418 ATM IVs and 327 skews.",
      "METHODOLOGY_CHANGELOG.md"),
+    ("2027-01-28", "A month of commodity and industry ties in `data/context_log/` (`_ctx_tie_*`, from the "
+                   "2026-12-28 run): count the stocks crossing the page's 0.20 in or out, and any linked "
+                   "stock whose printed tie flipped sign; then decide queue item 3 (a daily version).",
+     "plan/industry-view.md"),
     ("2027-02-11", "The backtest may be cited as evidence from this date (rule 5); not before.",
      "CLAUDE.md"),
     ("2027-03-02", "The first combined 10-Ks since the SEC began holding a jointly filed report's facts "
