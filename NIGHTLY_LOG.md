@@ -17118,3 +17118,35 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 1. **The lab's next Friday (2027-01-01) is also the first Friday of the month**: the library refresh (`python factor_lab.py --fetch --build`) is owed; an experiment too if time allows. `EarningsSurprise` still has no open copy of Foster, Olsen & Shevlin (1984); check before choosing.
 2. **The CLI login ends 2026-12-30 20:32** - the owner's to renew (`claude.cmd auth login`); sessions after it will fail until then. Nothing a session can do.
 
+## 2026-12-26 - WEEKEND: the owner's commodity item, `plan/industry-view.md` queue item 2 - log every tie per run (and a claim it made true)
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-25_130000-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-25_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 75 rows, newest `run_date` 2026-11-24 (**32 days** ago, bound 40), **6** effective of 8. Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **75 days**; a standing programme, last advanced **8 days** ago, bound 21); also open: 0.14, 73 days. Shipped to readers: 8 commits, 0 methodology changes, in the last 7 days. No held-back branch.
+**Tests:** before 4,969 passed / 8 skipped (4:44); after **4,972 passed / 8 skipped / 0 failed** (4:53; +3, the new tests). Gate 2 dry run passed. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED** (page tests, claims gate, files restored byte for byte); it printed `ENGINE CHANGED` (`context_signals.py`, `industry_view.py`) - expected, see below. Gate 3: every payload file byte-identical to `main` (`node --check` refused in this shell; the runner's gate 3 is the parse), `index.html` 1,045,191 bytes. Gate 4 clean.
+**Owner queue / rotation:** `git stash list` empty; no open proposals; no earlier entry today. Owner items: fewer-words phase 4, the SEO three and universe phase 2 wait on the owner; the instrument item's next steps are recorded as finished or deferred to a rebuild. The commodity item (the top open one with work a session can do) has `plan/industry-view.md` queue items 2, 3, 6, 7, 9 open; **item 2 was taken** because it was the only one a session can finish without the owner (7 is his call), without a month of data (3), and without a rule-5 series decision (9).
+
+### Did
+- **Every stock's commodity and industry ties are now in the daily context log.** `industry_view.record()` measures what `attach()` puts on the page - same weekly returns, market median, commodity series and industry groups - but unrounded and for every stock measured, plus the link keys in force that day (links are edited, so that is part of the record): 13 `_ctx_tie_*` columns. `context_signals.write_context_log` builds its input from the run's own files (the fetch's weekly closes, the scored table's ranks, `market_context.json`, which step 11.5 rebuilds just before step 12 generates the page). A failure costs the tie columns only. Nothing is evaluated: `context_eval` reads its explicit `SIGNALS` list, and a tie is not a return-predictor candidate.
+- **Checked against the live page:** on run `74f54b93ca8d` all **599** published `tie`/`io`/`ix` figures equal the record after rounding, 0 mismatched. End to end on the same run into a scratch folder: 503 rows, 1.8 s, the day's log 158 -> 194 KB. At the page's 0.20 bar it records 30 oil, 0 gas, 4 gold and 5 copper followers (linked or not).
+- **A claim it made true.** `context.logged_every_run` says "every per-stock field the payload publishes for the panel is a column of `data/context_log/`". For `tie`, `io` and `ix` (the What moves this stock card, under Before you decide) it was false since 2026-12-13: its test reads `gd.CTX_FIELDS`, the fields copied from the fetch, and these three are computed in the generator. The claim now names them and lists the two new tests; and `test_the_record_carries_the_pages_own_numbers_unrounded_for_every_stock` fails if `attach()` ever writes a computed field other than these three, so the next one cannot slip past the same way. (`vf`, the other generator-computed `ctx` key, says which inputs the score read - a fact about the score, not a reading.)
+- Tests (3, `tests/test_industry_view.py`): the record equals the page's numbers and never writes the payload; it is empty without weekly closes and works without a series; the log carries it column for column and is still written when the series fails.
+- `plan/industry-view.md` item 2 DONE and a Progress bullet; `OWNER_FOCUS.md`'s item has a dated line; `COMING_UP` in `scripts/write_brief.py` gains 2027-01-28 (a month of the record: names crossing 0.20, a linked tie that flips sign; then item 3).
+- `ENGINE CHANGED` is expected and harmless here: neither module changes a payload field. Checked by regenerating the page with this code from the newest run: the only difference from the published payload is `lq_days` / STZ's `lq`, bucketing step 4, merged 12-25 13:00 after that run.
+
+### Evidence / research
+- None needed for the method: settled row "ctx" requires every context signal be logged per run, and claim `context.logged_every_run` said this one was. The measurement is the 599-of-599 parity above.
+
+### Methodology changed
+- None. Context only; no score, weight or page change.
+
+### Tried and rejected
+- **Backfilling the earlier logs** (12-14..12-25). The weekly closes are in each run's fetch, but the commodity series of those days were not kept, and rewriting committed evidence files from today's `market_context.json` would record numbers no page printed. The record starts with the first run after the merge (Mon 2026-12-28).
+
+### Set aside
+- 12-25 13:00 Next 1 (the lab's 2027-01-01 Friday: library refresh, then an experiment if time allows): that's a Friday's work, not today's.
+- 12-25 13:00 Next 2 (the CLI login ends 2026-12-30 20:32): the owner's; nothing a session can do. **Still true - every scheduled code session from 12-30 evening fails until `claude.cmd auth login` is run.**
+- Carried, unchanged: DTE/XEL revenue concepts (a Monday's), book value among mega-caps (a lab Friday's), `plan/industry-view.md` items 3 (waits on a month of this record), 6, 7 (owner's call), 9 (rule 5: a series is added for researched links, not because it flags); fewer-words phase 4, the SEO three and universe phase 2 wait on the owner.
+
+### Next
+1. **Monday 2026-12-28's 02:00 run:** confirm `data/context_log/2026-12-28.parquet` carries the 13 `_ctx_tie_*` columns and no "commodity ties not recorded" line appears in the data-run log.
+2. Then the Monday rotation (research); the DTE/XEL revenue concepts are a candidate.
+
