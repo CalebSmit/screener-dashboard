@@ -449,3 +449,55 @@ def attach(stock_detail: dict, table_data: list, market: dict | None, links: dic
     if links.get("researched"):
         block["researched"] = links["researched"]
     return block
+
+
+# --------------------------------------------------------------------------- the record
+def record(stock_detail: dict, table_data: list, market: dict | None, links: dict | None = None) -> pd.DataFrame:
+    """One row per stock with every tie ``attach`` measures, for ``data/context_log/`` (plan item 2,
+    2026-12-26): settled row "ctx" logs every context signal per run, and this one was not, so
+    nobody could later say how often a stock's commodity note comes and goes.
+
+    The numbers are ``attach``'s own - the same weekly returns, market median, series and
+    industry groups - but **unrounded and for every stock measured**, not only those a link names
+    or a threshold shows, so stability can be read at any threshold later. Columns:
+    ``_ctx_tie_<k>`` / ``_ctx_tie_<k>_n`` per commodity in ``COMMODITIES`` (signed share, weeks);
+    ``_ctx_tie_own`` / ``_ctx_tie_own_n`` against the stock's own industry; ``_ctx_tie_other_ind``
+    / ``_ctx_tie_other`` the strongest other industry, at any share; ``_ctx_tie_linked`` the
+    commodity keys the stock's researched links named that day, comma-joined (links are edited,
+    so which were in force is part of the record). Reads, never writes, ``stock_detail``.
+    Empty frame when there are no weekly returns. Never reaches a score (rule 1 above)."""
+    links = load_links() if links is None else links
+    rets = weekly_returns(stock_detail)
+    if rets.empty:
+        return pd.DataFrame()
+    mkt = rets.median(axis=1)
+    blocks = (market or {}).get("commodities") or {}
+    if isinstance(blocks, list):
+        blocks = {}
+    _, groups = _groups(stock_detail, table_data)
+    own = {t: name for name, ts in groups.items() for t in ts}
+    cols: dict[str, dict] = {}
+    for spec in COMMODITIES:
+        b = blocks.get(spec["k"])
+        got = ties_to(_series_for(b, rets), rets, mkt) if b else {}
+        cols[f"_ctx_tie_{spec['k']}"] = {t: g["s"] for t, g in got.items()}
+        cols[f"_ctx_tie_{spec['k']}_n"] = {t: g["n"] for t, g in got.items()}
+    ind = industry_ties(rets, mkt, groups)
+    cols["_ctx_tie_own"] = {t: g["own"]["s"] for t, g in ind.items() if g["own"]}
+    cols["_ctx_tie_own_n"] = {t: g["own"]["n"] for t, g in ind.items() if g["own"]}
+    cols["_ctx_tie_other_ind"] = {t: g["other"][0] for t, g in ind.items() if g["other"]}
+    cols["_ctx_tie_other"] = {t: g["other"][1]["s"] for t, g in ind.items() if g["other"]}
+    linked = {}
+    for t, name in own.items():
+        lk = links["stocks"][t] if t in links["stocks"] else links["industries"].get(name) or []
+        keys = list(dict.fromkeys(x["k"] for x in lk if x["k"]))
+        if keys:
+            linked[t] = ",".join(keys)
+    cols["_ctx_tie_linked"] = linked
+    out = pd.DataFrame({"Ticker": list(rets.columns)})
+    for c, vals in cols.items():
+        out[c] = out["Ticker"].map(vals)
+    for c in out.columns:
+        if c.endswith("_n"):
+            out[c] = out[c].astype("Int64")
+    return out

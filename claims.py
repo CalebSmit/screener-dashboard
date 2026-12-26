@@ -2275,7 +2275,8 @@ CLAIMS: tuple[Claim, ...] = (
             "'Before you decide' says each reading is logged every run so its predictive value can "
             "be measured. Every per-stock field the payload publishes for the panel is a column of "
             "data/context_log/<date>.parquet - insider trades as their 90-day summary and the "
-            "five-year valuation history as today's percentile in its own range - one file per run "
+            "five-year valuation history as today's percentile in its own range, the commodity and "
+            "industry ties (tie, io, ix) unrounded for every stock measured - one file per run "
             "date, written only from "
             "closes: a run made while the market is open does not replace the date's log. "
             "context_eval.py evaluates every option reading the panel shows, and a put skew only in "
@@ -2286,6 +2287,8 @@ CLAIMS: tuple[Claim, ...] = (
         checked_by=(
             "tests/test_context_layer.py::test_context_log_writes_one_file_per_date",
             "tests/test_context_layer_claims.py::test_every_number_the_panel_shows_is_logged",
+            "tests/test_industry_view.py::test_the_record_carries_the_pages_own_numbers_unrounded_for_every_stock",
+            "tests/test_industry_view.py::test_the_context_log_carries_the_ties_and_survives_their_failure",
             "tests/test_context_layer_claims.py::test_a_mid_session_run_does_not_replace_the_log",
             "tests/test_context_layer_claims.py::test_an_evening_run_still_records",
             "tests/test_context_layer_claims.py::test_the_committed_logs_hold_closes_only",

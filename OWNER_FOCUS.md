@@ -113,6 +113,10 @@ Two things still outrank this file, and neither is negotiable:
   own filing read and found to name no main commodity, but their card said nothing at all. It now says "No
   commodity link was found in its own filing." C.H. Robinson, read for this, does name one: its 2025 North
   American revenue fell mainly on lower diesel prices passed through as surcharges, so its card now says so.
+  **2026-12-26 (weekend 06:00):** each run now records every stock's commodity and industry ties in the daily
+  context log, the way every other reading beside the score is kept, so in a month a session can say how often
+  a stock's "moves with oil" note comes and goes. Nothing on the page changed. (The page already said every
+  reading on that panel was logged; for these three it was not, until now.)
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from

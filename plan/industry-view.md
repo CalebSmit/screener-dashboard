@@ -97,8 +97,13 @@ The bullets below describe the first two passes where they still hold.
    expected - and 16 price-only ties, one more than the local build's 15 (a day's prices). The two
    published-payload tests now run in the suite (skips 3 -> 1). Live site served the run 63 s after
    the push.
-2. **Log the tie per run** in `data/context_log/`, like every other context signal, so its
-   stability can be read later (how many flagged names change month to month).
+2. ~~**Log the tie per run** in `data/context_log/`, like every other context signal, so its
+   stability can be read later (how many flagged names change month to month).~~ **DONE 2026-12-26
+   (weekend 06:00):** `industry_view.record`, joined by `context_signals.write_context_log` - 13
+   `_ctx_tie_*` columns, every stock, unrounded, plus the link keys in force that day. Starts with the
+   first data run after the merge (Mon 2026-12-28); earlier logs are not backfilled (the commodity
+   series of those days was not kept with them). **Read it no earlier than 2027-01-28**, with a month
+   of runs: how many stocks cross 0.20 in or out, and whether any linked stock's printed tie flips.
 3. **A daily version.** `context_signals.rate_sensitivity` uses ~13 months of daily returns inside
    `run_screener.py`; the same shape for oil has five times the observations. Compare what the two
    flag before switching, and keep one.
@@ -293,3 +298,9 @@ The bullets below describe the first two passes where they still hold.
   says nothing false between the merge and the 02:00 run. 148 companies with a researched link on the
   rehearsed page (the build's own count, CHRW included). Next: none
   queued of this kind; the queue's remaining items above.
+- **2026-12-26 (weekend 06:00):** queue item 2 - the ties are logged per run. `industry_view.record` measures
+  what `attach` puts on the page (all 599 published `tie`/`io`/`ix` figures of run 74f54b93ca8d match it after
+  rounding), for every stock; the log gains 13 columns (158 -> 194 KB a day), 1.8 s. It also closed a gap in
+  claim `context.logged_every_run` ("every per-stock field the panel publishes is logged"), whose test read only
+  the fetch's fields and could not see these three; a test now fails on any new computed field. No page change.
+  Next: item 3 (a daily version) can be compared from the log once a month of it exists.
