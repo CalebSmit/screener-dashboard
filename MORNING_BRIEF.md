@@ -1,22 +1,13 @@
-# Morning Brief - Friday 25 December 2026, 13:45
+# Morning Brief - Saturday 26 December 2026, 06:44
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
-
-## Coming up, only you can do it: the Claude CLI login runs out 2026-12-30 20:32 (in 5 days)
-
-The code sessions run through the Claude Code CLI on this PC, and its login
-lasts about 30 days. When it runs out, every scheduled session fails within
-seconds until you sign in again. Doing it early loses nothing - open a
-terminal on the PC and run:
-
-    claude.cmd auth login
 
 ## At a glance
 
 | | |
 |---|---|
-| Data run (2 AM) | **completed** - last ran today |
+| Data run (2 AM) | **failed** - last ran today |
 | Code session (latest) | **completed** - last ran today |
 | Dashboard data from | 2026-12-25 02:00 |
 | Stocks scored | 498 |
@@ -25,12 +16,8 @@ terminal on the PC and run:
 | Top 5 | APA, HST, EG, BBY, MPC |
 | Ranking's lean on growth | -0.045 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
 | Shipped to readers | 8 commit(s) changed what a reader sees, 0 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 6 of 8 needed at the 1m horizon (75 rows, but overlapping windows are not independent; 203 rows across all horizons), newest 1m run date 2026-11-24 (31 days ago, bound 40) |
+| Evidence for weight changes | 6 of 8 needed at the 1m horizon (75 rows, but overlapping windows are not independent; 203 rows across all horizons), newest 1m run date 2026-11-24 (32 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 457/457 within 0.5%; operating cash flow 443/444 within 0.5%; net income 431/455 within 0.5%; market value 445/484 within 5%; 38 scored a quarter behind a filing over 30 days old; 3 with no filing in the cache for 165 days; filings cached 7 days ago - **see the ATTENTION note below** |
-| Top 25, worth a look | HST (#2: net income 1.29x after-tax operating income); BBY (#4: a period behind its filings); EXPE (#6: equity 6.2% of assets); ES (#8: a period behind its filings); DXCM (#9: operating cash flow 36% off the filing); CF (#11: net income 15% off the filing); PSX (#12: net income 1.28x after-tax operating income); NTAP (#25: a period behind its filings) |
-| Data run timing | **22 min** total; slowest `fetch.tickers` 671 s, `context.options_pass` 180 s, `fetch.retry` 122 s; **38 tickers rate-limited** |
-| Code-session login | **runs out 2026-12-30 20:32 (in 5 days)** |
 | Context coverage | options usable 397/498 - insider from SEC 498/498 - earnings variability 437 |
 
 ## Coming up
@@ -38,15 +25,19 @@ terminal on the PC and run:
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-28 (in 3 days) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
+- 2026-12-28 (in 2 days) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
 
 ## Things that needed attention
 
-- ATTENTION - CLI LOGIN EXPIRES 2026-12-30 20:32 (in 5 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
+- GATE 5 note: ENGINE CHANGED since run 74f54b93ca8d was scored (context_signals.py, industry_view.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `aa412df log: 2026-12-26 weekend - commodity and industry ties logged per run`
+- `3e31032 plan: industry-view item 2 done; brief's Coming up reads the tie record on 2027-01-28`
+- `62b67fd context log: record every commodity and industry tie per run (plan/industry-view.md item 2)`
+- `3d522c8 brief: code session 2026-12-25-midday`
 - `c9e0fd7 log: 2026-12-25 13:00 - held-back branch merged, its gate-5 race fixed; experiment 20 second-read`
 - `a3a0ced lab: experiment 20's second reading - every figure exact or reproduced without factor_lab, nothing corrected`
 - `4a113ea test: wait for the brief request, not a fixed 400 ms, in the missing-run page test`
@@ -57,43 +48,40 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `4148076 retro: one comment-aware reader of $DataArtifacts - an apostrophe had cut three derived checks short`
 - `628a58e brief: data run 2026-12-25`
 - `4fdba2e data: screener run 2026-12-25 - 498 scored, top: APA HST EG BBY MPC`
-- `d121f91 brief: code session 2026-12-24-midday`
-- `9e4fa03 log: 2026-12-24 13:00 test counts`
-- `ce0a7c5 docs+log: bucketing step 4 - Reporting soon's Last quarter from first paint`
-- `ebc651d wip: rebuild the page for the Reporting copy`
-- `5c7392c wip: Reporting soon's Last quarter from a first-paint copy (bucketing step 4)`
 
 ## The session's own account
 
-> 2026-12-25 (13:00) - QUEUE: the gates' held-back branch (12-24 13:00, bucketing step 4) merged and its gate-5 failure fixed at the likely cause; then experiment 20's second reading
+> 2026-12-26 - WEEKEND: the owner's commodity item, `plan/industry-view.md` queue item 2 - log every tie per run (and a claim it made true)
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-25_060000.log` (completed). Data loop published? yes - `logs/datarun-2026-12-25_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 75 rows, newest `run_date` 2026-11-24 (**31 days** ago, bound 40), **6** effective of 8. Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **74 days**; a standing programme, last advanced **7 days** ago, bound 21); also open: 0.14, 72 days. Shipped to readers: 8 commits, 0 methodology changes, in the last 7 days. **Held back:** `origin/nightly/2026-12-24` - merged into this branch today (below).
-> **Tests:** the runner's baseline GREEN. After the merge and the fix: **4,969 passed / 8 skipped / 0 failed** (4:57; +5 from the merged branch's new module). Gate 2 dry run passed. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED twice** (after the merge, and after the fix: page tests, claims gate, files restored byte for byte). Gate 3: every payload file byte-identical to `main` (`node --check` refused in this shell; the runner's gate 3 is the parse); `index.html` ~1 MB and equal to what the generator builds (`scripts/rebuild_page.py`: no diff after the merge). Gate 4 clean.
-> **Owner queue / rotation:** `git stash list` empty. No open proposals. The 06:00 retrospective's Next 1 (the held-back branch) and Next 2 (bucketing step 4's remainder - none: the step was finished on that branch) are both done. No owner item is actionable without the owner (fewer-words phase 4, the SEO three, universe phase 2). Then 0.13: the lab's Friday went to the retrospective, so the one lab task that fits a 13:00 slot and was owed - **experiment 20 has never had its second reader** - was taken.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-25_130000-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-25_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 75 rows, newest `run_date` 2026-11-24 (**32 days** ago, bound 40), **6** effective of 8. Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **75 days**; a standing programme, last advanced **8 days** ago, bound 21); also open: 0.14, 73 days. Shipped to readers: 8 commits, 0 methodology changes, in the last 7 days. No held-back branch.
+> **Tests:** before 4,969 passed / 8 skipped (4:44); after **4,972 passed / 8 skipped / 0 failed** (4:53; +3, the new tests). Gate 2 dry run passed. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED** (page tests, claims gate, files restored byte for byte); it printed `ENGINE CHANGED` (`context_signals.py`, `industry_view.py`) - expected, see below. Gate 3: every payload file byte-identical to `main` (`node --check` refused in this shell; the runner's gate 3 is the parse), `index.html` 1,045,191 bytes. Gate 4 clean.
+> **Owner queue / rotation:** `git stash list` empty; no open proposals; no earlier entry today. Owner items: fewer-words phase 4, the SEO three and universe phase 2 wait on the owner; the instrument item's next steps are recorded as finished or deferred to a rebuild. The commodity item (the top open one with work a session can do) has `plan/industry-view.md` queue items 2, 3, 6, 7, 9 open; **item 2 was taken** because it was the only one a session can finish without the owner (7 is his call), without a month of data (3), and without a rule-5 series decision (9).
 > 
 > ### Did
-> - **Merged `origin/nightly/2026-12-24`** (bucketing step 4: Reporting soon's last quarter from a first-paint copy, so in earnings season the panel fetches nothing instead of all 17 detail files, ~1 MB). The only conflict was `NIGHTLY_LOG.md` (both entries kept, in date order); the auto-merged `index.html`/`dashboard.html` equal the generator's output.
-> - **Its gate-5 refusal** (`test_page_shell.py::test_the_page_says_nothing_it_cannot_stand_behind_about_a_missing_run`, claims gate, 12-24 13:39): **did not reproduce** - gate 5 passed on the merged tree before any change. **No traceback exists** for it: the claims gate began keeping one only with this morning's retrospective, and the 12-24 `.gate5.txt` holds only the FAILED line. So this is the cause the code supports, not a confirmed one: the test asserted `len(page.brief_requests) == 1` after a bare `wait_for_timeout(400)` from page load, and nothing makes the page's brief request happen inside 400 ms under the parallel gate - the one assertion in the test that fails on timing alone. **Fixed:** the test now pumps until the route has seen the request (`_wait_for_brief_request`, bounded by `WAIT`), then gives the handler 400 ms to (not) write. A page-side signal was tried first and rejected: Chromium's resource timing records no entry for a routed answer (the first version timed out). The final block's `wait_for_timeout(400)` then `brief_requests == []` was left: a negative assertion, which a slow machine can only make pass, not fail. `tests/test_page_shell.py` 26/26. If it ever fails again, `logs/published-claims/fail-*.txt` will now say which line.
-> - **Experiment 20's second reading** (Ang, Hodrick, Xing & Zhang 2006; built 11-25 13:00, never second-read). `research/2026-11-25-lab-idiosyncratic-volatility.md` section 9; script `research/measurements/2026-12-25-lab-idiosyncratic-volatility-second-reading.py` + `.json`, which does not import `factor_lab` (zipfile/csv, numpy, statsmodels HAC). NBER refused the paper today (403, not worked around); the Wayback copy of the same address is byte-identical to the first reader's (sha256 `1edc3dfb...`). Table VI Panel B (PDF p. 50): **all six reference figures exact**. Recomputed: the five means 1.0721 / 1.0990 / 1.2497 / 1.2488 / 0.7565, gap -0.3156 (t -1.182), so 3 of 6 within, the same three; the after-the-paper gaps (+0.09, -0.27, +0.24); **all six alpha rows** of sections 5b and 8 to the published decimals (e.g. -0.562 t -4.07; -0.519 t -1.91). `1c9aa54` (13:07) precedes the result (13:10) and no later commit moved a figure or tolerance. Published article: doi.org and Wiley both 403 - not obtained. **Nothing needed correcting.** Plan row 6 records it; row 7e's stale "still open: a second reader" (Mohanram, done 11-07) corrected. The Progress bullet says "not an experiment", so the lab clock stays at 7 days (checked).
+> - **Every stock's commodity and industry ties are now in the daily context log.** `industry_view.record()` measures what `attach()` puts on the page - same weekly returns, market median, commodity series and industry groups - but unrounded and for every stock measured, plus the link keys in force that day (links are edited, so that is part of the record): 13 `_ctx_tie_*` columns. `context_signals.write_context_log` builds its input from the run's own files (the fetch's weekly closes, the scored table's ranks, `market_context.json`, which step 11.5 rebuilds just before step 12 generates the page). A failure costs the tie columns only. Nothing is evaluated: `context_eval` reads its explicit `SIGNALS` list, and a tie is not a return-predictor candidate.
+> - **Checked against the live page:** on run `74f54b93ca8d` all **599** published `tie`/`io`/`ix` figures equal the record after rounding, 0 mismatched. End to end on the same run into a scratch folder: 503 rows, 1.8 s, the day's log 158 -> 194 KB. At the page's 0.20 bar it records 30 oil, 0 gas, 4 gold and 5 copper followers (linked or not).
+> - **A claim it made true.** `context.logged_every_run` says "every per-stock field the payload publishes for the panel is a column of `data/context_log/`". For `tie`, `io` and `ix` (the What moves this stock card, under Before you decide) it was false since 2026-12-13: its test reads `gd.CTX_FIELDS`, the fields copied from the fetch, and these three are computed in the generator. The claim now names them and lists the two new tests; and `test_the_record_carries_the_pages_own_numbers_unrounded_for_every_stock` fails if `attach()` ever writes a computed field other than these three, so the next one cannot slip past the same way. (`vf`, the other generator-computed `ctx` key, says which inputs the score read - a fact about the score, not a reading.)
+> - Tests (3, `tests/test_industry_view.py`): the record equals the page's numbers and never writes the payload; it is empty without weekly closes and works without a series; the log carries it column for column and is still written when the series fails.
+> - `plan/industry-view.md` item 2 DONE and a Progress bullet; `OWNER_FOCUS.md`'s item has a dated line; `COMING_UP` in `scripts/write_brief.py` gains 2027-01-28 (a month of the record: names crossing 0.20, a linked tie that flips sign; then item 3).
+> - `ENGINE CHANGED` is expected and harmless here: neither module changes a payload field. Checked by regenerating the page with this code from the newest run: the only difference from the published payload is `lq_days` / STZ's `lq`, bucketing step 4, merged 12-25 13:00 after that run.
 > 
 > ### Evidence / research
-> - The second reading above: Ang, A., R. J. Hodrick, Y. Xing and X. Zhang (2006), "The cross-section of volatility and expected returns", *JF* 61(1), 259-299, doi:10.1111/j.1540-6261.2006.00836.x - read as NBER w10852 (2004); the published article not read.
+> - None needed for the method: settled row "ctx" requires every context signal be logged per run, and claim `context.logged_every_run` said this one was. The measurement is the 599-of-599 parity above.
 > 
 > ### Methodology changed
-> - None.
+> - None. Context only; no score, weight or page change.
 > 
 > ### Tried and rejected
-> - Waiting on resource timing (`performance.getEntriesByType('resource')`) as the page-side "brief answered" signal: no entry is recorded for a Playwright-routed response; timed out at 8 s.
-> - A sweep of all 53 `wait_for_timeout` calls in the browser tests: most are negative waits or settle after a positive wait; auditing them is not one session's bounded item, and without a traceback for the other `test_page_shell` failure (12-19) there is no evidence which ones race.
+> - **Backfilling the earlier logs** (12-14..12-25). The weekly closes are in each run's fetch, but the commodity series of those days were not kept, and rewriting committed evidence files from today's `market_context.json` would record numbers no page printed. The record starts with the first run after the merge (Mon 2026-12-28).
 > 
 > ### Set aside
-> - Retrospective Next 1 and 2: done (above).
-> - Carried, unchanged: DTE/XEL revenue concepts (a Monday's), the French-file refresh (January's first Friday, 2027-01-01), book value among mega-caps (a lab Friday's), `plan/industry-view.md` items 2, 3, 6, 7, 9; fewer-words phase 4, the SEO three and universe phase 2 wait on the owner.
-> - The 12-19 `test_page_shell` failure the retrospective also named: no traceback, not reproduced, and not the test fixed here - left until a failure carries its transcript.
+> - 12-25 13:00 Next 1 (the lab's 2027-01-01 Friday: library refresh, then an experiment if time allows): that's a Friday's work, not today's.
+> - 12-25 13:00 Next 2 (the CLI login ends 2026-12-30 20:32): the owner's; nothing a session can do. **Still true - every scheduled code session from 12-30 evening fails until `claude.cmd auth login` is run.**
+> - Carried, unchanged: DTE/XEL revenue concepts (a Monday's), book value among mega-caps (a lab Friday's), `plan/industry-view.md` items 3 (waits on a month of this record), 6, 7 (owner's call), 9 (rule 5: a series is added for researched links, not because it flags); fewer-words phase 4, the SEO three and universe phase 2 wait on the owner.
 > 
 > ### Next
-> 1. **The lab's next Friday (2027-01-01) is also the first Friday of the month**: the library refresh (`python factor_lab.py --fetch --build`) is owed; an experiment too if time allows. `EarningsSurprise` still has no open copy of Foster, Olsen & Shevlin (1984); check before choosing.
-> 2. **The CLI login ends 2026-12-30 20:32** - the owner's to renew (`claude.cmd auth login`); sessions after it will fail until then. Nothing a session can do.
+> 1. **Monday 2026-12-28's 02:00 run:** confirm `data/context_log/2026-12-28.parquet` carries the 13 `_ctx_tie_*` columns and no "commodity ties not recorded" line appears in the data-run log.
+> 2. Then the Monday rotation (research); the DTE/XEL revenue concepts are a candidate.
 
 ---
 
