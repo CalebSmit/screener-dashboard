@@ -54,7 +54,7 @@ CATS = ("valuation", "quality", "growth", "momentum", "risk", "revisions", "size
 FRAMES = ("CY2023", "CY2024", "CY2025", "CY2025Q3")
 
 # Written in the note's section 3 before this script first ran. Do not edit after the run.
-ADMITTED: tuple[str, ...] = ()
+ADMITTED: tuple[str, ...] = ("RegulatedAndUnregulatedOperatingRevenue",)
 
 
 def records(raw: pd.DataFrame) -> list[dict]:
