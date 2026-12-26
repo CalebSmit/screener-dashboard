@@ -580,6 +580,37 @@ def mid_session_reason(run_dir, raw: pd.DataFrame, now: datetime | None = None) 
     return None
 
 
+def _tie_record(run_dir, raw: pd.DataFrame) -> pd.DataFrame | None:
+    """Each stock's commodity and industry ties as the page measures them
+    (``industry_view.record``), from this run's own files: the weekly closes in the fetch, the
+    scored table's ranked tickers, and the commodity series ``market_context.build`` stored just
+    before this step - the file the generator reads next. ``None`` when any of it is missing; a
+    failure here costs the tie columns, never the rest of the log (``plan/industry-view.md`` item 2)."""
+    from pathlib import Path
+    try:
+        import industry_view
+        import market_context
+        scored = pd.read_parquet(Path(run_dir) / "05_final_scored.parquet", columns=["Ticker", "Rank"])
+        if "_ctx_weekly" not in raw.columns:
+            return None
+        by = raw.drop_duplicates("Ticker").set_index("Ticker")
+        detail, table = {}, []
+        for t, rank in zip(scored["Ticker"], scored["Rank"]):
+            if t not in by.index:
+                continue
+            wk, ind = by.at[t, "_ctx_weekly"], by.at[t, "industry"] if "industry" in by.columns else None
+            try:
+                ctx = {"wk": json.loads(wk)} if isinstance(wk, str) and wk else {}
+            except ValueError:
+                ctx = {}
+            detail[t] = {"ctx": ctx, "industry": ind.strip() if isinstance(ind, str) else ""}
+            table.append({"Ticker": t, "Rank": None if pd.isna(rank) else rank})
+        return industry_view.record(detail, table, market_context.load())
+    except Exception as e:  # noqa: BLE001 - the rest of the log still matters
+        print(f"  Context log: commodity ties not recorded ({type(e).__name__}: {e})")
+        return None
+
+
 def write_context_log(run_dir, run_day: str) -> int:
     """Write one file per run date with every scalar context signal per stock.
 
@@ -636,6 +667,9 @@ def write_context_log(run_dir, run_day: str) -> int:
                          "_ctx_ins_sell_planned_value": s.get("sell_planned_value"),
                          "_ctx_ins_cluster": s.get("cluster")})
         log = pd.concat([log.reset_index(drop=True), pd.DataFrame(summ)], axis=1)
+    ties = _tie_record(run_dir, raw)
+    if ties is not None and not ties.empty:
+        log = log.merge(ties, on="Ticker", how="left")
     out = context_log_dir()
     out.mkdir(parents=True, exist_ok=True)
     log.insert(1, "date", run_day)

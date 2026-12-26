@@ -478,7 +478,8 @@ def test_no_scoring_module_imports_the_industry_view_or_reads_a_tie():
         assert not re.search(r"^\s*(import|from)\s+industry_view\b", src, re.M), name
         assert not re.search(r"""\[["'](tie|io|ix)["']\]|\.get\(["'](tie|io|ix)["']""", src), name
     run = (ROOT / "run_screener.py").read_text(encoding="utf-8")
-    assert "industry_view" not in run, "the run reaches it only through market_context.build()"
+    assert "industry_view" not in run, \
+        "the run reaches it only through context modules (market_context.build, context_signals.write_context_log)"
     gen = (ROOT / "generate_dashboard.py").read_text(encoding="utf-8")
     assert '"industries"' in re.search(r"^CONTEXT_KEYS = \((.*)\)$", gen, re.M).group(1), \
         "the industries block ships in the context file, after first paint"
@@ -496,3 +497,86 @@ def test_the_bot_and_the_score_cannot_see_a_tie_in_the_published_payload():
     for t, s in data["stock_detail"].items():
         for field in ("raw", "pct", "contrib"):
             assert not {"tie", "io", "ix"} & set(s.get(field) or {}), (t, field)
+
+
+# ---------------------------------------------------------------------------
+# the record (plan/industry-view.md item 2, 2026-12-26): every tie, every run, in data/context_log/
+# ---------------------------------------------------------------------------
+
+def test_the_record_carries_the_pages_own_numbers_unrounded_for_every_stock():
+    """``record`` is what ``attach`` measures - so a later reader of the log can rebuild every note
+    the page printed that day - but for every stock and at full precision, so stability can be
+    read at any threshold, not only the page's."""
+    import copy
+    detail, table, market = _universe()
+    before = copy.deepcopy((detail, table, market))
+    rec = iv.record(detail, table, market, _links()).set_index("Ticker")
+    assert (detail, table, market) == before, "the record reads the payload and never writes it"
+    iv.attach(detail, table, market, _links())
+    # claim context.logged_every_run: every per-stock field the panel publishes is logged. The
+    # fetch's fields are held by gd.CTX_FIELDS; these are computed by the generator, which that
+    # test cannot see - a new one fails here until the record carries it (2026-12-26).
+    added = {k for t in detail for k in detail[t]["ctx"]} - {k for t in before[0] for k in before[0][t]["ctx"]}
+    assert added == {"tie", "io", "ix"}, f"a new computed field needs a column in record(): {added}"
+    assert len(rec) == 52 and rec["_ctx_tie_oil"].notna().all() and rec["_ctx_tie_gold"].notna().all()
+    assert "_ctx_tie_gas" in rec.columns and rec["_ctx_tie_gas"].isna().all(), "no gas series in this world"
+    printed = 0
+    for t, s in detail.items():
+        c = s["ctx"]
+        for k, share, weeks in c.get("tie") or []:
+            printed += 1
+            assert round(rec.at[t, f"_ctx_tie_{k}"], 3) == share and rec.at[t, f"_ctx_tie_{k}_n"] == weeks, t
+        if c.get("io"):
+            printed += 1
+            assert [round(rec.at[t, "_ctx_tie_own"], 3), rec.at[t, "_ctx_tie_own_n"]] == c["io"], t
+        else:
+            assert pd.isna(rec.at[t, "_ctx_tie_own"]), t
+        if c.get("ix"):
+            printed += 1
+            assert [rec.at[t, "_ctx_tie_other_ind"], round(rec.at[t, "_ctx_tie_other"], 3)] == c["ix"][:2], t
+    assert printed >= 10
+    # an unlinked oil-follower is recorded even though the page states nothing for it
+    assert "tie" not in detail["OILD"]["ctx"] and rec.at["OILD", "_ctx_tie_oil"] >= iv.TIE_THRESHOLD
+    # which links were in force that day: keys with a series only, once each, in the links' order
+    assert rec.at["OILA", "_ctx_tie_linked"] == "oil,gas" and rec.at["AIRA", "_ctx_tie_linked"] == "oil"
+    assert rec.at["MKT7", "_ctx_tie_linked"] == "gold" and pd.isna(rec.at["MKT3", "_ctx_tie_linked"])
+    assert pd.isna(rec.at["OILD", "_ctx_tie_linked"]), "set apart with no link of its own"
+
+
+def test_the_record_is_empty_without_weekly_closes_and_never_needs_a_series():
+    assert iv.record({}, [], None, _links()).empty
+    detail, table, _ = _universe()
+    rec = iv.record(detail, table, None, _links())
+    assert len(rec) == 52 and rec["_ctx_tie_oil"].isna().all() and rec["_ctx_tie_own"].notna().any()
+
+
+def test_the_context_log_carries_the_ties_and_survives_their_failure(tmp_path, monkeypatch):
+    """``context_signals.write_context_log`` joins the record from the run's own files: the weekly
+    closes in the fetch, the scored table's tickers and ranks, the stored commodity series."""
+    import json
+    import context_signals as cs
+    import market_context
+    detail, table, market = _universe()
+    run = tmp_path / "run"
+    run.mkdir()
+    pd.DataFrame({"Ticker": list(detail), "industry": [detail[t]["industry"] for t in detail],
+                  "_ctx_ret_1m": 0.0,
+                  "_ctx_weekly": [json.dumps(detail[t]["ctx"]["wk"]) for t in detail]}
+                 ).to_parquet(run / "00_raw_fetch.parquet")
+    pd.DataFrame({"Ticker": [r["Ticker"] for r in table], "Rank": [r["Rank"] for r in table],
+                  "Sector": "Other"}).to_parquet(run / "05_final_scored.parquet")
+    monkeypatch.setattr(cs, "CONTEXT_LOG_DIR", tmp_path / "log")
+    monkeypatch.setattr(market_context, "load", lambda *a, **k: market)
+    monkeypatch.setattr(iv, "load_links", _links)
+    assert cs.write_context_log(run, "2026-12-26") == 52
+    log = pd.read_parquet(tmp_path / "log" / "2026-12-26.parquet").set_index("Ticker")
+    want = iv.record(detail, table, market, _links()).set_index("Ticker")
+    for c in want.columns:
+        assert c in log.columns, c
+        pd.testing.assert_series_equal(log[c], want[c].reindex(log.index), check_names=False, check_dtype=False)
+
+    def broken(*a, **k):
+        raise RuntimeError("no series today")
+    monkeypatch.setattr(market_context, "load", broken)
+    assert cs.write_context_log(run, "2026-12-27") == 52, "the rest of the log is still written"
+    assert not any(c.startswith("_ctx_tie") for c in pd.read_parquet(tmp_path / "log" / "2026-12-27.parquet").columns)
