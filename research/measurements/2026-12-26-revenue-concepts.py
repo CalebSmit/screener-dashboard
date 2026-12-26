@@ -184,14 +184,29 @@ def main() -> int:
     inventory = {c: sorted(t for t, cs in filers.items() if c in cs) for c in ADMITTED}
 
     # ---- 3. the admitted concepts' rows, for the filers only
-    rows = []
+    # Production's refresh (``sec_fundamentals.refresh_companyfacts``) also follows a filing gap to
+    # the co-registrant's record (2026-11-18): a utility's 2026 10-Qs can sit under its subsidiary's
+    # CIK. The first run of this script read the listed company's own record only, so SRE paired a
+    # 2025 total with a 2026 component - a defect of the measurement, corrected here (note section 4).
+    rows, co_rows = [], {}
     saved = sf.FACT_CONCEPTS
+    co_records: dict = {}
     try:
-        sf.FACT_CONCEPTS = tuple(ADMITTED)
         for t in sorted(filers):
             j = cached_json(edgar, f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik_of[t]:010d}.json",
                             f"companyfacts_{t}.json")
-            rows += [r for r in sf._fact_rows(j, t) if r[1] in ADMITTED]
+            sf.FACT_CONCEPTS = tuple(saved) + tuple(ADMITTED)
+            own = sf._fact_rows(j, t)
+            rows += [r for r in own if r[1] in ADMITTED]
+            since = sf.filing_gap([r[4] for r in own], AS_OF.date())
+            if since is None:
+                continue
+            sf.FACT_CONCEPTS = tuple(ADMITTED)
+            extra, _n = sf._facts_filed_under_a_co_registrant(edgar, t, int(cik_of[t]), since,
+                                                              sf._accessions(j), co_records)
+            extra = [r for r in extra if r[1] in ADMITTED and str(r[4]) <= str(AS_OF.date())]
+            co_rows[t] = len(extra)
+            rows += extra
     finally:
         sf.FACT_CONCEPTS = saved
     new = pd.DataFrame(rows, columns=["ticker", "concept", "start", "end", "filed", "form", "fp", "val"])
@@ -256,7 +271,7 @@ def main() -> int:
     coverage = {c: [int(rm[c].notna().sum()), int(x[c].notna().sum())] for c in reads_revenue}
     out = {
         "run": RUN.name, "as_of": str(AS_OF.date()), "admitted": list(ADMITTED),
-        "inventory": inventory, "rows_added": int(len(new)),
+        "inventory": inventory, "rows_added": int(len(new)), "co_registrant_rows": co_rows,
         "changed": changed, "per_stock": per_stock, "coverage_before_after": coverage,
         "spearman_composites": round(float(bb.loc[both, "Composite"].corr(a.loc[both, "Composite"], method="spearman")), 5),
         "new_top25": sorted(top_a - top_b), "top25_now_below_40": sorted(t for t in top_b if a.loc[t, "Rank"] > 40),

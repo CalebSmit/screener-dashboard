@@ -145,3 +145,110 @@ as a near miss:**
   bounds of the 2026-12-08 note's C2).
 - Reported, not a criterion: each changed stock's rank and Growth / Valuation / Quality scores, the
   composite's correlation with each category before and after, and any stock the guard empties.
+
+## 4. The measurement
+
+`research/measurements/2026-12-26-revenue-concepts.py` (output `.json` beside it), on the 2026-12-25
+run, controls K1-K3 exact (section 1). SEC `frames` for the admitted concept (CY2023-CY2025 annual,
+CY2025Q3) name **eight** of the run's tickers as filers: AWK, D, DTE, DUK, LNT, NEE, SRE, XEL. Only
+those can be changed by admitting it; their `companyfacts` gave 1,341 rows of it.
+
+**A defect in the first run, corrected before reading the criteria.** The first run (committed
+`research: revenue-concepts first run`) read each company's own SEC record only. Production's refresh
+also follows a filing gap to the co-registrant's record (`sec_fundamentals._facts_filed_under_a_co_
+registrant`, 2026-11-18): a utility's 2026 10-Qs sit under its subsidiary's CIK. So for SRE the first
+run paired a 2025 quarter of the total with a 2026 quarter of a component (revenue growth 9.9% ->
+-3.8%), which is not what production would read. The second run follows the co-registrant exactly as
+production does (8 rows each for D, DTE, DUK, LNT, NEE, SRE). Neither the concept list nor any
+criterion was changed; the first run's figures are in the commit for comparison. The results below are
+the second run's.
+
+**Six stocks change** (D and LNT file the concept but their figures do not move: the reader already
+reads an equal or larger figure for them):
+
+| Stock | Before (filed, six concepts) | After | Yahoo, 2026-12-07 | Revenue growth before -> after (Yahoo's quarters) |
+|---|---|---|---|---|
+| DTE | **no revenue** | FY $15.814B, TTM $16.665B | FY $15.814B | none -> 5.7% (3.727 / 3.527 = 5.7%) |
+| XEL | **no revenue** | FY $14.669B, TTM $14.873B | FY $14.669B, TTM $14.873B | none -> 6.6% (6.6%) |
+| NEE | FY $25.800B, TTM $26.900B | FY $27.412B, TTM $28.825B | FY $27.412B, TTM $28.825B | **9.5% -> 1.7%** (1.5%) |
+| SRE | TTM $12.538B | TTM $13.592B | TTM $13.592B | **9.9% -> 1.3%** (1.3%) |
+| DUK | FY $31.741B, TTM $33.297B | FY $32.237B, TTM $33.812B | FY $32.237B, TTM $33.812B | 8.6% -> 6.6% (6.6%) |
+| AWK | FY $5.121B, TTM $5.321B | FY $5.140B, TTM $5.343B | FY $5.140B, TTM $5.343B | 3.3% -> 3.9% (4.1%) |
+
+**Every figure the concept fills or changes equals Yahoo's own pre-outage figure** - fiscal year and
+twelve months to the dollar, growth quarters within 0.3%. (DTE's Yahoo twelve months on 12-07 was its
+fiscal year; the filed figure runs to September 2026, the later period.) And it shows something the
+note did not set out to find: **for four stocks the reader is reading a part of the company today**.
+NEE's twelve months are 6.7% short and SRE's 7.8%, because on their 2026 10-Qs the largest of the six
+concepts is the contract-revenue line, a component; and their revenue growth on the live page compares
+that part across quarters - 9.5% and 9.9% where the companies' totals grew 1.7% and 1.3%.
+
+**The criteria:**
+
+- **P1 - passes.** DTE, XEL, NEE, DUK, AWK fiscal year after / Yahoo = 1.0000 each; none fails the
+  fragment guard.
+- **P2 - passes.** Four filled stocks change by more than 0.5% (NEE, SRE, DUK; AWK by 0.4% FY, 0.4% TTM)
+  and each new figure is closer to Yahoo's than the old - equal to it.
+- **P3 - passes.** Spearman 0.99988 (>= 0.993); new top-25 names 0; top-25 names below 40: none; median
+  rank move 0 (<= 7); 90th percentile 1 (<= 26). Largest move DTE #304 -> #350, now scored on all four
+  revenue metrics (Growth 72.5 -> 52.5: its Growth was its two other metrics alone, shared up).
+
+Reported: coverage, EV/sales 439 -> 441 stocks, revenue growth 484 -> 486, 3-year growth 477 -> 479,
+Beneish 409 -> 411. Ranks: XEL #456 -> #455, NEE #446 -> #449, SRE #481 -> #484, DUK #61 -> #61,
+AWK #240 -> #238. Exposure of the composite to Growth -0.0449 -> -0.0398; every other category within
+0.0011.
+
+## 5. Proposal
+
+**Proposal status: OPEN** - add `RegulatedAndUnregulatedOperatingRevenue` to the filed-revenue reader's concept family, by rule R1-R3 of section 3; P1-P3 all pass.
+
+What building it means, for the session that decides it:
+
+1. `sec_fundamentals.FACT_CONCEPTS` gains the concept (the weekly refresh downloads it, and follows
+   co-registrants for it as for every other concept). `facts.parquet` was refreshed 2026-12-18, so the
+   first run after 2026-12-25 refreshes it.
+2. `pit_record.C["revenue"]` and `filed_revenue.REVENUE` gain it together (`tests/test_filed_revenue.py`
+   pins them equal). **`pit_record.py` is a `RESULT_PATHS` file**: the edit stales every ledger row -
+   budget `python scripts/rerun_experiments.py --jobs 4` and `python v2_experiments.py report` in the
+   same session. The backtest's cached months keep the six-concept reading until the next rebuild made
+   for another reason (like the dividends tag and the GICS-inside-`compute_metrics` item).
+3. A `METHODOLOGY_CHANGELOG.md` entry - evidence: section 2's three sources; expected effect: section 4.
+   `kpis.methodology_version` does **not** move by itself: under the switch it is the config hash folded
+   with the fixed `filed_revenue.VERSION_TAG` (`versioned`, read 2026-12-26), and `config.yaml` is
+   unchanged. Bumping the tag (say `"revenue:sec-filings:2"`) would name the change in the version; the
+   ranking moves far less than the bot's input gates allow (Spearman 0.9999), so it is not needed to
+   publish - the builder decides, and says so in the entry.
+4. A test that a utility filing only the concept gets revenue, and that a stock filing both a component
+   and the concept reads the concept (the largest-of rule already does this; pin it).
+5. `ENGINE CHANGED` at gate 5 is expected; grep the tests for `NO_CURRENT_NOTE` stocks named as DTE or XEL.
+
+**Against, for the reader to weigh:** it matters only while Yahoo serves no revenue (17 days so far; the
+switch-back bound is in the 2026-12-10 changelog entry), and it costs a ledger rerun. **For:** two
+stocks are scored with no revenue and four with a wrong one - NEE's and SRE's revenue growth are off by
+eight points - on a page that has run on filed revenue every day since 2026-12-10.
+
+## 6. Not decided here
+
+- **The six concepts already held.** By edgartools' grouping, `SalesRevenueGoodsNet` and the contract
+  concepts are components that a total should outrank, and the largest-of rule only outranks them when
+  the total is among the concepts read - which is exactly how NEE and SRE went wrong. Whether a fixed
+  order (total concepts first, as both standardizers do) should replace "largest" is a separate
+  question with its own measurement; nothing here changes the rule.
+- **APA**: none of the three sources' totals would rescue it; it files no us-gaap revenue concept since
+  2021 (2026-12-22 note). It stays without revenue and the page says why.
+- `GrossInvestmentIncomeOperating` (one standardizer) - no S&P 500 company is a BDC; not measured.
+
+## Sources
+
+- Hoffman, C. / XBRL US, *Fundamental Accounting Concepts*, concept map "ConceptMap_General", 2016
+  version: https://xbrlsite.azurewebsites.net/2016/conceptual-model/reporting-scheme/us-gaap/fac/Rules_Mapping/ConceptMap_General-mapping.html ;
+  current version: https://accounting.auditchain.finance/reporting-scheme/us-gaap/fac/Rules_Mapping/ConceptMap_General-mapping.html (both read, 2026-12-26).
+- edgartools (D. Gunning, open source), `edgar/xbrl/standardization/concept_mappings.json` and
+  `edgar/financials.py` `_get_revenue`, branch `main` as of 2026-12-26: https://github.com/dgunning/edgartools (read).
+- XBRL US, "Revenue" data-quality guidance: https://xbrl.us/data-rule/guid-revenue/ (read).
+- Calcbench element page, `RegulatedAndUnregulatedOperatingRevenue` (label, definition, children):
+  https://www.calcbench.com/element/RegulatedAndUnregulatedOperatingRevenue (read). The FASB taxonomy
+  viewer (https://xbrlview.fasb.org) is script-only - **not read**; the 2018 deprecation of
+  `ElectricUtilityRevenue` / `OilAndGasRevenue` is second-hand (agent, from Calcbench) - **not read**.
+- SEC EDGAR `frames` and `companyfacts` APIs, fetched 2026-12-26, one request a second; cached in the
+  gitignored `data/sec/revenue_concepts/`.
