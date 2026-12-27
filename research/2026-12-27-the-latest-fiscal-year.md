@@ -63,8 +63,38 @@ is, with no variation tried as a near miss:
 
 ## 4. The measurement
 
-(Filled in after the first run.)
+First run committed as `6fce8d3` (the only edit between the criteria commit and it: a numpy bool made
+JSON-serialisable; no rule or criterion touched). Controls K1-K3 exact: the run's eight
+revenue-reading metrics, its 498-stock ranking (largest composite difference 0.0) and its filed
+revenue all reproduced.
+
+- **Dated differently: one stock, AMZN** (2026-09-30 -> 2025-12-31). Every other ticker's latest
+  fiscal year is the same under both rules.
+- **AMZN's fields:** fiscal year none -> $716.924B, year before none -> $637.959B, three years back
+  none -> $513.983B; twelve months unchanged at $797.455B. The guard passes.
+- **C1 passes:** fiscal-year revenue / Yahoo's 2026-12-07 figure = **1.0000**.
+- **C2 passes:** no other stock has any revenue field changed.
+- **C3 passes:** Spearman 1.0; no new top-25 name; none below 40; median rank move 0, 90th percentile
+  0, largest 6 (AMZN #470 -> #464; 35 ranks move, the percentiles around it).
+- Reported: AMZN gains `revenue_cagr_3yr` 11.7%, `beneish_m_score` -2.59, `operating_leverage` 1.34,
+  Piotroski 4 -> 5 (signals 8 and 9 testable again); Quality 31.0 -> 34.1, Growth 36.2 -> 42.1,
+  composite 34.49 -> 35.96. Coverage +1 each for 3-year growth, Beneish and operating leverage.
+  Exposure to Growth -0.0449 -> -0.0460, every other category within 0.0003.
 
 ## 5. Decision
 
-(Filled in after section 4.)
+**Built the same session** (changelog 2026-12-27 (13:00)). This is a defect, not a choice between
+defensible definitions: the reader's own `_annual_report` test already says a fiscal year is what a
+10-K reports, and the fix applies that test in the one place it was missing. It is held to an
+independent source (Yahoo's pre-outage figure, equal to the dollar) and moves no other stock.
+`filed_revenue.py` and `pit_record.py` changed together; a test with a 10-Q trailing-twelve-month
+column fails on the old code in both; AMZN joins the sample that holds the two readers equal.
+
+**The Piotroski question this started from** - most of the fifteen stocks that lost signal 9 have no
+filed fiscal-year revenue for reasons already on record (banks, APA, XOM, LHX, CPT, VMRK) or fixed
+today (DTE, XEL, AMZN). Piotroski scores an untestable signal as a fail (the raw count, by design,
+`factor_engine` section 8: "7 of 7 testable is not 9 of 9"), so those stocks' F-scores are lower by
+up to two points while the switch is on. That is the existing missing-signal rule applied to a larger
+population, not a new defect, and it is not changed here. **Not examined:** why XOM's, LHX's and CPT's
+fiscal-year revenue is not read - each is a tag or filing question for its own note (XOM has no
+340-380-day fact in the cache at all, which looks like a cache gap rather than a concept gap).
