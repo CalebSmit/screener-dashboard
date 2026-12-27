@@ -25,7 +25,8 @@ The rule, as measured:
   year-to-date plus the prior fiscal year less the prior year-to-date. A quarter is a three-month
   fact, else a year-to-date less the year-to-date one quarter earlier.
 * The latest quarter is the latest period end of 80-380 days among net income, revenue and
-  operating cash flow; the latest fiscal year the latest of 340-380 days among net income and revenue.
+  operating cash flow; the latest fiscal year the latest of 340-380 days among net income and revenue
+  **that a 10-K reported** (since 2026-12-27: a 10-Q's trailing-twelve-month column is not a fiscal year).
 
 And the guard (condition 2, ``research/measurements/2026-12-09-filed-revenue-fragment-guard-fiscal-
 year.py``, passed its pre-written criterion; **not to be re-tuned**): revenue is the top line, so a
@@ -166,8 +167,11 @@ class _Company:
         v = fn("@revenue", end)
         return v if v is not None and np.isfinite(v) else np.nan
 
-    def latest_end(self, keys, lo, hi):
-        ends = [g.loc[g["days"].between(lo, hi), "end"].max()
+    def latest_end(self, keys, lo, hi, annual_report: bool = False):
+        """``annual_report``: only ends a 10-K or 10-K/A reported count - a fiscal year, not a
+        10-Q's trailing-twelve-month column (research/2026-12-27-the-latest-fiscal-year.md)."""
+        ends = [g.loc[g["days"].between(lo, hi) & (g["form"].str.startswith("10-K") | (not annual_report)),
+                      "end"].max()
                 for k in keys for c in CONCEPTS[k] if (g := self._rows(c)) is not None]
         ends = [e for e in ends if pd.notna(e)]
         return max(ends) if ends else None
@@ -182,7 +186,7 @@ def revenue_fields(facts: pd.DataFrame, as_of) -> dict:
     q0 = F.latest_end(("net_income", "revenue", "ocf"), 80, 380)
     if q0 is None:
         return {}
-    fy0 = F.latest_end(("net_income", "revenue"), 340, 380)
+    fy0 = F.latest_end(("net_income", "revenue"), 340, 380, annual_report=True)
     q4 = q0 - YEAR
     r: dict = {"totalRevenue": F._revenue(F._ttm1, q0)}
     r["totalRevenue_prior"] = F._revenue(F._fy1, fy0 - YEAR) if fy0 is not None else np.nan
@@ -270,7 +274,8 @@ def load_facts(path: Path = FACTS_PATH) -> pd.DataFrame | None:
 # filed revenue from one scored on Yahoo's (condition 1; ``CLAUDE.md`` row 0.5/0.7). Moving it
 # moves the version, which is the point: change it only with a changelog entry.
 # ":2" since 2026-12-27: the reader's family gained RegulatedAndUnregulatedOperatingRevenue.
-VERSION_TAG = "revenue:sec-filings:2"
+# ":3" the same day (13:00): the latest fiscal year is one a 10-K reported (Amazon).
+VERSION_TAG = "revenue:sec-filings:3"
 
 # The metrics whose inputs this module replaces (note section 9.4's table; the weight-0
 # ``operating_leverage`` / ``operating_margin`` read revenue too and are shown, never scored).

@@ -6142,3 +6142,44 @@ the family reads the same family).
 **Applied by:** weekend morning session (manual), deciding the proposal a different session wrote.
 
 **Rollback:** revert commit `bdd90a9` and this entry's commit.
+
+## 2026-12-27 (13:00) - The filed-revenue reader's "latest fiscal year" is one a 10-K reported
+**Area:** input definition (fiscal-year revenue while the 2026-12-10 switch is on: `revenue_cagr_3yr`,
+`beneish_m_score`, Piotroski's gross-margin and asset-turnover signals, the weight-0
+`operating_leverage`). One stock today: AMZN.
+
+**Changed:** `filed_revenue.revenue_fields` and `pit_record.statement_fields` (held equal field by
+field) date a company's latest fiscal year as the latest end of a 340-380-day net-income or revenue
+fact **reported in a 10-K or 10-K/A**; before, a fact from any form counted. Nothing else moves - the
+twelve months, the quarters, the concept family and the fragment guard are as they were.
+`filed_revenue.VERSION_TAG` -> `revenue:sec-filings:3`. No weight, formula or category changed.
+
+**Evidence:** a demonstrated defect, `research/2026-12-27-the-latest-fiscal-year.md`. Amazon's
+10-Q cash-flow statement carries trailing-twelve-month columns, so `NetIncomeLoss` has 12-month facts
+ending 2026-03-31, 06-30 and 09-30 from 10-Qs; the reader took 2026-09-30 as Amazon's fiscal year, no
+revenue fact of a year ends there, and its fiscal-year revenue, the year before and three years back
+were all empty - though each is a 10-K fact (FY2025 $716.9B). A fiscal year is what an annual report
+reports: Form 10-K is the annual report, and an XBRL fact's fiscal-period focus is `FY` only in one.
+The reader already applied that test to choose *which version* of a fiscal-year fact wins
+(`_annual_report`, 2026-10-19, after Comfort Systems' mis-tagged 10-Q); this applies it to choosing
+which year is the latest.
+
+**Expected effect** (measured on run `74f54b93ca8d`, 2026-12-25, pre-written criteria C1-C3 all pass,
+`research/measurements/2026-12-27-fiscal-year-from-annual-reports.py`): one stock is dated
+differently, AMZN (2026-09-30 -> 2025-12-31); no other stock's revenue moves. Its fiscal-year revenue
+$716.9B equals Yahoo's own pre-outage figure exactly; it gains 3-year revenue growth (11.7%), Beneish
+(-2.59), operating leverage, and Piotroski signals 8 and 9 (F 4 -> 5). Quality 31.0 -> 34.1, Growth
+36.2 -> 42.1, composite 34.49 -> 35.96, rank #470 -> #464; 35 other ranks move by at most 6 (the
+percentiles around it); Spearman 1.0, no top-25 change. Exposure of the composite to Growth -0.0449 ->
+-0.0460, every other category within 0.0003. Takes effect with the next run (the facts it reads are
+already cached). The backtest's cached months keep the old dating until a rebuild made for another
+reason; the research ledger was rerun on the code (no decision rests on it, rule 5).
+
+**Validated by:** `tests/test_filed_revenue.py::test_a_10q_trailing_twelve_month_column_is_not_a_fiscal_year`
+(failed before the fix, in both readers), and AMZN added to the field-by-field sample holding the
+two readers equal.
+
+**Applied by:** weekend 13:00 session (manual). A defect fix with a pre-registered check against an
+independent source, not a proposal: the rule is the reader's own `_annual_report` test, applied once more.
+
+**Rollback:** revert this entry's commit and the reader commit before it.

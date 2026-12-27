@@ -429,9 +429,14 @@ class Filed:
         return self._pick(key, self._quarter1, end, largest=(key == "revenue"))
 
     # ---------------------------------------------------------------- the reporting calendar
-    def latest_end(self, keys, lo, hi):
-        """The latest period end of a duration between ``lo`` and ``hi`` days among ``keys``."""
-        ends = [g.loc[g["days"].between(lo, hi), "end"].max()
+    def latest_end(self, keys, lo, hi, annual_report: bool = False):
+        """The latest period end of a duration between ``lo`` and ``hi`` days among ``keys``.
+
+        ``annual_report``: count only ends a 10-K or 10-K/A reported - a fiscal year. A 10-Q's
+        trailing-twelve-month column is not one (Amazon's cash-flow statement carries them, which
+        dated its fiscal year to a quarter-end: research/2026-12-27-the-latest-fiscal-year.md)."""
+        ends = [g.loc[g["days"].between(lo, hi) & (g["form"].str.startswith("10-K") | (not annual_report)),
+                      "end"].max()
                 for k in keys for c in C[k] if (g := self._rows(c)) is not None]
         ends = [e for e in ends if pd.notna(e)]
         return max(ends) if ends else None
@@ -480,7 +485,7 @@ def statement_fields(facts: pd.DataFrame, ticker: str, as_of, filed: Filed | Non
     Empty dict when the company had filed nothing usable by then."""
     F = filed or Filed(facts, ticker, as_of)
     q0 = F.latest_end(("net_income", "revenue", "ocf"), 80, 380)
-    fy0 = F.latest_end(("net_income", "revenue"), 340, 380)
+    fy0 = F.latest_end(("net_income", "revenue"), 340, 380, annual_report=True)
     if q0 is None:
         return {}
     q4 = q0 - YEAR

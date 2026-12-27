@@ -441,7 +441,9 @@ unfiled - RKT and SN are in the cache now).
   XOM's or XEL's fiscal-year revenue is not read is a tag question, and the reader is pinned to
   `pit_record.statement_fields` (step 1); a session that wants it back researches the tags first. Five
   more (AMZN, FDXF, Q, SKYD, SN) lack only the three-years-back figure - spin-offs and recent listings,
-  for which a 3-year rate does not exist under either source.
+  for which a 3-year rate does not exist under either source. *(Corrected 2026-12-27: not AMZN, which is
+  neither - its 10-Qs' trailing-twelve-month columns dated its fiscal year to a quarter-end; fixed,
+  `research/2026-12-27-the-latest-fiscal-year.md`.)*
 
 ### 9.4 Synthesis: what filed revenue does to the rest of the screener
 

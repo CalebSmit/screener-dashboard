@@ -1,0 +1,176 @@
+{
+ "run": "74f54b93ca8d",
+ "as_of": "2026-12-25",
+ "fy0_dated_differently": {
+  "AMZN": [
+   "2026-09-30",
+   "2025-12-31"
+  ]
+ },
+ "changed": {
+  "AMZN": {
+   "fy0_before_after": [
+    "2026-09-30",
+    "2025-12-31"
+   ],
+   "fields_moved": [
+    "totalRevenue_prior",
+    "totalRevenue_3yr_ago",
+    "totalRevenue_annual",
+    "totalRevenue_annual_prior",
+    "_beneish_revenue",
+    "_beneish_revenue_p"
+   ],
+   "before": {
+    "totalRevenue": 797455000000.0,
+    "totalRevenue_annual": null,
+    "totalRevenue_annual_prior": null,
+    "totalRevenue_3yr_ago": null
+   },
+   "after": {
+    "totalRevenue": 797455000000.0,
+    "totalRevenue_annual": 716924000000.0,
+    "totalRevenue_annual_prior": 637959000000.0,
+    "totalRevenue_3yr_ago": 513983000000.0
+   },
+   "yahoo_fy_2026_12_07": 716924000000.0,
+   "after_over_yahoo": 1.0,
+   "guard_fails": []
+  }
+ },
+ "per_stock": {
+  "AMZN": {
+   "rank": [
+    470,
+    464
+   ],
+   "composite": [
+    34.49,
+    35.96
+   ],
+   "valuation": [
+    14.7,
+    14.7
+   ],
+   "quality": [
+    31.0,
+    34.1
+   ],
+   "growth": [
+    36.2,
+    42.1
+   ],
+   "metrics": {
+    "ev_sales": [
+     3.9572,
+     3.9572
+    ],
+    "roic": [
+     0.0737,
+     0.0737
+    ],
+    "operating_leverage": [
+     null,
+     1.3406
+    ],
+    "piotroski_f_score": [
+     4.0,
+     5.0
+    ],
+    "beneish_m_score": [
+     null,
+     -2.5942
+    ],
+    "revenue_growth": [
+     0.1209,
+     0.1209
+    ],
+    "revenue_cagr_3yr": [
+     null,
+     0.1173
+    ],
+    "operating_margin": [
+     0.1003,
+     0.1003
+    ]
+   }
+  }
+ },
+ "coverage_before_after": {
+  "ev_sales": [
+   439,
+   439
+  ],
+  "roic": [
+   449,
+   449
+  ],
+  "operating_leverage": [
+   394,
+   395
+  ],
+  "piotroski_f_score": [
+   496,
+   496
+  ],
+  "beneish_m_score": [
+   409,
+   410
+  ],
+  "revenue_growth": [
+   484,
+   484
+  ],
+  "revenue_cagr_3yr": [
+   477,
+   478
+  ],
+  "operating_margin": [
+   437,
+   437
+  ]
+ },
+ "spearman_composites": 1.0,
+ "new_top25": [],
+ "top25_now_below_40": [],
+ "median_rank_move": 0.0,
+ "p90_rank_move": 0.0,
+ "max_rank_move": 6,
+ "stocks_whose_rank_moved": 35,
+ "exposure_before": {
+  "valuation": 0.5942,
+  "quality": 0.6031,
+  "growth": -0.0449,
+  "momentum": 0.4257,
+  "risk": 0.3425,
+  "revisions": 0.2575,
+  "size": 0.1622,
+  "investment": 0.2563
+ },
+ "exposure_after": {
+  "valuation": 0.5941,
+  "quality": 0.6028,
+  "growth": -0.046,
+  "momentum": 0.4258,
+  "risk": 0.3424,
+  "revisions": 0.2576,
+  "size": 0.162,
+  "investment": 0.2562
+ },
+ "criteria": {
+  "C1_right_year": {
+   "pass": true,
+   "failing": [],
+   "ratios": {
+    "AMZN": 1.0
+   }
+  },
+  "C2_only_misdated_move": {
+   "pass": true,
+   "failing": []
+  },
+  "C3_ordinary_day": {
+   "pass": true
+  }
+ }
+}
