@@ -6094,3 +6094,51 @@ move no composite more than 0.77 points), and documented practice shares a missi
 (Barra USE4 notes 2011 p. 9; MSCI Quality Indexes Methodology May 2025 Appendix II p. 10). One display
 defect it exposed is fixed: the commodity card told APA (#1) and XOM their Valuation read revenue; it
 now names only the flows the stock's own score read. `research/2026-12-16-synthesis-filed-revenue-and-the-commodity-card.md`.
+
+## 2026-12-27 - The filed-revenue reader reads a utility's total operating revenue (`RegulatedAndUnregulatedOperatingRevenue`)
+**Area:** input definition (revenue, while the 2026-12-10 switch is on: `revenue_growth`,
+`revenue_cagr_3yr`, `ev_sales`, `beneish_m_score`; Piotroski's gross-margin and asset-turnover
+signals; the weight-0 `operating_leverage` and `operating_margin`)
+
+**Changed:** the us-gaap concepts read as a company's revenue (`filed_revenue.REVENUE`, pinned equal
+to `pit_record.C["revenue"]`) go from six to seven: `RegulatedAndUnregulatedOperatingRevenue` is
+added. The reader's rule is unchanged - the largest of the family for a period. The weekly SEC
+download (`sec_fundamentals.FACT_CONCEPTS`) gains the concept so it is fetched at all, and the
+filings cross-check (`sec_crosscheck.REVENUE`, a note) compares against the same family (a test pins
+both). `filed_revenue.VERSION_TAG` moves `revenue:sec-filings` -> `revenue:sec-filings:2`, so
+`kpis.methodology_version` names the change (the ranking moves far less than the bot's continuity
+gate allows, so the move only labels it). No weight, formula or category changed.
+
+**Evidence:** `research/2026-12-26-which-concepts-are-revenue.md`. A rule written before the count:
+a concept joins only if (R1) the taxonomy defines it as the total - its definition is *"The total
+amount of operating revenues recognized during the period"*, with `RegulatedOperatingRevenue` and
+`UnregulatedOperatingRevenue` as its children; (R2) both published standardizers read it as a total -
+XBRL US / Hoffman's Fundamental Accounting Concepts map (try order 12, mapped to `fac:Revenues`) and
+edgartools' `_get_revenue`, which searches it before contract revenue because *"It is a total, so it
+goes before contract revenue, which a utility can report as one of its components"*; (R3) current.
+It admits this concept and no other. **Second reader (this session, not the note's author):**
+re-ran the measurement (identical output, controls exact); re-read the edgartools source and the
+element's definition (quotes confirmed); and widened the inventory the note had taken from four SEC
+frames to nine more (CY2022, CY2023Q4-CY2026Q3,
+`research/measurements/2026-12-27-revenue-concepts-second-reader.py`): no run ticker beyond the
+note's eight files the concept, so no stock outside the measurement is changed.
+
+**Expected effect** (measured on run `74f54b93ca8d`, 2026-12-25, note section 4; pre-written criteria
+P1-P3 all pass): six stocks change, and every figure they gain equals Yahoo's own pre-outage figure.
+DTE and XEL gain revenue (they had none; the page said so). NEE's and SRE's twelve months were read
+from a component (6.7% and 7.8% short), so their revenue growth read 9.5% and 9.9% where the
+companies' totals grew 1.7% and 1.3%; DUK and AWK move by 1.6% and 0.4%. Ranks: DTE #304 -> #350
+(now scored on all four revenue metrics), NEE #446 -> #449, SRE #481 -> #484, XEL #456 -> #455, AWK
+#240 -> #238, DUK unchanged; Spearman 0.99988, no top-25 change. Exposure of the composite to Growth
+-0.0449 -> -0.0398, every other category within 0.0011. Takes effect when `data/sec/pit/facts.parquet`
+is next refreshed (weekly; it was last refreshed 2026-12-18, so the 2026-12-28 run). The backtest's
+cached months keep the six-concept reading until a rebuild made for another reason; the research
+ledger was rerun on the code (no decision rests on it, rule 5).
+
+**Validated by:** `tests/test_filed_revenue.py` (a utility filing only the total has revenue; the
+total outranks a component filed beside it, so growth compares total with total; every reader of
+the family reads the same family).
+
+**Applied by:** weekend morning session (manual), deciding the proposal a different session wrote.
+
+**Rollback:** revert commit `bdd90a9` and this entry's commit.

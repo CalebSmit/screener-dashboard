@@ -19,7 +19,7 @@ The rule, as measured:
 * A filing is visible on ``as_of`` if it was filed on or before it. Of several versions of one
   (concept, start, end), the latest 10-K wins over any 10-Q for a fiscal-year period, else the
   latest filed (an amendment after its original on the same day).
-* Revenue is the **largest** of six us-gaap tags for a period (several tags can describe one
+* Revenue is the **largest** of the ``REVENUE`` us-gaap tags (seven since 2026-12-27) for a period (several tags can describe one
   period at different scopes); where no single tag covers a period, the tags are read as one series.
 * The trailing twelve months are a fiscal year where one ends at the latest quarter, else the
   year-to-date plus the prior fiscal year less the prior year-to-date. A quarter is a three-month
