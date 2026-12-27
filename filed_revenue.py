@@ -19,7 +19,7 @@ The rule, as measured:
 * A filing is visible on ``as_of`` if it was filed on or before it. Of several versions of one
   (concept, start, end), the latest 10-K wins over any 10-Q for a fiscal-year period, else the
   latest filed (an amendment after its original on the same day).
-* Revenue is the **largest** of six us-gaap tags for a period (several tags can describe one
+* Revenue is the **largest** of the ``REVENUE`` us-gaap tags (seven since 2026-12-27) for a period (several tags can describe one
   period at different scopes); where no single tag covers a period, the tags are read as one series.
 * The trailing twelve months are a fiscal year where one ends at the latest quarter, else the
   year-to-date plus the prior fiscal year less the prior year-to-date. A quarter is a three-month
@@ -47,9 +47,12 @@ FORMS = ("10-K", "10-Q", "10-K/A", "10-Q/A")
 TOL = pd.Timedelta(days=10)          # period ends drift by days (52/53-week years)
 YEAR = pd.Timedelta(days=365)
 
+# The utilities' total (taxonomy: "the total amount of operating revenues"), admitted 2026-12-27 by
+# rule R1-R3 of research/2026-12-26-which-concepts-are-revenue.md section 3 - not for named stocks.
 REVENUE = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
            "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet",
-           "SalesRevenueGoodsNet", "RevenuesNetOfInterestExpense")
+           "SalesRevenueGoodsNet", "RevenuesNetOfInterestExpense",
+           "RegulatedAndUnregulatedOperatingRevenue")
 NET_INCOME = ("NetIncomeLoss", "ProfitLoss")
 OCF = ("NetCashProvidedByUsedInOperatingActivities",)
 CONCEPTS = {"revenue": REVENUE, "net_income": NET_INCOME, "ocf": OCF}
@@ -266,7 +269,8 @@ def load_facts(path: Path = FACTS_PATH) -> pd.DataFrame | None:
 # switch is on, so the bot's continuity gate and the health check can tell a ranking scored on
 # filed revenue from one scored on Yahoo's (condition 1; ``CLAUDE.md`` row 0.5/0.7). Moving it
 # moves the version, which is the point: change it only with a changelog entry.
-VERSION_TAG = "revenue:sec-filings"
+# ":2" since 2026-12-27: the reader's family gained RegulatedAndUnregulatedOperatingRevenue.
+VERSION_TAG = "revenue:sec-filings:2"
 
 # The metrics whose inputs this module replaces (note section 9.4's table; the weight-0
 # ``operating_leverage`` / ``operating_margin`` read revenue too and are shown, never scored).

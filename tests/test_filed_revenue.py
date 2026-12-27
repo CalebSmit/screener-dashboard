@@ -117,6 +117,45 @@ def test_reader_imports_no_backtest_code():
     assert not names & {"pit_record", "backtest_v2", "backtest", "backtest_v2_returns", "lookahead", "factor_lab"}
 
 
+UTILITY_TOTAL = "RegulatedAndUnregulatedOperatingRevenue"
+
+
+def _utility(component_in_2026: bool):
+    """A utility tagging its total under the regulated-and-unregulated concept (DTE, XEL: research/
+    2026-12-26-which-concepts-are-revenue.md), optionally with a smaller contract-revenue component
+    beside it on its 2026 10-Q (NEE, SRE: the largest of the six concepts was that component)."""
+    f = _company().replace({"concept": {"Revenues": UTILITY_TOTAL}})
+    if component_in_2026:
+        f = pd.concat([f, pd.DataFrame([
+            _fact("RevenueFromContractWithCustomerExcludingAssessedTax", "2026-01-01", "2026-09-30", 700),
+            _fact("RevenueFromContractWithCustomerExcludingAssessedTax", "2026-07-01", "2026-09-30", 250),
+        ])], ignore_index=True)
+    return f
+
+
+def test_a_utility_filing_only_its_operating_revenue_total_has_revenue():
+    r = fr.revenue_fields(_utility(False), "2026-12-01")
+    assert r["totalRevenue_annual"] == 1000 and r["totalRevenue"] == pytest.approx(840 + 1000 - 740)
+    assert (r["_rev_q0"], r["_rev_q4"]) == (300, 260)
+
+
+def test_the_total_outranks_a_component_filed_beside_it():
+    """Growth must compare the total with the total, never a 2026 component with a 2025 total."""
+    r = fr.revenue_fields(_utility(True), "2026-12-01")
+    assert r["totalRevenue"] == pytest.approx(840 + 1000 - 740)
+    assert (r["_rev_q0"], r["_rev_q4"]) == (300, 260)
+
+
+def test_every_reader_of_the_revenue_family_reads_the_same_family():
+    """The weekly download keeps every concept the reader reads (else a concept is never fetched),
+    and the filings cross-check compares the run's figure with the same family of lines."""
+    import sec_crosscheck
+    import sec_fundamentals
+    assert set(fr.REVENUE) <= set(sec_fundamentals.FACT_CONCEPTS)
+    assert sec_crosscheck.REVENUE == fr.REVENUE
+    assert UTILITY_TOTAL in fr.REVENUE
+
+
 def test_tags_match_the_measurement():
     import pit_record
     assert fr.REVENUE == pit_record.C["revenue"]

@@ -200,7 +200,7 @@ AWK #240 -> #238. Exposure of the composite to Growth -0.0449 -> -0.0398; every 
 
 ## 5. Proposal
 
-**Proposal status: OPEN** - add `RegulatedAndUnregulatedOperatingRevenue` to the filed-revenue reader's concept family, by rule R1-R3 of section 3; P1-P3 all pass.
+**Proposal status: ACCEPTED 2026-12-27, built** - `RegulatedAndUnregulatedOperatingRevenue` added to the filed-revenue reader's concept family, by rule R1-R3 of section 3; P1-P3 all pass. Decided by the weekend 06:00 session (not the author), section 7.
 
 What building it means, for the session that decides it:
 
@@ -237,6 +237,32 @@ eight points - on a page that has run on filed revenue every day since 2026-12-1
 - **APA**: none of the three sources' totals would rescue it; it files no us-gaap revenue concept since
   2021 (2026-12-22 note). It stays without revenue and the page says why.
 - `GrossInvestmentIncomeOperating` (one standardizer) - no S&P 500 company is a BDC; not measured.
+
+## 7. Decision (2026-12-27, weekend 06:00 session - a reader who did not write sections 1-6)
+
+**ACCEPTED and built.** What this reader checked, beyond reading the note:
+
+- **The measurement reproduces.** `research/measurements/2026-12-26-revenue-concepts.py` re-run:
+  output byte-identical to the committed `.json`, controls K1-K3 exact.
+- **The sources say what the note quotes.** edgartools' `_get_revenue` (fetched from `main` again)
+  searches `['Revenue', GrossInvestmentIncomeOperating, RevenuesNetOfInterestExpense,
+  RegulatedAndUnregulatedOperatingRevenue]` before contract revenue, with the comment quoted in
+  section 2; Calcbench's element page gives the definition and the two children as quoted.
+- **The inventory had a gap the measurement could not see, and it is empty.** The note found filers
+  through four frames (CY2023-CY2025 annual, CY2025Q3). Production downloads the concept for every
+  stock, so a company filing it only in another period would change unmeasured. Nine more frames
+  (CY2022, CY2023Q4, CY2024Q4, CY2025Q1, Q2, Q4, CY2026Q1-Q3) name no run ticker outside the eight:
+  `research/measurements/2026-12-27-revenue-concepts-second-reader.py` / `.json`.
+- **The rule is a definition, not a fit.** R1 and R2 are checkable without the screener's data, the
+  admitted concept is the parent of the regulated line the 2026-12-22 note declined, and P1 compares
+  with an independent source (Yahoo before the outage), which every changed figure equals exactly.
+  The "Against" in section 5 (it matters only while Yahoo serves no revenue, and costs a ledger rerun)
+  weighs less than four stocks scored on a part of their revenue every day the switch is on.
+
+Built as section 5 lists: `filed_revenue.REVENUE`, `pit_record.C["revenue"]`,
+`sec_fundamentals.FACT_CONCEPTS`, and `sec_crosscheck.REVENUE` (so the note compares the run's figure
+with the same family); `VERSION_TAG` -> `revenue:sec-filings:2`; three tests; changelog 2026-12-27;
+ledger rerun. Section 6's question (a fixed order instead of "largest") stays open.
 
 ## Sources
 
