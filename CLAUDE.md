@@ -970,7 +970,10 @@ stock, on only when Yahoo serves no revenue for more than half the universe; the
 production never imports `pit_record` or `backtest_v2` for it; **`00_raw_fetch` stays as Yahoo served
 it** and the filed figures go to the run's `00_filed_revenue.parquet`; the switch moves
 `kpis.methodology_version`; the page states it from `kpis.revenue_source`. The switch-back's bound is
-in the changelog entry. `tests/test_filed_revenue_wiring.py`, `tests/test_filed_revenue.py`.
+in the changelog entry. **A concept joins the reader's revenue family only by rule R1-R3 of
+`research/2026-12-26-which-concepts-are-revenue.md`** (a total by the taxonomy's definition, read as a
+total by both standardizers, current) - never for named stocks; `RegulatedAndUnregulatedOperatingRevenue`
+was admitted that way 2026-12-27, and every list of the family is pinned equal (`tests/test_filed_revenue.py`). `tests/test_filed_revenue_wiring.py`, `tests/test_filed_revenue.py`.
 
 **0.8 and 0.9 are CLOSED** (2026-10-07 and 2026-10-09). Calculation transparency, the premium
 redesign, and the four methodology questions the transparency build surfaced. The record and the
