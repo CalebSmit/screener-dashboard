@@ -64,6 +64,8 @@ FACT_CONCEPTS = (
     "NetCashProvidedByUsedInOperatingActivities", "PaymentsToAcquirePropertyPlantAndEquipment",
     "DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "AssetsCurrent",
     "LiabilitiesCurrent",
+    # the utilities' total revenue, read by filed_revenue / pit_record since 2026-12-27
+    "RegulatedAndUnregulatedOperatingRevenue",
     # capital expenditure as NVDA, AMZN and V tag it (valuation_history.py)
     "PaymentsToAcquireProductiveAssets",
     # a captive finance arm's purchases of assets to lease out (2026-10-14,

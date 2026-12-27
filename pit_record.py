@@ -47,7 +47,10 @@ YEAR = pd.Timedelta(days=365)
 # Concepts per input, in order of preference (filers switch tags; ASC 606 moved most revenue).
 REVENUE = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
            "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet",
-           "SalesRevenueGoodsNet", "RevenuesNetOfInterestExpense")
+           "SalesRevenueGoodsNet", "RevenuesNetOfInterestExpense",
+           # admitted 2026-12-27 (research/2026-12-26-which-concepts-are-revenue.md); the cached
+           # months keep the six-concept reading until the next rebuild made for another reason
+           "RegulatedAndUnregulatedOperatingRevenue")
 C = {
     "revenue": REVENUE,
     "gross_profit": ("GrossProfit",),

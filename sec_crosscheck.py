@@ -34,7 +34,8 @@ from datetime import timedelta
 
 REVENUE = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
            "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet",
-           "SalesRevenueGoodsNet", "RevenuesNetOfInterestExpense")
+           "SalesRevenueGoodsNet", "RevenuesNetOfInterestExpense",
+           "RegulatedAndUnregulatedOperatingRevenue")   # the reader's family (2026-12-27)
 # (name, payload `inp` key, SEC concepts in priority order, "flow" or "instant", `asof` statement)
 FIELDS = [
     ("revenue", "totalRevenue", REVENUE, "flow", "is"),
