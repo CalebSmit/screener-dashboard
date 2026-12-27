@@ -17213,3 +17213,35 @@ counted the streak at 1, and this session does not add to it under the 2026-11-1
 ### Next
 1. **Monday 2026-12-28 02:00 run:** confirm the facts refresh fetched the concept (DTE and XEL have revenue on the page and leave `NO_CURRENT_NOTE`; NEE's revenue growth ~1.7%, SRE's ~1.3%), the claims gate passed with the new scores, and the tie columns are in that day's context log. Then run `scripts/exposure_shift.py` on the published revision before and after and add the numbers to the 2026-12-27 changelog entry.
 2. Then the Monday rotation (research); section 6 of the revenue-concepts note (fixed order vs largest-of) is a candidate.
+
+
+## 2026-12-27 (13:00) - QUEUE: "Piotroski's missing signals under the switch" read - it found the filed-revenue reader dating Amazon's fiscal year to a quarter-end; fixed in both readers
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-27_060001-weekend.log` (completed). Data loop published? yes - `logs/datarun-2026-12-25_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: 6 of 8 needed at the 1m horizon (75 rows, but overlapping windows are not independent; 203 rows across all horizons), newest 1m run date 2026-11-24 (33 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **76 days**; a standing programme, last advanced **9 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 74d. Shipped to readers: 8 commit(s) changed what a reader sees, 2 methodology change(s), in the last 7 days. No branch held back.
+**Tests:** before 4,975 passed / 8 skipped (the 06:00 session's pushed tree, runner baseline GREEN); after **4,976 passed / 8 skipped / 0 failed** (5:02; +1, the new test). Gate 2 dry run passed. Gate 5 `rehearse_publish.py --changed-since origin/main` **PASSED** (page tests, claims gate, files restored byte for byte); it printed `ENGINE CHANGED` (`filed_revenue.py` among them) - expected: no payload field is new, and the tests naming AMZN are fixtures unrelated to its revenue (grepped). Gate 3: no payload or page file in the branch's diff. Gate 4 clean.
+**Owner queue / rotation:** `git stash list` empty; no owner marker; no open proposal. The 06:00 entry's Next 1 and 2 need Monday's 02:00 run. Owner items unchanged (waiting on the owner or on a month of data, per the 12-26 entries). So I took the oldest carried item a session can finish: **Piotroski's missing signals under the switch**, in every Set aside since 12-16 as "a Monday's". Lab not late (9 days, bound 21). Reverses nothing the 06:00 session decided; builds on its change (same `VERSION_TAG`, bumped once more).
+
+### Did
+- **Measured the Piotroski question first.** Last Yahoo run (`d6b47dd892a7`) vs 12-25 (`74f54b93ca8d`): signal 8 untestable 54 -> 65, signal 9 1 -> 17; 30 F-scores differ. Fifteen stocks lost signal 9; all lack filed fiscal-year revenue. Thirteen for reasons on record or fixed this morning (banks, APA, XOM, LHX, CPT, VMRK; DTE, XEL).
+- **One was a reader defect: AMZN.** Its 10-Q cash-flow statement carries trailing-twelve-month columns, so `NetIncomeLoss` has 340-380-day facts from 10-Qs; "the latest fiscal year" (latest end of any such fact, any form) became 2026-09-30, and its fiscal-year revenue, year before and three-years-back were all read at a date no year ended - empty. Same line in `pit_record.statement_fields`. The 12-09 read-back had filed AMZN under "spin-offs and recent listings" - corrected in that note.
+- **Rule and criteria committed before the first run** (`8dfaa0c`): the fiscal year is the latest end a **10-K** reported (the reader's own `_annual_report` test, applied to choosing the year); C1 within 5% of Yahoo's pre-outage figure, C2 no other stock moves, C3 the P3 bounds. Run (`6fce8d3`): controls K1-K3 exact; **one stock dated differently, AMZN; FY $716.924B = Yahoo's figure exactly; C1-C3 pass.** AMZN gains 3-year growth 11.7%, Beneish, operating leverage, Piotroski 4 -> 5; #470 -> #464; Spearman 1.0.
+- **Built** in `filed_revenue.py` and `pit_record.py` together (`latest_end(..., annual_report=True)` for `fy0`); `VERSION_TAG` -> `revenue:sec-filings:3`. New test (failed on the old code in both readers); AMZN added to the field-by-field sample. Ledger rerun `--jobs 4` + `report` (`pit_record.py` is a `RESULT_PATHS` file).
+
+### Evidence / research
+- Demonstrated defect plus an independent check (Yahoo's 2026-12-07 figure, equal to the dollar). Practice: a fiscal year is what the annual report (Form 10-K) reports; an XBRL fact's fiscal-period focus is `FY` only there. `research/2026-12-27-the-latest-fiscal-year.md`; `research/measurements/2026-12-27-fiscal-year-from-annual-reports.py` / `.json`.
+
+### Methodology changed
+- `METHODOLOGY_CHANGELOG.md` 2026-12-27 (13:00), "The filed-revenue reader's 'latest fiscal year' is one a 10-K reported". Input definition only. Exposure: Growth -0.0449 -> -0.0460, others within 0.0003 (from the measurement; `exposure_shift.py` needs a full run under the change - Monday's, together with the 06:00 change).
+
+### Tried and rejected
+- Changing Piotroski's raw-count rule (an untestable signal scores as a fail) for the stocks the switch leaves without fiscal-year revenue: it is the existing, deliberate missing-signal rule applied to more stocks, not a defect; no source read today argues for changing it. Not changed.
+
+### Set aside
+- 06:00 Next 1 (Monday's run: DTE/XEL revenue, NEE/SRE growth, tie columns, `exposure_shift.py`): needs that run. Add AMZN to it (below).
+- 06:00 Next 2 (Monday rotation; revenue-concepts note section 6): Monday's.
+- Why XOM's, LHX's and CPT's fiscal-year revenue is not read (XOM has no 340-380-day fact in the cache at all - looks like a cache gap): named in the new note's section 5, not examined.
+- Carried, unchanged: book value among mega-caps (a lab Friday's), `plan/industry-view.md` items 3, 6, 7 (owner's call), 9 (rule 5); fewer-words phase 4, the SEO three and universe phase 2 wait on the owner. **The CLI login ends 2026-12-30 20:32** - the owner's (`claude.cmd auth login`).
+
+### Next
+1. **Monday 2026-12-28 02:00 run:** the 06:00 entry's Next 1, plus AMZN: fiscal-year revenue $716.9B, `revenue_cagr_3yr` ~11.7%, Beneish present, Piotroski 5. Then `scripts/exposure_shift.py` on the published revision before and after, numbers into both 2026-12-27 changelog entries.
+2. XOM's missing 10-K facts in `data/sec/pit/facts.parquet` - a cache question before a concept question.
