@@ -204,7 +204,7 @@ def main() -> int:
     crit = {
         "C1_right_year": {"pass": not c1_fail, "failing": c1_fail, "ratios": c1},
         "C2_only_misdated_move": {"pass": not unchanged_but_moved, "failing": unchanged_but_moved},
-        "C3_ordinary_day": {"pass": (sp >= C3["spearman_min"] and len(top_a - top_b) <= C3["new_top25_max"]
+        "C3_ordinary_day": {"pass": bool(sp >= C3["spearman_min"] and len(top_a - top_b) <= C3["new_top25_max"]
                                      and not any(a.loc[t, "Rank"] > 40 for t in top_b)
                                      and d.median() <= C3["median_move_max"] and d.quantile(0.9) <= C3["p90_move_max"])},
     }
