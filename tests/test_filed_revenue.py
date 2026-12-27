@@ -146,6 +146,24 @@ def test_the_total_outranks_a_component_filed_beside_it():
     assert (r["_rev_q0"], r["_rev_q4"]) == (300, 260)
 
 
+def test_a_10q_trailing_twelve_month_column_is_not_a_fiscal_year():
+    """Amazon's 10-Q cash-flow statement carries trailing-twelve-month net income, which dated its
+    'latest fiscal year' to a quarter-end and emptied its fiscal-year revenue
+    (research/2026-12-27-the-latest-fiscal-year.md). The fiscal year is the one a 10-K reported -
+    in both readers, which the field-by-field test holds equal."""
+    import pit_record
+    f = pd.concat([_company(), pd.DataFrame([
+        _fact("NetIncomeLoss", "2025-10-01", "2026-09-30", 110),       # TTM column in the Q3 10-Q
+        _fact("NetIncomeLoss", "2025-07-01", "2026-06-30", 105),
+    ])], ignore_index=True)
+    r = fr.revenue_fields(f, "2026-12-01")
+    assert r["totalRevenue_annual"] == 1000 and r["totalRevenue_annual_prior"] == 900
+    assert r["totalRevenue_prior"] == 900
+    assert r["totalRevenue"] == pytest.approx(840 + 1000 - 740)     # the twelve months are unchanged
+    ref = pit_record.statement_fields(f, "TST", "2026-12-01")
+    assert ref["totalRevenue_annual"] == 1000 and ref["totalRevenue_annual_prior"] == 900
+
+
 def test_every_reader_of_the_revenue_family_reads_the_same_family():
     """The weekly download keeps every concept the reader reads (else a concept is never fetched),
     and the filings cross-check compares the run's figure with the same family of lines."""
@@ -172,7 +190,7 @@ def facts():
 
 
 SAMPLE = ("CPT", "MTB", "HBAN", "IBKR", "FITB", "NVDA", "AAPL", "COST", "MAR", "MRNA", "JPM", "MO",
-          "WMB", "BRK-B", "DXCM", "PLTR")
+          "WMB", "BRK-B", "DXCM", "PLTR", "AMZN")
 
 
 def test_reader_reproduces_the_measurement_field_by_field(facts):
