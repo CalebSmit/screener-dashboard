@@ -1,4 +1,4 @@
-# Morning Brief - Monday 28 December 2026, 02:00
+# Morning Brief - Monday 28 December 2026, 06:00
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -42,11 +42,9 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - ATTENTION - CLI LOGIN EXPIRES 2026-12-30 20:32 (in 2 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
 - 7
 - Local main has commits origin/main does not (7). Not publishing on top of unpublished work - resolve by hand.
+- Could not fast-forward local main to the published brief: hint: Diverging branches can't be fast-forwarded, you need to either:
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
-- GATE 5 note: ENGINE CHANGED since run 74f54b93ca8d was scored (context_signals.py, filed_revenue.py, industry_view.py, sec_fundamentals.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
-- Push to main failed. Local main is ahead; resolve by hand.
-- Could not fetch origin/main to publish the brief: fatal: unable to access 'https://github.com/CalebSmit/screener-dashboard.git/': Could not resolve host: github.com
-- Brief not published; set aside in logs/MORNING_BRIEF.unpublished.md and MORNING_BRIEF.md restored, so the tree stays clean for the next session.
+- git pull --ff-only failed - main diverged locally. Resolve by hand.
 
 ## What changed in the repo
 
