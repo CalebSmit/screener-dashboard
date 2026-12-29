@@ -14,6 +14,7 @@ import shutil
 import signal
 import subprocess
 import tempfile
+import threading
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -206,6 +207,12 @@ def family_ok(alias: str, keys) -> bool:
     return bool(main) and all(_family(alias) in k.lower() for k in main)
 
 
+def base_stage(stage: str) -> str:
+    """``judge.2`` and ``lens.risks_red_flags`` are calls of the stages ``judge`` and ``lens``:
+    the part after the first dot only names the call (its log file, a test's canned answer)."""
+    return stage.split(".", 1)[0]
+
+
 def decide(j, *, exit_code, stderr_tail: str, stage: str, model_alias: str) -> str | None:
     """The failure name, or None when the call may be used. Never reads ``subtype``; one turn is
     normal. The usage and sign-in patterns are read from the CLI's own error text only: the
@@ -228,7 +235,7 @@ def decide(j, *, exit_code, stderr_tail: str, stage: str, model_alias: str) -> s
     keys = model_usage_keys(j)
     if not family_ok(model_alias, keys):
         return "model_family_mismatch"
-    pin = settings.PINNED_MODELS.get(stage)
+    pin = settings.PINNED_MODELS.get(base_stage(stage))
     if pin and set(keys_main(keys, model_alias)) != {pin}:
         return "model_mismatch"
     return None
@@ -295,6 +302,7 @@ class ClaudeCodeClient:
         self.model_mismatches = 0
         self.cost_usd_by_model: dict[str, float] = {}
         self._counters: dict[str, int] = {}
+        self._lock = threading.Lock()
         self._problem: CliProblem | None = None
 
     # lifecycle
@@ -358,7 +366,7 @@ class ClaudeCodeClient:
         data = user_text.encode("utf-8")
         record = {"stage": stage, "attempt": attempt, "model_alias": model_alias, "effort": effort,
                   "model_observed": None, "model_family_ok": None,
-                  "model_pinned": settings.PINNED_MODELS.get(stage), "model_pin_ok": None,
+                  "model_pinned": settings.PINNED_MODELS.get(base_stage(stage)), "model_pin_ok": None,
                   "system_prompt_sha256": None, "schema_sha256": _sha(json.dumps(schema, separators=(",", ":"))),
                   "input_sha256": _sha(data), "input_chars": len(user_text), "argv_redacted": None,
                   "started_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -442,9 +450,14 @@ class ClaudeCodeClient:
         return self._finish(record, failure, structured, ticker)
 
     def _finish(self, record, failure, structured, ticker) -> CallResult:
-        self.calls += 1
         record["failure"] = failure
         record["structured_output"] = structured
+        with self._lock:                      # two calls may finish at once (settings.CONCURRENCY)
+            self._count(record, failure, ticker)
+        return self._result(record, failure, structured)
+
+    def _count(self, record, failure, ticker) -> None:
+        self.calls += 1
         for k, v in (record.get("cost_usd_by_model") or {}).items():
             if isinstance(v, (int, float)):
                 self.cost_usd_by_model[k] = round(self.cost_usd_by_model.get(k, 0.0) + v, 6)
@@ -453,6 +466,8 @@ class ClaudeCodeClient:
             if failure == "model_mismatch":
                 self.model_mismatches += 1
         self._write_log(record, ticker)
+
+    def _result(self, record, failure, structured) -> CallResult:
         if failure == "usage_limit":
             atomic.write_text_atomic(self.usage_marker, record["started_at_utc"] + " second opinion\n")
             raise UsageLimitReached(record["stage"])
