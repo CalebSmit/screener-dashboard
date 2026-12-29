@@ -1,4 +1,4 @@
-# Morning Brief - Monday 28 December 2026, 13:00
+# Morning Brief - Monday 28 December 2026, 18:00
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -24,7 +24,7 @@ terminal on the PC and run:
 | With an analyst target | 496/498 |
 | Top 5 | APA, HST, EG, BBY, MPC |
 | Ranking's lean on growth | -0.045 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 8 commit(s) changed what a reader sees, 2 methodology change(s), in the last 7 days |
+| Shipped to readers | 5 commit(s) changed what a reader sees, 2 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (75 rows, but overlapping windows are not independent; 203 rows across all horizons), newest 1m run date 2026-11-24 (34 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Code-session login | **runs out 2026-12-30 20:32 (in 2 days)** |
@@ -40,11 +40,17 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 ## Things that needed attention
 
 - ATTENTION - CLI LOGIN EXPIRES 2026-12-30 20:32 (in 2 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
-- 7
-- Local main has commits origin/main does not (7). Not publishing on top of unpublished work - resolve by hand.
-- Could not fast-forward local main to the published brief: hint: Diverging branches can't be fast-forwarded, you need to either:
+- hint: Diverging branches can't be fast-forwarded, you need to either:
+- hint:
+- hint: 	git merge --no-ff
+- hint: or:
+- hint: 	git rebase
+- hint: Disable this message with "git config set advice.diverging false"
+- fatal: Not possible to fast-forward, aborting.
+- git pull --ff-only failed - local main cannot be brought level with origin/main. Not running on it.
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
 - git pull --ff-only failed - main diverged locally. Resolve by hand.
+- Could not fast-forward local main to the published brief: hint: Diverging branches can't be fast-forwarded, you need to either:
 
 ## What changed in the repo
 
