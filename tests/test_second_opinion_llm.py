@@ -27,13 +27,15 @@ def _no_pins(monkeypatch):
 
 def test_pins_are_ids_of_the_stage_family_and_only_for_stages_already_observed(monkeypatch):
     monkeypatch.undo()
-    assert set(settings.PINNED_MODELS) <= set(settings.MODEL_ALIASES)
+    assert set(settings.PINNED_MODELS) == set(settings.MODEL_ALIASES)          # all observed by milestone 4
     for stage, model_id in settings.PINNED_MODELS.items():
         assert llm.family_ok(settings.MODEL_ALIASES[stage], [model_id]), stage
         assert model_id != settings.MODEL_ALIASES[stage]             # an exact id, never the alias
     assert {"news", "lens", "support"} <= set(settings.PINNED_MODELS)
     assert len({settings.PINNED_MODELS[s] for s in ("news", "lens", "support")}) == 1
-    assert settings.PINNED_MODELS.get("prior") == settings.PINNED_MODELS.get("judge")
+    assert settings.PINNED_MODELS["prior"] == settings.PINNED_MODELS["judge"]
+    assert llm.base_stage("judge.2") == "judge" and llm.base_stage("lens.risks_red_flags") == "lens"
+    assert settings.PINNED_MODELS.get(llm.base_stage("judge_sonnet.1")) is None    # the measured alternative is not a stage
 
 
 def client(tmp_path, mode="ok", **env):

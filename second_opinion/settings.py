@@ -29,7 +29,11 @@ ALLOWED_HELPER_FAMILIES = ()         # empty: the 2026-12-29 smoke call's modelU
 PINNED_MODELS: dict[str, str] = {   # stage -> exact model id, copied from a call record's model_observed,
     "news": "claude-haiku-5-5",      # never typed from memory; in the registry. The three haiku stages are
     "lens": "claude-haiku-5-5",      # from the milestone-3 smoke call of 2026-12-29; the sonnet and opus
-    "support": "claude-haiku-5-5",   # stages are filled from the first advocate and judge calls (M4).
+    "support": "claude-haiku-5-5",   # stages are from the first full read (APA, 2026-12-29, read-20261229-m4),
+    "advocate": "claude-sonnet-5-5",     # whose every call reported one id per alias.
+    "plain_judge": "claude-sonnet-5-5",
+    "judge": "claude-opus-5-5",
+    "prior": "claude-opus-5-5",          # the prior read runs on the judge's model, always (9.8)
 }
 NORMAL_TERMINAL_REASONS = {None, "completed"}   # the 2026-12-29 smoke call's success value; the trial's
 #                                      failure value was "api_error". A test pins both.

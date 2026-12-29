@@ -119,11 +119,13 @@ def _falsifier(f: dict, i: int, g: Gate, *, entity, src_text, facts_text, data_n
     text = f.get("text", "")
     hits = words.find_banned(text, data_names)
     num = numbers.check(text, src_text, facts_text)
+    # "falls below 0": a sign change needs no quoted zero, in the sentence as in the threshold (10.6 gate 3)
+    num_ok = all(n.value == 0 for u in num.unmatched for n in numbers.numbers_in(u, keep_ignored=True))
     if hits:
         g.retry_words += [(path, w) for w in hits]
-    if not num.ok:
+    if not num_ok:
         g.retry_numbers.append(path)
-    if hits or not num.ok:
+    if hits or not num_ok:
         return None, True
     return falsifiers.gate(f, entity=entity, values=values or {}, earnings_quality=earnings_quality,
                            cited_text=src_text, facts_text=facts_text), False

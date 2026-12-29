@@ -137,3 +137,14 @@ def test_side_mismatch_and_repeated_point_ids_make_the_stage_invalid():
     answer["points"][1]["point_id"] = "P1"
     with pytest.raises(ValidationError):
         models.validate("advocate", answer, {"side": "bear"})
+
+
+def test_a_falsifier_may_say_below_zero_without_a_quoted_zero():
+    zero = {"metric": "net_income", "direction": "below", "threshold": "0", "by": "next_10Q",
+            "text": "Net income in the next 10-Q is negative, below 0."}
+    g = gates.run([point(falsifier=zero)], kind="point", source_map=SM, values={"ni_q": 230e6})
+    f = g.kept[0]["falsifier"]
+    assert f is not None and f["checkable"] is True and f["threshold"] == "0" and not g.retryable
+    other = dict(zero, text="Net income in the next 10-Q is below 0 or under 55 million USD.")
+    g = gates.run([point(falsifier=other)], kind="point", source_map=SM, values={"ni_q": 230e6})
+    assert g.kept[0]["falsifier"] is None and g.retry_numbers == ["points[0].falsifier.text"]

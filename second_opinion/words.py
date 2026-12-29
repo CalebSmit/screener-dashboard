@@ -18,7 +18,12 @@ ADDITIONS = ["buying", "selling", "sells", "sold off", "rating", "ratings", "ana
 PHRASE_EXCEPTIONS = ["average selling price", "average selling prices", "selling price", "selling prices",
                      "selling, general and administrative", "credit rating", "credit ratings",
                      "rating agency", "rating agencies", "valuation allowance", "valuation allowances",
-                     "loan portfolio", "investment portfolio", "product portfolio", "held for sale"]
+                     "loan portfolio", "investment portfolio", "product portfolio", "held for sale",
+                     # the share COUNT, which the computed facts state and the capital-allocation part is
+                     # about; "shares fell" alone still means the price (milestone 4: nine of nine judge
+                     # calls on the first live read wrote "diluted shares fell 2.2%" and were retried)
+                     "diluted shares rose", "diluted shares fell", "average shares rose", "average shares fell",
+                     "outstanding shares rose", "outstanding shares fell"]
 
 
 def _alternation(terms) -> "re.Pattern[str]":

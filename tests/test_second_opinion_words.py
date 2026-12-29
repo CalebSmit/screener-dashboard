@@ -62,3 +62,11 @@ def test_every_hit_word_has_a_retry_hint():
     assert words.hint_for("SELL") == words.RETRY_HINTS["sell"]
     with pytest.raises(KeyError):
         words.hint_for("fine")
+
+
+def test_the_share_count_is_not_the_share_price():
+    assert words.find_banned("B2: diluted shares fell 2.2% to 350.0 million.") == []
+    assert words.find_banned("Average shares rose after the acquisition; outstanding shares fell later.") == []
+    assert words.find_banned("The shares fell after the report.") == ["shares fell"]
+    assert words.find_banned("Its shares rose on the news.") == ["shares rose"]
+    assert words.find_banned("Diluted shares fell, and the shares fell too.") == ["shares fell"]
