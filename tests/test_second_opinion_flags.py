@@ -81,6 +81,13 @@ def test_material_weakness_and_its_negations():
         assert "material_weakness" not in _codes(_run(item9a={"status": "ok", "text": boiler})[0]), boiler
     both = "Our audit included assessing the risk that a material weakness exists. We identified a material weakness."
     assert "material_weakness" in _codes(_run(item9a={"status": "ok", "text": both})[0])
+    # A weakness reported last year and since remediated: management's conclusion decides.
+    fixed = ("Management has concluded that our internal control over financial reporting was effective. "
+             "As previously disclosed, we identified material weaknesses in the prior year. " + "x " * 60
+             + "With respect to the previously reported material weaknesses, the work is complete.")
+    assert "material_weakness" not in _codes(_run(item9a={"status": "ok", "text": fixed})[0])
+    still = fixed.replace("was effective", "was not effective")
+    assert "material_weakness" in _codes(_run(item9a={"status": "ok", "text": still})[0])
     for missing in (None, {"status": "missing", "text": ""}):
         fl, checked = _run(item9a=missing)
         assert checked["material_weakness"] == "not_checked" and "material_weakness" not in _codes(fl)

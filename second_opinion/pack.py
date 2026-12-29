@@ -227,7 +227,12 @@ def assemble(ticker, company, sector, built, sources, *, flags=(), registrants=(
     dropped: list[str] = []
     text, source_map = _render(ticker, company, sector, built, entries, registrants, industry_lines, flags)
     while len(text) > pack_cap and entries:
-        gone = entries.pop()
+        # From the bottom, filing text first. The code's own short lines (no section cap: facts, what
+        # changed, the insider line) go only when no filing text is left: dropping a 230-character
+        # line saves nothing, and on the first measurement it went from half the packs.
+        at = next((i for i in range(len(entries) - 1, -1, -1) if caps.get(entries[i]["kind"]) is not None),
+                  len(entries) - 1)
+        gone = entries.pop(at)
         dropped.append(gone["label"])
         data_gaps.append(f"code: {gone['label']} left out to keep the pack under {pack_cap:,} characters")
         text, source_map = _render(ticker, company, sector, built, entries, registrants, industry_lines, flags)

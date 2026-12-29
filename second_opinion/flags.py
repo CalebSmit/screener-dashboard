@@ -37,6 +37,9 @@ _WEAK_NEG = re.compile(r"\b(no|not|did not identify|were no|was no|there are no|
 _WEAK_BOILERPLATE = re.compile(
     r"risk that a material weakness exists|a material weakness is a (?:control )?deficiency|"
     r"material weakness(?:es)?,? as (?:that term is )?defined|definition of (?:a )?material weakness", re.I)
+_ICFR = r"internal controls? over financial reporting (?:was|were|is|are) "
+_ICFR_EFFECTIVE = re.compile(_ICFR + r"effective", re.I)
+_ICFR_NOT_EFFECTIVE = re.compile(_ICFR + r"(?:not effective|ineffective)", re.I)
 _DISAGREE = re.compile(r"disagreement|reportable event", re.I)
 _DISAGREE_NEG = re.compile(r"\b(no|there were no|there have been no) ", re.I)
 _OFFICER = re.compile(r"chief executive officer|chief financial officer|chief accounting officer|"
@@ -231,7 +234,11 @@ def compute(sel, as_of, texts: dict, *, tenk_text: str | None = None, going_conc
             add("going_concern", "hard", sel.tenk, TEXT["going_concern"], read_this=True)
     if sel.tenk is not None and item9a and item9a.get("status") == "ok" and item9a.get("text"):
         checked["material_weakness"] = "checked"
-        if _unnegated(_WEAK, _WEAK_BOILERPLATE.sub(" ", item9a["text"]), _WEAK_NEG, 80):
+        body = _WEAK_BOILERPLATE.sub(" ", item9a["text"])
+        # Management's own conclusion decides a remediated one: "was effective" with no "not effective"
+        # means the weakness described is last year's (measured 2026-12-29 on one of the top 30).
+        concluded_effective = bool(_ICFR_EFFECTIVE.search(body)) and not _ICFR_NOT_EFFECTIVE.search(body)
+        if not concluded_effective and _unnegated(_WEAK, body, _WEAK_NEG, 80):
             add("material_weakness", "hard", sel.tenk, TEXT["material_weakness"], read_this=True)
     slip = timing_slip(sel.tenq or sel.tenk, comparison)
     if slip:

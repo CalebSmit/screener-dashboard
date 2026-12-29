@@ -154,8 +154,9 @@ def test_a_trim_is_recorded_as_a_code_data_gap():
     text = "\n\n".join(f"Paragraph {i:03d}. " + "filler " * 40 + "end." for i in range(60))
     p = _assemble([_src("10-K Item 3", text, form="10-K", filed="2026-02-19")])
     body = p.source_map["S01"]["text"]
-    assert len(text) > 8_000 >= len(body) and body.count(GAP) == 1
-    assert p.data_gaps == ["code: 10-K filed Feb 19, 2026, Item 3 trimmed to 8,000 characters (head and tail kept)"]
+    cap = settings.SECTION_CAPS["10-K Item 3"]                              # set from measurement at milestone 2
+    assert len(text) > cap >= len(body) and body.count(GAP) == 1
+    assert p.data_gaps == [f"code: 10-K filed Feb 19, 2026, Item 3 trimmed to {cap:,} characters (head and tail kept)"]
     untrimmed = _assemble([_src("facts", text), _src("insider", text)])     # a cap of None is never trimmed
     assert [m["text"] for m in untrimmed.source_map.values()] == [text, text] and untrimmed.data_gaps == []
 
@@ -183,6 +184,18 @@ def test_pack_cap_counts_markup_and_drops_from_the_bottom():
     assert list(p.source_map) == ["S01", "S02", "S03"]
     many = _assemble(sources, flags=[f"Flag {i}." for i in range(1, 13)])
     assert "F9: Flag 9." in many.text and "F10" not in many.text
+
+
+def test_the_pack_cap_takes_filing_text_before_the_codes_own_lines():
+    sources = [_src("facts", "Fact line. " * 10), _src("10-K Item 7", "Discussion. " * 60, form="10-K", filed="2026-02-19"),
+               _src("10-K Item 1", "Business. " * 60, form="10-K", filed="2026-02-19"),
+               _src("insider", "Open-market purchases: 0.")]
+    full = _assemble(sources)
+    p = _assemble(sources, pack_cap=full.chars - 1)
+    assert [m["kind"] for m in p.source_map.values()] == ["facts", "10-K Item 7", "insider"]
+    assert p.dropped_sources == ["10-K filed Feb 19, 2026, Item 1"]
+    # Only when no filing text is left do the code's own lines go, still from the bottom.
+    assert _assemble(sources, pack_cap=10).dropped_sources[-2:] == ["Insider transactions", "Computed facts"]
 
 
 def test_combined_filer_only_with_two_registrants():

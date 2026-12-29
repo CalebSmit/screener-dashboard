@@ -58,14 +58,18 @@ PLACES_SCALE = 2.5
 PLACES_CAP = 5
 MIN_USABLE_DIMS = 3
 
-PACK_CAP_CHARS = 160_000             # milestone 2 sets from measurement
+# Set 2026-12-29 from the first live measurement (top 30 of the 2026-12-29 run, 381 SEC requests;
+# data/second_opinion/measurements/section-sizes-2026-12-29.json). With these section caps the packs
+# run median 155k, 90th percentile 173k and largest 181k characters before the pack cap, so at about
+# 4 characters a token the 90th percentile is about 43k tokens and one pack in 30 loses a source.
+PACK_CAP_CHARS = 180_000
 SECTION_CAPS = {                     # table 5.2; keys are the pack's order keys; None = never trimmed
     "facts": None, "text_change": None, "10-Q Part I Item 2": 40_000,
     "10-K Item 1A added_headings": 2_000, "10-K Item 1A new_changed": 30_000,
-    "Release": 25_000, "Prepared remarks": 15_000, "10-K Item 7": 40_000, "10-Q Part II Item 1A": 10_000,
-    "10-K Item 9A": 8_000, "10-K Item 3": 8_000, "10-Q Part II Item 1": 8_000,
-    "10-K Item 1A unchanged": 20_000, "10-K Item 1": 15_000, "insider": None,
-}                                    # milestone 2 sets the numbers from measurement, keeps the keys
+    "Release": 20_000, "Prepared remarks": 15_000, "10-K Item 7": 40_000, "10-Q Part II Item 1A": 8_000,
+    "10-K Item 9A": 8_000, "10-K Item 3": 6_000, "10-Q Part II Item 1": 5_000,
+    "10-K Item 1A unchanged": 15_000, "10-K Item 1": 15_000, "insider": None,
+}                                    # measured medians: Release 20k, Item 9A 3k, Item 3 1k, 10-Q Item 1 1k
 
 SEC_ARCHIVE_MIN_INTERVAL_S = 1.0
 SEC_REFUSAL_PAUSE_S = 600
