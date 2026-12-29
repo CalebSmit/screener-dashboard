@@ -145,3 +145,11 @@ def test_schema_properties_follow_order():
         text = prompting.schema_arg(moved)
         assert [text.index(f'"{d}":{{') for d in order] == sorted(text.index(f'"{d}":{{') for d in order)
         assert list(prompting.schema(stage)["properties"])[:5] == list(models.DIMENSIONS)   # file untouched
+
+
+def test_git_keeps_prompt_and_schema_files_in_one_byte_form():
+    """With ``core.autocrlf`` on, a fresh checkout would otherwise hand the model CRLF prompts and
+    change every prompt hash; ``.gitattributes`` pins LF for both folders."""
+    rules = (paths.REPO_ROOT / ".gitattributes").read_text(encoding="utf-8").split("\n")
+    assert "second_opinion/prompts/*.txt text eol=lf" in rules
+    assert "second_opinion/schemas/*.json text eol=lf" in rules

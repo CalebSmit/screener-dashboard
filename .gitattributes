@@ -1,0 +1,3 @@
+# The second opinion sends these files to a model and hashes them: one byte form on every checkout.
+second_opinion/prompts/*.txt text eol=lf
+second_opinion/schemas/*.json text eol=lf
