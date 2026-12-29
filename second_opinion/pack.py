@@ -301,6 +301,338 @@ def vintage(material, extractor_version: str = EXTRACTOR_VERSION) -> str:
     return hashlib.sha256(body.encode("utf-8")).hexdigest()[:12]
 
 
-def build(ticker, as_of, mode):
-    """Select, fetch and section a company's filings, then assemble. Arrives in milestone 2."""
-    raise NotImplementedError("pack.build needs the SEC layer of milestone 2")
+# ====================================================================== milestone 2: build
+MODES = ("top25", "followed", "filings_only")
+_TENK_KEYS = ("Item 1", "Item 1A", "Item 3", "Item 7", "Item 9A")
+_TENQ_KEYS = ("Part I Item 2", "Part II Item 1", "Part II Item 1A")
+
+
+@dataclass
+class Built:
+    """Everything one name's build produced: the pack, and what later stages and the page need."""
+    pack: Pack
+    ticker: str
+    cik: int | None = None
+    company: str = ""
+    sector: str = ""
+    selection: object = None
+    flags: list = field(default_factory=list)
+    flags_checked: dict = field(default_factory=dict)
+    vintage: str = ""
+    material: list = field(default_factory=list)
+    text_change: object = None
+    text_change_line: str = ""
+    facts: object = None
+    insider: object = None
+    industry: dict | None = None
+    registrants: list = field(default_factory=list)
+    prepared: dict | None = None
+    has_release: bool = False
+    sizes: dict = field(default_factory=dict)        # kind -> characters before trimming
+    statuses: dict = field(default_factory=dict)     # "10-K Item 7" -> ok | missing | pointer | ...
+    stopped_early: str | None = None
+
+
+class _Docs:
+    """One build's view of the cache: raw documents, cleaned text and sections, each made once."""
+
+    def __init__(self, client, cik):
+        from . import extract
+        self.x, self.client, self.cik = extract, client, cik
+        self._text: dict = {}
+
+    def raw(self, f: dict, filename: str | None = None) -> str | None:
+        return self.client.document(self.cik, f["accession"], filename or f.get("primary"))
+
+    def clean(self, f: dict, filename: str | None = None):
+        key = (f["accession"], filename or f.get("primary"))
+        if key not in self._text:
+            raw = self.raw(f, filename)
+            self._text[key] = self.x.html_to_text(raw) if raw else None
+        return self._text[key]
+
+    def _cache_path(self, f: dict, filename: str):
+        from . import edgar
+        stem = filename.rsplit(".", 1)[0]
+        return (self.client.cache_dir / "text" / edgar.nodash(f["accession"])
+                / f"{stem}__x{self.x.EXTRACTOR_VERSION}.json")
+
+    def sectioned(self, f: dict, form: str, filename: str | None = None) -> dict | None:
+        """``{chars_total, tables_dropped, sections: {key: {text, chars, status, data_gap}}, ...}``."""
+        import json as _json
+        from . import atomic, flags as _flags
+        filename = filename or f.get("primary")
+        if not filename:
+            return None
+        path = self._cache_path(f, filename)
+        if path.exists():
+            try:
+                return _json.loads(path.read_text(encoding="utf-8"))
+            except ValueError:
+                pass
+        doc = self.clean(f, filename)
+        if doc is None:
+            return None
+        rec = {"extractor_version": self.x.EXTRACTOR_VERSION, "accession": f["accession"], "doc": filename,
+               "chars_total": doc.chars, "tables_dropped": doc.tables_dropped,
+               "sections": {k: {"text": s.text if s.status in ("ok", "pointer") else "", "chars": s.chars,
+                                "status": s.status, "data_gap": s.data_gap}
+                            for k, s in self.x.sections(doc, form).items()}}
+        if form in ("10-K", "10-KT"):
+            rec["going_concern"] = _flags.going_concern_in(doc.text)
+        atomic.write_json_atomic(path, rec, indent=None)
+        return rec
+
+    def save(self, f: dict, rec: dict, filename: str | None = None) -> None:
+        from . import atomic
+        atomic.write_json_atomic(self._cache_path(f, filename or f.get("primary")), rec, indent=None)
+
+
+def _period(f: dict) -> str:
+    if not f.get("report"):
+        return ""
+    return ("fiscal year ended " if f["form"].startswith("10-K") else "quarter ended ") + f["report"]
+
+
+def _json_cache(path, make):
+    import json as _json
+    from . import atomic
+    if path.exists():
+        try:
+            return _json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            pass
+    rec = make()
+    if rec is not None:
+        atomic.write_json_atomic(path, rec, indent=None)
+    return rec
+
+
+def build_full(ticker, as_of, mode="top25", *, client=None, published=None, facts_df=None,
+               insider_cache=None, links=None, pack_cap=None, section_caps=None) -> Built:
+    """Select, fetch and section one company's filings, add the code-made sources, assemble (section 5)."""
+    from . import edgar, extract, facts as facts_mod, flags as flags_mod, industry, insider, text_change
+    if mode not in MODES:
+        raise ValueError(f"unknown mode {mode!r}")
+    client = client or edgar.Client()
+    published = facts_mod.read_published() if published is None else published
+    day = _as_date(as_of)
+    row = next((r for r in published.get("table_data") or [] if r.get("Ticker") == ticker), {})
+    company, sector = row.get("Company") or "", row.get("Sector") or ""
+    gaps: list[str] = []
+    sources: list[SourceIn] = []
+    sizes: dict = {}
+    statuses: dict = {}
+
+    def add(src: SourceIn):
+        if (src.text or "").strip():
+            sources.append(src)
+            sizes[src.kind] = sizes.get(src.kind, 0) + len(src.text.strip())
+
+    fx = facts_mod.compute(ticker, day, facts_df, published=published)
+    gaps += fx.data_gaps
+    add(SourceIn("facts", fx.text, period=f"to {fx.period_end}" if fx.period_end else ""))
+
+    cik = edgar.cik_for(ticker, client)
+    sub = client.submissions(cik) if cik else None
+    out = Built(pack=None, ticker=ticker, cik=cik, sector=sector, facts=fx)
+    if not sub:
+        gaps.append("code: SEC filing list not available for this company"
+                    + (f" ({client.stopped_early})" if client.stopped_early else ""))
+        sel = edgar.Selection()
+    else:
+        company = company or sub.get("name") or ""
+        sel = edgar.select(edgar.filings(sub), as_of)
+    out.selection, out.company = sel, company
+    docs = _Docs(client, cik)
+
+    def url(f, filename=None):
+        return edgar.document_url(cik, f["accession"], filename or f.get("primary")) if f and cik else ""
+
+    def take(f, form, keys):
+        rec = docs.sectioned(f, form)
+        if rec is None:
+            gaps.append(f"code: the {form} filed {f['filed']} could not be fetched")
+            for k in keys:
+                statuses[f"{form} {k}"] = "not_fetched"
+            return None
+        for k in keys:
+            s = rec["sections"].get(k) or {"status": "missing", "data_gap": None}
+            statuses[f"{form} {k}"] = s["status"]
+            if s.get("data_gap"):
+                gaps.append(s["data_gap"])
+        return rec
+
+    def source(kind, f, text, **kw):
+        return SourceIn(kind, text, form=f["form"], filed=f["filed"], period=_period(f),
+                        accession=f["accession"], url=url(f), **kw)
+
+    # --- the 10-K, with Item 1A split by what changed since the prior year's
+    tenk_rec = prior_rec = None
+    marks = None
+    if sel.tenk:
+        tenk_rec = take(sel.tenk, "10-K", _TENK_KEYS)
+    if tenk_rec:
+        sec = tenk_rec["sections"]
+        item1a = sec.get("Item 1A", {}).get("text") or ""
+        if item1a and sel.prior_tenk:
+            cached = tenk_rec.get("item1a_marks")
+            if cached is not None and tenk_rec.get("item1a_prior") == sel.prior_tenk["accession"]:
+                marks = cached
+            else:
+                prior_rec = docs.sectioned(sel.prior_tenk, "10-K")
+                prior_1a = ((prior_rec or {}).get("sections") or {}).get("Item 1A", {}).get("text") or ""
+                if prior_1a:
+                    marks = extract.item1a_marks(item1a, prior_1a)
+                    tenk_rec["item1a_marks"], tenk_rec["item1a_prior"] = marks, sel.prior_tenk["accession"]
+                    docs.save(sel.tenk, tenk_rec)
+        if item1a:
+            for s in item1a_sources(source("10-K Item 1A", sel.tenk, item1a), marks):
+                add(s)
+        for key, kind in (("Item 7", "10-K Item 7"), ("Item 9A", "10-K Item 9A"), ("Item 3", "10-K Item 3"),
+                          ("Item 1", "10-K Item 1")):
+            add(source(kind, sel.tenk, sec.get(key, {}).get("text") or ""))
+    # --- the 10-Q
+    tenq_rec = None
+    if sel.tenq:
+        tenq_rec = take(sel.tenq, "10-Q", _TENQ_KEYS)
+    if tenq_rec:
+        for key in _TENQ_KEYS:
+            add(source(f"10-Q {key}", sel.tenq, tenq_rec["sections"].get(key, {}).get("text") or ""))
+    gaps += [g for g in sel.data_gaps if g not in gaps]
+
+    # --- registrants, from the scored filing's headers page
+    scored = sel.tenq or sel.tenk
+    if scored and cik:
+        hdr = edgar.parse_headers(client.headers(cik, scored["accession"]))
+        if len(hdr["ciks"]) >= 2:
+            out.registrants = hdr["names"] if len(hdr["names"]) >= 2 else [str(c) for c in hdr["ciks"]]
+
+    # --- the earnings release and management's prepared remarks
+    if sel.release and cik:
+        rel = sel.release
+        hdr = edgar.parse_headers(client.headers(cik, rel["accession"]))
+        ex = edgar.release_exhibit(hdr["documents"])
+        if ex:
+            rec = docs.sectioned(rel, extract.RELEASE_FORM, ex["filename"])
+            body = ((rec or {}).get("sections") or {}).get("Release", {})
+            statuses["Release"] = body.get("status", "not_fetched")
+            if body.get("text"):
+                out.has_release = True
+                add(SourceIn("Release", body["text"], form="8-K", filed=rel["filed"], accession=rel["accession"],
+                             url=url(rel, ex["filename"])))
+
+            def find_remarks():
+                got, g = edgar.prepared_remarks(
+                    hdr["documents"], lambda name: getattr(docs.clean(rel, name), "text", None))
+                return None if client.stopped else {"record": got, "gaps": g}
+            pr = _json_cache(client.cache_dir / "prepared" / f"{edgar.nodash(rel['accession'])}.json", find_remarks)
+            pr = pr or {"record": None, "gaps": []}
+            gaps += [g for g in pr["gaps"] if g not in gaps]
+            if pr["record"]:
+                r = pr["record"]
+                out.prepared = {k: r[k] for k in ("exhibit", "description", "matched_on", "chars", "qa_cut_at")}
+                add(SourceIn("Prepared remarks", r["text"], form="8-K", filed=rel["filed"],
+                             accession=rel["accession"], url=url(rel, r["filename"]), exhibit=r["exhibit"]))
+        else:
+            statuses["Release"] = "no_exhibit"
+
+    # --- what changed against a year earlier
+    comparison = (sel.comparison_tenq if sel.tenq else sel.prior_tenk) if scored else None
+    if scored and cik:
+        scored_rec = tenq_rec if sel.tenq else tenk_rec
+        within_year = bool(sel.tenk) and (day - _as_date(sel.tenk["filed"])).days <= 12 * _MONTH_DAYS
+
+        def make_tc():
+            if scored_rec is None:
+                return None
+            comp_rec = docs.sectioned(comparison, "10-Q" if sel.tenq else "10-K") if comparison else None
+            if comparison and comp_rec is None:
+                return None                      # not fetched tonight: try again, do not store a gap
+            s_doc, c_doc = docs.clean(scored), (docs.clean(comparison) if comparison else None)
+
+            def shape(f, rec, doc):
+                return {"form": f["form"], "accession": f["accession"], "period": f.get("report", ""),
+                        "text": doc.text if doc else "",
+                        "sections": {k: v.get("text", "") for k, v in rec["sections"].items()}}
+            pair = None
+            if tenk_rec and sel.prior_tenk and within_year:
+                p_rec = prior_rec or docs.sectioned(sel.prior_tenk, "10-K")
+                if p_rec:
+                    pair = ({"html": docs.raw(sel.tenk) or "", "filed": sel.tenk["filed"], "marks": marks,
+                             "item1a": tenk_rec["sections"].get("Item 1A", {}).get("text", "")},
+                            {"html": docs.raw(sel.prior_tenk) or "",
+                             "item1a": p_rec["sections"].get("Item 1A", {}).get("text", "")})
+            tc = text_change.record(shape(scored, scored_rec, s_doc),
+                                    shape(comparison, comp_rec, c_doc) if comp_rec else None, pair)
+            return tc.as_dict()
+        tc_rec = _json_cache(client.cache_dir / "text_change" / f"{edgar.nodash(scored['accession'])}.json", make_tc)
+        if tc_rec:
+            tc = text_change.TextChange(**tc_rec)
+            out.text_change, out.text_change_line = tc, text_change.fact_line(tc)
+            gaps += [g for g in tc.data_gaps if g not in gaps]
+            add(SourceIn("text_change", out.text_change_line))
+            if tc.added_titles and sel.tenk:
+                add(source("10-K Item 1A added_headings", sel.tenk, text_change.added_headings_text(tc)))
+
+    # --- flags: the few filings whose text a rule needs
+    texts: dict = {}
+    if cik:
+        def read(f, with_release=False):
+            name = f.get("primary") or ""
+            parts = []
+            if name.lower().endswith((".htm", ".html", ".txt")):
+                parts.append(getattr(docs.clean(f), "text", "") or "")
+            if with_release:
+                ex = edgar.release_exhibit(edgar.parse_headers(client.headers(cik, f["accession"]))["documents"])
+                if ex and ex["filename"].lower().endswith((".htm", ".html", ".txt")):
+                    parts.append(getattr(docs.clean(f, ex["filename"]), "text", "") or "")
+            return "\n\n".join(p for p in parts if p) or None
+
+        def scan_text(f, with_release):
+            path = client.cache_dir / "flag_text" / f"{edgar.nodash(f['accession'])}.json"
+            def make():
+                text = read(f, with_release)
+                return None if (text is None and client.stopped) else {"text": text}
+            return (_json_cache(path, make) or {}).get("text")
+        for f in sel.eightks:
+            items = set(f.get("items") or [])
+            age = (day - _as_date(f["filed"])).days
+            routine = bool(items & {"7.01", "8.01"}) and age <= settings.REGULATOR_SCAN_DAYS
+            if (items & {"5.02", "4.01"} and age <= 12 * _MONTH_DAYS) or routine:
+                texts[f["accession"]] = scan_text(f, routine)
+        for f in sel.nts + sel.uploads:
+            texts[f["accession"]] = scan_text(f, False)
+    nine_a = (tenk_rec or {}).get("sections", {}).get("Item 9A") if tenk_rec else None
+    out.flags, out.flags_checked = flags_mod.compute(
+        sel, day, texts, going_concern=(tenk_rec or {}).get("going_concern") if tenk_rec else None,
+        item9a=nine_a, comparison=comparison,
+        url_for=lambda f: edgar.index_url(cik, f["accession"]) if cik and f.get("accession") else "")
+
+    if not sub:                                   # no filing list: nothing was checked, and the page says so
+        out.flags_checked = {k: "not_checked" for k in out.flags_checked}
+
+    # --- the insider line and the industry context (never in a filings-only pack)
+    industry_lines: list = []
+    if mode != "filings_only":
+        out.insider = insider.line(ticker, day, insider_cache)
+        if out.insider.data_gap:
+            gaps.append(out.insider.data_gap)
+        add(SourceIn("insider", out.insider.text))
+        industry_lines, ind_gaps, out.industry = industry.context(ticker, links)
+        gaps += ind_gaps
+
+    used = [f["accession"] for f in (sel.tenk, sel.tenq, sel.release) if f]
+    out.material = material_accessions(used, sel.visible, day)
+    out.vintage = vintage(out.material)
+    pack = assemble(ticker, company, sector, day.isoformat(), sources, flags=flags_mod.pack_lines(out.flags),
+                    registrants=out.registrants, industry_lines=industry_lines, pack_cap=pack_cap,
+                    section_caps=section_caps)
+    out.pack = replace(pack, data_gaps=gaps + pack.data_gaps)
+    out.sizes, out.statuses, out.stopped_early = sizes, statuses, client.stopped_early
+    return out
+
+
+def build(ticker, as_of, mode="top25", **kw) -> Pack:
+    """The evidence pack for one name as of a date (section 5)."""
+    return build_full(ticker, as_of, mode, **kw).pack
