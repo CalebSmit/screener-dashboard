@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second opinion view - mockup</title>
+<!-- Self-contained mockup. No network fetches: the repo loads Inter from its own files;
+     here the same font stack falls back to the system UI font. Tokens copied from
+     generate_dashboard.py :root. Sample data: six trial reads in /tmp/v4/trials/. -->
+<style>
+:root{
+  color-scheme:dark;
+  --bg-deep:#0d0d0d;--bg-primary:#141413;--bg-card:#1a1a19;--bg-card-hover:#202020;--bg-elevated:#222221;
+  --border:#262625;--border-bright:#343433;
+  --text-primary:#ffffff;--text-secondary:#c3c2b7;--text-muted:#8e8c86;
+  --accent:#3987e5;--accent-text:#5598e7;--accent-glow:rgba(57,135,229,.12);
+  --green:#0ca30c;--red:#e66767;--amber:#fab219;--amber-dim:rgba(250,178,25,.12);
+  --gap:16px;--radius:8px;--radius-pill:999px;--t-fast:120ms;--t-base:160ms;
+  --hairline-hi:inset 0 1px 0 rgba(255,255,255,.04);
+  --font:'Inter','Inter Fallback',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg-primary);color:var(--text-primary);font-family:var(--font);font-size:14px;line-height:1.5}
+body{-webkit-text-size-adjust:100%}
+a{color:var(--accent-text);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num,.tab{font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gap) 48px}
+.mock-note{margin:12px 0 0;padding:8px 12px;border:1px dashed var(--border-bright);border-radius:var(--radius);color:var(--text-muted);font-size:12px}
+.sample{display:inline-block;margin-left:6px;padding:0 6px;border:1px dashed var(--border-bright);border-radius:var(--radius-pill);font-size:11px;color:var(--text-muted);vertical-align:1px}
+/* toolbar, as the ranking section's filter row */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 8px}
+.bar label{color:var(--text-muted);font-size:12px}
+.sel,.so-toggle,.btn{min-height:36px;padding:0 12px;border:1px solid var(--border-bright);border-radius:var(--radius);background:var(--bg-card);color:var(--text-primary);cursor:pointer}
+.sel[disabled]{opacity:.55;cursor:not-allowed}
+.so-toggle[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-glow);color:var(--accent-text)}
+.profile-note{width:100%;color:var(--text-secondary);font-size:13px}
+.link-btn{background:none;border:0;padding:0;color:var(--accent-text);cursor:pointer;min-height:0;text-decoration:underline}
+.published-stub{display:none;padding:24px;border:1px solid var(--border);border-radius:var(--radius);color:var(--text-muted)}
+/* view */
+.so-view{display:block}
+.so-section{margin-top:var(--gap);background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--hairline-hi);padding:16px}
+h2.so-h{margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
+.so-head{margin:0;color:var(--text-secondary);max-width:80ch}
+.so-head strong{color:var(--text-primary);font-weight:600}
+details{border-top:1px solid var(--border)}
+details>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;padding:8px 0;color:var(--text-secondary)}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";flex:none;width:0;height:0;border-left:5px solid var(--text-muted);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform var(--t-fast)}
+details[open]>summary::before{transform:rotate(90deg)}
+details>summary .cnt{color:var(--text-muted)}
+.fold-body{padding:0 0 12px 13px;color:var(--text-secondary)}
+.fold-body p{margin:0 0 6px}
+.fold-body ol,.fold-body ul{margin:0;padding-left:18px}
+.lines p{margin:2px 0}
+.muted{color:var(--text-muted)}
+.sec{color:var(--text-secondary)}
+.caveat{border-left:2px solid var(--amber);padding:2px 0 2px 10px;margin:8px 0;color:var(--text-secondary)}
+/* list */
+.so-list{list-style:none;margin:8px 0 0;padding:0}
+.so-colhead,.so-row{display:grid;grid-template-columns:36px 64px minmax(0,1.6fr) 84px 150px 82px 82px 88px minmax(0,1fr);gap:8px;align-items:center}
+.so-colhead{padding:0 12px 6px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border)}
+.so-colhead .grp{grid-column:6 / span 3;font-weight:400;text-transform:none;letter-spacing:0;font-size:11px}
+.so-row{width:100%;min-height:44px;padding:4px 12px;background:none;border:0;border-bottom:1px solid var(--border);text-align:left;cursor:pointer;transition:background var(--t-fast)}
+.so-row:hover{background:var(--bg-card-hover)}
+.so-row[aria-expanded="true"]{background:var(--bg-elevated)}
+.c-pos{color:var(--text-muted)}
+.c-tic{color:var(--accent-text);font-weight:600}
+.c-co{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-secondary)}
+.c-pub{color:var(--text-secondary)}
+.agw{color:var(--text-secondary)}
+.agw.no{color:var(--text-muted)}
+.agw.opp{color:var(--text-primary);border-left:2px solid var(--amber);padding-left:6px}
+.c-notes{color:var(--text-muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-flex;align-items:center;min-height:22px;padding:1px 8px;border-radius:var(--radius-pill);background:var(--bg-elevated);border:1px solid var(--border-bright);font-size:12px;color:var(--text-primary);white-space:nowrap}
+.chip.quiet{color:var(--text-muted)}
+.c-line2,.c-chev,.ph-only{display:none}
+.lbl-ph{display:none}
+.so-fixed{margin:10px 0 0;color:var(--text-muted);font-size:12px}
+/* cards */
+.so-cards{margin-top:var(--gap);display:flex;flex-direction:column;gap:var(--gap)}
+.so-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--hairline-hi);padding:16px;scroll-margin-top:12px}
+.so-card.flash{border-color:var(--accent)}
+.card-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.card-title{margin:0;font-size:16px;font-weight:600;min-width:0}
+.card-title .pos{color:var(--text-muted);font-weight:400;margin-right:6px}
+.card-title .tic{color:var(--accent-text);margin-right:6px}
+.card-top .right{margin-left:auto;display:flex;gap:10px;align-items:center;color:var(--text-secondary)}
+.card-sub{margin:2px 0 0;color:var(--text-muted);font-size:12px}
+.so-summary{margin:12px 0;color:var(--text-primary);max-width:90ch}
+.so-cases{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:8px}
+.so-case{min-width:0;border-top:1px solid var(--border-bright);padding-top:8px}
+.so-case h3{margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
+.pt{margin:0 0 14px}
+.pt-claim{margin:0}
+.pt-part{color:var(--text-muted);font-size:12px}
+q.so-quote{display:block;margin:6px 0 2px;padding-left:10px;border-left:2px solid var(--border-bright);color:var(--text-secondary);font-size:13px;overflow-wrap:anywhere}
+q.so-quote::before{content:"\201C"}q.so-quote::after{content:"\201D"}
+.pt-partly{margin:2px 0 0;font-size:12px;color:var(--text-muted)}
+a.so-src{display:inline-flex;align-items:center;gap:4px;font-size:12px;overflow-wrap:anywhere}
+.show-q{display:none}
+.so-dims{list-style:none;margin:0;padding:0}
+.dim{display:grid;grid-template-columns:160px 210px minmax(0,1fr) minmax(0,1fr);gap:4px 14px;align-items:start;padding:8px 0;border-top:1px solid var(--border)}
+.dim-name{color:var(--text-primary)}
+.dim-reason{color:var(--text-secondary);font-size:13px}
+.dim-quant{color:var(--text-muted);font-size:12px}
+.dim-quant .agw.opp{font-size:12px}
+.dims-head{display:grid;grid-template-columns:160px 210px minmax(0,1fr) minmax(0,1fr);gap:14px;font-size:11px;color:var(--text-muted);padding-bottom:4px}
+.rcpt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+.rcpt th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);padding:4px 8px 4px 0;border-bottom:1px solid var(--border)}
+.rcpt td{padding:4px 8px 4px 0;border-bottom:1px solid var(--border);color:var(--text-secondary)}
+.rcpt td.r,.rcpt th.r{text-align:right}
+.rcpt-sum{margin:8px 0 0;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.watch{margin:0 0 10px}
+.watch .w-part{font-size:12px;color:var(--text-muted)}
+.watch .w-text{margin:2px 0}
+.badge{display:inline-block;padding:1px 8px;border-radius:var(--radius-pill);background:var(--bg-elevated);border:1px solid var(--border-bright);font-size:11px;color:var(--text-secondary)}
+.events{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.events li{white-space:normal}
+.events .d{color:var(--text-muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.events li.read{color:var(--text-primary);font-weight:600}
+.events li.due{border-left:2px solid var(--amber);padding-left:6px}
+.quote-line{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--border);color:var(--text-muted);font-size:12px}
+.card-folds{margin-top:12px}
+.notread{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:10px 16px}
+.notread .pos{color:var(--text-muted)}
+.ledger{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+.ledger th,.ledger td{padding:4px 14px 4px 0;text-align:right;border-bottom:1px solid var(--border)}
+.ledger th:first-child,.ledger td:first-child{text-align:left}
+.ledger th{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
+.credit{margin-top:var(--gap);color:var(--text-muted);font-size:12px}
+.so-mount{display:contents}
+.stripbox{position:relative;max-width:320px}
+.stripbox svg{width:100%;height:auto;display:block}
+.st-track{stroke:var(--border-bright);stroke-width:1}
+.st-tick{stroke:var(--border-bright);stroke-width:1}
+.st-zero{stroke:var(--text-muted);stroke-width:1}
+.st-run{stroke:var(--text-muted);stroke-width:1}
+.st-dot{fill:var(--text-primary)}
+.st-ring{fill:none;stroke:var(--text-secondary);stroke-width:1.5}
+.st-link{stroke:var(--text-secondary);stroke-width:1;stroke-dasharray:2 3}
+.axis{position:relative;height:16px;font-size:11px;color:var(--text-muted)}
+.axis span{position:absolute;top:0;transform:translateX(-50%)}
+@media (min-width:761px) and (max-width:1040px){
+  .so-colhead,.so-row{grid-template-columns:28px 56px minmax(0,1fr) 70px 130px 76px 76px 84px}
+  .c-notes,.so-colhead>span:nth-child(9){display:none}
+  .dim,.dims-head{grid-template-columns:130px 170px minmax(0,1fr) minmax(0,1fr)}
+}
+
+/* ---------- phone ---------- */
+@media (max-width:760px){
+  .wrap{padding:0 12px 40px}
+  .so-section{padding:12px}
+  .so-colhead{display:none}
+  .so-row{grid-template-columns:28px auto minmax(0,1fr) auto;grid-template-areas:"pos tic co chip" ". l2 l2 chev";gap:2px 8px;min-height:56px;padding:8px 4px}
+  .c-pos{grid-area:pos}.c-tic{grid-area:tic}.c-co{grid-area:co}.c-chip{grid-area:chip;justify-self:end}
+  .c-pub,.c-ag,.c-notes{display:none}
+  .c-line2{display:block;grid-area:l2;font-size:13px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .c-chev{display:block;grid-area:chev;justify-self:end;width:0;height:0;border-top:5px solid var(--text-muted);border-left:5px solid transparent;border-right:5px solid transparent;transition:transform var(--t-fast)}
+  .so-row[aria-expanded="true"] .c-chev{transform:rotate(180deg)}
+  .so-row.nr .c-chev{visibility:hidden}
+  .so-mount>.so-card{margin:8px 0 12px;padding:12px}
+  .so-cards-desk{display:none}
+  .card-top .right{margin-left:0;width:100%}
+  .so-cases{grid-template-columns:1fr}
+  q.so-quote{display:none}
+  q.so-quote.shown{display:block}
+  .show-q{display:flex;width:100%;min-height:44px;align-items:center;justify-content:center;margin:6px 0 0;background:var(--bg-elevated);border:1px solid var(--border-bright);border-radius:var(--radius);cursor:pointer}
+  a.so-src{display:flex;width:100%;min-height:44px;margin-top:6px;padding:8px 12px;border:1px solid var(--border-bright);border-radius:var(--radius);justify-content:space-between}
+  .dims-head{display:none}
+  .dim{grid-template-columns:1fr}
+  .dim .axis-ph{display:block}
+  .lbl-ph{display:inline}
+  details>summary{min-height:44px}
+  .rcpt thead{display:none}
+  .rcpt tr{display:block;padding:6px 0;border-bottom:1px solid var(--border)}
+  .rcpt td{display:inline;border:0;padding:0}
+  .rcpt td.part{display:block;color:var(--text-primary)}
+  .rcpt td:not(.part)::before{content:attr(data-l) " ";color:var(--text-muted)}
+  .rcpt td:not(.part):not(:last-child)::after{content:" \00B7 ";color:var(--text-muted)}
+  .events{display:block}
+  .events li{padding:4px 0}
+  .ledger{display:block}
+  .ledger thead{display:none}
+  .ledger tr{display:block;padding:6px 0;border-bottom:1px solid var(--border)}
+  .ledger td{display:inline;border:0;padding:0 8px 0 0;text-align:left}
+  .ledger td::before{content:attr(data-l) " ";color:var(--text-muted)}
+  .ledger td:first-child::before{content:""}
+  .ledger td:first-child{display:block;color:var(--text-primary)}
+  .btn,.so-toggle,.sel{min-height:44px}
+  .ph-only{display:block}
+  .link-btn{display:inline-flex;align-items:center;min-height:44px}
+  .fold-body li a,.credit a{display:inline-flex;align-items:center;min-height:44px}
+}
+.axis-ph{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="mock-note">Mockup of the second-opinion view. Data: six trial reads from Dec 16, 2026 (APA, EXPE, MU, EG, DXCM, ED); the other 19 names show as not read yet. Items tagged <span class="sample">Sample</span> are made up to show a format that needs more than one night of data. Links go to sec.gov. v6 adds one line per card that this mockup does not draw: "What moves this stock: ..." with a button that opens the stock sheet's own card (BUILD-SPEC.md 13.3); the spec wins over this mockup.</p>
+
+  <div class="bar" role="group" aria-label="Ranking controls">
+    <label for="wsel">Weighting</label>
+    <select id="wsel" class="sel" disabled><option>Balanced</option></select>
+    <button type="button" id="so-toggle" class="so-toggle" aria-pressed="true">Second opinion</button>
+    <p id="profile-note" class="profile-note">Reordered by a second opinion. <button type="button" class="link-btn" id="so-off">Back to published</button></p>
+  </div>
+  <div class="published-stub" id="published-stub">The published ranking table shows here (not part of this mockup).</div>
+
+  <section id="so-view" class="so-view" aria-label="Second opinion"></section>
+</div>
+
+<script>
+window.SCREENER_SECOND_OPINION = {"so_meta":{"state":"ok","last_read_local":"2026-12-16T23:02:00","tracked_since":"2026-12-16","early":true,"reorder_hidden":false,"cap":5,"order":["APA","EXPE","HST","MU","BBY","EG","CF","VLO","MPC","SNDK","DXCM","EOG","PSX","NTAP","ACGL","MAS","ALL","SWK","TPR","ED","EXPD","DECK","CMCSA","EVRG","ES"],"coverage":{"read":6,"not_read_yet":19,"failed":0,"flagged":0,"flags_not_checked":0,"of":25},"dist":{"higher":2,"lower":1,"same":3,"not_read":19,"flagged":0,"of":25},"since":{"prev_date":"2026-12-15","read_again":["MU","DXCM"],"changed_place":["EXPE","HST","MU","EG"],"illustrative":true},"record":{"tracked_since":"2026-12-16","prereg_date":null,"nights":1,"ledger":[{"d":"2026-12-16","read":6,"higher":2,"lower":1,"same":3,"unread":19}]},"credits":{"news":"GDELT Project","news_url":"https://www.gdeltproject.org/"}},"so":{"APA":{"pub":1,"pos":1,"move":0,"chip":"About the same place","company":"APA Corporation","state":"read","early":true,"read_date":"2026-12-16","filings_to":"2026-11-05","summary":"Q3 2026 filings show $699M of free cash flow and $451M of debt repaid, set against $765M of recorded contingent liabilities. Little was quoted on business quality or direction.","bull":[{"claim":"Q3 2026 free cash flow was $699M, $1.91B year to date.","quote":"Free cash flow totaled $699 million, bringing year-to-date free cash flow to $1.91 billion.","label":"8-K filed Nov 4, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1841666/000184166626000063/exhibit9913q26earningsrele.htm#:~:text=Free%20cash%20flow%20totaled%20%24699,to%20%241.91%20billion","dim":"financial_strength","support":"yes","falsifier":"A Q4 2026 or FY2026 filing showing full-year free cash flow below the $1.91 billion already reported through Q3.","part":"Financial strength"},{"claim":"$451M of maturing debt was repaid in Q3 2026.","quote":"Repaid $451 million of debt maturities in the third quarter;","label":"8-K filed Nov 4, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1841666/000184166626000063/exhibit9913q26earningsrele.htm#:~:text=Repaid%20%24451%20million%20of%20debt,the%20third%20quarter","dim":"capital_allocation","support":"yes","falsifier":"Total debt at Dec 31, 2026 higher than at Sept 30, 2026, or new borrowing to fund shareholder payouts.","part":"Capital allocation"},{"claim":"U.S. oil output was 4,000 barrels a day above the company's guidance.","quote":"U.S. oil production averaged 128,000 barrels per day, 4,000 barrels per day above guidance,","label":"8-K filed Nov 4, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1841666/000184166626000063/exhibit9913q26earningsrele.htm#:~:text=U.S.%20oil%20production%20averaged%20128%2C000,day%20above%20guidance","dim":"fundamental_momentum","support":"yes","falsifier":"Q4 2026 U.S. oil production below Q3's 128,000 barrels per day or below guidance.","part":"Recent direction"}],"bear":[{"claim":"$765M of contingent liabilities were recorded at Sept 30, 2026.","quote":"The Company has also recorded contingent liabilities in the amounts of $765 million and $881 million","label":"10-Q filed Nov 5, 2026, Notes","url":"https://www.sec.gov/Archives/edgar/data/1841666/000184166626000071/apa-20260930.htm#:~:text=The%20Company%20has%20also%20recorded,and%20%24881%20million","dim":"risk_red_flags","support":"partly","falsifier":"A later 10-Q showing the contingent liability released or reduced to near zero without cash payments.","part":"Risks and red flags"},{"claim":"2026 lease operating expense guidance was raised $25M.","quote":"Lease operating expense guidance has been increased $25 million to $1,525 million","label":"8-K filed Nov 4, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1841666/000184166626000063/exhibit9913q26earningsrele.htm#:~:text=Lease%20operating%20expense%20guidance%20has,to%20%241%2C525%20million","dim":"business_quality","support":"yes","falsifier":"FY2026 lease operating expense reported below the original guidance.","part":"Business quality"},{"claim":"$796M of North Sea impairments were recorded.","quote":"the Company recorded $796 million of impairments for certain of its North Sea proved properties","label":"10-K filed Feb 2026, Item 1A","url":"https://www.sec.gov/Archives/edgar/data/1841666/000184166626000015/apa-20251231.htm#:~:text=the%20Company%20recorded%20%24796%20million,Sea%20proved%20properties","dim":"risk_red_flags","support":"partly","falsifier":"No further North Sea impairments in FY2026 and the 10-K tying the $796 million to an older period.","part":"Risks and red flags"}],"dims":[{"key":"business_quality","name":"Business quality","status":"agreed","score":0.0,"runs":["0","0"],"weight":0.25,"w_used":1.0,"reason":"Cost guidance up $25M; nothing quoted on margins or position."},{"key":"financial_strength","name":"Financial strength","status":"agreed","score":1.0,"runs":["+1","+1"],"weight":0.15,"w_used":1.0,"reason":"Strong quarterly cash flow; debt totals not quoted."},{"key":"risk_red_flags","name":"Risks and red flags","status":"agreed","score":-1.0,"runs":["-1","-1"],"weight":0.2,"w_used":1.0,"reason":"$765M recorded contingent liabilities."},{"key":"fundamental_momentum","name":"Recent direction","status":"split","score":null,"runs":["0","?"],"weight":0.2,"w_used":null,"reason":"One quarter's output is not a trend."},{"key":"capital_allocation","name":"Capital allocation","status":"agreed","score":1.0,"runs":["+1","+1"],"weight":0.2,"w_used":1.0,"reason":"Debt repaid from cash flow in the quarter."}],"agree":[{"dim":"business_quality","cat":"Quality","q":79,"q_lean":"high","r_lean":"neutral","match":"mixed"},{"dim":"fundamental_momentum","cat":"Growth and Revisions","q":52,"q_lean":"middle","r_lean":null,"match":"no_read"},{"dim":"capital_allocation","cat":"Investment","q":83,"q_lean":"high","r_lean":"positive","match":"same"}],"contested_count":1,"shift":{"own":0,"net":0,"q":0.18749999999999997,"a":1.0,"scale":2.5,"cap":5,"usable":4,"product":0.4687,"because":[]},"firm":{"level":"mixed","agreed":4,"one_apart":0,"split":1,"cannot":0,"kept":9,"total":10},"watch":[{"dim":"capital_allocation","part":"Capital allocation","side":"bull","text":"Total debt at Dec 31, 2026 higher than at Sept 30, 2026, or new borrowing to fund shareholder payouts.","status_text":"Not yet tested; next results due Feb 24, 2027 (estimated)"},{"dim":"risk_red_flags","part":"Risks and red flags","side":"bear","text":"A later 10-Q showing the contingent liability released or reduced to near zero without cash payments.","status_text":"Not yet tested; next results due Feb 24, 2027 (estimated)"},{"dim":"financial_strength","part":"Financial strength","side":"bull","text":"A Q4 2026 or FY2026 filing showing full-year free cash flow below the $1.91 billion already reported through Q3.","status_text":"Not yet tested; next results due Feb 24, 2027 (estimated)"}],"events":[{"d":"2026-02-12","t":"10-K filed"},{"d":"2026-11-04","t":"Earnings release (8-K)"},{"d":"2026-11-05","t":"10-Q filed"},{"d":"2026-12-16","t":"This read","k":"read"},{"d":"2027-02-24","t":"Results due (estimated)","k":"due"}],"filings":[{"label":"10-K filed Feb 12, 2026","url":"https://www.sec.gov/Archives/edgar/data/1841666/000184166626000015/apa-20251231.htm","sections":"Item 1A, partly","age_days":307},{"label":"10-Q filed Nov 5, 2026","url":"https://www.sec.gov/Archives/edgar/data/1841666/000184166626000071/apa-20260930.htm","sections":"notes, partly","age_days":41},{"label":"8-K filed Nov 4, 2026","url":"https://www.sec.gov/Archives/edgar/data/1841666/000184166626000063/exhibit9913q26earningsrele.htm","sections":"Exhibit 99.1","age_days":42}],"gaps":["10-Q management discussion","10-Q risk factor updates","Auditor report and controls","Total debt and maturities"],"due":null,"news":null,"stale":null,"flags":[],"pre_mortem":[]},"HST":{"pub":2,"pos":3,"move":-1,"chip":"Not read yet","company":"Host Hotels & Resorts, Inc.","state":"not_read_yet","because":["EXPE"]},"EXPE":{"pub":3,"pos":2,"move":1,"chip":"1 place higher","company":"Expedia Group, Inc.","state":"read","early":true,"read_date":"2026-12-16","filings_to":"2026-11-04","summary":"Strongest on recent growth and adjusted margin, from the company's own release; weakest on the balance sheet and how share repurchases were funded.","bull":[{"claim":"Q3 2026 revenue grew 12%, led by B2B at 23%.","quote":"Revenue grew 12%, driven by B2B, which grew 23%.","label":"8-K filed Nov 4, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1324424/000132442426000059/","dim":"fundamental_momentum","support":"yes","falsifier":"A later quarter's release showing B2B revenue growth below total revenue growth, or total revenue declining year over year.","part":"Recent direction"},{"claim":"Adjusted EBITDA (non-GAAP) rose 17%; margin up 135 basis points.","quote":"Adjusted EBITDA increased 17% with 135 basis points of margin expansion.","label":"8-K filed Nov 4, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1324424/000132442426000059/","dim":"business_quality","support":"yes","falsifier":"Adjusted EBITDA margin contracting year over year in the Q4 2026 or FY2026 release.","part":"Business quality"},{"claim":"A $2.5 billion revolving credit facility runs to March 2031.","quote":"As of September 30, 2026, Expedia Group maintained a $2.5 billion revolving credit facility that matures in March 2031.","label":"10-Q filed Nov 4, 2026, Note 4","url":"https://www.sec.gov/Archives/edgar/data/1324424/000132442426000062/expe-20260930.htm#:~:text=As%20of%20September%2030%2C%202026%2C,in%20March%202031","dim":"financial_strength","support":"yes","falsifier":"A later 10-Q showing the facility drawn down materially, reduced, or with an earlier maturity.","part":"Financial strength"}],"bear":[{"claim":"GAAP net income grew 7% against 19% for adjusted net income.","quote":"GAAP net income increased 7% while Adjusted Net Income grew 19%.","label":"8-K filed Nov 4, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1324424/000132442426000059/","dim":"fundamental_momentum","support":"yes","falsifier":"The next release showing GAAP net income growth at or above adjusted net income growth.","part":"Recent direction"},{"claim":"Search providers such as Google keep adding their own travel search and content.","quote":"Certain search providers, such as Google, have increasingly added their own travel search functionality and content","label":"10-K filed Feb 12, 2026, Item 1A","url":"https://www.sec.gov/Archives/edgar/data/1324424/000132442426000008/","dim":"risk_red_flags","support":"yes","falsifier":"A later 10-K dropping this risk or reporting lower search-driven marketing cost as a share of revenue.","part":"Risks and red flags"},{"claim":"The 10-K expects AI to intensify competition (standard disclosure).","quote":"The rapid emergence and adoption of generative and agentic AI is likely to further intensify competition for our","label":"10-K filed Feb 12, 2026, Item 1A","url":"https://www.sec.gov/Archives/edgar/data/1324424/000132442426000008/","dim":"business_quality","support":"yes","falsifier":"Later filings removing this language or reporting traffic and bookings from AI channels growing faster than total bookings.","part":"Business quality"}],"dims":[{"key":"business_quality","name":"Business quality","status":"agreed","score":1.0,"runs":["+1","+1"],"weight":0.25,"w_used":1.0,"reason":"Adjusted margin widened; AI competition is a stated risk."},{"key":"financial_strength","name":"Financial strength","status":"agreed","score":0.0,"runs":["0","0"],"weight":0.15,"w_used":1.0,"reason":"Credit line to 2031; no cash flow or debt total was read."},{"key":"risk_red_flags","name":"Risks and red flags","status":"agreed","score":0.0,"runs":["0","0"],"weight":0.2,"w_used":1.0,"reason":"Only standard risk-factor language was found."},{"key":"fundamental_momentum","name":"Recent direction","status":"agreed","score":1.0,"runs":["+1","+1"],"weight":0.2,"w_used":1.0,"reason":"Revenue and bookings up; GAAP profit grew less than adjusted."},{"key":"capital_allocation","name":"Capital allocation","status":"agreed","score":0.0,"runs":["0","0"],"weight":0.2,"w_used":1.0,"reason":"Repurchases shown; their funding and share count were not."}],"agree":[{"dim":"business_quality","cat":"Quality","q":88,"q_lean":"high","r_lean":"positive","match":"same"},{"dim":"fundamental_momentum","cat":"Growth and Revisions","q":80,"q_lean":"high","r_lean":"positive","match":"same"},{"dim":"capital_allocation","cat":"Investment","q":37,"q_lean":"middle","r_lean":"neutral","match":"same"}],"contested_count":0,"shift":{"own":1,"net":1,"q":0.45,"a":1.0,"scale":2.5,"cap":5,"usable":5,"product":1.125,"because":[]},"firm":{"level":"firm","agreed":5,"one_apart":0,"split":0,"cannot":0,"kept":9,"total":10},"watch":[{"dim":"business_quality","part":"Business quality","side":"bull","text":"Adjusted EBITDA margin contracting year over year in the Q4 2026 or FY2026 release.","status_text":"Not yet tested; next results due Feb 11, 2027 (estimated)"},{"dim":"fundamental_momentum","part":"Recent direction","side":"bull","text":"A later quarter's release showing B2B revenue growth below total revenue growth, or total revenue declining year over year.","status_text":"Not yet tested; next results due Feb 11, 2027 (estimated)"},{"dim":"risk_red_flags","part":"Risks and red flags","side":"bear","text":"A later 10-K dropping this risk or reporting lower search-driven marketing cost as a share of revenue.","status_text":"Not yet tested; next results due Feb 11, 2027 (estimated)"}],"events":[{"d":"2026-02-12","t":"10-K filed"},{"d":"2026-11-04","t":"10-Q filed"},{"d":"2026-11-04","t":"Earnings release (8-K)"},{"d":"2026-12-16","t":"This read","k":"read"},{"d":"2027-02-11","t":"Results due (estimated)","k":"due"}],"filings":[{"label":"10-K filed Feb 12, 2026","url":"https://www.sec.gov/Archives/edgar/data/1324424/000132442426000008/","sections":"Item 1A, partly","age_days":307},{"label":"10-Q filed Nov 4, 2026","url":"https://www.sec.gov/Archives/edgar/data/1324424/000132442426000062/expe-20260930.htm","sections":"notes, partly","age_days":42},{"label":"8-K filed Nov 4, 2026","url":"https://www.sec.gov/Archives/edgar/data/1324424/000132442426000059/","sections":"Exhibit 99.1","age_days":42}],"gaps":["10-Q MD&A and Part II risk factors","Cash flow statement","Controls and auditor's report"],"due":null,"news":null,"stale":null,"flags":[],"pre_mortem":[]},"EG":{"pub":4,"pos":6,"move":-2,"chip":"2 places lower","company":"Everest Group, Ltd.","state":"read","early":true,"read_date":"2026-12-16","filings_to":"2026-10-30","summary":"Q3 2026 filings show combined ratios above 100% in Core reinsurance and $253M of adverse prior-year reserve development, with premiums down 6.2%. Capital strength was not quoted.","bull":[{"claim":"$474M of shares repurchased in Q3 2026; book value per share slightly above year-end.","quote":"Repurchased $474 million of Common Shares During the Quarter","label":"8-K filed Oct 28, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1095073/000109507326000041/everest3q26earningsrelease.htm#:~:text=Repurchased%20%24474%20million%20of%20Common,During%20the%20Quarter","dim":"capital_allocation","support":"yes","falsifier":"Book value per share at Dec 31, 2026 below $379.83, or repurchases funded with new debt.","part":"Capital allocation"},{"claim":"Net investment income rose to $634M from $540M.","quote":"Net investment income of $634 million versus $540 million in the prior year quarter","label":"8-K filed Oct 28, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1095073/000109507326000041/everest3q26earningsrelease.htm#:~:text=Net%20investment%20income%20of%20%24634,prior%20year%20quarter","dim":"financial_strength","support":"yes","falsifier":"Net investment income in Q4 2026 or Q1 2027 falling back near or below $540 million.","part":"Financial strength"},{"claim":"Global Wholesale & Specialty ran a 97.3% combined ratio.","quote":"and 97.3% for Global Wholesale & Specialty","label":"8-K filed Oct 28, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1095073/000109507326000041/everest3q26earningsrelease.htm#:~:text=and%2097.3%25%20for%20Global%20Wholesale%20%26%20Specialty","dim":"business_quality","support":"partly","falsifier":"That segment's combined ratio above 100% in the next two quarters.","part":"Business quality"}],"bear":[{"claim":"$253M of net adverse prior-year reserve development in Q3 2026.","quote":"Net adverse prior year reserve development of $253 million, including gross casualty reserve strengthening","label":"8-K filed Oct 28, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1095073/000109507326000041/everest3q26earningsrelease.htm#:~:text=Net%20adverse%20prior%20year%20reserve,casualty%20reserve%20strengthening","dim":"risk_red_flags","support":"yes","falsifier":"No net adverse prior-year development in the next three quarters.","part":"Risks and red flags"},{"claim":"Core combined ratio 105.8%, Reinsurance Treaty 108.5%.","quote":"Combined ratio of 105.8% for Core businesses, which includes 108.5% for Reinsurance Treaty","label":"8-K filed Oct 28, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1095073/000109507326000041/everest3q26earningsrelease.htm#:~:text=Combined%20ratio%20of%20105.8%25%20for,for%20Reinsurance%20Treaty","dim":"business_quality","support":"yes","falsifier":"Core and Reinsurance Treaty combined ratios below 100% in Q4 2026 and Q1 2027.","part":"Business quality"},{"claim":"Gross written premiums fell 6.2% on a comparable basis.","quote":"Gross written premiums decreased 6.2% versus the prior year quarter on a comparable basis","label":"8-K filed Oct 28, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1095073/000109507326000041/everest3q26earningsrelease.htm#:~:text=Gross%20written%20premiums%20decreased%206.2%25,a%20comparable%20basis","dim":"fundamental_momentum","support":"yes","falsifier":"Comparable gross written premium growth in Q4 2026 and Q1 2027.","part":"Recent direction"}],"dims":[{"key":"business_quality","name":"Business quality","status":"agreed","score":-1.0,"runs":["-1","-1"],"weight":0.25,"w_used":1.0,"reason":"Core and Treaty combined ratios above 100%."},{"key":"financial_strength","name":"Financial strength","status":"cannot_assess","score":null,"runs":["?","?"],"weight":0.15,"w_used":null,"reason":"Only investment income was quoted; no capital figures."},{"key":"risk_red_flags","name":"Risks and red flags","status":"agreed","score":-1.0,"runs":["-1","-1"],"weight":0.2,"w_used":1.0,"reason":"$253M adverse prior-year reserve development."},{"key":"fundamental_momentum","name":"Recent direction","status":"agreed","score":-1.0,"runs":["-1","-1"],"weight":0.2,"w_used":1.0,"reason":"Premiums and net income down year over year."},{"key":"capital_allocation","name":"Capital allocation","status":"one_apart","score":0.5,"runs":["+1","0"],"weight":0.2,"w_used":0.5,"reason":"Repurchases shown, funding not shown."}],"agree":[{"dim":"business_quality","cat":"Quality","q":48,"q_lean":"middle","r_lean":"negative","match":"mixed"},{"dim":"fundamental_momentum","cat":"Growth and Revisions","q":51,"q_lean":"middle","r_lean":"negative","match":"mixed"},{"dim":"capital_allocation","cat":"Investment","q":81,"q_lean":"high","r_lean":"positive","match":"same"}],"contested_count":0,"shift":{"own":-1,"net":-2,"q":-0.6470588235294118,"a":0.8823529411764705,"scale":2.5,"cap":5,"usable":4,"product":-1.4273,"because":["MU"]},"firm":{"level":"mixed","agreed":3,"one_apart":1,"split":0,"cannot":1,"kept":10,"total":10},"watch":[{"dim":"business_quality","part":"Business quality","side":"bear","text":"Core and Reinsurance Treaty combined ratios below 100% in Q4 2026 and Q1 2027.","status_text":"Not yet tested; next results due Feb 3, 2027 (estimated)"},{"dim":"risk_red_flags","part":"Risks and red flags","side":"bear","text":"No net adverse prior-year development in the next three quarters.","status_text":"Not yet tested; next results due Feb 3, 2027 (estimated)"},{"dim":"capital_allocation","part":"Capital allocation","side":"bull","text":"Book value per share at Dec 31, 2026 below $379.83, or repurchases funded with new debt.","status_text":"Not yet tested; next results due Feb 3, 2027 (estimated)"}],"events":[{"d":"2026-02-26","t":"10-K filed"},{"d":"2026-10-28","t":"Earnings release (8-K)"},{"d":"2026-10-30","t":"10-Q filed"},{"d":"2026-12-02","t":"News: a leadership change report (not weighed)"},{"d":"2026-12-16","t":"This read","k":"read"},{"d":"2027-02-03","t":"Results due (estimated)","k":"due"}],"filings":[{"label":"10-K filed Feb 26, 2026","url":"https://www.sec.gov/Archives/edgar/data/1095073/000109507326000006/eg-20251231.htm","sections":"Item 1, partly","age_days":293},{"label":"10-Q filed Oct 30, 2026","url":"https://www.sec.gov/Archives/edgar/data/1095073/000109507326000043/eg-20260930.htm","sections":"Note 1, partly","age_days":47},{"label":"8-K filed Oct 28, 2026","url":"https://www.sec.gov/Archives/edgar/data/1095073/000109507326000041/everest3q26earningsrelease.htm","sections":"Exhibit 99.1","age_days":49}],"gaps":["10-Q management discussion and reserve note","Risk factors (10-K and 10-Q)","Auditor report and controls","Capital adequacy"],"due":null,"news":"News, Dec 2, 2026: a leadership change report (1 outlet). Not in the filings read; not weighed.","stale":null,"flags":[],"pre_mortem":[]},"BBY":{"pub":5,"pos":5,"move":0,"chip":"Not read yet","company":"Best Buy Co., Inc.","state":"not_read_yet","because":["MU","EG"]},"MU":{"pub":6,"pos":4,"move":2,"chip":"2 places higher","company":"Micron Technology, Inc.","state":"read","early":true,"read_date":"2026-12-16","filings_to":"2026-10-09","summary":"Filings show fiscal 2026 revenue and cash flow up sharply; the clearest filed risks are a China purchase restriction and Taiwan production.","bull":[{"claim":"Fiscal 2026 revenue was $133.19 billion, about 3.6 times fiscal 2025's $37.38 billion.","quote":"Revenue of $133.19 billion versus $37.38 billion for the prior year","label":"8-K filed Sep 30, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm#:~:text=Revenue%20of%20%24133.19%20billion%20versus,the%20prior%20year","dim":"fundamental_momentum","support":"yes","falsifier":"A later filing restating fiscal 2026 revenue, or quarterly revenue in fiscal 2027 falling below the $54.23 billion of Q4 fiscal 2026.","part":"Recent direction"},{"claim":"At fiscal 2026 year end the company held $73.48 billion of cash, marketable investments and restricted cash.","quote":"Micron ended the year with cash, marketable investments, and restricted cash of $73.48 billion.","label":"8-K filed Sep 30, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm#:~:text=Micron%20ended%20the%20year%20with,of%20%2473.48%20billion","dim":"financial_strength","support":"yes","falsifier":"A balance sheet showing total debt above cash and investments.","part":"Financial strength"},{"claim":"Cloud memory unit revenue, which includes HBM, rose to $43.09 billion in fiscal 2026 from $13.52 billion.","quote":"Total reported CMBU revenue was $43.09 billion in 2026, $13.52 billion in 2025, and $3.79 billion in 2024.","label":"10-K filed Oct 9, 2026, Item 1","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm#:~:text=Total%20reported%20CMBU%20revenue%20was,billion%20in%202024","dim":"business_quality","support":"yes","falsifier":"A later 10-K showing CMBU revenue declining year on year.","part":"Business quality"}],"bear":[{"claim":"China's CAC decided critical information infrastructure operators in China may not purchase Micron products.","quote":"the CAC determined that critical information infrastructure operators in China may not purchase Micron products","label":"10-K filed Oct 9, 2026, Item 1A","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm#:~:text=the%20CAC%20determined%20that%20critical,purchase%20Micron%20products","dim":"risk_red_flags","support":"yes","falsifier":"A later filing stating the CAC decision was lifted or that China-headquartered customer revenue is not affected.","part":"Risks and red flags"},{"claim":"About half of revenue came from the top ten customers in each of the last three years.","quote":"In each of the last three years, approximately one-half of our total revenue was from our top ten customers.","label":"10-K filed Oct 9, 2026, Item 1","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm#:~:text=In%20each%20of%20the%20last,top%20ten%20customers","dim":"business_quality","support":"yes","falsifier":"A later 10-K showing the top ten customers below one-third of revenue.","part":"Business quality"},{"claim":"A majority of fiscal 2026 DRAM output came from fabs in Taiwan.","quote":"A majority of our DRAM production output in 2026 was from our fabrication facilities in Taiwan","label":"10-K filed Oct 9, 2026, Item 1A","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm#:~:text=A%20majority%20of%20our%20DRAM,facilities%20in%20Taiwan","dim":"risk_red_flags","support":"yes","falsifier":"A later filing showing most DRAM output from outside Taiwan.","part":"Risks and red flags"}],"dims":[{"key":"business_quality","name":"Business quality","status":"one_apart","score":0.5,"runs":["+1","0"],"weight":0.25,"w_used":0.5,"reason":"Cloud-unit growth against half of revenue from ten customers."},{"key":"financial_strength","name":"Financial strength","status":"agreed","score":1.0,"runs":["+1","+1"],"weight":0.15,"w_used":1.0,"reason":"Large cash balance and operating cash flow; no quote shows debt or maturities."},{"key":"risk_red_flags","name":"Risks and red flags","status":"agreed","score":-1.0,"runs":["-1","-1"],"weight":0.2,"w_used":1.0,"reason":"A specific China purchase restriction; Taiwan production concentration."},{"key":"fundamental_momentum","name":"Recent direction","status":"agreed","score":1.0,"runs":["+1","+1"],"weight":0.2,"w_used":1.0,"reason":"Revenue up about 3.6 times; margins not quoted."},{"key":"capital_allocation","name":"Capital allocation","status":"split","score":null,"runs":["0","?"],"weight":0.2,"w_used":null,"reason":"Capacity spending and incentives; funding not shown."}],"agree":[{"dim":"business_quality","cat":"Quality","q":78,"q_lean":"high","r_lean":"positive","match":"same"},{"dim":"fundamental_momentum","cat":"Growth and Revisions","q":94,"q_lean":"high","r_lean":"positive","match":"same"},{"dim":"capital_allocation","cat":"Investment","q":2,"q_lean":"low","r_lean":null,"match":"no_read"}],"contested_count":1,"shift":{"own":1,"net":2,"q":0.34375,"a":0.84375,"scale":2.5,"cap":5,"usable":4,"product":0.7251,"because":["EG"]},"firm":{"level":"mixed","agreed":3,"one_apart":1,"split":1,"cannot":0,"kept":10,"total":10},"watch":[{"dim":"fundamental_momentum","part":"Recent direction","side":"bull","text":"A later filing restating fiscal 2026 revenue, or quarterly revenue in fiscal 2027 falling below the $54.23 billion of Q4 fiscal 2026.","status_text":"Not yet tested; next results due Dec 17, 2026"},{"dim":"risk_red_flags","part":"Risks and red flags","side":"bear","text":"A later filing stating the CAC decision was lifted or that China-headquartered customer revenue is not affected.","status_text":"Not yet tested; next results due Dec 17, 2026"},{"dim":"financial_strength","part":"Financial strength","side":"bull","text":"A balance sheet showing total debt above cash and investments.","status_text":"Not yet tested; next results due Dec 17, 2026"}],"events":[{"d":"2026-09-30","t":"Earnings release (8-K)"},{"d":"2026-10-09","t":"10-K filed"},{"d":"2026-12-10","t":"News: an operations or product event (not weighed)"},{"d":"2026-12-16","t":"This read","k":"read"},{"d":"2026-12-17","t":"Results due","k":"due"}],"filings":[{"label":"10-K filed Oct 9, 2026","url":"https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm","sections":"Items 1 and 1A, partly","age_days":68},{"label":"8-K filed Sep 30, 2026","url":"https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm","sections":"Exhibit 99.1","age_days":77}],"gaps":["MD&A","Legal proceedings","Controls and the auditor's report","Debt maturities"],"due":"Results due Dec 17, 2026; this read is from filings before them.","news":"News, Dec 10, 2026: an operations or product event (1 outlet). Not in the filings read; not weighed.","stale":null,"flags":[],"pre_mortem":[]},"CF":{"pub":7,"pos":7,"move":0,"chip":"Not read yet","company":"CF Industries Holdings, Inc.","state":"not_read_yet","because":[]},"VLO":{"pub":8,"pos":8,"move":0,"chip":"Not read yet","company":"Valero Energy Corporation","state":"not_read_yet","because":[]},"MPC":{"pub":9,"pos":9,"move":0,"chip":"Not read yet","company":"Marathon Petroleum Corporation","state":"not_read_yet","because":[]},"SNDK":{"pub":10,"pos":10,"move":0,"chip":"Not read yet","company":"Sandisk Corporation","state":"not_read_yet","because":[]},"DXCM":{"pub":11,"pos":11,"move":0,"chip":"About the same place","company":"DexCom, Inc.","state":"read","early":true,"read_date":"2026-12-16","filings_to":"2026-10-29","summary":"Filings show 11% revenue growth and a 24.3% operating margin last quarter; the clearest filed risk is an FDA warning letter.","bull":[{"claim":"Third-quarter 2026 revenue grew 11% year over year to $1.344 billion.","quote":"Revenue grew 11% year-over-year to $1.344 billion on a reported basis","label":"8-K filed Oct 29, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1093557/000109355726000193/dxcm09302026-exhibit991.htm#:~:text=Revenue%20grew%2011%25%20year%2Dover%2Dyear%20to,a%20reported%20basis","dim":"fundamental_momentum","support":"yes","falsifier":"A later quarter showing reported revenue growth below 5% year over year.","part":"Recent direction"},{"claim":"Third-quarter GAAP operating income was $327.2 million, a 24.3% operating margin.","quote":"GAAP operating income of $327.2 million or 24.3% of revenue","label":"8-K filed Oct 29, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1093557/000109355726000193/dxcm09302026-exhibit991.htm#:~:text=GAAP%20operating%20income%20of%20%24327.2,24.3%25%20of%20revenue","dim":"business_quality","support":"yes","falsifier":"GAAP operating margin falling below 20% in a later quarter.","part":"Business quality"},{"claim":"The company held $1.82 billion of cash, cash equivalents and marketable securities at September 30, 2026.","quote":"Dexcom held $1.82 billion in cash, cash equivalents and marketable securities","label":"8-K filed Oct 29, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1093557/000109355726000193/dxcm09302026-exhibit991.htm#:~:text=Dexcom%20held%20%241.82%20billion%20in,and%20marketable%20securities","dim":"financial_strength","support":"yes","falsifier":"Cash and securities falling below the $1.25 billion of 2028 convertible notes.","part":"Financial strength"}],"bear":[{"claim":"The FY2025 10-K discloses an FDA warning letter issued after inspections of the San Diego facilities.","quote":"we received an FDA warning letter following inspections of our facilities in San Diego, California","label":"10-K filed Feb 12, 2026, Item 1","url":"https://www.sec.gov/Archives/edgar/data/1093557/000109355726000027/dxcm-20251231.htm#:~:text=we%20received%20an%20FDA%20warning,San%20Diego%2C%20California","dim":"risk_red_flags","support":"yes","falsifier":"A filing stating the FDA has closed out the warning letter.","part":"Risks and red flags"},{"claim":"Nine-month repurchases were $1,003.6 million, 139% of net income for the same period.","quote":"Share repurchases, nine months to September 30, 2026: 1,003.6 million USD; net income, same period: 723.7 million USD; repurchases as share of net income: 139%","label":"Computed from the 10-Q filed Oct 29, 2026","url":"https://www.sec.gov/Archives/edgar/data/1093557/000109355726000195/dxcm-20260930.htm#:~:text=Share%20repurchases%2C%20nine%20months%20to,net%20income%3A%20139%25","dim":"capital_allocation","support":"yes","falsifier":"Operating cash flow for the period well above $1,003.6 million, showing repurchases were covered by cash generation.","part":"Capital allocation"},{"claim":"Management expects Medicare reimbursement for its CGM systems to decrease beginning in 2028.","quote":"we expect that Medicare reimbursement for our CGM systems will decrease beginning in 2028","label":"10-K filed Feb 12, 2026, Item 1","url":"https://www.sec.gov/Archives/edgar/data/1093557/000109355726000027/dxcm-20251231.htm#:~:text=we%20expect%20that%20Medicare%20reimbursement,beginning%20in%202028","dim":"business_quality","support":"yes","falsifier":"CMS excluding CGMs from competitive bidding, or a filing showing Medicare payment rates unchanged in 2028.","part":"Business quality"}],"dims":[{"key":"business_quality","name":"Business quality","status":"one_apart","score":0.5,"runs":["+1","0"],"weight":0.25,"w_used":0.5,"reason":"A 24.3% operating margin now against an expected Medicare rate cut from 2028."},{"key":"financial_strength","name":"Financial strength","status":"agreed","score":0.0,"runs":["0","0"],"weight":0.15,"w_used":1.0,"reason":"Cash is shown; operating cash flow and debt terms are not."},{"key":"risk_red_flags","name":"Risks and red flags","status":"agreed","score":-1.0,"runs":["-1","-1"],"weight":0.2,"w_used":1.0,"reason":"An FDA warning letter after facility inspections."},{"key":"fundamental_momentum","name":"Recent direction","status":"agreed","score":1.0,"runs":["+1","+1"],"weight":0.2,"w_used":1.0,"reason":"Reported revenue up 11%."},{"key":"capital_allocation","name":"Capital allocation","status":"one_apart","score":-0.5,"runs":["0","-1"],"weight":0.2,"w_used":0.5,"reason":"Repurchases above net income for nine months."}],"agree":[{"dim":"business_quality","cat":"Quality","q":86,"q_lean":"high","r_lean":"positive","match":"same"},{"dim":"fundamental_momentum","cat":"Growth and Revisions","q":70,"q_lean":"high","r_lean":"positive","match":"same"},{"dim":"capital_allocation","cat":"Investment","q":99,"q_lean":"high","r_lean":"negative","match":"opposite"}],"contested_count":0,"shift":{"own":0,"net":0,"q":0.024999999999999994,"a":0.775,"scale":2.5,"cap":5,"usable":5,"product":0.0484,"because":[]},"firm":{"level":"mixed","agreed":3,"one_apart":2,"split":0,"cannot":0,"kept":10,"total":10},"watch":[{"dim":"fundamental_momentum","part":"Recent direction","side":"bull","text":"A later quarter showing reported revenue growth below 5% year over year.","status_text":"Not yet tested; next results due Feb 11, 2027 (estimated)"},{"dim":"risk_red_flags","part":"Risks and red flags","side":"bear","text":"A filing stating the FDA has closed out the warning letter.","status_text":"Not yet tested; next results due Feb 11, 2027 (estimated)"},{"dim":"business_quality","part":"Business quality","side":"bull","text":"GAAP operating margin falling below 20% in a later quarter.","status_text":"Not yet tested; next results due Feb 11, 2027 (estimated)"}],"events":[{"d":"2026-02-12","t":"10-K filed"},{"d":"2026-10-29","t":"10-Q filed"},{"d":"2026-10-29","t":"Earnings release (8-K)"},{"d":"2026-12-03","t":"News: a regulatory or legal development (not weighed)"},{"d":"2026-12-16","t":"This read","k":"read"},{"d":"2027-02-11","t":"Results due (estimated)","k":"due"}],"filings":[{"label":"10-K filed Feb 12, 2026","url":"https://www.sec.gov/Archives/edgar/data/1093557/000109355726000027/dxcm-20251231.htm","sections":"Item 1, partly","age_days":307},{"label":"10-Q filed Oct 29, 2026","url":"https://www.sec.gov/Archives/edgar/data/1093557/000109355726000195/dxcm-20260930.htm","sections":"financial statements, partly","age_days":48},{"label":"8-K filed Oct 29, 2026","url":"https://www.sec.gov/Archives/edgar/data/1093557/000109355726000193/dxcm09302026-exhibit991.htm","sections":"Exhibit 99.1","age_days":48}],"gaps":["Risk factors","Legal proceedings","MD&A","Operating cash flow and debt maturities"],"due":null,"news":"News, Dec 3, 2026: a regulatory or legal development about the company (2 outlets). Not in the filings read; not weighed.","stale":null,"flags":[],"pre_mortem":[]},"EOG":{"pub":12,"pos":12,"move":0,"chip":"Not read yet","company":"EOG Resources, Inc.","state":"not_read_yet","because":[]},"PSX":{"pub":13,"pos":13,"move":0,"chip":"Not read yet","company":"Phillips 66","state":"not_read_yet","because":[]},"NTAP":{"pub":14,"pos":14,"move":0,"chip":"Not read yet","company":"NetApp, Inc.","state":"not_read_yet","because":[]},"ACGL":{"pub":15,"pos":15,"move":0,"chip":"Not read yet","company":"Arch Capital Group Ltd.","state":"not_read_yet","because":[]},"MAS":{"pub":16,"pos":16,"move":0,"chip":"Not read yet","company":"Masco Corporation","state":"not_read_yet","because":[]},"ALL":{"pub":17,"pos":17,"move":0,"chip":"Not read yet","company":"The Allstate Corporation","state":"not_read_yet","because":[]},"SWK":{"pub":18,"pos":18,"move":0,"chip":"Not read yet","company":"Stanley Black & Decker, Inc.","state":"not_read_yet","because":[]},"TPR":{"pub":19,"pos":19,"move":0,"chip":"Not read yet","company":"Tapestry, Inc.","state":"not_read_yet","because":[]},"ED":{"pub":20,"pos":20,"move":0,"chip":"About the same place","company":"Consolidated Edison, Inc.","state":"read","early":true,"read_date":"2026-12-16","filings_to":"2026-11-05","summary":"Strongest on approved rate plans with scheduled increases and volume decoupling; weakest on recent direction and cash flow coverage. Planned equity issuance was the clearest negative.","bull":[{"claim":"Regulators approved new multi-year electric and gas rate plans for CECONY.","quote":"the NYSPSC approved the November 2025 Joint Proposal for new electric and gas rate plans for CECONY","label":"10-K filed Feb 2026, Introduction","url":"https://www.sec.gov/Archives/edgar/data/1047862/000104786226000031/ed-20251231.htm#:~:text=the%20NYSPSC%20approved%20the%20November,plans%20for%20CECONY","dim":"business_quality","support":"yes","falsifier":"A later filing reporting the plan was vacated, reopened, or replaced before its term ended.","part":"Business quality"},{"claim":"Electric rate increases of $222M, $473M and $329M take effect Jan 2026-2028.","quote":"electric rate increases of $222 million, $473 million, and $329 million, effective January 2026, 2027, and 2028,","label":"10-K filed Feb 2026, Introduction","url":"https://www.sec.gov/Archives/edgar/data/1047862/000104786226000031/ed-20251231.htm#:~:text=electric%20rate%20increases%20of%20%24222,2027%2C%20and%202028","dim":"fundamental_momentum","support":"yes","falsifier":"A later filing showing any of these increases deferred, reduced, or refunded.","part":"Recent direction"},{"claim":"Revenue is generally not tied to how much power is delivered.","quote":"revenues are generally not affected by changes in delivery volumes from levels assumed when rates were approved","label":"8-K filed Nov 5, 2026, Exhibit 99.1","url":"https://www.sec.gov/Archives/edgar/data/1047862/000104786226000157/","dim":"business_quality","support":"yes","falsifier":"A later filing ending or narrowing the revenue decoupling mechanism.","part":"Business quality"}],"bear":[{"claim":"Plans up to $1.1B of new common equity in 2026.","quote":"Con Edison plans to issue up to $1,100 million of common equity in 2026","label":"10-K filed Feb 2026, Introduction","url":"https://www.sec.gov/Archives/edgar/data/1047862/000104786226000031/ed-20251231.htm#:~:text=Con%20Edison%20plans%20to%20issue,equity%20in%202026","dim":"capital_allocation","support":"yes","falsifier":"The FY2026 10-K showing far less equity issued than planned, or share count roughly flat.","part":"Capital allocation"},{"claim":"Plans about $1.2B more common equity in 2027.","quote":"Con Edison also plans to issue common equity of approximately $1,200 million in 2027","label":"10-K filed Feb 2026, Introduction","url":"https://www.sec.gov/Archives/edgar/data/1047862/000104786226000031/ed-20251231.htm#:~:text=Con%20Edison%20also%20plans%20to,million%20in%202027","dim":"capital_allocation","support":"yes","falsifier":"A later 10-K withdrawing or sharply cutting the 2027 equity plan.","part":"Capital allocation"},{"claim":"Regulator is auditing the utilities' income tax accounting; no outcome given.","quote":"The NYSPSC continued its focused operations audit of the Utilities' financial accounting for income taxes.","label":"10-K filed Feb 2026, Introduction","url":"https://www.sec.gov/Archives/edgar/data/1047862/000104786226000031/ed-20251231.htm#:~:text=The%20NYSPSC%20continued%20its%20focused,for%20income%20taxes","dim":"risk_red_flags","support":"yes","falsifier":"A later filing reporting the audit closed with no refund or adjustment.","part":"Risks and red flags"}],"dims":[{"key":"business_quality","name":"Business quality","status":"agreed","score":1.0,"runs":["+1","+1"],"weight":0.25,"w_used":1.0,"reason":"Approved rate plans and decoupling; no audited multi-year figures read."},{"key":"financial_strength","name":"Financial strength","status":"agreed","score":0.0,"runs":["0","0"],"weight":0.15,"w_used":1.0,"reason":"Large debt and equity plans; no cash flow coverage was read."},{"key":"risk_red_flags","name":"Risks and red flags","status":"agreed","score":0.0,"runs":["0","0"],"weight":0.2,"w_used":1.0,"reason":"A tax-accounting audit and a reliability order, both unquantified."},{"key":"fundamental_momentum","name":"Recent direction","status":"cannot_assess","score":null,"runs":["?","?"],"weight":0.2,"w_used":null,"reason":"Only forward-looking items were found."},{"key":"capital_allocation","name":"Capital allocation","status":"agreed","score":-1.0,"runs":["-1","-1"],"weight":0.2,"w_used":1.0,"reason":"Equity issuance planned in 2026 and 2027."}],"agree":[{"dim":"business_quality","cat":"Quality","q":64,"q_lean":"middle","r_lean":"positive","match":"mixed"},{"dim":"fundamental_momentum","cat":"Growth and Revisions","q":42,"q_lean":"middle","r_lean":null,"match":"no_read"},{"dim":"capital_allocation","cat":"Investment","q":68,"q_lean":"high","r_lean":"negative","match":"opposite"}],"contested_count":0,"shift":{"own":0,"net":0,"q":0.062499999999999986,"a":1.0,"scale":2.5,"cap":5,"usable":4,"product":0.1562,"because":[]},"firm":{"level":"mixed","agreed":4,"one_apart":0,"split":0,"cannot":1,"kept":10,"total":10},"watch":[{"dim":"business_quality","part":"Business quality","side":"bull","text":"A later filing reporting the plan was vacated, reopened, or replaced before its term ended.","status_text":"Not yet tested; next results due Feb 18, 2027 (estimated)"},{"dim":"capital_allocation","part":"Capital allocation","side":"bear","text":"The FY2026 10-K showing far less equity issued than planned, or share count roughly flat.","status_text":"Not yet tested; next results due Feb 18, 2027 (estimated)"},{"dim":"risk_red_flags","part":"Risks and red flags","side":"bear","text":"A later filing reporting the audit closed with no refund or adjustment.","status_text":"Not yet tested; next results due Feb 18, 2027 (estimated)"}],"events":[{"d":"2026-02-19","t":"10-K filed"},{"d":"2026-11-05","t":"10-Q filed"},{"d":"2026-11-05","t":"Earnings release (8-K)"},{"d":"2026-12-16","t":"This read","k":"read"},{"d":"2027-02-18","t":"Results due (estimated)","k":"due"}],"filings":[{"label":"10-K filed Feb 19, 2026","url":"https://www.sec.gov/Archives/edgar/data/1047862/000104786226000031/ed-20251231.htm","sections":"Introduction and Item 1, partly","age_days":300},{"label":"10-Q filed Nov 5, 2026","url":"https://www.sec.gov/Archives/edgar/data/0001047862/000104786226000155/ed-20260930.htm","sections":"statement rows only","age_days":41},{"label":"8-K filed Nov 5, 2026","url":"https://www.sec.gov/Archives/edgar/data/1047862/000104786226000157/","sections":"Exhibit 99.1","age_days":41}],"gaps":["Risk factors","MD&A","Regulatory matters note","Allowed return on equity"],"due":null,"news":null,"stale":null,"flags":[],"pre_mortem":[]},"EXPD":{"pub":21,"pos":21,"move":0,"chip":"Not read yet","company":"Expeditors International of Washington, Inc.","state":"not_read_yet","because":[]},"DECK":{"pub":22,"pos":22,"move":0,"chip":"Not read yet","company":"Deckers Outdoor Corporation","state":"not_read_yet","because":[]},"CMCSA":{"pub":23,"pos":23,"move":0,"chip":"Not read yet","company":"Comcast Corporation","state":"not_read_yet","because":[]},"EVRG":{"pub":24,"pos":24,"move":0,"chip":"Not read yet","company":"Evergy, Inc.","state":"not_read_yet","because":[]},"ES":{"pub":25,"pos":25,"move":0,"chip":"Not read yet","company":"Eversource Energy","state":"not_read_yet","because":[]}}};
+</script>
+<script>
+(function(){
+"use strict";
+var P = window.SCREENER_SECOND_OPINION, M = P.so_meta, S = P.so;
+var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function dt(iso,short){var p=iso.slice(0,10).split("-");var s=MON[+p[1]-1]+" "+(+p[2]);return short?s:s+", "+p[0];}
+function tm(iso){var h=+iso.slice(11,13),m=iso.slice(14,16);var ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+m+" "+ap;}
+function plural(n,a,b){return n===1?a:(b||a+"s");}
+var PARTS_SHORT={same:"Same",opposite:"Opposite",mixed:"Mixed",no_read:"No read"};
+var LEAN={same:"Same lean",opposite:"Opposite lean",mixed:"Mixed lean",no_read:"No read on this part"};
+var CAT_NOTE={
+  financial_strength:"No quant counterpart.",
+  risk_red_flags:"Not the quant's Risk score, which measures price swings."
+};
+var SIDE={bull:"the bull case",bear:"the bear case"};
+var FIRM={
+  firm:"Firm: the two reads matched or nearly matched on every part. It can still be wrong.",
+  mixed:"Mixed: parts of this read disagree or are missing.",
+  thin:"Thin: too little was scored to lean on."
+};
+var mq = window.matchMedia("(max-width:760px)");
+
+/* ---------- header ---------- */
+function header(){
+  var h = '<div class="so-section">'+
+    '<h2 class="so-h">Second opinion</h2>'+
+    '<p class="so-head">Written by an AI model from SEC filings; it can be wrong. Not investment advice. '+
+    (M.reorder_hidden ? 'Reordering paused after a pre-registered check; cards and flags still show. '
+                      : 'It read each company\'s latest 10-K, 10-Q and earnings release, argued both sides and saw no prices or quant scores. ')+
+    'Last read: '+dt(M.last_read_local)+', '+tm(M.last_read_local)+' CT.'+
+    (M.early ? ' Early read: prompts not final.' : '')+'</p>'+
+    '<details><summary>How this read was made</summary><div class="fold-body lines">'+
+    '<p>Code fetched each company\'s filings from SEC EDGAR and cut them into sections.</p>'+
+    '<p>One AI pass argued the bull case and another the bear case, each only from quoted filing text.</p>'+
+    '<p>Code checked that every quote appears word for word in the filing; points that failed were dropped.</p>'+
+    '<p>A judge pass scored five parts twice, with the cases in swapped order; where the two passes differ, a third may settle it, and the page says so.</p>'+
+    '<p>The shift is worked out by code from those scores and capped at 5 places. Nothing here changes the published rank.</p>'+
+    '</div></details></div>';
+  return h;
+}
+
+/* ---------- since + distribution ---------- */
+function summaryLines(){
+  var d=M.dist, c=M.coverage, out=[];
+  if (M.since){
+    var s=M.since;
+    out.push('<p>Since the read of '+dt(s.prev_date,true)+': '+s.read_again.length+' '+plural(s.read_again.length,"name")+' read again ('+s.read_again.join(", ")+'); '+
+      s.changed_place.length+' '+plural(s.changed_place.length,"name")+' changed place.'+(s.illustrative?'<span class="sample">Sample</span>':'')+'</p>');
+  }
+  var parts=[d.higher+" higher", d.lower+" lower", d.same+" about the same place"];
+  if (d.not_read) parts.push(d.not_read+" not read yet");
+  if (d.flagged) parts.push(d.flagged+" flagged in filings");
+  out.push('<p>Of '+d.of+': '+parts.join(", ")+'.</p>');
+  var cv=['Checked '+c.read+' of '+c.of];
+  if (c.flagged) cv.push(c.flagged+' flagged');
+  if (c.not_read_yet) cv.push(c.not_read_yet+' not read yet');
+  if (c.flags_not_checked) cv.push(c.flags_not_checked+' not checked for filing flags');
+  out.push('<p class="muted">'+cv.join("; ")+'.</p>');
+  return out.join("");
+}
+
+/* ---------- list ---------- */
+function notes(t,e){
+  var n=[];
+  if (e.flags && e.flags.length) n.push("Flagged in filings");
+  if (e.stale) n.push("Newer filing waiting");
+  if (e.due) n.push("Results due "+e.due.match(/[A-Z][a-z]{2} \d+/)[0]);
+  if (e.contested_count) n.push(e.contested_count+" contested");
+  if (e.news) n.push("News "+e.news.match(/[A-Z][a-z]{2} \d+/)[0]);
+  return n;
+}
+function agCell(e,i){
+  if (e.state!=="read") return '<span class="agw no">-</span>';
+  var a=e.agree[i], cls=a.match==="opposite"?"opp":(a.match==="no_read"?"no":"");
+  return '<span class="agw '+cls+'">'+PARTS_SHORT[a.match]+'</span>';
+}
+function row(t,pos){
+  var e=S[t], read=e.state==="read", n=notes(t,e);
+  var chipCls = read ? "chip" : "chip quiet";
+  return '<li id="li-'+t+'"><button type="button" class="so-row'+(read?"":" nr")+'" data-t="'+t+'" aria-expanded="false" aria-controls="card-'+t+'">'+
+    '<span class="c-pos num">'+pos+'</span>'+
+    '<span class="c-tic">'+t+'</span>'+
+    '<span class="c-co">'+esc(e.company)+'</span>'+
+    '<span class="c-pub num">#'+e.pub+'</span>'+
+    '<span class="c-chip"><span class="'+chipCls+'">'+esc(e.chip)+'</span></span>'+
+    '<span class="c-ag">'+agCell(e,0)+'</span><span class="c-ag">'+agCell(e,1)+'</span><span class="c-ag">'+agCell(e,2)+'</span>'+
+    '<span class="c-notes">'+esc(n.slice(0,2).join(" \u00B7 "))+'</span>'+
+    '<span class="c-line2">Published #'+e.pub+(n.length?' \u00B7 '+esc(n[0]):'')+'</span>'+
+    '<span class="c-chev" aria-hidden="true"></span>'+
+    '</button><div class="so-mount" id="mount-'+t+'"></div></li>';
+}
+function list(){
+  var h='<div class="so-section"><h2 class="so-h">Second-opinion order</h2>'+
+    '<div class="lines sec">'+summaryLines()+'</div>'+
+    '<div class="so-colhead" aria-hidden="true"><span>#</span><span>Ticker</span><span>Company</span><span>Published</span><span>Shift</span><span>Quality</span><span>Direction</span><span>Investment</span><span>Notes</span></div>'+
+    '<ol class="so-list">';
+  M.order.forEach(function(t,i){h+=row(t,i+1);});
+  h+='</ol><p class="so-fixed">Moves are counted in the second-opinion order and capped at '+M.cap+' places. A name can shift when names around it move.'+
+     '<span class="desk-only"> Quality, Direction and Investment compare the read\'s part with the related quant category; they measure different things (see a card).</span></p></div>';
+  return h;
+}
+
+/* ---------- flagged ---------- */
+function flagged(){
+  var rows=M.order.filter(function(t){return S[t].flags && S[t].flags.length;});
+  var h='<div class="so-section"><h2 class="so-h">Flagged in filings</h2>';
+  if (!rows.length) h+='<p class="sec" style="margin:0">No restatement, late-filing, going-concern or material-weakness flag found in the filings checked.</p>';
+  return h+'</div>';
+}
+
+/* ---------- strip svg ---------- */
+function xOf(v){return 10+ (v+2)*45;}
+function runVal(r){return r==="?"?null:parseFloat(r);}
+function axis(cls){var pos=[5,27.5,50,72.5,95],lab=["-2","-1","0","+1","+2"];return '<span class="axis '+cls+'" aria-hidden="true">'+lab.map(function(l,i){return '<span style="left:'+pos[i]+'%">'+l+'</span>';}).join("")+'</span>';}
+function strip(d){
+  var s='<svg viewBox="0 0 200 26" role="img" aria-label="'+esc(stripLabel(d))+'">';
+  s+='<line class="st-track" x1="10" y1="13" x2="190" y2="13"/>';
+  for (var i=-2;i<=2;i++){s+='<line class="'+(i===0?'st-zero':'st-tick')+'" x1="'+xOf(i)+'" y1="'+(i===0?6:9)+'" x2="'+xOf(i)+'" y2="'+(i===0?20:17)+'"/>';}
+  var r=d.runs.map(runVal);
+  if (d.status==="split"){
+    var nums=r.filter(function(v){return v!==null;});
+    if (nums.length===2) s+='<line class="st-link" x1="'+xOf(nums[0])+'" y1="13" x2="'+xOf(nums[1])+'" y2="13"/>';
+    nums.forEach(function(v){s+='<circle class="st-ring" cx="'+xOf(v)+'" cy="13" r="5"/>';});
+  } else if (d.status==="one_apart"){
+    r.forEach(function(v){ if(v!==null) s+='<line class="st-run" x1="'+xOf(v)+'" y1="4" x2="'+xOf(v)+'" y2="22"/>';});
+    s+='<circle class="st-dot" cx="'+xOf(d.score)+'" cy="13" r="5"/>';
+  } else if (d.status==="agreed"){
+    s+='<circle class="st-dot" cx="'+xOf(d.score)+'" cy="13" r="5"/>';
+  }
+  return s+'</svg>';
+}
+function sgn(v){return v>0?"+"+v:String(v);}
+function stripLabel(d){
+  if (d.status==="agreed") return d.name+": "+sgn(d.score)+" on a scale from -2 to +2.";
+  if (d.status==="one_apart") return d.name+": "+sgn(d.score)+", the two reads gave "+d.runs.join(" and ")+".";
+  if (d.status==="split") return d.name+": contested.";
+  return d.name+": could not assess.";
+}
+function dimText(d){
+  if (d.status==="split"){
+    var r=d.runs;
+    if (r.indexOf("?")>=0){var a=r[0]==="?"?r[1]:r[0];return 'Contested: one read gave '+a+', the other could not assess.';}
+    return 'Contested: the two reads gave '+r[0]+' and '+r[1]+'.';
+  }
+  if (d.status==="cannot_assess") return 'Could not assess from the filings read.';
+  var t=esc(d.reason||"");
+  if (d.status==="one_apart") t+=' <span class="muted">The two reads differed by one.</span>';
+  return t;
+}
+function quantText(e,d){
+  if (CAT_NOTE[d.key]) return esc(CAT_NOTE[d.key]);
+  var a=e.agree.filter(function(x){return x.dim===d.key;})[0];
+  if (!a) return "";
+  var cat = a.dim==="fundamental_momentum" ? "Growth and Revisions (mean)" : a.cat;
+  var cls = a.match==="opposite"?"agw opp":"";
+  return '<span class="lbl-ph">Quant: </span>'+esc(cat)+' <span class="num">'+a.q+'</span> of 100 \u00B7 <span class="'+cls+'">'+LEAN[a.match]+'</span>';
+}
+function dims(e){
+  var h='<h2 class="so-h" style="margin-top:16px">The five parts</h2>'+
+    '<div class="dims-head" aria-hidden="true"><span></span><span class="stripbox">'+axis("")+'</span><span>What the read found</span><span>Quant, related category</span></div><ul class="so-dims">';
+  e.dims.forEach(function(d){
+    h+='<li class="dim"><span class="dim-name">'+esc(d.name)+'</span>'+
+       '<span class="stripbox">'+axis("axis-ph")+strip(d)+'</span>'+
+       '<span class="dim-reason">'+dimText(d)+'</span>'+
+       '<span class="dim-quant">'+quantText(e,d)+'</span></li>';
+  });
+  return h+'</ul>';
+}
+
+/* ---------- cases ---------- */
+function point(p,i,side,t){
+  var id='q-'+t+'-'+side+'-'+i;
+  return '<div class="pt"><p class="pt-claim">'+esc(p.claim)+' <span class="pt-part">'+esc(p.part)+'</span></p>'+
+    '<button type="button" class="show-q" aria-expanded="false" aria-controls="'+id+'">Show quote</button>'+
+    '<q class="so-quote" id="'+id+'">'+esc(p.quote)+'</q>'+
+    (p.support==="partly"?'<p class="pt-partly">The quote supports this in part.</p>':'')+
+    '<a class="so-src" href="'+esc(p.url)+'" target="_blank" rel="noopener" title="Opens the filing at this quote where the browser supports it.">'+esc(p.label)+' <span aria-hidden="true">\u2192</span></a></div>';
+}
+function cases(e,t){
+  function col(side,title){
+    var pts=e[side]||[];
+    var h='<div class="so-case"><h3>'+title+' \u00B7 '+pts.length+' '+plural(pts.length,"point")+'</h3>';
+    if (!pts.length) h+='<p class="muted">No point on this side passed the checks.</p>';
+    pts.forEach(function(p,i){h+=point(p,i,side,t);});
+    return h+'</div>';
+  }
+  return '<div class="so-cases">'+col("bull","Bull case")+col("bear","Bear case")+'</div>';
+}
+
+/* ---------- receipt ---------- */
+function places(n,dir){return n+" "+plural(n,"place")+" "+dir;}
+function because(list){return list.join(", ");}
+function receiptSummary(e){
+  var s=e.shift, own=s.own, net=e.move;
+  if (s.usable<3) return 'the read gave no shift; only '+s.usable+' of 5 parts could be scored.';
+  if (own===0 && net===0) return 'the read gave no shift.';
+  if (own===0) return 'the read gave no shift; shown '+places(Math.abs(net),net>0?"higher":"lower")+' because '+because(s.because)+' moved past it.';
+  var od=own>0?"higher":"lower";
+  if (net===own) return 'the read gave '+places(Math.abs(own),od)+'.';
+  return 'the read gave '+places(Math.abs(own),od)+'; shown '+Math.abs(net)+' '+(net>0?"higher":"lower")+' because '+because(s.because)+' moved past it.';
+}
+function fmt2(x){var v=Math.round(x*100)/100;return (v>0?"+":"")+v.toFixed(2);}
+function receipt(e){
+  var s=e.shift;
+  var h='<table class="rcpt"><thead><tr><th>Part</th><th class="r">Weight</th><th class="r">Reads</th><th class="r">Used</th><th>Agreement</th></tr></thead><tbody>';
+  e.dims.forEach(function(d){
+    var used = d.score==null ? "-" : sgn(d.score);
+    var ag = d.status==="agreed"?"full":d.status==="one_apart"?"half (reads one apart)":d.status==="split"?"left out (contested)":"left out (could not assess)";
+    h+='<tr><td class="part">'+esc(d.name)+'</td><td class="r" data-l="weight">'+d.weight.toFixed(2)+'</td><td class="r" data-l="reads">'+d.runs.join(" / ")+'</td><td class="r" data-l="used">'+used+'</td><td data-l="agreement">'+ag+'</td></tr>';
+  });
+  h+='</tbody></table>';
+  var res = s.own===0 ? "no shift" : places(Math.abs(s.own),s.own>0?"higher":"lower");
+  h+='<p class="rcpt-sum">Net lean '+fmt2(s.q)+' (of -2 to +2) \u00D7 agreement '+s.a.toFixed(2)+' \u00D7 '+s.scale+' = '+fmt2(s.product)+' \u2192 '+res+' (rounded, cap '+s.cap+').</p>';
+  h+='<p class="muted" style="margin-top:6px">Agreement is the weighted share of scored parts where the two reads matched; a part one apart counts half. Figures are computed from the filings; the page does not recompute them.</p>';
+  return h;
+}
+
+/* ---------- folds ---------- */
+function fold(title,count,body){
+  return '<details><summary>'+title+(count!=null?' <span class="cnt">('+count+')</span>':'')+'</summary><div class="fold-body">'+body+'</div></details>';
+}
+function watch(e){
+  return e.watch.map(function(w){
+    return '<div class="watch"><div class="w-part">'+esc(w.part)+' \u00B7 from '+SIDE[w.side]+'</div>'+
+      '<p class="w-text">\u201C'+esc(w.text)+'\u201D</p><span class="badge">'+esc(w.status_text)+'</span></div>';
+  }).join("");
+}
+function events(e){
+  return '<ul class="events">'+e.events.map(function(v){
+    return '<li class="'+(v.k||"")+'"><span class="d">'+dt(v.d)+'</span>'+esc(v.t)+(v.est?' (estimated)':'')+'</li>';
+  }).join("")+'</ul>';
+}
+function firm(e){
+  var f=e.firm, name={firm:"Firm",mixed:"Mixed",thin:"Thin"}[f.level];
+  var line='The two reads agreed on '+f.agreed+' of 5 parts; '+f.one_apart+' differed by one; '+f.split+' contested; '+f.cannot+' could not be assessed.';
+  return {name:name, body:'<p'+(f.level==="thin"?' class="caveat"':'')+'>'+FIRM[f.level]+'</p><p>'+line+'</p><p>'+f.kept+' of '+f.total+' points passed the quote and support checks.</p>'+
+    '<p class="muted">Rules: Thin if fewer than 3 parts were scored, no main 10-K or 10-Q section was read, or 2 or more parts are contested. Mixed if 1 part is contested, 2 or more differ by one, any part could not be assessed, or more than a third of points were dropped. Firm otherwise.</p>'};
+}
+function filings(e){
+  return '<ul>'+e.filings.map(function(f){
+    return '<li><a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.label)+'</a> <span class="muted">\u00B7 '+esc(f.sections)+' \u00B7 '+f.age_days+' days before this read</span></li>';
+  }).join("")+'</ul>';
+}
+var CHANGED_SAMPLE = {
+  MU: '<p>Read again after the 10-K filed Oct 9, 2026. Previous read Dec 15, 2026.<span class="sample">Sample</span></p><p>Capital allocation: 0 to Contested.</p><p>1 new point; 1 point no longer shown.</p><p>Shift: 3 places higher to 2 places higher.</p>'
+};
+function changed(t){
+  return CHANGED_SAMPLE[t] || '<p>First read of this name.</p>';
+}
+
+/* ---------- card ---------- */
+function card(t,pos){
+  var e=S[t];
+  if (e.state!=="read"){
+    return '<article class="so-card notread" id="card-'+t+'"><span class="pos num">'+pos+'</span><strong class="c-tic">'+t+'</strong><span class="sec">'+esc(e.company)+'</span>'+
+      '<span class="muted">Published #'+e.pub+'. Not read yet. It is read on a coming night.</span></article>';
+  }
+  var f=firm(e);
+  var h='<article class="so-card" id="card-'+t+'" aria-label="'+t+' second opinion">'+
+    '<div class="card-top"><h3 class="card-title"><span class="pos num">'+pos+'</span><span class="tic">'+t+'</span>'+esc(e.company)+'</h3>'+
+    '<span class="right"><span class="chip">'+esc(e.chip)+'</span><span class="num">Published #'+e.pub+'</span></span></div>'+
+    '<p class="card-sub">AI read, '+dt(e.read_date)+' \u00B7 filings to '+dt(e.filings_to)+(e.early?' \u00B7 Early read':'')+'</p>';
+  if (e.stale) h+='<p class="caveat">'+esc(e.stale)+'</p>';
+  if (e.due) h+='<p class="caveat">'+esc(e.due)+'</p>';
+  if (e.news) h+='<p class="muted" style="margin:6px 0">'+esc(e.news)+'</p>';
+  h+='<p class="so-summary">'+esc(e.summary)+'</p>';
+  h+=cases(e,t);
+  h+=dims(e);
+  h+='<div class="card-folds">';
+  h+='<details><summary><span>Why it sits here: '+receiptSummary(e)+'</span></summary><div class="fold-body">'+receipt(e)+'</div></details>';
+  h+=fold('What would change this read',e.watch.length,watch(e)+'<p class="muted">Each line is one side\'s own test, quoted. The status is set by code from filing and results dates only.</p>');
+  h+=fold('Dates',e.events.length,events(e));
+  h+='<details><summary>How firm this read is: '+f.name+'</summary><div class="fold-body">'+f.body+'</div></details>';
+  h+=fold('Filings read',e.filings.length,filings(e));
+  h+=fold('What it could not check',e.gaps.length,e.gaps.length?'<ul>'+e.gaps.map(function(g){return '<li>'+esc(g)+'</li>';}).join("")+'</ul>':'<p>Nothing listed.</p>');
+  h+=fold('What changed since the last read',null,changed(t));
+  h+=fold('If this goes wrong',e.pre_mortem.length,e.pre_mortem.length?'<ul>'+e.pre_mortem.map(function(g){return '<li>'+esc(g)+'</li>';}).join("")+'</ul>':'<p class="muted">Not written for this read (the trial judge did not have this step).</p>');
+  h+='</div><p class="quote-line">A quote shows the text is in the filing. It doesn\'t prove the point.</p></article>';
+  return h;
+}
+
+/* ---------- record ---------- */
+function record(){
+  var r=M.record;
+  var h='<div class="so-section"><h2 class="so-h">Its own record</h2>'+
+    '<p class="sec" style="margin:0 0 6px">Second-opinion order tracked since '+dt(r.tracked_since)+'; too early to judge.</p>'+
+    '<p class="sec" style="margin:0 0 6px">The test that decides whether this reordering stays '+(r.prereg_date?'was fixed on '+dt(r.prereg_date)+', before any result':'is written down before any result is counted')+
+    '. If the reordered list lines up with worse outcomes, the reordering is switched off and this page says so.</p>';
+  var rows=r.ledger.slice(-10).reverse().map(function(x){
+    return '<tr><td>'+dt(x.d)+'</td><td data-l="Read">'+x.read+'</td><td data-l="Higher">'+x.higher+'</td><td data-l="Lower">'+x.lower+'</td><td data-l="About the same">'+x.same+'</td><td data-l="Not read">'+x.unread+'</td></tr>';
+  }).join("");
+  h+=fold('Past reads',r.ledger.length,'<table class="ledger"><thead><tr><th>Date</th><th>Read</th><th>Higher</th><th>Lower</th><th>About the same</th><th>Not read</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<p class="muted" style="margin-top:8px">Each night\'s record is kept in the repository: data/second_opinion_log/{date}.json</p>');
+  return h+'</div>';
+}
+
+/* ---------- mount ---------- */
+var view=document.getElementById("so-view");
+view.innerHTML = header()+list()+flagged()+'<div class="so-cards so-cards-desk" id="so-cards"></div>'+record()+
+  '<p class="credit">News headlines: <a href="'+esc(M.credits.news_url)+'" target="_blank" rel="noopener">'+esc(M.credits.news)+'</a></p>';
+
+var cards={};
+M.order.forEach(function(t,i){
+  var tmp=document.createElement("div"); tmp.innerHTML=card(t,i+1); cards[t]=tmp.firstChild;
+});
+var open={};
+function place(){
+  var phone=mq.matches, deskBox=document.getElementById("so-cards");
+  M.order.forEach(function(t){
+    var c=cards[t], btn=document.querySelector('.so-row[data-t="'+t+'"]');
+    if (phone){
+      document.getElementById("mount-"+t).appendChild(c);
+      c.hidden = !open[t];
+      btn.setAttribute("aria-expanded", open[t]?"true":"false");
+    } else {
+      deskBox.appendChild(c);
+      c.hidden=false;
+      btn.setAttribute("aria-expanded","false");
+    }
+  });
+  document.querySelectorAll(".desk-only").forEach(function(n){n.style.display=phone?"none":"";});
+}
+place();
+if (mq.addEventListener) mq.addEventListener("change",place); else mq.addListener(place);
+
+view.addEventListener("click",function(ev){
+  var b=ev.target.closest(".so-row");
+  if (b){
+    var t=b.getAttribute("data-t");
+    if (mq.matches){
+      if (S[t].state!=="read" && !open[t]) {open[t]=true;} else {open[t]=!open[t];}
+      cards[t].hidden=!open[t]; b.setAttribute("aria-expanded",open[t]?"true":"false");
+    } else {
+      var c=cards[t]; c.scrollIntoView({behavior:"smooth",block:"start"});
+      c.classList.add("flash"); setTimeout(function(){c.classList.remove("flash");},1200);
+    }
+    return;
+  }
+  var q=ev.target.closest(".show-q");
+  if (q){
+    var el=document.getElementById(q.getAttribute("aria-controls")), on=!el.classList.contains("shown");
+    el.classList.toggle("shown",on); q.setAttribute("aria-expanded",on?"true":"false"); q.textContent=on?"Hide quote":"Show quote";
+  }
+});
+document.getElementById("so-off").addEventListener("click",function(){
+  view.hidden=true; document.getElementById("published-stub").style.display="block";
+  var t=document.getElementById("so-toggle"); t.setAttribute("aria-pressed","false");
+  document.getElementById("profile-note").textContent=""; document.getElementById("wsel").disabled=false;
+});
+document.getElementById("so-toggle").addEventListener("click",function(){
+  if (this.getAttribute("aria-pressed")==="true") return;
+  location.reload();
+});
+})();
+</script>
+</body>
+</html>

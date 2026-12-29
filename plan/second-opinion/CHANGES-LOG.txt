@@ -1,0 +1,329 @@
+CHANGES-LOG: v5 -> v6 of the build folder (written 2026-12-29)
+==============================================================
+
+Inputs: the v5 folder; the coordinating session's v6 decisions; five v6 research notes (research/); a
+read-only clone of the screener repo at 5fc41a7 (2026-12-29). Nothing in the repo, the v5 folder or any
+outside service was changed. The v5 change log follows at the end, unchanged.
+
+New files
+---------
+INVESTOR-SPEC.md
+  The nightly paper investor, outside the repo (C:\Investor\): hard limits (never trades); clerk and
+  analyst (code holds the pen, the model has no tools); folder layout; schedule and gates (Mon-Fri 03:30,
+  second try 05:15, only when the success marker, signals.json and the payload name today's run); inputs
+  with exact paths and fields; the meshing rule and five qualitative modes (quant-only while the layer is
+  not built); the rulebook RB-0001 with every number and its reason; theses, the trigger grammar and
+  code-built threshold menus; the hash-chained paper ledger (fills at the first close on or after the
+  decision date, 10 bp a side, raw prices recorded once, dividends/splits cross-checked, T-bill cash,
+  local anchor); six books and the attribution ladder; Brier scoring and the power banner; proposed
+  orders (paper always; real only with holdings known, "PROPOSED - NOT PLACED"); change control and
+  screener-change detection; a 20-call budget; the phone log with a worked review-day example and its
+  JSON twin; safety rails (launch flags, audit-hook guard) and tests S1-S12; modules, functions and
+  test names; failure handling.
+INVESTOR-PROMPTS.md
+  The analyst's system prompt, three task templates and their briefs, reason codes, the three output
+  schemas (v5 keyword rules; no numeric action fields), Python limits and the retry block, and the
+  code-written schemas (decision record, proposed orders, log twin, trigger, thesis).
+BROKER-READ-ONLY.md
+  [The fetch-session design below was replaced after review: see "Review fixes" at the end.]
+  Optional Phase 2: plain statement at the top (never trades; no read-only mode on Robinhood's side,
+  so read-only is enforced on the PC); who does what; the five deciding facts; the fetch-step design
+  (separate Windows user; fixed-prompt session with only seven read tools; numbers parsed by code from
+  the raw tool results; the investor's model never has the server); the seven tools marked confirmed
+  vs to-confirm; managed deny rules; fail-closed hooks; the snapshot contract; the nightly self-test and
+  pinned tool list; the owner's steps adapted from Robinhood's page to a dedicated folder, local scope
+  and a separate user; file contents; the token-file risk; residual risks; the monthly checklist; the
+  default holdings.csv path; tests; what is not verified.
+WHATS-NEW-V6.md
+  One page: what changed and why, key design choices, owner-only choices, the login-expiry note.
+research/repo-update.md, qual-update.md, investor-process.md, grading-improvement.md, robinhood-mcp.md
+  The v6 research notes, each with a one-line header saying the spec files win where they differ.
+  Gendered pronouns for the owner were made neutral; nothing else changed.
+
+Changed files
+-------------
+START-HERE.md
+  Rewritten for two tracks: what each is, the v6 paragraph, reading order, rules for both tracks and
+  each track, first prompts for Claude Code (track M in a repo worktree; track I in C:\Investor\paper),
+  and the login-expiry note.
+BUILD-SPEC.md
+  - Target commit 5fc41a7; section 2 re-checked row by row against it: per-bucket detail files
+    (payload_file_names() gains the new file; write order after write_detail_files; run_screener copy
+    with its own copy2, not install_detail_files; $OutputChecks and $g3Files static lists; the
+    $DataArtifacts glob line, runner_lists.py and the no-apostrophe rule; rehearse_publish regenerate();
+    check_live_site BROWSER_FILES; rebuild_page and test_payload_valid_json rows dropped); the name must
+    not start with dashboard_detail; moved line numbers updated throughout.
+  - I1 restated over payload_file_names(); new invariants I10 (private one-way feed) and I11 (followed
+    reads never shown or evaluated).
+  - 4.2 rule 6: prepared-remarks exhibits with the Q&A cut; transcripts not used (no free compliant
+    source). 4.5: revenue family imported from filed_revenue; left_out and xchk reused. 5.x: the
+    Prepared remarks kind and speaker; new 5.4 industry context block from industry_links.json.
+  - 6.2: CLAUDE_CODE_EFFORT_LEVEL and the three alias-redirect variables dropped; refusal fallback and
+    artifacts off; version check against a documented minimum; fallbackModel recorded; init-event check;
+    optional full model ids. 6.1/6.6: new failure classes and fake-executable modes.
+  - 7.x: followed names in stages A-B, stage F', feed write at stage I; budgets 150 shared = 130 + 20
+    (TOP25 96, FOLLOW 24); priority order; skew monitor; new CLI commands.
+  - 10.5: resolved CMS, CPSC, OpenFEMA and NHC items; OpenFEMA credit text. 12.5, 13.x, 14, 15, 16
+    updated; 11 notes the investor is not a repo task. New section 17: the investor feed, the follow
+    list, alerts, field rules and tests.
+PROMPTS.md
+  The prepared_remarks speaker (enum and schemas); the [INDUSTRY CONTEXT] paragraph and the
+  {{INDUSTRY_CONTEXT}} slot for judges; new 7.1 rubric-anchor audit (rules, a first-pass table of
+  draft rewrites, the record and its test), applied at M9 before the v1 freeze.
+EVALUATION-SPEC.md
+  v6 summary; registry gains prepared_remarks, industry_context, rubric_audit, cli_env,
+  pipeline_choices, knowledge_boundary and followed_reads: excluded; new 2.1 gate report (R8) and 3.1
+  knowledge-boundary probe (R4) that can move the Test 1 window start; skew monitor; feed and followed
+  rows in the logging table. Primary test, hide rule and the 14 variants unchanged.
+BUILD-ORDER.md
+  Two tracks. v5 milestones keep their numbers with v6 additions in M1-M3, M5, M6, M8-M10 (tests named);
+  new M12 (investor feed and follow list, after M8); pre-registration table extended; live-call counts
+  updated. New investor track I1-I10 (I10 optional), each with goal, files, tests, live step,
+  acceptance and what to show the owner; the investor runs quant-only when the feed is absent.
+OPEN-QUESTIONS.md
+  Q3 (shared budget and the Test 1 heavy-night flag), Q8 (bucket wording), Q9 (login 2026-12-30 20:32),
+  Q11 (CPSC findings), Q12 (OpenFEMA and NHC resolved) updated; new Q14-Q31 for the investor, each with
+  a default.
+WHATS-NEW-V5.md
+  One header note: it is the v5 record; v6 files win where they differ.
+VIEW-MOCKUP.html
+  One sentence in the mock note: v6's industry line is not drawn; the spec wins.
+
+Unchanged
+---------
+TRIAL-READS.md, background-plan-v3.md, research/ai-research.md, event-feeds.md, signals.md,
+view-design.md. Owner choices kept: bull and bear debate; Early read label; PUBLISH_VIEW False until
+the go-ahead; no API key; display-only on the public site; the primary Test 1 test and hide rule.
+
+Consistency checks run
+----------------------
+- Stale text: no "dashboard_detail.js" outside history notes, no "three payloads", no 120-call top-25
+  budget outside the v5 record; old repo line numbers replaced (BUILD-SPEC section 2 and 13).
+- Budgets: 130 + 20 = 150 everywhere it is stated; investor cap 20 in INVESTOR-SPEC 13 and RB notes.
+- Milestones: M1-M12 (M11 optional) and I1-I10 (I10 optional) match START-HERE and BUILD-ORDER.
+- Cross-references between BUILD-SPEC 17, INVESTOR-SPEC, INVESTOR-PROMPTS, BROKER-READ-ONLY and
+  OPEN-QUESTIONS (Q15, Q18, Q21, Q24, Q26, Q28, Q31) checked.
+- No owner name, email address, model name or version identifier in any file (v5's model-family
+  aliases are kept as they were).
+
+CHANGES-LOG: v4 -> v5 of the second-opinion build folder
+=========================================================
+
+Changed files
+-------------
+START-HERE.md
+  Adds a "What's new in v5" paragraph and a new reading order: WHATS-NEW-V5.md, the ten milestones
+  plus optional M11, VIEW-MOCKUP.html (sample data; a look reference, not code), research/ and this log.
+  Adds two rules: context stays context (I9), and no terms are accepted for the owner. The first prompt
+  now copies research/ and the mockup too. The Q1 default is unchanged.
+
+BUILD-ORDER.md
+  Now ten milestones plus optional M11. M1 is unchanged.
+  - M2 adds text change, new facts and flags, and the insider plan-row drop.
+  - M3 adds the CLI hardening, the v5 schemas, rubric ordering and the help/version check.
+  - M4 adds the prior read, the third run, the steadiness and position-bias measures and the judge-design
+    choice (about 102-104 live calls).
+  - M5 adds falsifier resolution.
+  - New M6: Official records.
+  - v4 M6-M9 become M7-M10.
+  - M11 (optional): insider_cmp.
+  Adds a table of the pre-registration items, all built before M10's registry commit. Every milestone
+  keeps its tests, acceptance checks and "show the owner".
+
+BUILD-SPEC.md
+  - New: text_change (4.6), earnings-quality facts (4.5), v5 flags (10.1), plan-row drop (10.3),
+    Official records (10.5), structured falsifiers (10.6), prior read (9.8), rubric order (9.7).
+  - Changed: the third run and Option A (9.1, 9.6), CLI hardening (6), payload fields and the URL rule
+    (3.2, 3.7), the v5 view (13.3-13.7), settings (15.1), and the new paths, stages, budgets, monitors
+    and alerts (3, 7). Invariant I9 is added.
+  - Milestone numbers follow the new BUILD-ORDER. "research/" citations are defined as this folder's
+    subfolder.
+
+PROMPTS.md
+  - Structured falsifier (advocate prompts and schema).
+  - headline_metrics (business-quality lens).
+  - The rubric is split into a head and five blocks, so code can order them per run. The judge
+    properties-order note.
+  - Computed facts shown to both judges.
+  - New speaker computed_from_filing_text.
+  - New prior read (10.8, section 11).
+  - Section 5 heading notes the third run. The advice-word rules are unchanged.
+
+EVALUATION-SPEC.md
+  - Primary test and hide rule unchanged.
+  - The registry adds: effort, CLI version line, judge_design, ordering, falsifier_metrics,
+    text_change settings, extra controls, q_code_v1, the fundamentals index, the 14 listed variants
+    (variants_count 14) and the placebo seed.
+  - New 4.3 extra controls and Q_code. New 4.4 variants: plain x3, Q_code, debate beyond Q_code,
+    debate beyond the prior and text change, up/down. New 4.7 fundamentals-outcome test and falsifier
+    resolution. New 4.8 placebo.
+  - Pace is now about 7,250 calls.
+  - Updates to the Test 2/3 additions, logs and monitors. Milestone references move to 9/10.
+
+OPEN-QUESTIONS.md
+  - "Ask at" milestones renumbered. Q3 has the v5 usage numbers.
+  - New questions, each with a default:
+    - Q10: five view choices;
+    - Q11: CPSC terms, plus the standing CMS no-licence rule;
+    - Q12: the insurer disaster line;
+    - Q13: optional M11.
+
+TRIAL-READS.md
+  Adds a v5 note on how findings 11 and 13 (and 8) are addressed further.
+
+background-plan-v3.md
+  Personal name and repo-owner prefix replaced with "the owner" / repo names; pronouns made neutral.
+  Model version identifiers replaced with generic phrases. Content otherwise unchanged (background
+  only).
+
+New files
+---------
+WHATS-NEW-V5.md
+  For the owner and the builder. It covers:
+  - each adopted item: what it is, why, its evidence and honest strength, and where it is in the spec;
+  - the not-adopted list with reasons;
+  - the call-budget effect;
+  - what is unverified.
+
+research/signals.md, research/ai-research.md, research/event-feeds.md, research/view-design.md
+  Background copies of the v5 research, each with a header note (the spec files win; how paths
+  map). Model version identifiers were removed from ai-research.md.
+
+VIEW-MOCKUP.html
+  Copy of the v5 view mockup. Its data is sample and illustrative, and it is a look reference only.
+
+CHANGES-LOG.txt
+  This file.
+
+Unchanged by design
+-------------------
+- M1 and its tests.
+- extract.html_to_text and EXTRACTOR_VERSION.
+- The primary Test 1 test and the hide rule (debate 21d incremental IC < -0.03 with n_usable >= 150).
+- PUBLISH_VIEW stays False until the owner's go-ahead after one local preview.
+- The 150-call nightly cap and TOP25_CALL_BUDGET 120.
+
+Review fixes (after the second-pass review, /tmp/v5/review/REVIEW.md)
+---------------------------------------------------------------------
+Must-fix
+- M-1 Header: BUILD-SPEC 13.3 item 1 and the mockup header rewritten to 43 words with the longest
+  date, 48 with "Early read: prompts not final.", 34/39 when reorder_hidden replaces the "It read..."
+  sentence. "Tracked since ...; too early to judge." left the header; it already opens "Its own
+  record" (13.3 item 8), which is never folded. (The review suggested moving it to the results-due
+  line, but that line is per card, 10.4.) Back to published sits outside p.so-head. BUILD-ORDER M9
+  header test now renders early=True, both reorder_hidden values and the longest date.
+- M-2 Model pin: settings.PINNED_MODELS (filled from the CLI's reported model: haiku stages at the
+  M3 smoke call, sonnet and opus at the first M4 calls; never typed from memory); 6.3 model_mismatch
+  check; child env sets CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK=1 (checked in the official
+  model-config and env-var docs); call-log, status, run.json, alert and failure-table rows; registry
+  pinned_models; M3 tests test_child_env_disables_model_fallback and
+  test_model_mismatch_same_family_is_failure; pre-registration table, M4 acceptance and M10 updated.
+- M-3 M4 test renamed test_judge_computed_facts_block_is_not_a_point with the review's wording.
+- M-4 Start guard uses settings.max_calls_per_read() (12, or 13 under Option A, keyed on
+  JUDGE_DESIGN == "sonnet_four"); test renamed test_name_starts_only_if_worst_case_fits, parametrized.
+Should-fix
+- S-1 5.2 gives order, section=, label and speaker for the two v5 kinds; BUILD-ORDER M1 note and
+  layout line now say M1 tests are unchanged but a v4-built M1 needs a code delta at the start of M2;
+  M2 test test_pack_labels_new_kinds.
+- S-2 Settings test split: M1 pins weights, keys, cap, flag types, aliases; EFFORT-per-stage and
+  FALSIFIER_METRICS-vs-schema checks live in M3's tests.
+- S-3 WHATS-NEW 1.9 wording; 9.1 and 13.3 give the page text when three runs all differ.
+- S-4 Watchdog/max-retries note now cites the official env-var docs (default 10, cap 15; the
+  watchdog lifts the cap); decision not to set it kept; M3 pre-live check reworded.
+- S-5 EVALUATION 4.5: Test 1 runs in time left after F and G, carries over, read-out date set by the
+  last registered filing (not before 2027-01-25); WHATS-NEW §3 adds the ~550-call heavy nights line.
+- S-6 Falsifier threshold may also be 0; advocate prompts give a computed-facts example; registered
+  not_checkable > 50% after 2 weeks alert in EVALUATION 4.7 (no prompt change during Test 1).
+- S-7 settings.COMMENT_TOPIC_WORDS maps topic tags to words; test_comment_topics_have_no_underscore.
+- S-8 Citation wording fixed in WHATS-NEW 1.2, 1.8, 1.11 and research/ai-research.md A4, B1, C1.
+Minor
+- Mockup: third-run sentence in "How this read was made"; receipt says "Figures are computed from
+  the filings". 9.6: a tie in split count keeps Option B. background-plan-v3: the debate-paper
+  citation now names the paper and year instead of an author surname (no personal name added).
+- Skipped (not one-line): mockup Back to published button, Official records block, credits,
+  coverage clause, settled_by_third example, a non-SEC record link.
+
+Late fix: INVESTOR-SPEC B6 no longer vetoes names whose revenue the screener left empty (not in DECISIONS); the brief and log note it instead. SHADOW_QUANT and the test name follow.
+
+Review fixes (v6 review, 2026-12-29)
+====================================
+Source: the review of this folder (must-fix 1-5, should-fix 1-16, minor 1-10) and one binding design
+decision from the coordinating session. Only files in this folder changed; the research notes are
+unchanged (BROKER-READ-ONLY.md says it wins where they differ).
+
+Binding design change: Phase 2 never gives a model session the Robinhood server.
+  BROKER-READ-ONLY.md rewritten around a deterministic fetch program (rh_fetch.py, official MCP Python
+  SDK, streamable-HTTP client): list_tools compared with the pinned list (names and the seven allowed
+  tools' input-schema hashes; any change aborts); call_tool only inside guarded_call, which refuses by
+  code any name not in a hard-coded seven-name tuple; no prompt, so nothing to inject; brokerage data
+  no longer goes to the model provider. Removed: the fixed-prompt Claude fetch session, the probe
+  session that held every tool, fetch-guard.ps1, fetch-settings/-mcp/-prompt/-schema files, the
+  stream-json cross-check, --restricted/--max-turns for the fetch. Token source (own OAuth sign-in via
+  the SDK, preferred, vs Claude Code's stored credentials) is step B0 at I10; if neither works
+  unattended, Phase 2 is not built and holdings.csv stays (never a model session with the server).
+  Kept: opening statement, separate Windows user, $0 agent account with approvals on, managed deny
+  rules and the fail-closed rh-guard.ps1 hook as a second layer for any Claude session.
+  Follow-on edits: INVESTOR-SPEC 0/2.3/3/4.1/5.3/15.5, BUILD-ORDER I10 (step 0), START-HERE rules,
+  OPEN-QUESTIONS Q18/Q19, WHATS-NEW-V6.
+
+Must-fix
+  1 onFailure version: the "malformed input catches it" claim replaced; self-test checks
+    claude --version >= 2.1.295 (config\min-version.txt) where Claude Code is installed for rhreader;
+    test_selftest_refuses_old_cli; monthly checklist covers every user.
+  2 Folder takeover: Phase 2 files moved out of C:\Investor\ to administrator-created C:\RHReader\
+    (inheritance off; admin/SYSTEM full, rhreader read+execute on code, modify on token/out/logs, owner
+    read on out\ only); nightly Sddl comparison with acl-pinned.txt; monthly icacls check; copy-hash check.
+  3 Snapshot digit rule applies only to identifier fields; money/shares/prices use
+    ^-?[0-9]+\.[0-9]{2,6}$, times an ISO pattern; test fixture with 3.200000 and 12500.00 must pass.
+  4 S4 scope: scans the program's roots (investor, run, rulebook, prompts, settings.local.json); pinned
+    exclusion of broker_deny.py (a tuple-only module); spec\ and tests\ outside the scan; scope asserted.
+    Also found: analyst.py's '{"mcpServers":{}}' argv would have failed the mcpServers rule; exempted
+    exactly.
+  5 Worked example: genesis moved to Tue Dec 1, 2026 (41 sessions to Jan 29; D7 holds for both sells);
+    7.7 rewritten to match 14.2; ZZDL now a hold-band re-underwrite exit (reason drivers_failed); ZZBR
+    keep is a D3 qual_shift re-underwrite (thesis ZZBR-2026-12-01-01 v2); near trigger moved to ZZKA;
+    ZZCH ~3.01 sh; real ZZAL trim $172 (~1.27 sh); stress +1.25%; costs $11.01 since inception,
+    February turnover 0, January 5%; sell skill n=0; claims 3 of 98 (95 open) in md and twin; decisions
+    30; triggers fired 6; ZZDL 90-day re-entry May 2 (was Apr 30, wrong); freeze to Mar 1, 2027;
+    unreflected line is now Jan 29's TRIM ZZCH (minor 4). Arithmetic written out under 14.2;
+    test_example_night_obeys_rules added.
+
+Should-fix
+  1 StructuredOutput: S2 allows only a pinned ANALYST_INIT_TOOLS set (expected StructuredOutput,
+    EndConversation if listed); same change to v5's M3 init-event check (BUILD-SPEC 6.2, BUILD-ORDER M3,
+    I6). The fetch-guard half no longer exists.
+  2 PowerShell empty-argument bug: moot, the PowerShell fetch call is removed (the task runs python -I).
+  3 Probe holding every tool: removed with the probe; list_tools needs no tool permission.
+  4 Deterministic fetch: adopted as the only design (above).
+  5 Managed settings parse check before copying, a smoke call after, and a residual-risk line.
+  6 Trap flags out of D2; built-in B-trap sells at a review when present on 3 of the previous 5 runs;
+    still an entry veto. Trigger grammar, kill-criteria text, prompts' built-in ids and pattern updated.
+  7 D3 code half tests hold-band eligibility (meshed <= hold_band, no B6 veto); Q23 says so.
+  8 Meshed rank: feed place used in meshed mode whatever the read's currency; permutation asserted, else
+    meshed_ignored_tonight (places_not_a_permutation).
+  9 Rules-by-book table; same hard-filing-flag exits in every trading book; shadows keep when the code
+    half passes; shadows and MECH_TOP20 fill on the same nights as AGENT during the initial build.
+  10 Power table relabelled (35/42 months is the 95% minimum track record, about 50% power; about 78
+    months at power 0.8, recomputed: the review's 77 omits the +1 term); 153 for 60%; 36 years; N
+    defined once in 10.5.
+  11 Decision record: claims are {kind, p, ref, trigger_id} objects; decided_on and graded_against added;
+    twin decisions get their own schema (log_decision) in schemas\log.json.
+  12 detail_files values parsed as URLs; set must equal the glob or NO_RUN (detail_files_mismatch); I1
+    fixture uses the ./name?v=hash form.
+  13 Feed falsifiers carry checkable; test_feed_shape checks it.
+  14 Shared-cap statements say "outside the Test 1 weeks" (START-HERE, BUILD-SPEC 7.3, INVESTOR-SPEC 2.2, 13).
+  15 yfinance/curl_cffi limit stated in INVESTOR-SPEC 15.1, 15.3 and 18; I3 takes hosts from curl_cffi's
+    verbose log.
+  16 --max-turns gone with the session; the program has a call cap (2 + 4 x accounts + 1) and a 5-minute
+    timeout; test_fetch_calls_cover_accounts.
+
+Minor
+  1 history.excluded[].date. 2 {{HOLDINGS}} slot in the system prompt. 3 Agent account found by the
+  returned type field (test_agent_account_found_by_type). 4 Done with must-fix 5. 5 "outside ranks 1-30"
+  in WHATS-NEW-V6. 6 DataArtifacts trailing-comma and existing-apostrophe note. 7 "Q14-Q30 (Q31 is a
+  notice)". 8 rh-guard hook timeout 60 s. 10 Monthly check of -RunLevel Limited.
+  9 Partly: judge_design values renamed to two_plus_adaptive_third / four_runs (BUILD-SPEC,
+  EVALUATION-SPEC) and one prose alias list neutralised. Family aliases remain where they are CLI
+  configuration values (MODEL_ALIASES, the stage table, rulebook analyst.alias) and in v5 prose that
+  names stages by alias, and in background-plan-v3.md (historical, unchanged since v5); no version ids
+  anywhere.
