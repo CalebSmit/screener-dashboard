@@ -1,23 +1,14 @@
-# Morning Brief - Tuesday 29 December 2026, 01:33
+# Morning Brief - Tuesday 29 December 2026, 06:50
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
-
-## Coming up, only you can do it: the Claude CLI login runs out 2026-12-30 20:32 (in 1 days)
-
-The code sessions run through the Claude Code CLI on this PC, and its login
-lasts about 30 days. When it runs out, every scheduled session fails within
-seconds until you sign in again. Doing it early loses nothing - open a
-terminal on the PC and run:
-
-    claude.cmd auth login
 
 ## At a glance
 
 | | |
 |---|---|
-| Data run (2 AM) | **completed** - last ran today |
-| Code session (latest) | **failed** - last ran today |
+| Data run (2 AM) | **failed** - last ran today |
+| Code session (latest) | **held back by its gates (work kept on its branch, not on main)** - last ran today |
 | Dashboard data from | 2026-12-29 01:04 |
 | Stocks scored | 498 |
 | With a price | 498/498 |
@@ -27,10 +18,6 @@ terminal on the PC and run:
 | Shipped to readers | 5 commit(s) changed what a reader sees, 2 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 6 of 8 needed at the 1m horizon (78 rows, but overlapping windows are not independent; 210 rows across all horizons), newest 1m run date 2026-11-27 (32 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 463/463 within 0.5%; operating cash flow 447/450 within 0.5%; net income 435/461 within 0.5%; market value 447/485 within 5%; 41 scored a quarter behind a filing over 30 days old; 2 with no filing in the cache for 165 days; filings cached 0 days ago - **see the ATTENTION note below** |
-| Top 25, worth a look | HST (#2: net income 1.29x after-tax operating income); BBY (#4: a period behind its filings); CF (#5: net income 15% off the filing); DXCM (#6: operating cash flow 36% off the filing); PSX (#9: net income 1.28x after-tax operating income); MU (#10: revenue 27% off the filing, a period behind its filings); EXPE (#11: equity 6.2% of assets); ES (#12: a period behind its filings); NTAP (#25: a period behind its filings) |
-| Data run timing | **21 min** total; slowest `fetch.tickers` 668 s, `snapshot` 243 s, `fetch.retry` 120 s; **36 tickers rate-limited** |
-| Code-session login | **runs out 2026-12-30 20:32 (in 1 days)** |
 | Context coverage | options usable 0/498 (498 quotes-closed) - insider from SEC 498/498 - earnings variability 437 |
 
 ## Coming up
@@ -42,13 +29,20 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
 ## Things that needed attention
 
-- ATTENTION - CLI LOGIN EXPIRES 2026-12-30 20:32 (in 1 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
-- git pull --ff-only failed - main diverged locally. Resolve by hand.
-- Could not fast-forward local main to the published brief: hint: Diverging branches can't be fast-forwarded, you need to either:
+- GATE 1 tests: FAIL (=========================== short test summary info =========================== FAILED tests/test_page_shell.py::test_a_slow_payload_is_said_to_be_loading_and_the_note_leaves_when_it_lands 1 failed, 4983 passed, 13 skipped, 413 warnings in 282.94s (0:04:42))
+- full output: C:\Users\smitc\OneDrive\Documents\Screener\logs\nightly-2026-12-29_060000.gate1.txt
+- GATE 1 attribution: 1 new, 0 inherited from a main that was already red.
+- new: tests/test_page_shell.py::test_a_slow_payload_is_said_to_be_loading_and_the_note_leaves_when_it_lands
+- GATE 5 note: ENGINE CHANGED since run f2a81806952d was scored (sec_fundamentals.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
+- SHIP GATES FAILED: tests. Not merging.
+- Work pushed to nightly/2026-12-29 for inspection. origin/main verified clean (reverted if the earlier push had reached it).
+- Run finished with failing gates - see above.
 
 ## What changed in the repo
 
+- `e42b225 log: 2026-12-29 owner-run - after the merge: the 01:04 data run published`
+- `8445375 brief: data run 2026-12-29`
 - `97954b0 data: screener run 2026-12-29 - 498 scored, top: APA HST EG BBY CF`
 - `8094203 log: 2026-12-29 owner-run - both loops stood down all of 12-28 on an unpushed merge; repaired, push now retries; lab test race fixed`
 - `a5de516 lab test: wait for the chart to stop being redrawn before tapping it`
@@ -58,7 +52,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `e9ed9f9 brief: code session 2026-12-28-midday - SESSION DID NOT RUN`
 - `0c0aa48 brief: code session 2026-12-28 - SESSION DID NOT RUN`
 - `1c8c121 brief: data run 2026-12-28`
-- `0601d10 log: 2026-12-27 13:00 - AMZN's fiscal year dated from 10-Q TTM columns; fixed in both readers`
 
 ## The session's own account
 
@@ -96,6 +89,8 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 > 1. If the health line names a branch whose run log ends "Push to main failed 5 times", merge it into your branch first (`prompts/nightly.md`).
 > 2. The 12-27 13:00 entry's Next 1 and 2, on the first published run of 2026-12-29.
 > 3. Page tests that time out or lose a node under the parallel gate have now cost a run or a gate on 12-23, 12-24 and 12-29. Each was fixed where it broke. A session with nothing better could list every browser test that acts on a chart or a row by position straight after a load and give them the same "at rest" wait.
+> 
+> **After the merge (01:35).** Merged `f2c5bbb`, tag `good/2026-12-29-owner-push-retry`. Reran the data loop at 01:04 (`logs/datarun-2026-12-29_010404.log`, run `f2a81806952d`): HEALTH: PASS, PUBLISHED CLAIMS: PASS (2,627 passed, 1 skipped), signals written (40 names, 8 gates), published 01:30, "Live site: serving this run", "Data loop complete" 01:33. So 2026-12-29 has its run and the 02:00 task will find the day done. It is the first published run on the 12-26 and 12-27 engine changes - Next 2 above can start from it. Local `main` = `origin/main`, tree clean, marker removed.
 
 ---
 
