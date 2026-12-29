@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import extract
+from . import extract, settings
 
 
 def _fixture_file(path: Path) -> Path:
@@ -191,6 +191,94 @@ def _cmd_smoke(args) -> int:
     return 0 if report["ok"] and not report["validation_error"] else 2
 
 
+def _read_dir(run_id=None):
+    """The folder of a ``read`` run: the one named, or the newest."""
+    from . import paths
+    if run_id:
+        return paths.RUNS_DIR / run_id
+    found = sorted(p for p in paths.RUNS_DIR.glob("read-*") if p.is_dir()) if paths.RUNS_DIR.exists() else []
+    return found[-1] if found else None
+
+
+def _load_reads(run_dir) -> dict:
+    out = {}
+    for p in sorted((run_dir / "reads").glob("*.json")) if run_dir and (run_dir / "reads").exists() else []:
+        out[p.stem] = json.loads(p.read_text(encoding="utf-8"))
+    return out
+
+
+def _cmd_read(args) -> int:
+    """Full reads of the named tickers, no budgets (milestone 4). A name already read in this run
+    folder is not read again, so a stopped run resumes with ``--run-id``. Exit 3 not signed in,
+    5 usage limit, 4 SEC refused, 2 some names failed."""
+    from datetime import datetime, timezone
+
+    from . import atomic, llm, measure, pack, paths, prompting, stages
+    now = datetime.now(timezone.utc)
+    as_of = args.as_of or f"{datetime.now():%Y-%m-%d}"
+    run_dir = _read_dir(args.run_id) if args.run_id else paths.RUNS_DIR / f"read-{now:%Y%m%dT%H%M%SZ}"
+    tickers = [t.strip().upper() for t in args.tickers.split(",") if t.strip()]
+    done = _load_reads(run_dir)
+    client = llm.ClaudeCodeClient(run_dir=run_dir, log=print)
+    code = 0
+    try:
+        for t in tickers:
+            if t in done and done[t]["entry"]["state"] == "read":
+                print(f"{t}: already read in {run_dir.name}")
+                continue
+            built = pack.build_full(t, as_of, "top25")
+            if built.stopped_early == "sec_refused":
+                print("ATTENTION - SECOND OPINION: SEC refused the requests; stopping")
+                code = 4
+                break
+            print(f"{t}: pack {built.pack.chars:,} chars, {len(built.pack.source_map)} sources, vintage {built.vintage}",
+                  flush=True)
+            result = stages.full_read(built, client, bias_check=args.bias_check, steadiness=args.steadiness,
+                                      read_at_utc=f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}")
+            result["pack_sha256"] = prompting.sha256_text(built.pack.text)
+            result["as_of"] = as_of
+            atomic.write_json_atomic(run_dir / "reads" / f"{t}.json", result)
+            done[t] = result
+            e = result["entry"]
+            calls = sum(s["attempts"] for s in result.get("stage_log") or [])
+            print(f"{t}: {e['state']}" + (f" ({e['reason']})" if e.get("reason") else "")
+                  + f", {calls} calls" + (f", Q {e['q']}, places {e['places']}" if e["state"] == "read" else ""), flush=True)
+    except llm.AuthProblem:
+        print("ATTENTION - SECOND OPINION: Claude Code is not signed in on this PC")
+        return 3
+    except llm.UsageLimitReached:
+        print(f"Usage limit reached; marker written to {client.usage_marker}")
+        return 5
+    finally:
+        client.close()
+    asked = {t: done[t] for t in tickers if t in done}
+    if asked:
+        summary = measure.summarise(asked)
+        summary.update({"date": as_of, "run": run_dir.name, "tickers": tickers, "prompt_version": settings.PROMPT_VERSION,
+                        "bias_check": args.bias_check, "steadiness": args.steadiness,
+                        "cli_version": client.version_line})
+        out = paths.MEASUREMENTS_DIR / f"steadiness-{as_of}.json"
+        atomic.write_json_atomic(out, summary)
+        print(f"READ DONE: {summary['names_read']} of {len(tickers)} read; measures: {out}")
+    failed = [t for t in tickers if t not in done or done[t]["entry"]["state"] != "read"]
+    return code or (2 if failed else 0)
+
+
+def _cmd_status(args) -> int:
+    """``status --cards``: the reads of a ``read`` run as plain text. No calls."""
+    from . import cards
+    run_dir = _read_dir(args.run_id)
+    reads = _load_reads(run_dir)
+    if not reads:
+        print("No reads found. Run: python -m second_opinion read --tickers T1,T2")
+        return 0
+    print(f"Reads of {run_dir.name} ({len(reads)} name(s)); nothing here is published.\n")
+    for _t, r in reads.items():
+        print(cards.render(r["entry"]))
+        print()
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m second_opinion")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -204,6 +292,17 @@ def main(argv=None) -> int:
     p.add_argument("--top", type=int, default=30, help="how many of the published ranking when --tickers is absent")
     p.add_argument("--measure", action="store_true", help="write measurements/section-sizes-<date>.json")
     p.set_defaults(func=_cmd_fetch)
+    p = sub.add_parser("read", help="full reads of some tickers, no budgets; live model calls")
+    p.add_argument("--tickers", required=True, help="comma-separated")
+    p.add_argument("--bias-check", action="store_true", help="two same-order judge repeats in fresh rubric orders")
+    p.add_argument("--steadiness", action="store_true", help="four judge runs on the other alias (section 9.6)")
+    p.add_argument("--as-of", help="YYYY-MM-DD; default today")
+    p.add_argument("--run-id", help="resume a read run by its folder name")
+    p.set_defaults(func=_cmd_read)
+    p = sub.add_parser("status", help="print the reads of the newest read run")
+    p.add_argument("--cards", action="store_true", help="each read as a plain-text card")
+    p.add_argument("--run-id", help="a read run's folder name; default the newest")
+    p.set_defaults(func=_cmd_status)
     p = sub.add_parser("smoke", help="one live model call end to end; prints the call record")
     p.add_argument("--stage", required=True, choices=("lens",))
     p.add_argument("--ticker", required=True)
