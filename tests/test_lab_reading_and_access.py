@@ -76,6 +76,29 @@ def _goto(page, scene: str) -> None:
     page.wait_for_function("!document.querySelector('#lab [aria-busy=\"true\"]')", timeout=WAIT)
 
 
+REST = 400      # ms a chart must go unreplaced: over three of lab.html's 120 ms redraw delays
+
+
+def _chart_at_rest(page, sel: str) -> None:
+    """Return once the chart at `sel` is a node the page has stopped replacing.
+
+    lab.html redraws the open chart 120 ms after any `resize`, and a touch viewport is sent one as
+    the page loads. Measured 2026-12-29, 8 loads of 8: the resize arrives about 125 ms before
+    `_goto` returns and the redrawn chart about 23 ms before it. A test that acts on the chart
+    straight away is 23 ms from holding a node the page is about to throw away - and on a busy
+    machine it lost: the data run of 2026-12-29 was refused on "Element is not attached to the
+    DOM", with every number in it sound. The "paint->red" family in CLAUDE.md: wait for the page,
+    not for luck (`research/measurements/2026-12-29-lab-chart-redraw-after-load.py`).
+    """
+    for _ in range(WAIT // REST):
+        page.wait_for_selector(sel, state="attached", timeout=WAIT)
+        page.evaluate("s => { document.querySelector(s).__atRest = true; }", sel)
+        page.wait_for_timeout(REST)
+        if page.evaluate("s => { const e = document.querySelector(s); return !!(e && e.__atRest); }", sel):
+            return
+    raise AssertionError(f"{sel} was still being redrawn after {WAIT} ms")
+
+
 FONT_WAIT = 20000
 # "in": the stylesheet is applied, at least one face it declares has loaded and none is still on
 # its way. "failed": every face it asked for errored. "none": the page links no web font.
@@ -188,6 +211,7 @@ def test_a_bar_reading_stays_after_a_tap_on_a_touch_screen(browser):
     ctx, page, errors = _page(browser, touch=True)
     try:
         _goto(page, "size-effect")
+        _chart_at_rest(page, "#ch-bars svg")
         page.locator("#ch-bars svg").scroll_into_view_if_needed()
         box = page.locator("#ch-bars svg").bounding_box()
         page.touchscreen.tap(box["x"] + box["width"] * 0.25, box["y"] + box["height"] * 0.6)

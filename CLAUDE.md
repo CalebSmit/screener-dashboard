@@ -273,6 +273,12 @@ save their whole output beside the run log (`logs/nightly-<stamp>.gate1.txt` / `
 `.baseline.txt`), and every later health line names any `origin/nightly/*` branch holding commits
 `main` lacks (`health_numbers.held_back`) - that session's first job. **A red baseline is too** -
 read its transcript first; an unreproducible one is a flake. `tests/test_gate_ordering.py`.
+**A merge whose push never lands is taken back** (2026-12-28: one push that met a dropped connection,
+after every gate had passed, left local `main` ahead; the next brief diverged it and both data runs
+and both code sessions of the day stood down). Five tries a minute apart, then local `main` goes back
+to where it stood - never `--hard` - and the gated work stays on its branch, which the next run pushes
+if it is only on this machine. Both runners now have this rule; keep them level.
+`tests/test_code_push_retry.py`, `tests/test_data_push_retry.py`.
 
 **Gates 1 and 3 cannot see a generator change** - they read the *committed* page, which only a
 full run rewrites. **Gate 5** (`scripts/rehearse_publish.py`, enforced by the runner since
