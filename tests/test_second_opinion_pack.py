@@ -270,6 +270,8 @@ def test_industry_block_rendered_and_counted_in_cap():
     assert "<industry_context>" not in _assemble(sources, industry_lines=[]).text
 
 
-def test_pack_build_is_not_implemented_until_milestone_2():
-    with pytest.raises(NotImplementedError):
-        pack.build("NFP", "2026-12-29", "top25")
+def test_pack_build_takes_only_the_three_modes():
+    # Milestone 2 built it; the whole build is tested in tests/test_second_opinion_build.py.
+    assert pack.MODES == ("top25", "followed", "filings_only")
+    with pytest.raises(ValueError):
+        pack.build("NFP", "2026-12-29", "everything")
