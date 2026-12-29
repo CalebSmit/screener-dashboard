@@ -172,3 +172,46 @@ def test_the_form_is_read_from_the_cover(tenk, tenq):
     assert sec.status == "ok" and sec.text == release.text and sec.chars > 2000
     with pytest.raises(ValueError):
         extract.sections(release, "8-K")
+
+
+def test_a_table_holding_only_a_heading_is_kept_as_the_heading():
+    """Some filers set every Item heading as a two-cell table. Dropped with the tables, no section is found."""
+    def body(n):
+        return "".join(f"<p>Sentence {i} of the section, long enough to be prose and not a pointer.</p>" for i in range(n))
+    html = ("<html><body><p>FORM 10-K</p>"
+            "<table><tr><td>Item&#160;1A.</td><td><b>Risk Factors</b></td></tr></table>" + body(40)
+            + "<table><tr><td>Item 1B.</td><td>Unresolved Staff Comments</td></tr></table><p>None.</p>"
+            + "<table><tr><td>Item 7.</td><td>Management\u2019s Discussion and Analysis</td></tr></table>" + body(40)
+            + "<table><tr><td>Revenue</td><td>1,344.0</td></tr><tr><td>Item 7 total</td><td>9</td></tr></table>"
+            + "<table><tr><td>Item 7A.</td><td>Quantitative and Qualitative Disclosures</td></tr></table><p>None.</p>"
+            + "<table><tr><td>PART II</td></tr></table>"
+            + "<table><tr><td>Item 9A. " + "long cell text " * 20 + "</td></tr></table>"
+            + "</body></html>")
+    doc = extract.html_to_text(html)
+    lines = doc.text.split("\n")
+    assert "Item 1A. Risk Factors" in lines and "Item 7. Management\u2019s Discussion and Analysis" in lines
+    assert "PART II" in lines
+    assert doc.tables_dropped == 2 and doc.text.count(extract.GAP) == 2      # the figures and the long one still go
+    assert "1,344.0" not in doc.text and "long cell text" not in doc.text
+    got = extract.sections(doc, "10-K")
+    assert got["Item 1A"].status == "ok" and got["Item 7"].status == "ok"
+    assert got["Item 1A"].text.startswith("Sentence 0") or "Sentence 0 of the section" in got["Item 1A"].text
+    assert "Unresolved" not in got["Item 1A"].text
+    # A hidden block inside a table never becomes a heading.
+    hidden = "<table><tr><td><script>Item 7. x</script></td><td>12</td></tr></table>"
+    assert extract.html_to_text(hidden).text == extract.GAP
+
+
+def test_a_heading_may_name_its_part_first():
+    body = "".join(f"<p>Sentence {i} of the section, long enough to be prose and not a pointer.</p>" for i in range(40))
+    html = ("<html><body><p>FORM 10-Q</p><p>Part I. Item 1. Consolidated Financial Statements</p><p>Notes.</p>"
+            "<p>Part I. Item 2. Management\u2019s Discussion and Analysis of Financial Condition</p>" + body
+            + "<p>Part I. Item 3. Quantitative and Qualitative Disclosures About Market Risk</p><p>None.</p>"
+            "<p>PART II \u2014 Item 1. Legal Proceedings</p>" + body[:900]
+            + "<p>Part II, Item 1A. Risk Factors</p>" + body + "<p>Part II. Item 2. Unregistered Sales</p></body></html>")
+    got = extract.sections(extract.html_to_text(html), "10-Q")
+    assert [got[k].status for k in ("Part I Item 2", "Part II Item 1", "Part II Item 1A")] == ["ok", "ok", "ok"]
+    assert "Market Risk" not in got["Part I Item 2"].text and "Unregistered" not in got["Part II Item 1A"].text
+    # A sentence that merely mentions a part and an item mid-line is still not a heading.
+    prose = "<p>FORM 10-Q</p><p>See the risks described in Part II, Item 1A. Risk Factors of this report.</p>"
+    assert extract.sections(extract.html_to_text(prose), "10-Q")["Part II Item 1A"].candidates == 0

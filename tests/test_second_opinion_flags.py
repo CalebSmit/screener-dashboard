@@ -74,6 +74,13 @@ def test_material_weakness_and_its_negations():
                 "Controls are not subject to a material weakness."):
         fl, checked = _run(item9a={"status": "ok", "text": neg})
         assert "material_weakness" not in _codes(fl) and checked["material_weakness"] == "checked", neg
+    # The auditor's own standard sentence and the definition are in every Item 9A; neither is a weakness.
+    for boiler in ("Our audit included assessing the risk that a material weakness exists, and testing controls.",
+                   "A material weakness is a deficiency, or a combination of deficiencies, in internal control.",
+                   "Management found no material weaknesses, as defined in the standards."):
+        assert "material_weakness" not in _codes(_run(item9a={"status": "ok", "text": boiler})[0]), boiler
+    both = "Our audit included assessing the risk that a material weakness exists. We identified a material weakness."
+    assert "material_weakness" in _codes(_run(item9a={"status": "ok", "text": both})[0])
     for missing in (None, {"status": "missing", "text": ""}):
         fl, checked = _run(item9a=missing)
         assert checked["material_weakness"] == "not_checked" and "material_weakness" not in _codes(fl)

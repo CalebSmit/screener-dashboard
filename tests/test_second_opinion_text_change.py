@@ -8,6 +8,12 @@ TOPICS = ["Weather events may damage the distribution network", "Fuel cost recov
           "Pension obligations may require more funding", "Storm restoration costs may not be recovered"]
 
 
+MORE = ["Tariffs on imported transformers raise equipment prices", "Wildfire liability could exceed insurance limits",
+        "Labour agreements expire within two years", "Data centre demand forecasts are uncertain",
+        "Nuclear decommissioning funds depend on market returns", "Tax credit rules for solar may be repealed"]
+TWELVE = TOPICS + MORE                             # twelve headings, no two alike
+
+
 def _tenk(titles, lead="b"):
     body = "".join(f"<p><{lead}>{t}</{lead}></p><p>{t.lower()} and the company describes it at length here.</p>"
                    for t in titles)
@@ -68,6 +74,18 @@ def test_few_headings_fall_back_to_paragraph_marks():
     assert tc.rf_added == 2 and tc.rf_removed is None and tc.rf_basis == "paragraphs"
     assert tc.data_gaps == [text_change.HEADINGS_FALLBACK_GAP]
     assert "2 risk-factor paragraphs new against the prior 10-K." in text_change.fact_line(tc)
+
+
+def test_two_years_typeset_differently_fall_back_too():
+    cur = TWELVE[:10]
+    prior = cur[:4] + ["An older heading about something else entirely %s" % w for w in ("alpha", "beta", "gamma")]
+    marks = [{"index": 0, "status": "new"}]
+    d = text_change.rf_diff(cur, prior, marks=marks)            # 6 of 10 unmatched: formatting, not risk
+    assert d["basis"] == "paragraphs" and d["added"] == 1 and d["removed"] is None
+    assert d["data_gap"] == text_change.HEADINGS_FALLBACK_GAP and d["added_titles"] == []
+    ok = text_change.rf_diff(cur, cur[:6] + TWELVE[10:], marks=marks)   # 4 of 10 added: counted as headings
+    assert ok["basis"] == "headings" and ok["added"] == 4 and ok["removed"] == 2
+    assert text_change.rf_diff(cur, cur[:5], marks=marks)["basis"] == "headings"     # exactly half still counts
 
 
 def test_q_update_cases():
@@ -139,16 +157,13 @@ def test_record_reads_both_filings():
     alone = text_change.record(scored, None)
     assert alone.cos_tf_doc is None and alone.data_gaps == ["code: no comparison filing a year earlier"]
     assert alone.rf_10q_updated is False and alone.rf_added is None
-    many = text_change.record(scored, comp, ({"html": _tenk([f"{t} number {i}" for i, t in enumerate(TOPICS * 2)]),
-                                              "item1a": _item1a([f"{t} number {i}" for i, t in enumerate(TOPICS * 2)]),
-                                              "filed": "2026-02-19"},
-                                             {"html": _tenk(["Entirely unrelated heading about nothing %d" % i
-                                                             for i in range(5)]),
-                                              "item1a": _item1a(["Entirely unrelated heading about nothing %d" % i
-                                                                 for i in range(5)])}))
-    assert many.rf_added == 12 and len(many.added_titles) == 5                   # at most five titles are carried
+    many = text_change.record(scored, comp, ({"html": _tenk(TWELVE), "item1a": _item1a(TWELVE), "filed": "2026-02-19"},
+                                             {"html": _tenk(TWELVE[:6]), "item1a": _item1a(TWELVE[:6])}))
+    assert many.rf_added == 6 and many.added_titles == TWELVE[6:11]              # at most five titles are carried
 
 
 def test_extractor_version_unchanged():
-    assert extract.EXTRACTOR_VERSION == "1"        # 4.6 parses bold runs itself; html_to_text was not touched
+    # 4.6 parses bold runs itself and asked for no change to html_to_text. The version is 2 for
+    # another reason, measured on the first live fetch: heading-only tables (test_second_opinion_extract).
+    assert extract.EXTRACTOR_VERSION == "2"
     assert "<b>" not in extract.html_to_text("<p><b>Bold heading here</b> text</p>").text

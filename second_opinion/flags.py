@@ -31,6 +31,12 @@ _GOING = re.compile(r"substantial doubt (about|as to|regarding) (the |its )?(com
 _GOING_NEG = re.compile(r"\b(no|not|did not|does not|without) ", re.I)
 _WEAK = re.compile(r"material weakness(es)?", re.I)
 _WEAK_NEG = re.compile(r"\b(no|not|did not identify|were no|was no|there are no|remediat(ed|ion of)) ", re.I)
+# Sentences every Item 9A carries whether or not there is a weakness: the auditor's description of
+# its own work, and the definition of the term. Measured 2026-12-29: without this, 6 of the top 30
+# were flagged on the auditor's standard sentence alone.
+_WEAK_BOILERPLATE = re.compile(
+    r"risk that a material weakness exists|a material weakness is a (?:control )?deficiency|"
+    r"material weakness(?:es)?,? as (?:that term is )?defined|definition of (?:a )?material weakness", re.I)
 _DISAGREE = re.compile(r"disagreement|reportable event", re.I)
 _DISAGREE_NEG = re.compile(r"\b(no|there were no|there have been no) ", re.I)
 _OFFICER = re.compile(r"chief executive officer|chief financial officer|chief accounting officer|"
@@ -225,7 +231,7 @@ def compute(sel, as_of, texts: dict, *, tenk_text: str | None = None, going_conc
             add("going_concern", "hard", sel.tenk, TEXT["going_concern"], read_this=True)
     if sel.tenk is not None and item9a and item9a.get("status") == "ok" and item9a.get("text"):
         checked["material_weakness"] = "checked"
-        if _unnegated(_WEAK, item9a["text"], _WEAK_NEG, 80):
+        if _unnegated(_WEAK, _WEAK_BOILERPLATE.sub(" ", item9a["text"]), _WEAK_NEG, 80):
             add("material_weakness", "hard", sel.tenk, TEXT["material_weakness"], read_this=True)
     slip = timing_slip(sel.tenq or sel.tenk, comparison)
     if slip:

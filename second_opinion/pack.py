@@ -6,6 +6,7 @@ network and no clock. ``build`` (document selection through SEC) arrives in mile
 """
 
 import hashlib
+import re
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta
 
@@ -113,9 +114,11 @@ def trim(text: str, cap) -> tuple[str, bool]:
     budget = cap - len(GAP) - 4
     if budget <= 0:
         return text[:max(cap, 0)], True
-    paras = paragraphs(text)
+    # A dropped table's own marker stays where it was (decided 2026-12-29): were it lost here, a
+    # quote could run across the removed table and still pass the quote check.
+    paras = [q for q in (x.strip() for x in re.split(r"\n\s*\n", text)) if q]
     joined = "\n\n".join(paras)
-    if len(joined) <= cap:                       # only gap lines and spacing put it over the cap
+    if len(joined) <= cap:                       # only spacing put it over the cap
         return joined, True
     head_room = int(budget * 0.70)
     head_parts, used, i = [], 0, 0
@@ -526,7 +529,7 @@ def build_full(ticker, as_of, mode="top25", *, client=None, published=None, fact
                 got, g = edgar.prepared_remarks(
                     hdr["documents"], lambda name: getattr(docs.clean(rel, name), "text", None))
                 return None if client.stopped else {"record": got, "gaps": g}
-            pr = _json_cache(client.cache_dir / "prepared" / f"{edgar.nodash(rel['accession'])}.json", find_remarks)
+            pr = _json_cache(client.cache_dir / "prepared" / f"{edgar.nodash(rel['accession'])}__x{EXTRACTOR_VERSION}.json", find_remarks)
             pr = pr or {"record": None, "gaps": []}
             gaps += [g for g in pr["gaps"] if g not in gaps]
             if pr["record"]:
@@ -566,7 +569,7 @@ def build_full(ticker, as_of, mode="top25", *, client=None, published=None, fact
             tc = text_change.record(shape(scored, scored_rec, s_doc),
                                     shape(comparison, comp_rec, c_doc) if comp_rec else None, pair)
             return tc.as_dict()
-        tc_rec = _json_cache(client.cache_dir / "text_change" / f"{edgar.nodash(scored['accession'])}.json", make_tc)
+        tc_rec = _json_cache(client.cache_dir / "text_change" / f"{edgar.nodash(scored['accession'])}__x{EXTRACTOR_VERSION}.json", make_tc)
         if tc_rec:
             tc = text_change.TextChange(**tc_rec)
             out.text_change, out.text_change_line = tc, text_change.fact_line(tc)
@@ -590,7 +593,7 @@ def build_full(ticker, as_of, mode="top25", *, client=None, published=None, fact
             return "\n\n".join(p for p in parts if p) or None
 
         def scan_text(f, with_release):
-            path = client.cache_dir / "flag_text" / f"{edgar.nodash(f['accession'])}.json"
+            path = client.cache_dir / "flag_text" / f"{edgar.nodash(f['accession'])}__x{EXTRACTOR_VERSION}.json"
             def make():
                 text = read(f, with_release)
                 return None if (text is None and client.stopped) else {"text": text}

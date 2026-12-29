@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass
 from html.parser import HTMLParser
 
-EXTRACTOR_VERSION = "1"
+EXTRACTOR_VERSION = "2"      # 2: heading-only tables kept as lines; "Part I. Item 1A." headings read
 GAP = "[[GAP]]"
 
 _DROP = {"script", "style", "head", "ix:header", "ix:hidden"}
@@ -19,6 +19,8 @@ _VOID = {"br", "hr", "img", "meta", "link", "input", "area", "base", "col", "emb
 _BLOCK = {"p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "section", "article",
           "ul", "ol", "dt", "dd"}
 _DISPLAY_NONE = re.compile(r"display\s*:\s*none", re.IGNORECASE)
+HEADING_TABLE_MAX = 160
+_HEADING_TABLE = re.compile(r"(?:part\s+[ivx]+\b|item\s+\d{1,2}[a-c]?\b)", re.IGNORECASE)
 _FURNITURE = re.compile(r"^\s*(?:\d{1,3}|Table of Contents|Page \d+(?: of \d+)?)\s*$", re.IGNORECASE)
 
 
@@ -37,6 +39,8 @@ class _Cleaner(HTMLParser):
         self.out: list[str] = []
         self.tables_dropped = 0
         self._skip: list[str] = []
+        self._table_at: int | None = None            # where the open table's gap marker sits in ``out``
+        self._table_text: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         if self._skip:
@@ -45,6 +49,7 @@ class _Cleaner(HTMLParser):
             return
         if tag == "table":
             self.tables_dropped += 1
+            self._table_at, self._table_text = len(self.out), []
             self.out.append(f"\n\n{GAP}\n\n")
             self._skip.append(tag)
             return
@@ -61,6 +66,15 @@ class _Cleaner(HTMLParser):
             if tag in self._skip:                    # close through any unclosed children
                 while self._skip.pop() != tag:
                     pass
+            if not self._skip and self._table_at is not None:
+                # A table that holds nothing but a section heading ("Item 1A." in one cell, "Risk
+                # Factors" in the next) is layout, not figures: keep the heading as a line. Measured
+                # 2026-12-29: 3 of the top 30 set every Item heading this way and had no sections.
+                heading = re.sub(r"\s+", " ", " ".join(self._table_text)).strip()
+                if len(heading) <= HEADING_TABLE_MAX and _HEADING_TABLE.match(heading):
+                    self.out[self._table_at] = f"\n\n{heading}\n\n"
+                    self.tables_dropped -= 1
+                self._table_at = None
             return
         if tag in _BLOCK:
             self.out.append("\n")
@@ -71,13 +85,17 @@ class _Cleaner(HTMLParser):
             self.handle_endtag(tag)
 
     def handle_data(self, data):
+        if self._skip and self._skip[0] == "table" and not (set(self._skip) & _DROP) \
+                and sum(map(len, self._table_text)) <= HEADING_TABLE_MAX:
+            self._table_text.append(data.replace("\xa0", " "))
         if not self._skip:
             # A line break inside running HTML text is only white space; block tags make the lines.
             self.out.append(re.sub(r"\s+", " ", data.replace("\xa0", " ")))
 
 
 def html_to_text(html: str) -> Document:
-    """Clean prose from a filing's HTML. Tables become one ``[[GAP]]`` line each."""
+    """Clean prose from a filing's HTML. Tables become one ``[[GAP]]`` line each, except a
+    table that holds only a section heading, which is kept as that heading."""
     parser = _Cleaner()
     parser.feed(html or "")
     parser.close()
@@ -116,7 +134,8 @@ RELEASE_FORM = "8-K EX-99.1"
 RELEASE_FLOOR = 2000
 FORMS = ("10-K", "10-KT", "10-Q", RELEASE_FORM)
 
-_ANCHOR = r"(?im)^[ \t]*"
+# A heading starts its line; some filers write the part first ("Part I. Item 1A. Risk Factors").
+_ANCHOR = r"(?im)^[ \t]*(?:part[ \t]+[ivx]+[ \t]*[.,:\u2013\u2014-]?[ \t]*)?"
 _INCORPORATED = re.compile(r"incorporated\s+(herein\s+)?by\s+reference", re.IGNORECASE)
 _REFERS_TO_10K = re.compile(r"annual\s+report\s+on\s+form\s+10-k", re.IGNORECASE)
 
@@ -212,14 +231,24 @@ def paragraphs(text: str) -> list[str]:
 def item1a_marks(current_text: str, prior_text: str) -> list[dict]:
     """One mark per current Item 1A paragraph: new, changed or same against the prior 10-K."""
     prior = paragraphs(prior_text)
+    unchanged = set(prior)
     marks = []
     for i, cur in enumerate(paragraphs(current_text)):
-        best = None
+        best = 1.0 if cur in unchanged else None
+        # autojunk=False is required: with the default an edited paragraph reads as new.
+        sm = difflib.SequenceMatcher(None, autojunk=False)
+        sm.set_seq1(cur)                         # the order matters: ratio(a, b) is not always ratio(b, a)
         for old in prior:
+            if best == 1.0:
+                break
             if abs(len(old) - len(cur)) > LENGTH_WINDOW * len(cur):
                 continue
-            # autojunk=False is required: with the default an edited paragraph reads as new.
-            r = difflib.SequenceMatcher(None, cur, old, autojunk=False).ratio()
+            sm.set_seq2(old)
+            # Two cheap upper bounds first: a paragraph that cannot beat the best so far is skipped.
+            # The result is the same; a large Item 1A takes seconds instead of a minute.
+            if best is not None and (sm.real_quick_ratio() <= best or sm.quick_ratio() <= best):
+                continue
+            r = sm.ratio()
             if best is None or r > best:
                 best = r
         if best is None or best < NEW_BELOW:

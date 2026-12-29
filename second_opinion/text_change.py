@@ -20,6 +20,7 @@ _NO_CHANGE = re.compile(r"no material changes|have not been any material changes
 _GAP_MARK = "[[GAP]]"                                # extract.GAP, the line a dropped table leaves
 HEADINGS_FALLBACK_GAP = "code: Item 1A headings not parsed; paragraph marks used"
 MAX_ADDED_TITLES = 5
+MAX_CHURN = 0.5
 
 
 def _tokens(text: str) -> list[str]:
@@ -111,6 +112,12 @@ def rf_diff(cur: list[str], prior: list[str], thresh: float | None = None, *, ma
                 "data_gap": HEADINGS_FALLBACK_GAP}
     added_titles = [t for t in cur if _best(t, prior) < thresh]
     removed = [t for t in prior if _best(t, cur) < thresh]
+    if len(added_titles) > MAX_CHURN * len(cur) or len(removed) > MAX_CHURN * len(prior):
+        # More than half the headings "changed": the two years were typeset differently, and the
+        # count would be of formatting. Measured 2026-12-29 (one of the top 30 read 75 added, 31 removed).
+        added = sum(1 for m in (marks or []) if m.get("status") == "new") if marks is not None else None
+        return {"added": added, "removed": None, "total": len(cur), "added_titles": [], "basis": "paragraphs",
+                "data_gap": HEADINGS_FALLBACK_GAP}
     return {"added": len(added_titles), "removed": len(removed), "total": len(cur),
             "added_titles": added_titles, "basis": "headings", "data_gap": None}
 

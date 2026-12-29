@@ -140,6 +140,16 @@ def test_trimming_keeps_whole_paragraphs_around_one_gap():
         assert len(pack.trim(text, cap)[0]) <= cap
 
 
+def test_a_trim_keeps_each_table_marker_in_its_place():
+    paras = [f"Paragraph {i:02d}. " + "filler " * 12 + "end." for i in range(40)]
+    paras.insert(1, GAP)                                               # a table sat between paragraphs 0 and 1
+    out, trimmed = pack.trim("\n\n".join(paras), 1000)
+    assert trimmed and len(out) <= 1000 and out.count(GAP) == 2
+    assert out.startswith(f"{paras[0]}\n\n{GAP}\n\n{paras[2]}")
+    across = paras[0][-30:] + " " + paras[2][:30]
+    assert quotes.verify(across, out).ok is False                      # a quote cannot run across the table
+
+
 def test_a_trim_is_recorded_as_a_code_data_gap():
     text = "\n\n".join(f"Paragraph {i:03d}. " + "filler " * 40 + "end." for i in range(60))
     p = _assemble([_src("10-K Item 3", text, form="10-K", filed="2026-02-19")])
