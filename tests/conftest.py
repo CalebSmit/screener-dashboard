@@ -58,3 +58,37 @@ def sample_universe_df():
         {"Ticker": "AMT", "Company": "American Tower", "Sector": "Real Estate"},
         {"Ticker": "LIN", "Company": "Linde PLC", "Sector": "Materials"},
     ])
+
+
+# ---------------------------------------------------------------------------
+# The second opinion (plan/second-opinion/BUILD-SPEC.md section 2, invariant I7)
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="session")
+def _so_absent_dir(tmp_path_factory):
+    """One empty folder per test session for the paths the fixture below swaps in."""
+    return tmp_path_factory.mktemp("so_latest")
+
+
+@pytest.fixture(autouse=True)
+def _second_opinion_reads_nothing_real(monkeypatch, _so_absent_dir):
+    """No test reads this PC's real ``latest.json``, the tracked daily logs or the investor feed.
+
+    The evening job writes ``data/second_opinion/latest.json`` on the owner's PC and nowhere
+    else, so a test that read it would pass or fail on something no commit changed (CLAUDE.md
+    settled row "premise->red"). A test that needs one passes its own path explicitly.
+    """
+    from second_opinion import paths as so_paths
+    from second_opinion import settings as so_settings
+
+    latest = _so_absent_dir / "absent.json"
+    log_dir = _so_absent_dir / "log"
+    feed_dir = _so_absent_dir / "feed"
+    log_dir.mkdir(exist_ok=True)
+    feed_dir.mkdir(exist_ok=True)
+    monkeypatch.setattr(so_paths, "LATEST", latest)
+    monkeypatch.setattr(so_paths, "LOG_DIR", log_dir)
+    monkeypatch.setattr(so_paths, "FEED_DIR", feed_dir)
+    monkeypatch.setattr(so_settings, "FOLLOW_FILE", str(_so_absent_dir / "followed-absent.json"))
+    yield
+    latest.unlink(missing_ok=True)

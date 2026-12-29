@@ -1,0 +1,114 @@
+"""Every tunable of the second opinion (plan/second-opinion/BUILD-SPEC.md section 15.1).
+
+Tracked, not an engine file, and deliberately not a ``config.yaml`` key: nothing here may move
+``kpis.methodology_version``. After the pre-registration (milestone 10) a change to ``WEIGHTS``,
+``PLACES_SCALE``, ``PLACES_CAP``, ``MIN_USABLE_DIMS``, ``EFFORT``, ``JUDGE_DESIGN``,
+``MODEL_ALIASES``, ``PINNED_MODELS``, ``SECTOR_PERCENTILES`` or any prompt needs a new registry
+entry (EVALUATION-SPEC.md).
+"""
+
+PROMPT_VERSION = "v1-draft"          # "v1" when frozen (milestone 9); any prompt/schema edit bumps it
+PUBLISH_VIEW = False                 # True only on the owner's word (OPEN-QUESTIONS.md Q1)
+REORDER_HIDDEN = False               # set True only by the pre-registered hide rule (EVALUATION-SPEC.md)
+TRACKED_SINCE = None                 # ISO date of the first published night
+
+MODEL_ALIASES = {"news": "haiku", "lens": "haiku", "support": "haiku",
+                 "advocate": "sonnet", "plain_judge": "sonnet", "judge": "opus", "prior": "opus"}
+#                                      "prior" always equals the judge's alias (a test pins it)
+EFFORT = {"news": "low", "lens": "low", "support": "low", "advocate": "medium",
+          "plain_judge": "medium", "prior": "medium", "judge": "high"}   # --effort per stage; in the registry
+JUDGE_DESIGN = "two_plus_adaptive_third"   # or "four_runs" (Option A); milestone 4 decides (9.6)
+
+
+def max_calls_per_read() -> int:
+    """Worst case of one full read without retries (the 7.3 start guard)."""
+    return 13 if JUDGE_DESIGN == "four_runs" else 12
+
+
+ALLOWED_HELPER_FAMILIES = ()         # milestone 3 fills only if a normal call reports a helper model (6.3)
+PINNED_MODELS: dict[str, str] = {}   # stage -> exact model id, filled from the CLI's reported model at
+#                                      milestones 3 and 4; never typed from memory; in the registry
+NORMAL_TERMINAL_REASONS = {None}     # milestone 3 adds the observed success value
+CLI_MIN_VERSION = None               # milestone 3 copies the documented minimum; below it, refuse (cli_too_old)
+CALL_TIMEOUT_S = 600
+CONCURRENCY = 2
+NIGHT_CALL_CAP_TOTAL = 150           # one cap shared with the paper investor's own job (7.3)
+INVESTOR_CALLS_RESERVED = 20         # the investor's cap, mirrored here only for the budget test
+MAX_CALLS_PER_NIGHT = 130            # top-25, followed and evaluation-track work
+TOP25_CALL_BUDGET = 96               # full top-30 reads take from here first
+FOLLOW_CALL_BUDGET = 24              # followed-name reads (17.4), two reads a night at most
+FOLLOW_MAX = 20                      # followed names outside ranks 1-30; held first, then watch, in file order
+FOLLOW_FILE = None                   # path to the investor's followed.json, from settings.local.json; None = no list
+FEED_CODE_STALE_HOURS = 30           # code fields older than this count as not checked (17.3)
+SKEW_ALERT_SHARE = 0.80              # 7.4
+PREPARED_REMARKS_CAP = 15_000        # 4.2 rule 6; the SECTION_CAPS entry repeats it
+PREPARED_REMARKS_PATTERN = (r"prepared remarks|CFO commentary|shareholder letter|letter to shareholders"
+                            r"|supplemental|transcript")
+EVAL_READS_PER_NIGHT = 8
+TEST1_FILINGS_PER_NIGHT = 0          # 0 = Test 1 off; milestone 10 sets 30 after pre-registration
+TIME_BUDGET_S = 9600                 # stop starting work after 2h40m (task limit 3h)
+TOP_N_READ = 30
+TOP_N_SHOWN = 25
+REREAD_MIN_DAYS = 7
+FRESH_HOURS = 36
+
+WEIGHTS = {"business_quality": .25, "financial_strength": .15, "risk_red_flags": .20,
+           "fundamental_momentum": .20, "capital_allocation": .20}
+PLACES_SCALE = 2.5
+PLACES_CAP = 5
+MIN_USABLE_DIMS = 3
+
+PACK_CAP_CHARS = 160_000             # milestone 2 sets from measurement
+SECTION_CAPS = {                     # table 5.2; keys are the pack's order keys; None = never trimmed
+    "facts": None, "text_change": None, "10-Q Part I Item 2": 40_000,
+    "10-K Item 1A added_headings": 2_000, "10-K Item 1A new_changed": 30_000,
+    "Release": 25_000, "Prepared remarks": 15_000, "10-K Item 7": 40_000, "10-Q Part II Item 1A": 10_000,
+    "10-K Item 9A": 8_000, "10-K Item 3": 8_000, "10-Q Part II Item 1": 8_000,
+    "10-K Item 1A unchanged": 20_000, "10-K Item 1": 15_000, "insider": None,
+}                                    # milestone 2 sets the numbers from measurement, keeps the keys
+
+SEC_ARCHIVE_MIN_INTERVAL_S = 1.0
+SEC_REFUSAL_PAUSE_S = 600
+NEWS_DOMAINS: tuple = ()             # milestone 5 fills (10.2)
+NEWS_COMMON_WORD_TICKERS: tuple = ()  # milestone 5 fills (10.2)
+NEWS_GAP_S = 6
+NEWS_MAX_PER_NAME = 20
+INSIDER_WINDOW_DAYS = 90
+INSIDER_MIN_VALUE_USD = 25_000
+USAGE_MARKER_HOURS = 24
+LOCK_STALE_HOURS = 4
+SECTOR_PERCENTILES = False           # 4.5; turning on needs a new registry entry
+TEXT_CHANGE_HEADING_RATIO = 0.80
+TEXT_CHANGE_MIN_HEADINGS = 5
+Q_UPDATE_MAX_CHARS = 1_500
+COMMENT_TOPIC_WORDS = {"revenue_recognition": "revenue recognition", "non_gaap": "non-GAAP measures",
+                       "segments": "segment reporting", "impairment": "impairment",
+                       "liquidity": "liquidity or going concern", "other": "other matters"}   # 10.1 flag text
+TIMING_SLIP_LAG_DAYS = 10
+TIMING_SLIP_SCHEDULE_DAYS = 7
+REGULATOR_SCAN_DAYS = 90
+FALSIFIER_METRICS = ("revenue_growth_yoy", "operating_margin", "net_income", "operating_cash_flow",
+                     "free_cash_flow", "net_debt", "cash", "diluted_shares", "dividends_paid",
+                     "accruals_to_assets", "cash_conversion", "not_checkable")   # same list as the schema enum
+EVENT_SOURCES = {"cms_coverage": True, "fedreg": True, "openfda": True, "sec_8k_scan": True,
+                 "cpsc": False,           # on only on the owner's yes (OPEN-QUESTIONS Q11)
+                 "catastrophe": False}    # optional insurer line (Q12)
+EVENTS_TIME_BUDGET_S = 120
+EVENTS_HOST_GAP_S = 1.0
+EVENTS_WINDOW_DAYS = 90
+EVENTS_MAX_LINES = 3
+RECORD_URL_PREFIXES = ("https://www.cms.gov/medicare-coverage-database/",
+                       "https://www.federalregister.gov/documents/",
+                       "https://www.cpsc.gov/Recalls/")   # openFDA's page prefix is added at milestone 6
+NHC_STORMS_URL = "https://www.nhc.noaa.gov/CurrentStorms.json"   # milestone 6 confirms it live
+OPENFEMA_CREDIT = ("This product uses the Federal Emergency Management Agency's OpenFEMA API, "
+                   "but is not endorsed by FEMA.")          # required wording (10.5)
+FIRM_RULES = {"thin_min_usable": 3, "thin_contested": 2, "mixed_one_apart": 2, "mixed_dropped_share": 1 / 3}
+AGREE_HIGH = 67
+AGREE_LOW = 33
+READ_LEAN = 0.5
+LEDGER_MIN_NIGHTS = 10
+LEDGER_ROWS = 10
+PRIOR_CORR_ALERT = 0.6
+POSITION_EFFECT_ALERT = 0.3
+FALSIFIER_NOT_CHECKABLE_ALERT = 0.5
