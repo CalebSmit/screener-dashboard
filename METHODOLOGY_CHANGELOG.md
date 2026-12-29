@@ -6141,6 +6141,14 @@ the family reads the same family).
 
 **Applied by:** weekend morning session (manual), deciding the proposal a different session wrote.
 
+**Confirmed on the page (2026-12-29, the first published run under the change, `97954b0` against
+`4fdba2e`; `research/measurements/2026-12-29-first-run-under-revenue-reader-changes.py`):** DTE and
+XEL have revenue and have left `revenue_source.left_out`; NEE's revenue growth 9.46% -> 1.68%, SRE's
+9.94% -> 1.27%, as predicted. Ranks after four sessions of prices: DTE #304 -> #363, XEL #456 ->
+#451, NEE #446 -> #450, SRE #481 -> #485, DUK #61 -> #57, AWK #240 -> #238. *Exposure observation
+(the two pages read different sessions, so market moves are in it; the change-alone figure above
+stands):* composite vs Growth -0.045 -> -0.054, Momentum -0.016, every other category within 0.012.
+
 **Rollback:** revert commit `bdd90a9` and this entry's commit.
 
 ## 2026-12-27 (13:00) - The filed-revenue reader's "latest fiscal year" is one a 10-K reported
@@ -6182,4 +6190,47 @@ two readers equal.
 **Applied by:** weekend 13:00 session (manual). A defect fix with a pre-registered check against an
 independent source, not a proposal: the rule is the reader's own `_annual_report` test, applied once more.
 
+**Confirmed on the page (2026-12-29, `97954b0`):** AMZN has 3-year revenue growth 11.73%, Beneish
+-2.594, operating leverage 1.341 and Piotroski 5 (from 4), as predicted; rank #470 -> #472, with
+four sessions of prices in between. Exposure: see the entry above (one observation for both).
+
 **Rollback:** revert this entry's commit and the reader commit before it.
+
+## 2026-12-29 - Data source: the weekly SEC refresh reads a successor registrant's predecessor (Sysco)
+**Area:** `sec_fundamentals.refresh_companyfacts`, the cache of filed figures. While the 2026-12-10
+revenue switch is on, that cache is where every stock's revenue comes from (`revenue_growth`,
+`revenue_cagr_3yr`, `ev_sales`, `beneish_m_score`, Piotroski's revenue signals), and it also feeds the
+weight-0 `earnings_variability`. No weight, formula, metric or threshold changed.
+
+**Changed:** a sourced table, `PREDECESSOR_REGISTRANTS` (today SYY -> Sysco Corp, CIK 96021). For a
+listed ticker in it, the refresh also reads the predecessor's periodic facts, but **only those filed
+before the listed registrant's own first periodic filing**, so the entry retires itself once the
+successor reports. A ticker whose registrant has no 10-K or 10-Q and no entry is named in the
+refresh's log.
+
+**Evidence (a documented failure on the live page;
+`research/2026-12-29-a-ticker-moved-to-a-successor-registrant.md`):** the SEC's ticker file gave SYY
+to Sysco Holdings Corp (CIK 2134688), a new holding company with no 10-K or 10-Q. Every report to date
+is under Sysco Corp. The 2026-12-29 00:18 refresh read the new registrant alone, and Sysco left the
+cache. Its four revenue metrics, Beneish and earnings variability went empty and its F-score fell 6 -> 5,
+and it moved **#279 -> #218** for a change in the registry, not the business. Backtest v2 joins
+predecessor registrants' filings for the same reason (2026-10-24, `backtest_v2._load_facts`): they are
+the company's own reports, public at the time. The co-registrant rule of 2026-11-18 cannot see this case
+(there is no gap in a record that does not exist, and the holding company is on none of the filings).
+
+**Expected effect:** from the 2026-12-30 run. SYY's filed revenue fields from the repaired cache
+equal the 2026-12-25 run's in 11 of 11 fields (`research/measurements/2026-12-29-syy-filed-revenue-check.py`),
+so its scores return to what the same filings gave before the ticker moved. It should rank near its
+pre-move position, moved only by prices. It leaves `revenue_source.left_out` and the filings note's
+no-recent-filing list (which then names C alone, the known Citigroup gap). No other stock's input moves:
+the cache was repaired by appending SYY's 5,546 rows, with all 2,440,226 others checked unchanged
+(rule 11, `research/measurements/2026-12-29-install-syy-predecessor-facts.py`).
+
+**Validated by:** `tests/test_sec_fundamentals.py` (six tests: read while the successor has no reports;
+cut off where it starts; an unexplained empty registrant named and no predecessor asked for; a
+reporting one not named; a failed predecessor request harmless; every entry cites its CIK).
+
+**Applied by:** Tuesday 06:00 session (manual). A defect fix, not a proposal.
+
+**Rollback:** revert this entry's commit and the `sec_fundamentals.py` commit before it; the cache's
+SYY rows are then dropped by the next weekly refresh.
