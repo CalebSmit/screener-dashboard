@@ -32,6 +32,9 @@ data/measurements/
 # Option quotes, collected after the close because the source serves none at 02:00 and read back
 # by the run (2026-10-09). Rebuilt by scripts/refresh-option-quotes.ps1; never worth committing.
 data/options/
+# The second opinion: filing caches, model call logs and the nightly read, written by the evening job.
+# Ignored so the 02:00 run cannot stash it with git stash push -u; never committed.
+data/second_opinion/
 
 # Local SSL CA bundle (machine-specific, e.g. Avast/AV TLS interception root)
 .certs/
