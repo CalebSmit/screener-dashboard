@@ -267,6 +267,8 @@ def _cmd_read(args) -> int:
 def _cmd_status(args) -> int:
     """``status --cards``: the reads of a ``read`` run as plain text. No calls."""
     from . import cards
+    if hasattr(sys.stdout, "reconfigure"):          # filings use curly quotes; a Windows pipe is not UTF-8
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     run_dir = _read_dir(args.run_id)
     reads = _load_reads(run_dir)
     if not reads:

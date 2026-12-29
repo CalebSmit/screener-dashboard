@@ -17426,3 +17426,55 @@ Owner said: "Please keep working, do whatever you think is best", in reply to "g
 ### Next
 1. **Scheduled sessions:** nothing here is yours; this branch is owner-run.
 2. **Owner:** the CLI login ends 2026-12-30 20:32 - renew it before milestone 4. Say whether milestone 4 should go ahead.
+
+## 2026-12-29 (owner-run, 13:10-14:40) - The second opinion, milestone 4: the full read, live on six names; the judge design kept; on branch `second-opinion` (not pushed, not merged)
+
+Owner said: "Keep working and improving!!", in reply to "go ahead with milestone 4, the full read on the six trial names?". Read as: milestone 4 of track M. Still no push, no merge, no scheduled-task change, `PUBLISH_VIEW` `False`, track I not started.
+
+**Health (rule 8, all five):** last code session ran? **yes, and it shipped** (`logs/nightly-2026-12-29_130000-midday.log` ends "shipped to main", gate 1 at 4,984 passed; it started at 13:00, before this session's marker went back up at 13:10). Data loop published? **yes** (the 01:04 run; `logs/datarun-2026-12-29_020000.log` found the day done). Evidence base at `1m`: **78 rows, newest 2026-11-27 (32 days, bound 40), 6 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab** (opened 2026-10-12, 78 days; last advanced 11 days ago, bound 21); also open 0.14 (76 days). Shipped to readers, last 7 days: **4 commits, 2 methodology changes** (this branch ships nothing to readers).
+**Tests:** before **5,291 passed, 13 skipped, 0 failed**; after **5,363 passed, 13 skipped, 0 failed** (72 new; 385 second-opinion tests in all). Gates 2, 3 and 5: see the end of this entry.
+
+### Did
+1. **`combine.py`** - a run's score counts only with a deciding point the support check passed; two swapped runs, a third only where they sit two or more apart on a part that could move the places; the four-run alternative; Q, the share of weight scored, places (scale 2.5, cap 5) and the second order. Tested on the spec's worked example.
+2. **`gates.py`, `falsifiers.py`** - the code gate between every stage (source id, exact quote, speaker, advice words, numbers, one quote per point) and the five gates on each "would be wrong if" line; rows stored one per point per filing set.
+3. **`stages.py`** - the read itself: name-only prior, three lenses, two advocates who never see each other, the support check with one recheck of "partly", the judge runs, the plain judge. One retry per stage, with the reason sent back. A failed lens or advocate fails the name; a failed prior or third run does not.
+4. **`measure.py`, `cards.py`, `read` and `status --cards`** - the read of named tickers (resumable: a name already read is skipped), the measures file, and each read as plain text.
+5. **Headline measures** (v6): a measure management stressed in the earlier filing and not in this one is stated in the pack's change source.
+6. **The live step: six names, 145 calls, all six read.** Run `read-20261229-m4`; measures in `data/second_opinion/measurements/steadiness-2026-12-29.json` (gitignored). APA was read first and alone, to learn the model ids; the pins for the advocate, the judges and the prior were filled from its records before the other five ran.
+
+| | |
+|---|---|
+| Names read | **6 of 6** (acceptance: 5) |
+| Advocate quotes exact | **55 of 55** (acceptance: 80%); lens quotes 141 of 142 |
+| Support check | points 44 yes, 11 partly, 0 no; findings 122 / 15 / 1; 26 rechecks, none dropped |
+| Swapped judge runs | **0 of 28** scored parts differ; same-order repeats 2 of 84 |
+| Third run | never needed |
+| Case shown first judged better | 11 of 24 runs (A), 9 (B), 4 even |
+| Position in the rubric | first minus last **-0.02** points; largest for one part 0.06 (alert at 0.3) |
+| Q and places | APA +0.15 / 0, DXCM +0.19 / 0, ED 0.00 / 0, EG -0.80 / -2, EXPE +0.80 / +2, MU +0.90 / +2 |
+| Name-only prior Q | APA 0.00, DXCM 0.60, ED 0.45, EG 0.15, EXPE 1.00, MU 1.35 |
+| "Would be wrong if" lines | 35 of 55 testable by code; 19 said so themselves, 1 already met |
+| Calls | 145 (17 a name was the plan: 102). 37 were retries |
+| Time, usage | 2,418 s of model time; the CLI's own estimate $11.04 (plan usage, no bill) |
+
+7. **The judge design stays two runs plus an adaptive third** (9.6). Neither design split a part (0 of 30 each), and a tie keeps the default. Four runs on the cheaper model cost the same per read ($0.26 against $0.27) and were less steady: 7 of 30 parts one apart against 0, and a different places figure on 3 of 6 names (EG 0 against -2).
+8. **Two false alarms fixed after APA** (31 calls, 13 of them retries): every judge run wrote "diluted shares fell 2.2%" and was retried for a share-*price* phrase; a falsifier saying "below 0" failed the number check for a zero no filing prints. Both fixed with tests; the next five names averaged 22.8 calls.
+
+### Where the spec did not match the repo or the filings
+- **A form's name is not a figure.** The number check's literal pattern read "10-Q" as the number 10, which would have removed most "next 10-Q" falsifier sentences. Form names are skipped.
+- **"Diluted shares fell"** is on the advice-word list as "shares fell". Six count phrases (diluted, average, outstanding; rose, fell) are now exceptions; "shares fell" alone still hits.
+- **"Below 0"** in a falsifier sentence needs no quoted zero, as its threshold already did not.
+- **The pin of a sub-stage** (`judge.2`, `lens.risks_red_flags`) is its stage's; the four-run alternative (`judge_sonnet.*`) is not a stage and is not pinned.
+- **Silent in the spec, decided here:** "partly" stays "partly" after a recheck that does not say "no"; a failed retry falls back to the first answer if that one was valid; judge prose is word-checked but not number-checked.
+- **The trial `read` does not freeze a filing-set file or store falsifier rows**: the prompts are still `v1-draft`. Both functions exist and are tested.
+- `Built.metrics_dropped`, `build_full(previous_metrics=)` and the facts' diluted share count are new.
+
+### Set aside
+- **Retries are the cost to cut before the freeze (milestone 9).** After the two fixes, 24 retries on five names: 14 with a length or count limit broken (a 240-character finding, a 300-character reason), 10 with an advice word - 8 of them on EG, an insurer's own words ("portfolio", "ratings") - and 4 with a number (some stages had more than one cause). A clean read is 12 calls; these six ran 13 to 19 without the measuring runs. Candidates: say the limits in the prompt's last line, add the insurer phrases as exceptions. Not done here - each is a prompt or word-list change, and those belong to the freeze.
+- **Spelled-out numbers in the number check** (from milestone 3): 6 of 108 stages retried for a number; left as is.
+- **Six names cannot show a small bias.** 0 of 28 is a good first reading, not a proof; milestone 10's pre-registration is where the test is set.
+- From milestone 2, still open: HIG's running headers; the worktree's data copy inside OneDrive (57 MB under `data/second_opinion/`, 2.2 MB of it this run), to remove when the branch is done.
+
+### Next
+1. **Scheduled sessions:** nothing here is yours; this branch is owner-run.
+2. **Owner:** read the six cards (`python -m second_opinion status --cards --run-id read-20261229-m4`, in the worktree). Say whether milestone 5 (the night runner: budgets, `latest.json`, the news stage) should go ahead. The CLI login ends 2026-12-30 20:32.

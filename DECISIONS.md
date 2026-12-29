@@ -1650,3 +1650,12 @@ checked against the filing text and each number against the cited source before 
 - **`--max-turns` is not passed.** Two turns is how one structured answer arrives. Reason in `settings.MAX_TURNS`.
 - **A `.cmd` shim is never run**, but the native binary inside the same npm install is.
 - **Prompt and schema files are LF on every checkout** (`.gitattributes`): their bytes go to the model and into the prompt hash.
+
+**Decided at milestone 4 (2026-12-29), from six live reads (`data/second_opinion/measurements/steadiness-2026-12-29.json`):**
+
+- **The judge is two swapped runs plus a third only where they disagree** (`settings.JUDGE_DESIGN`). Neither design split a part in 30; a tie keeps the default (BUILD-SPEC 9.6). Four runs on the cheaper model cost the same and gave a different places figure on 3 of 6 names. Do not switch on cost alone.
+- **Every stage is pinned to the model id its own call reported**, the prior to the judge's. A sub-stage (`judge.2`) uses its stage's pin.
+- **The share count is not the share price.** "Diluted shares fell" is allowed; "shares fell" alone is not (`words.PHRASE_EXCEPTIONS`). Found because nine of nine judge calls on the first name were retried for it.
+- **A form's name is not a figure** ("10-Q"), and **"below 0" needs no quoted zero** (`numbers.py`, `gates.py`).
+- **"Partly" is never promoted.** A recheck can drop a point; it cannot raise one to "yes".
+- **A trial read freezes nothing.** No filing-set file and no falsifier row is written while the prompts are a draft.

@@ -17,7 +17,8 @@ MODEL_ALIASES = {"news": "haiku", "lens": "haiku", "support": "haiku",
 #                                      "prior" always equals the judge's alias (a test pins it)
 EFFORT = {"news": "low", "lens": "low", "support": "low", "advocate": "medium",
           "plain_judge": "medium", "prior": "medium", "judge": "high"}   # --effort per stage; in the registry
-JUDGE_DESIGN = "two_plus_adaptive_third"   # or "four_runs" (Option A); milestone 4 decides (9.6)
+JUDGE_DESIGN = "two_plus_adaptive_third"   # kept at milestone 4 (2026-12-29, six names): neither design split a
+#                                      dimension, and a tie keeps this one (9.6). "four_runs" is Option A.
 
 
 def max_calls_per_read() -> int:
