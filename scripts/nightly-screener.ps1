@@ -577,6 +577,22 @@ try {
         if ($del.ExitCode -eq 0) { Write-Log "Swept stale merged branch: $b" }
     }
 
+    # --- Push held work that exists only on this machine (2026-12-28) --------
+    # A merge whose push never lands is taken back (see "Merge to main"), and with no network the
+    # branch holding that work could not be pushed either. The health line finds held work by
+    # reading origin/nightly/*, so a branch that is only here is work no session is told about.
+    # A branch push changes nothing a reader sees; a failure is a WARN, never fatal.
+    $onlyHere = (Invoke-Native 'git' @('branch', '--no-merged', 'main')).Output |
+                 ForEach-Object { $_.ToString().Trim(' *+') } |
+                 Where-Object { $_ -like 'nightly/*' }
+    foreach ($b in $onlyHere) {
+        if ((Invoke-Native 'git' @('rev-parse', '--verify', '--quiet', "refs/remotes/origin/$b")).ExitCode -ne 0) {
+            $up = Invoke-Native 'git' @('push', '-u', 'origin', $b)
+            if ($up.ExitCode -eq 0) { Write-Log "Pushed held work that was only on this machine: $b" 'WARN' }
+            else { Write-Log "Could not push held branch $b; the next run tries again." 'WARN' }
+        }
+    }
+
     # --- Branch -------------------------------------------------------------
     $Branch = "nightly/$Date"
     $suffix = 2
@@ -1088,8 +1104,10 @@ try {
 
     # --- Merge to main ------------------------------------------------------
     Write-Log "All gates passed. Merging to main."
+    $preMerge = ''
     if ($workBranch -ne 'main') {
         Invoke-Native 'git' @('checkout', 'main') | Out-Null
+        $preMerge = (Invoke-Native 'git' @('rev-parse', 'HEAD')).Text.Trim()
         $merge = Invoke-Native 'git' @('merge', '--no-ff', $Branch, '-m', "nightly $Date - $($Focus.Split('.')[0])")
         Write-NativeOutput $merge
         if ($merge.ExitCode -ne 0) {
@@ -1099,9 +1117,56 @@ try {
         }
     }
 
-    $push = Invoke-Native 'git' @('push', 'origin', 'main')
-    Write-NativeOutput $push
-    if ($push.ExitCode -ne 0) { Stop-Run "Push to main failed. Local main is ahead; resolve by hand." 2 }
+    # A push that fails is tried again, and one that never lands takes the merge back off local
+    # main (2026-12-28) - the rule data-run.ps1 has had since 2026-11-23 and this runner lacked.
+    # On 2026-12-27 the 13:00 session passed every gate and merged, the push met "Could not
+    # resolve host", and the runner stopped with local main ahead. The next brief, a commit on
+    # origin/main, turned that into a divergence: both data runs and both code sessions of
+    # 2026-12-28 stopped on "cannot fast-forward". So: several tries; then ask origin whether the
+    # merge arrived after all; and if it did not, put local main back where it stood - never with
+    # --hard, and only when what comes off is this run's own unpushed work, which stays on its
+    # branch. The next run pushes that branch if this one could not, the health line names it,
+    # and that session brings it in through the gates again.
+    $PushTries = 5
+    $PushWaitSeconds = 60
+    $push = $null
+    foreach ($try in 1..$PushTries) {
+        $push = Invoke-Native 'git' @('push', 'origin', 'main')
+        Write-NativeOutput $push
+        if ($push.ExitCode -eq 0) { break }
+        if ($try -lt $PushTries) {
+            Write-Log "Push attempt $try of $PushTries failed; trying again in $PushWaitSeconds s." 'WARN'
+            Start-Sleep -Seconds $PushWaitSeconds
+        }
+    }
+    if ($push.ExitCode -ne 0) {
+        $shipped = (Invoke-Native 'git' @('rev-parse', 'HEAD')).Text.Trim()
+        Invoke-Native 'git' @('fetch', 'origin', 'main') | Out-Null
+        $remoteHead = (Invoke-Native 'git' @('rev-parse', 'origin/main')).Text.Trim()
+        if ($remoteHead -eq $shipped) {
+            Write-Log "The push reported a failure but origin/main is this merge - it arrived." 'WARN'
+        } else {
+            $takenBack = $false
+            if ($workBranch -ne 'main') {
+                # Only the merge made a few lines up: its first parent is where main stood.
+                $parent = (Invoke-Native 'git' @('rev-parse', 'HEAD~1')).Text.Trim()
+                if ($preMerge -and $parent -eq $preMerge) {
+                    $takenBack = ((Invoke-Native 'git' @('reset', '-q', '--keep', $preMerge)).ExitCode -eq 0)
+                }
+            } else {
+                # The session committed onto main itself: keep that work on the branch first.
+                $kept = Invoke-Native 'git' @('branch', '-f', $Branch, 'HEAD')
+                if ($kept.ExitCode -eq 0) {
+                    $takenBack = ((Invoke-Native 'git' @('reset', '-q', '--keep', $BaseSha)).ExitCode -eq 0)
+                }
+            }
+            if ($takenBack) {
+                Invoke-Native 'git' @('push', '-u', 'origin', $Branch) | Out-Null
+                Stop-Run "Push to main failed $PushTries times. The merge is taken back: local main is level with origin/main, and the work, which passed every gate, stays on $Branch for the next session to bring in." 2
+            }
+            Stop-Run "Push to main failed $PushTries times and the merge could not be taken back. Local main holds unpushed commits; resolve by hand." 2
+        }
+    }
 
     # --- Tag the rollback point ---------------------------------------------
     $tag = "good/$Date"

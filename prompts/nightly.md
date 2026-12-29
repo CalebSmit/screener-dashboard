@@ -17,6 +17,9 @@ own branch, so the runner's gates judge it again with your work. A failure that 
 yours to fix on your branch; one that does not is recorded in your log entry with what you ran
 **and what its traceback said** - "flake, cause unknown" is not a finding while the traceback exists.
 Never push it to `main` yourself, and do not redo work that is already on it.
+The same line names a branch whose merge the runner took back because its push to GitHub never
+landed (2026-12-28; that run's log ends "Push to main failed 5 times"). Its gates passed: merge it
+into your branch the same way, first.
 
 You are running unattended and nobody will review your work. You push a branch;
 `nightly-screener.ps1` re-runs the ship gates - the four below, and the publish rehearsal (gate 5)
