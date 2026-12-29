@@ -17282,3 +17282,45 @@ Owner asked: "how did runs go past nights, please make sure they are good to go 
 3. Page tests that time out or lose a node under the parallel gate have now cost a run or a gate on 12-23, 12-24 and 12-29. Each was fixed where it broke. A session with nothing better could list every browser test that acts on a chart or a row by position straight after a load and give them the same "at rest" wait.
 
 **After the merge (01:35).** Merged `f2c5bbb`, tag `good/2026-12-29-owner-push-retry`. Reran the data loop at 01:04 (`logs/datarun-2026-12-29_010404.log`, run `f2a81806952d`): HEALTH: PASS, PUBLISHED CLAIMS: PASS (2,627 passed, 1 skipped), signals written (40 names, 8 gates), published 01:30, "Live site: serving this run", "Data loop complete" 01:33. So 2026-12-29 has its run and the 02:00 task will find the day done. It is the first published run on the 12-26 and 12-27 engine changes - Next 2 above can start from it. Local `main` = `origin/main`, tree clean, marker removed.
+
+## 2026-12-29 (owner-run, 09:00-) - The second opinion, milestone 1: the offline core, on branch `second-opinion` (not pushed, not merged)
+
+Owner asked: build spec v6's track M, milestone M1 only, from the spec in his Drive; no push, no merge, no scheduled-task change, `PUBLISH_VIEW` left `False`, no live model call.
+
+**Health (rule 8, all five):** last code session ran? **yes, and it was held** - `logs/nightly-2026-12-29_060000.log` ends "SHIP GATES FAILED: tests. Not merging." (gate 1: 1 new failure, `tests/test_page_shell.py::test_a_slow_payload_is_said_to_be_loading_...`; gates 2, 3, 5, 4 passed). Data loop published? **yes** - the 01:04 run published 2026-12-29; the 02:00 task found the day done. Evidence base at `1m`: **78 rows, newest 2026-11-27 (32 days, bound 40), 6 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab** (opened 2026-10-12, 78 days; last advanced 11 days ago, bound 21); also open 0.14 (76 days). Shipped to readers, last 7 days: **5 commits, 2 methodology changes.** **Held back by the gates, not on main: `origin/nightly/2026-12-29` (2 commits)** - the next scheduled session's first job, not touched here.
+**Tests:** before **4,978 passed, 13 skipped, 0 failed** (baseline in the new worktree, 315 s); after **5,110 passed, 13 skipped, 0 failed** (132 new in eight `tests/test_second_opinion_*.py` modules).
+
+### Did
+1. **Worktree and branch as the spec names:** `.claude/worktrees/second-opinion`, branch `second-opinion`, from `3e95a8f` (= `origin/main`). The spec (24 files) was read from Drive and copied to `plan/second-opinion/` in the worktree only.
+2. **`.gitignore`: `data/second_opinion/`** (commit `8a2ed76`), with a test.
+3. **`second_opinion/`, the offline core** - no network, no model, no clock:
+   - `extract.py`: filing HTML to text with the standard library's parser (hidden XBRL, scripts and `display:none` dropped; each table becomes one gap marker), the 10-K / 10-Q / release sections by line-anchored headings with the longest slice winning, the missing / pointer / ok guards, and Item 1A's paragraphs marked new / changed / same against last year's (`SequenceMatcher(autojunk=False)`, 0.60 and 0.90).
+   - `pack.py`, pure layer: 15 source kinds in a fixed order, ids S01.., fullwidth angle brackets, a per-source trim (about 70% head, one gap, the tail), a pack cap that counts markup and drops from the bottom, the industry-context block, combined-filer marking, the vintage hash. `pack.build` raises `NotImplementedError` until milestone 2.
+   - `quotes.py` (a quote must be in the cited source; the stored span is the original text), `numbers.py` (every number in a sentence must be in its cited source, same unit class, 0.5%), `words.py` (the advice ban: `stock_summary.BANNED_TERMS` plus additions, with accounting-phrase exceptions), `atomic.py`, `paths.py`, `settings.py`, `models.py` (enums only), `__main__.py` (`extract --fixture`).
+4. **Fixtures, hand-made** (`tests/fixtures/second_opinion/`): an invented utility's 10-K, prior 10-K, 10-Q and earnings release, and a two-registrant filing header. No real filing text.
+5. **`tests/conftest.py`:** an autouse fixture points the second opinion's latest file, log folder, feed folder and follow list at empty temporary paths, so no test reads the real ones.
+6. **Records:** `OWNER_FOCUS.md` (the item), `DECISIONS.md` ("The second opinion": the conflict with `plan/dashboard-north-star.md` and `research/2026-10-27-tradingagents-ideas.md`, and the owner's choice), `METHODOLOGY_CHANGELOG.md` (one line in the preamble: no methodology change - deliberately not a dated heading, which the brief would count as a change).
+7. **Acceptance:** `python -m second_opinion extract --fixture tests/fixtures/second_opinion/tenk` reads the form from the cover and prints Item 1 2,163 / 1A 2,290 / 3 2,121 / 7 2,139 / 9A 2,062 characters, all `ok`, 1 table dropped; the 10-Q's Part II Item 1A reads `pointer`. The quote-test table: `python tests/test_second_opinion_quotes.py` (26 rows). Live model calls: **0**. Network requests by the code: **0**.
+
+### Where the spec did not match the repo (or itself)
+- The session began in another auto-made worktree, and a hook refuses writes across worktrees; the session was moved into `second-opinion`. The same isolation refuses `git` in the main checkout, so "main checkout `git status` is empty" was not run from here; nothing was written there but the gitignored `logs/.owner-session`.
+- `BUILD-ORDER.md` gives `assemble(..., industry_lines=())`; `BUILD-SPEC.md` 5's signature omits it. Built with it. `SourceIn` gained an optional `exhibit` for the prepared-remarks label.
+- The data-gap wording differs between 3.2's sample and 4.4's rule; 4.4 used. `PROMPTS.md` shows a facts label with a form and date; 5.2's fixed "Computed facts" used.
+- Trimming uses 4.4's `paragraphs`, which drops bare gap-marker lines, so a table's marker inside a trimmed source's kept text disappears and a quote could span the removed table. Followed as written; **worth a ruling before milestone 3.**
+- The spec says default `autojunk` gives about 0.16 on the M1 fixture; on this hand-made one it gives 0.476 against 0.675 with it off - the same conclusion ("new" against "changed").
+- `settings.NEWS_DOMAINS` and `NEWS_COMMON_WORD_TICKERS` are `(...)` in the spec; empty tuples until milestone 5. The release's 2,000-character floor is this session's reading (the spec lists floors for 10-K and 10-Q items only).
+- The fixture is in `tests/conftest.py` as the spec says, so the root-level `test_screener.py` does not get it (it imports nothing from the package).
+
+### Tried and rejected
+- Writing into the `second-opinion` worktree from the first worktree by another route once the hook refused: not done; the session moved instead.
+- A dated `## 2026-12-29` heading in `METHODOLOGY_CHANGELOG.md` for the "nothing changes" line: `write_brief.shipped_to_readers` counts dated headings as methodology changes, and the bot-input gate's continuity override looks for one.
+
+### Set aside
+- **Everything the 2026-12-29 owner-run entry above carried** (the 12-27 Next items; the page tests that time out under the parallel gate): not this session's subject. One of them cost the 06:00 session its merge this morning - the held branch above.
+- **The CLI login ends 2026-12-30 20:32.** The owner's: `claude.cmd auth login`. Milestones 3 and later need it as well as the scheduled sessions.
+- Milestones 2-12 and all of track I (the paper investor): not started, by instruction.
+- The worktree holds a ~2 GB copy of `runs/`, `cache/` and `data/` inside OneDrive (needed for the suite). Remove it when the branch is done.
+
+### Next
+1. **Scheduled sessions:** nothing here is yours. The branch is owner-run; `origin/nightly/2026-12-29` is your first job.
+2. **Milestone 2 (owner's word needed):** live SEC fetches - confirm the SEC contact string the fetch already uses is on the PC, and rule on the trim/gap point above.

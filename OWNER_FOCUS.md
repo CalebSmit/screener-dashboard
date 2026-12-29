@@ -24,6 +24,18 @@ Two things still outrank this file, and neither is negotiable:
 
 ## Open
 
+- **2026-12-29 - A second opinion: a qualitative order beside the quantitative one, for the top 25.**
+  Owner asked for a button that shows a qualitative and a quantitative ranking for the top 25 - *"a
+  really good first step"*. His choices of 2026-12-16..17: no API key, run it like the nightly sessions;
+  *"bull and bear debate, show it right away"*. The spec is `plan/second-opinion/` (v6, twelve milestones;
+  `BUILD-ORDER.md` is the queue). **Display only: it never touches a score, the published Rank,
+  `signals.json` or a trade** (`DECISIONS.md`, "The second opinion").
+  **Milestone 1 built 2026-12-29 (owner-run), on branch `second-opinion`, not pushed and not merged:**
+  the offline core - the filing reader, the evidence pack's pure layer, the quote check, the number check
+  and the advice-word list - with no network request and no model call. Nothing a reader sees yet;
+  `PUBLISH_VIEW` is `False` and stays so until the owner says otherwise. **Milestone 2 (live SEC fetches)
+  waits for the owner's word.** This branch is owner-run: a scheduled session does not pick it up.
+
 - **2026-12-13 - Say when a stock is tied to a commodity, and give an industry view.** Owner, in chat:
   *"i just bought a stock (APA and CF), because it looked good from this screeners standpoint, however i
   did not realize those are very closely alligned with commodities like oil ... it should say on each

@@ -11,6 +11,10 @@ This file is the audit trail. If someone asks "why is Valuation weighted 22%?",
 the answer must be findable here. A methodology change without an entry is a
 bug, whether or not the code works.
 
+**Not here, on purpose (2026-12-29):** the second opinion (`second_opinion/`, `plan/second-opinion/`)
+changes nothing in the methodology - it is a display-only view that no score, rank or weight reads - so it
+has no entry below. Its record is `DECISIONS.md`, "The second opinion".
+
 ## Entry format
 
 ```

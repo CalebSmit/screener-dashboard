@@ -1584,3 +1584,47 @@ stays as Yahoo served it** (`kpis.raw_sha256` hashes it) and the filed figures g
 `00_filed_revenue.parquet`; the switch moves `kpis.methodology_version` (`filed_revenue.versioned`); the page
 states it from `kpis.revenue_source` and writes none of its sentences itself. The switch-back's bound is in the
 changelog entry. `tests/test_filed_revenue_wiring.py`, `tests/test_filed_revenue.py`.
+
+## The second opinion: a display-only second order (settled 2026-12-29)
+
+**The decision.** Text written by a language model may appear on the dashboard as a **separate,
+display-only, dated view**: a second order of the top 25 beside the published one, each name with the
+case for and against and quotes from its own filings. It never enters a metric, a category score, the
+composite, the published Rank, `signals.json` or a trade. The spec is `plan/second-opinion/`; milestone 1
+(the offline core) was built 2026-12-29 on branch `second-opinion`.
+
+**The conflict, recorded.** Two documents in this repo said not to:
+
+- `plan/dashboard-north-star.md` (the note under "Replace the chatbot with generated summaries"): the
+  optional LLM gloss layer "was not built, and should not be built next", and if ever wanted, "build
+  time, reviewed, identical for everyone".
+- `research/2026-10-27-tradingagents-ideas.md`: "nothing in this note proposes putting an LLM's opinion
+  into a score, a rank or an order", and it set aside "LLM analysts and debates as a signal" for want of
+  evidence.
+
+**The owner's choice.** On 2026-12-16..17 the owner explicitly chose a display-only second order: no API
+key, run like the nightly sessions, "bull and bear debate, show it right away". That overrules the first
+document's "should not be built next" and the second's "or an order" **for a displayed order only**. The
+2026-10-27 position that no AI opinion enters a score or a trade still holds, and the research note's
+finding stands: there is no evidence here that a model picks stocks. The view is a reading aid and is
+evaluated as one (`plan/second-opinion/EVALUATION-SPEC.md`), with a rule written in advance for hiding the
+reorder (`settings.REORDER_HIDDEN`).
+
+**Why the old chat was removed, and how this answers it** (`tests/test_ai_chat_removed.py:6-13`). The
+chat asked each visitor to paste an API key into the page, called the provider from the browser, cost
+money per question, and gave two students different answers to the same question - "an un-reproducible
+explainer works against" a tool whose claim is auditability. The second opinion has no key and no call
+from the page; it is written at build time on the owner's machine. Its text is **frozen per filing
+vintage** - the same filings give every reader the same words until a material filing arrives - and every
+input and output is logged, so a sentence can be traced to the pack it was written from. Each quote is
+checked against the filing text and each number against the cited source before anything is shown.
+
+**What binds.**
+
+- No scoring module, `scripts/write_signals.py` or `config.yaml` reads `second_opinion/` or
+  `data/second_opinion/`; that folder is gitignored and never committed.
+- `settings.PUBLISH_VIEW` is `False` until the owner says to show the view.
+- No provider or model name in any generated page or payload (`tests/test_ai_chat_removed.py` still
+  passes unchanged). The advice ban applies to every sentence shown (`second_opinion/words.py`, built
+  on `stock_summary.BANNED_TERMS`).
+- It is not methodology: no changelog entry, and it is never evidence for a weight.
