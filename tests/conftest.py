@@ -89,6 +89,7 @@ def _second_opinion_reads_nothing_real(monkeypatch, _so_absent_dir):
     monkeypatch.setattr(so_paths, "LATEST", latest)
     monkeypatch.setattr(so_paths, "LOG_DIR", log_dir)
     monkeypatch.setattr(so_paths, "FEED_DIR", feed_dir)
+    monkeypatch.setattr(so_paths, "USAGE_MARKER", _so_absent_dir / "logs" / ".usage-limited")
     monkeypatch.setattr(so_settings, "FOLLOW_FILE", str(_so_absent_dir / "followed-absent.json"))
     yield
     latest.unlink(missing_ok=True)
