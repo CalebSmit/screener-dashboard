@@ -1642,3 +1642,11 @@ checked against the filing text and each number against the cited source before 
 - **Raw filings are cached gzip-compressed, once per accession; a result that could not be fetched is
   never cached.** 55 MB for 30 companies. Caps: 180,000 characters a pack (about 45k tokens), set from
   `data/second_opinion/measurements/section-sizes-2026-12-29.json`; raise it only with a new measurement.
+
+**Decided at milestone 3 (2026-12-29):**
+
+- **A model answer is used only if the client can name why it is good.** The first live call succeeded and was refused, because its success value ("completed") was not yet on the accepted list; that is the design working. Do not widen `NORMAL_TERMINAL_REASONS`, `INIT_TOOLS_ALLOWED` or `PINNED_MODELS` from memory - only from a call record.
+- **The usage-limit and sign-in patterns are never read from a model's own answer.** A filing says "401(k)" and "$429 million"; read from the answer text they would stop a night (`llm.decide`, `tests/test_second_opinion_llm.py`).
+- **`--max-turns` is not passed.** Two turns is how one structured answer arrives. Reason in `settings.MAX_TURNS`.
+- **A `.cmd` shim is never run**, but the native binary inside the same npm install is.
+- **Prompt and schema files are LF on every checkout** (`.gitattributes`): their bytes go to the model and into the prompt hash.

@@ -17388,3 +17388,41 @@ Missing, with the reason "not found in the primary document": 10-Q MD&A for ES a
 ### Next
 1. **Scheduled sessions:** nothing here is yours; this branch is owner-run.
 2. **Owner:** renew the CLI login before 2026-12-30 20:32; say whether milestone 3 (the first model call, one name) should go ahead.
+
+## 2026-12-29 (owner-run, 12:07-13:00) - The second opinion, milestone 3: the model client, prompts and schemas; two live calls on one name, on branch `second-opinion` (not pushed, not merged)
+
+Owner said: "Please keep working, do whatever you think is best", in reply to "go ahead with milestone 3 and its one live model call?". Read as: milestone 3 of track M. Still no push, no merge, no scheduled-task change, `PUBLISH_VIEW` `False`, track I not started, and no model call beyond the two milestone 3 names.
+
+**Health (rule 8, all five):** unchanged since the 11:15 reading, read again at 12:45 - last code session ran? **yes, and it was held** (`logs/nightly-2026-12-29_060000.log`, gate 1; the 13:00 session had not run when this entry was written). Data loop published? **yes** (the 01:04 run; `logs/datarun-2026-12-29_020000.log` found the day done). Evidence base at `1m`: **78 rows, newest 2026-11-27 (32 days, bound 40), 6 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab** (opened 2026-10-12, 78 days; last advanced 11 days ago, bound 21); also open 0.14 (76 days). Shipped to readers, last 7 days: **5 commits, 2 methodology changes.** **Held back by the gates, not on main: `origin/nightly/2026-12-29` (2 commits)** - the next scheduled session's first job, not touched here.
+**Tests:** before **5,173 passed, 13 skipped, 0 failed**; after **5,290 passed, 13 skipped, 0 failed** (117 new), then one more small test added and run with its module (313 second-opinion tests in all). Gates 2, 3 and 5 passed (dry run; `index.html` 1,045,191 bytes, both payloads parse; rehearsal passed, files restored byte for byte); gate 4 clean after the records commit.
+
+### Did
+1. **`second_opinion/prompts/` (33 files) and `schemas/` (7)** - copied out of `plan/second-opinion/PROMPTS.md` by a script, not retyped; the two shared paragraphs (advice words, industry context) stored in full. `.gitattributes` keeps both folders LF on every checkout: with `core.autocrlf` on, a fresh checkout would have sent the model CRLF prompts and changed every prompt hash.
+2. **`models.py`** - one pydantic model per stage with every limit of PROMPTS.md 10.7 (73 breach cases tested). `models.problems()` turns a failure into "field path: message" lines that never repeat the model's own text.
+3. **`ordering.py`** (the seeded rubric order, as the spec writes it) and **`prompting.py`** (slot filling by replace, the rubric in a run's order with anchors up or down, the schema's `properties` in that order, sector notes, the lens and prior messages, the three retry blocks).
+4. **`llm.py`** - one `claude -p` process per call: the flags of BUILD-SPEC 6.2 in order, input on stdin, an empty temp folder outside the repo, the API-key, retry, watchdog, effort and alias-redirect variables stripped, the four "never switch, never load" variables set, a kill of the whole process tree on timeout, a call-log record per call that never holds an environment variable. A usage limit writes `logs/.usage-limited` and stops; a sign-in problem stops. Every path is tested on `tests/fixtures/second_opinion/fake_claude.py`; no test runs the real CLI.
+5. **`python -m second_opinion smoke --stage lens --ticker T [--stream]`** - one call, then validation, the word check, the quote gate and the number check per finding.
+6. **Before the live step (no quota):** `claude --version` says **2.1.322**; `--help` lists `--strict-mcp-config`, `--effort`, `--json-schema`, `--tools`, `--disallowedTools`, `--no-session-persistence`; `--system-prompt-file` appears only as "--system-prompt[-file]"; **`--max-turns` is not listed.** The official pages, read today: `CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK` "Requires Claude Code v2.1.285 or later" (now `settings.CLI_MIN_VERSION`); `CLAUDE_CODE_MAX_RETRIES` default 10, capped at 15; `CLAUDE_CODE_RETRY_WATCHDOG` keeps retrying 429 and 529 past that and waits through a usage-limit reset; `CLAUDE_CODE_EFFORT_LEVEL` outranks `--effort`; the three `ANTHROPIC_DEFAULT_*_MODEL` variables redirect an alias; the refusal-fallback, artifact and CLAUDE.md variables are documented with no version. **The owner's own settings file sets no `fallbackModel`.**
+7. **The live step: two calls, both on MAS** (the smallest top-25 pack, 78,068 characters, 9 sources), run with the desktop session's own variables removed so the call looks like the scheduled task's.
+   - **Call 1** (json): exit 0, `is_error` false, **`terminal_reason` "completed"**, `num_turns` 2, one `modelUsage` key (no helper model), 17.7 s, 27,272 input tokens, 4,479 output (3,127 of them thinking), client-side estimate $0.0077. It was **refused by the client as designed** - "completed" was not yet an accepted value - so its answer was not used.
+   - Settings filled from that record: `NORMAL_TERMINAL_REASONS = {None, "completed"}`; `PINNED_MODELS` for `news`, `lens`, `support`; `ALLOWED_HELPER_FAMILIES` stays empty.
+   - **Call 2** (stream): accepted. **Init event: tools `["StructuredOutput"]`, MCP servers `[]`** (pinned in `INIT_TOOLS_ALLOWED`). 11.7 s, 26,890 input tokens read from cache, 2,809 output, estimate $0.0017. The answer validated, `headline_metrics` included (5 names). **8 findings: 8 of 8 quotes exact, 8 of 8 speakers right, no advice word; 6 of 8 pass the number check.**
+   - Records: `data/second_opinion/runs/smoke-20261229T181917Z/` and `.../smoke-20261229T182123Z/` (gitignored).
+
+### Where the spec did not match the repo or the CLI
+- **The executable.** None of the four places 6.2 lists holds a native `claude.exe` here; `claude` on PATH is npm's `.cmd` shim. The shim is still refused, but its own native binary beside it (`node_modules/@anthropic-ai/claude-code/bin/claude.exe`) is used when it exists.
+- **`--max-turns`.** BUILD-ORDER says add `--max-turns 3` if a call shows more than one turn; BUILD-SPEC 6.2 says only if a call runs past one structured answer. The call showed 2 turns because the answer comes through one tool call and then the turn that ends - one answer. Not added (and the installed help does not list the flag). `settings.MAX_TURNS` holds the reason.
+- **The usage and sign-in patterns** (`429`, `401`, "rate limit") were to be read from the call's `result` text every time. On a call that returned a structured answer that text is the model's writing, where "401(k)" or "$429 million" would stop a night as a sign-in problem. They are read from the CLI's error text only (stderr, or `result` when the call failed or returned no answer); a test holds the case.
+- **`FakeClient` is keyed by ticker and attempt** but 6.1's `call` takes neither: both are optional arguments of `call`.
+- **The number check does not read spelled-out numbers**: a finding saying "4 percent" over a quote saying "four percent" fails it (1 of the 2 failures above; the other was a true catch). In the full read that costs a retry. Not changed here.
+- `Built` gained `sic` (the sector note needs it); `paths.USAGE_MARKER` is new.
+
+### Set aside
+- **Milestone 4** (the full read on six names: lenses, advocates, support check, judges; about 12 calls a name) - not started; it is the first step that spends real plan usage and it fills the sonnet and opus pins.
+- **Spelled-out numbers in the number check** - recorded above; decide at milestone 4 when the retry rate is measured.
+- From the milestone-2 entry, still open: HIG's running headers (Item 3 and Item 7 about 500k characters before trimming); the worktree's ~2 GB data copy inside OneDrive, to remove when the branch is done.
+- `origin/nightly/2026-12-29` (held at gate 1) - the scheduled sessions' job.
+
+### Next
+1. **Scheduled sessions:** nothing here is yours; this branch is owner-run.
+2. **Owner:** the CLI login ends 2026-12-30 20:32 - renew it before milestone 4. Say whether milestone 4 should go ahead.

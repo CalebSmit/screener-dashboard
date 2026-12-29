@@ -36,8 +36,10 @@ Two things still outrank this file, and neither is negotiable:
   `PUBLISH_VIEW` is `False` and stays so until the owner says otherwise. **Milestone 2 built the same
   day:** filings for the top 30 fetched from SEC by code (381 requests, none refused), cached and
   measured; the pack and section caps set from that; three faults the live filings showed fixed
-  (`NIGHTLY_LOG.md`, 2026-12-29 09:50). Still no model call. **Milestone 3 (the first model call) waits
-  for the owner's word and a renewed CLI login.** This branch is owner-run: a scheduled session does
+  (`NIGHTLY_LOG.md`, 2026-12-29 09:50). Still no model call. **Milestone 3 built the same day:** the model
+  client, the prompts and schemas, and two calls on one name (MAS) through the CLI with no API key - 8
+  findings, every quote exact (`NIGHTLY_LOG.md`, 2026-12-29 12:07). **Milestone 4 (the full read on six
+  names) waits for the owner's word and a renewed CLI login (it ends 2026-12-30 20:32).** This branch is owner-run: a scheduled session does
   not pick it up.
 
 - **2026-12-13 - Say when a stock is tied to a commodity, and give an industry view.** Owner, in chat:
