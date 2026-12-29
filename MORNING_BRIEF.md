@@ -1,9 +1,9 @@
-# Morning Brief - Monday 28 December 2026, 18:00
+# Morning Brief - Tuesday 29 December 2026, 00:32
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
 
-## Coming up, only you can do it: the Claude CLI login runs out 2026-12-30 20:32 (in 2 days)
+## Coming up, only you can do it: the Claude CLI login runs out 2026-12-30 20:32 (in 1 days)
 
 The code sessions run through the Claude Code CLI on this PC, and its login
 lasts about 30 days. When it runs out, every scheduled session fails within
@@ -16,7 +16,7 @@ terminal on the PC and run:
 
 | | |
 |---|---|
-| Data run (2 AM) | **failed** - last ran today |
+| Data run (2 AM) | **refused by its publish gates (published-claims check failed)** - last ran today |
 | Code session (latest) | **failed** - last ran today |
 | Dashboard data from | 2026-12-25 02:00 |
 | Stocks scored | 498 |
@@ -25,9 +25,12 @@ terminal on the PC and run:
 | Top 5 | APA, HST, EG, BBY, MPC |
 | Ranking's lean on growth | -0.045 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
 | Shipped to readers | 5 commit(s) changed what a reader sees, 2 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 6 of 8 needed at the 1m horizon (75 rows, but overlapping windows are not independent; 203 rows across all horizons), newest 1m run date 2026-11-24 (34 days ago, bound 40) |
+| Evidence for weight changes | 6 of 8 needed at the 1m horizon (75 rows, but overlapping windows are not independent; 203 rows across all horizons), newest 1m run date 2026-11-24 (35 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Code-session login | **runs out 2026-12-30 20:32 (in 2 days)** |
+| Inputs vs SEC filings | total assets 463/463 within 0.5%; operating cash flow 447/450 within 0.5%; net income 435/461 within 0.5%; market value 447/485 within 5%; 41 scored a quarter behind a filing over 30 days old; 2 with no filing in the cache for 165 days; filings cached 0 days ago - **see the ATTENTION note below** |
+| Top 25, worth a look | HST (#2: net income 1.29x after-tax operating income); BBY (#4: a period behind its filings); CF (#5: net income 15% off the filing); DXCM (#6: operating cash flow 36% off the filing); PSX (#9: net income 1.28x after-tax operating income); MU (#10: revenue 27% off the filing, a period behind its filings); EXPE (#11: equity 6.2% of assets); ES (#12: a period behind its filings); NTAP (#25: a period behind its filings) |
+| Data run timing | **27 min** total; slowest `fetch.tickers` 676 s, `fetch.sec_roe_history` 280 s, `snapshot` 248 s; **34 tickers rate-limited** |
+| Code-session login | **runs out 2026-12-30 20:32 (in 1 days)** |
 | Context coverage | options usable 397/498 - insider from SEC 498/498 - earnings variability 437 |
 
 ## Coming up
@@ -35,36 +38,30 @@ terminal on the PC and run:
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-28 (**today**) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
+- 2026-12-28 (**due 1 day ago - still listed**) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
 
 ## Things that needed attention
 
-- ATTENTION - CLI LOGIN EXPIRES 2026-12-30 20:32 (in 2 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
-- hint: Diverging branches can't be fast-forwarded, you need to either:
-- hint:
-- hint: 	git merge --no-ff
-- hint: or:
-- hint: 	git rebase
-- hint: Disable this message with "git config set advice.diverging false"
-- fatal: Not possible to fast-forward, aborting.
-- git pull --ff-only failed - local main cannot be brought level with origin/main. Not running on it.
+- ATTENTION - CLI LOGIN EXPIRES 2026-12-30 20:32 (in 1 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
+- The regenerated artifacts contradict claims this project asserts about them.
+- Refusing to publish. The live site keeps the last good version.
+- Run discarded: published-claims check failed - fix the generator, not the file.
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
 - git pull --ff-only failed - main diverged locally. Resolve by hand.
 - Could not fast-forward local main to the published brief: hint: Diverging branches can't be fast-forwarded, you need to either:
 
 ## What changed in the repo
 
+- `7381fbd brief: data run 2026-12-28`
+- `e9ed9f9 brief: code session 2026-12-28-midday - SESSION DID NOT RUN`
+- `0c0aa48 brief: code session 2026-12-28 - SESSION DID NOT RUN`
+- `1c8c121 brief: data run 2026-12-28`
 - `0601d10 log: 2026-12-27 13:00 - AMZN's fiscal year dated from 10-Q TTM columns; fixed in both readers`
 - `2305c5a research engine: ledger rerun on the fiscal-year code (34 rows, no figure moved)`
 - `63851f1 changelog + note: the latest fiscal year is one a 10-K reported (AMZN); 12-08 note's AMZN sentence corrected`
 - `dfb20ca filed revenue: the latest fiscal year is one a 10-K reported (AMZN's 10-Q TTM columns dated it to a quarter-end)`
 - `6fce8d3 research: the latest fiscal year - first run (C1-C3 pass; one stock, AMZN)`
 - `8dfaa0c research: the latest fiscal year - rule and criteria committed before the first run`
-- `0114db3 brief: code session 2026-12-27-weekend`
-- `9a7074a log: 2026-12-27 06:00 - revenue-concepts proposal ACCEPTED and built`
-- `b0a1137 research engine: ledger rerun on the revenue-concepts code (34 rows, no figure moved); CLAUDE.md: the concept rule`
-- `113de96 changelog + note: the revenue-concepts proposal ACCEPTED (second reader's checks, section 7)`
-- `bdd90a9 revenue: admit RegulatedAndUnregulatedOperatingRevenue to the filed-revenue family (proposal ACCEPTED, second reader)`
 
 ## The session's own account
 
@@ -105,4 +102,4 @@ If a run says **refused by its publish gates** or **held back by its gates**, th
 gates working: the live dashboard was left untouched rather than published with bad data.
 `logs/` has the detail, and `ROLLBACK.md` covers undoing anything.
 
-<!-- run-status {"date":"2026-12-25","published":true,"v":1} -->
+<!-- run-status {"date":"2026-12-29","kind":"page_checks","published":false,"v":1} -->
