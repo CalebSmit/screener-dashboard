@@ -851,6 +851,11 @@ The narrative to 2026-11-19 is in `DECISIONS.md` "0.14, the filings cross-check 
 - **Co-registrant filings**: `sec_fundamentals.refresh_companyfacts` follows a >150-day gap to the
   co-registrants' records only for a filing the listed company leads. Read the refresh's "still
   gapped" line in February 2027, when the first combined 10-Ks arrive.
+- **A ticker the SEC moves to a successor registrant** (a holding-company reorganisation: SYY,
+  2026-12-29) is read with its predecessor through `sec_fundamentals.PREDECESSOR_REGISTRANTS`: an
+  entry cites the SEC record, and only filings made before the successor's first report are read. The
+  refresh log names any registrant with no 10-K or 10-Q and no entry; add one from the SEC's records,
+  never by guessing. SYY's entry retires itself with Sysco Holdings' first 10-Q (about February 2027).
 - **Do not patch a hole in the quarterly series** with a filings fallback (refused 2026-10-15,
   section 3c) **or with the source's trailing statement** (refused 2026-11-30,
   `research/2026-11-30-a-hole-in-the-quarterly-series.md` section 10: it is *not* the sum of the same
