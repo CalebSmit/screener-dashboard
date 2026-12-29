@@ -1,10 +1,12 @@
 """``python -m second_opinion <command>`` (plan/second-opinion/BUILD-SPEC.md 7.5).
 
 ``extract`` is offline: it cleans one filing held in a folder or file and prints what the
-sectioner found. ``fetch`` (milestone 2) reads SEC for some tickers, paced and cached. No model.
+sectioner found. ``fetch`` (milestone 2) reads SEC for some tickers, paced and cached, with no
+model. ``smoke`` (milestone 3) makes exactly one model call for one name and prints its record.
 """
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -146,6 +148,49 @@ def _cmd_fetch(args) -> int:
     return 2 if failed else 0
 
 
+def _cmd_smoke(args) -> int:
+    """One live model call, end to end (milestone 3). Exit 3 not signed in, 5 usage limit,
+    2 the call or its checks failed."""
+    from datetime import datetime, timezone
+
+    from . import llm, paths, smoke
+    now = datetime.now(timezone.utc)
+    run_dir = paths.RUNS_DIR / f"smoke-{now:%Y%m%dT%H%M%SZ}"
+    client = llm.ClaudeCodeClient(run_dir=run_dir, log=print)
+    try:
+        report = smoke.run(args.ticker.upper(), as_of=f"{datetime.now():%Y-%m-%d}", client=client,
+                           lens=args.lens, stream=args.stream, run_dir=run_dir)
+    except llm.AuthProblem:
+        print("ATTENTION - SECOND OPINION: Claude Code is not signed in on this PC")
+        return 3
+    except llm.UsageLimitReached:
+        print(f"Usage limit reached; marker written to {client.usage_marker}")
+        return 5
+    finally:
+        client.close()
+    call = report["call"]
+    print(f"\n{report['ticker']} lens={report['lens']} pack {report['pack_chars']:,} chars, "
+          f"{report['sources']} sources, input {report['input_chars']:,} chars")
+    print(f"ok={report['ok']} failure={report['failure']} model={report['model_observed']} "
+          f"seconds={report['seconds']} turns={call['num_turns']} terminal_reason={call['terminal_reason']!r}")
+    print(f"usage={json.dumps(call['usage'])}")
+    print(f"total_cost_usd={call['total_cost_usd']} by_model={json.dumps(call['cost_usd_by_model'])}")
+    if args.stream:
+        print(f"init tools={call['init_tools']} mcp_servers={call['init_mcp_servers']}")
+    if report["validation_error"]:
+        print("validation problems:", *report["validation_error"], sep="\n  ")
+    for i, f in enumerate(report["findings"], 1):
+        marks = (f"quote {'ok' if f['quote_ok'] else 'FAILED ' + f['quote_reason']}, "
+                 f"speaker {'ok' if f['speaker_ok'] else 'WRONG'}, "
+                 f"numbers {'ok' if f['numbers_ok'] else 'UNMATCHED ' + str(f['numbers_unmatched'])}"
+                 + (f", words {f['words_hits']}" if f["words_hits"] else ""))
+        print(f"{i}. [{f['source_id']} {f['leans']}] {f['finding']}\n   \"{f['quote']}\"\n   {marks}")
+    print(f"headline_metrics={report['headline_metrics']}")
+    print(f"not_covered={report['not_covered']}")
+    print(f"{report['passed']} of {len(report['findings'])} findings pass every check; record: {run_dir}")
+    return 0 if report["ok"] and not report["validation_error"] else 2
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m second_opinion")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -159,6 +204,14 @@ def main(argv=None) -> int:
     p.add_argument("--top", type=int, default=30, help="how many of the published ranking when --tickers is absent")
     p.add_argument("--measure", action="store_true", help="write measurements/section-sizes-<date>.json")
     p.set_defaults(func=_cmd_fetch)
+    p = sub.add_parser("smoke", help="one live model call end to end; prints the call record")
+    p.add_argument("--stage", required=True, choices=("lens",))
+    p.add_argument("--ticker", required=True)
+    p.add_argument("--lens", default="business_quality",
+                   choices=("business_quality", "balance_sheet_cash", "risks_red_flags"))
+    p.add_argument("--stream", action="store_true",
+                   help="ask for stream-json and check the init event lists no tool or MCP server")
+    p.set_defaults(func=_cmd_smoke)
     args = parser.parse_args(argv)
     return args.func(args)
 

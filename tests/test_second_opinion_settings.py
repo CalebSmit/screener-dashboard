@@ -27,7 +27,8 @@ def test_model_aliases_and_the_prior_reads_with_the_judge():
     assert set(settings.MODEL_ALIASES) == {"news", "lens", "support", "advocate", "plain_judge", "judge", "prior"}
     assert settings.MODEL_ALIASES["prior"] == settings.MODEL_ALIASES["judge"]
     assert set(settings.EFFORT) == set(settings.MODEL_ALIASES)
-    assert settings.PINNED_MODELS == {}            # filled from the observed model at milestones 3 and 4
+    # filled from the observed model: the haiku stages at milestone 3, the rest at milestone 4
+    assert {"news", "lens", "support"} <= set(settings.PINNED_MODELS) <= set(settings.MODEL_ALIASES)
 
 
 def test_the_call_caps_share_one_night():

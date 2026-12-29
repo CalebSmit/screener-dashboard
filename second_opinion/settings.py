@@ -25,11 +25,28 @@ def max_calls_per_read() -> int:
     return 13 if JUDGE_DESIGN == "four_runs" else 12
 
 
-ALLOWED_HELPER_FAMILIES = ()         # milestone 3 fills only if a normal call reports a helper model (6.3)
-PINNED_MODELS: dict[str, str] = {}   # stage -> exact model id, filled from the CLI's reported model at
-#                                      milestones 3 and 4; never typed from memory; in the registry
-NORMAL_TERMINAL_REASONS = {None}     # milestone 3 adds the observed success value
-CLI_MIN_VERSION = None               # milestone 3 copies the documented minimum; below it, refuse (cli_too_old)
+ALLOWED_HELPER_FAMILIES = ()         # empty: the 2026-12-29 smoke call's modelUsage held one key, no helper (6.3)
+PINNED_MODELS: dict[str, str] = {   # stage -> exact model id, copied from a call record's model_observed,
+    "news": "claude-haiku-5-5",      # never typed from memory; in the registry. The three haiku stages are
+    "lens": "claude-haiku-5-5",      # from the milestone-3 smoke call of 2026-12-29; the sonnet and opus
+    "support": "claude-haiku-5-5",   # stages are filled from the first advocate and judge calls (M4).
+}
+NORMAL_TERMINAL_REASONS = {None, "completed"}   # the 2026-12-29 smoke call's success value; the trial's
+#                                      failure value was "api_error". A test pins both.
+CLI_MIN_VERSION = "2.1.285"          # the env-vars page, read 2026-12-29: CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK
+#                                      "Requires Claude Code v2.1.285 or later"; below it, refuse (cli_too_old).
+#                                      Same page: CLAUDE_CODE_MAX_RETRIES default 10, capped at 15 as of v2.1.186;
+#                                      CLAUDE_CODE_RETRY_WATCHDOG (v2.1.186) retries 429/529 past that and, from
+#                                      v2.1.199, removes the cap; _MAX_WAIT_MS v2.1.295, _USAGE_LIMIT_RECHECK_MS
+#                                      v2.1.305. CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK, CLAUDE_CODE_DISABLE_ARTIFACT
+#                                      and CLAUDE_CODE_DISABLE_CLAUDE_MDS are documented with no version stated.
+INIT_TOOLS_ALLOWED = ("StructuredOutput",)   # the only tools a call's system/init event may list (6.2). Observed
+#                                      2026-12-29 (stream smoke call, CLI 2.1.322): tools ["StructuredOutput"],
+#                                      MCP servers []. Anything else fails the call as init_not_empty.
+MAX_TURNS = None                     # not passed. The 2026-12-29 smoke call reported num_turns 2: the answer
+#                                      comes back through one StructuredOutput tool call, then the turn that
+#                                      ends. That is one structured answer, not a call running past one (6.2),
+#                                      and the installed CLI's --help (2.1.322) does not list --max-turns.
 CALL_TIMEOUT_S = 600
 CONCURRENCY = 2
 NIGHT_CALL_CAP_TOTAL = 150           # one cap shared with the paper investor's own job (7.3)

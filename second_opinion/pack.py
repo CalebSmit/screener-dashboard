@@ -323,6 +323,7 @@ class Built:
     cik: int | None = None
     company: str = ""
     sector: str = ""
+    sic: str = ""                                     # the filing list's SIC code, for the sector note
     selection: object = None
     flags: list = field(default_factory=list)
     flags_checked: dict = field(default_factory=dict)
@@ -450,6 +451,7 @@ def build_full(ticker, as_of, mode="top25", *, client=None, published=None, fact
         sel = edgar.Selection()
     else:
         company = company or sub.get("name") or ""
+        out.sic = str(sub.get("sic") or "")
         sel = edgar.select(edgar.filings(sub), as_of)
     out.selection, out.company = sel, company
     docs = _Docs(client, cik)
