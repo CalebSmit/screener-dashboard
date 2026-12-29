@@ -6234,3 +6234,42 @@ reporting one not named; a failed predecessor request harmless; every entry cite
 
 **Rollback:** revert this entry's commit and the `sec_fundamentals.py` commit before it; the cache's
 SYY rows are then dropped by the next weekly refresh.
+
+## 2026-12-29 - Data source: ExxonMobil read with its predecessor registrant too (the second entry)
+**Area:** the same table as the entry above, `sec_fundamentals.PREDECESSOR_REGISTRANTS`, and the same
+cache. No weight, formula, metric or threshold changed.
+
+**Changed:** a second entry, `"XOM": 34088`. ExxonMobil Holdings Corp (CIK 2115436) holds the XOM ticker
+and has filed two 10-Qs (from 2026-08-03); Exxon Mobil Corp (CIK 34088) filed every report before them,
+the FY2025 10-K included. The refresh now reads Exxon Mobil Corp's facts filed before 2026-08-03 beside
+the listed registrant's own, by the rule the entry above set.
+
+**Evidence (a documented gap and a pre-registered reopening condition):** every switched page since
+2026-12-10 has scored XOM, the index's largest energy company, without EV/sales, revenue growth,
+3-year growth or Beneish, because the cache held only the successor's two 10-Qs
+(`research/2026-12-22-xom-revenue-under-its-former-registrant.md` section 2). A fix through backtest v2's
+side file was REFUSED on 2026-12-22 on ownership, not correctness, with the condition that it reopens
+"if a second established company in the universe loses its annual filings to a reorganisation while the
+filings route is on (then ... production should own the former-CIK fetch itself, refreshed with
+`facts.parquet`)". Sysco was that company this morning, and the entry above is that fetch. The registrants
+and dates are from the SEC's submissions records (that note, section 5). The side file is still in no
+production path.
+
+**Expected effect:** from the 2026-12-30 run. XOM's filed revenue from the repaired cache equals the
+figures that note measured by another route in all four that matter - FY2025 $332.238B, FY2024
+$349.585B, FY2022 $413.680B, twelve months to 2026-09-30 $396.627B
+(`research/measurements/2026-12-29-xom-filed-revenue-check.py`). Its offline re-score of the 12-22 run
+(section 2): EV/sales 1.68, 3-year revenue growth -7.1% a year, Beneish -2.71; composite 51.31 -> 51.64,
+**rank 230 -> 218**, Spearman 0.99999 against the published ranking, no top-25 change, every factor
+exposure within 0.0003 - so no exposure step for the brief's series to read as drift. XOM leaves
+`revenue_source.left_out`. No other stock's input moves: the cache gained Exxon Mobil Corp's 4,879
+admitted facts, XOM's 162 existing rows were checked equal to today's record, and every other row was
+asserted unchanged (rule 11, `research/measurements/2026-12-29-install-syy-predecessor-facts.py XOM`).
+
+**Validated by:** `tests/test_sec_fundamentals.py::test_every_predecessor_entry_is_another_registrant_with_a_source`
+(the entry cites CIK 34088), and the six mechanism tests of the entry above.
+
+**Applied by:** Tuesday 13:00 session (manual). A defect fix under a condition a refusal wrote in advance.
+
+**Rollback:** delete the `"XOM"` entry; the next weekly refresh drops Exxon Mobil Corp's rows.
+

@@ -118,3 +118,37 @@ former-CIK fetch itself, refreshed with `facts.parquet`, rather than read the re
 2027-03-02 check finds ExxonMobil Holdings' 10-K still does not carry fiscal 2025.
 
 **Proposal status: REFUSED** - 2026-12-22 (13:00): production would read a research-built side file nothing in production maintains, for one mid-table stock for about ten weeks; the gap closes with ExxonMobil Holdings' first 10-K (checked 2027-03-02).
+
+## 5. Reopened by its own condition and resolved - 2026-12-29 (13:00 session)
+
+Section 4's first reopening condition was met at 06:00 the same day: **Sysco** lost its annual filings
+to a holding-company reorganisation (the SEC's ticker file gave SYY to Sysco Holdings Corp, CIK
+2134688, with no 10-K or 10-Q), while the filings route was on. That session built what section 4 said
+production would then need - **production owning the former-CIK fetch itself, refreshed with
+`facts.parquet`**: `sec_fundamentals.PREDECESSOR_REGISTRANTS` and `predecessor_rows`
+(`research/2026-12-29-a-ticker-moved-to-a-successor-registrant.md`). It reads the old registrant's
+`companyfacts` in the weekly refresh, beside the listed one, and admits only filings made before the
+listed registrant's first periodic report. It does not read `facts_predecessor.parquet`, so the
+refusal's reason - a research-built side file nothing in production maintains - does not apply, and
+`tests/test_v2_data_fixes.py::test_the_side_file_is_in_no_production_path` is untouched.
+
+XOM is the same shape and was added as the table's second entry, `"XOM": 34088`, from the SEC's own
+submissions records (`research/measurements/2026-12-29-syy-cik-probe.py 2115436 34088`):
+ExxonMobil Holdings Corp (CIK 2115436) holds the ticker and has filed two 10-Qs (to 2026-06-30, filed
+2026-08-03; to 2026-09-30, filed 2026-11-02); Exxon Mobil Corp (CIK 34088) filed every report before
+them, the FY2025 10-K on 2026-02-18 and the 10-Q to 2026-03-31 on 2026-05-04 among them.
+
+**Applied to the cache (rule 11)**, so the 2026-12-30 run does not wait for the next weekly refresh:
+`research/measurements/2026-12-29-install-syy-predecessor-facts.py XOM` (now takes a ticker) read both
+records with the module's own functions, checked the cache's 162 XOM rows equal today's record of the
+listed registrant, and appended Exxon Mobil Corp's 4,879 admitted facts (newest filed 2026-05-04);
+2,445,772 -> 2,450,651 rows, every existing row unchanged (asserted). **Checked against this note's
+section 2, which measured the same figures by another route** (`research/measurements/2026-12-29-xom-filed-revenue-check.py`):
+the reader now gives XOM FY2025 $332.238B, FY2024 $349.585B, FY2022 $413.680B and twelve months to
+2026-09-30 $396.627B - **all four equal to the dollar**. Section 2's re-score (rank 230 -> 218 on the
+12-22 run, no top-25 change, every exposure within 0.0003) is the expected effect; the 2026-12-30 run is
+the first to show it.
+
+The refusal of section 4 stands as a decision about the side file. What changed is that the condition it
+named arrived, and the route it named was built for a second company first.
+

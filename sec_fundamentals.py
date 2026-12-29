@@ -192,6 +192,12 @@ PREDECESSOR_REGISTRANTS = {
     # Corp (CIK 96021) filed every one to date: 10-K FY to 2026-06-27 (filed 2026-08-21), 10-Q to
     # 2026-09-26 (filed 2026-11-04). research/measurements/2026-12-29-syy-cik-probe.py.
     "SYY": 96021,
+    # ExxonMobil Holdings Corp (CIK 2115436) holds the XOM ticker; its own periodic filings begin with
+    # the 10-Q to 2026-06-30 (filed 2026-08-03). Exxon Mobil Corp (CIK 34088) filed every report before
+    # it: 10-K FY2025 (filed 2026-02-18), 10-Q to 2026-03-31 (filed 2026-05-04). The second case, which
+    # met the reopening condition of research/2026-12-22-xom-revenue-under-its-former-registrant.md
+    # section 4. `research/measurements/2026-12-29-syy-cik-probe.py 2115436 34088`.
+    "XOM": 34088,
 }
 
 

@@ -855,7 +855,8 @@ The narrative to 2026-11-19 is in `DECISIONS.md` "0.14, the filings cross-check 
   2026-12-29) is read with its predecessor through `sec_fundamentals.PREDECESSOR_REGISTRANTS`: an
   entry cites the SEC record, and only filings made before the successor's first report are read. The
   refresh log names any registrant with no 10-K or 10-Q and no entry; add one from the SEC's records,
-  never by guessing. SYY's entry retires itself with Sysco Holdings' first 10-Q (about February 2027).
+  never by guessing. SYY's entry retires itself with Sysco Holdings' first 10-Q (about February 2027); XOM's
+  (2026-12-29 13:00, the XOM refusal's reopening condition met) reads Exxon Mobil Corp's filings before 2026-08-03.
 - **Do not patch a hole in the quarterly series** with a filings fallback (refused 2026-10-15,
   section 3c) **or with the source's trailing statement** (refused 2026-11-30,
   `research/2026-11-30-a-hole-in-the-quarterly-series.md` section 10: it is *not* the sum of the same

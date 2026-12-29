@@ -759,9 +759,10 @@ COMING_UP = (
                    "commodity link it names to the new filing only after reading the page (a second "
                    "reader for any sentence that changes).",
      "research/2026-12-13-commodity-ties.md"),
-    ("2027-03-02", "ExxonMobil Holdings' first 10-K (fiscal 2026) is due by now. If Yahoo still serves no "
-                   "revenue, check XOM is gone from `kpis.revenue_source.left_out`; if it is not, the "
-                   "refused predecessor-filings proposal reopens (that note, section 4).",
+    ("2027-03-02", "ExxonMobil Holdings' first 10-K (fiscal 2026) is due by now; XOM has been read with "
+                   "Exxon Mobil Corp's filings since 2026-12-29 (`sec_fundamentals.PREDECESSOR_REGISTRANTS`). "
+                   "Check XOM's fiscal-2026 revenue on the page is the new 10-K's, and that XOM and SYY "
+                   "are not in `kpis.revenue_source.left_out`.",
      "research/2026-12-22-xom-revenue-under-its-former-registrant.md"),
 )
 COMING_UP_DAYS = 14
