@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "business_quality":     {"type": "object", "properties": {"score": {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]}, "deciding_point": {"type": "string", "pattern": "^(L[0-9]{2}|none)$"}, "reason": {"type": "string"}}, "required": ["score", "deciding_point", "reason"], "additionalProperties": false},
+    "financial_strength":   {"type": "object", "properties": {"score": {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]}, "deciding_point": {"type": "string", "pattern": "^(L[0-9]{2}|none)$"}, "reason": {"type": "string"}}, "required": ["score", "deciding_point", "reason"], "additionalProperties": false},
+    "risk_red_flags":       {"type": "object", "properties": {"score": {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]}, "deciding_point": {"type": "string", "pattern": "^(L[0-9]{2}|none)$"}, "reason": {"type": "string"}}, "required": ["score", "deciding_point", "reason"], "additionalProperties": false},
+    "fundamental_momentum": {"type": "object", "properties": {"score": {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]}, "deciding_point": {"type": "string", "pattern": "^(L[0-9]{2}|none)$"}, "reason": {"type": "string"}}, "required": ["score", "deciding_point", "reason"], "additionalProperties": false},
+    "capital_allocation":   {"type": "object", "properties": {"score": {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]}, "deciding_point": {"type": "string", "pattern": "^(L[0-9]{2}|none)$"}, "reason": {"type": "string"}}, "required": ["score", "deciding_point", "reason"], "additionalProperties": false},
+    "summary": {"type": "string"}
+  },
+  "required": ["business_quality", "financial_strength", "risk_red_flags", "fundamental_momentum", "capital_allocation", "summary"],
+  "additionalProperties": false
+}

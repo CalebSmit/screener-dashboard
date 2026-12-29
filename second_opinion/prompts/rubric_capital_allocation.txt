@@ -1,0 +1,6 @@
+capital_allocation (use of cash and change in share count)
+  -2  A value-draining pattern: large dilution, payouts funded by debt beyond cash flow, write-downs of recent acquisitions, related-party dealings.
+  -1  Some questionable uses: rising dilution from share-based pay, acquisitions later written down, payouts above cash flow.
+   0  Ordinary or unclear.
+  +1  Disciplined: payouts and repurchases funded by cash flow, share count stable or falling, acquisitions without write-downs.
+  +2  A specific record across periods of disciplined reinvestment and returns, all funded by operating cash flow.

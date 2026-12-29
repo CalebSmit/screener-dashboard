@@ -1,0 +1,3 @@
+Each dimension is scored -2, -1, 0, +1 or +2, or cannot_assess. Judge each against what is normal for the company's sector. "Normal for the sector" means the sector notes when given; otherwise ordinary for a large listed company.
+The dimensions below may appear in any order, and the scores may be listed from -2 up or from +2 down; neither order means anything. Score each dimension by its name.
+Earnings well above operating cash flow (high accruals or low cash conversion in the computed facts) are lower-quality earnings; weigh that under financial_strength and business_quality.

@@ -1,0 +1,7 @@
+<items>
+{{ITEMS}}
+</items>
+
+<instructions>
+For each item, in order: reread the quote inside its passage, then decide yes, partly or no, using the passage text provided. List any issues (use "none" if there are none) and give a one-sentence reason. Return exactly one check per item, using its check_id. Answer only through the structured output.
+</instructions>

@@ -1,0 +1,31 @@
+{{SECTOR_NOTES}}
+
+<code_flags>
+{{CODE_FLAGS}}
+</code_flags>
+
+<computed_facts>
+{{COMPUTED_FACTS}}
+</computed_facts>
+{{INDUSTRY_CONTEXT}}
+
+<case id="A">
+{{CASE_A}}
+</case>
+
+<case id="B">
+{{CASE_B}}
+</case>
+
+<rubric>
+{{RUBRIC}}
+</rubric>
+
+<instructions>
+1. For each dimension, gather the points from both cases that bear on it.
+2. Weigh them by the rules in your instructions, then pick a score from the rubric.
+3. Name the deciding point id (it must be marked support="yes"), or "none" with "cannot_assess".
+4. Write the reason and, where the cases pull in opposite directions, the contested note.
+5. Write the summary, data_gaps and pre_mortem, then say which case's points were better supported overall.
+Answer only through the structured output.
+</instructions>

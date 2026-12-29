@@ -1,0 +1,26 @@
+{{PACK}}
+
+{{SECTOR_NOTES}}
+
+<lens_notes>
+These notes were taken by other readers. They are pointers only. Quote from the evidence pack, never from these notes.
+{{LENS_NOTES}}
+</lens_notes>
+
+<dimensions>
+business_quality: what the company sells, how durable its margins and position are
+financial_strength: balance sheet, liquidity and cash generation
+risk_red_flags: company-specific risks, control problems, legal and accounting issues
+fundamental_momentum: the direction of revenue, margins and cash flow in the latest periods
+capital_allocation: how cash is used and how the share count changes
+</dimensions>
+
+<instructions>
+Work in this order, using the filing text provided:
+1. {{STEP_ONE}}
+2. Choose at most 5, covering different dimensions where the evidence allows.
+3. For each, write: point_id (P1 to P5), the dimension, a claim of 240 characters or fewer, the exact quote, the source id, the speaker copied from the source's attribute, the entity, and the falsifier (metric, direction, threshold, by, text).
+4. Reread each quote against its source and remove any point whose quote you are not certain is exact, or whose claim goes beyond the quote.
+5. List in dimensions_without_evidence any dimension where you found nothing fair to argue.
+Set side to "{{SIDE}}". Answer only through the structured output.
+</instructions>

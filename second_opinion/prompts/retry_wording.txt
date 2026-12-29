@@ -1,0 +1,4 @@
+<wording_problem>
+Some of your own wording used words that are not allowed. Rewrite these fields without them; keep everything else the same:
+{{HITS}}
+</wording_problem>

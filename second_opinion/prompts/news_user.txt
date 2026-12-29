@@ -1,0 +1,16 @@
+<company legal_name="{{LEGAL_NAME}}" ticker="{{TICKER}}">
+<business_description>
+{{BUSINESS_EXCERPT}}
+</business_description>
+<recent_filings>
+{{FILINGS_DIGEST}}
+</recent_filings>
+</company>
+
+<headlines>
+{{HEADLINES_JSON}}
+</headlines>
+
+<instructions>
+Return one entry per headline, using its news_id, with the five fields. Answer only through the structured output.
+</instructions>

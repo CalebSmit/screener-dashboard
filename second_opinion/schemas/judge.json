@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "business_quality":     {"type": "object", "properties": {"score": {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]}, "deciding_point": {"type": "string", "pattern": "^([AB][1-5]|none)$"}, "reason": {"type": "string"}, "contested_note": {"type": "string"}}, "required": ["score", "deciding_point", "reason", "contested_note"], "additionalProperties": false},
+    "financial_strength":   {"type": "object", "properties": {"score": {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]}, "deciding_point": {"type": "string", "pattern": "^([AB][1-5]|none)$"}, "reason": {"type": "string"}, "contested_note": {"type": "string"}}, "required": ["score", "deciding_point", "reason", "contested_note"], "additionalProperties": false},
+    "risk_red_flags":       {"type": "object", "properties": {"score": {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]}, "deciding_point": {"type": "string", "pattern": "^([AB][1-5]|none)$"}, "reason": {"type": "string"}, "contested_note": {"type": "string"}}, "required": ["score", "deciding_point", "reason", "contested_note"], "additionalProperties": false},
+    "fundamental_momentum": {"type": "object", "properties": {"score": {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]}, "deciding_point": {"type": "string", "pattern": "^([AB][1-5]|none)$"}, "reason": {"type": "string"}, "contested_note": {"type": "string"}}, "required": ["score", "deciding_point", "reason", "contested_note"], "additionalProperties": false},
+    "capital_allocation":   {"type": "object", "properties": {"score": {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]}, "deciding_point": {"type": "string", "pattern": "^([AB][1-5]|none)$"}, "reason": {"type": "string"}, "contested_note": {"type": "string"}}, "required": ["score", "deciding_point", "reason", "contested_note"], "additionalProperties": false},
+    "summary": {"type": "string"},
+    "data_gaps": {"type": "array", "items": {"type": "string"}},
+    "pre_mortem": {"type": "array", "items": {"type": "string"}},
+    "better_supported_case": {"type": "string", "enum": ["A", "B", "even", "cannot_assess"]}
+  },
+  "required": ["business_quality", "financial_strength", "risk_red_flags", "fundamental_momentum", "capital_allocation", "summary", "data_gaps", "pre_mortem", "better_supported_case"],
+  "additionalProperties": false
+}

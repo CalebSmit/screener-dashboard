@@ -1,0 +1,8 @@
+Look for, in the filing text provided:
+- cash and equivalents, total debt and its maturities, credit facilities and their use
+- operating cash flow compared with net income, and free cash flow (Computed facts)
+- the accruals and cash conversion lines (Computed facts): earnings well above operating cash flow are lower-quality earnings
+- interest burden, covenants and refinancing needs as the filing states them
+- large working-capital swings, off-balance-sheet obligations, pension or lease liabilities
+- dividends paid, share repurchases and share count change, and how they were funded
+- for insurers and banks, follow the sector notes instead of industrial cash-flow measures

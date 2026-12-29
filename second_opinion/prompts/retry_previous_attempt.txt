@@ -1,0 +1,5 @@
+<previous_attempt_problem>
+Your previous answer could not be used for these reasons:
+{{PROBLEMS}}
+Answer again from the start, following every rule.
+</previous_attempt_problem>

@@ -1,0 +1,9 @@
+Look for, in the filing text provided:
+- what the company sells and to whom, segment mix, and the growth drivers management states
+- gross and operating margin levels and the reasons management gives for changes
+- pricing, competition and market position as the filing describes them
+- customer retention, backlog, recurring revenue or contract length figures
+- dependence on one customer, product, supplier or region, stated with numbers
+- research, development or capital spending needed to keep the business going
+
+Also fill headline_metrics: 3 to 6 measures that management stresses most in the earnings release or MD&A (for example "free cash flow" or "backlog"), each written exactly as the filing writes it, 60 characters or fewer. Names only, no numbers. If the excerpts hold no release or MD&A, return an empty list.

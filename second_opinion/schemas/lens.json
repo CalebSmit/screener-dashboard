@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "properties": {
+    "lens": {"type": "string", "enum": ["business_quality", "balance_sheet_cash", "risks_red_flags"]},
+    "cannot_assess": {"type": "boolean"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding": {"type": "string"},
+          "quote": {"type": "string"},
+          "source_id": {"type": "string", "pattern": "^S[0-9]{2}$"},
+          "speaker": {"type": "string", "enum": ["management_mdna", "business_description", "risk_factors", "legal_proceedings", "controls_and_procedures", "auditor_report", "financial_statements_notes", "earnings_release", "prepared_remarks", "computed_from_xbrl", "computed_from_filing_text", "computed_from_insider_filings", "other"]},
+          "entity": {"type": "string"},
+          "leans": {"type": "string", "enum": ["strength", "weakness", "mixed"]}
+        },
+        "required": ["finding", "quote", "source_id", "speaker", "entity", "leans"],
+        "additionalProperties": false
+      }
+    },
+    "not_covered": {"type": "array", "items": {"type": "string"}},
+    "headline_metrics": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["lens", "cannot_assess", "findings", "not_covered", "headline_metrics"],
+  "additionalProperties": false
+}

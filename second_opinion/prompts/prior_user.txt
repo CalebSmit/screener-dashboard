@@ -1,0 +1,9 @@
+<company name="{{COMPANY}}" sector="{{SECTOR}}" form="{{FORM}}" filed="{{FILED}}" period="{{PERIOD}}"/>
+
+<rubric>
+{{RUBRIC}}
+</rubric>
+
+<instructions>
+For each dimension, give the score you expect the company's filing for this period to support, or cannot_assess. Answer only through the structured output.
+</instructions>

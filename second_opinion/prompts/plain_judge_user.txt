@@ -1,0 +1,22 @@
+{{SECTOR_NOTES}}
+
+<code_flags>
+{{CODE_FLAGS}}
+</code_flags>
+
+<computed_facts>
+{{COMPUTED_FACTS}}
+</computed_facts>
+{{INDUSTRY_CONTEXT}}
+
+<findings>
+{{FINDINGS}}
+</findings>
+
+<rubric>
+{{RUBRIC}}
+</rubric>
+
+<instructions>
+For each dimension, gather the findings that bear on it, weigh them, pick a score, name the deciding finding (support="yes") or "none" with "cannot_assess", and write the reason. Then write the summary. Answer only through the structured output.
+</instructions>

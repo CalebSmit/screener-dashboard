@@ -1,0 +1,17 @@
+{{PACK}}
+
+{{SECTOR_NOTES}}
+
+<lens name="{{LENS_NAME}}">
+{{LENS_BLOCK}}
+</lens>
+
+<instructions>
+1. Read the sources and pick the passages that matter most for this lens.
+2. Write up to 8 findings. Each finding is one plain sentence of 240 characters or fewer that states what its quote shows, with no adjective the quote doesn't support. Name the period the quote is about.
+3. For each finding give: the exact quote, the source id, the speaker copied from that source's speaker attribute, the entity, and whether it leans toward a strength, a weakness, or is mixed.
+4. Prefer specific, dated, numeric passages and computed facts over generic risk language. If a passage is boilerplate that most companies include, skip it or mark it mixed.
+5. List in not_covered, as up to 5 short phrases of 160 characters or fewer, anything this lens needs that the excerpts don't contain.
+6. Fill headline_metrics only if your lens block asks for it; otherwise return an empty list.
+Answer only through the structured output.
+</instructions>

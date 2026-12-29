@@ -1,0 +1,6 @@
+fundamental_momentum (direction in the latest periods)
+  -2  Revenue, margins and cash flow all declining in the latest periods, with management describing continued pressure.
+  -1  Mostly declining or slowing.
+   0  Flat or mixed.
+  +1  Mostly improving.
+  +2  Broad, consistent improvement across revenue, margins and cash flow in the latest periods.

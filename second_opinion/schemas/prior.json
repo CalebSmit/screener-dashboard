@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "properties": {
+    "business_quality":     {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]},
+    "financial_strength":   {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]},
+    "risk_red_flags":       {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]},
+    "fundamental_momentum": {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]},
+    "capital_allocation":   {"type": "string", "enum": ["-2", "-1", "0", "+1", "+2", "cannot_assess"]}
+  },
+  "required": ["business_quality", "financial_strength", "risk_red_flags", "fundamental_momentum", "capital_allocation"],
+  "additionalProperties": false
+}

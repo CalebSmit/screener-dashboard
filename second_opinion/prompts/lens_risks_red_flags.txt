@@ -1,0 +1,9 @@
+Look for, in the filing text provided:
+- going-concern language, auditor changes, material weaknesses or other control problems (Item 9A)
+- restatements, impairments, write-downs and unusual or one-time charges
+- covenant pressure, refinancing needs and liquidity warnings
+- litigation, regulatory actions or investigations with stated amounts or stages
+- related-party transactions
+- risk factors marked as new or changed since the prior annual report, rather than standard boilerplate
+- the "What changed" line and any risk-factor headings listed as added since the prior annual report; the similarity number describes how much the wording changed and is not good or bad by itself
+- the code flags listed at the end of the pack, if any: find the filing text that explains them, if the excerpts contain it

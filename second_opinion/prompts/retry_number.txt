@@ -1,0 +1,4 @@
+<number_problem>
+These fields state numbers that are not in their quote or in the Computed facts source (a falsifier's threshold included). State only numbers that appear there, or describe the fact in words:
+{{FIELDS}}
+</number_problem>

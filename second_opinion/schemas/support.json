@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "properties": {
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "check_id": {"type": "string", "pattern": "^C[0-9]{1,2}$"},
+          "support": {"type": "string", "enum": ["yes", "partly", "no"]},
+          "issues": {
+            "type": "array",
+            "items": {"type": "string", "enum": ["overstates", "wrong_period", "out_of_context", "boilerplate_risk_language", "forward_looking_only", "different_segment_or_entity", "number_mismatch", "none"]}
+          },
+          "reason": {"type": "string"}
+        },
+        "required": ["check_id", "support", "issues", "reason"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["checks"],
+  "additionalProperties": false
+}
