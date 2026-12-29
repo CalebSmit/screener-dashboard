@@ -336,6 +336,7 @@ class Built:
     industry: dict | None = None
     registrants: list = field(default_factory=list)
     prepared: dict | None = None
+    metrics_dropped: list = field(default_factory=list)   # the earlier read's measures not found now
     has_release: bool = False
     sizes: dict = field(default_factory=dict)        # kind -> characters before trimming
     statuses: dict = field(default_factory=dict)     # "10-K Item 7" -> ok | missing | pointer | ...
@@ -418,7 +419,8 @@ def _json_cache(path, make):
 
 
 def build_full(ticker, as_of, mode="top25", *, client=None, published=None, facts_df=None,
-               insider_cache=None, links=None, pack_cap=None, section_caps=None) -> Built:
+               insider_cache=None, links=None, pack_cap=None, section_caps=None,
+               previous_metrics=None) -> Built:
     """Select, fetch and section one company's filings, add the code-made sources, assemble (section 5)."""
     from . import edgar, extract, facts as facts_mod, flags as flags_mod, industry, insider, text_change
     if mode not in MODES:
@@ -631,6 +633,19 @@ def build_full(ticker, as_of, mode="top25", *, client=None, published=None, fact
         add(SourceIn("insider", out.insider.text))
         industry_lines, ind_gaps, out.industry = industry.context(ticker, links)
         gaps += ind_gaps
+
+    # --- measures the earlier read's release or MD&A stressed that this one no longer names (4.6)
+    if mode == "top25" and previous_metrics:
+        from . import gates
+        stressed = {i: {"text": s.text, "speaker": SPEAKER[s.kind]} for i, s in enumerate(sources)}
+        out.metrics_dropped = gates.metrics_dropped(previous_metrics, stressed)
+        sentence = gates.metrics_sentence(out.metrics_dropped)
+        if sentence:
+            at = next((i for i, s in enumerate(sources) if s.kind == "text_change"), None)
+            if at is None:
+                add(SourceIn("text_change", sentence))
+            else:
+                sources[at] = replace(sources[at], text=sources[at].text + "\n" + sentence)
 
     used = [f["accession"] for f in (sel.tenk, sel.tenq, sel.release) if f]
     out.material = material_accessions(used, sel.visible, day)

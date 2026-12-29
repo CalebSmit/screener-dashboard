@@ -14,6 +14,7 @@ _NUM = re.compile(
     re.IGNORECASE,
 )
 _SCALE = {"million": 1e6, "billion": 1e9, "thousand": 1e3}
+_FORM_NAME = re.compile(r"(?:10|8|20|40|6)-[KQF]\b")     # 10-K, 10-Q, 8-K, 20-F, 40-F, 6-K
 TOLERANCE = 0.005
 RETRY_HINT = "State only numbers that appear in your quote or in the computed facts."
 
@@ -49,6 +50,8 @@ def numbers_in(text, *, keep_ignored: bool = False) -> list[Num]:
         digits = m.group("num").rstrip(",")
         unit_word = (m.group("unit") or "").lower()
         money = bool(m.group("dollar") or m.group("cur"))
+        if not keep_ignored and _FORM_NAME.match(text, m.start("num")):
+            continue                              # "the next 10-Q": a form's name, not a figure
         if not keep_ignored and _ignored(digits, bool(unit_word) or money):
             continue
         value = float(digits.replace(",", ""))

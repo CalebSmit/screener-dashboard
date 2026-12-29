@@ -302,6 +302,7 @@ def compute(ticker: str, as_of, facts: pd.DataFrame | None = None, *, published:
         missing("dividends paid")
     sh_now = F.first(F.quarter1, DILUTED, q0, derive=False)
     sh_then = F.first(F.quarter1, DILUTED, q4, derive=False)
+    V["shares_q"] = sh_now
     if sh_now is not None:
         out.lines.append(_pair("Diluted shares", "quarter ended", d0, sh_now, "Same quarter a year earlier",
                                sh_then, unit="million"))

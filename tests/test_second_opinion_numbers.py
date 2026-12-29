@@ -71,3 +71,10 @@ def test_every_token_must_match_and_a_text_with_no_numbers_passes():
     assert not r.ok and r.unmatched == ["7.4%"]
     assert numbers.check("Results improved in 2025.", "").ok
     assert numbers.RETRY_HINT == "State only numbers that appear in your quote or in the computed facts."
+
+
+def test_a_forms_name_is_not_a_figure():
+    assert numbers.numbers_in("The next 10-Q or 10-K, or an 8-K, shows it.") == []
+    assert numbers.check("Operating margin falls below 18.0% in the next 10-Q.", "a margin of 18.0%").ok
+    assert [n.value for n in numbers.numbers_in("10 plants and 10-year notes")] == [10.0, 10.0]
+    assert numbers.numbers_in("the 10-K", keep_ignored=True)[0].value == 10.0          # the pool keeps everything
