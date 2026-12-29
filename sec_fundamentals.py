@@ -178,6 +178,30 @@ def filing_registrants(header: str) -> list[int]:
     return out
 
 
+# A listed company whose ticker the SEC's ticker file now gives to a **new registrant** - a
+# holding-company reorganisation, where the holding company becomes the successor issuer and every
+# 10-K and 10-Q to date stays under the old registrant (2026-12-29,
+# research/2026-12-29-a-ticker-moved-to-a-successor-registrant.md). Read with the listed registrant,
+# never instead of it, and only for filings made before the listed registrant's own first periodic
+# filing (``predecessor_rows``), so an entry retires itself once the successor files - and the old
+# registrant, which stays on as a subsidiary, never contributes its own later reports.
+# Each entry names its source; add one only from the SEC's own submissions records.
+PREDECESSOR_REGISTRANTS = {
+    # Sysco Holdings Corp (CIK 2134688; "New Slider Holdco, Inc." until 2026-07-20) holds the SYY
+    # ticker in the SEC's ticker file from 2026-12; its submissions record has no 10-K or 10-Q. Sysco
+    # Corp (CIK 96021) filed every one to date: 10-K FY to 2026-06-27 (filed 2026-08-21), 10-Q to
+    # 2026-09-26 (filed 2026-11-04). research/measurements/2026-12-29-syy-cik-probe.py.
+    "SYY": 96021,
+}
+
+
+def predecessor_rows(pred_rows: list, own_rows: list) -> list:
+    """The predecessor's rows filed before the listed registrant's first periodic filing - every
+    one while it has none. Dates are ISO strings, as ``companyfacts`` gives them."""
+    first_own = min((str(r[4])[:10] for r in own_rows if r[4]), default=None)
+    return [r for r in pred_rows if r[4] and (first_own is None or str(r[4])[:10] < first_own)]
+
+
 def _facts_filed_under_a_co_registrant(edgar, ticker: str, cik: int, since: str, own_accessions: set,
                                        co_records: dict) -> tuple[list, int]:
     """Rows for the periodic filings a company made after ``since`` whose facts the SEC's
@@ -259,6 +283,7 @@ def refresh_companyfacts(tickers: list[str], edgar=None, log=print, force: bool 
     today = today or date.today()
     co_records: dict = {}                      # one request per co-registrant per refresh
     moved, still_gapped = {}, []
+    followed, unexplained = {}, []
     for t in tickers:
         cik = cmap.get(str(t).upper())
         if cik is None:
@@ -270,6 +295,18 @@ def refresh_companyfacts(tickers: list[str], edgar=None, log=print, force: bool 
             continue
         own = _fact_rows(j, t)
         rows.extend(own)
+        pred = PREDECESSOR_REGISTRANTS.get(str(t).upper())
+        if pred is not None and int(pred) != int(cik):
+            try:
+                pj = edgar.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(pred):010d}.json").json()
+                got_pred = predecessor_rows(_fact_rows(pj, t), own)
+            except Exception:  # noqa: BLE001 - the predecessor failing leaves the company as it was
+                got_pred = []
+            rows.extend(got_pred)
+            if got_pred:
+                followed[t] = len(got_pred)
+        elif not own:
+            unexplained.append(t)
         since = filing_gap([r[4] for r in own], today)
         if since is None:
             continue
@@ -287,6 +324,14 @@ def refresh_companyfacts(tickers: list[str], edgar=None, log=print, force: bool 
         log(f"  SEC companyfacts: {len(moved)} companies' filings were under a co-registrant's record "
             f"({sum(v[0] for v in moved.values())} filings, {sum(v[1] for v in moved.values()):,} facts): "
             f"{' '.join(sorted(moved))}")
+    if followed:
+        log(f"  SEC companyfacts: {len(followed)} companies read with their predecessor registrant "
+            f"({sum(followed.values()):,} facts filed before the listed registrant's first report): "
+            f"{' '.join(sorted(followed))}")
+    if unexplained:
+        log(f"  SEC companyfacts: {len(unexplained)} companies have no 10-K or 10-Q under the registrant "
+            f"the SEC's ticker file names (a new listing, or a successor registrant - see "
+            f"PREDECESSOR_REGISTRANTS): {' '.join(sorted(unexplained))}")
     if still_gapped:
         log(f"  SEC companyfacts: {len(still_gapped)} companies still have a gap of over "
             f"{FILING_GAP_DAYS} days between periodic filings: {' '.join(sorted(still_gapped))}")
