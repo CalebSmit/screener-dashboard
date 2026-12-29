@@ -1628,3 +1628,17 @@ checked against the filing text and each number against the cited source before 
   passes unchanged). The advice ban applies to every sentence shown (`second_opinion/words.py`, built
   on `stock_summary.BANNED_TERMS`).
 - It is not methodology: no changelog entry, and it is never evidence for a weight.
+
+**Decided at milestone 2 (2026-12-29), each from the first live fetch of the top 30.**
+
+- **A table that holds only an Item or Part heading is kept as a line** (`extract.HEADING_TABLE_MAX`,
+  160 characters). "Drop every table" left 3 of 30 companies with no sections. Do not widen it to
+  short tables in general: a two-cell table of figures would return as prose, and numbers come from
+  the computed facts only.
+- **Item 9A's standard sentences are not a material weakness, and management's conclusion settles a
+  remediated one.** Six of 30 were flagged on the auditor's own sentence. A hard flag is the most
+  visible thing the view will carry; a rule change here needs the fixture for both directions.
+- **A table's marker survives a trim, and the pack cap takes filing text before the code's own lines.**
+- **Raw filings are cached gzip-compressed, once per accession; a result that could not be fetched is
+  never cached.** 55 MB for 30 companies. Caps: 180,000 characters a pack (about 45k tokens), set from
+  `data/second_opinion/measurements/section-sizes-2026-12-29.json`; raise it only with a new measurement.

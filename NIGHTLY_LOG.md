@@ -17324,3 +17324,67 @@ Owner asked: build spec v6's track M, milestone M1 only, from the spec in his Dr
 ### Next
 1. **Scheduled sessions:** nothing here is yours. The branch is owner-run; `origin/nightly/2026-12-29` is your first job.
 2. **Milestone 2 (owner's word needed):** live SEC fetches - confirm the SEC contact string the fetch already uses is on the PC, and rule on the trim/gap point above.
+
+## 2026-12-29 (owner-run, 09:50-11:30) - The second opinion, milestone 2: the SEC layer, measured on the top 30, on branch `second-opinion` (not pushed, not merged)
+
+Owner said: "Please do whatever you think is best. Keep working and improving", then "Try and be cost and storage aware as well when building this". Read as: go on to milestone 2 of track M; still no push, no merge, no scheduled-task change, `PUBLISH_VIEW` `False`, no model call (milestone 2 names none), track I not started.
+
+**Health (rule 8, all five):** unchanged since this morning's entry, read again at 11:15 - last code session ran? **yes, and it was held** (`logs/nightly-2026-12-29_060000.log`, gate 1, one new failure in `tests/test_page_shell.py`; the 13:00 session has not run yet). Data loop published? **yes** (the 01:04 run; `logs/datarun-2026-12-29_020000.log` found the day done). Evidence base at `1m`: **78 rows, newest 2026-11-27 (32 days, bound 40), 6 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab** (opened 2026-10-12, 78 days; last advanced 11 days ago, bound 21); also open 0.14 (76 days). Shipped to readers, last 7 days: **5 commits, 2 methodology changes.** **Held back by the gates, not on main: `origin/nightly/2026-12-29` (2 commits)** - the next scheduled session's first job, not touched here.
+**Tests:** before **5,110 passed, 13 skipped, 0 failed** (milestone 1's tree); after **5,173 passed, 13 skipped, 0 failed** (63 new; 195 second-opinion tests in all). Gates 2, 3 and 5 passed (dry run; `index.html` 1,045,191 bytes, both payloads parse; rehearsal passed, files restored byte for byte); gate 4 clean after the records commit.
+
+### Did
+1. **`second_opinion/edgar.py`** - a client around `insider_activity.Edgar`: at least 1.0 s between Archive requests, one 600 s pause on a refusal and then no more SEC traffic, no request at all without the contact identity. The filing list is kept 12 hours; **each raw filing is cached once by accession, gzip-compressed**; headers pages likewise. `select()` picks the latest original 10-K, the one before it, the latest 10-Q after that 10-K, the same quarter's 10-Q a year earlier (report date within 20 days of a year), the latest Item 2.02 8-K, and the 8-Ks, late-filing notices and staff letters the flags need. `prepared_remarks()` finds a remarks exhibit after EX-99.1 and cuts it at the question-and-answer heading.
+2. **`facts.py`** - prose lines from `data/sec/pit/facts.parquet`, filtered by filing date: revenue, operating income and net income for the quarter and for four quarters with the year-earlier figure, cash flow, capital spending, cash, debt, dividends, diluted shares, margin, accruals and cash conversion. The revenue family is `filed_revenue.REVENUE` itself; a company the screener left revenue empty for gets no revenue line and the reason; the filings cross-check's gaps over 1% are said.
+3. **`flags.py`** (fixed phrases only, never filing text), **`text_change.py`** (word-use similarity against a year earlier; risk-factor headings added and removed), **`insider.py`** (the filtered 90-day line; plan trades counted apart), **`industry.py`** (the researched links from `industry_links.json`, read-only).
+4. **`pack.build` / `build_full`** - selects, fetches, sections, adds the code-made sources and calls milestone 1's `assemble`. Derived results (sections, Item 1A marks, text change, remarks, the text a flag rule reads) are cached under the extractor version, and **a result that could not be fetched is never stored as an answer**.
+5. **`python -m second_opinion fetch [--tickers A,B | --top N] [--measure]`**; exit code 4 on a refusal.
+6. **The live step** (SEC only): the top 30 of the 2026-12-29 run. **381 requests (351 to the Archive) in 1,597 s, no 403, no 404, no failure.** A second build of all 30 from the cache: **0 requests, 6.8 s.** Cache on disk: **55 MB** for 30 companies.
+7. **What the live fetch found, all fixed and tested the same session:**
+   - **3 of 30 had no sections at all** (DXCM, DECK: every Item heading set as a small table, which the "drop every table" rule removed; EXPE: headings written "Part I. Item 1A. ..."). A table holding only a heading of up to 160 characters is now kept as that line, and a heading may name its part first. `EXTRACTOR_VERSION` is **2**. After: all 30 have Item 1A and Item 7.
+   - **6 of 30 carried a hard "material weakness" flag on the auditor's standard sentence** ("assessing the risk that a material weakness exists"), and one more on a weakness remediated the year before. The standard sentences are removed before the scan, and where management concludes controls were effective and nowhere "not effective", no flag. After: 0 of 30. The one hard flag left is real (HAS, a late-filing notice for the March 2026 quarter).
+   - **The pack cap dropped the 230-character insider line first** (it is last in order) from 15 of 30 packs. Filing text now goes first; the code's own lines go only when no filing text is left.
+   - One company read "75 headings added, 31 removed": two years typeset differently. Above half the headings unmatched, the paragraph marks stand in, as they already did under five headings.
+   - EDGAR sends most filings with no charset and the HTTP library read them as Latin-1 (a curly apostrophe became a control character); bytes are now read as UTF-8, else Windows-1252.
+   - Item 1A's paragraph marks were about a minute for a large 10-K; two cheap upper bounds skip paragraphs that cannot win. Same marks on three real filings, about half the time.
+8. **Caps set from the measurement** (`settings.py`, dated): `PACK_CAP_CHARS` **180,000**; section caps cut where the measured sizes are small (Release 20k, 10-Q risk factors 8k, Item 3 6k, 10-Q legal 5k, unchanged risk factors 15k). Packs: **median 155k, 90th percentile 172k, largest 176k characters** (about 43k tokens at the 90th percentile); one pack of 30 loses a source (SWK, Item 1).
+9. **The trim ruling** left open at milestone 1: a dropped table's marker now survives a trim, so a quote cannot run across a removed table (`test_a_trim_keeps_each_table_marker_in_its_place`).
+
+### The measurement (top 30, characters before trimming)
+| Source | n | median | p90 | max |
+|---|---|---|---|---|
+| 10-Q Part I Item 2 | 27 | 54,473 | 84,691 | 154,702 |
+| 10-K Item 1A, new or changed | 30 | 25,645 | 48,578 | 68,219 |
+| Release | 28 | 20,287 | 31,213 | 53,734 |
+| 10-K Item 7 | 30 | 71,995 | 154,220 | 500,266 |
+| 10-K Item 9A | 30 | 3,116 | 7,661 | 14,118 |
+| 10-K Item 3 | 20 | 1,059 | 7,996 | 503,474 |
+| 10-K Item 1A, unchanged | 30 | 43,408 | 68,375 | 165,367 |
+| 10-K Item 1 | 26 | 56,547 | 102,057 | 230,717 |
+
+Missing, with the reason "not found in the primary document": 10-Q MD&A for ES and MAS; Item 1 for ALL, APA, PSX, VLO; Item 3 for 10; no release exhibit read for CF; HPQ's scored filing is its 10-K (no 10-Q since). Flags after the fixes: 15 of 30 names carry one or more - 1 hard (HAS), 19 officer departures (7 marked to read), 5 staff letters, 2 cybersecurity 8-Ks. Heading fallback: 2 of 30 (DECK, EG). 10-Q said it updated its risk factors: 11. **Prepared remarks with readable text: 1 of 28** (HST) - most companies do not file them.
+
+### Where the spec did not match the repo, or the filings
+- **"Drop every `<table>`" (4.3) loses the headings of companies that typeset them as tables** - 10% of this sample. Kept as headings; version bumped. `test_extractor_version_unchanged` now pins 2 and says why.
+- The material-weakness rule as written fires on boilerplate; see 7.
+- `industry_links.json` has a third role, `tied` (54 links), that 5.4's `{Sells|Cost link:}` does not name: written "Tied to". "Sells" is also on the advice-word list; the ban is applied to the researched words, not to the template's role word.
+- Late-filing lookback is 12 months in 4.2 and 24 in 10.1; 24 used. A source's period reads "quarter ended 2026-09-30" (the filing list carries no fiscal quarter label).
+- Debt: the spec's sum counts `LongTermDebt` and its current portion twice where a company reports both; the current portion is added only to the non-current figure.
+- The quote check has no `bad_source` verdict yet (the verifier that names it is a later milestone); the industry test asserts the block is in no source and verifies against none.
+- HIG prints a running "Part I - Item 1. Business" header on every page; its Item 3 and Item 7 slices come out at about 500k characters before trimming. Recorded, not fixed.
+
+### Tried and rejected
+- Raising the pack cap past 180k so nothing is ever dropped: 45k tokens is the spec's bound and every extra thousand is paid on every model call of every later night.
+- A looser table rule (keep any short table): a two-cell table of figures would come back as prose. Only a table that begins with "Item n" or "Part n" is kept.
+- Re-fetching to check the fixes: not needed - every fix was verified from the cached filings with 0 requests.
+
+### Set aside
+- **Milestone 1's Next item 2** (the owner's word on SEC fetches and the trim point): his "keep working" was taken as the word; the trim point is decided above.
+- **Milestone 3 and later: not started.** Milestone 3 makes the first live model call and needs the CLI login, which **ends 2026-12-30 20:32** - the owner's `claude.cmd auth login`.
+- **Track I (the paper investor): not started** - the owner said to wait for his word.
+- HIG's running headers (above). The sector percentile for the text-change line (`SECTOR_PERCENTILES` is `False`; it needs a reference set no milestone has built yet).
+- Everything the morning's entry set aside, unchanged; `origin/nightly/2026-12-29` is still the scheduled sessions' first job.
+- The worktree's ~2 GB data copy plus the 55 MB filing cache, inside OneDrive: remove when the branch is done.
+
+### Next
+1. **Scheduled sessions:** nothing here is yours; this branch is owner-run.
+2. **Owner:** renew the CLI login before 2026-12-30 20:32; say whether milestone 3 (the first model call, one name) should go ahead.
