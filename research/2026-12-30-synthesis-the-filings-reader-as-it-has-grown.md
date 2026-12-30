@@ -139,7 +139,9 @@ fiscal year by more than the reader's 10-day tolerance:
   together +1.35 - the most the year mix can account for.
 
 **Not decided here; a proposal for a second reader.** One stock, at most 1.35 composite points, at
-#437; caused by a gap in the SEC's data that the page now discloses (section 3). A dated check is
+#437; caused by a gap in the SEC's data that the page now only partly discloses (section 3's sentence
+says its fiscal-year figures are the latest its filings report, not that that year is a year old). A
+dated check is
 possible but is an engine change (the fetch would record the date of Yahoo's annual column) that the
 publish rehearsal cannot see, and its rule - leave the filed fiscal-year fields empty when the filed
 year ends more than 10 days before Yahoo's, as the guard leaves a fragment empty - trades a year-old
@@ -213,19 +215,10 @@ say on each one.
 
 ## 6. Proposal
 
-**Proposal status: OPEN** - record the date of Yahoo's annual statement column in the fetch
-(`_stmt_date_annual`, display and provenance only) and, while the revenue switch is on, leave a stock's
-filed fiscal-year revenue fields empty (with a sentence, as the fragment guard does) when the filed
-latest fiscal year ends more than `filed_revenue.TOL` (10 days) before that date. Today: CLX alone
-(the CCL/LEN/ADBE cases are excluded by construction, because the rule compares with the column
-Yahoo served, not with its calendar). **For:** a formula mixing two years is a figure of no year, and
-the guard's own premise ("the same fiscal year") is currently unchecked. **Against:** one stock, at
-most 1.35 composite points at #437, already disclosed on its page; it trades a year-old 3-year growth
-for none; it is an engine change the publish rehearsal cannot see. A second reader should decide;
-**pre-written criterion if built:** on the first run under it, every stock it empties must be one whose
-filed and Yahoo fiscal years differ by about a year in `2026-12-30-filed-vs-yahoo-fiscal-year.py`'s
-sense *and* whose Yahoo annual column is dated after the filed year - and no stock's Beneish may move
-except those.
+Section 4a's dated check is written up for a second reader in its own note,
+`research/2026-12-30-filed-and-yahoo-fiscal-years.md`, so that this note - which the changelog cites
+for what it found - carries no open status line (`tests/test_morning_brief.py`: a note the changelog
+has taken up may not still read OPEN).
 
 ## Not decided here
 
