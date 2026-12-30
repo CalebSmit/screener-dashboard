@@ -668,13 +668,17 @@ CLAIMS: tuple[Claim, ...] = (
             "income or net income for the same fiscal year has all its revenue figures left empty, "
             "and its rows and Data provenance say why; so does a stock with no filing in the cache, "
             "and one whose filings, as the run reads them, give no revenue for its latest twelve months "
-            "or fiscal year."
+            "or fiscal year. One with a fiscal year but no twelve months is named with its own "
+            "sentence: EV/sales and operating margin, which divide by the twelve months, are left "
+            "empty, and figures that need a fiscal year read the latest full one its filings report."
         ),
         made_true_by="filed_revenue:apply_filed",
         checked_by=(
             "tests/test_filed_revenue_wiring.py::test_on_reads_every_stock_from_the_filings_and_states_who_is_left_out",
             "tests/test_filed_revenue_wiring.py::test_a_stock_left_out_says_why_on_its_rows_and_in_provenance",
             "tests/test_filed_revenue_wiring.py::test_a_stock_with_filings_but_no_current_revenue_is_named",
+            "tests/test_filed_revenue_wiring.py::test_a_stock_with_a_fiscal_year_but_no_twelve_months_is_named",
+            "tests/test_filed_revenue_wiring.py::test_the_twelve_month_sentence_names_every_scored_metric_that_reads_the_twelve_months",
             "tests/test_filed_revenue_wiring.py::test_the_generator_reads_the_runs_own_filed_figures",
         ),
     ),

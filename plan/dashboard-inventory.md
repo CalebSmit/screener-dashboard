@@ -78,7 +78,8 @@ late session; the first version's `ctx.ot` / `market.oil` were never published):
   revenue from the SEC filings because Yahoo served none, `source: "sec"`, `as_of`, `note` (the row
   sentence), `metrics` (the six rows that read revenue) and `left_out` (ticker -> why its revenue is
   empty: the fragment guard, no filing, or - since 2026-12-11, read from the run's own `00_filed_revenue`
-  figures - filings with no current revenue in them). The page writes none of these sentences itself.
+  figures - filings with no current revenue in them; since 2026-12-30, a fiscal year but no twelve months,
+  `NO_TWELVE_MONTHS_NOTE`: EV/sales and operating margin empty). The page writes none of these sentences itself.
   A metric row with no scored value never prints the "Rebuilt from the inputs above" line (2026-12-11).
 - With `source: "sec"`: every revenue row's workings carry `.wk-caveat-revenue` "Revenue from the
   filings." (plus the stock's `left_out` sentence); Data provenance carries `#provenance-revenue`; the
