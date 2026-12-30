@@ -1,39 +1,55 @@
-# Morning Brief - Tuesday 29 December 2026, 13:47
+# Morning Brief - Wednesday 30 December 2026, 02:26
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
+
+## Coming up, only you can do it: the Claude CLI login runs out 2026-12-30 20:32 (in 0 days)
+
+The code sessions run through the Claude Code CLI on this PC, and its login
+lasts about 30 days. When it runs out, every scheduled session fails within
+seconds until you sign in again. Doing it early loses nothing - open a
+terminal on the PC and run:
+
+    claude.cmd auth login
 
 ## At a glance
 
 | | |
 |---|---|
-| Data run (2 AM) | **failed** - last ran today |
+| Data run (2 AM) | **completed** - last ran today |
 | Code session (latest) | **completed** - last ran today |
-| Dashboard data from | 2026-12-29 01:04 |
+| Dashboard data from | 2026-12-30 02:00 |
 | Stocks scored | 498 |
 | With a price | 498/498 |
 | With an analyst target | 496/498 |
-| Top 5 | APA, HST, EG, BBY, CF |
-| Ranking's lean on growth | -0.054 (OUTSIDE the review's +-0.05 band; 2026-10-13 read -0.009) |
+| Top 5 | APA, HST, EG, BBY, DXCM |
+| Ranking's lean on growth | -0.052 (OUTSIDE the review's +-0.05 band; 2026-10-13 read -0.009) |
 | Shipped to readers | 4 commit(s) changed what a reader sees, 4 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 6 of 8 needed at the 1m horizon (78 rows, but overlapping windows are not independent; 210 rows across all horizons), newest 1m run date 2026-11-27 (32 days ago, bound 40) |
+| Evidence for weight changes | 6 of 8 needed at the 1m horizon (78 rows, but overlapping windows are not independent; 212 rows across all horizons), newest 1m run date 2026-11-27 (33 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Context coverage | options usable 0/498 (498 quotes-closed) - insider from SEC 498/498 - earnings variability 437 |
+| Inputs vs SEC filings | total assets 463/463 within 0.5%; operating cash flow 448/451 within 0.5%; net income 436/462 within 0.5%; market value 448/486 within 5%; 41 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 1 days ago - **see the ATTENTION note below** |
+| Top 25, worth a look | HST (#2: net income 1.29x after-tax operating income); BBY (#4: a period behind its filings); DXCM (#5: operating cash flow 36% off the filing); CF (#6: net income 15% off the filing); EXPE (#9: equity 6.2% of assets); MU (#10: revenue 27% off the filing, a period behind its filings); ES (#11: a period behind its filings); PSX (#12: net income 1.28x after-tax operating income); HPQ (#25: a period behind its filings) |
+| Data run timing | **19 min** total; slowest `fetch.tickers` 666 s, `fetch.retry` 119 s, `snapshot` 95 s; **34 tickers rate-limited** |
+| Code-session login | **runs out 2026-12-30 20:32 (in 0 days)** |
+| Context coverage | options usable 398/498 (100 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
 
 ## Coming up
 
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-28 (**due 1 day ago - still listed**) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
+- 2026-12-28 (**due 2 days ago - still listed**) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
 
 ## Things that needed attention
 
+- ATTENTION - CLI LOGIN EXPIRES 2026-12-30 20:32 (in 0 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
 - GATE 5 note: ENGINE CHANGED since run f2a81806952d was scored (sec_fundamentals.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `a1a7422 data: screener run 2026-12-30 - 498 scored, top: APA HST EG BBY DXCM`
+- `79e55f2 brief: code session 2026-12-29-midday`
 - `318b097 log: 2026-12-29 13:00 - held branch merged, XOM read with its predecessor registrant`
 - `e390262 XOM read with its predecessor registrant (Exxon Mobil Corp, CIK 34088): the 12-22 refusal's reopening condition met by SYY; cache repaired and checked to the dollar`
 - `1545f49 test: the slow-payload page test releases a late request and reports the page's state if it times out`
@@ -47,8 +63,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `a5de516 lab test: wait for the chart to stop being redrawn before tapping it`
 - `01ba2e0 code loop: a push to main that fails is retried, and one that never lands takes its merge back`
 - `943ec66 brief: data run 2026-12-29`
-- `7381fbd brief: data run 2026-12-28`
-- `e9ed9f9 brief: code session 2026-12-28-midday - SESSION DID NOT RUN`
 
 ## The session's own account
 
@@ -90,4 +104,4 @@ If a run says **refused by its publish gates** or **held back by its gates**, th
 gates working: the live dashboard was left untouched rather than published with bad data.
 `logs/` has the detail, and `ROLLBACK.md` covers undoing anything.
 
-<!-- run-status {"date":"2026-12-29","published":true,"v":1} -->
+<!-- run-status {"date":"2026-12-30","published":true,"v":1} -->
