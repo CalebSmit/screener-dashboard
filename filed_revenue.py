@@ -379,6 +379,24 @@ OTHER_YEAR_NOTE = ("Its fiscal-year revenue is for the year ending {read}, the y
                    "has not added that year yet.")
 
 
+def is_page_sentence(s: str) -> bool:
+    """True for any sentence ``page_state`` can put in ``left_out``: the four fixed notes, or a dated
+    one (2026-12-30 13:00), alone or after the twelve-month lead. Lets a test of the published page
+    check its sentences without naming which stocks or dates a morning's data produced."""
+    import re
+    if s in (GUARDED_NOTE, NO_FILING_NOTE, NO_CURRENT_NOTE, NO_TWELVE_MONTHS_NOTE):
+        return True
+    date = r"\d{4}-\d{2}-\d{2}"
+    dated = []
+    for t in (NO_YEAR_NOTE, OTHER_YEAR_NOTE):
+        e = re.escape(t)
+        for k in ("end", "read", "latest"):
+            e = e.replace(re.escape("{" + k + "}"), date)
+        dated.append(e)
+    lead = re.escape(_NO_TWELVE_LEAD)
+    return re.fullmatch(f"(?:{lead} )?(?:{'|'.join(dated)})", s) is not None
+
+
 def without_current(filed) -> list[str]:
     """Tickers in the run's ``ARTIFACT`` frame with neither a twelve-month nor a fiscal-year revenue.
 

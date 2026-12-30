@@ -120,6 +120,10 @@ def test_the_page_says_which_year_and_why():
     assert "latest full one" not in " ".join(left.values())
     for s in left.values():
         assert len(s.split()) <= 70, s
+        # the published-page test accepts every sentence this can write, and nothing else
+        assert fr.is_page_sentence(s), s
+    assert not fr.is_page_sentence("Revenue is fine.")
+    assert not fr.is_page_sentence(fr.NO_YEAR_NOTE)                 # an unformatted template
 
 
 def test_the_annual_date_is_provenance_never_a_metric_input():
