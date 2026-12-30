@@ -1589,6 +1589,14 @@ def _fetch_single_ticker_inner(ticker_str: str) -> dict:
         # CAGR uses same-basis endpoints (annual vs annual) instead of mixing
         # LTM current with annual-3yr-ago.
         rec["totalRevenue_annual"] = _stmt_val(fins, "Total Revenue", 0)
+        # The period end of the annual column every `col=0` line above and below reads (2026-12-30).
+        # Provenance, and the year filed_revenue reads a company's filed fiscal year for while the
+        # revenue switch is on - never a metric input (research/2026-12-30-filed-and-yahoo-fiscal-years.md).
+        try:
+            _ac = _populated_columns(fins) if fins is not None and not fins.empty else []
+            rec["_stmt_date_annual"] = str(pd.Timestamp(_ac[0]).date()) if _ac else None
+        except (TypeError, ValueError):
+            rec["_stmt_date_annual"] = None
 
         # EBIT prior year from annual financials (col=1) for operating leverage (DOL).
         rec["ebit_prior"] = _stmt_val(fins, "Operating Income", 1)
