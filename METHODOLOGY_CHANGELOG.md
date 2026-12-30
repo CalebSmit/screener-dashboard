@@ -6095,6 +6095,18 @@ move no composite more than 0.77 points), and documented practice shares a missi
 defect it exposed is fixed: the commodity card told APA (#1) and XOM their Valuation read revenue; it
 now names only the flows the stock's own score read. `research/2026-12-16-synthesis-filed-revenue-and-the-commodity-card.md`.
 
+**Read back 2026-12-30 (synthesis; no methodology change).** The four changes since 12-16 (the utility
+concept, the 10-K dating rule, two predecessor registrants) read together on the first page carrying
+all of them: `left_out` 18 -> 13 since 12-25; non-financial stocks without Beneish 10 -> 6, so neither
+of the 12-16 reopening conditions for the share rule is met. Found: **CLX's fiscal-2026 10-K (filed
+2026-08-07, accession 0000021076-26-000034) is missing from the SEC's own companyfacts record**, so its
+filed fiscal year is June 2025 while Yahoo's annual lines are June 2026 - Beneish -2.456 as scored
+against -2.424 on one year, 3-year growth a year old; at most 1.35 composite points at #437. A dated
+check is proposed in the note (section 6) for a second reader, not built. Fixed (display): a stock with a
+filed fiscal year but no twelve months (CLX, FERG, SKYD; and BNY, whose bank profile already empties
+EV/sales) now says why its EV/sales and operating margin are empty (`filed_revenue.NO_TWELVE_MONTHS_NOTE`,
+claim `drilldown.filed_revenue_guarded`). `research/2026-12-30-synthesis-the-filings-reader-as-it-has-grown.md`.
+
 ## 2026-12-27 - The filed-revenue reader reads a utility's total operating revenue (`RegulatedAndUnregulatedOperatingRevenue`)
 **Area:** input definition (revenue, while the 2026-12-10 switch is on: `revenue_growth`,
 `revenue_cagr_3yr`, `ev_sales`, `beneish_m_score`; Piotroski's gross-margin and asset-turnover
@@ -6232,6 +6244,14 @@ reporting one not named; a failed predecessor request harmless; every entry cite
 
 **Applied by:** Tuesday 06:00 session (manual). A defect fix, not a proposal.
 
+**Confirmed on the page (2026-12-30, the first run under the entry, `a1a7422` against `4fdba2e` and
+`97954b0`; synthesis note `research/2026-12-30-synthesis-the-filings-reader-as-it-has-grown.md`
+section 1):** SYY's revenue growth 2.82%, 3-year growth 3.47%, Beneish -2.580, operating leverage
+0.0579 and Piotroski 6 equal the 12-25 page's; only EV/sales moved (0.599 -> 0.604, the enterprise
+value with the price). Rank #279 (12-25) -> #218 (12-29) -> #265, as predicted; it has left
+`revenue_source.left_out`. On 12-29 its page carried the input-churn caveat on the +50 move
+("7 of the metrics behind this score ... cannot be now"), and today does not.
+
 **Rollback:** revert this entry's commit and the `sec_fundamentals.py` commit before it; the cache's
 SYY rows are then dropped by the next weekly refresh.
 
@@ -6270,6 +6290,10 @@ asserted unchanged (rule 11, `research/measurements/2026-12-29-install-syy-prede
 (the entry cites CIK 34088), and the six mechanism tests of the entry above.
 
 **Applied by:** Tuesday 13:00 session (manual). A defect fix under a condition a refusal wrote in advance.
+
+**Confirmed on the page (2026-12-30, `a1a7422`; synthesis note section 1):** XOM's EV/sales 1.747,
+3-year growth -7.05% a year, Beneish -2.711 (the entry: 1.68, -7.1%, -2.71 on the 12-22 prices); rank
+221 -> 215; it has left `revenue_source.left_out` and no longer carries the input-churn caveat.
 
 **Rollback:** delete the `"XOM"` entry; the next weekly refresh drops Exxon Mobil Corp's rows.
 
