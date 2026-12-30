@@ -322,6 +322,14 @@ NO_FILING_NOTE = "No 10-K or 10-Q for it is in the SEC filings the run reads, so
 #: empty with no reason given). Its EV/sales, Beneish score and 3-year growth all need one.
 NO_CURRENT_NOTE = ("The run's reading of its filings finds no revenue for its latest twelve months or "
                    "fiscal year, so every figure that needs one is left empty.")
+#: A stock with a fiscal-year revenue but no twelve-month one (2026-12-30 synthesis: CLX, FERG and
+#: SKYD had an empty EV/sales row and no reason on the page - the 2026-12-11 defect, for the stocks
+#: that sentence above does not describe). EV/sales and the weight-0 operating margin divide by the
+#: twelve months; revenue growth, 3-year growth and Beneish read quarters or fiscal years.
+#: research/2026-12-30-synthesis-the-filings-reader-as-it-has-grown.md section 3.
+NO_TWELVE_MONTHS_NOTE = ("The run's reading of its filings finds no revenue for its latest twelve "
+                         "months, so EV/sales and operating margin, which divide by it, are left empty. "
+                         "Figures that need a fiscal year read the latest full one those filings report.")
 
 
 def without_current(filed) -> list[str]:
@@ -340,19 +348,35 @@ def without_current(filed) -> list[str]:
     return sorted(str(t) for t in filed.loc[none, "Ticker"] if t)
 
 
+def without_twelve_months(filed) -> list[str]:
+    """Tickers in the run's ``ARTIFACT`` frame with a fiscal-year revenue but no twelve-month one.
+
+    Disjoint from ``without_current`` by construction (that needs both empty); read from the figures
+    the run scored with, so the page's sentence is true by construction."""
+    if filed is None or len(filed) == 0 or "Ticker" not in filed:
+        return []
+    if "totalRevenue" not in filed or "totalRevenue_annual" not in filed:
+        return []
+    ttm = pd.to_numeric(filed["totalRevenue"], errors="coerce")
+    fy = pd.to_numeric(filed["totalRevenue_annual"], errors="coerce")
+    return sorted(str(t) for t in filed.loc[ttm.isna() & fy.notna(), "Ticker"] if t)
+
+
 def page_state(state: dict | None, filed=None) -> dict:
     """``kpis.revenue_source``, from the state ``wire`` recorded in ``meta.json``.
 
     ``{"source": "yahoo"}`` with the switch off or for a run made before it existed. On: the source,
     the date, the row note, and ``left_out`` - each stock without revenue and the sentence why.
     ``filed`` is the run's ``ARTIFACT`` frame, when the caller has it: a stock with filings but no
-    current figure in them (``without_current``) is named too, after the guard and no-filing cases."""
+    current figure in them (``without_current``) is named too, after the guard and no-filing cases,
+    and then one with a fiscal year but no twelve months (``without_twelve_months``, 2026-12-30)."""
     st = state or {}
     if st.get("source") != "sec":
         return {"source": "yahoo"}
     left = {t: GUARDED_NOTE for t in (st.get("guarded") or {})}
     left.update({t: NO_FILING_NOTE for t in (st.get("no_filing") or []) if t not in left})
     left.update({t: NO_CURRENT_NOTE for t in without_current(filed) if t not in left})
+    left.update({t: NO_TWELVE_MONTHS_NOTE for t in without_twelve_months(filed) if t not in left})
     return {"source": "sec", "as_of": st.get("as_of"), "note": SOURCE_NOTE,
             "metrics": list(REVENUE_METRICS), "left_out": dict(sorted(left.items()))}
 
