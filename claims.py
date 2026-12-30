@@ -683,6 +683,26 @@ CLAIMS: tuple[Claim, ...] = (
         ),
     ),
     Claim(
+        id="drilldown.filed_revenue_year",
+        surface=DRILLDOWN,
+        asserts=(
+            "A stock's filed fiscal-year revenue is for the fiscal year its other annual figures are "
+            "on. Where its newer 10-K is filed but those figures are still on the year before, the "
+            "revenue is that earlier year's and the page names both years; where no 10-K in the "
+            "filings reports the year they are on, its fiscal-year revenue is left empty and the page "
+            "says why. The twelve months and quarters are unaffected."
+        ),
+        made_true_by="filed_revenue:annual_year",
+        checked_by=(
+            "tests/test_filed_fiscal_year_alignment.py::test_no_date_or_the_same_year_reads_the_latest_filed_year_as_before",
+            "tests/test_filed_fiscal_year_alignment.py::test_a_year_behind_reads_the_filed_figures_for_that_year",
+            "tests/test_filed_fiscal_year_alignment.py::test_a_year_no_10k_reports_leaves_the_fiscal_year_fields_empty",
+            "tests/test_filed_fiscal_year_alignment.py::test_wire_records_both_populations_and_scores_only_through_the_usual_fields",
+            "tests/test_filed_fiscal_year_alignment.py::test_the_page_says_which_year_and_why",
+            "tests/test_filed_fiscal_year_alignment.py::test_the_annual_date_is_provenance_never_a_metric_input",
+        ),
+    ),
+    Claim(
         id="drilldown.annual_instead",
         surface=DRILLDOWN,
         asserts=(

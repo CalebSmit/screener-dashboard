@@ -6297,3 +6297,54 @@ asserted unchanged (rule 11, `research/measurements/2026-12-29-install-syy-prede
 
 **Rollback:** delete the `"XOM"` entry; the next weekly refresh drops Exxon Mobil Corp's rows.
 
+## 2026-12-30 - Data source: a filed fiscal-year revenue is read for the year the run's other annual lines are on
+
+**Area:** metric inputs (the filed-revenue reader, `filed_revenue.py`, while the 2026-12-10 switch is on)
+
+**Changed:** the fetch records the period end of Yahoo's annual income-statement column every `col=0`
+line reads (`_stmt_date_annual`, provenance only; no metric reads it). While the revenue switch is on,
+`filed_revenue.annual_year` reads the filed fiscal year ending within `TOL` (10 days) of that date
+instead of always the latest one a 10-K reported; where no 10-K reports that year, the fiscal-year
+revenue fields (`totalRevenue_annual`, `_prior`, `_3yr_ago`, `totalRevenue_prior`, Beneish's two) are
+empty. The twelve months and quarters are unchanged. The run's state carries `other_year` and `no_year`,
+and each such stock's revenue rows and Data provenance say which year and why (`OTHER_YEAR_NOTE`,
+`NO_YEAR_NOTE`; claim `drilldown.filed_revenue_year`). `VERSION_TAG` -> `revenue:sec-filings:4`, so
+`kpis.methodology_version` moves; this entry, dated today, is the continuity override's changelog entry.
+
+**Evidence:** a defect fix, decided by a second reader on the proposal
+`research/2026-12-30-filed-and-yahoo-fiscal-years.md` (section "Decided"), amended on new measurement.
+Beneish (Beneish 1999: every index is a ratio of one fiscal year to the year before, from the same
+statements), Piotroski's gross-margin and asset-turnover signals (Piotroski 2000: year t against year
+t-1), operating leverage and the fragment guard all put the filed fiscal-year revenue beside Yahoo's
+fiscal-year lines; a ratio of two different years' figures measures no year. The proposal found one stock
+(CLX). Measured across the universe on 2026-12-30 (`research/measurements/2026-12-30-yahoo-annual-column-dates.py --all`):
+**18** of 501 stocks differ by more than 10 days - CLX (Yahoo a year ahead: the SEC record omits its
+fiscal-2026 10-K) and **17 the other way** (A, ADI, AMAT, AVGO, BDX, CIEN, COO, COR, DE, HPE, HPQ, HRL,
+J, KEYS, NDSN, RJF, SNPS: the newer 10-K is filed, Yahoo's annual statement is still on the year
+before - its `_ni_a0` is unchanged from 12-07 for all 18). The proposal's one-way rule would have caught
+one of the eighteen. For 14 of the 17 the filed revenue for Yahoo's year equals the revenue Yahoo itself
+served for it on 12-07, to the dollar; DE (+2.3%), BDX (-15.1%, a restated year) and RJF (+15.0%)
+differ by about the same share in both years; the latest-year figure the old rule read was up to 66.8%
+from Yahoo's (AVGO) (`2026-12-30-aligned-year-against-yahoo.py`). The rule therefore reproduces, for
+these stocks, the fiscal-year definition the switch replaced.
+
+**Expected effect:** on the 12-30 run's own inputs (`2026-12-30-year-alignment-effect.py`) the fiscal-
+year revenue fields move for exactly those 18 stocks and no other; no twelve-month or quarter field
+moves; Beneish moves for 16 (largest COR -2.299 -> -2.542, DE -2.664 -> -2.539), CLX's is empty;
+F-score moves by one point for 10 (CLX 4 -> 3, its value before the switch); 3-year growth moves for all
+18 (largest AVGO 43.8% -> 24.4% a year: the old figure compared fiscal 2026 with fiscal 2023, now 2025
+with 2022, Yahoo's year). Composite moves are not measured before the first run under the rule: the
+exposure shift (`scripts/exposure_shift.py`) is the next session's to record here, on the 2026-12-31 page.
+
+**Pre-written criterion (first run under it):** the stocks the run's `other_year` and `no_year` name
+are exactly those `2026-12-30-yahoo-annual-column-dates.py --all` shows more than 10 days apart that
+day; no other stock's Beneish, F-score or 3-year growth differs from a run of the old rule on the same
+inputs (`2026-12-30-year-alignment-effect.py`). Fails -> revert this entry.
+
+**Validated by:** `tests/test_filed_fiscal_year_alignment.py` (7); the three measurement scripts above.
+
+**Applied by:** Wednesday 13:00 session (manual) - a second reader deciding the 06:00 session's proposal.
+
+**Rollback:** revert the commit; `VERSION_TAG` back to `:3`. A record without `_stmt_date_annual` (a
+fetch made before this entry) is read as before, so a rollback needs no refetch.
+

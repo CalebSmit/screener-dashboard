@@ -152,8 +152,8 @@ def test_the_published_page_states_a_source_its_run_used():
     assert rs["source"] in ("yahoo", "sec")
     if rs["source"] == "sec":
         assert rs["note"] == fr.SOURCE_NOTE and set(rs["metrics"]) == set(fr.REVENUE_METRICS)
-        assert set(rs["left_out"].values()) <= {fr.GUARDED_NOTE, fr.NO_FILING_NOTE, fr.NO_CURRENT_NOTE,
-                                                fr.NO_TWELVE_MONTHS_NOTE}
+        for s in rs["left_out"].values():
+            assert fr.is_page_sentence(s), s
 
 
 def test_a_stock_with_filings_but_no_current_revenue_is_named():

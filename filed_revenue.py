@@ -176,17 +176,50 @@ class _Company:
         ends = [e for e in ends if pd.notna(e)]
         return max(ends) if ends else None
 
+    def annual_end_near(self, keys, end):
+        """The end of a fiscal year a 10-K reported within ``TOL`` of ``end``, or None."""
+        for k in keys:
+            for c in CONCEPTS[k]:
+                g = self._rows(c)
+                if g is None:
+                    continue
+                hit = g.loc[g["days"].between(340, 380) & g["form"].str.startswith("10-K")
+                            & ((g["end"] - end).abs() <= TOL), "end"]
+                if not hit.empty:
+                    return hit.max()
+        return None
 
-def revenue_fields(facts: pd.DataFrame, as_of) -> dict:
+
+def annual_year(F: "_Company", annual_end=None):
+    """``(fy0, latest)``: the filed fiscal year the run reads, and the latest one a 10-K reported.
+
+    Without ``annual_end`` the two are the same. With it - the period end of the annual statement the
+    run's other fiscal-year lines come from (the fetch's ``_stmt_date_annual``) - ``fy0`` is the
+    filed year ending within ``TOL`` of it, or None when no 10-K reported that year: a filed revenue
+    is never put beside another year's receivables, costs or profits
+    (research/2026-12-30-filed-and-yahoo-fiscal-years.md; the decision is its section "Decided")."""
+    latest = F.latest_end(("net_income", "revenue"), 340, 380, annual_report=True)
+    if annual_end is None or latest is None:
+        return latest, latest
+    want = pd.Timestamp(annual_end)
+    if abs(latest - want) <= TOL:
+        return latest, latest
+    return F.annual_end_near(("net_income", "revenue"), want), latest
+
+
+def revenue_fields(facts: pd.DataFrame, as_of, annual_end=None) -> dict:
     """One company's nine revenue fields (and Beneish's two) as its filings stood on ``as_of``.
 
     ``facts`` is that company's rows of the facts cache. Empty dict when it had filed nothing
-    usable; a field the filings cannot fill is absent or NaN, never a guess."""
+    usable; a field the filings cannot fill is absent or NaN, never a guess. ``annual_end``: the
+    fiscal year the run's other annual lines are on (``annual_year``); the fiscal-year fields are
+    that year's, and absent when no 10-K reported it. ``_fy_filed_latest`` / ``_fy_read`` record
+    both years for the run's state (not revenue fields, so never written to a record)."""
     F = _Company(facts, as_of)
     q0 = F.latest_end(("net_income", "revenue", "ocf"), 80, 380)
     if q0 is None:
         return {}
-    fy0 = F.latest_end(("net_income", "revenue"), 340, 380, annual_report=True)
+    fy0, latest = annual_year(F, annual_end)
     q4 = q0 - YEAR
     r: dict = {"totalRevenue": F._revenue(F._ttm1, q0)}
     r["totalRevenue_prior"] = F._revenue(F._fy1, fy0 - YEAR) if fy0 is not None else np.nan
@@ -201,6 +234,8 @@ def revenue_fields(facts: pd.DataFrame, as_of) -> dict:
     for k, frm in BENEISH.items():
         if frm in r:
             r[k] = r[frm]
+    r["_fy_filed_latest"] = str(latest.date()) if latest is not None else None
+    r["_fy_read"] = str(fy0.date()) if fy0 is not None else None
     return r
 
 
@@ -275,7 +310,8 @@ def load_facts(path: Path = FACTS_PATH) -> pd.DataFrame | None:
 # moves the version, which is the point: change it only with a changelog entry.
 # ":2" since 2026-12-27: the reader's family gained RegulatedAndUnregulatedOperatingRevenue.
 # ":3" the same day (13:00): the latest fiscal year is one a 10-K reported (Amazon).
-VERSION_TAG = "revenue:sec-filings:3"
+# ":4" 2026-12-30 (13:00): the filed fiscal year read is the year of the run's other annual lines.
+VERSION_TAG = "revenue:sec-filings:4"
 
 # The metrics whose inputs this module replaces (note section 9.4's table; the weight-0
 # ``operating_leverage`` / ``operating_margin`` read revenue too and are shown, never scored).
@@ -327,9 +363,38 @@ NO_CURRENT_NOTE = ("The run's reading of its filings finds no revenue for its la
 #: that sentence above does not describe). EV/sales and the weight-0 operating margin divide by the
 #: twelve months; revenue growth, 3-year growth and Beneish read quarters or fiscal years.
 #: research/2026-12-30-synthesis-the-filings-reader-as-it-has-grown.md section 3.
-NO_TWELVE_MONTHS_NOTE = ("The run's reading of its filings finds no revenue for its latest twelve "
-                         "months, so EV/sales and operating margin, which divide by it, are left empty. "
+_NO_TWELVE_LEAD = ("The run's reading of its filings finds no revenue for its latest twelve "
+                   "months, so EV/sales and operating margin, which divide by it, are left empty.")
+NO_TWELVE_MONTHS_NOTE = (_NO_TWELVE_LEAD + " "
                          "Figures that need a fiscal year read the latest full one those filings report.")
+#: A stock whose other annual figures are on a fiscal year no 10-K in the filings reports (2026-12-30
+#: 13:00: CLX - the SEC's record omits its fiscal-2026 10-K). Formatted with that year's end.
+NO_YEAR_NOTE = ("Its other annual figures are for the fiscal year ending {end}, and no 10-K for that "
+                "year is in the SEC filings the run reads, so its fiscal-year revenue is left empty "
+                "rather than another year's set beside them.")
+#: A stock whose newer 10-K is filed but whose other annual figures are still on the year before
+#: (2026-12-30 13:00: 17 stocks, A to SNPS). Formatted with the year read and the newer one.
+OTHER_YEAR_NOTE = ("Its fiscal-year revenue is for the year ending {read}, the year of its other annual "
+                   "figures here; its 10-K for the year ending {latest} is filed, but the usual source "
+                   "has not added that year yet.")
+
+
+def is_page_sentence(s: str) -> bool:
+    """True for any sentence ``page_state`` can put in ``left_out``: the four fixed notes, or a dated
+    one (2026-12-30 13:00), alone or after the twelve-month lead. Lets a test of the published page
+    check its sentences without naming which stocks or dates a morning's data produced."""
+    import re
+    if s in (GUARDED_NOTE, NO_FILING_NOTE, NO_CURRENT_NOTE, NO_TWELVE_MONTHS_NOTE):
+        return True
+    date = r"\d{4}-\d{2}-\d{2}"
+    dated = []
+    for t in (NO_YEAR_NOTE, OTHER_YEAR_NOTE):
+        e = re.escape(t)
+        for k in ("end", "read", "latest"):
+            e = e.replace(re.escape("{" + k + "}"), date)
+        dated.append(e)
+    lead = re.escape(_NO_TWELVE_LEAD)
+    return re.fullmatch(f"(?:{lead} )?(?:{'|'.join(dated)})", s) is not None
 
 
 def without_current(filed) -> list[str]:
@@ -366,7 +431,8 @@ def page_state(state: dict | None, filed=None) -> dict:
     """``kpis.revenue_source``, from the state ``wire`` recorded in ``meta.json``.
 
     ``{"source": "yahoo"}`` with the switch off or for a run made before it existed. On: the source,
-    the date, the row note, and ``left_out`` - each stock without revenue and the sentence why.
+    the date, the row note, and ``left_out`` - each stock without revenue and the sentence why, and
+    (2026-12-30 13:00) each stock whose fiscal-year revenue is not its latest filed year, and why.
     ``filed`` is the run's ``ARTIFACT`` frame, when the caller has it: a stock with filings but no
     current figure in them (``without_current``) is named too, after the guard and no-filing cases,
     and then one with a fiscal year but no twelve months (``without_twelve_months``, 2026-12-30)."""
@@ -375,8 +441,20 @@ def page_state(state: dict | None, filed=None) -> dict:
         return {"source": "yahoo"}
     left = {t: GUARDED_NOTE for t in (st.get("guarded") or {})}
     left.update({t: NO_FILING_NOTE for t in (st.get("no_filing") or []) if t not in left})
+    # A fiscal year the filings do not report (2026-12-30 13:00): its own sentence, after the
+    # twelve-month one where that is missing too - before the generic "no current figure".
+    for t, (end, _latest, has_ttm) in sorted((st.get("no_year") or {}).items()):
+        if t not in left:
+            year = NO_YEAR_NOTE.format(end=end)
+            left[t] = year if has_ttm else _NO_TWELVE_LEAD + " " + year
     left.update({t: NO_CURRENT_NOTE for t in without_current(filed) if t not in left})
-    left.update({t: NO_TWELVE_MONTHS_NOTE for t in without_twelve_months(filed) if t not in left})
+    other = st.get("other_year") or {}
+    for t in without_twelve_months(filed):
+        if t not in left:
+            left[t] = (_NO_TWELVE_LEAD + " " + OTHER_YEAR_NOTE.format(read=other[t][0], latest=other[t][1])
+                       if t in other else NO_TWELVE_MONTHS_NOTE)
+    left.update({t: OTHER_YEAR_NOTE.format(read=r, latest=l) for t, (r, l) in sorted(other.items())
+                 if t not in left})
     return {"source": "sec", "as_of": st.get("as_of"), "note": SOURCE_NOTE,
             "metrics": list(REVENUE_METRICS), "left_out": dict(sorted(left.items()))}
 
@@ -408,17 +486,50 @@ def wire(raw: list[dict], as_of, facts: pd.DataFrame | None = None) -> tuple[lis
         state["no_cache"] = True
         return raw, state
     tickers = [r.get("Ticker") for r in raw if r.get("Ticker")]
-    filed = revenue_for(tickers, as_of, facts)
+    annual_ends = {r.get("Ticker"): r.get("_stmt_date_annual") for r in raw
+                   if r.get("Ticker") and isinstance(r.get("_stmt_date_annual"), str)}
+    filed = revenue_for(tickers, as_of, facts, annual_ends)
     out, info = apply_filed(raw, filed)
+    other_year, no_year = year_mismatches(filed, set(info["guarded"]))
     state.update(source="sec", guarded=info["guarded"], no_filing=info["no_filing"],
+                 other_year=other_year, no_year=no_year,
                  filled=sum(1 for r in out if _num(r.get("totalRevenue")) is not None))
     return out, state
 
 
-def revenue_for(tickers, as_of, facts: pd.DataFrame | None = None) -> dict:
-    """``{ticker: revenue_fields}`` for every ticker the cache has (absent ones are left out)."""
+def year_mismatches(filed: dict, guarded=()) -> tuple[dict, dict]:
+    """The stocks whose latest filed fiscal year is not the year of the run's other annual lines.
+
+    ``other_year``: ``{ticker: [read, latest]}`` - the filed year read instead, and the newer one a
+    10-K reported (the usual source had not yet added that year's statement). ``no_year``:
+    ``{ticker: [annual_end, latest, has_twelve_months]}`` - no 10-K in the filings reports the year the other lines are
+    on, so the fiscal-year revenue fields are empty. A guarded stock is left to its own sentence."""
+    other, none = {}, {}
+    for t, f in sorted((filed or {}).items()):
+        latest, read = f.get("_fy_filed_latest"), f.get("_fy_read")
+        if t in guarded or latest is None or read == latest:
+            continue
+        if read is None:
+            none[t] = [f.get("_fy_annual_end"), latest, _num(f.get("totalRevenue")) is not None]
+        else:
+            other[t] = [read, latest]
+    return other, none
+
+
+def revenue_for(tickers, as_of, facts: pd.DataFrame | None = None, annual_ends: dict | None = None) -> dict:
+    """``{ticker: revenue_fields}`` for every ticker the cache has (absent ones are left out).
+
+    ``annual_ends``: ``{ticker: the fetch's _stmt_date_annual}``; a ticker without one is read on its
+    latest filed fiscal year, as before 2026-12-30."""
     facts = load_facts() if facts is None else facts
     if facts is None:
         return {}
+    ends = annual_ends or {}
     by = {t: g for t, g in facts[facts["ticker"].isin(set(tickers))].groupby("ticker")}
-    return {t: revenue_fields(by[t], as_of) for t in tickers if t in by}
+    out = {}
+    for t in tickers:
+        if t in by:
+            out[t] = revenue_fields(by[t], as_of, ends.get(t))
+            if out[t] and ends.get(t):
+                out[t]["_fy_annual_end"] = ends[t]
+    return out

@@ -22,7 +22,7 @@ points, at #437 (`research/measurements/2026-12-30-clx-beneish-inputs.py`,
 
 ## The proposal
 
-**Proposal status: OPEN** - record the date of Yahoo's annual statement column in the fetch
+**Proposal status: ACCEPTED (amended) 2026-12-30 13:00** - see "Decided" below. As proposed: record the date of Yahoo's annual statement column in the fetch
 (`_stmt_date_annual`, display and provenance only) and, while the revenue switch is on, leave a stock's
 filed fiscal-year revenue fields empty, with a sentence as the fragment guard has, when its filed latest
 fiscal year ends more than `filed_revenue.TOL` (10 days) before that date.
@@ -50,3 +50,36 @@ whose Yahoo annual column is dated after the filed year; no other stock's Beneis
 growth may move.
 
 **Reopens by itself** (if refused) when a second scored non-financial stock shows the same mix.
+
+## Decided (2026-12-30, 13:00 session - a reader who did not write the proposal)
+
+**ACCEPTED, amended to both directions and to read the matching year rather than empty it.**
+
+1. **The proposal's premise is wider than it measured.** It found the mismatch through Yahoo's
+   `nextFiscalYearEnd`, which is Yahoo's calendar, not the column it serves. Asking Yahoo for the
+   column itself, for every stock (`research/measurements/2026-12-30-yahoo-annual-column-dates.py --all`),
+   18 of 501 differ by more than 10 days: CLX as proposed, and **17 the other way** - A, ADI, AMAT, AVGO,
+   BDX, CIEN, COO, COR, DE, HPE, HPQ, HRL, J, KEYS, NDSN, RJF, SNPS, September and October year-ends whose
+   10-K is filed while Yahoo's annual statement is still on the year before. For all 18 Yahoo's `_ni_a0`
+   is unchanged since the 12-07 run. The proposal's rule ("more than TOL **before**") catches only CLX.
+   CCL, LEN and ADBE, which the proposal excluded, are confirmed on the same year in both sources.
+2. **Reading the matching year is better than emptying.** For 14 of the 17 the filed revenue for
+   Yahoo's year equals the revenue Yahoo itself served for that year on 12-07, to the dollar; DE, BDX and
+   RJF differ by about the same share in both years (`2026-12-30-aligned-year-against-yahoo.py`). So
+   reading that year reproduces the definition the switch replaced, keeps Beneish and the F-score's two
+   signals, and costs nothing the pre-outage screener had. Emptying 17 stocks' Beneish and 3-year growth
+   would have been a larger loss than the defect. Where no 10-K reports Yahoo's year (CLX) the fields are
+   empty, as proposed.
+3. **The proposal's "against" no longer holds:** it is not one stock, and it is not temporary in the
+   way the note assumed - if Yahoo's annual statements stay where they are into February, every
+   December year-end's 10-K puts it in the second population, which this rule now handles.
+4. **The criterion was rewritten for the amended rule before the first run**: in the changelog entry
+   (2026-12-30, "a filed fiscal-year revenue is read for the year the run's other annual lines are on").
+   On the 12-30 run's own inputs it already holds: exactly the 18 move, no twelve-month or quarterly
+   field moves, no other stock's Beneish, F-score or 3-year growth moves
+   (`2026-12-30-year-alignment-effect.py`).
+
+Built the same session: `factor_engine` (`_stmt_date_annual`), `filed_revenue.annual_year`,
+`year_mismatches`, the two sentences, `tests/test_filed_fiscal_year_alignment.py`, claim
+`drilldown.filed_revenue_year`.
+
