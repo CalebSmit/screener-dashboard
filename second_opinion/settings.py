@@ -95,8 +95,10 @@ SECTION_CAPS = {                     # table 5.2; keys are the pack's order keys
 
 SEC_ARCHIVE_MIN_INTERVAL_S = 1.0
 SEC_REFUSAL_PAUSE_S = 600
-NEWS_DOMAINS: tuple = ()             # milestone 5 fills (10.2)
-NEWS_COMMON_WORD_TICKERS: tuple = ()  # milestone 5 fills (10.2)
+NEWS_DOMAINS: tuple = ("reuters.com", "apnews.com", "bloomberg.com", "wsj.com", "ft.com", "cnbc.com",
+                       "marketwatch.com", "barrons.com", "nytimes.com", "washingtonpost.com", "axios.com",
+                       "businesswire.com", "prnewswire.com", "globenewswire.com")   # the allowlist (10.2)
+NEWS_COMMON_WORD_TICKERS: tuple = ("APA", "ALL", "CF", "ED", "ES", "HST", "MAS", "SWK")   # the legal name is used (10.2)
 NEWS_GAP_S = 6
 NEWS_MAX_PER_NAME = 20
 INSIDER_WINDOW_DAYS = 90
@@ -135,6 +137,12 @@ AGREE_LOW = 33
 READ_LEAN = 0.5
 LEDGER_MIN_NIGHTS = 10
 LEDGER_ROWS = 10
+MONITOR_READS = 20                   # the night monitors look at the trailing 20 full reads (7.4)
+MONITOR_MIN_READS = 10               # under this many reads a share or a correlation raises no alert
+BEAR_CONCEDED_ALERT = 0.70
+SWAP_DISAGREEMENT_ALERT = 0.20
+Q_VS_COMPOSITE_ALERT = 0.8
+Q_VS_LENGTH_ALERT = 0.5
 PRIOR_CORR_ALERT = 0.6
 POSITION_EFFECT_ALERT = 0.3
 FALSIFIER_NOT_CHECKABLE_ALERT = 0.5
