@@ -17440,3 +17440,34 @@ Owner asked: "how did runs go past nights, please make sure they are good to go 
 1. **On the 2026-12-31 02:00 run, check the pre-written criterion.** `factor_engine_stats.filed_revenue` `other_year` + `no_year` must equal `2026-12-30-yahoo-annual-column-dates.py --all` run that day. No other stock's Beneish, F-score or 3-year growth may differ from the old rule on the same inputs (`2026-12-30-year-alignment-effect.py`). Then record `scripts/exposure_shift.py` under the changelog entry, and open AVGO's and CLX's sheets at 1440 and 375px.
 2. **Is Yahoo's annual statement frozen?** None of the 17 has updated, including BDX, COR and RJF, whose 10-Ks were filed in November. If it stays frozen into February, every December year-end joins `other_year` as its 10-K arrives. The rule handles that, but the brief should say how many stocks are a year behind. Consider a daily count beside the revenue-switch line.
 
+
+## 2026-12-31 - BUILD: the fiscal-year alignment checked on its first run (criterion met, exposure shift on one session), the own-IV record's first month read, and a brief row counting the stocks Yahoo leaves a year behind
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-30_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-31_020000.log` (completed; HEALTH: PASS). Evidence base at `1m`: **79 rows, newest 2026-11-30 (31 days ago, bound 40), 7 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (opened 2026-10-12, **80 days**; standing programme, last advanced **13 days** ago, bound 21 - not late); also open: 0.14, 78 days. Shipped to readers: 4 commits, 5 methodology changes, in the last 7 days. No branch held back.
+**Tests:** before 4,997 passed / 9 skipped / 0 failed; after 5,005 passed / 9 skipped / 0 failed (+8, the brief row). Gate 2 dry run OK; gate 3 `index.html` 1,045,191 bytes, no page or payload file in the diff; gate 5 `rehearse_publish.py --changed-since main` PASSED.
+**Owner queue / rotation:** `git stash list` empty; no owner marker; no open proposal. Owner items unchanged (they wait on the owner or on data). Thursday's build: the week's research justified the 12-30 alignment, built yesterday at 13:00, so today's work was its pre-written check (the brief's "Coming up" for today), the overdue 12-28 date, and the 13:00 session's Next 2 - the build.
+
+### Did
+- **The fiscal-year alignment's pre-written criterion: met on its first run** (run `ed9891f4c920`). (1) The run's state names 17 `other_year` + CLX `no_year`; `2026-12-30-yahoo-annual-column-dates.py --all` at 06:15 today shows exactly the same 18 more than 10 days apart. (2) New `research/measurements/2026-12-31-alignment-first-run.py` rewires the run's own raw fetch with and without `_stmt_date_annual` (no Yahoo call, so it reproduces from the run folder): fiscal-year fields move for exactly those 18, no twelve-month or quarter field moves, no other stock's Beneish, F-score, 3-year growth, revenue growth or operating leverage differs, and the 18 as scored equal the rule's metrics. Not reverted; recorded under the 12-30 changelog entry.
+- **Exposure shift, holding the closing session fixed** (`2026-12-31-alignment-rescored.py` / `.json`, the 12-22 XOM rescoring's method; controls K1 and K2 pass). `exposure_shift.py` between the 12-30 and 12-31 pages would mix the change with a day of markets, so the 12-31 run was re-scored under the old rule instead. Growth lean -0.0419 -> -0.0425; every category within 0.002; ranking Spearman 0.99982; largest move COR 290 -> 247; HPQ leaves the top 25 (25 -> 35), TRV enters.
+- **On the page** (headless, 1440 and 375px, no page errors): AVGO's 3-year growth row shows $63.9B / $33.2B = 24.4% with "Its fiscal-year revenue is for the year ending 2025-11-02 ... its 10-K for the year ending 2026-11-01 is filed"; CLX's fiscal-year rows are empty and say why. The 375px sheet header lays out normally.
+- **The 12-28 date (three days overdue): own IV and skew's first one-month reading.** `context_eval` on 53 logs: 11-27 -> 12-29, ATM IV IC +0.334 (n 391), skew +0.320 (n 218); one effective observation each, of 8. Coverage re-run on the 12-30 refresh: ours 386 ATM IVs of 454 (85%; was 86%), 289 skews (65%; was 68%). Skew negative for 32.9% of ours (13.8% on 11-25) - read, not interpreted. Recorded under the 2026-11-26 changelog entry. Both `COMING_UP` lines retired.
+- **Built: a "Revenue source" row in the morning brief** (`write_brief.revenue_source`, 8 tests on fixtures). It reads the published run's own `meta.json` and says how many stocks are read a fiscal year behind their newest 10-K because Yahoo's annual statement hasn't added it. Today: 17 (A, ADI, AMAT, AVGO, BDX, CIEN and 11 more), plus CLX with no 10-K for Yahoo's year. If Yahoo's annual statements are frozen, this count climbs in February as December year-ends file.
+
+### Evidence / research
+- Measured only: the scripts above, on the run folder and today's Yahoo census. No new literature (a check of a change already sourced: Beneish 1999, Piotroski 2000, per the 12-30 entry). No IC or backtest figure used for any decision; the context-eval ICs are recorded as the record's first point, nothing more.
+
+### Methodology changed
+- None. Two read-back paragraphs in `METHODOLOGY_CHANGELOG.md` (under 2026-12-30 and 2026-11-26).
+
+### Tried and rejected
+- `scripts/exposure_shift.py` between the 12-30 and 12-31 pages: it would mix the change with a session of prices; the offline re-score on one session is the cleaner comparison.
+
+### Set aside
+- None of the 13:00 entry's Next left: 1 and 2 done here.
+- Carried, unchanged: book value among mega-caps (a lab Friday's); `plan/industry-view.md` items 3, 6, 7 (owner's call) and 9 (rule 5); fewer-words phase 4, the SEO three and universe phase 2 wait on the owner.
+- Two agent worktrees under `.claude/worktrees/` (`reverent-visvesvaraya-4ca236`, 12-29; `second-opinion`, touched 12-30 22:27). They may be owner sessions' work in progress, so a scheduled session does not remove them; whoever made them should.
+
+### Next
+1. **Tomorrow is a Friday, the lab's day** (last retrospective? check the 13-day rule first). The lab last advanced 13 days ago; one finished experiment keeps it inside its 21-day bound.
+2. Watch the brief's new "Revenue source" row: if the `other_year` count has not fallen by mid-January (none of the 17 updating), Yahoo's annual statements are frozen and the February 10-K season will push it into the hundreds. Not a problem for the rule, but worth a note in the 0.14 record.
