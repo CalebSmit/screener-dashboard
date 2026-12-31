@@ -10,11 +10,12 @@
     Task Scheduler entries. If that machine were rebuilt, the routine would be
     gone with no record of how it had been configured.
 
-    Creates six tasks:
+    Creates seven tasks:
       Screener Data Run             02:00 Mon-Fri  -> scripts/data-run.ps1
       Screener Data Retry           18:00 Mon-Fri  -> scripts/data-run.ps1 -Retry
       Nightly Screener Improvement  06:00 Mon-Fri  -> scripts/nightly-screener.ps1
       Screener Option Quotes        20:00 Mon-Fri  -> scripts/refresh-option-quotes.ps1
+      Screener Second Opinion       21:15 Sun-Thu  -> scripts/refresh-second-opinion.ps1
       Screener Midday Session       13:00 daily    -> scripts/nightly-screener.ps1 -Slot midday
       Screener Weekend Session      06:00 Sat-Sun  -> scripts/nightly-screener.ps1 -Slot weekend
 
@@ -45,6 +46,12 @@
     screener. scripts/repo-lock.ps1 makes a collision safe; the stagger makes
     the order deterministic.
 
+    The second opinion (added 2026-12-31) is the quote refresh's shape for the same reasons: it
+    writes only under data/second_opinion/ (gitignored), runs no git command and takes no repo
+    lock. 21:15 Sunday to Thursday: after the quote task and the latest end of the 18:00 retry,
+    done before the 02:00 run it feeds, outside both code sessions. It does use Claude quota,
+    and stands down for 24h after a usage limit.
+
     Idempotent: re-running replaces the definitions with these.
 
 .PARAMETER NoLogonCatchup
@@ -52,6 +59,11 @@
 
 .PARAMETER Disabled
     Register the tasks but leave them switched off.
+
+.PARAMETER Only
+    Register just the task with this name and leave every other definition as it is. For a
+    task whose script exists only in a linked worktree so far: run from there without -Only
+    and all the loops would be pointed at the worktree.
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File scripts\register-tasks.ps1
@@ -70,7 +82,8 @@
 [CmdletBinding()]
 param(
     [switch]$NoLogonCatchup,
-    [switch]$Disabled
+    [switch]$Disabled,
+    [string]$Only = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -137,6 +150,20 @@ $Specs = @(
         Description = 'Collects option quotes after the close into data/options/quotes.json, which the 02:00 run reads because the source serves no quotes at that hour. Touches no tracked file, runs no git command, takes no repo lock, and can never change a score.'
     }
     @{
+        Name        = 'Screener Second Opinion'
+        Script      = 'refresh-second-opinion.ps1'
+        At          = '9:15PM'
+        Days        = @('Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday')
+        # After the quote task (20:00, 30 min) and the latest end of the 18:00 retry (21:00);
+        # done by 00:15 at worst, before the 02:00 run that reads it; Sunday to Thursday because
+        # it feeds the Monday to Friday 02:00 runs. No logon trigger and no catch-up: a late
+        # start would run into the 02:00 loop or a code session.
+        NoLogon     = $true
+        NoCatchUp   = $true
+        Limit       = (New-TimeSpan -Hours 3)
+        Description = 'Reads the published top 25 filings with Claude Code and writes the display-only second opinion to data/second_opinion/, which the 02:00 run reads. Uses Claude quota (stands down for 24h after a usage limit). Touches no tracked file, runs no git command, takes no repo lock, and can never change a score.'
+    }
+    @{
         Name        = 'Screener Midday Session'
         Script      = 'nightly-screener.ps1'
         Arguments   = '-Slot midday'
@@ -166,6 +193,16 @@ Write-Host ""
 Write-Host "Registering the Screener scheduled loops" -ForegroundColor Cyan
 Write-Host "  repo: $Repo"
 Write-Host ""
+
+if ($Only) {
+    $Specs = @($Specs | Where-Object { $_.Name -eq $Only })
+    if (-not $Specs.Count) {
+        Write-Host "  no task is named '$Only'" -ForegroundColor Red
+        exit 0
+    }
+    Write-Host "  only: $Only (every other task is left as it is)"
+    Write-Host ""
+}
 
 foreach ($s in $Specs) {
     $scriptPath = Join-Path $Repo "scripts\$($s.Script)"
