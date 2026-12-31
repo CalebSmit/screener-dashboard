@@ -101,3 +101,102 @@ def test_rows_are_appended_once_and_never_deleted(tmp_path, monkeypatch):
     stored = falsifiers.load("NFP")
     assert len(stored) == 3 and stored[0]["threshold"] == "18.0" and stored[2]["vintage"] == "def"
     assert falsifiers.path_for("NFP") == tmp_path / "falsifiers" / "NFP.jsonl"
+
+
+# --- resolution at the next filing (milestone 5) -------------------------------------------------
+
+import json as _json
+from types import SimpleNamespace
+
+import pandas as pd
+import pytest
+
+FILINGS = [{"accession": "A-10Q-3", "form": "10-Q", "filed": "2026-11-05"},
+           {"accession": "A-8K", "form": "8-K", "filed": "2026-12-10"},
+           {"accession": "A-10KA", "form": "10-K/A", "filed": "2027-01-15"},
+           {"accession": "A-10K", "form": "10-K", "filed": "2027-02-18"},
+           {"accession": "A-10Q-1", "form": "10-Q", "filed": "2027-05-06"}]
+
+
+def stored(tmp_path, monkeypatch, *rows):
+    monkeypatch.setattr(paths, "DATA_DIR", tmp_path / "so")
+    base = {"ticker": "NFP", "vintage": "v1", "prompt_version": "p", "side": "bull", "dim": "financial_strength",
+            "metric": "operating_margin", "direction": "below", "threshold": "18.0", "by": "next_10Q",
+            "read_date": "2026-12-29", "read_accession": "A-10Q-3", "checkable": True, "reason": None, "status": "pending"}
+    falsifiers.append("NFP", [dict(base, point_id=f"P{i}", **r) for i, r in enumerate(rows, 1)])
+
+
+def facts_filed(*days):
+    return pd.DataFrame({"ticker": "NFP", "filed": pd.to_datetime(list(days)), "val": 1.0})
+
+
+def computed(**values):
+    return lambda ticker, as_of, df: SimpleNamespace(values=values, earnings_quality={"cash_conversion": 1.1}, as_of=as_of)
+
+
+def test_which_filing_resolves_a_row():
+    row = {"by": "next_10Q", "read_accession": "A-10Q-3", "read_date": "2026-12-29"}
+    assert falsifiers.resolving_filing(row, FILINGS)["accession"] == "A-10K"          # a 10-K counts for next_10Q
+    assert falsifiers.resolving_filing(dict(row, read_accession="A-10K"), FILINGS)["accession"] == "A-10Q-1"
+    assert falsifiers.resolving_filing(dict(row, by="next_10K", read_accession="A-10K"), FILINGS) is None
+    assert falsifiers.resolving_filing(dict(row, read_accession="A-10Q-1"), FILINGS) is None     # nothing filed since
+    assert falsifiers.resolving_filing(dict(row, read_accession="gone"), FILINGS)["accession"] == "A-10K"   # by read date
+
+
+def test_next_10k_ignores_a_10q_and_an_amendment():
+    later = FILINGS[:1] + [{"accession": "A-10Q-0", "form": "10-Q", "filed": "2026-12-30"}] + FILINGS[2:]
+    row = {"by": "next_10K", "read_accession": "A-10Q-3", "read_date": "2026-12-29"}
+    assert falsifiers.resolving_filing(row, later)["accession"] == "A-10K"
+    assert falsifiers.resolving_filing(dict(row, by="next_10Q"), later)["accession"] == "A-10Q-0"
+
+
+def test_rows_stay_pending_until_the_filings_facts_exist(tmp_path, monkeypatch):
+    stored(tmp_path, monkeypatch, {})
+    for facts_df in (None, facts_filed("2026-11-05"), pd.DataFrame()):
+        got = falsifiers.resolve("NFP", FILINGS, facts_df, now_utc="t", compute=computed(op_margin_q=0.10))
+        assert got == {"pending": 1, "held": 0, "broken": 0, "not_resolvable": 0}
+        assert falsifiers.load("NFP")[0]["status"] == "pending"
+    assert falsifiers.resolve("NFP", FILINGS[:2], facts_filed("2027-02-18"), now_utc="t", compute=computed())["pending"] == 1
+
+
+def test_held_broken_and_not_resolvable(tmp_path, monkeypatch):
+    stored(tmp_path, monkeypatch, {}, {"threshold": "25.0", "direction": "above"}, {"threshold": "15.0"},
+           {"metric": "net_debt", "threshold": "100"}, {"metric": "cash_conversion", "threshold": "1.5"},
+           {"checkable": False, "metric": "not_checkable", "direction": "none", "threshold": "none", "reason": "already_met"})
+    before = falsifiers.path_for("NFP").read_text(encoding="utf-8")
+    seen = []
+
+    def compute(ticker, as_of, df):
+        seen.append(as_of)
+        return computed(op_margin_q=0.171)(ticker, as_of, df)
+
+    got = falsifiers.resolve("NFP", FILINGS, facts_filed("2026-11-05", "2027-02-18"), now_utc="2027-02-20T03:00:00Z",
+                             compute=compute)
+    assert got == {"pending": 0, "held": 2, "broken": 2, "not_resolvable": 1} and seen == ["2027-02-18"]   # computed once
+    rows = falsifiers.load("NFP")
+    assert [r["status"] for r in rows] == ["broken", "held", "held", "not_resolvable", "broken", "pending"]
+    assert rows[0]["value"] == pytest.approx(17.1) and rows[0]["resolved_accession"] == "A-10K"
+    assert rows[0]["resolved_at_utc"] == "2027-02-20T03:00:00Z" and rows[3]["value"] is None
+    assert rows[4]["value"] == 1.1 and "resolved_accession" not in rows[5]
+    assert len(rows) == len(before.splitlines()) == 6                                  # a row is never deleted
+    again = falsifiers.resolve("NFP", FILINGS, facts_filed("2027-02-18"), now_utc="later", compute=compute)
+    assert again == {"pending": 0, "held": 0, "broken": 0, "not_resolvable": 0}        # settled rows are not touched
+    assert falsifiers.load("NFP")[0]["resolved_at_utc"] == "2027-02-20T03:00:00Z"
+    assert len(falsifiers.all_rows()) == 6
+    for line in falsifiers.path_for("NFP").read_text(encoding="utf-8").splitlines():
+        _json.loads(line)
+
+
+def test_resolution_reads_the_real_fact_lines(tmp_path, monkeypatch):
+    """With the real ``facts.compute``: net income of the quarter filed with the next 10-Q."""
+    stored(tmp_path, monkeypatch, {"metric": "net_income", "threshold": "140", "read_accession": "A-10Q-2", "read_date": "2026-08-10"},
+           {"metric": "net_income", "threshold": "200", "read_accession": "A-10Q-2", "read_date": "2026-08-10"})
+    rows = [("2026-07-01", "2026-09-30", "2026-11-05", 150e6), ("2025-07-01", "2025-09-30", "2025-11-06", 120e6)]
+    df = pd.DataFrame([{"ticker": "NFP", "concept": "NetIncomeLoss", "start": s, "end": e, "filed": f, "form": "10-Q",
+                        "fp": "Q3", "val": v} for s, e, f, v in rows])
+    for c in ("start", "end", "filed"):
+        df[c] = pd.to_datetime(df[c])
+    filings = [{"accession": "A-10Q-2", "form": "10-Q", "filed": "2026-08-06"}] + FILINGS[:1]
+    assert falsifiers.resolve("NFP", filings, df, now_utc="t") == {"pending": 0, "held": 1, "broken": 1, "not_resolvable": 0}
+    got = falsifiers.load("NFP")
+    assert [(r["status"], r["value"]) for r in got] == [("held", 150.0), ("broken", 150.0)]

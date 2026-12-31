@@ -142,3 +142,72 @@ def append(ticker: str, rows: list[dict]) -> int:
         text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in have + new)
         atomic.write_text_atomic(path_for(ticker), text)
     return len(new)
+
+
+# --- resolution (stage B, every night, no model) -------------------------------------------------
+
+_ANNUAL = ("10-K", "10-KT")
+_PERIODIC = _ANNUAL + ("10-Q",)
+
+
+def resolving_filing(row: dict, filings) -> dict | None:
+    """The filing that tests a row: the first 10-K after the read's filing for ``next_10K``, the
+    first 10-Q or 10-K for ``next_10Q``. Amendments never count."""
+    forms = _ANNUAL if row.get("by") == "next_10K" else _PERIODIC
+    read = next((f for f in filings if f.get("accession") == row.get("read_accession")), None)
+    after = (read or {}).get("filed") or row.get("read_date") or ""
+    later = [f for f in filings if (f.get("form") or "").upper().strip() in forms and (f.get("filed") or "") > after
+             and f.get("accession") != row.get("read_accession")]
+    return min(later, key=lambda f: (f["filed"], f.get("accession") or "")) if later else None
+
+
+def facts_cover(facts_df, filing: dict) -> bool:
+    """Whether the facts cache already holds facts filed with this filing (it is refreshed weekly)."""
+    if facts_df is None or getattr(facts_df, "empty", True) or "filed" not in facts_df.columns:
+        return False
+    import pandas as pd
+    day = pd.Timestamp(filing["filed"]).normalize()
+    return bool((pd.to_datetime(facts_df["filed"]).dt.normalize() == day).any())
+
+
+def resolve(ticker: str, filings, facts_df, *, now_utc: str, compute=None) -> dict:
+    """Settle every pending, checkable row whose resolving filing's facts are in the cache.
+    Rows are rewritten in place and never deleted. Returns counts by outcome."""
+    from . import facts as facts_mod
+    compute = compute or facts_mod.compute
+    rows = load(ticker)
+    counts = {"pending": 0, "held": 0, "broken": 0, "not_resolvable": 0}
+    changed = False
+    computed: dict = {}
+    for r in rows:
+        if r.get("status") != "pending" or not r.get("checkable"):
+            continue
+        f = resolving_filing(r, filings)
+        if f is None or not facts_cover(facts_df, f):
+            counts["pending"] += 1
+            continue
+        if f["accession"] not in computed:
+            computed[f["accession"]] = compute(ticker, f["filed"], facts_df)
+        F = computed[f["accession"]]
+        value = current_value(r["metric"], F.values, F.earnings_quality)
+        if value is None:
+            status = "not_resolvable"
+        else:
+            thr = float(r["threshold"])
+            met = value < thr if r["direction"] == "below" else value > thr
+            status = "broken" if met else "held"
+        r.update({"status": status, "resolved_accession": f["accession"],
+                  "value": None if value is None else round(value, 4), "resolved_at_utc": now_utc})
+        counts[status] += 1
+        changed = True
+    if changed:
+        atomic.write_text_atomic(path_for(ticker), "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    return counts
+
+
+def all_rows() -> list[dict]:
+    folder = paths.DATA_DIR / "falsifiers"
+    out = []
+    for p in sorted(folder.glob("*.jsonl")) if folder.exists() else []:
+        out += load(p.stem)
+    return out
