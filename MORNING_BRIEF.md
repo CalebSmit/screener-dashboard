@@ -1,16 +1,7 @@
-# Morning Brief - Wednesday 30 December 2026, 14:10
+# Morning Brief - Thursday 31 December 2026, 02:25
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
-
-## Coming up, only you can do it: the Claude CLI login runs out 2026-12-30 20:32 (in 0 days)
-
-The code sessions run through the Claude Code CLI on this PC, and its login
-lasts about 30 days. When it runs out, every scheduled session fails within
-seconds until you sign in again. Doing it early loses nothing - open a
-terminal on the PC and run:
-
-    claude.cmd auth login
 
 ## At a glance
 
@@ -18,37 +9,38 @@ terminal on the PC and run:
 |---|---|
 | Data run (2 AM) | **completed** - last ran today |
 | Code session (latest) | **completed** - last ran today |
-| Dashboard data from | 2026-12-30 02:00 |
+| Dashboard data from | 2026-12-31 02:00 |
 | Stocks scored | 498 |
 | With a price | 498/498 |
 | With an analyst target | 496/498 |
-| Top 5 | APA, HST, EG, BBY, DXCM |
-| Ranking's lean on growth | -0.052 (OUTSIDE the review's +-0.05 band; 2026-10-13 read -0.009) |
+| Top 5 | HST, APA, EG, BBY, MU |
+| Ranking's lean on growth | -0.042 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
 | Shipped to readers | 4 commit(s) changed what a reader sees, 5 methodology change(s), in the last 7 days |
-| Evidence for weight changes | 6 of 8 needed at the 1m horizon (78 rows, but overlapping windows are not independent; 212 rows across all horizons), newest 1m run date 2026-11-27 (33 days ago, bound 40) |
+| Evidence for weight changes | 7 of 8 needed at the 1m horizon (79 rows, but overlapping windows are not independent; 215 rows across all horizons), newest 1m run date 2026-11-30 (31 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
-| Inputs vs SEC filings | total assets 463/463 within 0.5%; operating cash flow 448/451 within 0.5%; net income 436/462 within 0.5%; market value 448/486 within 5%; 41 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 1 days ago - **see the ATTENTION note below** |
-| Top 25, worth a look | HST (#2: net income 1.29x after-tax operating income); BBY (#4: a period behind its filings); DXCM (#5: operating cash flow 36% off the filing); CF (#6: net income 15% off the filing); EXPE (#9: equity 6.2% of assets); MU (#10: revenue 27% off the filing, a period behind its filings); ES (#11: a period behind its filings); PSX (#12: net income 1.28x after-tax operating income); HPQ (#25: a period behind its filings) |
-| Data run timing | **19 min** total; slowest `fetch.tickers` 666 s, `fetch.retry` 119 s, `snapshot` 95 s; **34 tickers rate-limited** |
-| Code-session login | **runs out 2026-12-30 20:32 (in 0 days)** |
-| Context coverage | options usable 398/498 (100 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
+| Inputs vs SEC filings | total assets 463/463 within 0.5%; operating cash flow 448/451 within 0.5%; net income 436/462 within 0.5%; market value 448/486 within 5%; 42 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 2 days ago |
+| Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); BBY (#4: a period behind its filings); MU (#5: revenue 27% off the filing, a period behind its filings); CF (#8: net income 15% off the filing); DXCM (#9: operating cash flow 36% off the filing); EXPE (#10: equity 6.2% of assets); PSX (#11: net income 1.28x after-tax operating income); ES (#12: a period behind its filings) |
+| Data run timing | **19 min** total; slowest `fetch.tickers` 638 s, `fetch.retry` 142 s, `snapshot` 96 s; **48 tickers rate-limited** |
+| Code-session login | 2027-01-27 18:43 (27 days) |
+| Context coverage | options usable 415/498 (83 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
 
 ## Coming up
 
 Dates the project has committed to. A past-due line stays until the session that
 does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 
-- 2026-12-28 (**due 2 days ago - still listed**) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
-- 2026-12-31 (in 1 day) - The fiscal-year alignment's pre-written criterion on its first run (changelog 2026-12-30): `other_year` + `no_year` in the run's filed-revenue state equal `research/measurements/2026-12-30-yahoo-annual-column-dates.py --all` that day, and no other stock's Beneish, F-score or 3-year growth moved; record the exposure shift. `METHODOLOGY_CHANGELOG.md`
+- 2026-12-28 (**due 3 days ago - still listed**) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
+- 2026-12-31 (**today**) - The fiscal-year alignment's pre-written criterion on its first run (changelog 2026-12-30): `other_year` + `no_year` in the run's filed-revenue state equal `research/measurements/2026-12-30-yahoo-annual-column-dates.py --all` that day, and no other stock's Beneish, F-score or 3-year growth moved; record the exposure shift. `METHODOLOGY_CHANGELOG.md`
 
 ## Things that needed attention
 
-- ATTENTION - CLI LOGIN EXPIRES 2026-12-30 20:32 (in 0 days) - after that every scheduled code session fails until the owner runs `claude.cmd auth login` in a terminal and signs in; doing it before then loses nothing.
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
 - GATE 5 note: ENGINE CHANGED since run 9d7c659fdf20 was scored (factor_engine.py, filed_revenue.py, run_screener.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `ef967bc data: screener run 2026-12-31 - 498 scored, top: HST APA EG BBY MU`
+- `46ef0ce brief: code session 2026-12-30-midday`
 - `ad80564 log: 2026-12-30 13:00 - final gate counts`
 - `c051b60 research engine: ledger rerun after the factor_engine fetch edit (34 rows; every number unchanged, only the code hash)`
 - `521f9b5 brief: the alignment's first-run check is due 2026-12-31`
@@ -62,8 +54,6 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `ba6aba1 inventory: the fiscal-year-but-no-twelve-months sentence in kpis.revenue_source.left_out`
 - `a19d27b changelog: SYY and XOM confirmed on the 12-30 page; the 12-10 switch read back by the 12-30 synthesis`
 - `7b8273e research: synthesis 2026-12-30 - the filings reader as it has grown (four rules read together; CLX's 10-K missing from the SEC record; a year-alignment proposal OPEN)`
-- `b4c5bf1 wip: measurement - CLX's EV/sales card with the regenerated revenue_source`
-- `25515ab filed revenue: a stock with a fiscal year but no twelve months says why EV/sales is empty (CLX, FERG, SKYD)`
 
 ## The session's own account
 
@@ -116,4 +106,4 @@ If a run says **refused by its publish gates** or **held back by its gates**, th
 gates working: the live dashboard was left untouched rather than published with bad data.
 `logs/` has the detail, and `ROLLBACK.md` covers undoing anything.
 
-<!-- run-status {"date":"2026-12-30","published":true,"v":1} -->
+<!-- run-status {"date":"2026-12-31","published":true,"v":1} -->
