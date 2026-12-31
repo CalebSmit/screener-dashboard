@@ -736,17 +736,6 @@ def login_alert(data_lines: list[str], code_lines: list[str], data_is_newer: boo
 # tests/test_morning_brief.py fails if that file stops carrying it - so an entry cannot outlive or
 # contradict its source. When one is done, delete it here in the same commit.
 COMING_UP = (
-    ("2026-12-28", "The ATM implied volatility's and the put skew's first one-month reading under our own "
-                   "construction (published 2026-11-26): the record counts own_mid readings only, from "
-                   "the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run "
-                   "`research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours "
-                   "still covers about 418 ATM IVs and 327 skews.",
-     "METHODOLOGY_CHANGELOG.md"),
-    ("2026-12-31", "The fiscal-year alignment's pre-written criterion on its first run (changelog "
-                   "2026-12-30): `other_year` + `no_year` in the run's filed-revenue state equal "
-                   "`research/measurements/2026-12-30-yahoo-annual-column-dates.py --all` that day, and no "
-                   "other stock's Beneish, F-score or 3-year growth moved; record the exposure shift.",
-     "METHODOLOGY_CHANGELOG.md"),
     ("2027-01-28", "A month of commodity and industry ties in `data/context_log/` (`_ctx_tie_*`, from the "
                    "2026-12-28 run): count the stocks crossing the page's 0.20 in or out, and any linked "
                    "stock whose printed tie flipped sign; then decide queue item 3 (a daily version).",

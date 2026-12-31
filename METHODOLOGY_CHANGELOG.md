@@ -6009,6 +6009,22 @@ rehearsal.
 **Applied by:** 06:00 session, 2026-11-26. **Rollback:** set the constant back to `source` - cached
 readings re-select the source's ATM figure, and no skew (its legs are not kept in the pair).
 
+**First one-month reading (read 2026-12-31 06:00, three days after the brief listed it; `context_eval`
+on 53 logs, our construction only).** The first window closed with the 12-29 log: the 2026-11-27 readings
+against the total return to 12-29 give ATM IV **IC +0.334 (n 391)** and put skew **IC +0.320 (n 218)**;
+the 12-01 start (to 12-31) gives +0.181 (347) and +0.189 (210). **One effective observation each, of 8**
+- no t-statistic is computed below 3, and these two daily ICs are one overlapping window, not two. The
+skew's sign is the opposite of Xing, Zhang & Zhao's (steeper skew, *worse* returns); one month cannot say
+anything about that, and the record goes on. Nothing moves: context only (settled row "ctx").
+**Coverage re-run** (`research/measurements/2026-11-26-own-iv-coverage-universe.py` on the 12-30 20:00
+refresh, 454 readings against 486 then): ours gives **386** ATM IVs (85% of the source's 454; was 418 of
+486, 86%) and **289** skews (65% of its 448; was 327 of 483, 68%) - about the same share. Every ATM IV ours
+lacks is again one with no usable at-the-money mid (34 with neither leg, 21 call only, 13 put only); 113 of
+the 159 skews ours lacks have our ATM call, so the OTM put is the gap, as before. One thing moved: the skew
+is negative for **32.9%** of ours (13.8% on 11-25) and 62.1% of the source's (35.0%) - a market-wide
+change in the put side between the two dates, read here and not interpreted. `MAX_REL_SPREAD` and the IV
+bounds unchanged.
+
 ## 2026-12-10 - Revenue is read from the companies' SEC filings when Yahoo serves none (one switch, every stock)
 **Area:** input definition / data source (revenue: `revenue_growth`, `revenue_cagr_3yr`, `ev_sales`,
 `beneish_m_score`; Piotroski's gross-margin and asset-turnover signals; the weight-0
