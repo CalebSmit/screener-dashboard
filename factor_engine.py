@@ -2954,13 +2954,6 @@ def compute_metrics(raw_data: list, market_returns: pd.Series,
             _ret_12m_sr = rec.get("return_12m", float("nan"))
             if (pd.notna(_vol_sr) and _vol_sr > 0 and pd.notna(_ret_12m_sr)):
                 rec["sharpe_ratio"] = (_ret_12m_sr - risk_free_rate) / _vol_sr
-                # The three figures the ratio is, published so the page can show the
-                # division (metric_lineage.EQUATIONS["sharpe_ratio"], ENGINE_KEYS "sr_*";
-                # 2026-12-31, the max_drawdown_1y pattern). The risk-free rate is the
-                # run's own (^IRX, or the 4.5% fallback when that fetch fails).
-                rec["_sr_ret"] = float(_ret_12m_sr)
-                rec["_sr_rf"] = float(risk_free_rate)
-                rec["_sr_vol"] = float(_vol_sr)
             else:
                 rec["sharpe_ratio"] = np.nan
 
@@ -2991,12 +2984,6 @@ def compute_metrics(raw_data: list, market_returns: pd.Series,
                     _dd = np.std(_downside, ddof=1) * np.sqrt(252)
                     rec["sortino_ratio"] = ((_ret_12m_sr - risk_free_rate) / _dd
                                             if _dd > 0 else np.nan)
-                    # Its denominator, published beside Sharpe's terms (ENGINE_KEYS
-                    # "so_dd"); the numerator is the same _sr_ret - _sr_rf.
-                    if _dd > 0:
-                        rec["_so_dd"] = float(_dd)
-                        rec["_sr_ret"] = float(_ret_12m_sr)
-                        rec["_sr_rf"] = float(risk_free_rate)
                 else:
                     rec["sortino_ratio"] = np.nan
             else:
