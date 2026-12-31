@@ -1,0 +1,62 @@
+{
+ "run": "ed9891f4c920",
+ "rf_from_run": 0.04303,
+ "rf_spread_across_stocks": [
+  0.04303,
+  0.04303
+ ],
+ "K1": {
+  "sharpe_ratio": {
+   "run_has": 500,
+   "rescore_has": 500,
+   "presence_differs": 0,
+   "max_abs_diff": 0.0
+  },
+  "sortino_ratio": {
+   "run_has": 500,
+   "rescore_has": 0,
+   "presence_differs": 500,
+   "max_abs_diff": null
+  }
+ },
+ "E": {
+  "sharpe_ratio": {
+   "stocks": 500,
+   "reproduce": 500,
+   "no_line": 0,
+   "first_failures": []
+  },
+  "sortino_ratio": {
+   "stocks": 0,
+   "reproduce": 0,
+   "no_line": 0,
+   "first_failures": []
+  }
+ },
+ "sample": {
+  "AAPL": {
+   "sharpe_ratio": 0.834867,
+   "sortino_ratio": null,
+   "_sr_ret": 0.249321,
+   "_sr_rf": 0.04303,
+   "_sr_vol": 0.247094,
+   "_so_dd": null
+  },
+  "JPM": {
+   "sharpe_ratio": -0.311719,
+   "sortino_ratio": null,
+   "_sr_ret": -0.028643,
+   "_sr_rf": 0.04303,
+   "_sr_vol": 0.229929,
+   "_so_dd": null
+  },
+  "NVDA": {
+   "sharpe_ratio": -0.601461,
+   "sortino_ratio": null,
+   "_sr_ret": -0.268376,
+   "_sr_rf": 0.04303,
+   "_sr_vol": 0.51775,
+   "_so_dd": null
+  }
+ }
+}

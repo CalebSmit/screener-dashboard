@@ -1,0 +1,234 @@
+{
+ "fetched": 12,
+ "with_sortino": 12,
+ "rows": [
+  {
+   "ticker": "AAPL",
+   "sharpe_ratio": {
+    "scored": 0.807549,
+    "row": 0.807549,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": 1.12728,
+    "row": 1.12728,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": 0.2423768902112008,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.2468543704685134,
+    "so_dd": 0.17683885868994148
+   }
+  },
+  {
+   "ticker": "JPM",
+   "sharpe_ratio": {
+    "scored": -0.340907,
+    "row": -0.340907,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": -0.465754,
+    "row": -0.465754,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": -0.03528759645965622,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.2297327991231683,
+    "so_dd": 0.16815237004455202
+   }
+  },
+  {
+   "ticker": "NVDA",
+   "sharpe_ratio": {
+    "scored": -0.620544,
+    "row": -0.620544,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": -0.969541,
+    "row": -0.969541,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": -0.27783463627827143,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.5170702108444307,
+    "so_dd": 0.33094495599024554
+   }
+  },
+  {
+   "ticker": "XOM",
+   "sharpe_ratio": {
+    "scored": 1.256226,
+    "row": 1.256226,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": 1.721258,
+    "row": 1.721258,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": 0.3883414290118252,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.2748800243889576,
+    "so_dd": 0.20061571714310739
+   }
+  },
+  {
+   "ticker": "KO",
+   "sharpe_ratio": {
+    "scored": 1.752904,
+    "row": 1.752904,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": 3.214131,
+    "row": 3.214131,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": 0.36812601773174525,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.18546142564367812,
+    "so_dd": 0.10114585359136134
+   }
+  },
+  {
+   "ticker": "TSLA",
+   "sharpe_ratio": {
+    "scored": -0.378278,
+    "row": -0.378278,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": -0.505322,
+    "row": -0.505322,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": -0.13830830747620268,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.47937890336597233,
+    "so_dd": 0.35885695687659774
+   }
+  },
+  {
+   "ticker": "UNH",
+   "sharpe_ratio": {
+    "scored": 0.11325,
+    "row": 0.11325,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": 0.122894,
+    "row": 0.122894,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": 0.08479146059420033,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.368753409817215,
+    "so_dd": 0.3398166493531851
+   }
+  },
+  {
+   "ticker": "NEE",
+   "sharpe_ratio": {
+    "scored": 0.049751,
+    "row": 0.049751,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": 0.073775,
+    "row": 0.073775,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": 0.053560856810933206,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.21167145650632774,
+    "so_dd": 0.14274311746932072
+   }
+  },
+  {
+   "ticker": "CAT",
+   "sharpe_ratio": {
+    "scored": -0.106378,
+    "row": -0.106378,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": -0.149354,
+    "row": -0.149354,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": -0.002498936525593926,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.4279911768379962,
+    "so_dd": 0.3048385806012167
+   }
+  },
+  {
+   "ticker": "AMZN",
+   "sharpe_ratio": {
+    "scored": 0.36662,
+    "row": 0.36662,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": 0.651668,
+    "row": 0.651668,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": 0.16593010388034127,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.3352243150858673,
+    "so_dd": 0.1885932578383662
+   }
+  },
+  {
+   "ticker": "PG",
+   "sharpe_ratio": {
+    "scored": 0.954426,
+    "row": 0.954426,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": 1.76697,
+    "row": 1.76697,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": 0.23740120983270932,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.20365238543887296,
+    "so_dd": 0.1100025805022699
+   }
+  },
+  {
+   "ticker": "INTC",
+   "sharpe_ratio": {
+    "scored": 0.517114,
+    "row": 0.517114,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {sr_vol|volatility}"
+   },
+   "sortino_ratio": {
+    "scored": 0.712446,
+    "row": 0.712446,
+    "line": "({sr_ret|12-month return} \u2212 {sr_rf|risk-free rate}) \u00f7 {so_dd|downside deviation}"
+   },
+   "terms": {
+    "sr_ret": 0.48821134538474376,
+    "sr_rf": 0.04303,
+    "sr_vol": 0.8608956155752872,
+    "so_dd": 0.6248635779552263
+   }
+  }
+ ]
+}
