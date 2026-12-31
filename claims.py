@@ -730,7 +730,8 @@ CLAIMS: tuple[Claim, ...] = (
         asserts=(
             "A stock whose daily price history ends before the day most stocks' does says so, with "
             "both days, on each metric row measured over that history (momentum returns, residual "
-            "momentum, volatility, beta, drawdown, Sharpe and Sortino) and no other, on the Trend "
+            "momentum, volatility, beta and drawdown; Sharpe and Sortino too, though at weight 0 "
+            "they have no row) and no other, on the Trend "
             "card, in the case against's trend line and in Data provenance, which also gives the "
             "day of the price shown when that is later. No score reads it."
         ),
@@ -2532,7 +2533,8 @@ CLAIMS: tuple[Claim, ...] = (
             "tests/test_metric_lineage.py::test_the_engines_inputs_rebuild_its_values_on_the_fixture_universe",
         ),
         caveat=(
-            "T2 covers the 24 metrics in metric_lineage.RECOMPUTE; series-based and provider-ratio "
+            "T2 covers every metric in metric_lineage.RECOMPUTE (a series metric only where the "
+            "engine publishes the terms it divided); other series-based and provider-ratio "
             "metrics say so instead. A stock whose inputs do not rebuild its value is "
             "flagged on the page, never shown with a formula that fails."
         ),

@@ -438,9 +438,9 @@ LINEAGE = {
                how="cov(stock, market) / var(market) over the past 12 months of common trading days, against the S&P 500 with dividends reinvested; needs at least 200 and 80% overlap. Raw, not shrunk toward 1. Lower is scored as better.",
                kind="series"),
     "sharpe_ratio": _L("(12-month return - risk-free) / volatility", kind="series",
-                       how="Weight 0 in the composite since 2026-09-02; shown for reference."),
+                       how="Weight 0 in the composite since 2026-09-02, so the workings list it by name under Not used in this score and give it no row."),
     "sortino_ratio": _L("(12-month return - risk-free) / downside deviation", kind="series",
-                        how="Weight 0 in the composite; shown for reference.",
+                        how="Weight 0 in the composite since 2026-09-02, so the workings list it by name under Not used in this score and give it no row.",
                         caveat="The denominator is the standard deviation of the shortfalls about their own mean, not the root-mean-square shortfall."),
     "max_drawdown_1y": _L("(Lowest close after the peak - the peak) / the peak",
                           # Each date is labelled with the close it belongs to: the inputs

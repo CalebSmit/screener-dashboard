@@ -1055,7 +1055,9 @@ open 51 days with only two weight-0 metrics left, which the item itself called l
 "also open" on every health line). **(a)-(d) were BUILT** 2026-10-09: beta prints its covariance /
 variance, volatility its daily standard deviation x 252^0.5, the three surprise metrics their four
 quarters (and Jensen's alpha its CAPM terms, until residual momentum replaced it 2026-11-24). Sharpe
-and Sortino (weight 0, shown for reference) were not done; a session with nothing better may do them.
+and Sortino are **not owed**: at weight 0 the page gives them no row - `categoryWorkings` lists a
+weight-0 metric by name under "Not used in this score" - so an equation would never be seen (built and
+reverted 2026-12-31 13:00; redo it only if a weight or preset puts them back on a row).
 What binds is the pattern, for any new history-based metric:
 
 **The pattern to copy is `max_drawdown_1y`:** the two closes the fall was measured between are
