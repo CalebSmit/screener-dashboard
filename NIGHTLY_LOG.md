@@ -17575,3 +17575,32 @@ Up to 130 model calls a night from the owner's subscription quota, shared with t
 
 ### Next
 Milestone 8: the payload file, the generator and every list that names it.
+
+## 2026-12-31 (owner-run, 09:30 on) - The second opinion, milestone 8: the fourth payload file, the daily log, every list that names them; on branch `second-opinion` (not pushed, not merged)
+
+Same session as the entry above; the owner's "keep going" covers it. No model call. `PUBLISH_VIEW` is `False`, so the file is a placeholder.
+
+**Health (rule 8, all five):** as the entry above (06:00 session completed; 02:00 run published, HEALTH: PASS; `1m` 79 rows, newest 2026-11-30, 31 days, 7 effective of 8; `allow_auto_apply` false; 0.13 the Factor Lab, 80 days, last advanced 13 days ago; shipped to readers 3 commits, 5 methodology changes).
+**Tests:** before **5,456 passed, 13 skipped, 0 failed**; after **5,484 passed, 13 skipped, 0 failed**. Gate 2 exit 0; gate 3 all three root payloads and the new file parse, `index.html` 1,045,259 bytes (was 1,045,191: one line, `SO_SRC`); gate 5 rehearsal passed with the new file listed, files restored byte for byte; gate 4 clean.
+**Phone height at 375px:** not measured - the page gained one script constant and no element.
+
+### Did
+1. **`second_opinion/view.py`** - `build_payload`: places recomputed from the stored runs, the order, chips, the "why it sits here" line, agreement with the quant, firm level, stated tests and their status, dates, what changed, links checked against the allowed list, model text word-checked.
+2. **`second_opinion/publish.py`** - the tracked daily log `data/second_opinion_log/<day>.json` and its ATTENTION lines; written whether or not the view is published.
+3. **`generate_dashboard.py`** - `SECOND_OPINION_FILE`, the one writer, the payload built inside a try (a failure is a placeholder), `payload_file_names`, and `SO_SRC` in the page. **`run_screener.py`** - the file's copy and the log step in 11.5.
+4. **Both runners and five check lists** name the file, in the commit that added the placeholder.
+5. **On tonight's real read** (3 names read): HST first with a read worth 2 places higher and nowhere to go; APA and EG read; 22 not read yet; payload 50 KB.
+
+### Spec against repo
+- Step 11.5 runs before the page exists; the log reads the scored frame.
+- Acceptance asks for no ENGINE CHANGED; the spec's own edit to `run_screener.py` causes it.
+- `latest.json` had no falsifier status or "not set up" line; both are now stored by the night.
+
+### Set aside
+- **The view and its claims:** milestone 9.
+- **The feed's rank refresh:** milestone 12.
+- **A live full run through the new step:** not run (it fetches the whole universe). The step was run by hand on run `f2a81806952d`; the first 02:00 run after a merge is the first live one.
+- **After a merge**, until the task is re-registered from the main checkout and the data folder copied, the brief will say `ATTENTION - SECOND OPINION no read on this PC yet` each weekday. That is the log working.
+
+### Next
+Tonight 21:15 the first scheduled night runs; its log is milestone 7's last item. Then milestone 9, the view.

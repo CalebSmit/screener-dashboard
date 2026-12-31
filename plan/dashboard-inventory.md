@@ -1,5 +1,13 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-12-31 (owner-run; a fourth payload file - nothing a reader sees changed):** `dashboard_second_opinion.js`
+(`window.SCREENER_SECOND_OPINION`, keys `so_meta` and `so`) is written by every full run and named by the
+page as `SO_SRC`, but **no code in the page loads it yet** - the view is milestone 9 of
+`plan/second-opinion/BUILD-ORDER.md`. Until `second_opinion.settings.PUBLISH_VIEW` is true the file is a
+907-byte placeholder ("The second opinion is not switched on yet."). Display only: the main payloads and
+`signals.json` are byte-identical with and without a read. `second_opinion/view.py`,
+`tests/test_second_opinion_payload.py`.
+
 **2026-12-24 (13:00; Reporting soon reads its Last quarter from first paint - nothing a reader sees
 changed):** a stock reporting within 14 days of the run carries `lq` (`[date, surprise]`, copied from
 `eq4` by `split_detail`; the window is `lq_days`), so opening Reporting soon fetches no detail file -

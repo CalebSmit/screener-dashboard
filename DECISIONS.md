@@ -1682,6 +1682,16 @@ checked against the filing text and each number against the cited source before 
 - **FDA's recall page prefix is allowed** (`settings.RECORD_URL_PREFIXES`), checked live on one record.
 - **CPSC and the insurers' disaster line stay off** (OPEN-QUESTIONS Q11, Q12). Their code and tests are in; the CPSC fixture is written by hand because the source was never called.
 
+**Decided at milestone 8 (2026-12-31):**
+
+- **The daily log reads the run's scored frame, not the page.** Step 11.5 runs before the page is generated, so `05_final_scored.parquet` is what exists. The spec's call (`write_daily_log(ctx.run_dir, run_day)`) is unchanged.
+- **Today's own log is not "the last read".** The log is written minutes before the page, so the payload's "since" line and night count read only logs dated before the run day.
+- **Each stated test's outcome is stored with the read** (`falsifier_status`, set every night by code), so the payload builder stays a pure function of `latest.json`. `records_line` is stored for the same reason.
+- **"Because" names the names whose crossing explains the gap** between the places the read gave and the places shown. A name already first says "it is already first"; one with too little room says how many places sit above it.
+- **A name with no entry at all counts as not checked** for filing flags and for official records.
+- **The rehearsal prints ENGINE CHANGED for this branch** because `run_screener.py` gained the log step and the file copy. Nothing that scores changed; the spec's "no ENGINE CHANGED" cannot hold while the spec itself edits that file. The new step was exercised on a real run folder by hand.
+- **Left for their own milestones:** the view's code and its eight claims (9); the feed's rank refresh in step 11.5 (12).
+
 **Decided at milestone 7 (2026-12-31):**
 
 - **The task is registered from the worktree, alone** (`register-tasks.ps1 -Only "Screener Second Opinion"`). The branch is not merged, so the main checkout has no script to point at; without `-Only` the worktree's copy would have re-pointed all six loops at the worktree. Read back after registering: the other six still name the main checkout.
