@@ -6009,6 +6009,22 @@ rehearsal.
 **Applied by:** 06:00 session, 2026-11-26. **Rollback:** set the constant back to `source` - cached
 readings re-select the source's ATM figure, and no skew (its legs are not kept in the pair).
 
+**First one-month reading (read 2026-12-31 06:00, three days after the brief listed it; `context_eval`
+on 53 logs, our construction only).** The first window closed with the 12-29 log: the 2026-11-27 readings
+against the total return to 12-29 give ATM IV **IC +0.334 (n 391)** and put skew **IC +0.320 (n 218)**;
+the 12-01 start (to 12-31) gives +0.181 (347) and +0.189 (210). **One effective observation each, of 8**
+- no t-statistic is computed below 3, and these two daily ICs are one overlapping window, not two. The
+skew's sign is the opposite of Xing, Zhang & Zhao's (steeper skew, *worse* returns); one month cannot say
+anything about that, and the record goes on. Nothing moves: context only (settled row "ctx").
+**Coverage re-run** (`research/measurements/2026-11-26-own-iv-coverage-universe.py` on the 12-30 20:00
+refresh, 454 readings against 486 then): ours gives **386** ATM IVs (85% of the source's 454; was 418 of
+486, 86%) and **289** skews (65% of its 448; was 327 of 483, 68%) - about the same share. Every ATM IV ours
+lacks is again one with no usable at-the-money mid (34 with neither leg, 21 call only, 13 put only); 113 of
+the 159 skews ours lacks have our ATM call, so the OTM put is the gap, as before. One thing moved: the skew
+is negative for **32.9%** of ours (13.8% on 11-25) and 62.1% of the source's (35.0%) - a market-wide
+change in the put side between the two dates, read here and not interpreted. `MAX_REL_SPREAD` and the IV
+bounds unchanged.
+
 ## 2026-12-10 - Revenue is read from the companies' SEC filings when Yahoo serves none (one switch, every stock)
 **Area:** input definition / data source (revenue: `revenue_growth`, `revenue_cagr_3yr`, `ev_sales`,
 `beneish_m_score`; Piotroski's gross-margin and asset-turnover signals; the weight-0
@@ -6348,3 +6364,23 @@ inputs (`2026-12-30-year-alignment-effect.py`). Fails -> revert this entry.
 **Rollback:** revert the commit; `VERSION_TAG` back to `:3`. A record without `_stmt_date_annual` (a
 fetch made before this entry) is read as before, so a rollback needs no refetch.
 
+
+**Checked on the first run under it (2026-12-31 06:00 session, run `ed9891f4c920`, the 12-31 02:00 page):
+the pre-written criterion is met.** (1) The run's state names `other_year` 17 + `no_year` 1 (CLX), and
+`2026-12-30-yahoo-annual-column-dates.py --all` run at 06:15 that day shows exactly the same 18 more than
+10 days apart (501 of 503 with both dates; HONA and VYLR have none). (2) Wiring the run's own raw fetch
+with and without `_stmt_date_annual` (`research/measurements/2026-12-31-alignment-first-run.py`, which asks
+Yahoo for nothing and so reproduces from the run folder): the fiscal-year fields move for exactly those 18,
+no twelve-month or quarter field moves, and no stock outside the 18 has a different Beneish, F-score,
+3-year growth, revenue growth or operating leverage; the 18 as scored in the run equal the rule's
+metrics. Not reverted.
+
+**Exposure shift, on one closing session** (`research/measurements/2026-12-31-alignment-rescored.py` /
+`.json`: the 12-31 run re-scored offline under the old rule, the 12-22 XOM rescoring's method; both
+controls pass - every revenue-reading metric reproduced, every composite and rank reproduced). The run
+before the change read another session, so `scripts/exposure_shift.py` between the 12-30 and 12-31 pages
+would mix the change with a day of markets; this holds everything else fixed. Composite against each
+category, old rule -> rule: growth **-0.0419 -> -0.0425**, valuation +0.594 -> +0.595, quality +0.598 ->
++0.597, momentum +0.394 -> +0.393, risk, revisions, size, investment each within 0.002. Ranking Spearman
+0.99982; 237 stocks' ranks move, by at most 43 (COR 290 -> 247); among the 18, HPE 89 -> 111, HPQ 25 -> 35,
+SNPS 387 -> 400, NDSN 79 -> 87. Top 25: HPQ out, TRV in. Read: no step in the brief's daily lean series.
