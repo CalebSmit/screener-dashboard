@@ -1659,3 +1659,13 @@ checked against the filing text and each number against the cited source before 
 - **A form's name is not a figure** ("10-Q"), and **"below 0" needs no quoted zero** (`numbers.py`, `gates.py`).
 - **"Partly" is never promoted.** A recheck can drop a point; it cannot raise one to "yes".
 - **A trial read freezes nothing.** No filing-set file and no falsifier row is written while the prompts are a draft.
+
+**Decided at milestone 5 (2026-12-30), from the first live night (`data/second_opinion/runs/2026-12-30T2100-f57933/run.json`):**
+
+- **The night freezes its reads even while the prompts are a draft**; the `read` trial command still freezes nothing. The file name carries the prompt version, so every name is read again when the prompts become `v1`, and the six trial reads of milestone 4 were not imported.
+- **A news source that refuses two names in a row is left alone for the night** (`settings.NEWS_GIVE_UP_AFTER`). The first dry run spent half an hour on retries against a source answering 429 to every request. Those names show `news_checked: false`, which is not "no news".
+- **`news_checked` is an added per-name field.** The spec's entry cannot tell "no headline" from "not checked tonight".
+- **A new filing set inside seven days of the last read is `min_days_wait`**, and the kept read is marked `newer_filing_since_read`. The filing-set file stores its accessions (`material`) so that mark can name the filing.
+- **The call cap decides whether a read starts, not when it ends.** A read is budgeted at 12 calls and took 13 to 16 with retries, so a night capped at 40 made 44. The total cap of 150 leaves 20 spare; do not raise the per-read figure to "fix" this without measuring retries over more nights.
+- **Alerts wait for ten reads** (`settings.MONITOR_MIN_READS`); the spec names the thresholds and a 20-read window but no minimum.
+- **Not built here, by the build order:** official records (M6), followed names, the evaluation reads, the investor feed. Their fields are written empty.

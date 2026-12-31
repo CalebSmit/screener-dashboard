@@ -17478,3 +17478,35 @@ Owner said: "Keep working and improving!!", in reply to "go ahead with milestone
 ### Next
 1. **Scheduled sessions:** nothing here is yours; this branch is owner-run.
 2. **Owner:** read the six cards (`python -m second_opinion status --cards --run-id read-20261229-m4`, in the worktree). Say whether milestone 5 (the night runner: budgets, `latest.json`, the news stage) should go ahead. The CLI login ends 2026-12-30 20:32.
+
+## 2026-12-30 (owner-run, 20:17-21:45) - The second opinion, milestone 5: the night runner, news, falsifier resolution; one live night of 3 names; on branch `second-opinion` (not pushed, not merged)
+
+Owner said: "keep going, do whatever you need to do", in reply to "go ahead with milestone 5, the night runner?". Read as: milestone 5 of track M. Still no push, no merge, no scheduled-task change, `PUBLISH_VIEW` `False`, track I not started.
+
+**Health (rule 8, all five):** last code session ran? **yes, and it shipped** (`logs/nightly-2026-12-30_130001-midday.log` ends "shipped to main", gate 1 at 4,997 passed). Data loop published? **yes** (`logs/datarun-2026-12-30_020000.log` ends "Data loop complete"; the 18:00 retry found the day done). Evidence base at `1m`: **78 rows, newest 2026-11-27 (33 days, bound 40), 6 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab** (opened 2026-10-12, 79 days; last advanced 12 days ago, bound 21); also open 0.14 (77 days). Shipped to readers, last 7 days: **3 commits, 2 methodology changes** (this branch ships nothing to readers).
+**Tests:** before **5,363 passed, 13 skipped, 0 failed**; after **5,415 passed, 13 skipped, 0 failed** (52 new; 437 second-opinion tests in all). Gate 2 exit 0; gate 3 `index.html` 1,045,191 bytes, payloads parse; gate 5 rehearsal passed, files restored byte for byte; gate 4 clean.
+
+### Did
+1. **`news.py`** - the allowlist query (14 outlets; eight common-word tickers ask by legal name), the filters (analyst and share-price headlines dropped, near-duplicates merged, 20 a name), one screening call a name, and the one line code writes. A headline's words stay in the cache: never in a pack, the line or `latest.json`.
+2. **Falsifier resolution** (`falsifiers.resolve`) - at the next 10-Q or 10-K once that filing's facts exist: held, broken or not resolvable. A row is never deleted.
+3. **`nightly.py`** - stand-downs (usage marker under 24 h, a lock under 4 h), the top 30 by the row's `Rank`, selection (never read; new filings after 7 days; a new hard flag; forced), the call and time budgets, hard stops (usage limit exit 5, sign-in exit 3), frozen reads reused with no call, `latest.json` (complete whenever it is written; a crash leaves it untouched), `run.json` with the night monitors and alerts, the status file. Commands: `nightly [--dry-run] [--max-calls N] [--force T,..]`, `status`, `falsifiers`.
+4. **Live, as the build order names:** the dry run (30 names, all never read; 8 fit a night), then `nightly --max-calls 40`: **APA Q +0.35 (+1 place), HST +0.80 (+2), EG -1.00 (-3)**; 44 calls, 4 failed and retried, 0 model mismatches, no third judge run, estimated $4.37; 27 names `not_read_yet`; 30 falsifier rows stored, 18 pending and 12 not testable. `latest.json` is 105 KB.
+
+### Found
+- **The news source refused every request** (HTTP 429, "one every 5 seconds", also to a single request after 75 quiet seconds). The first dry run sat on retries for half an hour and was stopped; the runner now gives up after two refused names. **No news line has been seen live** - the screen and the line are tested on fakes only.
+- **A night capped at 40 calls made 44**: the cap gates the start of a read at 12 calls and reads took 13-16.
+- The stopped dry run left its lock in `logs/`; removed by hand. A killed run's lock otherwise stands down later runs for 4 hours, as designed.
+
+### Spec against repo
+- No way in the spec's entry to say "news not checked tonight": added `news_checked`.
+- The spec's selection rules give no reason for "new filings, read under 7 days ago": added `min_days_wait`.
+- `sec_refusals` and bytes are not counted by the SEC client; refusals are written 0 or 1.
+
+### Set aside
+- **Official records, followed names, evaluation reads, the investor feed** - later milestones; fields written empty.
+- **A live news line** - the source refused; nothing to show until it answers. The next live night will say.
+- **The retry rate** (4 failed calls in 44) was not chased; milestone 4 measured its causes.
+- Previous Next ("milestone 5 waits for the owner's word"): done.
+
+### Next
+Milestone 6 (official records) on the owner's word. Milestone 7 registers a scheduled task and needs that said outright.
