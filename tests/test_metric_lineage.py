@@ -129,7 +129,28 @@ SERIES_METRICS_WITH_AN_EXACT_EQUATION = {
     "beta", "residual_momentum",
     # Volatility: the daily standard deviation it is annualised from (`_vol_sd`). 2026-10-09.
     "volatility",
+    # Sharpe and Sortino: the 12-month return, the run's risk-free rate, and the volatility or
+    # downside deviation the engine divided by (`_sr_*`, `_so_dd`), 2026-12-31 - CLAUDE.md 0.10's
+    # last two. Weight 0; shown for reference.
+    "sharpe_ratio", "sortino_ratio",
 }
+
+
+# Metrics whose terms the engine began publishing after the payloads already on disk were scored
+# (2026-12-31). A payload scored before that carries none of these keys for any stock, so its rows
+# fall back to the SOURCES line and there is nothing to rebuild; a payload scored after carries them
+# for every stock with a value, and every check below applies in full. Scoped to these metrics by
+# name, so an older metric whose keys vanished still fails. The engine side is pinned on its own
+# (`tests/test_sharpe_sortino_terms.py`), which no payload can skip.
+TERMS_PUBLISHED_2026_12_31 = {"sharpe_ratio": ("sr_ret", "sr_rf", "sr_vol"),
+                              "sortino_ratio": ("sr_ret", "sr_rf", "so_dd")}
+
+
+def _predates_terms(payload, metric) -> bool:
+    keys = TERMS_PUBLISHED_2026_12_31.get(metric)
+    if not keys:
+        return False
+    return not any(k in (s.get("inp") or {}) for s in payload["stock_detail"].values() for k in keys)
 
 
 def test_a_series_metric_never_claims_an_equation():
@@ -271,6 +292,8 @@ EXACT = {
 
 @pytest.mark.parametrize("metric", sorted(ml.RECOMPUTE))
 def test_the_published_inputs_rebuild_the_published_value(payload, metric):
+    if _predates_terms(payload, metric):
+        pytest.skip(f"{metric}: payload scored before the engine published its terms (2026-12-31)")
     ok = total = 0
     worst = []
     for t, s in payload["stock_detail"].items():
@@ -293,12 +316,13 @@ def test_the_published_inputs_rebuild_the_published_value(payload, metric):
 def test_stocks_that_do_not_rebuild_are_flagged_not_hidden(payload):
     """The build lists, per stock, the metrics whose inputs do not reproduce the value, and the
     page says so for exactly those. No stock may fail silently."""
+    predates = {m for m in TERMS_PUBLISHED_2026_12_31 if _predates_terms(payload, m)}
     flagged = 0
     for t, s in payload["stock_detail"].items():
         bad = set(s.get("inp_bad") or ())
         for m, fn in ml.RECOMPUTE.items():
             pub = s["raw"].get(m)
-            if pub is None:
+            if pub is None or m in predates:
                 continue
             calc = fn(s["inp"])
             fails = calc is None or abs(calc - pub) > _tol(calc)
@@ -348,6 +372,8 @@ def test_the_engines_inputs_rebuild_its_values_on_the_fixture_universe():
 def test_lineage_check_summary_matches_the_stocks(payload):
     chk = payload["lineage_check"]
     for m in ml.RECOMPUTE:
+        if m not in chk and _predates_terms(payload, m):
+            continue    # built before the metric joined RECOMPUTE (2026-12-31)
         n_have = sum(1 for s in payload["stock_detail"].values() if s["raw"].get(m) is not None)
         assert chk[m][1] == n_have, m
         assert 0 <= chk[m][0] <= chk[m][1]
@@ -550,6 +576,8 @@ def test_exact_templates_are_pure_arithmetic():
 
 @pytest.mark.parametrize("metric", sorted(m for m, e in ml.EQUATIONS.items() if e[0]))
 def test_the_equation_on_the_row_gives_the_value_that_was_scored(payload, metric):
+    if _predates_terms(payload, metric):
+        pytest.skip(f"{metric}: payload scored before the engine published its terms (2026-12-31)")
     ok = total = 0
     worst = []
     for t, s in payload["stock_detail"].items():
@@ -649,10 +677,11 @@ def test_a_regenerated_page_attaches_the_uncapped_figure_to_the_stock(payload):
 
 
 def test_nearly_every_scored_value_gets_a_line(payload):
+    predates = {m for m in TERMS_PUBLISHED_2026_12_31 if _predates_terms(payload, m)}
     shown = total = 0
     for s in payload["stock_detail"].values():
         for m in ml.EQUATIONS:
-            if s["raw"].get(m) is None:
+            if s["raw"].get(m) is None or m in predates:
                 continue
             total += 1
             shown += ml.choose_template(m, s.get("inp") or {}) is not None
@@ -662,6 +691,8 @@ def test_nearly_every_scored_value_gets_a_line(payload):
 def test_the_payload_carries_the_templates(payload):
     lin = payload["lineage"]
     for m, (exact, templates) in ml.EQUATIONS.items():
+        if m in lin and "x" not in lin[m] and _predates_terms(payload, m):
+            continue    # built before the metric had an equation (2026-12-31)
         if m in lin:
             assert lin[m].get("x") == templates and lin[m].get("xe") == (1 if exact else 0), m
     for m, text in ml.SOURCES.items():

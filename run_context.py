@@ -214,7 +214,10 @@ class RunContext:
             # 17 = residual momentum in place of Jensen's alpha (2026-11-24): a new raw field
             # (`_rm_closes`) and new columns (`residual_momentum`, `_rm_*`); a warm start would
             # serve a table with neither and a quarter of Momentum missing for every stock.
-            "scoring_schema": 17 if scoring_schema is None else scoring_schema,
+            # 18 = Sharpe's and Sortino's terms recorded (`_sr_ret`, `_sr_rf`, `_sr_vol`,
+            # `_so_dd`, 2026-12-31) so their rows can show the division; no value changes, but a
+            # warm start would serve a table without them and both rows would lose their line.
+            "scoring_schema": 18 if scoring_schema is None else scoring_schema,
         }
         raw = json.dumps(relevant, sort_keys=True)
         return hashlib.sha256(raw.encode()).hexdigest()[:12]

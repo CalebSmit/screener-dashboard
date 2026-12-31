@@ -280,6 +280,18 @@ def _residual_momentum(i):
     return t / sd if _ok(t, sd) and sd > 0 else None
 
 
+def _sharpe(i):
+    """The engine's own three terms (factor_engine step 16b): excess return over volatility."""
+    r, rf, v = i.get("sr_ret"), i.get("sr_rf"), i.get("sr_vol")
+    return (r - rf) / v if _ok(r, rf, v) and v > 0 else None
+
+
+def _sortino(i):
+    """The same excess return over the downside deviation the engine measured (step 16c)."""
+    r, rf, dd = i.get("sr_ret"), i.get("sr_rf"), i.get("so_dd")
+    return (r - rf) / dd if _ok(r, rf, dd) and dd > 0 else None
+
+
 RECOMPUTE = {
     "ev_ebitda": _ev_ebitda, "fcf_yield": _fcf_yield, "earnings_yield": _earnings_yield,
     "ev_sales": _ev_sales, "pb_ratio": _pb, "roic": _roic, "gross_profit_assets": _gpa,
@@ -290,7 +302,7 @@ RECOMPUTE = {
     "asset_growth": _asset_growth, "equity_ratio": _equity_ratio, "roe": _roe, "roa": _roa,
     "return_12_1": _ret_12_1, "return_6m": _ret_6m, "fy1_revision_3m": _fy1_rev,
     "max_drawdown_1y": _max_drawdown, "beta": _beta, "residual_momentum": _residual_momentum,
-    "volatility": _volatility,
+    "volatility": _volatility, "sharpe_ratio": _sharpe, "sortino_ratio": _sortino,
 }
 
 
@@ -437,10 +449,16 @@ LINEAGE = {
                 ("Variance of the S&P 500 (annualised)", "beta_var", NUM)],
                how="cov(stock, market) / var(market) over the past 12 months of common trading days, against the S&P 500 with dividends reinvested; needs at least 200 and 80% overlap. Raw, not shrunk toward 1. Lower is scored as better.",
                kind="series"),
-    "sharpe_ratio": _L("(12-month return - risk-free) / volatility", kind="series",
-                       how="Weight 0 in the composite since 2026-09-02; shown for reference."),
-    "sortino_ratio": _L("(12-month return - risk-free) / downside deviation", kind="series",
-                        how="Weight 0 in the composite; shown for reference.",
+    "sharpe_ratio": _L("(12-month return - risk-free) / volatility",
+                       [("12-month return", "sr_ret", PCT), ("Risk-free rate", "sr_rf", PCT),
+                        ("Volatility", "sr_vol", PCT)],
+                       kind="series",
+                       how="Weight 0 in the composite since 2026-09-02; shown for reference. The 12-month return is the full year, no month skipped, from adjusted closes. The risk-free rate is the 13-week Treasury bill yield (^IRX) read during the run, or 4.5% if that read fails. Volatility is the Volatility row's figure."),
+    "sortino_ratio": _L("(12-month return - risk-free) / downside deviation",
+                        [("12-month return", "sr_ret", PCT), ("Risk-free rate", "sr_rf", PCT),
+                         ("Downside deviation", "so_dd", PCT)],
+                        kind="series",
+                        how="Weight 0 in the composite; shown for reference. Downside deviation: the daily returns below the daily risk-free rate, each less that rate, their standard deviation x sqrt(252). Needs at least 200 daily returns, 20 of them below the rate.",
                         caveat="The denominator is the standard deviation of the shortfalls about their own mean, not the root-mean-square shortfall."),
     "max_drawdown_1y": _L("(Lowest close after the peak - the peak) / the peak",
                           # Each date is labelled with the close it belongs to: the inputs
@@ -536,6 +554,8 @@ EQUATIONS = {
     "beta": (True, ["{beta_cov|covariance with the S&P 500} ÷ {beta_var|variance of the S&P 500}"]),
     "volatility": (True, ["{vol_sd|daily standard deviation} × 252 ^ 0.5"]),
     "residual_momentum": (True, ["{rm_sum|sum of the 11 monthly residuals} ÷ {rm_sd|their standard deviation}"]),
+    "sharpe_ratio": (True, ["({sr_ret|12-month return} − {sr_rf|risk-free rate}) ÷ {sr_vol|volatility}"]),
+    "sortino_ratio": (True, ["({sr_ret|12-month return} − {sr_rf|risk-free rate}) ÷ {so_dd|downside deviation}"]),
 }
 
 # Metrics with no per-stock equation: one plain line saying what the number is made of.
@@ -656,7 +676,8 @@ def published_not_used() -> dict:
 ENGINE_KEYS = ("ev_used", "ebitda_used", "fcf_used", "ebitda_nd_used",
                "mdd_peak", "mdd_trough", "mdd_peak_date", "mdd_trough_date",
                "beta_cov", "beta_var", "rm_sum", "rm_sd", "rm_beta", "rm_from", "vol_sd",
-               "feg_f12", "feg_b12", "feg_m")
+               "feg_f12", "feg_b12", "feg_m",
+               "sr_ret", "sr_rf", "sr_vol", "so_dd")
 
 # Fetch fields the page needs per stock, in a stable order. Derived from the table so a
 # new input cannot be named without being published.
