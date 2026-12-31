@@ -271,6 +271,16 @@ def _cmd_nightly(args) -> int:
     return nightly.run(dry_run=args.dry_run, max_calls=args.max_calls, force=force, argv=sys.argv[1:])
 
 
+def _cmd_placeholder(args) -> int:
+    """The first payload file in the repo (BUILD-SPEC.md 12.3), written by the generator's own writer."""
+    import generate_dashboard as gd
+    from . import paths, view
+    path = paths.REPO_ROOT / gd.SECOND_OPINION_FILE
+    version = gd.write_second_opinion_payload(path, view.placeholder("disabled"))
+    print(f"{path.name}: {path.stat().st_size} bytes, version {version}")
+    return 0
+
+
 def _cmd_events(args) -> int:
     """Stage A2 alone: every "Official records" line it would show. No model call."""
     from datetime import datetime, timezone
@@ -427,6 +437,8 @@ def main(argv=None) -> int:
     p.add_argument("--cards", action="store_true", help="each read as a plain-text card")
     p.add_argument("--run-id", help="a read run's folder name; default the newest")
     p.set_defaults(func=_cmd_status)
+    p = sub.add_parser("placeholder", help="write the committed placeholder payload file (no read, no network)")
+    p.set_defaults(func=_cmd_placeholder)
     p = sub.add_parser("smoke", help="one live model call end to end; prints the call record")
     p.add_argument("--stage", required=True, choices=("lens",))
     p.add_argument("--ticker", required=True)

@@ -18,7 +18,7 @@ NAME_KEYS = {  # BUILD-SPEC.md 3.2, the per-name entry of a read
     "earnings_quality", "headline_metrics", "metrics_dropped", "flags", "flags_checked", "news", "insider",
     "records", "records_checked", "previous", "data_gaps", "pre_mortem", "monitors", "newer_filing_since_read",
     "call_dir", "industry_context", "xchk_note"}
-EXTRA_NAME_KEYS = {"news_checked"}            # the page must tell "no news" from "not checked tonight"
+EXTRA_NAME_KEYS = {"falsifier_status", "records_line", "news_checked"}            # the page must tell "no news" from "not checked tonight"
 TOP_KEYS = {"schema", "status", "run_id", "prompt_version", "started_at_utc", "finished_at_utc", "finished_at_local",
             "source_run", "early", "stopped_early", "rubric", "models_observed", "cli", "judge_design", "usage",
             "tracked_since", "names", "monitors"}

@@ -95,7 +95,7 @@ function Stop-Run {
 # folders is this run's; ignored files are never touched.
 function Undo-RunArtifacts {
     Invoke-Native 'git' @('checkout', '--', '.') | Out-Null
-    Invoke-Native 'git' @('clean', '-fd', '--', 'improvement', 'validation', 'data/context_log', 'dashboard_detail_*.js') | Out-Null
+    Invoke-Native 'git' @('clean', '-fd', '--', 'improvement', 'validation', 'data/context_log', 'data/second_opinion_log', 'dashboard_detail_*.js') | Out-Null
 }
 
 # Writes MORNING_BRIEF.md and publishes it. Called from `finally`, so a summary
@@ -447,11 +447,13 @@ try {
     # tests/test_payload_parse_gate.py now refuses to let happen again.
     $dataPath = Join-Path $RepoPath 'dashboard_data.js'
     $ctxPath  = Join-Path $RepoPath 'dashboard_context.js'
+    $soPath   = Join-Path $RepoPath 'dashboard_second_opinion.js'
     # file, size floor, expected opening assignment as a regex ('' = not a payload)
     $OutputChecks = @(
         @($idx,      50000,  ''),
         @($dataPath, 100000, '^window\.SCREENER_DATA='),
-        @($ctxPath,  100000, '^window\.SCREENER_CONTEXT=')
+        @($ctxPath,  100000, '^window\.SCREENER_CONTEXT='),
+        @($soPath,   200,    '^window\.SCREENER_SECOND_OPINION=')
     )
     # The detail shards, 2026-12-24: 'dashboard_detail.js' (the one-file form) and one
     # 'dashboard_detail_*.js' per bucket (plan/universe-expansion.md phase 1, step 3). Every one
@@ -616,6 +618,8 @@ try {
         # follows the universe. Staged even when no file matches, so a swept file's deletion
         # is committed - see the staging loop below.
         'dashboard_detail_*.js',
+        # The second opinion payload, 2026-12-31: display only, loaded when its view opens.
+        'dashboard_second_opinion.js',
         # The one ranking a downstream consumer may trade. Only this loop
         # writes it, and only after every gate above accepted the run.
         'signals.json',
@@ -629,7 +633,8 @@ try {
         'data/market_context.json',
         'data/track_record.json',
         'data/context_eval.json',
-        'data/context_log'
+        'data/context_log',
+        'data/second_opinion_log'
     )
     foreach ($a in $DataArtifacts) {
         # A tracked artifact the run removed (the generator sweeps a detail shard it no longer

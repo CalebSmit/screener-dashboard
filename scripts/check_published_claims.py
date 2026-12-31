@@ -112,6 +112,8 @@ PUBLISHED_ARTIFACTS = (
     # One detail shard per bucket since 2026-12-24 (plan/universe-expansion.md phase 1, step 3),
     # named here by the pattern data-run.ps1 stages, in the same commit that created them.
     "dashboard_detail_*.js",
+    # The second opinion's payload, 2026-12-31: named in the commit that created the file.
+    "dashboard_second_opinion.js",
     "README.md",
 )
 

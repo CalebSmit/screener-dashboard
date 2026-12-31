@@ -151,6 +151,7 @@ SHARD_FOLD = (
     #  attribute holding the top-level keys the file carries, or None)
     ("CONTEXT_FILE", "ctx", "ctx", "CONTEXT_KEYS"),
     ("DETAIL_FILE", "detail", None, None),
+    ("SECOND_OPINION_FILE", "so", "so", "SECOND_OPINION_KEYS"),
 )
 
 

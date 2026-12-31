@@ -897,11 +897,13 @@ try {
     $indexPath = Join-Path $RepoPath 'index.html'
     $dataPath  = Join-Path $RepoPath 'dashboard_data.js'
     $ctxPath   = Join-Path $RepoPath 'dashboard_context.js'
+    $soPath    = Join-Path $RepoPath 'dashboard_second_opinion.js'
     # file, size floor, expected opening assignment as a regex ('' = not a payload)
     $g3Files = @(
         @($indexPath, 50000,  ''),
         @($dataPath,  100000, '^window\.SCREENER_DATA='),
-        @($ctxPath,   100000, '^window\.SCREENER_CONTEXT=')
+        @($ctxPath,   100000, '^window\.SCREENER_CONTEXT='),
+        @($soPath,    200,    '^window\.SCREENER_SECOND_OPINION=')
     )
     $g3 = $true
     # The detail shards, 2026-12-24: 'dashboard_detail.js' and one 'dashboard_detail_*.js' per

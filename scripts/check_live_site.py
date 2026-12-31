@@ -58,7 +58,7 @@ EMPTY = "ATTENTION - LIVE SITE SERVES AN EMPTY FILE"
 # What a reader's browser loads, and what the bot reads. tests/test_live_site_check.py holds this
 # against data-run.ps1's $DataArtifacts.
 BROWSER_FILES = ("index.html", "dashboard_data.js", "dashboard_context.js", "dashboard_detail.js",
-                 "signals.json")
+                 "dashboard_second_opinion.js", "signals.json")
 # The per-bucket detail shards (2026-12-24): their names come from this run's own payload
 # (`detail_files`), so the pattern stands for them here; browser_files() expands it.
 BROWSER_GLOBS = ("dashboard_detail_*.js",)

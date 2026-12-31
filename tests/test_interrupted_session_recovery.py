@@ -238,7 +238,7 @@ def test_every_discard_in_the_data_loop_undoes_the_runs_files():
     src = _src(DATA_RUN)
     body = _function(src, "Undo-RunArtifacts")
     assert "'checkout', '--', '.'" in body
-    for folder in ("'improvement'", "'validation'", "'data/context_log'"):
+    for folder in ("'improvement'", "'validation'", "'data/context_log'", "'data/second_opinion_log'"):
         assert folder in body, folder
     rest = src.replace(body, "")
     # no discard restores the tracked files by hand any more, and each "Run discarded" goes through it

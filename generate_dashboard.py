@@ -873,6 +873,12 @@ def _shared_weeks(stock_detail: dict) -> list | None:
 CONTEXT_FILE = "dashboard_context.js"
 CONTEXT_KEYS = ("market", "track", "ctx_weeks", "industries")
 
+# The second opinion (plan/second-opinion/, 2026-12-31): a fourth payload, loaded only when its
+# view is opened. Display only - nothing in it reaches a score, a rank or signals.json. The name
+# must not start with "dashboard_detail": write_detail_files sweeps every such file it did not write.
+SECOND_OPINION_FILE = "dashboard_second_opinion.js"
+SECOND_OPINION_KEYS = ("so_meta",)
+
 DETAIL_FILE = "dashboard_detail.js"
 # Fields of ``stock_detail`` that **only the open sheet** reads, so first paint need not carry
 # them. Kept deliberately small: the rule for membership is one read site, inside the sheet, and
@@ -2698,7 +2704,8 @@ def hero_tested_line() -> str:
 
 
 def generate_html(data_json: str = "", methodology_html: str = "", data_timestamp: str = "", data_version: str = "",
-                  context_version: str = "", detail_version: str = "") -> str:
+                  context_version: str = "", detail_version: str = "", second_opinion_version: str = "",
+                  second_opinion_enabled: bool | None = None) -> str:
     """Build the complete dashboard HTML string.
 
     Data is loaded from the companion `dashboard_data.js` file (written by
@@ -2714,6 +2721,10 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
     version = data_version or "latest"
     ctx_version = context_version or version
     det_version = detail_version or version
+    so_version = second_opinion_version or version
+    if second_opinion_enabled is None:
+        from second_opinion import settings as _so_settings
+        second_opinion_enabled = _so_settings.PUBLISH_VIEW
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -4955,6 +4966,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
     // block says which state it is in, because an empty gap here reads as "this company has no
     // description" - which is true of none of them.
     const DETAIL_SRC = "./dashboard_detail.js?v={det_version}";
+    const SO_SRC = "./{SECOND_OPINION_FILE}?v={so_version}";
     function renderAbout(ticker, s) {{
         // The sheet asks for its own stock's bucket and its default peers' (the peer table reads
         // theirs): one file for nearly every stock, two at a run boundary (2026-12-23).
@@ -16069,12 +16081,36 @@ def payload_json(obj, separators=None) -> str:
     return json.dumps(json_safe(obj), separators=separators, default=str, allow_nan=False)
 
 
-def generate_dashboard(run_dir: Path, output_path: Path = None) -> Path:
+def write_second_opinion_payload(path: Path, payload: dict) -> str:
+    """Write the second opinion's payload file and return its version. The one writer: the
+    generator and ``python -m second_opinion placeholder`` both come here (rule 10)."""
+    txt = payload_json(payload, separators=(",", ":"))
+    Path(path).write_text(f"window.SCREENER_SECOND_OPINION = {txt};", encoding="utf-8")
+    return hashlib.md5(txt.encode("utf-8")).hexdigest()[:12]
+
+
+def second_opinion_payload(full: dict, latest_path: Path | None = None) -> dict:
+    """Tonight's second-opinion payload, or a placeholder that says why there is none. It reads the
+    finished page data and gives nothing back to it; any failure is a placeholder, never a failed run."""
+    from second_opinion import view as _so_view
+    try:
+        from second_opinion import paths as _so_paths, publish as _so_publish
+        return _so_view.build_payload(
+            latest_path or _so_paths.LATEST, full.get("table_data"), full.get("stock_detail"),
+            run_timestamp=(full.get("kpis") or {}).get("run_timestamp"),
+            history=_so_publish.recent_logs(_so_paths.LOG_DIR, 10))
+    except Exception as e:  # noqa: BLE001
+        print(f"WARNING: second opinion payload failed: {type(e).__name__}: {e}")
+        return _so_view.placeholder("error")
+
+
+def generate_dashboard(run_dir: Path, output_path: Path = None, second_opinion_latest: Path | None = None) -> Path:
     """Generate dashboard HTML for a given run directory.
 
     Args:
         run_dir: Path to the run directory containing parquet + meta.json
         output_path: Where to write the HTML. Defaults to run_dir/dashboard.html
+        second_opinion_latest: the second opinion's latest.json; None means the PC's own
 
     Returns:
         Path to the generated HTML file.
@@ -16122,9 +16158,13 @@ def generate_dashboard(run_dir: Path, output_path: Path = None) -> Path:
     # The one-file address (DETAIL_SRC) is kept for stocks with no bucket; its version is that
     # file's when it is written, else a fixed token.
     detail_version = detail_ver.get(DETAIL_FILE, "none")
+    # The fourth payload is written before the page so the page can carry its version. It is built
+    # from the finished data and returns nothing to it.
+    so_path = output_path.parent / SECOND_OPINION_FILE
+    so_version = write_second_opinion_payload(so_path, second_opinion_payload(_full, second_opinion_latest))
     html = generate_html(methodology_html=methodology_html, data_timestamp=data_timestamp,
                          data_version=data_version, context_version=context_version,
-                         detail_version=detail_version)
+                         detail_version=detail_version, second_opinion_version=so_version)
 
     output_path.write_text(html, encoding="utf-8")
     print(f"Dashboard generated: {output_path} ({output_path.stat().st_size / 1024:.0f} KB)")
@@ -16138,6 +16178,7 @@ def generate_dashboard(run_dir: Path, output_path: Path = None) -> Path:
     ctx_js_path.write_text(f"window.SCREENER_CONTEXT = {ctx_json};", encoding="utf-8")
     print(f"Context file:        {ctx_js_path} ({ctx_js_path.stat().st_size / 1024:.0f} KB)")
     write_detail_files(output_path.parent, detail_texts)
+    print(f"Second opinion file: {so_path} ({so_path.stat().st_size / 1024:.1f} KB)")
 
     return output_path
 
@@ -16192,7 +16233,8 @@ def payload_file_names(folder: Path) -> list:
     detail shard present. Where no detail shard is present ``DETAIL_FILE`` is named anyway, so a
     caller that checks existence says the file is missing instead of passing on an empty list."""
     det = detail_file_names(folder) or [DETAIL_FILE]
-    return ["dashboard_data.js", CONTEXT_FILE] + det
+    so = [SECOND_OPINION_FILE] if (Path(folder) / SECOND_OPINION_FILE).is_file() else []
+    return ["dashboard_data.js", CONTEXT_FILE] + det + so
 
 
 def _css_phone() -> str:

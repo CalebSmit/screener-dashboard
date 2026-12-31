@@ -59,9 +59,11 @@ def build() -> str:
     if f"dashboard_data.js?v={data_version}" not in page:
         raise SystemExit("index.html does not reference the committed payload's version - "
                          "the page and payload are from different runs; rebuild with a full run")
+    so = ROOT / gd.SECOND_OPINION_FILE
+    so_version = _version(so, "window.SCREENER_SECOND_OPINION = ") if so.exists() else ""
     return gd.generate_html(methodology_html=gd._load_methodology_html(), data_timestamp=m.group(1),
                             data_version=data_version, context_version=context_version,
-                            detail_version=detail_version)
+                            detail_version=detail_version, second_opinion_version=so_version)
 
 
 def main(argv=None) -> int:

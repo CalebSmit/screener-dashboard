@@ -197,6 +197,7 @@ def resolve(ticker: str, filings, facts_df, *, now_utc: str, compute=None) -> di
             met = value < thr if r["direction"] == "below" else value > thr
             status = "broken" if met else "held"
         r.update({"status": status, "resolved_accession": f["accession"],
+                  "resolved_form": f.get("form"), "resolved_filed": f.get("filed"),
                   "value": None if value is None else round(value, 4), "resolved_at_utc": now_utc})
         counts[status] += 1
         changed = True

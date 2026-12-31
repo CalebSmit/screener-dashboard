@@ -230,8 +230,21 @@ def refresh_code_fields(entry: dict, built, news_line, news_checked: bool, newer
     entry["news"], entry["news_checked"] = news_line, bool(news_checked)
     records = records or {}                                       # stage A2: shown beside the read, never scored
     entry["records"], entry["records_checked"] = records.get("records") or [], records.get("records_checked") or {}
+    entry["records_line"] = records.get("records_line")           # "not set up for this company yet", or None
     entry["newer_filing_since_read"] = newer
+    entry["falsifier_status"] = falsifier_status(entry)
     return entry
+
+
+def falsifier_status(entry: dict) -> dict:
+    """``{"side:point_id": {status, form, filed}}`` for this read's stated tests, from the stored rows."""
+    try:
+        rows = falsifiers.load(entry.get("ticker") or "")
+    except Exception:
+        return {}
+    return {f"{r.get('side')}:{r.get('point_id')}": {"status": r.get("status"), "form": r.get("resolved_form"),
+                                                     "filed": r.get("resolved_filed")}
+            for r in rows if r.get("vintage") == entry.get("vintage") and r.get("prompt_version") == settings.PROMPT_VERSION}
 
 
 def read_accession(entry: dict) -> str | None:

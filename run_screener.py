@@ -3337,6 +3337,18 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"  WARNING: context evaluation unavailable: {e}")
         clock.lap("context.eval")
+        # The second opinion's daily log (plan/second-opinion/, display only): what it said on the
+        # day it said it. Never on a subset run (this branch) or a run made while the market was open.
+        try:
+            from second_opinion import publish as _so_publish
+            import context_signals as _cs_so
+            import pandas as _pd_so
+            _raw_so = ctx.run_dir / "00_raw_fetch.parquet"
+            _mid_so = _cs_so.mid_session_reason(ctx.run_dir, _pd_so.read_parquet(_raw_so)) if _raw_so.exists() else None  # noqa: E501
+            print("  " + _so_publish.write_daily_log(ctx.run_dir, run_day, mid_session=_mid_so))
+        except Exception as e:  # noqa: BLE001
+            print(f"  WARNING: second opinion log not written: {e}")
+        clock.lap("context.second_opinion_log")
 
     # ---- 12. Generate interactive dashboard ----
     try:
@@ -3372,6 +3384,12 @@ def main():
             src_ctx_js = ctx.run_dir / "dashboard_context.js"
             if src_ctx_js.exists():
                 shutil.copy2(src_ctx_js, ROOT / "dashboard_context.js")
+            # The second opinion's file (plan/second-opinion/): its own copy, never through
+            # install_detail_files, which copies and sweeps detail shards only.
+            import generate_dashboard as _gd_so
+            src_so_js = ctx.run_dir / _gd_so.SECOND_OPINION_FILE
+            if src_so_js.exists():
+                shutil.copy2(src_so_js, ROOT / _gd_so.SECOND_OPINION_FILE)
             # The sheet-only half of stock_detail, split off 2026-11-08 so first paint does
             # not carry it (plan/universe-expansion.md, phase 1).
             # One file per bucket since 2026-12-24: copy every shard the run wrote and sweep the
