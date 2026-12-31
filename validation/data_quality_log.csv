@@ -1,155 +1,155 @@
 Timestamp,Ticker,Issue_Type,Severity,Description,Action_Taken
-2026-12-30 02:15:35,HONA,missing_metric,Medium,Insufficient metric coverage (< 60%),Excluded from scoring
-2026-12-30 02:15:35,VYLR,missing_metric,Medium,Insufficient metric coverage (< 60%),Excluded from scoring
-2026-12-30 02:15:35,AFL,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,ALL,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,AXP,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,AIG,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,AMP,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,APO,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,ACGL,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,AIZ,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,BAC,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,BRK-B,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,BX,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,BNY,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,BA,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,COF,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,SCHW,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,CB,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,CINF,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,CFG,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,C,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,ERIE,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,EG,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,FITB,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,GL,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,GS,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,HIG,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,HBAN,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,IBKR,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,IVZ,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,JPM,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,KEY,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,KKR,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,L,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,MTB,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,MET,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,MRNA,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,MS,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,NTRS,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,PNC,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,PFG,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,PGR,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,PRU,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,RJF,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,RF,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,RKT,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,HOOD,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,ROIV,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,STT,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,SYF,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,TRV,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,TFC,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,USB,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,WRB,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,WFC,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,AFL,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,ALL,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,AXP,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,AIG,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,AMP,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,APO,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,ACGL,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,AIZ,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,BAC,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,BRK-B,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,BX,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,BNY,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,COF,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,SCHW,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,CB,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,CINF,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,CFG,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,C,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,ERIE,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,EG,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,FITB,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,GL,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,GS,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,HIG,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,HBAN,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,IBKR,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,JPM,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,KEY,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,KKR,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,L,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,MTB,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,MET,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,MS,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,NTRS,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,PNC,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,PFG,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,PGR,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,PRU,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,RJF,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,RF,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,RKT,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,HOOD,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,STT,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,SYF,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,TRV,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,TFC,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,USB,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,WRB,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,WFC,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:35,FDXF,missing_metric,Medium,return_12_1 is missing/NaN,Left as NaN; weight redistributed to available metrics
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"ev_ebitda: 5 at/below 4.432, 5 at/above 145.6 (1th/99th pctile of 448 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"fcf_yield: 5 at/below -0.0694, 5 at/above 0.1735 (1th/99th pctile of 458 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"earnings_yield: 6 at/below -0.05462, 6 at/above 0.1707 (1th/99th pctile of 501 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"ev_sales: 5 at/below 0.3262, 5 at/above 28.88 (1th/99th pctile of 447 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"pb_ratio: 1 at/below 0.9193, 1 at/above 15.84 (1th/99th pctile of 47 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"roic: 5 at/below -0.03251, 5 at/above 0.9192 (1th/99th pctile of 452 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"gross_profit_assets: 5 at/below 0.04007, 5 at/above 0.9392 (1th/99th pctile of 443 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"debt_equity: 5 at/below 0.006805, 5 at/above 12.2 (1th/99th pctile of 419 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"net_debt_to_ebitda: 64 at/below 0, 5 at/above 8.467 (1th/99th pctile of 448 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"piotroski_f_score: 7 at/below 2, 14 at/above 9 (1th/99th pctile of 499 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"accruals: 5 at/below -0.164, 5 at/above 0.09814 (1th/99th pctile of 498 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"operating_leverage: 5 at/below -11.55, 5 at/above 21.73 (1th/99th pctile of 403 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"beneish_m_score: 5 at/below -3.451, 5 at/above 0.2801 (1th/99th pctile of 418 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"roe: 1 at/below 0.009556, 1 at/above 0.571 (1th/99th pctile of 46 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"roa: 1 at/below 0.001188, 1 at/above 0.09353 (1th/99th pctile of 46 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"equity_ratio: 1 at/below 0.02608, 1 at/above 0.5012 (1th/99th pctile of 47 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"forward_eps_growth: 5 at/below -0.6647, 8 at/above 1.5 (1th/99th pctile of 493 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"peg_ratio: 5 at/below 0.1619, 6 at/above 50 (1th/99th pctile of 407 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"revenue_growth: 5 at/below -0.2299, 5 at/above 1.367 (1th/99th pctile of 492 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"revenue_cagr_3yr: 5 at/below -0.1638, 5 at/above 0.4947 (1th/99th pctile of 486 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"sustainable_growth: 35 at/below 0, 10 at/above 1 (1th/99th pctile of 440 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"return_12_1: 5 at/below -0.5276, 5 at/above 1.2 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"return_6m: 6 at/below -0.5534, 6 at/above 0.5563 (1th/99th pctile of 501 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"residual_momentum: 5 at/below -5.536, 5 at/above 4.927 (1th/99th pctile of 494 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"volatility: 5 at/below 0.1623, 5 at/above 0.9391 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"beta: 5 at/below -0.4322, 5 at/above 3.3 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"sharpe_ratio: 5 at/below -1.246, 5 at/above 2.941 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"sortino_ratio: 5 at/below -1.705, 5 at/above 4.551 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"max_drawdown_1y: 5 at/below -0.6502, 5 at/above -0.1104 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"fy1_revision_3m: 5 at/below -0.02332, 5 at/above 0.02195 (1th/99th pctile of 499 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"analyst_surprise: 5 at/below -0.1385, 5 at/above 0.715 (1th/99th pctile of 497 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"price_target_upside: 5 at/below -0.06629, 5 at/above 0.7738 (1th/99th pctile of 496 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"earnings_acceleration: 5 at/below -1.176, 5 at/above 0.9705 (1th/99th pctile of 495 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"consecutive_beat_streak: 5 at/below 1.96, 295 at/above 10 (1th/99th pctile of 497 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"short_interest_ratio: 12 at/below 0, 5 at/above 10.52 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"size_log_mcap: 6 at/below -28.72, 6 at/above -22.97 (1th/99th pctile of 501 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"asset_growth: 5 at/below -0.1989, 5 at/above 1.278 (1th/99th pctile of 498 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"proximity_52w_high: 6 at/below 0.3897, 6 at/above 0.9979 (1th/99th pctile of 501 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"operating_margin: 5 at/below -0.03381, 5 at/above 0.6676 (1th/99th pctile of 445 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"current_ratio: 5 at/below 0.2281, 5 at/above 10.7 (1th/99th pctile of 450 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"dividend_yield: 104 at/below 0, 6 at/above 0.06398 (1th/99th pctile of 501 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"insider_ownership: 5 at/below 0.0004695, 5 at/above 0.4437 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"short_pct_float: 11 at/below 0, 5 at/above 0.1825 (1th/99th pctile of 498 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"analyst_rating: 5 at/below 1.278, 5 at/above 3.402 (1th/99th pctile of 468 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"interest_coverage: 4 at/below -2.035, 4 at/above 508.8 (1th/99th pctile of 396 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,UNIVERSE,outlier_flagged,Low,"earnings_variability: 5 at/below 0.006233, 5 at/above 1.006 (1th/99th pctile of 442 values)",Reported only - the value is scored and published as fetched
-2026-12-30 02:15:36,FOX,share_class_not_ranked,Low,FOX is a second listed class of the company scored as FOXA,Not ranked; shown as that company's other class
-2026-12-30 02:15:36,GOOG,share_class_not_ranked,Low,GOOG is a second listed class of the company scored as GOOGL,Not ranked; shown as that company's other class
-2026-12-30 02:15:36,NWS,share_class_not_ranked,Low,NWS is a second listed class of the company scored as NWSA,Not ranked; shown as that company's other class
+2026-12-31 02:15:21,HONA,missing_metric,Medium,Insufficient metric coverage (< 60%),Excluded from scoring
+2026-12-31 02:15:21,VYLR,missing_metric,Medium,Insufficient metric coverage (< 60%),Excluded from scoring
+2026-12-31 02:15:21,AFL,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,ALL,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,AXP,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,AIG,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,AMP,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,APO,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,ACGL,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,AIZ,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,BAC,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,BRK-B,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,BX,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,BNY,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,BA,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,COF,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,SCHW,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,CB,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,CINF,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,C,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,CFG,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,ERIE,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,EG,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,FITB,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,GL,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,GS,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,HIG,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,HBAN,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,IBKR,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,IVZ,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,JPM,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,KEY,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,KKR,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,L,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,MTB,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,MET,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,MRNA,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,MS,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,NTRS,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,PNC,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,PFG,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,PGR,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,PRU,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,RJF,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,RF,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,HOOD,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,RKT,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,ROIV,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,STT,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,SYF,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,TRV,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,TFC,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,USB,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,WRB,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,WFC,missing_metric,Medium,ev_ebitda is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,AFL,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,ALL,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,AXP,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,AIG,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,AMP,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,APO,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,ACGL,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,AIZ,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,BAC,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,BRK-B,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,BX,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,BNY,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,COF,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,SCHW,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,CB,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,CINF,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,C,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,CFG,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,ERIE,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,EG,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,FITB,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,GL,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,GS,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,HIG,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,HBAN,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,IBKR,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,JPM,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,KEY,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,KKR,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,L,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,MTB,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,MET,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,MS,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,NTRS,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,PNC,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,PFG,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,PGR,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,PRU,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,RJF,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,RF,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,HOOD,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,RKT,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,STT,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,SYF,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,TRV,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,TFC,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,USB,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,WRB,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,WFC,missing_metric,Medium,roic is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,FDXF,missing_metric,Medium,return_12_1 is missing/NaN,Left as NaN; weight redistributed to available metrics
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"ev_ebitda: 5 at/below 4.388, 5 at/above 147.8 (1th/99th pctile of 448 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"fcf_yield: 5 at/below -0.06973, 5 at/above 0.1744 (1th/99th pctile of 458 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"earnings_yield: 6 at/below -0.05582, 6 at/above 0.1724 (1th/99th pctile of 501 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"ev_sales: 5 at/below 0.3251, 5 at/above 29.45 (1th/99th pctile of 447 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"pb_ratio: 1 at/below 0.9049, 1 at/above 15.57 (1th/99th pctile of 47 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"roic: 5 at/below -0.03251, 5 at/above 0.9192 (1th/99th pctile of 452 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"gross_profit_assets: 5 at/below 0.04007, 5 at/above 0.9392 (1th/99th pctile of 443 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"debt_equity: 5 at/below 0.006805, 5 at/above 12.2 (1th/99th pctile of 419 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"net_debt_to_ebitda: 64 at/below 0, 5 at/above 8.467 (1th/99th pctile of 448 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"piotroski_f_score: 7 at/below 2, 14 at/above 9 (1th/99th pctile of 499 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"accruals: 5 at/below -0.164, 5 at/above 0.09814 (1th/99th pctile of 498 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"operating_leverage: 5 at/below -11.55, 5 at/above 21.73 (1th/99th pctile of 404 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"beneish_m_score: 5 at/below -3.451, 5 at/above 0.2831 (1th/99th pctile of 417 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"roe: 1 at/below 0.009556, 1 at/above 0.571 (1th/99th pctile of 46 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"roa: 1 at/below 0.001188, 1 at/above 0.09353 (1th/99th pctile of 46 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"equity_ratio: 1 at/below 0.02608, 1 at/above 0.5012 (1th/99th pctile of 47 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"forward_eps_growth: 5 at/below -0.6655, 8 at/above 1.5 (1th/99th pctile of 493 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"peg_ratio: 5 at/below 0.1586, 6 at/above 50 (1th/99th pctile of 407 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"revenue_growth: 5 at/below -0.2299, 5 at/above 1.367 (1th/99th pctile of 492 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"revenue_cagr_3yr: 5 at/below -0.1639, 5 at/above 0.4949 (1th/99th pctile of 485 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"sustainable_growth: 35 at/below 0, 10 at/above 1 (1th/99th pctile of 440 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"return_12_1: 5 at/below -0.5336, 5 at/above 1.302 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"return_6m: 6 at/below -0.4932, 6 at/above 0.5523 (1th/99th pctile of 501 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"residual_momentum: 5 at/below -5.157, 5 at/above 5.311 (1th/99th pctile of 494 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"volatility: 5 at/below 0.1625, 5 at/above 0.9375 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"beta: 5 at/below -0.4311, 5 at/above 3.299 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"sharpe_ratio: 5 at/below -1.287, 5 at/above 3.08 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"sortino_ratio: 5 at/below -1.74, 5 at/above 4.568 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"max_drawdown_1y: 5 at/below -0.6502, 5 at/above -0.1104 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"fy1_revision_3m: 5 at/below -0.02167, 5 at/above 0.02198 (1th/99th pctile of 499 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"analyst_surprise: 5 at/below -0.1385, 5 at/above 0.715 (1th/99th pctile of 497 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"price_target_upside: 5 at/below -0.06301, 5 at/above 0.802 (1th/99th pctile of 496 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"earnings_acceleration: 5 at/below -1.176, 5 at/above 0.9705 (1th/99th pctile of 495 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"consecutive_beat_streak: 5 at/below 1.96, 295 at/above 10 (1th/99th pctile of 497 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"short_interest_ratio: 12 at/below 0, 5 at/above 10.52 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"size_log_mcap: 6 at/below -28.71, 6 at/above -22.96 (1th/99th pctile of 501 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"asset_growth: 5 at/below -0.1989, 5 at/above 1.278 (1th/99th pctile of 498 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"proximity_52w_high: 6 at/below 0.3843, 6 at/above 0.9911 (1th/99th pctile of 501 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"operating_margin: 5 at/below -0.03381, 5 at/above 0.6676 (1th/99th pctile of 445 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"current_ratio: 5 at/below 0.2281, 5 at/above 10.7 (1th/99th pctile of 450 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"dividend_yield: 104 at/below 0, 6 at/above 0.06478 (1th/99th pctile of 501 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"insider_ownership: 5 at/below 0.0004695, 5 at/above 0.4437 (1th/99th pctile of 500 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"short_pct_float: 11 at/below 0, 5 at/above 0.1825 (1th/99th pctile of 498 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"analyst_rating: 5 at/below 1.275, 5 at/above 3.385 (1th/99th pctile of 427 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"interest_coverage: 4 at/below -2.035, 4 at/above 508.8 (1th/99th pctile of 396 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,UNIVERSE,outlier_flagged,Low,"earnings_variability: 5 at/below 0.006233, 5 at/above 1.006 (1th/99th pctile of 442 values)",Reported only - the value is scored and published as fetched
+2026-12-31 02:15:21,FOX,share_class_not_ranked,Low,FOX is a second listed class of the company scored as FOXA,Not ranked; shown as that company's other class
+2026-12-31 02:15:21,GOOG,share_class_not_ranked,Low,GOOG is a second listed class of the company scored as GOOGL,Not ranked; shown as that company's other class
+2026-12-31 02:15:21,NWS,share_class_not_ranked,Low,NWS is a second listed class of the company scored as NWSA,Not ranked; shown as that company's other class
