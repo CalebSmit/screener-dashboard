@@ -1,4 +1,4 @@
-# Morning Brief - Thursday 31 December 2026, 02:25
+# Morning Brief - Thursday 31 December 2026, 06:39
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,30 +15,27 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | HST, APA, EG, BBY, MU |
 | Ranking's lean on growth | -0.042 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 4 commit(s) changed what a reader sees, 5 methodology change(s), in the last 7 days |
+| Shipped to readers | 3 commit(s) changed what a reader sees, 5 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 7 of 8 needed at the 1m horizon (79 rows, but overlapping windows are not independent; 215 rows across all horizons), newest 1m run date 2026-11-30 (31 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 463/463 within 0.5%; operating cash flow 448/451 within 0.5%; net income 436/462 within 0.5%; market value 448/486 within 5%; 42 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 2 days ago |
+| Revenue source | **SEC filings** - Yahoo served none for 503 of 503; **17** read a fiscal year behind their newest 10-K, because Yahoo's annual statement has not added it (A, ADI, AMAT, AVGO, BDX, CIEN and 11 more); 1 with no 10-K for Yahoo's year, fiscal-year revenue empty (CLX) |
 | Top 25, worth a look | HST (#1: net income 1.29x after-tax operating income); BBY (#4: a period behind its filings); MU (#5: revenue 27% off the filing, a period behind its filings); CF (#8: net income 15% off the filing); DXCM (#9: operating cash flow 36% off the filing); EXPE (#10: equity 6.2% of assets); PSX (#11: net income 1.28x after-tax operating income); ES (#12: a period behind its filings) |
 | Data run timing | **19 min** total; slowest `fetch.tickers` 638 s, `fetch.retry` 142 s, `snapshot` 96 s; **48 tickers rate-limited** |
 | Code-session login | 2027-01-27 18:43 (27 days) |
 | Context coverage | options usable 415/498 (83 quotes-closed) - insider from SEC 498/498 - earnings variability 439 |
 
-## Coming up
-
-Dates the project has committed to. A past-due line stays until the session that
-does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
-
-- 2026-12-28 (**due 3 days ago - still listed**) - The ATM implied volatility's and the put skew's first one-month reading under our own construction (published 2026-11-26): the record counts own_mid readings only, from the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run `research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours still covers about 418 ATM IVs and 327 skews. `METHODOLOGY_CHANGELOG.md`
-- 2026-12-31 (**today**) - The fiscal-year alignment's pre-written criterion on its first run (changelog 2026-12-30): `other_year` + `no_year` in the run's filed-revenue state equal `research/measurements/2026-12-30-yahoo-annual-column-dates.py --all` that day, and no other stock's Beneish, F-score or 3-year growth moved; record the exposure shift. `METHODOLOGY_CHANGELOG.md`
-
 ## Things that needed attention
 
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
-- GATE 5 note: ENGINE CHANGED since run 9d7c659fdf20 was scored (factor_engine.py, filed_revenue.py, run_screener.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `29dff55 log: 2026-12-31 - the alignment's criterion met on its first run; own-IV first month; brief revenue-source row`
+- `3ed981d brief: a Revenue source row - how many stocks Yahoo's annual statement leaves a fiscal year behind (other_year / no_year from the run's own meta)`
+- `d356f1c changelog: own IV and skew's first one-month reading (1 effective obs each) and coverage re-run; two COMING_UP dates done`
+- `de72e71 changelog: the fiscal-year alignment's criterion met on its first run (12-31); exposure shift on one session`
+- `eafe724 brief: data run 2026-12-31`
 - `ef967bc data: screener run 2026-12-31 - 498 scored, top: HST APA EG BBY MU`
 - `46ef0ce brief: code session 2026-12-30-midday`
 - `ad80564 log: 2026-12-30 13:00 - final gate counts`
@@ -49,56 +46,39 @@ does it deletes it from `COMING_UP` in `scripts/write_brief.py`.
 - `4d611c2 methodology: a filed fiscal-year revenue is read for the year the run's other annual lines are on (proposal ACCEPTED, amended: 18 stocks, not 1)`
 - `b29de64 wip: read the filed fiscal year the run's other annual lines are on (_stmt_date_annual)`
 - `d4bdcb1 brief: code session 2026-12-30`
-- `4d78313 log: 2026-12-30 synthesis - the filings reader read together; CLX's 10-K missing from the SEC record; a year-alignment proposal OPEN`
-- `91970d6 research: the fiscal-year alignment proposal moves to its own note (the synthesis note is cited by the changelog, so it may not read OPEN)`
-- `ba6aba1 inventory: the fiscal-year-but-no-twelve-months sentence in kpis.revenue_source.left_out`
-- `a19d27b changelog: SYY and XOM confirmed on the 12-30 page; the 12-10 switch read back by the 12-30 synthesis`
-- `7b8273e research: synthesis 2026-12-30 - the filings reader as it has grown (four rules read together; CLX's 10-K missing from the SEC record; a year-alignment proposal OPEN)`
 
 ## The session's own account
 
-> 2026-12-30 (13:00) - QUEUE: the 06:00 session's fiscal-year proposal decided - ACCEPTED, amended. It was 18 stocks, not 1: 17 have a newer 10-K that Yahoo's annual statement has not caught up with. The filed year read is now the year of the run's other annual lines
+> 2026-12-31 - BUILD: the fiscal-year alignment checked on its first run (criterion met, exposure shift on one session), the own-IV record's first month read, and a brief row counting the stocks Yahoo leaves a year behind
 > 
-> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-30_060000.log` (completed). Data loop published? yes - `logs/datarun-2026-12-30_020001.log` (completed; HEALTH: PASS). Evidence base at `1m`: **78 rows, newest 2026-11-27 (33 days ago, bound 40), 6 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (opened 2026-10-12, **79 days**; standing programme, last advanced **12 days** ago, bound 21 - not late); also open: 0.14, 77 days. Shipped to readers: 3 commits, 4 methodology changes, in the last 7 days. No branch held back.
-> **Tests:** baseline from the 06:00 entry and the runner (4,990 passed / 9 skipped / 0 failed); after my change, before the ledger rerun: 4,996 passed / 9 skipped / **1 failed** - `test_ledger_is_level_with_the_code[code_hash]`, which my `factor_engine.py` edit staled, as CLAUDE.md priority 3 says any edit does. Rerun with `scripts/rerun_experiments.py --jobs 4` this session (34 rows, about 18 minutes): **every number is unchanged**; only the run count and code hash moved in `RESULTS.md`, and `summary.json` is untouched. **Final: 4,997 passed / 9 skipped / 0 failed** (4:44). Gate 5 passed again on the final tree. Gate 4 clean; no page or payload file in the diff (gate 3). `node --check` is refused by this session's tool guard, so the runner's gate 3 is the parse. Gate 2 dry run passed. Gate 5 `rehearse_publish.py --changed-since main` PASSED (only `dashboard_data.js` differs; it prints ENGINE CHANGED, handled below).
-> **Owner queue / rotation:** `git stash list` empty; no owner marker. One open proposal on arrival, written by the 06:00 session: `research/2026-12-30-filed-and-yahoo-fiscal-years.md`. Deciding it was this session's first job and its Next 1, so I took it. Owner items unchanged (they wait on the owner or on data). **The CLI login ends today at 20:32**: renewing it is the owner's (interactive), and the brief says so.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-30_130001-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-31_020000.log` (completed; HEALTH: PASS). Evidence base at `1m`: **79 rows, newest 2026-11-30 (31 days ago, bound 40), 7 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (opened 2026-10-12, **80 days**; standing programme, last advanced **13 days** ago, bound 21 - not late); also open: 0.14, 78 days. Shipped to readers: 4 commits, 5 methodology changes, in the last 7 days. No branch held back.
+> **Tests:** before 4,997 passed / 9 skipped / 0 failed; after 5,005 passed / 9 skipped / 0 failed (+8, the brief row). Gate 2 dry run OK; gate 3 `index.html` 1,045,191 bytes, no page or payload file in the diff; gate 5 `rehearse_publish.py --changed-since main` PASSED.
+> **Owner queue / rotation:** `git stash list` empty; no owner marker; no open proposal. Owner items unchanged (they wait on the owner or on data). Thursday's build: the week's research justified the 12-30 alignment, built yesterday at 13:00, so today's work was its pre-written check (the brief's "Coming up" for today), the overdue 12-28 date, and the 13:00 session's Next 2 - the build.
 > 
 > ### Did
-> - **Decided the proposal: ACCEPTED, amended** (note section "Decided"). The proposal found one mixed stock (CLX) through Yahoo's `nextFiscalYearEnd`, which is Yahoo's calendar, not the column it serves. I asked Yahoo for every stock's annual column itself (`research/measurements/2026-12-30-yahoo-annual-column-dates.py --all`):
->   - **18 of 501 differ by more than 10 days.** One is CLX: Yahoo is a year ahead, because the SEC's record omits its fiscal-2026 10-K. **The other 17 go the other way**: A, ADI, AMAT, AVGO, BDX, CIEN, COO, COR, DE, HPE, HPQ, HRL, J, KEYS, NDSN, RJF and SNPS, all September or October year-ends. Each one's 10-K is filed, but Yahoo's annual statement still ends a year earlier.
->   - Yahoo's `_ni_a0` for all 18 is unchanged since the 12-07 run.
->   - The proposal's one-way rule would have caught 1 of the 18. CCL, LEN and ADBE are confirmed on the same year in both sources.
->   - So Beneish, the F-score's gross-margin and turnover signals, and operating leverage were mixing the 10-K year with the year before. AVGO's latest filed revenue was 66.8% above the Yahoo figure for the year its other lines are on.
-> - **Amended the rule: read the matching filed year, rather than empty the fields.** For 14 of the 17, the filed revenue for Yahoo's year equals what Yahoo itself served for that year on 12-07, to the dollar. DE, BDX and RJF differ by about the same share in both years (`2026-12-30-aligned-year-against-yahoo.py`). The rule therefore reproduces the definition the switch replaced. Only where no 10-K reports Yahoo's year (CLX) are the fiscal-year fields emptied, as proposed.
-> - **Built:**
->   - The fetch records `_stmt_date_annual`: the period end of the column every `col=0` annual line reads, by the same `_populated_columns` rule. It is provenance only; a test checks that `compute_metrics` never reads it and that it has no point-in-time class.
->   - `filed_revenue.annual_year` / `year_mismatches`. The run's state carries `other_year` and `no_year`, and `run_screener` prints both.
->   - Two dated sentences, `OTHER_YEAR_NOTE` and `NO_YEAR_NOTE`, on the stock's revenue rows and in Data provenance. CLX's sentence becomes the twelve-month lead plus `NO_YEAR_NOTE`, in place of 06:00's "read the latest full one those filings report", which is no longer true for it.
->   - Claim `drilldown.filed_revenue_year`. `VERSION_TAG` moves to `:4`, and the changelog entry is dated today for the continuity override.
->   - A record without the date (an older fetch) is read exactly as before.
-> - **Effect on the 12-30 run's own inputs** (`2026-12-30-year-alignment-effect.py`):
->   - The fiscal-year fields move for exactly those 18 stocks; no twelve-month or quarter field moves.
->   - Beneish moves for 16, and CLX's goes empty. The F-score moves by one for 10 (CLX 4 -> 3, its value before the switch). 3-year growth moves for all 18 (AVGO 43.8% -> 24.4% a year).
->   - No other stock's metrics move. That is the pre-written criterion, written into the changelog before the first run.
-> - **ENGINE CHANGED, handled.** The rehearsal regenerates from a run scored before the change, so I grepped for tests asserting the old behaviour. `test_filed_revenue_wiring.py::test_the_published_page_states_a_source_its_run_used` accepted only the four fixed sentences. It would have failed the 02:00 claims gate on the first dated sentence. It now uses `filed_revenue.is_page_sentence`, which my new test holds to exactly what `page_state` can write.
+> - **The fiscal-year alignment's pre-written criterion: met on its first run** (run `ed9891f4c920`). (1) The run's state names 17 `other_year` + CLX `no_year`; `2026-12-30-yahoo-annual-column-dates.py --all` at 06:15 today shows exactly the same 18 more than 10 days apart. (2) New `research/measurements/2026-12-31-alignment-first-run.py` rewires the run's own raw fetch with and without `_stmt_date_annual` (no Yahoo call, so it reproduces from the run folder): fiscal-year fields move for exactly those 18, no twelve-month or quarter field moves, no other stock's Beneish, F-score, 3-year growth, revenue growth or operating leverage differs, and the 18 as scored equal the rule's metrics. Not reverted; recorded under the 12-30 changelog entry.
+> - **Exposure shift, holding the closing session fixed** (`2026-12-31-alignment-rescored.py` / `.json`, the 12-22 XOM rescoring's method; controls K1 and K2 pass). `exposure_shift.py` between the 12-30 and 12-31 pages would mix the change with a day of markets, so the 12-31 run was re-scored under the old rule instead. Growth lean -0.0419 -> -0.0425; every category within 0.002; ranking Spearman 0.99982; largest move COR 290 -> 247; HPQ leaves the top 25 (25 -> 35), TRV enters.
+> - **On the page** (headless, 1440 and 375px, no page errors): AVGO's 3-year growth row shows $63.9B / $33.2B = 24.4% with "Its fiscal-year revenue is for the year ending 2025-11-02 ... its 10-K for the year ending 2026-11-01 is filed"; CLX's fiscal-year rows are empty and say why. The 375px sheet header lays out normally.
+> - **The 12-28 date (three days overdue): own IV and skew's first one-month reading.** `context_eval` on 53 logs: 11-27 -> 12-29, ATM IV IC +0.334 (n 391), skew +0.320 (n 218); one effective observation each, of 8. Coverage re-run on the 12-30 refresh: ours 386 ATM IVs of 454 (85%; was 86%), 289 skews (65%; was 68%). Skew negative for 32.9% of ours (13.8% on 11-25) - read, not interpreted. Recorded under the 2026-11-26 changelog entry. Both `COMING_UP` lines retired.
+> - **Built: a "Revenue source" row in the morning brief** (`write_brief.revenue_source`, 8 tests on fixtures). It reads the published run's own `meta.json` and says how many stocks are read a fiscal year behind their newest 10-K because Yahoo's annual statement hasn't added it. Today: 17 (A, ADI, AMAT, AVGO, BDX, CIEN and 11 more), plus CLX with no 10-K for Yahoo's year. If Yahoo's annual statements are frozen, this count climbs in February as December year-ends file.
 > 
 > ### Evidence / research
-> - Measured, three scripts in `research/measurements/` (Yahoo read live on 2026-12-30, so the outputs are dated observations), plus the archived 12-07 and 12-30 raw fetches. Method: Beneish (1999) and Piotroski (2000) define every index as one fiscal year against the year before, from the same statements; the repo's existing notes cite both. No new literature: this is a defect fix decided by a second reader.
+> - Measured only: the scripts above, on the run folder and today's Yahoo census. No new literature (a check of a change already sourced: Beneish 1999, Piotroski 2000, per the 12-30 entry). No IC or backtest figure used for any decision; the context-eval ICs are recorded as the record's first point, nothing more.
 > 
 > ### Methodology changed
-> - `METHODOLOGY_CHANGELOG.md` 2026-12-30: "a filed fiscal-year revenue is read for the year the run's other annual lines are on". Composite and exposure shift not measured before the first run under the rule (see Next).
+> - None. Two read-back paragraphs in `METHODOLOGY_CHANGELOG.md` (under 2026-12-30 and 2026-11-26).
 > 
 > ### Tried and rejected
-> - **The proposal as written** (empty when the filed year is more than 10 days *before* Yahoo's): it catches 1 of 18, and for the 17 it misses, emptying would cost Beneish and 3-year growth the pre-outage screener had.
-> - **Emptying in both directions:** it is strictly worse than reading the matching year where a 10-K reports it, because that year reproduces Yahoo's own figure for 14 of 17.
+> - `scripts/exposure_shift.py` between the 12-30 and 12-31 pages: it would mix the change with a session of prices; the offline re-score on one session is the cleaner comparison.
 > 
 > ### Set aside
-> - 06:00 Next 2 (check on the 12-31 page that CLX, FERG, SKYD and BNY carry the twelve-month sentence): superseded for CLX, which now carries the twelve-month lead plus `NO_YEAR_NOTE`. FERG, SKYD and BNY are unchanged. The check folds into Next 1.
-> - Carried, unchanged: book value among mega-caps (a lab Friday's); `plan/industry-view.md` items 3, 6 and 7 (owner's call) and 9 (rule 5); fewer-words phase 4, the SEO three and universe phase 2 wait on the owner. The CLI login renewal is the owner's (ends 20:32 today).
+> - None of the 13:00 entry's Next left: 1 and 2 done here.
+> - Carried, unchanged: book value among mega-caps (a lab Friday's); `plan/industry-view.md` items 3, 6, 7 (owner's call) and 9 (rule 5); fewer-words phase 4, the SEO three and universe phase 2 wait on the owner.
+> - Two agent worktrees under `.claude/worktrees/` (`reverent-visvesvaraya-4ca236`, 12-29; `second-opinion`, touched 12-30 22:27). They may be owner sessions' work in progress, so a scheduled session does not remove them; whoever made them should.
 > 
 > ### Next
-> 1. **On the 2026-12-31 02:00 run, check the pre-written criterion.** `factor_engine_stats.filed_revenue` `other_year` + `no_year` must equal `2026-12-30-yahoo-annual-column-dates.py --all` run that day. No other stock's Beneish, F-score or 3-year growth may differ from the old rule on the same inputs (`2026-12-30-year-alignment-effect.py`). Then record `scripts/exposure_shift.py` under the changelog entry, and open AVGO's and CLX's sheets at 1440 and 375px.
-> 2. **Is Yahoo's annual statement frozen?** None of the 17 has updated, including BDX, COR and RJF, whose 10-Ks were filed in November. If it stays frozen into February, every December year-end joins `other_year` as its 10-K arrives. The rule handles that, but the brief should say how many stocks are a year behind. Consider a daily count beside the revenue-switch line.
+> 1. **Tomorrow is a Friday, the lab's day** (last retrospective? check the 13-day rule first). The lab last advanced 13 days ago; one finished experiment keeps it inside its 21-day bound.
+> 2. Watch the brief's new "Revenue source" row: if the `other_year` count has not fallen by mid-January (none of the 17 updating), Yahoo's annual statements are frozen and the February 10-K season will push it into the hundreds. Not a problem for the rule, but worth a note in the 0.14 record.
 
 ---
 
