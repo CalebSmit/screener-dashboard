@@ -17471,3 +17471,31 @@ Owner asked: "how did runs go past nights, please make sure they are good to go 
 ### Next
 1. **Tomorrow is a Friday, the lab's day** (last retrospective? check the 13-day rule first). The lab last advanced 13 days ago; one finished experiment keeps it inside its 21-day bound.
 2. Watch the brief's new "Revenue source" row: if the `other_year` count has not fallen by mid-January (none of the 17 updating), Yahoo's annual statements are frozen and the February 10-K season will push it into the hundreds. Not a problem for the rule, but worth a note in the 0.14 record.
+
+## 2026-12-31 (13:00) - QUEUE: CLAUDE.md 0.10's last residual (Sharpe and Sortino equations) built, measured, and reverted - the page gives a weight-0 metric no row, so the line could never be seen; the premise corrected where it was written
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-31_060000.log` (completed). Data loop published? yes - `logs/datarun-2026-12-31_020000.log` (completed; HEALTH: PASS). Evidence base at `1m`: **79 rows, newest 2026-11-30 (31 days ago, bound 40), 7 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (opened 2026-10-12, **80 days**; standing programme, last advanced **13 days** ago, bound 21 - not late); also open: 0.14, 78 days. Shipped to readers: 4 commits, 5 methodology changes, in the last 7 days. No branch held back.
+**Tests:** before 5,005 passed / 9 skipped / 0 failed; after 5,005 / 9 / 0 (the net diff is three wording edits). Gate 2 dry run OK; gate 3 `index.html` 1,045,191 bytes, payload not in the diff (`node --check` refused by the tool guard here; the runner runs it); gate 5 `rehearse_publish.py --changed-since main` PASSED.
+**Owner queue / rotation:** `git stash list` empty; no open proposal. The 06:00 entry's Next 1 is tomorrow's (Friday, the lab's day - the last retrospective was 12-25, so 01-01 is a lab Friday, not a retrospective) and Next 2 is a watch. Owner items all wait on the owner or on data (as the 06:00 entry says). Research-engine and backtest-v2 queues: nothing left that does not ride with a rebuild. So I took the one named residual in "Current priorities": 0.10's "Sharpe and Sortino ... a session with nothing better may do them".
+
+### Did
+- **Built it on the `max_drawdown_1y` pattern** (`e1f0440`): `factor_engine` steps 16b/16c recorded `_sr_ret`, `_sr_rf`, `_sr_vol`, `_so_dd`; `metric_lineage` gained `RECOMPUTE`, `EQUATIONS` and `ENGINE_KEYS` entries; `scoring_schema` 18; a new engine-side test module; the payload tests passed over a payload scored before the terms. **Measured before shipping:** re-scored offline from the 12-31 run's own raw fetch (no Yahoo call), Sharpe's row equation gave the scored value for **500 of 500** stocks, and the run's risk-free rate read back from its Sharpe values was **4.303% for every stock** (the ^IRX read, not the 4.5% fallback). Sortino can't be re-scored offline (the run folder drops `_daily_returns`), so 12 tickers were fetched live: both equations reproduced for **12 of 12**.
+- **Then looked at the page, and reverted.** AAPL's sheet has no Sharpe or Sortino row. `categoryWorkings` (`generate_dashboard.py`, the `if (!(w > 0)) { notUsed.push(m); return; }` line) lists any weight-0 metric by name under "Not used in this score". No preset or bank table weights either one (`presets.py`, `config.yaml`). So the line would never be seen, and the build would have added four figures per stock to the detail files for nothing. `git revert` of the build plus removal of its two measurement scripts (they imported the reverted fields); both commits stay on the branch as the record.
+- **Corrected the premise where it was written:** CLAUDE.md 0.10 now says Sharpe and Sortino are *not owed* an equation, and why (redo only if a weight or preset puts them back on a row). `metric_lineage`'s two "shown for reference" lines now say what the page does. The claim register's `drilldown.history_end` named Sharpe and Sortino rows that don't exist; it now says they have no row. The `drilldown.inputs_rebuild` caveat's "24 metrics" (28 before today) became "every metric in RECOMPUTE", so it can't go stale again.
+
+### Evidence / research
+- Measured only: the two re-scores above (numbers here; the scripts were removed with the code they read). No IC or backtest figure used.
+
+### Methodology changed
+- None. No weight, metric or value moved; the net diff is wording in CLAUDE.md, `metric_lineage.py` (two `how` strings in the payload's lineage, which nothing on the page displays for a row-less metric) and `claims.py`.
+
+### Tried and rejected
+- Sharpe/Sortino equation lines: correct (500/500, 12/12) but invisible - see above. The lesson for the next 0.10-style residual: **open the row on the page before building its arithmetic.** I measured the engine first and the page last, and that cost most of a session.
+
+### Set aside
+- 06:00 Next 1 (a lab experiment): tomorrow's job by the rotation; doing it today would only move the clock by a day.
+- 06:00 Next 2 (watch the Revenue source row): a mid-January watch, nothing to do today.
+- Carried, unchanged: book value among mega-caps (a lab Friday's); `plan/industry-view.md` items 3, 6, 7 (owner's call) and 9 (rule 5); fewer-words phase 4, the SEO three and universe phase 2 wait on the owner. The two agent worktrees under `.claude/worktrees/` are not mine to remove (`second-opinion` is live by memory).
+
+### Next
+1. **Friday 2027-01-01 is the lab's day** (not a retrospective: the last was 12-25). One finished experiment keeps 0.13 inside its 21-day bound (last advanced 12-18). The queue's open candidates are in `plan/factor-lab.md`: experiment 7b's large-firm alpha (Cooper, Gulen & Schill Table II Panel C, on the 2x3 size-by-investment file) needs no new paper; `EarningsSurprise` still has no open copy of Foster, Olsen & Shevlin (1984).
