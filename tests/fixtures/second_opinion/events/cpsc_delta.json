@@ -1,0 +1,22 @@
+[
+ {"RecallID": 90001, "RecallNumber": "25-301", "RecallDate": "2026-05-08T00:00:00", "Title": "Delta Gas Ball Valves Recalled Due to Fire Hazard",
+  "URL": "https://www.cpsc.gov/Recalls/2026/Delta-Gas-Ball-Valves-Recalled",
+  "Manufacturers": [{"Name": "Masco Canada Ltd.", "CompanyID": ""}], "Importers": [{"Name": "Delta Faucet Co., of Indianapolis", "CompanyID": ""}],
+  "Distributors": [], "Retailers": [{"Name": "Home improvement stores nationwide", "CompanyID": ""}]},
+ {"RecallID": 90002, "RecallNumber": "26-044", "RecallDate": "2026-10-02T00:00:00", "Title": "EcoFlow Recalls Delta Max Power Stations Due to Fire Hazard",
+  "URL": "https://www.cpsc.gov/Recalls/2026/EcoFlow-Recalls-Delta-Max-Power-Stations",
+  "Manufacturers": [{"Name": "EcoFlow Technology Inc.", "CompanyID": ""}], "Importers": [{"Name": "EcoFlow Technology Inc.", "CompanyID": ""}],
+  "Distributors": [], "Retailers": [{"Name": "Best Buy, Costco and online", "CompanyID": ""}]},
+ {"RecallID": 90003, "RecallNumber": "26-061", "RecallDate": "2026-10-20T00:00:00", "Title": "Delta Cycle Recalls Bicycle Racks Due to Fall Hazard",
+  "URL": "https://www.cpsc.gov/Recalls/2026/Delta-Cycle-Recalls-Bicycle-Racks",
+  "Manufacturers": [{"Name": "Delta Cycle Corp.", "CompanyID": ""}], "Importers": [{"Name": "Delta Cycle Corp.", "CompanyID": ""}],
+  "Distributors": [], "Retailers": []},
+ {"RecallID": 90004, "RecallNumber": "26-102", "RecallDate": "2026-07-09T00:00:00", "Title": "Insignia Gas Ranges Recalled Due to Fire Hazard",
+  "URL": "https://www.cpsc.gov/Recalls/2026/Insignia-Gas-Ranges-Recalled",
+  "Manufacturers": [{"Name": "Guangdong Appliance Co.", "CompanyID": ""}], "Importers": [{"Name": "Best Buy Purchasing LLC", "CompanyID": ""}],
+  "Distributors": [], "Retailers": [{"Name": "Best Buy", "CompanyID": ""}]},
+ {"RecallID": 90005, "RecallNumber": "26-140", "RecallDate": "2026-11-12T00:00:00", "Title": "Space Heaters Recalled Due to Burn Hazard; Sold at Best Buy",
+  "URL": "https://www.cpsc.gov/Recalls/2026/Space-Heaters-Recalled",
+  "Manufacturers": [{"Name": "Warmline Ltd.", "CompanyID": ""}], "Importers": [{"Name": "Warmline USA Inc.", "CompanyID": ""}],
+  "Distributors": [], "Retailers": [{"Name": "Best Buy Purchasing LLC stores and bestbuy.com", "CompanyID": ""}]}
+]

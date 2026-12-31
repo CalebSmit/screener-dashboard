@@ -1,0 +1,166 @@
+# Official records: which names, firms and topic terms belong to each ticker (BUILD-SPEC.md 10.5).
+#
+# Written by hand, never by a model. Reviewed when the top 25 changes; a ticker with no entry
+# shows "Official records: not set up for this company yet."
+#
+# Rules: matches are exact, word-bounded and case-insensitive (a plural "s" is allowed). Names,
+# never bare tickers. No term under 4 characters. cik must equal the ticker map's.
+#   names           the company's own names
+#   fda_firms       openFDA recalling_firm, exactly as the agency writes it
+#   cpsc_entities   CPSC manufacturer / importer / distributor names (source off until the owner says yes)
+#   coverage_terms  Medicare coverage topics (the proposal names a product category, not a company)
+#   fr              Federal Register: agencies (the site's slugs), one search term each, document types
+#                   (RULE, PRORULE; NOTICE only where a notice from that agency is worth a line)
+#   sector_lines    [catastrophe] for insurers (source off unless the owner turns it on)
+#
+# Written 2026-12-30 for the top 30 of the run of that date.
+
+APA:
+  cik: 1841666
+  names: ["APA Corporation", "Apache Corporation"]
+  fr:
+    - {agencies: [land-management-bureau, environmental-protection-agency], terms: ["oil and gas"], types: [RULE, PRORULE]}
+HST:
+  cik: 1070750
+  names: ["Host Hotels & Resorts"]
+EG:
+  cik: 1095073
+  names: ["Everest Group", "Everest Re"]
+  sector_lines: [catastrophe]
+BBY:
+  cik: 764478
+  names: ["Best Buy"]
+  cpsc_entities: ["Best Buy Purchasing"]      # own-brand importer; retailer-only records are logged, not shown
+DXCM:
+  cik: 1093557
+  names: ["DexCom", "Dexcom, Inc."]
+  fda_firms: ["Dexcom, Inc."]
+  coverage_terms: ["glucose monitor", "continuous glucose"]
+  fr:
+    - {agencies: [centers-for-medicare-medicaid-services, food-and-drug-administration], terms: ["continuous glucose"], types: [RULE, PRORULE]}
+CF:
+  cik: 1324404
+  names: ["CF Industries"]
+  fr:
+    - {agencies: [international-trade-administration], terms: ["urea ammonium nitrate"], types: [RULE, PRORULE, NOTICE]}
+MPC:
+  cik: 1510295
+  names: ["Marathon Petroleum"]
+  fr:
+    - {agencies: [environmental-protection-agency], terms: ["renewable fuel standard"], types: [RULE, PRORULE]}
+SNDK:
+  cik: 2023554
+  names: ["Sandisk"]
+  fr:
+    - {agencies: [industry-and-security-bureau], terms: ["semiconductor"], types: [RULE, PRORULE]}
+EXPE:
+  cik: 1324424
+  names: ["Expedia"]
+  fr:
+    - {agencies: [federal-trade-commission], terms: ["short-term lodging"], types: [RULE, PRORULE]}
+MU:
+  cik: 723125
+  names: ["Micron Technology"]
+  fr:
+    - {agencies: [industry-and-security-bureau], terms: ["semiconductor"], types: [RULE, PRORULE]}
+ES:
+  cik: 72741
+  names: ["Eversource"]
+  fr:
+    - {agencies: [federal-energy-regulatory-commission], terms: ["Eversource"], types: [RULE, PRORULE, NOTICE]}
+PSX:
+  cik: 1534701
+  names: ["Phillips 66"]
+  fr:
+    - {agencies: [environmental-protection-agency], terms: ["renewable fuel standard"], types: [RULE, PRORULE]}
+MAS:
+  cik: 62996
+  names: ["Masco Corporation"]
+  cpsc_entities: ["Masco", "Delta Faucet"]
+VLO:
+  cik: 1035002
+  names: ["Valero Energy"]
+  fr:
+    - {agencies: [environmental-protection-agency], terms: ["renewable fuel standard"], types: [RULE, PRORULE]}
+ED:
+  cik: 1047862
+  names: ["Consolidated Edison"]
+  fr:
+    - {agencies: [federal-energy-regulatory-commission], terms: ["Consolidated Edison"], types: [RULE, PRORULE, NOTICE]}
+HAS:
+  cik: 46080
+  names: ["Hasbro"]
+  cpsc_entities: ["Hasbro"]
+  fr:
+    - {agencies: [consumer-product-safety-commission], terms: ["toys"], types: [RULE, PRORULE]}
+EOG:
+  cik: 821189
+  names: ["EOG Resources"]
+  fr:
+    - {agencies: [land-management-bureau, environmental-protection-agency], terms: ["oil and gas"], types: [RULE, PRORULE]}
+EXPD:
+  cik: 746515
+  names: ["Expeditors International"]
+  fr:
+    - {agencies: [u-s-customs-and-border-protection], terms: ["customs broker"], types: [RULE, PRORULE]}
+SWK:
+  cik: 93556
+  names: ["Stanley Black & Decker"]
+  cpsc_entities: ["Stanley Black & Decker", "Black & Decker", "DEWALT Industrial Tool"]
+ACGL:
+  cik: 947484
+  names: ["Arch Capital"]
+  sector_lines: [catastrophe]
+DECK:
+  cik: 910521
+  names: ["Deckers Outdoor", "Deckers Brands"]
+  cpsc_entities: ["Deckers"]
+  fr:
+    - {agencies: [trade-representative-office-of-united-states], terms: ["footwear"], types: [NOTICE]}
+ALL:
+  cik: 899051
+  names: ["Allstate"]
+  sector_lines: [catastrophe]
+  fr:
+    - {agencies: [federal-emergency-management-agency], terms: ["National Flood Insurance Program"], types: [RULE, PRORULE]}
+ALLE:
+  cik: 1579241
+  names: ["Allegion"]
+  cpsc_entities: ["Allegion", "Schlage Lock"]
+EVRG:
+  cik: 1711269
+  names: ["Evergy"]
+  fr:
+    - {agencies: [federal-energy-regulatory-commission], terms: ["Evergy"], types: [RULE, PRORULE, NOTICE]}
+    - {agencies: [nuclear-regulatory-commission], terms: ["Wolf Creek"], types: [RULE, PRORULE, NOTICE]}
+HPQ:
+  cik: 47217
+  names: ["HP Inc."]
+  cpsc_entities: ["HP Inc."]
+  fr:
+    - {agencies: [industry-and-security-bureau], terms: ["advanced computing"], types: [RULE, PRORULE]}
+NTAP:
+  cik: 1002047
+  names: ["NetApp"]
+  fr:
+    - {agencies: [industry-and-security-bureau], terms: ["advanced computing"], types: [RULE, PRORULE]}
+HIG:
+  cik: 874766
+  names: ["Hartford Insurance Group", "Hartford Financial Services"]
+  sector_lines: [catastrophe]
+  fr:
+    - {agencies: [federal-emergency-management-agency], terms: ["National Flood Insurance Program"], types: [RULE, PRORULE]}
+TRV:
+  cik: 86312
+  names: ["Travelers Companies"]
+  sector_lines: [catastrophe]
+  fr:
+    - {agencies: [federal-emergency-management-agency], terms: ["National Flood Insurance Program"], types: [RULE, PRORULE]}
+ADBE:
+  cik: 796343
+  names: ["Adobe Inc."]
+  fr:
+    - {agencies: [federal-trade-commission], terms: ["negative option"], types: [RULE, PRORULE]}
+IT:
+  cik: 749251
+  names: ["Gartner"]

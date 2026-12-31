@@ -1,0 +1,66 @@
+{
+ "meta": {
+  "results": {
+   "skip": 0,
+   "limit": 5,
+   "total": 29
+  }
+ },
+ "results": [
+  {
+   "status": "Ongoing",
+   "classification": "Class II",
+   "event_id": "98968",
+   "recalling_firm": "Dexcom, Inc.",
+   "recall_number": "Z-2574-2026",
+   "reason_for_recall": "Certain lots of Dexcom G7 sensors originally designated as scrap and intended for destruction were stolen during the destruction process.  The sensors were later sold to pharmacies and distributors by Pharmsource, LLC.  Lot 1725204004 were designated for destruction because the G7 sensors were not properly sterilized and have an increased risk of skin infection if used.  Lot 1725069002 were designated for destruction due to an increased risk of having no sensor readings available or experiencing sensor inaccuracy that includes the potential for missed detection of a hyperglycemic event or incorrect treatment decisions that can result in patient injury, including medical intervention to prevent permanent injury or impairment. Additionally, due to the unknown storage and handling and storage conditions these sensors may have undergone during the distribution, these sensors may present additional risk.",
+   "recall_initiation_date": "20260527",
+   "center_classification_date": "20260624",
+   "report_date": "20260701"
+  },
+  {
+   "status": "Ongoing",
+   "classification": "Class II",
+   "event_id": "98639",
+   "recalling_firm": "Dexcom, Inc.",
+   "recall_number": "Z-2164-2026",
+   "reason_for_recall": "A software defect in which a low-priority file I/O check blocks the higher-priority thread responsible for processing estimated glucose values (EGVs) and trend arrows. When the app is running in the background, EGV notifications may queue up and then \"replay\" sequentially when the user brings the app to the foreground, causing the Glucose Compass to flicker through previous EGVs. In more severe instances, the app may perceive signal loss and deploy signal loss mitigations. This delay in EGV and alert processing creates a risk that users may miss detection of a hypoglycemic or hyperglycemic event, or make treatment decisions based on outdated glucose information.",
+   "recall_initiation_date": "20260414",
+   "center_classification_date": "20260511",
+   "report_date": "20260520"
+  },
+  {
+   "status": "Ongoing",
+   "classification": "Class II",
+   "event_id": "98639",
+   "recalling_firm": "Dexcom, Inc.",
+   "recall_number": "Z-2163-2026",
+   "reason_for_recall": "A software defect in which a low-priority file I/O check blocks the higher-priority thread responsible for processing estimated glucose values (EGVs) and trend arrows. When the app is running in the background, EGV notifications may queue up and then \"replay\" sequentially when the user brings the app to the foreground, causing the Glucose Compass to flicker through previous EGVs. In more severe instances, the app may perceive signal loss and deploy signal loss mitigations. This delay in EGV and alert processing creates a risk that users may miss detection of a hypoglycemic or hyperglycemic event, or make treatment decisions based on outdated glucose information.",
+   "recall_initiation_date": "20260414",
+   "center_classification_date": "20260511",
+   "report_date": "20260520"
+  },
+  {
+   "status": "Ongoing",
+   "classification": "Class II",
+   "event_id": "98639",
+   "recalling_firm": "Dexcom, Inc.",
+   "recall_number": "Z-2165-2026",
+   "reason_for_recall": "A software defect in which a low-priority file I/O check blocks the higher-priority thread responsible for processing estimated glucose values (EGVs) and trend arrows. When the app is running in the background, EGV notifications may queue up and then \"replay\" sequentially when the user brings the app to the foreground, causing the Glucose Compass to flicker through previous EGVs. In more severe instances, the app may perceive signal loss and deploy signal loss mitigations. This delay in EGV and alert processing creates a risk that users may miss detection of a hypoglycemic or hyperglycemic event, or make treatment decisions based on outdated glucose information.",
+   "recall_initiation_date": "20260414",
+   "center_classification_date": "20260511",
+   "report_date": "20260520"
+  },
+  {
+   "status": "Ongoing",
+   "classification": "Class I",
+   "event_id": "97607",
+   "recalling_firm": "Dexcom, Inc.",
+   "recall_number": "Z-0318-2026",
+   "reason_for_recall": "A software defect in version v1.15.0 of the G6 Android app can cause the app to terminate unexpectedly, which may result in the user not receiving estimated glucose values, alarms, alerts or notifications. This could result in the missed detection of a hyperglycemic or hypoglycemic event, protentional resulting in severe hyperglycemia, diabetic ketoacidosis (DKA), or hyperosmolar hyperglycemic state (HHS).",
+   "recall_initiation_date": "20250828",
+   "center_classification_date": "20251030",
+   "report_date": "20251105"
+  }
+ ]
+}

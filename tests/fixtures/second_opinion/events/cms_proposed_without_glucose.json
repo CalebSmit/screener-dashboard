@@ -1,0 +1,69 @@
+{
+ "meta": {
+  "status": {
+   "id": 200,
+   "message": "OK"
+  },
+  "notes": "",
+  "fields": [
+   "document_id",
+   "document_version",
+   "document_display_id",
+   "document_type",
+   "note",
+   "title",
+   "contractor_name_type",
+   "updated_on",
+   "updated_on_sort",
+   "effective_date",
+   "retirement_date",
+   "url"
+  ],
+  "children": [],
+  "next_token": ""
+ },
+ "data": [
+  {
+   "document_id": 40480,
+   "document_version": 5,
+   "document_display_id": "DL40481",
+   "document_type": "LCD",
+   "note": "(Comments End 01/30/2027)",
+   "title": "Vitamin D Assay Testing",
+   "contractor_name_type": "Noridian Healthcare Solutions, LLC\r\n(MAC - Part A, MAC - Part B)",
+   "updated_on": "12/10/2026",
+   "updated_on_sort": "20261210083633",
+   "effective_date": "N/A",
+   "retirement_date": "N/A",
+   "url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=40480&ver=5"
+  },
+  {
+   "document_id": 40418,
+   "document_version": 8,
+   "document_display_id": "DL40419",
+   "document_type": "LCD",
+   "note": "(Comments Ended 12/19/2026)",
+   "title": "Sacroiliac Joint Nerve Blocks",
+   "contractor_name_type": "First Coast Service Options, Inc.\r\n(MAC - Part A, MAC - Part B)",
+   "updated_on": "10/30/2026",
+   "updated_on_sort": "20261030110213",
+   "effective_date": "N/A",
+   "retirement_date": "N/A",
+   "url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=40418&ver=8"
+  },
+  {
+   "document_id": 40416,
+   "document_version": 13,
+   "document_display_id": "DL40417",
+   "document_type": "LCD",
+   "note": "(Comments Ended 12/19/2026)",
+   "title": "Sacroiliac Joint Nerve Blocks",
+   "contractor_name_type": "Novitas Solutions, Inc.\r\n(MAC - Part A, MAC - Part B)",
+   "updated_on": "10/30/2026",
+   "updated_on_sort": "20261030110041",
+   "effective_date": "N/A",
+   "retirement_date": "N/A",
+   "url": "https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?lcdid=40416&ver=13"
+  }
+ ]
+}
