@@ -52,3 +52,12 @@ def test_paths_stay_inside_the_ignored_folder(tmp_path):
     for p in (paths.SETTINGS_LOCAL, paths.STATUS_DIR, paths.CACHE_DIR, paths.VINTAGES_DIR, paths.RUNS_DIR,
               paths.EVAL_DIR, paths.MEASUREMENTS_DIR):
         assert paths.DATA_DIR in p.parents
+
+
+def test_call_budgets_add_up():
+    from second_opinion import nightly
+    assert settings.MAX_CALLS_PER_NIGHT + settings.INVESTOR_CALLS_RESERVED == settings.NIGHT_CALL_CAP_TOTAL == 150
+    assert settings.TOP25_CALL_BUDGET + settings.FOLLOW_CALL_BUDGET <= settings.MAX_CALLS_PER_NIGHT == 130
+    assert nightly.call_cap(None, {"max_calls_per_night": 131}) == 130          # a local value above the cap is refused
+    assert nightly.call_cap(None, {"max_calls_per_night": 130}) == 130 and nightly.call_cap(None, {"max_calls_per_night": 50}) == 50
+    assert len(settings.NEWS_DOMAINS) == 14 and settings.NEWS_GAP_S >= 6

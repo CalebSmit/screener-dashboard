@@ -264,11 +264,76 @@ def _cmd_read(args) -> int:
     return code or (2 if failed else 0)
 
 
+def _cmd_nightly(args) -> int:
+    """The scheduled job (7.5). ``--dry-run`` reads SEC and the headlines, prints the plan, calls no model."""
+    from . import nightly
+    force = [t for t in (args.force or "").split(",") if t.strip()]
+    return nightly.run(dry_run=args.dry_run, max_calls=args.max_calls, force=force, argv=sys.argv[1:])
+
+
+def _cmd_falsifiers(args) -> int:
+    """Stored "would be wrong if" tests and how each stands. No calls."""
+    from . import falsifiers
+    rows = falsifiers.load(args.ticker.upper()) if args.ticker else falsifiers.all_rows()
+    if not rows:
+        print("No stored falsifiers.")
+        return 0
+    counts: dict = {}
+    for r in rows:
+        state = r["status"] if r["checkable"] else "cannot be tested"
+        counts[state] = counts.get(state, 0) + 1
+        test = f'{r["metric"]} {r["direction"]} {r["threshold"]} by {r["by"]}' if r["checkable"] else f'({r.get("reason")})'
+        end = f' -> {r.get("value")} in {r.get("resolved_accession")}' if r["status"] != "pending" else ""
+        print(f'{r["ticker"]:<6} {r["read_date"]} {r["side"]:<4} {r["point_id"]} {r["dim"]:<21} {state:<16} {test}{end}')
+    print(f"{len(rows)} stored: " + ", ".join(f"{v} {k}" for k, v in sorted(counts.items())))
+    return 0
+
+
+def _print_night() -> None:
+    from . import news, paths
+    try:
+        st = json.loads((paths.STATUS_DIR / "last_run.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        print("No night has run on this PC yet.")
+        return
+    print(f'Last night: {st["run_id"]}, exit {st["exit_code"]}'
+          + (f', stood down ({st["stood_down"]})' if st.get("stood_down") else "")
+          + (f', stopped early ({st["stopped_early"]})' if st.get("stopped_early") else ""))
+    print(f'  {st["names_read"]} read, {st["names_carried"]} carried, {len(st["names_failed"])} failed; '
+          f'{st["calls"]} calls ({st["failed_calls"]} failed); SEC requests {st["sec_requests"]}, '
+          f'news requests {st["news_requests"]}; model mismatches {st["model_mismatches"]}')
+    for f in st["names_failed"]:
+        print(f'  failed: {f["ticker"]} ({f["reason"]})')
+    for a in st.get("alerts") or []:
+        print(f"  ATTENTION - SECOND OPINION {a}")
+    try:
+        latest = json.loads(paths.LATEST.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        print("No latest.json.")
+        return
+    print(f'latest.json: run {latest["run_id"]}, finished {latest["finished_at_local"]}, '
+          f'{len(latest["names"])} names, prompts {latest["prompt_version"]}')
+    for t, e in latest["names"].items():
+        if e["state"] == "read":
+            q = "no Q" if e["q"] is None else f'Q {e["q"]:+.2f}'
+            what = f'read {str(e.get("read_at_utc"))[:10]}, {q}, places {e["places"]:+d}'
+            if e.get("newer_filing_since_read"):
+                what += ", a newer filing is waiting"
+        else:
+            what = e["state"] + (f' ({e["reason"]})' if e.get("reason") else "")
+        line = news.line_text(e.get("news"))
+        print(f"  {t:<6} {what}" + (f"\n         {line}" if line else ""))
+
+
 def _cmd_status(args) -> int:
-    """``status --cards``: the reads of a ``read`` run as plain text. No calls."""
+    """``status``: the last night and ``latest.json``. ``status --cards``: the reads of a ``read``
+    run as plain text. No calls."""
     from . import cards
     if hasattr(sys.stdout, "reconfigure"):          # filings use curly quotes; a Windows pipe is not UTF-8
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if not args.cards:
+        _print_night()
+        return 0
     run_dir = _read_dir(args.run_id)
     reads = _load_reads(run_dir)
     if not reads:
@@ -301,7 +366,15 @@ def main(argv=None) -> int:
     p.add_argument("--as-of", help="YYYY-MM-DD; default today")
     p.add_argument("--run-id", help="resume a read run by its folder name")
     p.set_defaults(func=_cmd_read)
-    p = sub.add_parser("status", help="print the reads of the newest read run")
+    p = sub.add_parser("nightly", help="the scheduled job: filings, headlines, the chosen reads, latest.json")
+    p.add_argument("--dry-run", action="store_true", help="print the plan; no model call, nothing written but caches")
+    p.add_argument("--max-calls", type=int, help="lower the night's call cap")
+    p.add_argument("--force", help="comma-separated tickers to read whatever the rules say")
+    p.set_defaults(func=_cmd_nightly)
+    p = sub.add_parser("falsifiers", help="stored falsifiers and their resolution")
+    p.add_argument("--ticker")
+    p.set_defaults(func=_cmd_falsifiers)
+    p = sub.add_parser("status", help="the last night and latest.json; --cards prints a read run's cards")
     p.add_argument("--cards", action="store_true", help="each read as a plain-text card")
     p.add_argument("--run-id", help="a read run's folder name; default the newest")
     p.set_defaults(func=_cmd_status)

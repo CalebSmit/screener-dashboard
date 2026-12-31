@@ -27,6 +27,7 @@ FEED_DIR = DATA_DIR / "investor_feed"                     # private and one-way 
 LOG_DIR = REPO_ROOT / "data" / "second_opinion_log"       # tracked daily log, written by the 02:00 run
 
 USAGE_MARKER = SHARED_ROOT / "logs" / ".usage-limited"   # the runners read its mtime; gitignored
+LOCK = SHARED_ROOT / "logs" / ".second-opinion.lock"     # one night at a time (7.1); gitignored
 
 PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
 SCHEMAS_DIR = Path(__file__).resolve().parent / "schemas"
