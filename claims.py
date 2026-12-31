@@ -730,7 +730,8 @@ CLAIMS: tuple[Claim, ...] = (
         asserts=(
             "A stock whose daily price history ends before the day most stocks' does says so, with "
             "both days, on each metric row measured over that history (momentum returns, residual "
-            "momentum, volatility, beta, drawdown, Sharpe and Sortino) and no other, on the Trend "
+            "momentum, volatility, beta and drawdown; Sharpe and Sortino too, though at weight 0 "
+            "they have no row) and no other, on the Trend "
             "card, in the case against's trend line and in Data provenance, which also gives the "
             "day of the price shown when that is later. No score reads it."
         ),
