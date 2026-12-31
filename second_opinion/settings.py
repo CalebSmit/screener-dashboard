@@ -101,6 +101,7 @@ NEWS_DOMAINS: tuple = ("reuters.com", "apnews.com", "bloomberg.com", "wsj.com", 
 NEWS_COMMON_WORD_TICKERS: tuple = ("APA", "ALL", "CF", "ED", "ES", "HST", "MAS", "SWK")   # the legal name is used (10.2)
 NEWS_GAP_S = 6
 NEWS_MAX_PER_NAME = 20
+NEWS_GIVE_UP_AFTER = 2                # names in a row the source refused: stop asking tonight (found live, 2026-12-30)
 INSIDER_WINDOW_DAYS = 90
 INSIDER_MIN_VALUE_USD = 25_000
 USAGE_MARKER_HOURS = 24

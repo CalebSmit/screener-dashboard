@@ -144,3 +144,16 @@ def test_a_bad_screen_answer_is_retried_then_left_unscreened(tmp_path, monkeypat
     assert not got["ok"] and got["failure"] == "invalid" and screened == {} and news.line(hs, screened) is None
     with pytest.raises(llm.UsageLimitReached):
         news.screen(llm.FakeClient({("news", TICKER, 1): llm.UsageLimitReached("x")}), b, hs, {}, now_utc="t")
+
+
+def test_a_source_that_refuses_two_names_in_a_row_is_left_alone_for_the_night():
+    clock = Clock()
+    ok = news.url_for("CCC", "CCC Corp")
+    pages = {news.url_for(t, f"{t} Corp"): 429 for t in ("AAA", "BBB", "DDD")}
+    pages[ok] = body()
+    f = news.Fetcher(FakeHttp(pages), clock=clock.now, sleep=clock.sleep)
+    assert f.fetch("AAA", "AAA Corp") is None and not f.gave_up
+    assert f.fetch("CCC", "CCC Corp") == [] and f.fetch("BBB", "BBB Corp") is None and not f.gave_up   # a success resets it
+    assert f.fetch("DDD", "DDD Corp") is None and f.gave_up and settings.NEWS_GIVE_UP_AFTER == 2
+    asked = f.requests
+    assert f.fetch("CCC", "CCC Corp") is None and f.requests == asked                  # no further request tonight

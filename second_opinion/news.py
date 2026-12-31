@@ -118,6 +118,8 @@ class Fetcher:
         self.http, self.clock, self.sleep = http, clock, sleep
         self.requests = 0
         self.errors = 0
+        self.gave_up = False
+        self._failed_in_a_row = 0
         self._last = None
 
     def _get(self, url: str) -> str | None:
@@ -132,7 +134,7 @@ class Fetcher:
         self.requests += 1
         try:
             try:
-                resp = self.http.get(url, timeout=30)
+                resp = self.http.get(url, timeout=20)
             except TypeError:                       # a test double with no timeout argument
                 resp = self.http.get(url)
             status = getattr(resp, "status_code", 200)
@@ -143,15 +145,21 @@ class Fetcher:
             self._last = self.clock()
 
     def fetch(self, ticker: str, company: str) -> list[dict] | None:
+        if self.gave_up:                            # the source refused several names in a row
+            return None
         url = url_for(ticker, company)
         for attempt in (1, 2):
             body = self._get(url)
             articles = None if body is None else parse(body)
             if articles is not None:
+                self._failed_in_a_row = 0
                 return clean(articles)
             self.errors += 1
             if attempt == 1:
                 self.sleep(RETRY_WAIT_S)
+        self._failed_in_a_row += 1
+        if self._failed_in_a_row >= settings.NEWS_GIVE_UP_AFTER:
+            self.gave_up = True
         return None
 
 

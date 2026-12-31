@@ -498,6 +498,7 @@ def _night(top, status, run_id, started, t0, *, dry_run, max_calls, force, clien
 
     # A and B: filings, flags, facts, falsifier resolution. No model.
     builds, last, fals = {}, {}, {"pending": 0, "held": 0, "broken": 0, "not_resolvable": 0}
+    log(f"Filings, flags and facts for {len(rows)} names")
     for row in rows:
         t = row["ticker"]
         last[t] = last_read(t)
@@ -539,6 +540,9 @@ def _night(top, status, run_id, started, t0, *, dry_run, max_calls, force, clien
         headlines[t] = got
         n_headlines += len(got or [])
     status["news_requests"] = getattr(fetcher, "requests", 0) if fetcher else 0
+    not_checked = [t for t, h in headlines.items() if h is None]
+    log(f"Headlines: {n_headlines} kept for {len(rows) - len(not_checked)} names; {len(not_checked)} not checked"
+        + (" (the news source refused; stopped asking)" if getattr(fetcher, "gave_up", False) else ""))
     screened = news.load_screened()
 
     # E (planned before D so a dry run can print it): which names get a full read
