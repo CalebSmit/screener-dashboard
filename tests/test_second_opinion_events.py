@@ -110,6 +110,7 @@ def test_events_openfda_groups_res_event():
                                          "Not in the filings read; not weighed.")
     assert lines.text_for(dict(got[1], backfill=True), "not_checked") == (
         "FDA device recall posted, May 11, 2026 (Class II, 3 product records). Not weighed. On record before tracking began.")
+    assert lines.allowed_url(got[0]["url"]) == "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=220303"
     assert "sold" not in lines.text_for(row, "no") and "stolen" not in json.dumps({k: v for k, v in got[0].items()})
 
 
@@ -151,8 +152,11 @@ def test_events_fr_filters():
     rule = DXCM["fr"][0]
     rows = json.loads(fix("fr_continuous_glucose.json"))["results"]
     got = fedreg.events(rows, rule, "continuous glucose", DXCM["names"])
-    assert [e["source_id"] for e in got] == ["2026-25662", "2026-22750", "2026-22739"]
-    assert got[0]["agency"] == "Food and Drug Administration" and got[0]["kind"] == "rule" and got[0]["match"]["type"] == "topic"
+    assert len(rows) == 3 and [e["source_id"] for e in got] == ["2026-25662"]       # the other two name the term only deep in the text
+    assert got[0]["agency"] == "Food and Drug Administration" and got[0]["kind"] == "rule"
+    assert got[0]["match"] == {"field": "title", "term": "continuous glucose", "type": "topic"}
+    in_abstract = dict(rows[1], abstract="Payment for continuous glucose monitors under the benefit.")
+    assert fedreg.events([in_abstract], rule, "continuous glucose")[0]["match"]["field"] == "abstract"
     text = lines.text_for(dict(got[0], backfill=False, first_seen_date="2026-12-17"), "no")
     assert text.startswith('Federal Register rule, Dec 17, 2026, Food and Drug Administration: "Medical Devices; Clinical Chemistry')
     assert text.endswith('..." . Not in the filings read; not weighed.'.replace('" .', '".')) and len(text) < 230
@@ -160,6 +164,7 @@ def test_events_fr_filters():
     assert fedreg.events(rows, dict(rule, types=["PRORULE"]), "continuous glucose") == []                         # type filter
     # an FTC premerger notice that names the company: a NOTICE, and the rule allows only rules
     notice = {"title": "Granting of Requests for Early Termination of the Waiting Period Under the Premerger Notification Rules",
+              "abstract": "Early termination was granted for the transaction of Expedia Group, Inc.",
               "type": "Notice", "document_number": "2026-20011", "publication_date": "2026-10-01",
               "html_url": "https://www.federalregister.gov/documents/2026/10/01/2026-20011/granting-of-requests",
               "agencies": [{"name": "Federal Trade Commission", "slug": "federal-trade-commission"}]}
@@ -190,6 +195,9 @@ def test_events_8k_scan():
                                           "an FDA warning letter or inspection finding."]
     assert shown[0]["url"].startswith("https://www.sec.gov/Archives/edgar/data/")
     assert scan(no) == []
+    # a risk list is not an event; a named incident is
+    assert scan("Risks include the impact of cybersecurity incidents or other disruptions to our systems.") == []
+    assert [e["keyword_class"] for e in scan("The Company activated its cybersecurity incident response process.")] == ["a cybersecurity incident"]
     assert sec_8k_scan.events([{"code": "officer_change", "accession": "x"}]) == []
     assert sec_8k_scan.ids_in("recall Z-2574-2026 under LCD DL33822, see 2026-25662") == ["2026-25662", "DL33822", "Z-2574-2026"]
 

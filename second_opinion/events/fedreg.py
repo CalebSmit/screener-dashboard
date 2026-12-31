@@ -1,6 +1,9 @@
 """Federal Register rules and proposed rules, and notices from agencies a ticker's entry allows.
 
 One request per distinct (agencies, term, types) rule; tickers that share a rule share its request.
+The site's search matches a term anywhere in a document's full text, which on the first live run
+(2026-12-30) gave utilities "Combined Notice of Filings" and chip makers a rule on Syria. So a
+document counts only when the term is in its title or its abstract.
 """
 
 import hashlib
@@ -8,6 +11,7 @@ import json
 from datetime import date, timedelta
 from urllib.parse import quote
 
+from . import store
 from .http import Failed
 
 SOURCE = "fedreg"
@@ -35,11 +39,14 @@ def events(results: list, rule: dict, term: str, names=()) -> list[dict]:
         agencies = [a for a in r.get("agencies") or [] if a.get("slug") in rule["agencies"]]
         if r.get("type") not in allowed or not agencies or not r.get("document_number"):
             continue
+        field = next((f for f in ("title", "abstract") if store.matches(term, r.get(f))), None)
+        if field is None:
+            continue
         doc = r["document_number"]
         out.append({
             "event_key": f"fr:{doc}", "source": SOURCE,
             "kind": {"Rule": "rule", "Proposed Rule": "proposed_rule", "Notice": "notice"}[r["type"]],
-            "match": {"field": "full_text", "term": term,
+            "match": {"field": field, "term": term,
                       "type": "company" if term.lower() in {n.lower() for n in names} else "topic"},
             "source_id": doc, "ids": [doc], "title": " ".join((r.get("title") or "").split()),
             "agency": agencies[0].get("name") or "", "agency_dates": {"publication_date": r.get("publication_date")},

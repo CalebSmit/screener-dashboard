@@ -128,7 +128,10 @@ EVENTS_WINDOW_DAYS = 90
 EVENTS_MAX_LINES = 3
 RECORD_URL_PREFIXES = ("https://www.cms.gov/medicare-coverage-database/",
                        "https://www.federalregister.gov/documents/",
-                       "https://www.cpsc.gov/Recalls/")   # openFDA's page prefix is added at milestone 6
+                       "https://www.cpsc.gov/Recalls/",
+                       # FDA's recall database page for one product record; checked live 2026-12-30
+                       # (id 220303 loads and shows recall number Z-2574-2026).
+                       "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=")
 NHC_STORMS_URL = "https://www.nhc.noaa.gov/CurrentStorms.json"   # milestone 6 confirms it live
 OPENFEMA_CREDIT = ("This product uses the Federal Emergency Management Agency's OpenFEMA API, "
                    "but is not endorsed by FEMA.")          # required wording (10.5)

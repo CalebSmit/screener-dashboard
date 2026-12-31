@@ -72,7 +72,9 @@ REGULATOR_KEYWORDS = (
     (re.compile(r"\bcoverage determination", re.I), _CMS), (re.compile(r"\bCMS\b"), _CMS),
     (re.compile(r"\brate case", re.I), _RATE), (re.compile(r"\brate order", re.I), _RATE),
     (re.compile(r"\bNotice of Proposed\b", re.I), _RATE),
-    (re.compile(r"\bcybersecurity incident", re.I), "a cybersecurity incident"),
+    # Singular only: "cybersecurity incidents or other disruptions" is a risk list, not an event
+    # (2 of 3 hits on the top 30 were that sentence, 2026-12-30).
+    (re.compile(r"\bcybersecurity incident(?!s)", re.I), "a cybersecurity incident"),
     (re.compile(r"\bclass action", re.I), "a class action"),
     (re.compile(r"\bstrike\b", re.I), _OPS), (re.compile(r"\boutage", re.I), _OPS),
     (re.compile(r"\bforce majeure\b", re.I), _OPS), (re.compile(r"\bexplosion", re.I), _OPS),
