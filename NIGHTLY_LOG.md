@@ -17510,3 +17510,42 @@ Owner said: "keep going, do whatever you need to do", in reply to "go ahead with
 
 ### Next
 Milestone 6 (official records) on the owner's word. Milestone 7 registers a scheduled task and needs that said outright.
+
+## 2026-12-30 (owner-run, 22:16 on) - The second opinion, milestone 6: official records beside the read; one live run of 19 requests; on branch `second-opinion` (not pushed, not merged)
+
+Owner said: "keep going, do whatever you need to do", in reply to "go ahead with milestone 6, the official records?". Read as: milestone 6 of track M. Still no push, no merge, no scheduled-task change, `PUBLISH_VIEW` `False`, track I not started. No model call was made.
+
+**Health (rule 8, all five):** last code session ran? **yes, and it shipped** (`logs/nightly-2026-12-30_130001-midday.log` ends "shipped to main"). Data loop published? **yes** (`logs/datarun-2026-12-30_020000.log` ends "Data loop complete"). Evidence base at `1m`: **78 rows, newest 2026-11-27 (33 days, bound 40), 6 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab** (opened 2026-10-12, 79 days; last advanced 12 days ago, bound 21); also open 0.14 (77 days). Shipped to readers, last 7 days: **3 commits, 2 methodology changes** (this branch ships nothing to readers).
+**Tests:** before **5,415 passed, 13 skipped, 0 failed**; after **5,439 passed, 13 skipped, 0 failed** (24 new; 461 second-opinion tests in all). Gate 2 exit 0; gate 3 `index.html` 1,045,191 bytes, payloads parse; gate 5 rehearsal passed; gate 4 clean.
+
+### Did
+1. **`second_opinion/events/`** - one paced client (a second apart per host, one retry after 30 s, a 120-second budget, the two CMS licence endpoints refused in code), six adapters (Medicare coverage proposals, Federal Register, FDA device recalls, CPSC, the 8-K scan, the insurers' disaster line), an append-only record dated by first sight, and the lines, each from a fixed template.
+2. **`event_entities.yaml`** - written by hand for the top 30 of this date's run: names, FDA firm names, coverage topics, Federal Register rules (16 distinct requests), CIKs checked against the ticker map.
+3. **Stage A2 in the night**, and `python -m second_opinion events [--tickers] [--save-fixtures DIR]`. Records are refreshed every night, also on a carried read, and change nothing else (`test_events_display_only`).
+4. **Live, as the build order names** (no model call): 19 requests in 22 seconds, none refused (CMS 1, openFDA 2, Federal Register 16); 55 records stored, all "on record before tracking began"; **17 lines for 12 of the 30 names**. DXCM shows the Medicare proposal ("Glucose Monitors", DL33822, comments close Jan 16, 2027) and an FDA classification rule; ALL shows its Dec 15 current report on a cybersecurity incident.
+
+### Checked, as the build order asks
+- **CPSC API page:** unchanged - "publicly available to consumers and businesses as well as software and application developers"; no terms, key or limit found. Still off (Q11).
+- **OpenFEMA terms:** unchanged - the credit sentence, no logo or seal. Still off (Q12).
+- **NHC storm file:** answers, root `activeStorms`, an empty array today.
+- **FDA record page:** `accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=` loads for one record and shows its recall number; prefix allowed.
+- **Whether CMS lists a row before its public notice:** still unverified; no new row appeared to compare.
+
+### Found
+- **The Federal Register search is full text.** First run: 39 lines, most of them noise. A term must now be in the title or abstract: 17 lines.
+- **Two of three "cybersecurity incident" hits were risk-list boilerplate**; the keyword is now singular only.
+- Some remaining lines are loose (an Alaska injection-well rule for two oil producers, on the words "oil and gas" in its abstract). The terms are the owner's to tune in the entity file.
+
+### Spec against repo
+- The build order asks for the live responses as tracked fixtures. They hold a contact's name and phone number, so they stay untracked (`data/second_opinion/events/live-2026-12-30/`); the tracked fixtures are cut-down copies.
+- The national coverage reports are not read (no comment-close date; a `/data/` link).
+- The spec's entry shape has no place for a merged line's second link: added `also_url`.
+
+### Set aside
+- **CPSC and the disaster line:** off by default, the owner's call.
+- **A record first seen after tracking began:** none yet; every line tonight is backfill. The dated wording is tested on fixtures only.
+- **News:** still refused by its source at milestone 5; not retried here.
+- Previous Next ("milestone 6 on the owner's word"): done.
+
+### Next
+Milestone 7 (the scheduled task) changes `scripts/register-tasks.ps1` and needs the owner's word said outright. Milestones 8 on (the payload and the view) do not.

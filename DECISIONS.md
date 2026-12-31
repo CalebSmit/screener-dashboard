@@ -1669,3 +1669,15 @@ checked against the filing text and each number against the cited source before 
 - **The call cap decides whether a read starts, not when it ends.** A read is budgeted at 12 calls and took 13 to 16 with retries, so a night capped at 40 made 44. The total cap of 150 leaves 20 spare; do not raise the per-read figure to "fix" this without measuring retries over more nights.
 - **Alerts wait for ten reads** (`settings.MONITOR_MIN_READS`); the spec names the thresholds and a 20-read window but no minimum.
 - **Not built here, by the build order:** official records (M6), followed names, the evaluation reads, the investor feed. Their fields are written empty.
+
+**Decided at milestone 6 (2026-12-30), from the first live records run (`data/second_opinion/events/`):**
+
+- **A Federal Register document counts only when the term is in its title or abstract.** The site's search matches full text: on the first run utilities got "Combined Notice of Filings" and chip makers a rule on Syria (39 lines; 17 after the rule). This drops some real ones too, such as a payment rule that names glucose monitors only in its body.
+- **Medicare coverage reads one report, the proposed local decisions.** The national reports carry no comment-close date and link through a `/data/` path, so they are not read.
+- **"Cybersecurity incidents" in the plural is a risk list, not an event** (`flags.REGULATOR_KEYWORDS`): two of three hits on the top 30 were that sentence; the third was a real incident.
+- **Backfill is per source, per ticker, per set of terms.** The first time a source is read for a ticker, or after that ticker's terms change, what is found is "on record before tracking began" and carries no first-seen date. Otherwise adding a term would date an old record today.
+- **A long title is cut at a word and shows "..."**; a title with a trading word ("sale", "sold", "buy") is dropped and the template kept.
+- **A plural "s" is the one variation a term match allows** ("glucose monitor" matches "Glucose Monitors"); the spec's own example needs it.
+- **Raw responses are kept gzipped for 30 days and the live fixtures stay untracked**: the FDA rows carry a contact's name and phone number, which no tracked file may hold. The tracked fixtures are cut down, with those fields removed.
+- **FDA's recall page prefix is allowed** (`settings.RECORD_URL_PREFIXES`), checked live on one record.
+- **CPSC and the insurers' disaster line stay off** (OPEN-QUESTIONS Q11, Q12). Their code and tests are in; the CPSC fixture is written by hand because the source was never called.
