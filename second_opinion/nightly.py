@@ -218,7 +218,7 @@ def insider_block(line) -> dict | None:
             "dropped_small": line.dropped_small}
 
 
-def refresh_code_fields(entry: dict, built, news_line, news_checked: bool, newer) -> dict:
+def refresh_code_fields(entry: dict, built, news_line, news_checked: bool, newer, records=None) -> dict:
     """The fields code owns are set again every night; everything a model wrote stays as frozen."""
     if built is not None:
         entry["flags"], entry["flags_checked"] = built.flags, built.flags_checked
@@ -228,7 +228,8 @@ def refresh_code_fields(entry: dict, built, news_line, news_checked: bool, newer
         entry.setdefault("flags_checked", {})
         entry.setdefault("insider", None)
     entry["news"], entry["news_checked"] = news_line, bool(news_checked)
-    entry["records"], entry["records_checked"] = [], {}          # stage A2 (milestone 6)
+    records = records or {}                                       # stage A2: shown beside the read, never scored
+    entry["records"], entry["records_checked"] = records.get("records") or [], records.get("records_checked") or {}
     entry["newer_filing_since_read"] = newer
     return entry
 
@@ -408,7 +409,7 @@ def plan_lines(selection) -> list[str]:
 
 
 def run(*, dry_run=False, max_calls=None, force=(), client=None, build=None, sec_client=None, news_fetch=None,
-        facts_for=None, top=None, now=None, monotonic=time.monotonic, sleep=time.sleep, argv=(), out=print,
+        events=None, facts_for=None, top=None, now=None, monotonic=time.monotonic, sleep=time.sleep, argv=(), out=print,
         local=None) -> int:
     """One night. Everything that touches the outside world can be handed in; the defaults are the
     real SEC client, the real news fetcher and the real CLI."""
@@ -463,7 +464,8 @@ def run(*, dry_run=False, max_calls=None, force=(), client=None, build=None, sec
             code = EXIT_CRASH
             return code
         code = _night(top, status, run_id, started, t0, dry_run=dry_run, max_calls=max_calls, force=force,
-                      client=client, build=build, sec_client=sec_client, news_fetch=news_fetch, facts_for=facts_for,
+                      client=client, build=build, sec_client=sec_client, news_fetch=news_fetch, events=events,
+                      facts_for=facts_for,
                       now=now, monotonic=monotonic, argv=argv, log=log, local=local)
         return code
     finally:
@@ -484,7 +486,7 @@ def run(*, dry_run=False, max_calls=None, force=(), client=None, build=None, sec
 
 
 def _night(top, status, run_id, started, t0, *, dry_run, max_calls, force, client, build, sec_client, news_fetch,
-           facts_for, now, monotonic, argv, log, local) -> int:
+           events, facts_for, now, monotonic, argv, log, local) -> int:
     from . import edgar, facts as facts_mod
     as_of = f"{started.astimezone():%Y-%m-%d}"
     rows = top["rows"]
@@ -523,6 +525,26 @@ def _night(top, status, run_id, started, t0, *, dry_run, max_calls, force, clien
         status["sec_refusals"] = int(bool(getattr(sec_client, "stopped_early", None)))
     if stopped == "sec_refused":
         log("ATTENTION - SECOND OPINION: SEC refused the requests; the rest of the night reads the cache only")
+
+    # A2: official records. No model; its own 120-second budget; a failed source is "not checked".
+    records, events_log = {}, {"requests": 0, "refusals": 0, "new": 0, "merged": 0, "shown": 0, "not_checked": []}
+    if not dry_run:
+        if events is None:
+            from .events import run as events_run
+            events = events_run.run
+        try:
+            got = events([r["ticker"] for r in rows], as_of=as_of, now_utc=_iso(now()),
+                         flags_by_ticker={t: b.flags for t, b in builds.items() if b is not None},
+                         filings_by_ticker={t: getattr(b.selection, "visible", None) or []
+                                            for t, b in builds.items() if b is not None}, log=log)
+            records, events_log = got["by_ticker"], got["log"]
+        except Exception as e:  # noqa: BLE001 - records are context; they never end the night
+            log(f"official records: stage failed ({type(e).__name__})")
+            events_log["not_checked"] = ["stage"]
+        status["events_requests"] = events_log.get("requests", 0)
+        status["events_not_checked"] = list(events_log.get("not_checked") or [])
+        log(f"Official records: {events_log.get('requests', 0)} requests, {events_log.get('new', 0)} new, "
+            f"{events_log.get('shown', 0)} lines; not checked: {', '.join(events_log.get('not_checked') or []) or 'none'}")
 
     # C: headlines. No model.
     fetcher = None
@@ -632,7 +654,7 @@ def _night(top, status, run_id, started, t0, *, dry_run, max_calls, force, clien
         old = last[t] if (last[t] or {}).get("vintage") != b.vintage else None
         entry["previous"] = previous_block(old)
         entry["call_dir"] = f"runs/{run_id}/calls/{t}"
-        refresh_code_fields(entry, b, None, False, None)
+        refresh_code_fields(entry, b, None, False, None, records.get(t))
         path = stages.freeze(result, pack_sha256=prompting.sha256_text(b.pack.text), written_at_utc=_iso(now()))
         frozen = _load(path)
         if frozen is not None and "material" not in frozen:
@@ -673,7 +695,7 @@ def _night(top, status, run_id, started, t0, *, dry_run, max_calls, force, clien
                 if state == "failed":
                     entry["reason"] = failed.get(t, "build: failed")
                 newer = None
-        names[t] = refresh_code_fields(entry, b, line, checked, newer)
+        names[t] = refresh_code_fields(entry, b, line, checked, newer, records.get(t))
 
     made = getattr(client, "calls", 0)                # the client's own count sees a read a hard stop cut short
     made = len(made) if isinstance(made, list) else int(made or 0)
@@ -709,7 +731,7 @@ def _night(top, status, run_id, started, t0, *, dry_run, max_calls, force, clien
         "news": {"requests": status["news_requests"], "headlines": n_headlines, "screened": n_screened,
                  "not_checked": [t for t, h in headlines.items() if h is None]},
         "falsifiers": fals, "monitors_night": monitors,
-        "events": {"requests": 0, "refusals": 0, "new": 0, "merged": 0, "shown": 0, "not_checked": []},
+        "events": events_log,
         "alerts": alerts,
     }
     atomic.write_json_atomic(paths.RUNS_DIR / run_id / "run.json", run_json)

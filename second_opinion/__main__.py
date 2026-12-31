@@ -271,6 +271,51 @@ def _cmd_nightly(args) -> int:
     return nightly.run(dry_run=args.dry_run, max_calls=args.max_calls, force=force, argv=sys.argv[1:])
 
 
+def _cmd_events(args) -> int:
+    """Stage A2 alone: every "Official records" line it would show. No model call."""
+    from datetime import datetime, timezone
+    from . import edgar, nightly
+    from .events import lines, run as events_run
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    top = nightly.read_top_list(sleep=lambda s: None, log=print)
+    if top is None:
+        print("The published top list could not be read.")
+        return 1
+    wanted = [t.strip().upper() for t in (args.tickers or "").split(",") if t.strip()]
+    tickers = wanted or [r["ticker"] for r in top["rows"]]
+    now = datetime.now(timezone.utc)
+    as_of = f"{now.astimezone():%Y-%m-%d}"
+    build = nightly._default_build(edgar.Client())
+    flags, filings = {}, {}
+    for t in tickers:                               # the 8-K scan reads the flags the pack build already made
+        try:
+            b = build(t, as_of)
+            flags[t], filings[t] = b.flags, getattr(b.selection, "visible", None) or []
+        except Exception as e:  # noqa: BLE001
+            print(f"{t}: filings not built ({type(e).__name__})")
+    got = events_run.run(tickers, as_of=as_of, now_utc=now.strftime("%Y-%m-%dT%H:%M:%SZ"), flags_by_ticker=flags,
+                         filings_by_ticker=filings, save_fixtures=args.save_fixtures, log=print)
+    for t in tickers:
+        v = got["by_ticker"][t]
+        if v["records_line"]:
+            print(f"{t}: {v['records_line']}")
+        for r in v["records"]:
+            print(f"{t}: {r['text']}" + (f"\n      {r['url']}" if r["url"] else "\n      (no link)"))
+        off = sorted(s for s, state in v["records_checked"].items() if state == "not_checked")
+        if off:
+            print(f"{t}: not checked tonight: {', '.join(off)}")
+    log = got["log"]
+    clause = lines.coverage_clause(got["by_ticker"])
+    print(f"{log['requests']} requests in {log['seconds']}s, {log['refusals']} refused; {log['new']} new records, "
+          f"{log['merged']} merged, {log['shown']} lines" + (f"; {clause}" if clause else ""))
+    for host, h in sorted(log["hosts"].items()):
+        print(f"  {host}: {h['requests']} requests, {h['refusals']} refused, {h['bytes']:,} bytes")
+    for s, why in sorted(log["reasons"].items()):
+        print(f"  {s}: not checked ({why})")
+    return 0
+
+
 def _cmd_falsifiers(args) -> int:
     """Stored "would be wrong if" tests and how each stands. No calls."""
     from . import falsifiers
@@ -371,6 +416,10 @@ def main(argv=None) -> int:
     p.add_argument("--max-calls", type=int, help="lower the night's call cap")
     p.add_argument("--force", help="comma-separated tickers to read whatever the rules say")
     p.set_defaults(func=_cmd_nightly)
+    p = sub.add_parser("events", help="official records alone: every line it would show; no model call")
+    p.add_argument("--tickers", help="comma-separated tickers; default tonight's top 30")
+    p.add_argument("--save-fixtures", help="a folder to keep the raw agency responses in")
+    p.set_defaults(func=_cmd_events)
     p = sub.add_parser("falsifiers", help="stored falsifiers and their resolution")
     p.add_argument("--ticker")
     p.set_defaults(func=_cmd_falsifiers)

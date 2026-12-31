@@ -15,6 +15,7 @@ def dirs(tmp_path, monkeypatch):
     """Point every path the night writes at ``tmp_path``."""
     data = tmp_path / "so"
     for name, value in (("DATA_DIR", data), ("LATEST", data / "latest.json"), ("STATUS_DIR", data / "status"),
+                        ("EVENTS_DIR", data / "events"),
                         ("CACHE_DIR", data / "cache"), ("VINTAGES_DIR", data / "vintages"),
                         ("RUNS_DIR", data / "runs"), ("USAGE_MARKER", tmp_path / "logs" / ".usage-limited"),
                         ("LOCK", tmp_path / "logs" / ".second-opinion.lock")):
@@ -54,6 +55,7 @@ class Night:
         self.client = llm.FakeClient(answers(b, self.tickers, over))
         self.headlines = headlines or {}
         self.news_asked = []
+        self.events_asked, self.records = [], {}
         self.out = []
 
     def build(self, ticker, as_of, previous_metrics=None):
@@ -62,12 +64,19 @@ class Night:
             raise got
         return got
 
+    def events(self, tickers, **kw):
+        """Stage A2 with nothing found; a test that wants records sets ``self.records``."""
+        self.events_asked.append((list(tickers), kw))
+        return {"by_ticker": {t: dict(self.records.get(t) or {"records": [], "records_checked": {}}) for t in tickers},
+                "log": {"requests": 0, "refusals": 0, "new": 0, "merged": 0, "shown": 0, "not_checked": []}}
+
     def fetch(self, ticker, company):
         self.news_asked.append(ticker)
         return self.headlines.get(ticker, [])
 
     def run(self, **kw):
         args = dict(client=self.client, build=self.build, news_fetch=self.fetch, facts_for=lambda t: None,
+                    events=self.events,
                     top=top(self.tickers), now=lambda: self.now, out=self.out.append, local={}, sleep=lambda s: None)
         args.update(kw)
         return nightly.run(**args)
