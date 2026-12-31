@@ -17549,3 +17549,29 @@ Owner said: "keep going, do whatever you need to do", in reply to "go ahead with
 
 ### Next
 Milestone 7 (the scheduled task) changes `scripts/register-tasks.ps1` and needs the owner's word said outright. Milestones 8 on (the payload and the view) do not.
+
+## 2026-12-31 (owner-run, 08:25 on) - The second opinion, milestone 7: the scheduled task, registered; on branch `second-opinion` (not pushed, not merged)
+
+Owner said: "keep going, do whatever you need to do. you may start a scheduled task if you want and think it would be helpful". Read as: milestone 7, and leave to register its task. Still no push, no merge, `PUBLISH_VIEW` `False`, track I not started. No model call was made.
+
+**Health (rule 8, all five):** last code session ran? **yes** (`logs/nightly-2026-12-31_060000.log`, completed). Data loop published? **yes** (`logs/datarun-2026-12-31_020000.log`, HEALTH: PASS). Evidence base at `1m`: **79 rows, newest 2026-11-30 (31 days, bound 40), 7 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, the Factor Lab** (opened 2026-10-12, 80 days; last advanced 13 days ago, bound 21); also open 0.14 (78 days). Shipped to readers, last 7 days: **3 commits, 5 methodology changes** (this branch ships nothing to readers).
+**Tests:** before **5,439 passed, 13 skipped, 0 failed**; after **5,456 passed, 13 skipped, 0 failed**.
+
+### Did
+1. **`scripts/refresh-second-opinion.ps1`** - the quote refresh's shape: no lock, no git command but `git status --porcelain`, logs to `logs/second-opinion-<stamp>.log`, always exits 0, `-MaxCalls` for a smoke run.
+2. **`scripts/register-tasks.ps1`** - the seventh task, `Screener Second Opinion`, 21:15 Sunday to Thursday, 3-hour limit, no logon trigger, no catch-up; and `-Only <name>`.
+3. **Smoke run** (`-MaxCalls 1`, too small for a read to start): 3 minutes, 0 calls, 3 reads carried, records 19 requests and 0 new, exit 0.
+4. **Registered and read back** (rule 11): `Screener Second Opinion  Ready  next=12/31/2026 9:15 PM`; the other six tasks still point at the main checkout.
+
+### Why it was worth starting now
+27 of the top 30 have no read yet and about 8 fit a night; records only get a first-seen date on a night after the first; the news source may answer on another night. None of that accrues without the task.
+
+### What it costs
+Up to 130 model calls a night from the owner's subscription quota, shared with the code sessions. It stands down for 24 hours after a usage limit. To stop it: `Disable-ScheduledTask -TaskName "Screener Second Opinion"`.
+
+### Set aside
+- **The first night's log, status file, calls and monitors** (the build order's "show the owner"): the first run is tonight at 21:15. The next session reads `logs/second-opinion-*.log` in the worktree and reports them.
+- **The task points at the worktree** (`.claude/worktrees/second-opinion`). If the worktree is removed the task fails harmlessly with a missing file. After the merge: `register-tasks.ps1` from the main checkout, and copy `data/second_opinion/` across.
+
+### Next
+Milestone 8: the payload file, the generator and every list that names it.

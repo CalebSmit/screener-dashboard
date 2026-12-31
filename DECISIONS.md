@@ -1681,3 +1681,9 @@ checked against the filing text and each number against the cited source before 
 - **Raw responses are kept gzipped for 30 days and the live fixtures stay untracked**: the FDA rows carry a contact's name and phone number, which no tracked file may hold. The tracked fixtures are cut down, with those fields removed.
 - **FDA's recall page prefix is allowed** (`settings.RECORD_URL_PREFIXES`), checked live on one record.
 - **CPSC and the insurers' disaster line stay off** (OPEN-QUESTIONS Q11, Q12). Their code and tests are in; the CPSC fixture is written by hand because the source was never called.
+
+**Decided at milestone 7 (2026-12-31):**
+
+- **The task is registered from the worktree, alone** (`register-tasks.ps1 -Only "Screener Second Opinion"`). The branch is not merged, so the main checkout has no script to point at; without `-Only` the worktree's copy would have re-pointed all six loops at the worktree. Read back after registering: the other six still name the main checkout.
+- **In a linked worktree the runner reads the main checkout's published page** (`SO_SHARED_ROOT`, set by the script from the `.git` file). The worktree's own `dashboard_data.js` is as old as the branch.
+- **After the merge:** run `register-tasks.ps1` from the main checkout, and copy `data/second_opinion/` from the worktree (with `cp -rp`) so the reads and the first-seen dates carry over.
