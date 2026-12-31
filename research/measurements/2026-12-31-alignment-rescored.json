@@ -1,0 +1,125 @@
+{
+ "run": "ed9891f4c920",
+ "as_of": "2026-12-31",
+ "metrics_changed_for": [
+  "A",
+  "ADI",
+  "AMAT",
+  "AVGO",
+  "BDX",
+  "CIEN",
+  "CLX",
+  "COO",
+  "COR",
+  "DE",
+  "HPE",
+  "HPQ",
+  "HRL",
+  "J",
+  "KEYS",
+  "NDSN",
+  "RJF",
+  "SNPS"
+ ],
+ "ranks_old_rule_to_rule": {
+  "A": [
+   364,
+   371
+  ],
+  "ADI": [
+   285,
+   289
+  ],
+  "AMAT": [
+   267,
+   277
+  ],
+  "AVGO": [
+   381,
+   379
+  ],
+  "BDX": [
+   341,
+   341
+  ],
+  "CIEN": [
+   417,
+   422
+  ],
+  "CLX": [
+   434,
+   431
+  ],
+  "COO": [
+   447,
+   447
+  ],
+  "COR": [
+   290,
+   247
+  ],
+  "DE": [
+   469,
+   474
+  ],
+  "HPE": [
+   89,
+   111
+  ],
+  "HPQ": [
+   25,
+   35
+  ],
+  "HRL": [
+   407,
+   401
+  ],
+  "J": [
+   315,
+   326
+  ],
+  "KEYS": [
+   118,
+   124
+  ],
+  "NDSN": [
+   79,
+   87
+  ],
+  "RJF": [
+   239,
+   234
+  ],
+  "SNPS": [
+   387,
+   400
+  ]
+ },
+ "spearman_composites": 0.99982,
+ "stocks_whose_rank_moved": 237,
+ "max_rank_move": 43,
+ "top25_changed": [
+  "HPQ",
+  "TRV"
+ ],
+ "exposure_old_rule": {
+  "valuation": 0.5939,
+  "quality": 0.5982,
+  "growth": -0.0419,
+  "momentum": 0.3938,
+  "risk": 0.3236,
+  "revisions": 0.2743,
+  "size": 0.1568,
+  "investment": 0.2552
+ },
+ "exposure_rule": {
+  "valuation": 0.5949,
+  "quality": 0.5971,
+  "growth": -0.0425,
+  "momentum": 0.3927,
+  "risk": 0.3246,
+  "revisions": 0.2726,
+  "size": 0.1562,
+  "investment": 0.2542
+ }
+}

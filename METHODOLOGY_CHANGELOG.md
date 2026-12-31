@@ -6348,3 +6348,23 @@ inputs (`2026-12-30-year-alignment-effect.py`). Fails -> revert this entry.
 **Rollback:** revert the commit; `VERSION_TAG` back to `:3`. A record without `_stmt_date_annual` (a
 fetch made before this entry) is read as before, so a rollback needs no refetch.
 
+
+**Checked on the first run under it (2026-12-31 06:00 session, run `ed9891f4c920`, the 12-31 02:00 page):
+the pre-written criterion is met.** (1) The run's state names `other_year` 17 + `no_year` 1 (CLX), and
+`2026-12-30-yahoo-annual-column-dates.py --all` run at 06:15 that day shows exactly the same 18 more than
+10 days apart (501 of 503 with both dates; HONA and VYLR have none). (2) Wiring the run's own raw fetch
+with and without `_stmt_date_annual` (`research/measurements/2026-12-31-alignment-first-run.py`, which asks
+Yahoo for nothing and so reproduces from the run folder): the fiscal-year fields move for exactly those 18,
+no twelve-month or quarter field moves, and no stock outside the 18 has a different Beneish, F-score,
+3-year growth, revenue growth or operating leverage; the 18 as scored in the run equal the rule's
+metrics. Not reverted.
+
+**Exposure shift, on one closing session** (`research/measurements/2026-12-31-alignment-rescored.py` /
+`.json`: the 12-31 run re-scored offline under the old rule, the 12-22 XOM rescoring's method; both
+controls pass - every revenue-reading metric reproduced, every composite and rank reproduced). The run
+before the change read another session, so `scripts/exposure_shift.py` between the 12-30 and 12-31 pages
+would mix the change with a day of markets; this holds everything else fixed. Composite against each
+category, old rule -> rule: growth **-0.0419 -> -0.0425**, valuation +0.594 -> +0.595, quality +0.598 ->
++0.597, momentum +0.394 -> +0.393, risk, revisions, size, investment each within 0.002. Ranking Spearman
+0.99982; 237 stocks' ranks move, by at most 43 (COR 290 -> 247); among the 18, HPE 89 -> 111, HPQ 25 -> 35,
+SNPS 387 -> 400, NDSN 79 -> 87. Top 25: HPQ out, TRV in. Read: no step in the brief's daily lean series.
