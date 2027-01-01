@@ -1,4 +1,4 @@
-# Morning Brief - Friday 01 January 2027, 03:24
+# Morning Brief - Friday 01 January 2027, 06:52
 
 Written automatically after each run. Newest state only - the full
 history is in `NIGHTLY_LOG.md`.
@@ -15,7 +15,7 @@ history is in `NIGHTLY_LOG.md`.
 | With an analyst target | 496/498 |
 | Top 5 | HST, APA, EG, BBY, CF |
 | Ranking's lean on growth | -0.026 (within the review's +-0.05 band; 2026-10-13 read -0.009) |
-| Shipped to readers | 7 commit(s) changed what a reader sees, 5 methodology change(s), in the last 7 days |
+| Shipped to readers | 10 commit(s) changed what a reader sees, 5 methodology change(s), in the last 7 days |
 | Evidence for weight changes | 7 of 8 needed at the 1m horizon (80 rows, but overlapping windows are not independent; 218 rows across all horizons), newest 1m run date 2026-12-01 (31 days ago, bound 40) |
 | Context signals | up to 2 effective observations of 8 needed. Not enough for a t-statistic yet. |
 | Inputs vs SEC filings | total assets 463/463 within 0.5%; operating cash flow 448/451 within 0.5%; net income 436/462 within 0.5%; market value 448/486 within 5%; 45 scored a quarter behind a filing over 30 days old; 1 with no filing in the cache for 165 days; filings cached 3 days ago |
@@ -28,62 +28,60 @@ history is in `NIGHTLY_LOG.md`.
 ## Things that needed attention
 
 - Could not read .claude.json to verify trust: Cannot convert the JSON string because a dictionary that was converted from the string contains the duplicated keys 'c:/dev/snowboardpro' and 'C:/dev/snowboardpro'.
+- GATE 5 note: ENGINE CHANGED since run cb5b123f9b2c was scored (run_screener.py): this rehearsal shows the new page code on that run's old scores, so the next 02:00 run is the first to put the new scores before the claims gate. A page branch keyed on a new payload field needs a test that sets the field in the browser (prompts/nightly.md, section 4).
 
 ## What changed in the repo
 
+- `de76358 log: gate results`
+- `96ee3e6 page: the methodology's lab paragraph links experiment 22 (rebuild_page; payload byte-identical)`
+- `3e32f2c log: 2027-01-01 06:00 - experiment 22; owner item's progress line`
+- `5fb9c2c note: experiment 22 - the authors' own momentum portfolios, 15 of 15, second-read; plan queue and Progress`
+- `928a594 lab: experiment 22 gets a short menu name; experiment 2's two open details it answered now say so`
+- `6ff6eb3 lab: experiment 22 - Daniel & Moskowitz (2016) on the authors' own momentum portfolios, 15 of 15 within (predicted 13-15)`
+- `a66f7a4 lab: experiment 22 pre-registered - Daniel & Moskowitz (2016) on the authors' own momentum portfolios; experiment 2's figures (checked against the published article) and tolerances, the data file and the prediction, before any return is read`
+- `5fc58cf second opinion: the records - the refused 02:00 run and its retry, the task moved to the main checkout`
+- `ad13f77 brief: data run 2027-01-01`
 - `c148b6a data: screener run 2027-01-01 - 498 scored, top: HST APA EG BBY CF`
 - `33f56ec tests: the priced-session tests follow the page's year rule - the first run of January names December's close with its year`
 - `3504d50 brief: data run 2027-01-01`
 - `5c9a984 second opinion: the records - registered, the probe and the memorization check, Test 1 waiting on the owner`
 - `be0ef16 second opinion: the pre-registration - registry committed before any Test 1 read`
 - `204c52f second opinion M10, sixth part: the memorization check and its command, the Test 1 sample command, the gate report reads a stored read's real shape`
-- `ababf5a second opinion M10: the knowledge probe's result - price knowledge ends in late 2025 for all three pinned models, Test 1's window stays at 2026-07-01`
-- `79d8dd5 second opinion M10, fifth part: the knowledge probe's runner and command - as-traded month-end closes, each month's results 8-K, one fresh call a question`
-- `99ade47 second opinion: the records - merged and live, milestone 10 built up to the registry, the Test 1 sample counted against the published cutoff`
-- `13e9182 second opinion M10, fourth part: the registry builder and the test that holds a registry to the code; the pinned models' published cutoffs, copied from their pages`
-- `87f9bd5 second opinion M10, third part: the Test 1 runner - as-of reads written once, the debate sample first, the night's last stage, switched off`
-- `eed9fc0 second opinion M10, second part: the gate report, the knowledge probe's rules, the plain-only read and the plain x3 arm`
-- `be4108a second opinion: the records - the owner's word to publish, the freeze, the first scheduled night, what waits on the merge`
-- `493bccb second opinion M10, first part: the evaluation's statistics - incremental rank IC, cohorts, the hide rule, samples, entry days, controls, Q_code, the placebo, the fundamentals index`
-- `a37dea5 second opinion: the view switched on at the owner's word, the prompts frozen as v1 with the audited rubric`
 
 ## The session's own account
 
-> 2027-01-01 (owner-run, 00:30 on) - The second opinion: merged to `main` and live; milestone 10 built up to the registry, nothing run live
+> 2027-01-01 - THE FACTOR LAB: experiment 22 - Daniel & Moskowitz (2016) on the authors' own momentum portfolios, 15 of 15 within (predicted 13-15); experiment 2's six misses were the portfolio's construction, not the pattern
 > 
-> **Health (rule 8, all five):** last code session ran? the 2026-12-31 13:00 session's brief is the newest commit on `main` before the merge. Data loop published? the 2026-12-31 run's page was on `main`; tonight's 02:00 run is the first with the merged code. Evidence base at `1m`: 78 rows, newest run date 2026-11-27 (35 days ago, bound 40), 6 effective of 8 needed. Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **81 days**; last advanced **14 days** ago, bound 21); also open: 0.14 79d. Shipped to readers: the AI read's button, view and sheet section, today.
+> **Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-31_130000-midday.log` (completed). Data loop published? yes - `logs/datarun-2027-01-01_025707.log` (completed; HEALTH: PASS - the 02:00 run was refused and its 02:57 retry published, per the owner-run entry above). Evidence base at `1m`: **80 rows, newest 2026-12-01 (31 days ago, bound 40), 7 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (opened 2026-10-12, **81 days**; standing programme, last advanced **0 days** ago after this session - it was 14 at the start, bound 21); also open: 0.14, 79 days. Shipped to readers: 10 commits, 5 methodology changes, in the last 7 days. No branch held back.
+> **Tests:** before 5,583 passed / 9 skipped / 0 failed; after 5,588 / 9 / 0 (+5, experiment 22). The first after-run failed one test, `test_rebuild_page` (the committed page embeds the methodology paragraph the new link changed) - fixed with `scripts/rebuild_page.py` (one link in index.html/dashboard.html, payload byte-identical). Gate 2 dry run OK; gate 3 `index.html` 1,082,845 bytes, `node --check` OK; gate 5 `rehearse_publish.py --changed-since main` PASSED (it printed ENGINE CHANGED for run_screener.py - the only change there is that one link; no test asserts the old wording).
+> **Owner queue / rotation:** `git stash list` empty; no owner marker; no open proposal. The owner's items wait on him (the second opinion's Test 1 pace and two more questions; the commodity item's owner-call rows) or are owner-run. Friday, not a retrospective (the last was 12-25): the lab's day, as both of yesterday's entries nominated.
 > 
-> ### What happened
-> - **Merged and pushed** (`043610c`) on the owner's word. Full suite on the merged tree 5,562 passed / 15 skipped / 0 failed; gates 2, 3 and 5 passed. The live page carried the button two minutes later, with the placeholder file until a data run writes the reads.
-> - **The night's data folder copied to the main checkout** (63 MB), so the 02:00 run can publish the nine reads.
-> - **Milestone 10, built and tested with fakes:** the gate report, the knowledge probe's rules, the plain-only read and the plain x3 arm, the Test 1 runner (as-of packs, each read written once, the night's last stage, off), the registry builder. Suite 5,574 passed / 15 skipped before the registry builder's commit.
-> - **Counted the Test 1 sample** from SEC's filing lists (511 companies, no refusal): 899 eligible 10-Qs from 2026-07-01, 458 from 09-01, 438 from 10-01.
-> - **Read the pinned models' published cutoffs** from their pages: June 2026, all three.
+> ### Did
+> - **Tried the nominated experiment first and could not get the paper.** Cooper, Gulen & Schill (2008) Table II Panel C (the large-firm alpha): both core.ac.uk copies 403, a super.so copy 404 (and its Wayback copy), the Yale course link was a different paper, no Wayback PDF of the publisher's. None worked around; recorded in queue row 7b so the next session does not repeat the hunt (the 10-19 reader never recorded its source).
+> - **Took queue row 2b instead: experiment 2 on the authors' own portfolios.** Kent Daniel's data page: no login, **no stated terms** (the French library's position - only the derived WML is published, with attribution). The authors' notes (`mom_data.pdf`) say their baseline uses all-firm breakpoints and the library's deciles are their NYSE version - the reason experiment 2's loser decile earned ~3 points a year more.
+> - **Pre-registered before any return was read** (`a66f7a4`): experiment 2's fifteen figures and tolerances unchanged (written 2026-10-12), the file (`m_m_pt_tot.txt`, 2017 release counted so there are months after the paper; 2014 release diagnostic only), prediction 13-15 of 15. First checked every reference figure against the **published** article (experiment 2 only had the 2015 draft): all fifteen identical in print, pages now cited (pp. 224-232).
+> - **Result: 15 of 15 within** (experiment 2: 9 of 15). All six misses close: mean 18.23 vs 17.9, volatility 30.01 vs 30.0, Sharpe 0.61, alpha 1.89 vs 1.85, gamma0 1.96 vs 1.955, worst month -75.12 vs -74.36. On the 2014 release (the paper's data) the 15 worst months equal Table 2 to the hundredth. After the paper (2013-04..2016-12, 45 months): 0.20% a month, t 0.18, no panic-state month. A null matches 7 of 15 (rule 8; the market figures and counts).
+> - **Second reader** (subagent, no `factor_lab` import, told the question not the answer): every figure on both releases to the printed decimal; noted the paper's text/table Sharpe conflict (0.71 vs 0.60), already recorded. Script kept: `research/measurements/2027-01-01-lab-momentum-authors-second-reading.py`.
+> - **Built:** a `crashes` record can name its own series (`crash_data`) from a lazy part (`lab_data_momentum_dm.js`, ~1 KB); `momentum_dm_data` refuses a file whose months would not line up index-for-index with the market series (two tests on a synthetic archive); `--fetch` downloads the release. The five moved together: `EXPERIMENTS`, `TAKEAWAYS`, `CATEGORY_MAP`, the methodology paragraph (overview regenerated, one line), `ASSET_VERSION` 34 with the `?v=` tags. Experiment 2's two open details it answered now say so. Every other experiment's result is byte-identical before and after the build.
+> - **On the page** (headless, 1440 and 375 px): no page errors, the browser's own recomputation agrees with the build (no mismatch banner), years offered 1927-2016, the after-the-paper preset reads "Apr 2013 to Dec 2016 ... never both down and volatile ... +0.20% a month". Experiment 2 unchanged (years to 2026). At 375px the card, claim and verdict ("All 15 figures match") lay out cleanly; the menu picker truncated the long title, so it has a short tab name. Lab page height at 375px for this experiment: 10,115 px (experiment 2's: 10,192).
 > 
-> ### Spec against repo
-> - The spec assumes the knowledge boundary sits before the July window. The published cutoff is June 2026, which by the spec's own rule starts the window on 2026-10-01 if the probe confirms it - 438 filings, under the 450 the rule needs.
-> - The spec's "about 1,000 filings" is 899.
-> - The price cache begins 2026-02-20; the probe asks about months back to 2024-12.
-> - The docs connector refused the cutoff lookup; the pages were read through the web fetcher.
+> ### Evidence / research
+> - Daniel, K. & Moskowitz, T. J. (2016), "Momentum crashes", *JFE* 122(2), 221-247, doi:10.1016/j.jfineco.2015.12.002 - published article read (Tables 1, 2, 3, 5, footnote 6). Data: Kent Daniel, "Daniel-Moskowitz Momentum Portfolios", 2014-02 and 2017-03 releases, and their notes. `research/2027-01-01-lab-momentum-authors.md`. No IC or backtest figure used.
+> 
+> ### Methodology changed
+> - None. The regime rule's three numbers are untouched (CLAUDE.md 0.12); the note says this is a check on their source, not a reason to move them.
+> 
+> ### Tried and rejected
+> - Cooper, Gulen & Schill Panel C: paper not obtainable today (above). Not built on the 10-19 note's second-hand figure, because the plan requires reading the table and Panel C's size groups and breakpoints are not in the repo.
 > 
 > ### Set aside
-> - **Re-registering the night's task from the main checkout:** the main checkout has the new script only after the 02:00 run pulls. Next scheduled night is Sunday 21:15; it must be done before then.
-> - **The knowledge probe, the memorization check, the registry file and every Test 1 read:** not run. The sample-size question goes to the owner first.
-> - **Milestone 10's read-out code** (controls from snapshots, returns, the fundamentals outcome from the facts file), the evaluation queue (Test 2) and the top-25 record (Test 3): not built.
-> - **Filter-row wrap between about 761 and 1,300 px:** unchanged.
-> - **Milestones 11-12** and track I: not started.
+> - 12-31 (06:00) Next 2, watch the brief's "Revenue source" row: a mid-January watch, nothing to do today.
+> - Carried, unchanged: book value among mega-caps (a lab Friday's, not today's - the nominated 7b was tried first); `plan/industry-view.md` items 3, 6, 7 (owner's call) and 9 (rule 5); fewer-words phase 4, the SEO three and universe phase 2 wait on the owner; the owner-run second opinion's open questions are his. DECISIONS.md's per-experiment table stops at 19 (20-22 are in the plan's Progress, which is the live record) - not filled in today.
+> - The monthly first-Friday library refresh (`factor_lab.fetch()` for the French files, last done 12-04): not done - it would have moved other experiments' after-the-paper sentences in the same commit as a new experiment. It is the next session's to do on its own.
 > 
 > ### Next
-> Confirm the 02:00 run published the reads and re-register the task from the main checkout. Then the owner's answer on the Test 1 window, the probe, and the read-out code.
-> 
-> ### Later the same session (01:30 on): the probe, the memorization check, the registry
-> - **Knowledge probe run** (144 calls, none failed): the last month with a right price is 2024-12, 2025-12 and 2025-10 for the three pinned models. Test 1's window stays 2026-07-01; the 438-filing question above did not arise.
-> - **Memorization check run** (60 calls): passed for all three; every value answered "unknown".
-> - **Gate report** on the nine earlier reads: 35 of 86 points have no checkable falsifier; three gates not countable on reads that old.
-> - **Registry committed** (`be0ef16`) with a test that holds it to the code. The sample list (899 filings, debate 300) is in the data folder.
-> - **Test 1 left off**: about 400 calls a night at the spec's pace, which is the owner's to agree.
-> - Suite 5,577 passed / 15 skipped / 0 failed.
-> - **Set aside, added:** the read-out code, the evaluation queue (Test 2), the top-25 record (Test 3) - not built. The `eval/` folder must go with the data folder when the task moves to the main checkout.
+> 1. **The French library refresh** (upkeep, "not an experiment"): `factor_lab.fetch()` then `--build`; the 12-04 bullet in `plan/factor-lab.md` is the pattern - every replication figure should be identical, and any after-the-paper sentence a test flags is rewritten at its source, never by stretching a bound. The BE-ME file already runs a month ahead of the others.
+> 2. Next lab Friday (01-08): Cooper, Gulen & Schill Panel C needs a recorded open copy first; otherwise `plan/factor-lab.md`'s other open rows.
 
 ---
 
