@@ -1512,9 +1512,9 @@ EXPERIMENTS = [
             "The paper's portfolio earns about three points a year more, and every figure built on "
             "that average sits outside its tolerance for that reason, not because the pattern "
             "differs. The authors publish their own portfolio returns on Kent Daniel's website; "
-            "rerunning on those is the next check.",
-            "The reference figures were read from the authors' 2015 draft. The published article's "
-            "tables have not been read here.",
+            "experiment 22 reruns this one on those, and all fifteen figures are within.",
+            "The reference figures were read from the authors' 2015 draft. Experiment 22 checked all "
+            "fifteen against the published article: none differs.",
             "The paper's text gives momentum's Sharpe ratio as 0.71 while its Table 1 gives 0.60. "
             "The table's own mean and volatility (17.9 / 30.0) give 0.60, which is used.",
             "The library's market file begins in July 1926, so for months before July 1928 the "
@@ -3657,6 +3657,7 @@ MOMENTUM_CRASHES_AUTHORS = {
     "crash_data": "momentum_dm",
     "topic": "Momentum",
     "title": "Momentum crashes, on the authors' own portfolios",
+    "tab": "Crashes, the authors' data",
     "paper": {
         "authors": "Kent Daniel and Tobias J. Moskowitz",
         "year": 2016,
