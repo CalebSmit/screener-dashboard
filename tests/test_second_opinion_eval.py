@@ -162,3 +162,52 @@ def test_up_down_split_recomputes_cohorts():
         assert sizes.min() >= 15 and sizes.sum() == len(half)
         ranks = p["rows"].groupby("_c")["_rq"].agg(["min", "max"])
         assert (ranks["min"] > 0).all() and (ranks["max"] < 1).all()                        # ranked inside the half
+
+
+def _stored(chars, *, empty=False, filed="2026-11-04", q=0.2):
+    pts = [] if empty else [{"falsifier": {"metric": "operating_margin"}}, {"falsifier": {"metric": "not_checkable"}}]
+    return {"read": {"q": None if empty else q, "filings_read": [{"filed": filed, "period": "quarter ended 2026-09-30"}],
+                     "bull": {"points": pts}, "bear": {"points": []},
+                     "monitors": {"bull_points": 0 if empty else 2, "bear_points": 0}},
+            "measures": {"pack_chars": chars,
+                         "gates": {"advocate.bull": {"total": 5, "kept": 3, "dropped": {"quote_not_found": 1, "advice_word": 1}}},
+                         "support": {"points": {"yes": 2, "partly": 1, "no": 1, "total": 4}, "recheck": {"sent": 1, "dropped": 0}}}}
+
+
+def test_gate_report_by_length_and_age():
+    from second_opinion.evaluation import gate_report
+    reads = ([_stored(50_000 + i, empty=True, filed="2026-10-20") for i in range(4)]       # short: all empty
+             + [_stored(120_000 + i) for i in range(4)] + [_stored(170_000 + i, filed="2026-11-20") for i in range(4)])
+    r = gate_report.report(reads)
+    g = r["gates"]["advocate_gate_empty_both"]
+    assert r["reads"] == 12 and g["unit"] == "read" and g["all"]["share"] == pytest.approx(4 / 12)
+    assert g["by_length"]["low"]["share"] == 1.0 and g["by_length"]["mid"]["share"] == 0.0 and g["by_length"]["high"]["share"] == 0.0
+    assert g["by_age"]["low"]["share"] == 1.0 and g["short_minus_long_points"] == 100.0
+    assert "advocate_gate_empty_both" in r["flagged"] and "min_usable_dims" in r["flagged"]
+    assert "quote_gate" not in r["flagged"] and r["gates"]["quote_gate"]["all"] == {"dropped": 12, "total": 60, "share": 0.2}
+    assert r["gates"]["support_gate"]["all"]["share"] == 0.25 and r["gates"]["words_gate"]["all"]["dropped"] == 12
+    assert r["gates"]["falsifier_gate"]["all"] == {"dropped": 8, "total": 16, "share": 0.5}
+    assert r["lines"] and all("shortest third" in x for x in r["lines"]) and r["length_basis"] == "pack_chars"
+    assert set(r["gates"]) == set(gate_report.GATES)
+    assert gate_report.report([_stored(1), _stored(2)])["flagged"] == []                    # under three reads: no split
+
+
+def test_prior_and_plain_x3_samples():
+    from second_opinion import combine
+    from second_opinion.evaluation import plain
+    from second_opinion.models import DIMENSIONS as D
+    acc = [f"0000{i:06d}-26-{i:06d}" for i in range(1, 901)]
+    debate = sample.debate_sample(acc)
+    assert sample.plain_x3_sample(acc) == debate[:150] and len(debate) == 300       # the prior runs on these 300 only
+    run = lambda *s: {"dimensions": dict(zip(D, s))}                                   # noqa: E731
+    out = plain.x3([run("+1", "0", "-1", "+2", "cannot_assess"), run("+1", "+1", "cannot_assess", "0", "cannot_assess"),
+                    run("0", "+2", "cannot_assess", "+1", "-1")])
+    # three scored: the median; two scored: their mean; one scored: excluded
+    assert out["dims"] == {D[0]: 1.0, D[1]: 1.0, D[2]: None, D[3]: 1.0, D[4]: None} and out["usable_dims"] == 3
+    assert out["q"] == pytest.approx(1.0)
+    two = plain.x3([run("+1", "0", "0", "0", "0"), run("+2", "0", "0", "0", "0")])
+    assert two["dims"][D[0]] == 1.5
+    assert plain.x3([run("+1", "0", "0", "0", "0")])["q"] is None                      # one run scores nothing
+    same = plain.x3([run("+1", "0", "-1", "+2", "0")] * 3)
+    single = combine.q_and_a(combine.single_run(dict(zip(D, (1, 0, -1, 2, 0)))))[0]
+    assert same["q"] == pytest.approx(single)                                          # the same scale as every other Q

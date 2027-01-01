@@ -371,9 +371,11 @@ class Reader:
                 "order": order, "better_supported": better, "a_side": a_side}
 
     # F8
-    def plain(self, findings):
-        order = ordering.judge_order(self.t, self.b.vintage, self.pv, "plain_judge", 1)
-        self.orders["plain_judge"] = order
+    def plain(self, findings, run=1):
+        """The plain judge. Runs 2 and 3 are the plain x3 arm: the same findings, their own rubric order."""
+        label = "plain_judge" if run == 1 else f"plain_judge.{run}"
+        order = ordering.judge_order(self.t, self.b.vintage, self.pv, "plain_judge", run)
+        self.orders[label] = order
         by_id = {f["id"]: f for f in findings}
         user = prompting.fill(prompting.load("plain_judge_user.txt"), dict(
             self.judge_inputs(), FINDINGS="\n".join(render_finding(f) for f in findings),
@@ -384,7 +386,7 @@ class Reader:
                     for w in words.find_banned(ans[d].get("reason") or "", self.names)]
             return hits + [("summary", w) for w in words.find_banned(ans.get("summary") or "", self.names)], []
 
-        ans = self.call("plain_judge", user, context={"labels": set(by_id)}, review=review,
+        ans = self.call(label, user, context={"labels": set(by_id)}, review=review,
                         schema=prompting.schema("plain_judge", order["dims"]))
         scores = {d: combine.run_score(ans, d, by_id) for d in DIMENSIONS}
         return {"dimensions": {d: ans[d]["score"] if scores[d] is not None else "cannot_assess" for d in DIMENSIONS},
@@ -446,7 +448,7 @@ def base_entry(built, state, reason=None) -> dict:
     return out
 
 
-def full_read(built, client, *, bias_check=False, steadiness=False, concurrency=None,
+def full_read(built, client, *, bias_check=False, steadiness=False, plain_x3=False, concurrency=None,
               prompt_version=None, read_at_utc=None, log=None) -> dict:
     """Read one name. Returns ``{"entry", "raw_stage_outputs", "judge_order", "point_maps",
     "stage_log", "measures", "extras"}``; ``entry`` is the per-name entry of ``latest.json``.
@@ -457,13 +459,13 @@ def full_read(built, client, *, bias_check=False, steadiness=False, concurrency=
         return {"entry": base_entry(built, "no_filing_text")}
     r = Reader(built, client, prompt_version=prompt_version, concurrency=concurrency, log=log)
     try:
-        return _read(r, bias_check, steadiness, read_at_utc)
+        return _read(r, bias_check, steadiness, read_at_utc, plain_x3)
     except StageFailed as e:
         return {"entry": base_entry(built, "failed", f"{llm.base_stage(e.label)}: {e.failure}"),
                 "stage_log": r.stage_log, "raw_stage_outputs": r.raw, "failed_stage": e.label}
 
 
-def _read(r: Reader, bias_check: bool, steadiness: bool, read_at_utc) -> dict:
+def _read(r: Reader, bias_check: bool, steadiness: bool, read_at_utc, plain_x3: bool = False) -> dict:
     b, names = r.b, r.names
     # F0 beside F1, then F2
     first = r.together([r.prior] + [(lambda lens=lens: r.lens(lens)) for lens in LENSES])
@@ -514,6 +516,8 @@ def _read(r: Reader, bias_check: bool, steadiness: bool, read_at_utc) -> dict:
 
     # F8
     plain = r.plain(findings) if findings else None
+    if plain_x3 and plain:                        # Test 1's cost-matched arm: two more plain runs (EVALUATION-SPEC 1)
+        extras["plain_x3"] = [plain] + _more_plain(r, findings)
 
     # F9
     q, a, usable = combine.q_and_a(dims)
@@ -570,6 +574,38 @@ def _read(r: Reader, bias_check: bool, steadiness: bool, read_at_utc) -> dict:
             "extras": extras}
 
 
+def _more_plain(r: Reader, findings) -> list:
+    out = []
+    for n in (2, 3):
+        try:
+            out.append(r.plain(findings, run=n))
+        except StageFailed:
+            pass                                  # a failed run is a run not scored; two scored runs still count
+    return out
+
+
+def plain_read(built, client, *, x3=False, concurrency=None, prompt_version=None, log=None) -> dict:
+    """The plain setup alone: three lenses, the lens support check and the plain judge (5 calls; 7 with ``x3``)."""
+    if not built.cik or built.pack is None:
+        return {"plain": None, "reason": "no_filing_text"}
+    r = Reader(built, client, prompt_version=prompt_version, concurrency=concurrency, log=log)
+    try:
+        findings = []
+        for out in r.together([(lambda lens=lens: r.lens(lens)) for lens in LENSES]):
+            for f in out["kept"]:
+                findings.append(dict(f, id=f"L{len(findings) + 1:02d}", lens=out["lens"]))
+        _, findings = r.support([], findings)
+        if not findings:
+            return {"plain": None, "reason": "no_findings", "stage_log": r.stage_log}
+        plain = r.plain(findings)
+        runs = [plain] + (_more_plain(r, findings) if x3 else [])
+        return {"plain": plain, "plain_runs": runs, "judge_order": r.orders, "stage_log": r.stage_log,
+                "raw_stage_outputs": r.raw, "measures": {"gates": r.gate_counts, "support": r.support_counts,
+                                                         "pack_chars": built.pack.chars}}
+    except StageFailed as e:
+        return {"plain": None, "reason": f"{llm.base_stage(e.label)}: {e.failure}", "stage_log": r.stage_log}
+
+
 def _extra(run) -> dict:
     """What the measures need of a judge run, without the points."""
     return {"label": run["label"], "a_side": run["a_side"], "order": run["order"],
@@ -588,5 +624,6 @@ def freeze(result: dict, *, pack_sha256: str, written_at_utc: str, prompt_versio
             "vintage": entry["vintage"], "prompt_version": pv, "pack_sha256": pack_sha256,
             "written_at_utc": written_at_utc, "read": entry,
             "raw_stage_outputs": result.get("raw_stage_outputs"), "judge_order": result.get("judge_order"),
-            "point_maps": result.get("point_maps")})
+            "point_maps": result.get("point_maps"),
+            "measures": result.get("measures")})     # what each gate dropped: the gate report reads it (EVALUATION-SPEC 2.1)
     return path

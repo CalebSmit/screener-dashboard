@@ -341,7 +341,37 @@ def test_the_vintage_file_is_written_once(b, tmp_path, monkeypatch):
     assert path == tmp_path / "vintages" / TICKER / f"{b.vintage}__{settings.PROMPT_VERSION}.json"
     stored = json.loads(path.read_text(encoding="utf-8"))
     assert stored["read"]["q"] == 0.0 and set(stored) == {"vintage", "prompt_version", "pack_sha256", "written_at_utc",
-                                                          "read", "raw_stage_outputs", "judge_order", "point_maps"}
+                                                          "read", "raw_stage_outputs", "judge_order", "point_maps", "measures"}
+    assert set(stored["measures"]) >= {"gates", "support", "pack_chars"}
     out["entry"]["q"] = 9.9
     stages.freeze(out, pack_sha256="other", written_at_utc="later")
     assert json.loads(path.read_text(encoding="utf-8")) == stored           # never rewritten
+
+
+def test_plain_x3_adds_two_plain_runs_with_their_own_rubric_orders(b):
+    over = {f"plain_judge.{n}": so_read.plain_answer({BQ: ("+1", "L01")}) for n in (2, 3)}
+    client = so_read.fake(b, over)
+    out = stages.full_read(b, client, concurrency=1, plain_x3=True)
+    assert so_read.labels(client) == ELEVEN + ["plain_judge.2", "plain_judge.3"]
+    runs = out["extras"]["plain_x3"]
+    same = lambda x, y: x["dimensions"] == y["dimensions"] and x["q"] == y["q"]      # noqa: E731
+    assert len(runs) == 3 and same(runs[0], out["entry"]["plain"]) and runs[1]["dimensions"][BQ] == "+1"
+    for n in (2, 3):
+        sent = so_read.sent(client, f"plain_judge.{n}")
+        assert sent["model_alias"] == settings.MODEL_ALIASES["plain_judge"]
+        assert out["judge_order"][f"plain_judge.{n}"] == ordering.judge_order(TICKER, b.vintage, settings.PROMPT_VERSION, "plain_judge", n)
+    plain_only = stages.full_read(b, so_read.fake(b), concurrency=1)
+    assert "plain_x3" not in plain_only["extras"] and plain_only["entry"] == out["entry"]   # the arm never touches the read
+
+
+def test_the_plain_read_is_five_calls_and_seven_with_x3(b):
+    client = so_read.fake(b)
+    out = stages.plain_read(b, client, concurrency=1)
+    five = [f"lens.{x}" for x in LENSES] + ["support.findings", "plain_judge"]
+    assert so_read.labels(client) == five and out["plain"]["q"] == 0.0 and len(out["plain_runs"]) == 1
+    full = stages.full_read(b, so_read.fake(b), concurrency=1)
+    assert out["plain"]["dimensions"] == full["entry"]["plain"]["dimensions"] and out["plain"]["q"] == full["entry"]["plain"]["q"]                               # a debate read's plain output is the plain setup
+    over = {f"plain_judge.{n}": so_read.plain_answer() for n in (2, 3)}
+    client = so_read.fake(b, over)
+    assert len(stages.plain_read(b, client, concurrency=1, x3=True)["plain_runs"]) == 3
+    assert so_read.labels(client) == five + ["plain_judge.2", "plain_judge.3"]

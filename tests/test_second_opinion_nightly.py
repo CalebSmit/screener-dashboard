@@ -283,7 +283,7 @@ def test_latest_json_shape(b, tmp_path, monkeypatch):
     # the frozen file, the pack sent and the stored falsifiers
     frozen = json.loads(nightly.vintage_path("AAA", b.vintage).read_text(encoding="utf-8"))
     assert set(frozen) == {"vintage", "prompt_version", "pack_sha256", "written_at_utc", "read", "raw_stage_outputs",
-                           "judge_order", "point_maps", "material"}
+                           "judge_order", "point_maps", "material", "measures"}
     assert frozen["read"]["summary"] == entry["summary"] and frozen["material"] == b.material
     assert (paths.RUNS_DIR / latest["run_id"] / "packs" / "AAA.xml").read_text(encoding="utf-8") == b.pack.text
     from second_opinion import falsifiers
