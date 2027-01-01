@@ -25,8 +25,10 @@ Two things still outrank this file, and neither is negotiable:
 ## Open
 
 - **2026-12-29 - A second opinion: a qualitative order beside the quantitative one, for the top 25.**
-  **Milestone 9 built 2026-12-31** (the view, switched off). Waiting on the owner: publish it or not; the five
-  view choices; six rubric anchors whose meaning would change (`DECISIONS.md`, "Decided at milestone 9").
+  **Owner, 2026-12-31 (late): "ya you can publish."** `PUBLISH_VIEW` is `True` on the branch and the prompts are
+  frozen as `v1` with the audited rubric. **Not public until the branch is merged to `main`** - waiting on the
+  owner's word for the merge, which also moves the night's data folder and re-registers its task. Milestone 10's
+  statistics are built; its runner, registry and live steps are not (`DECISIONS.md`, "Decided at the freeze").
   Owner asked for a button that shows a qualitative and a quantitative ranking for the top 25 - *"a
   really good first step"*. His choices of 2026-12-16..17: no API key, run it like the nightly sessions;
   *"bull and bear debate, show it right away"*. The spec is `plan/second-opinion/` (v6, twelve milestones;

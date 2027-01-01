@@ -17638,3 +17638,27 @@ Same session as the two entries above. No model call. `PUBLISH_VIEW` is `False`;
 
 ### Next
 Read tonight's `logs/second-opinion-*.log` in the worktree. Then the owner's answers, or milestone 10.
+
+## 2026-12-31 (owner-run, 23:30 on) - The second opinion: the owner's word to publish, the rubric frozen as v1, milestone 10's statistics; on branch `second-opinion` (not pushed, not merged)
+
+**Health (rule 8, all five):** last code session ran? unknown - no finished code-session log in this worktree's logs/. Data loop published? unknown - no data-run log here. Evidence base at `1m`: 78 rows, newest run date 2026-11-27 (34 days ago, bound 40), 6 effective of 8 needed. Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **80 days**; last advanced **13 days** ago, bound 21); also open: 0.14 78d. Shipped to readers: 2 commits, 2 methodology changes in the last 7 days.
+
+### What happened
+- **The first scheduled night ran at 21:15:** 6 read, 3 carried, 0 failed, 94 calls in 21 minutes, stopped at the call cap. 9 of 25 names had a read by the end of it.
+- **The owner said "ya you can publish."** `PUBLISH_VIEW = True`; the page was rebuilt (`scripts/rebuild_page.py`, payload byte-identical) and now carries the button and the view.
+- **The prompts are frozen as `v1`** with the audited rubric (21 anchors reworded, six of them changing meaning). The nine stored reads are stale; the nights read them again.
+- **Milestone 10, first part:** the incremental rank IC, cohort merging, the hide rule, the sample rules, entry days and forward returns, the controls, `Q_code`, the placebo and the fundamentals index, with 23 tests. No model call, no network.
+
+### Spec against repo
+- A read takes 12-19 calls live, not 11-12: retries count toward the cap. Test 1's call estimate (7,250) is low by about a third.
+- The page-height test compared a page to itself on two font states. It now blocks the web font on both loads.
+
+### Set aside
+- **The merge to `main`** - what makes the view public. It also has to move `data/second_opinion/` out of the worktree and re-register the night's task from `main`. Waiting on the owner's word.
+- **`TRACKED_SINCE`** - set on the day of the merge.
+- **Milestone 10's rest:** the Test 1 runner and as-of packs, the plain x3 arm, the evaluation queue, the track log, the knowledge probe, the memorization check, the gate report, the registry and every live step.
+- **Filter-row wrap between about 761 and 1,300 px:** still one line more than before the button.
+- **Milestones 11-12** and track I: not started.
+
+### Next
+The owner's word on the merge. Then milestone 10's runner and registry; nothing live before the registry is committed.

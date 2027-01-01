@@ -1682,6 +1682,23 @@ checked against the filing text and each number against the cited source before 
 - **FDA's recall page prefix is allowed** (`settings.RECORD_URL_PREFIXES`), checked live on one record.
 - **CPSC and the insurers' disaster line stay off** (OPEN-QUESTIONS Q11, Q12). Their code and tests are in; the CPSC fixture is written by hand because the source was never called.
 
+**Decided at the freeze (2026-12-31, late):**
+
+- **The owner said to publish** ("ya you can publish"). `PUBLISH_VIEW = True`; the committed page carries the button
+  and the view. It reaches readers only when `second-opinion` is merged to `main`, which the owner has not yet
+  directed. `TRACKED_SINCE` stays `None` until that day, so every card keeps "Early read".
+- **The rubric is frozen as `v1`** with all 21 rewrites, the six meaning changes included. Asked about them, the
+  owner answered "do whatever you need to do"; they were applied on that. Every stored read is stale and is
+  read again (six names a night under the call cap).
+- **The first scheduled night ran** (2026-12-31 21:15): 6 names read, 3 carried, 0 failed, 94 calls, 21 minutes,
+  stopped at the call cap, no model mismatch. A read took 12-19 calls, not the spec's 11-12 (retries count).
+  The news source refused every request and the night stopped asking after two names.
+- **The height test lays both pages out in the fallback face.** Whether the web font had landed decided how many
+  lines wrapped, so one page measured two heights on two loads (`tests/test_second_opinion_browser.py`).
+- **Milestone 10, first part:** the statistics (`second_opinion/evaluation/`: `metrics`, `sample`, `returns`,
+  `controls`, `q_code`, `placebo`, `fundamentals`), each with the spec's tests. No registry yet, so nothing
+  is registered and no Test 1 read can run. `placebo.SEED` is 20261231.
+
 **Decided at milestone 9 (2026-12-31):**
 
 - **The payload carries more than spec 3.7 lists:** `so_meta.head` and `so_meta.lines` (count, coverage, since, record), and per name `company`, `note`, `marks`, each part's `note` / `how` / `quant`, `agree[].word` / `.text`, `watch[].label`, `shift.sum`, `firm.lines`, `changed.lines`, `ind.line`. The rule is that the page copies sentences and never builds one; these are the sentences.
