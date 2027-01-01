@@ -43,9 +43,11 @@ def _payload(name: str) -> dict:
     return json.loads(s[s.index("=") + 1:].rstrip().rstrip(";"))
 
 
-def _pretty(iso: str) -> str:
+def _pretty(iso: str, run_year: str) -> str:
+    """The page's rule (``prettyDate``): a date carries its year when that is not the run's year - the
+    first run of January prints December's close (2027-01-01: the 02:00 run was refused on this)."""
     d = date.fromisoformat(iso)
-    return d.strftime("%b ") + str(d.day)
+    return d.strftime("%b ") + str(d.day) + ("" if str(d.year) == run_year else f", {d.year}")
 
 
 HAND = [
@@ -126,7 +128,7 @@ def test_the_page_rule_on_the_hand_worked_dates(page, detail, want):
 
 def test_the_header_and_the_footer_name_the_published_session(page, data):
     ps = gd.priced_session(data["stock_detail"])
-    want = f"prices at the {_pretty(ps['date'])} close"
+    want = f"prices at the {_pretty(ps['date'], str(data['kpis']['run_timestamp'])[:4])} close"
     if ps["n"] < ps["of"]:
         want += f" for {ps['n']} of {ps['of']} stocks"
     eyebrow = page.inner_text("#hero-eyebrow").replace(" ", " ")
@@ -138,7 +140,14 @@ def test_the_header_and_the_footer_name_the_published_session(page, data):
 def test_a_partly_priced_run_says_how_many_stocks_the_session_covers(page):
     got = page.evaluate("""sd => { const keep = D.stock_detail; D.stock_detail = sd;
         try { return pricedSessionText(); } finally { D.stock_detail = keep; } }""", HAND[0][0])
-    assert got == "prices at the Nov 4 close for 2 of 3 stocks"
+    run_year = page.evaluate("() => String(D.kpis.run_timestamp).slice(0, 4)")
+    assert got == f"prices at the {_pretty('2026-11-04', run_year)} close for 2 of 3 stocks"
+    # the year rule itself, whatever year the published run is from
+    both = page.evaluate("""sd => { const keep = D.stock_detail, ts = D.kpis.run_timestamp; D.stock_detail = sd;
+        try { D.kpis.run_timestamp = '2026-11-05T02:00:00'; const same = pricedSessionText();
+              D.kpis.run_timestamp = '2027-01-01T02:00:00'; return [same, pricedSessionText()]; }
+        finally { D.stock_detail = keep; D.kpis.run_timestamp = ts; } }""", HAND[0][0])
+    assert both == ["prices at the Nov 4 close for 2 of 3 stocks", "prices at the Nov 4, 2026 close for 2 of 3 stocks"]
     got = page.evaluate("""sd => { const keep = D.stock_detail; D.stock_detail = sd;
         try { return pricedSessionText(); } finally { D.stock_detail = keep; } }""", HAND[3][0])
     assert got == ""
