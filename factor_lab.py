@@ -517,7 +517,7 @@ MISSING = -99.0                      # the library marks missing data -99.99 or 
 # 32 = the December 2026 library refresh (September 2026 added to every series). No shape changed, but
 #      lab_data.js carries each experiment's expected result and the parts carry the series, so a
 #      browser holding the old one must not meet the new other.
-ASSET_VERSION = 34
+ASSET_VERSION = 35
 
 # Trading-day windows the page offers for the volatility forecast. 126 is the paper's.
 VOL_WINDOWS = (21, 63, 126, 252)
@@ -3477,9 +3477,10 @@ IDIOSYNCRATIC_VOL = {
         "and value factors: -1.31% a month (t -7.00). On the library's portfolios the most volatile fifth "
         "leans heavily towards small companies (a size loading of about 1 or more), and once the three factors are "
         "allowed for, the gap is about -0.54% a month in the paper's years (Newey-West t -3.7) and about "
-        "-0.52% from 2001 to September 2026 (t -1.9): roughly two-fifths of the paper's in both periods, "
-        "and since 2001 at the edge of what can be told from zero (to August 2026 it was -0.58, t -2.2; "
-        "one month moved it). Not scored, because no tolerance was written for it before the run.",
+        "-0.55% from 2001 to October 2026 (t -2.0): roughly two-fifths of the paper's in both periods, "
+        "and since 2001 at the edge of what can be told from zero (its t has crossed -2 and back with "
+        "single months and with the library's own revisions). Not scored, because no tolerance was "
+        "written for it before the run.",
     ],
     "in_the_screener": (
         "The screener's Risk category scores total volatility, not the stock-specific part, alongside "
@@ -3782,7 +3783,8 @@ TAKEAWAYS = {
                        "companies it reversed."),
     "big-and-small": ("Among big companies - all the screener ranks - value, profitability and investment "
                       "each earned roughly half what they did among small ones in the paper's sample. "
-                      "Since 2000 only profitability has stayed distinguishable from zero there."),
+                      "Since 2000 only profitability has come near the usual bar there, at the edge of "
+                      "what can be told from zero."),
     "largest-fifth": ("In the largest fifth of companies, past winners beat past losers by nearly 8% a year "
                       "from 1927 to 2011, as the paper found. Since 2000 the gap has averaged under 3% a year "
                       "and cannot be told from zero. Value there was never reliably different from zero."),
@@ -3808,7 +3810,7 @@ TAKEAWAYS = {
                            "close to the paper's 77%. Since 2014 only 9 of them clear that bar among mega caps, "
                            "over a period too short to settle it."),
     "size-given-profitability": ("Holding profitability fixed, the fourth size group beat the largest by about 0.24% a "
-                                 "month in the paper's years, close to the paper's 0.25%, and by 0.16% over 1963-2026 - "
+                                 "month in the paper's years, close to the paper's 0.25%, and by 0.17% over 1963-2026 - "
                                  "enough to pass the test the screener's research note set in advance. Since 2013 it "
                                  "has been below zero, over a period too short to settle it."),
     "piotroski": ("On the authors' public portfolios, the highest-scoring tenth of high book-to-market companies "
@@ -3973,8 +3975,9 @@ def scorecard(split: dict, size: dict, weights: dict, asset_growth: dict, revisi
                       f"the gap among large companies reversed after 2007."),
         "quality": (f"Profitability is the factor that carries over best: {big(whole, 'profitability')['mean']:.2f}% "
                     f"a month among big companies since 1963 (t-statistic {big(whole, 'profitability')['t']:.2f}) "
-                    f"against {small(whole, 'profitability')['mean']:.2f}% among small ones, and the only one of "
-                    f"the four still distinguishable from zero among big companies since 2000. Under half of "
+                    f"against {small(whole, 'profitability')['mean']:.2f}% among small ones, and since 2000 the "
+                    f"only one of the four near the usual bar among big companies (t-statistic "
+                    f"{big(late, 'profitability')['t']:.2f}, at the edge of what can be told from zero). Under half of "
                     f"it is profitable companies beating the market "
                     f"({whole['factors']['profitability']['long']['mean']:.2f}% a month); the rest is "
                     f"unprofitable ones lagging it."),

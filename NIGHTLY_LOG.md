@@ -18005,3 +18005,39 @@ read, not installed), then mid-session "I'm not a fan of these pills".
 ### Next
 1. Owner's eye on the live page; then the same pass on `lab.html` and `research.html`.
 
+## 2027-01-01 (13:00) - QUEUE: the Factor Lab's monthly library refresh (not an experiment) - the October release revised history; every verdict unchanged, three after-the-paper sentences rewritten at their source
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2027-01-01_060000.log` (completed). Data loop published? yes - `logs/datarun-2027-01-01_025707.log` (completed; HEALTH: PASS). Evidence base at `1m`: **80 rows, newest 2026-12-01 (31 days ago, bound 40), 7 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (opened 2026-10-12, **81 days**; standing programme, last advanced **0 days** ago - this refresh is marked "not an experiment" and does not reset the clock; the 06:00 experiment did); also open: 0.14, 79 days. Shipped to readers: 14 commits, 5 methodology changes, in the last 7 days. No branch held back.
+**Tests:** before 5,589 passed / 9 skipped / 0 failed; after 5,589 / 9 / 0. Gate 2 dry run OK; gate 3 `index.html` 1,086,840 bytes, `node --check` OK on `dashboard_data.js`, `lab_data.js`, `lab_data_split.js`; gate 5 `rehearse_publish.py --changed-since main` PASSED.
+**Owner queue / rotation:** `git stash list` empty; no owner marker; no open proposal. The open owner items are owner-run (the second opinion) or wait on his call (the commodity item's owner-call rows). Today's 06:00 entry's Next 1 taken: the monthly French library refresh, as upkeep on its own.
+
+### Did
+- **Refreshed the French files** (`factor_lab.fetch()` only; the pinned OSAP and Daniel-Moskowitz releases left alone) and rebuilt. 21 of 22 files changed, each gaining October 2026; BE-ME was already on this release (12-18), so the files are aligned again.
+- **Found the release revised history**, unlike 12-04's: it is built on the 202610 CRSP database, and thousands of return figures back to July 1973 moved - almost all by a hundredth (SMB July 1973 7.92 -> 7.93), the 2025-2026 months by up to several points (market excess return July 2026 -0.61 -> -1.61). Measured by parsing both versions of every file by section title.
+- **Every replication verdict unchanged:** 281 compared figures, 84 outside, the same ones, before and after; 18 moved in their shown decimal (largest 0.04 on a monthly mean).
+- **Three after-the-paper sentences the revision made untrue, rewritten at their source with their tests** - none by stretching a bound:
+  1. Big-company profitability since 2000: t **2.17 -> 1.97** (the revision alone, same months: 1.94; January-June 2026 revised down 1.5-2.4 points a month). Takeaway 8 and the lab front page's Quality row said "the only one of the four still distinguishable from zero"; they now say "near the usual bar ... at the edge of what can be told from zero" (the Quality row prints the t). The tests read a band (1.7-2.5, the other three under 1.5), so the sentence stays true across a month's wobble either side of 2.
+  2. Experiment 20's since-2001 alpha: the dated figures (September -0.52, t -1.9; August -0.58, t -2.2) do not reproduce on the new release (-0.48/-1.7, -0.54/-2.0). The open detail now gives the October window, **-0.55 (t -2.0)**, and says its t has crossed -2 and back. Paper years identical (-0.536, t -3.71). `research/2026-11-25-lab-idiosyncratic-volatility.md` section 10.
+  3. The Size rule: **0.170, t 2.38 - not refuted** (was 0.157, 2.22; the revision alone 0.161, 2.27). Takeaway "0.16%" -> "0.17%". `research/2026-10-20-size-weight.md` section 11, dated paragraph.
+- **One browser test stopped pinning a data premise**: it asserted the page's "1 of the 4" big-company factors over the bar; it now checks the page's count against the Python's on the same months (row "premise->red").
+- `ASSET_VERSION` 35 with the four `?v=` tags. `plan/factor-lab.md` Progress bullet, first line "not an experiment".
+- Did not take screenshots of `lab.html`; the browser tests opened `#big-and-small` and the rule's experiment on the rebuilt data with no page errors and the mismatch banner hidden.
+
+### Evidence / research
+- Kenneth R. French Data Library, October 2026 release (header: "created using the 202610 CRSP database"). No IC or backtest figure used. The measurement scripts are in gitignored `data/lab/scratch-refresh-2027-01-01/` (they compare the pre-refresh files kept beside them).
+
+### Methodology changed
+- None. Nothing in the lab sets a parameter; Quality's weight rests on `research/2026-12-07-what-is-quality-for.md`, which does not cite the 2x3 profitability t. `research/2026-10-20-lab-jkp.md` point 4 ("profitability holds best among large companies since 2000", on JKP data) is still true and was left.
+
+### Tried and rejected
+- Keeping the September-dated alpha figures by reading an archived release: the lab reads one release, and a sentence quoting figures the page's own data cannot reproduce is the thing the test exists to stop.
+
+### Set aside
+- 06:00 Next 2, Cooper, Gulen & Schill Panel C: a lab Friday's (01-08), and needs a recorded open copy first.
+- The owner-run entry's Next (the same look on `lab.html` and `research.html`): owner-run design work; nightly sessions do not take on design (CLAUDE.md 0.8/0.9 closed).
+- Carried unchanged from 06:00: book value among mega-caps; `plan/industry-view.md` items 3, 6, 7 (owner's call) and 9 (rule 5); fewer-words phase 4, SEO, universe phase 2 wait on the owner; the second opinion's open questions are his; DECISIONS.md's per-experiment table stops at 19.
+
+### Next
+1. Next lab Friday (2027-01-08): Cooper, Gulen & Schill Panel C if an open copy is found, otherwise `plan/factor-lab.md`'s other open queue rows.
+2. First Friday of February: the next library refresh. If a release again revises history, expect after-the-paper t-statistics near 2 to move; read them as bands, as this entry did.
+

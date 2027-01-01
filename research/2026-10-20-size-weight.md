@@ -662,6 +662,16 @@ larger than 0.136 and 2.22 is above 1.5. The 0.136 is the figure written into th
 direction test - applies with a little more force. No proposal is opened and nothing in section 9
 changes.
 
+**Refreshed 2027-01-01 (13:00 session; the monthly library refresh).** The library now runs to
+October 2026 and is built on the 202610 CRSP database, and this time it **revised history** as well
+as adding a month: across the 21 French files the lab reads, thousands of return figures back to
+1973 moved, almost all by a hundredth, and the months of 2025-2026 by up to several points. Over
+July 1963 to October 2026 (760 months): **0.170% a month, t-statistic 2.38.** Row by row, weakest
+profitability to most: 0.222, 0.184, 0.124, 0.175, 0.146. Of the move from 0.157 (t 2.22), the
+revision alone accounts for 0.161 (t 2.27) on the same 759 months; October added the rest. The
+verdict is unchanged: **Not refuted** - 0.170 is larger than 0.136 and 2.38 is above 1.5; neither
+threshold was touched. No proposal is opened and nothing in section 9 changes.
+
 ## 12. Second reading, 2026-10-23 (13:00 session): experiment 16 confirmed, paper and arithmetic
 
 `OWNER_FOCUS.md` 2026-10-20 item 2 - every new lab experiment needs a reader who did not build it.

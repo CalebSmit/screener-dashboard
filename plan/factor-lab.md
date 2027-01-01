@@ -410,6 +410,26 @@ runner's payload gate names `lab_data.js` - the lab's parse check is `tests/test
 
 ## Progress (update each session)
 
+- **2027-01-01 (13:00 session) - not an experiment: the monthly library refresh, and this time the library revised its history.**
+  `factor_lab.fetch()` (French files only; the pinned OSAP and Daniel-Moskowitz releases were not re-downloaded), then
+  `--build`. Twenty-one of 22 files changed, each gaining October 2026 (market excess -1.37, size +0.62, value +3.78);
+  the BE-ME file was already on this release (downloaded 12-18), so the files are aligned again. **Unlike 12-04 the
+  release is built on the 202610 CRSP database and revised history**: thousands of return figures back to 1973 moved,
+  almost all by a hundredth, and 2025-2026 months by up to several points (the market's July 2026 excess return
+  -0.61 -> -1.61; big-company profitability's January-June 2026 months down 1.5-2.4 points each). **Every replication
+  verdict is unchanged** - 281 compared figures, 84 outside, before and after, the same figures outside; 18 moved in
+  their shown decimal. Three after-the-paper sentences the revision made untrue were rewritten at their source with
+  their tests, none by stretching a bound: (1) big-company profitability since 2000 fell from t 2.17 to 1.97 (the
+  revision alone, on the same months: 1.94), so takeaway 8 and the front page's Quality row no longer say it is "still
+  distinguishable from zero" but "near the usual bar ... at the edge of what can be told from zero" (the test now
+  reads a band, 1.7-2.5, with the other three under 1.5); (2) experiment 20's dated September figures (-0.52, t -1.9;
+  August -0.58, t -2.2) do not reproduce on the new release, so the open detail gives the October window, -0.55
+  (t -2.0) (note section 10); (3) the Size rule reads **0.170, t 2.38 - not refuted** (note section 11), and the
+  takeaway's "0.16%" is "0.17%" again. The browser test that pinned "1 of the 4" big-company factors over the bar now
+  checks the page's count against Python's. `ASSET_VERSION` 35. No weight is proposed by any of it; the 2x3 factors'
+  profitability reading is no reason to touch Quality (its weight rests on `research/2026-12-07-what-is-quality-for.md`,
+  which does not cite this t).
+
 - **2027-01-01 (06:00 session) - experiment 22: Daniel & Moskowitz (2016) on the authors' own momentum
   portfolios (queue row 2b).** The nominated candidate, Cooper, Gulen & Schill's Panel C, had no open copy
   today (two core.ac.uk 403s, a 404, a Yale link to a different paper; none worked around), so row 2b was

@@ -799,14 +799,16 @@ def test_each_takeaway_is_what_the_data_shows(published):
         assert abs(r["spread"]["t"]) < 2
         assert 1.8 < r["groups"][9]["std"] / r["groups"][0]["std"] < 2.5
     # 8. "each earned roughly half what they did among small ones in the paper's sample; since 2000
-    #     only profitability has stayed distinguishable from zero there"
+    #     only profitability has come near the usual bar there, at the edge of what can be told from zero"
+    #     (2027-01-01: the library's revision took it from t 2.17 to 1.97 - "at the edge" is the words
+    #     for a t near 2 either side, as experiment 20's -1.9 was read on 2026-12-04; the others are well short)
     sp = published["split"]
     paper = fl.split_run(sp, "196307", "201312")["factors"]
     for k in ("value", "profitability", "investment"):
         assert 0.4 < paper[k]["big"]["mean"] / paper[k]["small"]["mean"] < 0.7, k
     late = fl.split_run(sp, "200001", "209912")["factors"]
-    assert late["profitability"]["big"]["t"] > 2
-    assert all(abs(late[k]["big"]["t"]) < 2 for k in fl.SPLIT_KEYS if k != "profitability")
+    assert 1.7 <= late["profitability"]["big"]["t"] < 2.5
+    assert all(abs(late[k]["big"]["t"]) < 1.5 for k in fl.SPLIT_KEYS if k != "profitability")
     # 9. "nearly 8% a year from 1927 to 2011, as the paper found; since 2000 under 3% a year and not
     #     distinguishable from zero; value there was never reliably different from zero"
     qd = published["quintiles"]
@@ -874,8 +876,8 @@ def test_each_takeaway_is_what_the_data_shows(published):
     assert round(inside["groups"][4]["mean"], 2) == 0.76
     assert 0.25 < inside["spread"]["mean"] / -1.06 < 0.4 and abs(inside["spread"]["t"]) < 2
     # "...about two-fifths of its gap remains in its years, and an estimate of the same size since, at
-    # the edge of what can be told from zero" (open detail: about -0.54, t -3.7; about -0.52 from 2001
-    # to September 2026, t -1.9; a size loading above 1) - on the published factor series.
+    # the edge of what can be told from zero" (open detail: about -0.54, t -3.7; about -0.55 from 2001
+    # to October 2026, t -2.0; a size loading above 1) - on the published factor series.
     # The two dated figures are pinned to their own windows, so they stay true; the sentence about
     # "since" is checked on everything the library now holds, as bands. Rewritten 2026-12-04: the
     # open-ended figure had been pinned to two decimals (-0.58, t -2.2), and the first month the
@@ -884,17 +886,18 @@ def test_each_takeaway_is_what_the_data_shows(published):
     fa = published["factors"]
     three = {m: [fa["mktrf"][i], fa["smb"][i], fa["hml"][i]] for i, m in enumerate(fa["months"])}
     paper_years, since = fl.ff3_alpha(iv, three, "196307", "200012"), fl.ff3_alpha(iv, three, "200101", "209912")
-    dated = fl.ff3_alpha(iv, three, "200101", "202609")
-    before = fl.ff3_alpha(iv, three, "200101", "202608")
+    # 2027-01-01: the library's 202610 release revised history, so the September window no longer
+    # reads -0.52 (t -1.9) but -0.48 (t -1.7), and August -0.54 (t -2.0); the sentence now names the
+    # October window and no longer quotes the old release's figures (research note section 10).
+    dated = fl.ff3_alpha(iv, three, "200101", "202610")
     assert round(paper_years["alpha"], 2) == -0.54 and round(paper_years["t"], 1) == -3.7
-    assert round(dated["alpha"], 2) == -0.52 and round(dated["t"], 1) == -1.9
-    assert round(before["alpha"], 2) == -0.58 and round(before["t"], 1) == -2.2
+    assert round(dated["alpha"], 2) == -0.55 and round(dated["t"], 1) == -2.0
     assert all(0.33 < r["alpha"] / -1.31 < 0.47 and r["loadings"][1] > 0.9 for r in (paper_years, since))
     assert paper_years["loadings"][1] > 1                              # "a size loading above 1"
     assert 1.5 < abs(since["t"]) < 2.5 and since["alpha"] < 0          # "at the edge of what can be told from zero"
     exp = next(x for x in fl.EXPERIMENTS if x["id"] == "idiosyncratic-volatility")
     assert any("about -0.54% a month" in d and "t -3.7" in d
-               and "-0.52% from 2001 to September 2026 (t -1.9)" in d and "-0.58, t -2.2" in d
+               and "-0.55% from 2001 to October 2026 (t -2.0)" in d and "crossed -2 and back" in d
                for d in exp["open_details"])
     assert "about two-fifths of its gap remains" in fl.TAKEAWAYS["idiosyncratic-volatility"]
     assert "edge of what can be told from zero" in fl.TAKEAWAYS["idiosyncratic-volatility"]
@@ -910,16 +913,17 @@ def test_each_takeaway_is_what_the_data_shows(published):
     assert sum(1 for m in jk["months"] if m >= "201401") < 240
 
     # 4b. "the fourth size group beat the largest by about 0.24% a month in the paper's years, close to
-    #     the paper's 0.25%, and by 0.16% over 1963-2026 - enough to pass the test set in advance. Since
+    #     the paper's 0.25%, and by 0.17% over 1963-2026 - enough to pass the test set in advance. Since
     #     2013 below zero, over a period too short to settle it."
     db = published["double"]
     x = next(e for e in published["experiments"] if e["id"] == "size-given-profitability")
     rows = {r["key"]: r for r in x["result"]["rows"]}
     assert round(rows["fourq"]["here"], 2) == 0.24 and rows["fourq"]["within"] and rows["fourq"]["paper"] == 0.254
     crit = x["result"]["criterion"]
-    # 0.17 until the refresh of 2026-12-04 added September 2026 (0.166 -> 0.157; the note's section 11)
-    assert round(crit["mean"], 2) == 0.16 and crit["first"] == "196307" and crit["refuted"] is False
-    assert "by 0.16% over 1963-2026" in fl.TAKEAWAYS["size-given-profitability"]
+    # 0.17 until the refresh of 2026-12-04 added September 2026 (0.166 -> 0.157; the note's section 11),
+    # and 0.17 again after the 2027-01-01 refresh (the library's revision and October: 0.170, t 2.38)
+    assert round(crit["mean"], 2) == 0.17 and crit["first"] == "196307" and crit["refuted"] is False
+    assert "by 0.17% over 1963-2026" in fl.TAKEAWAYS["size-given-profitability"]
     late = fl.double_run(db, "201301", "209912")
     assert late["fourq"]["mean"] < 0 and len(late["months"]) < 240
 
@@ -1040,10 +1044,12 @@ def test_the_scorecard_is_computed_and_carries_the_screeners_own_weights(publish
     assert 0.35 < whole["value"]["big"]["mean"] / whole["value"]["small"]["mean"] < 0.65
     assert abs(recent["value"]["big"]["mean"]) < 0.15
     assert fl.sort_run(published["sorts"]["earnings-yield"], "200701", "209912", "vw")["spread"]["mean"] < 0
-    # quality: "carries over best ... the only one still distinguishable from zero among big companies since 2000"
+    # quality: "carries over best ... since 2000 the only one of the four near the usual bar among big
+    # companies (t-statistic ..., at the edge of what can be told from zero)" - the same reading as takeaway 8
     ratio = {k: whole[k]["big"]["mean"] / whole[k]["small"]["mean"] for k in fl.SPLIT_KEYS}
     assert max(ratio, key=ratio.get) == "profitability"
-    assert [k for k in fl.SPLIT_KEYS if abs(late[k]["big"]["t"]) >= 2] == ["profitability"]
+    assert [k for k in fl.SPLIT_KEYS if abs(late[k]["big"]["t"]) >= 1.5] == ["profitability"]
+    assert 1.7 <= late["profitability"]["big"]["t"] < 2.5
     # momentum: "under half its size among small ones"; since 2000 not distinguishable from zero
     assert ratio["momentum"] < 0.5 and abs(late["momentum"]["big"]["t"]) < 1
     # investment: "it moves with value"
@@ -1486,7 +1492,12 @@ def test_changing_a_setting_recalculates_the_result():
                 page.click("#c-preset button[data-i='2']")                # since 2000
                 assert page.evaluate("location.hash").startswith("#big-and-small?start=200001")
                 assert page.evaluate("window.LAB_STATE().result.factors.momentum.big.mean") < in_sample
-                assert "1 of the 4</strong> among big companies" in page.inner_html("#x-read")
+                # the count the page prints is the Python's on the same months - not a count pinned to one
+                # month's data (2027-01-01: the library's revision took it from 1 to none)
+                f_late = fl.split_run(fl.load_published()["split"], "200001", "209912")["factors"]
+                n_big = sum(1 for k in fl.SPLIT_KEYS if f_late[k]["big"]["mean"] > 0 and f_late[k]["big"]["t"] >= 2)
+                word = "none" if n_big == 0 else ("all 4" if n_big == 4 else f"{n_big} of the 4")
+                assert f"{word}</strong> among big companies" in page.inner_html("#x-read")
                 assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
                 assert errors == []
                 # the same layout on the smallest and largest fifths
