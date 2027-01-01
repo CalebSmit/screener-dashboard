@@ -96,7 +96,7 @@ def test_disabled_adds_nothing_to_the_page():
     assert settings.PUBLISH_VIEW is True and gd.generate_html() == on               # the owner's word, 2026-12-31
     # the button sits after the Weighting select; the sheet section between the case against and About
     assert on.index('id="filter-profile"') < on.index('id="so-toggle"') < on.index('id="filter-comp-min"')
-    assert on.index('id="modal-case"') < on.index('id="section-second-opinion"') < on.index('id="modal-about"')
+    assert on.index('id="modal-about"') < on.index('id="modal-case"') < on.index('id="section-second-opinion"')   # About leads since 2027-01-01
     assert on.index('id="universe-table"') < on.index('id="so-view"')
     assert "SCREENER_SECOND_OPINION" not in on.split("function loadSecondOpinion()")[0].split("<script")[-1] or True
 

@@ -3214,7 +3214,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                 <nav class="modal-nav" aria-label="In this stock">
                     <a href="#section-price-targets" onclick="goToModal('section-price-targets');return false">Price targets</a>
                     <a href="#modal-score-row" onclick="goToModal('modal-score-row');return false">Scores</a>
-                    <a href="#modal-summary" onclick="goToModal('modal-summary');return false">Why it ranks here</a>
+                    <a href="#modal-summary" hidden onclick="goToModal('modal-summary');return false">Why it ranks here</a>
                     <a href="#modal-case" onclick="goToModal('modal-case');return false">The case against</a>
                     <a href="#section-contribution" onclick="goToModal('section-contribution');return false">How it adds up</a>
                     <a href="#section-categories" onclick="goToModal('section-categories');return false">The workings</a>
@@ -3225,7 +3225,20 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                     <a href="#section-provenance" onclick="goToModal('section-provenance');return false">Data</a>
                 </nav>
                 <div class="modal-body">
-                    <!-- Analyst price targets: first in the sheet (owner, 2027-01-01: "just needs to get moved to the top") -->
+                    <!-- About leads the sheet, then the analyst price targets (owner, 2027-01-01) -->
+                    <!-- What the company does (provider description, display only) -->
+                    <div class="about-block" id="modal-about" style="display:none">
+                        <div class="about-head">
+                            <h3 class="about-title">About</h3>
+                            <span class="about-industry" id="modal-industry"></span>
+                        </div>
+                        <p class="about-text clamped" id="modal-about-text"></p>
+                        <button class="about-toggle" id="modal-about-toggle"
+                                onclick="toggleAbout()">Show more</button>
+                        <div class="about-source">Description from Yahoo Finance; not scored.</div>
+                    </div>
+                    <div class="tie-note-w" id="modal-tie"></div>
+                    <!-- Analyst price targets: second, after About (owner, 2027-01-01) -->
                     <div class="collapsible" id="section-price-targets">
                         <h3 class="collapsible-h">
                             <div class="collapsible-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleSection('section-price-targets')">
@@ -3263,18 +3276,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                         <div class="case-list" id="modal-case-list"></div>
                     </section>
 
-{so_section}                    <!-- What the company does (provider description, display only) -->
-                    <div class="about-block" id="modal-about" style="display:none">
-                        <div class="about-head">
-                            <h3 class="about-title">About</h3>
-                            <span class="about-industry" id="modal-industry"></span>
-                        </div>
-                        <p class="about-text clamped" id="modal-about-text"></p>
-                        <button class="about-toggle" id="modal-about-toggle"
-                                onclick="toggleAbout()">Show more</button>
-                        <div class="about-source">Description from Yahoo Finance; not scored.</div>
-                    </div>
-
+{so_section}
 
                     <!-- Contribution breakdown -->
                     <div class="collapsible collapsed" id="section-contribution">
@@ -5018,6 +5020,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
         const box = document.getElementById('modal-summary');
         const body = document.getElementById('modal-summary-body');
         if (!box || !body) return;
+        box.classList.remove('vf-shown');   // each stock's sheet opens without the sentences
         // The sentences are in dashboard_detail.js since 2026-11-28; until it lands the block says
         // so rather than showing the holdings' six kinds as if they were the whole account.
         if (summaryPending(s)) {{
@@ -5172,7 +5175,8 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
             <div class="modal-score-val">${{fmt(s.composite,'score')}}</div>
             <div class="modal-score-sub">Rank #${{s.rank}} of ${{D.kpis.universe_size}}</div>
         </div>`;
-        scoreHtml = '<div class="msr-traits">' + traitsHtml(s.cat_scores || {{}}, true) + '<div class="tie-note-w" id="modal-tie">' + tieNote(s) + '</div></div>' + scoreHtml;
+        scoreHtml = '<div class="msr-traits">' + traitsHtml(s.cat_scores || {{}}, true) + '</div>' + scoreHtml;
+        {{ const tn0 = document.getElementById('modal-tie'); if (tn0) tn0.innerHTML = tieNote(s); }}   // under About since 2027-01-01
         const ew = effWeights(s);
         // each named trait sits on its own tile (owner, 2027-01-01): the same rule, traitsOf, as the block above
         const trOn = traitsOf(s.cat_scores || {{}});
@@ -5241,6 +5245,8 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
     function goToModal(id) {{
         const el = document.getElementById(id);
         if (!el) return;
+        // Why it ranks here is off the sheet (owner, 2027-01-01) until a row of The case against points at it
+        if (id === 'modal-summary') {{ el.classList.add('vf-shown'); const sb = document.getElementById('modal-summary-body'); if (sb) sb.classList.add('sm-open'); const mb = document.getElementById('summary-more-m'); if (mb) {{ mb.textContent = 'Show less'; mb.setAttribute('aria-expanded', 'true'); }} }}
         if (el.classList.contains('collapsed')) el.classList.remove('collapsed');
         // the tab the reader chose stays lit until they scroll by hand (modalSpy, _js_ux)
         if (typeof spyPin === 'function') spyPin(id);
@@ -16839,6 +16845,18 @@ def _css_visual_first() -> str:
       #stock-modal .summary-more-m:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
     }
     #stock-modal .case-intro { display: none; }
+    /* Why it ranks here is off the sheet (owner, 2027-01-01: "extra stuff that isnt adding alot of value"). The score
+       tiles say where the points come from and The case against repeats every flag and caveat; a row there that
+       points at the sentences shows them (goToModal). Print keeps them. */
+    @media screen {
+      #stock-modal #modal-summary:not(.vf-shown) { display: none !important; }
+      #stock-modal .modal-nav a[hidden] { display: none !important; }
+    }
+    /* no dead space under the analysts' range */
+    #stock-modal .pt-range-bar { padding-bottom: 4px; }
+    #stock-modal #section-price-targets .pt-section { margin-bottom: 0; }
+    @media screen {
+    }
     /* the sheet's text runs the width of the sheet, and a score in the workings is a figure, not a badge */
     #stock-modal .about-text, #stock-modal .summary-fact, #stock-modal .summary-source, #stock-modal .case-t,
     #stock-modal .case-note, #stock-modal .wk-cat-means { max-width: none; }
@@ -16893,14 +16911,15 @@ def _css_visual_first() -> str:
     :root { --band-up: #1b1b1e; --band-down: #0e0e0f; }
     @media screen {
       .page-main > #sec-top5, .page-main > #sec-universe,
-      #stock-modal .modal-body > #modal-score-row, #stock-modal .modal-body > #modal-case,
-      #stock-modal .modal-body > #section-contribution, #stock-modal .modal-body > #section-context,
-      #stock-modal .modal-body > #section-snapshot, #stock-modal .modal-body > #section-provenance {
+      #stock-modal .modal-body > #section-price-targets, #stock-modal .modal-body > #modal-case,
+      #stock-modal .modal-body > #section-categories, #stock-modal .modal-body > #section-history,
+      #stock-modal .modal-body > #section-peers {
         background: var(--band-up); box-shadow: 0 0 0 100vmax var(--band-up); clip-path: inset(0 -100vmax);
       }
       .page-main > .sec-grid { background: var(--band-down); box-shadow: 0 0 0 100vmax var(--band-down); clip-path: inset(0 -100vmax); }
       .page-main > #sec-top5, .page-main > .sec-grid, .page-main > #sec-universe { padding-top: 32px; padding-bottom: 32px; margin-top: 0; margin-bottom: 0; }
-      #stock-modal .modal-body > #modal-score-row, #stock-modal .modal-body > #modal-case { padding-top: 24px; padding-bottom: 24px; margin-top: 0; margin-bottom: 0; }
+      #stock-modal .modal-body > #modal-case { padding-top: 24px; padding-bottom: 24px; margin-top: 0; margin-bottom: 0; }
+      #stock-modal .modal-body > #modal-score-row { padding-top: 24px; }
     }
     /* the mark: the page's own chart in small - a distribution of dots, the leader in the accent */
     .brand-mark { width: 28px; height: 28px; }

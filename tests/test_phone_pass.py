@@ -186,6 +186,9 @@ def test_on_a_wide_screen_nothing_is_folded_by_the_phone_pass(browser):
             assert not _shown(page, sel), f"{sel} is a phone control and shows at 1440px"
         # since 2027-01-01 (owner: "I don't want so many words") the guide and the summary's sentences
         # open on request at every width - the visual-first layer's rules, not the phone pass's
+        # Why it ranks here is off the sheet until a row of The case against asks for it (owner, 2027-01-01)
+        assert not _shown(page, "#modal-summary"), "Why it ranks here shows on a sheet nobody asked it on"
+        page.evaluate("document.getElementById('modal-summary').classList.add('vf-shown')")
         for sel in ("#guide-open-m", "#summary-more-m"):
             assert _shown(page, sel), f"{sel} opens its words at every width and is missing at 1440px"
         assert not _shown(page, "#guide .guide-steps")
@@ -384,6 +387,9 @@ def test_on_a_phone_the_summary_folds_its_sentences_and_never_read_with_care(bro
     ctx, page, errors = _open(browser)
     try:
         _open_sheet(page)
+        # off the sheet until asked for (owner, 2027-01-01); a case-against row that points at it shows it opened
+        assert page.evaluate("document.getElementById('modal-summary').getClientRects().length") == 0
+        page.evaluate("document.getElementById('modal-summary').classList.add('vf-shown')")
         got = page.evaluate("""() => { const b = document.getElementById('modal-summary-body');
             const vis = e => e.getClientRects().length > 0;
             const labels = [...b.querySelectorAll('.summary-group-label')].map(e => [e.textContent.trim(), vis(e), e.classList.contains('summary-fold')]);

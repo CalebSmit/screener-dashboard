@@ -426,7 +426,7 @@ def test_each_line_opens_the_section_that_shows_it(page, cases):
 def test_the_block_sits_after_the_summary_with_its_own_tab():
     html = gd.generate_html(methodology_html="<p>m</p>", data_timestamp="t", data_version="v")
     i_sum, i_case, i_about = (html.index(f'id="{x}"') for x in ("modal-summary", "modal-case", "modal-about"))
-    assert i_sum < i_case < i_about
+    assert i_about < i_sum < i_case          # About leads the sheet since 2027-01-01 (owner)
     assert '<h3 class="case-title" id="case-title">The case against</h3>' in html
     assert "goToModal('modal-case')" in html
     # display only: nothing in a scoring module reads it

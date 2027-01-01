@@ -146,7 +146,7 @@ def test_headings_name_and_open_state(browser):
             return { name, h3, h4, flattened };
         }""")
         assert got["name"] == "JPM JPMorgan Chase & Co.", got["name"]
-        for t in ("Why it ranks here", "The case against", "How it adds up", "The workings", "Before you decide",
+        for t in ("The case against", "How it adds up", "The workings", "Before you decide",
                   "Analyst price targets", "Company snapshot", "Sector peers", "Data provenance"):
             assert t in got["h3"], (t, got["h3"])
         assert got["h4"] == 8 and got["flattened"] == 0, got
@@ -201,9 +201,9 @@ def test_a_tab_moves_focus_to_its_section_and_is_marked_current(browser):
         page.keyboard.press("Enter")
         page.wait_for_function("document.activeElement === document.querySelector('#section-peers .collapsible-header')", timeout=WAIT)
         assert page.evaluate("document.getElementById('section-peers').classList.contains('collapsed')") is False
-        page.focus("#stock-modal .modal-nav a[href='#modal-summary']")
+        page.focus("#stock-modal .modal-nav a[href='#modal-case']")   # Why it ranks here has no tab since 2027-01-01
         page.keyboard.press("Enter")
-        page.wait_for_function("document.activeElement === document.getElementById('summary-title')", timeout=WAIT)
+        page.wait_for_function("document.activeElement === document.getElementById('case-title')", timeout=WAIT)
         # the lit tab carries aria-current and only one does
         page.wait_for_function("""() => { const a = [...document.querySelectorAll('#stock-modal .modal-nav a')];
             return a.filter(x => x.getAttribute('aria-current') === 'location').length === 1 &&
