@@ -17955,3 +17955,10 @@ Confirm the 02:00 run published the reads and re-register the task from the main
 ### Next
 1. **The French library refresh** (upkeep, "not an experiment"): `factor_lab.fetch()` then `--build`; the 12-04 bullet in `plan/factor-lab.md` is the pattern - every replication figure should be identical, and any after-the-paper sentence a test flags is rewritten at its source, never by stretching a bound. The BE-ME file already runs a month ahead of the others.
 2. Next lab Friday (01-08): Cooper, Gulen & Schill Panel C needs a recorded open copy first; otherwise `plan/factor-lab.md`'s other open rows.
+
+### Test 1 switched on (about 10:00 - 11:00)
+- **As-of packs checked on eight registered filings** from live SEC data, no model call: each scored its own filing, none saw a later one, none carried a date after its cut-off. GE's is thin (no "Item" headings in its filings).
+- **Fixed before it cost anything:** Test 1 would have been skipped whenever the top-25 work reached its call cap. It now stops only for SEC, the clock, a usage limit or sign-in. A night test runs it end to end with fakes.
+- **`TEST1_FILINGS_PER_NIGHT = 30`.** First read made live (GE): 17 calls, 148 s, record complete. Its file was copied to the main checkout's data folder, where the night job runs.
+- Suite 5,583 passed / 15 skipped / 0 failed on the tree merged with the 06:00 session's work; gates 2, 3 and 5 passed.
+- **Next:** read Sunday night's log (`logs/second-opinion-*.log`): Test 1's line says how many filings it read and why it stopped. The read-out code, Test 2's queue and Test 3's record are still to build; the read-out is not due before 2027-01-25.

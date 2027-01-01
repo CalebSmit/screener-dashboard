@@ -1722,7 +1722,15 @@ checked against the filing text and each number against the cited source before 
 - **The night's task runs from the main checkout since 2027-01-01 03:30** (`register-tasks.ps1 -Only`, read back
   with `schtasks`); its data folder there is the live copy. The worktree's copy is now a duplicate (about 170 MB,
   mostly cached SEC filing lists) and can go once a night from the main checkout has been read.
-- **Test 1 is not switched on by this session.** About 400 calls a night is the owner's plan usage to commit.
+- **Test 1 switched on at the spec's 30 a night, 2027-01-01**, after the owner answered the pace question with
+  "do whatever you need to do". 0 turns it off; a usage limit stands the whole night job down for 24 hours.
+- **Test 1 runs after a top-25 call cap** (it has its own count, 4.5); SEC refusing or the clock stops it. As first
+  written it would have been skipped on every night the top-25 work reached its cap - most nights this month.
+- **A filer with no "Item" headings gets a thin pack** (GE: the release, the computed facts and the text change,
+  16,700 characters against 115,000-170,000 for seven others). The extractor is in the registry and was left alone;
+  the gate report's split by pack length is where this shows.
+- **The first registered read was made by hand to prove the live path** (GE, the first in the order of work:
+  17 calls with six retries, no model mismatch). It is a Test 1 read like any other, written once.
 - **The gate report cannot count three gates on the nine earlier reads** (made before a read stored what each
   gate dropped). It runs again on the Test 1 reads.
 

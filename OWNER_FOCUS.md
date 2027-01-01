@@ -29,8 +29,9 @@ Two things still outrank this file, and neither is negotiable:
   to `main`, the "AI read" button is live, the prompts are frozen as `v1` with the audited rubric.
   **Milestone 10 is registered** (`research/experiments/second-opinion-registry.yaml`, 2027-01-01): the knowledge
   probe put each model's price knowledge in late 2025, so Test 1 keeps its July-November window (899 filings);
-  the memorization check passed. **Waiting on the owner: Test 1 is off.** At the spec's 30 filings a night it
-  makes about 400 model calls a night for two weeks (`plan/second-opinion/measurements/registration-checks-2027-01-01.md`).
+  the memorization check passed. **Test 1 is on at 30 filings a night since 2027-01-01** (owner: "do whatever
+  you need to do"): about 400 model calls a night for two weeks, then about 150. To stop it, set
+  `second_opinion.settings.TEST1_FILINGS_PER_NIGHT` to 0. First read made (GE, 17 calls).
   Owner asked for a button that shows a qualitative and a quantitative ranking for the top 25 - *"a
   really good first step"*. His choices of 2026-12-16..17: no API key, run it like the nightly sessions;
   *"bull and bear debate, show it right away"*. The spec is `plan/second-opinion/` (v6, twelve milestones;
