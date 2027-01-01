@@ -17915,3 +17915,10 @@ Confirm the 02:00 run published the reads and re-register the task from the main
 - **Test 1 left off**: about 400 calls a night at the spec's pace, which is the owner's to agree.
 - Suite 5,577 passed / 15 skipped / 0 failed.
 - **Set aside, added:** the read-out code, the evaluation queue (Test 2), the top-25 record (Test 3) - not built. The `eval/` folder must go with the data folder when the task moves to the main checkout.
+
+### The 02:00 run, refused and rerun (02:26 - 03:30)
+- **The 02:00 data run was refused by the claims gate** on two tests in `tests/test_priced_session.py`. Not the merge: the first run of the year names December's close with its year ("Dec 31, 2026 close"), as the page's rule says, and the tests expected none. Fixed in the tests, with the rule pinned in both states; rehearsed against the refused run itself (2,656 claim tests passed); suite 5,577 passed / 15 skipped; pushed.
+- **The first retry stood down on a dirty tree**: one untracked daily-log file, left because that run had started on the runner script from before its own pull. Removed; nothing else was left.
+- **The second retry (02:57) published**: health PASS, claims PASS, `signals.json` written, live site serving the run 94 s after the push. The live "AI read" view shows the nine reads at desktop and 375 px, no console errors.
+- **"Screener Second Opinion" re-registered from the main checkout** with `-Only`; next run Sunday 21:15. The data folder, with the probe results and the registered sample, was copied there first. The other six tasks were not touched.
+- **For the owner to decide:** (1) Test 1's pace - about 400 calls a night at the spec's 30 filings; (2) the "Early read: prompts not final" label, which stops being true as the nine draft-prompt reads are replaced by reads under the frozen prompts; (3) whether the knowledge boundary should count results dates (window from 2026-08-01, 670 filings) or prices as registered (2026-07-01, 899).

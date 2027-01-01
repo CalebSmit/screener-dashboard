@@ -1711,6 +1711,17 @@ checked against the filing text and each number against the cited source before 
   and the frozen folder's hashes are in the registry.
 - **The memorization check's 20 names are the smallest hashes that have a filed three-month EPS** for the quarter
   near 2026-09-30 (a fiscal year-end filer has none). All 240 values came back "unknown".
+- **The first run after a runner change cleans up with the old list.** `data-run.ps1` is read when the task starts
+  and pulls `main` inside itself, so the 2027-01-01 02:00 run wrote the new daily log with the new Python and,
+  when refused, discarded with the old runner, which did not know the folder. One untracked file stood the retry
+  down. Removed by hand, once; the runner on disk now lists the folder. A later change that adds a run-written
+  folder meets the same one-night gap.
+- **That run was refused on the calendar, not the merge**: the page printed "Dec 31, 2026 close" - a date carries
+  its year when it is not the run's year - and two tests expected no year. The tests now follow the rule and pin it
+  in both states (`tests/test_priced_session.py`). The retry at 02:57 published with the nine reads.
+- **The night's task runs from the main checkout since 2027-01-01 03:30** (`register-tasks.ps1 -Only`, read back
+  with `schtasks`); its data folder there is the live copy. The worktree's copy is now a duplicate (about 170 MB,
+  mostly cached SEC filing lists) and can go once a night from the main checkout has been read.
 - **Test 1 is not switched on by this session.** About 400 calls a night is the owner's plan usage to commit.
 - **The gate report cannot count three gates on the nine earlier reads** (made before a read stored what each
   gate dropped). It runs again on the Test 1 reads.
