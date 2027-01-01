@@ -14,7 +14,10 @@ from pathlib import Path
 from urllib.parse import quote as _pct
 
 from . import combine, settings, words
-from .cards import DIM_NAMES
+from .cards import DIM_NAMES as _CARD_NAMES
+
+# The page's names for the five parts (13.3); the plain-text cards keep their own.
+DIM_NAMES = dict(_CARD_NAMES, capital_allocation="Capital allocation")
 
 DIMS = ("business_quality", "financial_strength", "risk_red_flags", "fundamental_momentum", "capital_allocation")
 SEC_PREFIX = "https://www.sec.gov/Archives/edgar/data/"
@@ -40,11 +43,11 @@ Q_HIGH, Q_LOW, R_LEAN = 67.0, 33.0, 0.5
 
 PAYLOAD_FIELDS = {
     "so_meta": ("state", "message", "reason", "last_read_local", "tracked_since", "early", "reorder_hidden", "cap",
-                "order", "coverage", "credits", "dist", "since", "last_filing", "record", "move_note"),
+                "order", "coverage", "credits", "dist", "since", "last_filing", "record", "move_note", "head", "lines"),
     "so": ("pub", "pos", "move", "places", "chip", "state", "early", "read_date", "summary", "bull", "bear",
            "bull_n", "bear_n", "dims", "contested_count", "filings", "stale", "gaps", "pre_mortem", "news", "due",
            "insider", "flags", "records", "records_line", "shift", "agree", "dates", "watch", "firm", "changed",
-           "ind", "why", "sub"),
+           "ind", "why", "sub", "note", "company", "marks"),
 }
 
 
@@ -82,8 +85,189 @@ def placeholder(reason: str) -> dict:
     return {"so_meta": {"state": "none", "message": MESSAGES[reason], "reason": reason, "last_read_local": None,
                         "tracked_since": None, "early": False, "reorder_hidden": False, "cap": settings.PLACES_CAP,
                         "order": [], "coverage": None, "credits": credits(RECORD_CREDITS), "dist": None,
-                        "since": None, "last_filing": None, "record": None, "move_note": MOVE_NOTE},
+                        "since": None, "last_filing": None, "record": None, "move_note": MOVE_NOTE,
+                        "head": head_text(None, False, False), "lines": None},
             "so": {}}
+
+
+# --- the view's fixed sentences (13.3), written here so the page copies them and a test can read them ---
+
+HEAD_OPEN = "Written by an AI model from SEC filings; it can be wrong. Not investment advice."
+HEAD_HOW = ("It read each company's latest 10-K, 10-Q and earnings release, argued both sides and saw no prices "
+            "or quant scores.")
+HEAD_PAUSED = "Reordering paused after a pre-registered check; cards and flags still show."
+HEAD_EARLY = "Early read: prompts not final."
+HOW_MADE = (
+    "Code fetched each company's filings from SEC EDGAR and cut them into sections.",
+    "One AI pass argued the bull case and another the bear case, each only from quoted filing text.",
+    "Code checked that every quote appears word for word in the filing; points that failed were dropped.",
+    "A judge pass scored five parts twice, with the cases in swapped order; where the two passes differ, "
+    "a third may settle it, and the page says so.",
+    "The shift is worked out by code from those scores and capped at 5 places. Nothing here changes the published rank.",
+)
+AGREE_NOTE = ("Quality, Direction and Investment compare the read's part with the related quant category; "
+              "they measure different things (see a card).")
+AGREE_LEGEND = "The quant categories are only loosely related to the parts beside them."
+NO_COUNTERPART = {"financial_strength": "No quant counterpart.",
+                  "risk_red_flags": "Not the quant's Risk score, which measures price swings."}
+QUOTE_LINE = "A quote shows the text is in the filing. It doesn't prove the point."
+NO_FLAGS = "No restatement, late-filing, going-concern or material-weakness flag found in the filings checked."
+NOT_READ = "Not read yet. It is read on a coming night."
+NOT_TONIGHT = "No second opinion for this name tonight."
+FIRM_WORDS = {"thin": "Thin: too little was scored to lean on.",
+              "mixed": "Mixed: parts of this read disagree or are missing.",
+              "firm": "Firm: the two reads matched or nearly matched on every part. It can still be wrong."}
+MATCH_WORDS = {"same": "Same", "opposite": "Opposite", "mixed": "Mixed", "none": "No read"}
+MATCH_LEAN = {"same": "Same lean", "opposite": "Opposite lean", "mixed": "Mixed lean", "none": "No read on this part"}
+HOW_COUNTS = {1.0: "full", 0.5: "half"}
+
+
+def clock(ts) -> str | None:
+    """``2026-12-17T23:40:05`` as ``Dec 17, 2026, 11:40 PM CT`` (the PC's own time zone)."""
+    t = _parse(ts)
+    if t is None:
+        return None
+    return f"{t.strftime('%b')} {t.day}, {t.year}, {t.hour % 12 or 12}:{t.minute:02d} {'AM' if t.hour < 12 else 'PM'} CT"
+
+
+def head_text(last_read_local, early: bool, reorder_hidden: bool) -> str:
+    """The header block, at most 50 words in every state (tests/test_second_opinion_view.py)."""
+    parts = [HEAD_OPEN, HEAD_PAUSED if reorder_hidden else HEAD_HOW]
+    when = clock(last_read_local)
+    if when:
+        parts.append(f"Last read: {when}.")
+    if early:
+        parts.append(HEAD_EARLY)
+    return " ".join(parts)
+
+
+def _n(n: int, one: str, many: str) -> str:
+    return f"{n} {one if n == 1 else many}"
+
+
+def count_line(dist: dict) -> str:
+    """How the names' chips divide; its numbers are the chips' own counts (claim distribution_line)."""
+    parts = [f"{dist[k]} {w}" for k, w in (("higher", "higher"), ("lower", "lower"), ("same", "about the same place"),
+                                           ("not_read", "not read yet"), ("flagged", "flagged")) if dist.get(k)]
+    return f"Of {dist['of']}: " + ", ".join(parts) + "."
+
+
+def coverage_line(cov: dict) -> str:
+    """What was checked tonight; a part that is zero is left out (claim coverage_line)."""
+    parts = [f"Checked {cov['read']} of {cov['of']}"]
+    parts += [f"{cov[k]} {w}" for k, w in (("flagged", "flagged"), ("not_read_yet", "not read yet"),
+                                           ("failed", "not read tonight"), ("flags_not_checked", "not checked for filing flags"),
+                                           ("records_not_checked", "not checked for official records")) if cov.get(k)]
+    return "; ".join(parts) + "."
+
+
+def since_line(s: dict | None) -> str | None:
+    if not s or not nice(s.get("prev_date")):
+        return None
+    again, moved, waiting = s.get("read_again") or [], s.get("changed_place") or [], s.get("newer_filing_waiting") or []
+    d = nice(s["prev_date"]).rsplit(",", 1)[0]
+    out = (f"Since the read of {d}: {_n(len(again), 'name', 'names')} read again"
+           + (f" ({', '.join(again)})" if again else "") + f"; {_n(len(moved), 'name', 'names')} changed place")
+    if waiting:
+        out += f"; {_n(len(waiting), 'newer filing', 'newer filings')} waiting"
+    return out + "."
+
+
+def dim_note(status: str, runs: list[str]) -> str | None:
+    """What the two (or three) reads did on a part, where they did not simply agree (13.3)."""
+    scored = [r for r in runs if r != "?"]
+    if status == "one_apart":
+        return "The two reads differed by one."
+    if status == "settled_by_third" and len(runs) == 3:
+        return f"The first two reads differed ({runs[0]} and {runs[1]}); a third read gave {runs[2]}."
+    if status == "cannot_assess":
+        return "Could not assess from the filings read."
+    if status == "split":
+        if len(runs) == 3 and len(scored) == 3:
+            return f"Contested: the three reads gave {runs[0]}, {runs[1]} and {runs[2]}."
+        if len(scored) >= 2:
+            return f"Contested: the two reads gave {scored[0]} and {scored[1]}."
+        if scored:
+            return f"Contested: one read gave {scored[0]}, the other could not assess."
+    return None
+
+
+def how_counts(status: str, w_used) -> str:
+    if status not in combine.USABLE:
+        return "left out"
+    return HOW_COUNTS.get(round(float(w_used), 3), "two-thirds")
+
+
+def receipt_sum(shift: dict) -> str | None:
+    """The last line of "Why it sits here": combine's own figures, never worked out again."""
+    if shift.get("q") is None or shift.get("a") is None:
+        return None
+    raw = combine.places(shift["q"], shift["a"])
+    product = shift["scale"] * shift["q"] * shift["a"]
+    result = "no shift" if raw == 0 else _places_words(raw)
+    return (f"Net lean {shift['q']:+.2f} (of -2 to +2) x agreement {shift['a']:.2f} x {shift['scale']:g} = "
+            f"{product:+.2f} -> {result} (cap {shift['cap']})")
+
+
+def firm_lines(f: dict) -> list[str]:
+    return [FIRM_WORDS[f["level"]],
+            (f"The two reads agreed on {f['agreed']} of 5 parts; {f['one_apart']} differed by one; "
+             f"{f['split']} contested; {f['cannot']} could not be assessed."),
+            f"{f['kept']} of {f['total']} points passed the quote and support checks."]
+
+
+def changed_lines(c: dict | None) -> list[str]:
+    if not c:
+        return ["First read of this name."]
+    prev, trig = nice(c.get("prev_date")), nice(c.get("trigger_date"))
+    if c.get("same_filings"):
+        return [f"Same filings as the read of {nice(c.get('read_date'))}; nothing changed. "
+                f"This read has stood since {nice(c.get('first_date'))} ({_n(c['nights'], 'night', 'nights')})."]
+    after = f"Read again after {c.get('trigger_form') or 'a filing'} filed {trig}" if trig else "Read again"
+    moved = c.get("chip_from") != c.get("chip_to")
+    if not c.get("parts") and not c.get("added") and not c.get("removed") and not moved:
+        return [f"{after}; every part held."]
+    out = [f"{after}." + (f" Previous read {prev}." if prev else "")]
+    out += [f"{p['name']}: {p['from']} to {p['to']}" for p in c["parts"]]
+    if c.get("added") or c.get("removed"):
+        out.append(f"{_n(c.get('added') or 0, 'new point', 'new points')}; "
+                   f"{_n(c.get('removed') or 0, 'point', 'points')} no longer shown.")
+    if moved:
+        out.append(f"Shift: {c['chip_from']} to {c['chip_to']}.")
+    return out
+
+
+FAIL_PHRASES = (("limit", "the night's limit was reached"), ("cap", "the night's limit was reached"),
+                ("no_filing_text", "no usable 10-K or 10-Q text"), ("fetch", "a filing could not be fetched"),
+                ("sec", "a filing could not be fetched"))
+
+
+def fail_phrase(reason) -> str:
+    r = str(reason or "").lower()
+    return next((words_ for key, words_ in FAIL_PHRASES if key in r), "a step failed twice")
+
+
+def state_note(entry: dict, state: str) -> str | None:
+    """The line a card shows when the name was not read tonight (research/view-design.md Part 6)."""
+    earlier = nice(str(entry.get("read_at_utc") or "")[:10]) if entry.get("dimensions") else None
+    tail = f"The read from {earlier} is shown." if earlier else "No earlier read."
+    if entry.get("read_failed_tonight"):
+        return f"Not read tonight: {fail_phrase(entry['read_failed_tonight'])}. {tail}"
+    if state == "failed":
+        return f"Not read tonight: {fail_phrase(entry.get('reason'))}. {tail}"
+    if entry.get("state") == "no_filing_text":
+        return "Not read: no usable 10-K or 10-Q text."
+    if entry.get("state") == "no_cik":
+        return "Not read: the company was not found at the SEC."
+    return None if state == "read" else NOT_READ
+
+
+def ind_line(ind: dict | None) -> str | None:
+    if not ind:
+        return None
+    if ind.get("none_found") or not ind.get("drivers"):
+        return "What moves this stock: no commodity link was found in its own filing."
+    return f"What moves this stock: {', '.join(ind['drivers'])} (a researched link from its own 10-K)."
 
 
 def text_fragment(quote: str) -> str:
@@ -210,7 +394,7 @@ def second_order(top: list[dict], names: dict, *, hidden: bool | None = None) ->
             forced = ("paused" if hidden else "flag" if hard else "stale" if stale
                       else "few_parts" if q is None else None)
         own = 0 if (state != "read" or forced) else raw
-        info[t] = {"ticker": t, "pub": int(r["Rank"]), "ord": i, "state": state, "dims": dims, "q": q, "a": a,
+        info[t] = {"ticker": t, "company": r.get("Company"), "pub": int(r["Rank"]), "ord": i, "state": state, "dims": dims, "q": q, "a": a,
                    "usable": usable, "raw": raw, "own": own, "forced": forced, "hard": hard, "stale": stale}
         rows.append((t, i, own))
     out = []
@@ -258,7 +442,8 @@ def agreement(dims: dict, cat_scores: dict | None) -> list[dict]:
         match = ("none" if r_lean is None else
                  "same" if pair in (("high", "positive"), ("middle", "neutral"), ("low", "negative")) else
                  "opposite" if pair in (("high", "negative"), ("low", "positive")) else "mixed")
-        out.append({"dim": d, "cat": cat, "q": round(qv), "q_lean": q_lean, "r_lean": r_lean, "match": match})
+        out.append({"dim": d, "cat": cat, "q": round(qv), "q_lean": q_lean, "r_lean": r_lean, "match": match,
+                    "word": MATCH_WORDS[match], "text": f"{cat} {round(qv)} of 100 - {MATCH_LEAN[match]}"})
     return out
 
 
@@ -328,7 +513,8 @@ def watch(entry: dict, dims: dict, earn, run_date, names=()) -> list[dict]:
             text = f"Not yet tested; next results due {nice(due.isoformat())}" + (" (estimated)" if (earn or {}).get("est") else "")
         else:
             status, text = "pending", "Not yet tested"
-        out.append({"dim": d, "side": p["side"], "text": f["text"], "status": status, "status_text": text})
+        out.append({"dim": d, "side": p["side"], "text": f["text"], "status": status, "status_text": text,
+                    "label": f"{DIM_NAMES[d]} - from the {p['side']} case"})
     return out
 
 
@@ -348,7 +534,9 @@ def changed(entry: dict, dims: dict, chip: str, history=()) -> dict | None:
     read_day = str(entry.get("read_at_utc") or "")[:10]
     nights = [h for h in history or () if ((h.get("names") or {}).get(entry.get("ticker")) or {}).get("vintage") == entry.get("vintage")]
     first = min([h.get("run_day") for h in nights if h.get("run_day")] or [None], key=lambda v: v or "9999")
-    stood = {"first_date": first, "nights": len(nights)}
+    stood = {"first_date": first, "nights": len(nights) + 1, "read_date": read_day or None}
+    if nights:                                        # carried: the same read stood on an earlier night
+        return dict(stood, same_filings=True)
     if not prev:
         return None
     parts = []
@@ -361,7 +549,7 @@ def changed(entry: dict, dims: dict, chip: str, history=()) -> dict | None:
     old_keys = set(prev.get("point_keys") or [])
     trig = max((f for f in entry.get("filings_read") or [] if f.get("filed")), key=lambda f: f["filed"], default={})
     old_places = int(prev.get("places") or 0)
-    return {"prev_date": str(prev.get("read_at_utc") or "")[:10] or None, "read_date": read_day or None, **stood,
+    return {"prev_date": str(prev.get("read_at_utc") or "")[:10] or None, **stood,
             "trigger_form": trig.get("form"), "trigger_date": trig.get("filed"), "parts": parts,
             "added": len(now_keys - old_keys), "removed": len(old_keys - now_keys),
             "chip_from": "About the same place" if not old_places else _places_words(old_places), "chip_to": chip}
@@ -480,7 +668,28 @@ def _stale_line(entry: dict) -> str | None:
 
 
 def _clean(texts, names, cap) -> list[str]:
-    return [t for t in (texts or []) if isinstance(t, str) and t.strip() and not words.find_banned(t, names)][:cap]
+    kept = [t for t in (texts or []) if isinstance(t, str) and t.strip() and not words.find_banned(t, names)][:cap]
+    # a gap found by code is stored with a "code: " prefix; the card prints the sentence alone
+    return [(t[6:7].upper() + t[7:]) if t.startswith("code: ") else t for t in kept]
+
+
+def marks(out: dict, entry: dict) -> list[str]:
+    """The list row's note markers, at most two, in the order 13.3 fixes."""
+    short = lambda iso: (nice(iso) or "").rsplit(",", 1)[0]           # noqa: E731
+    all_ = []
+    if any(f["level"] == "hard" for f in out.get("flags") or []):
+        all_.append("Flagged in filings")
+    if out.get("stale"):
+        all_.append("Newer filing waiting")
+    due = next((d for d in out.get("dates") or [] if d["k"] == "due"), None)
+    if out.get("due") and due:
+        all_.append(f"Results due {short(due['d'])}")
+    if out.get("contested_count"):
+        all_.append(f"{out['contested_count']} contested")
+    m = re.match(r"News, ([A-Z][a-z]{2} \d{1,2}), \d{4}", str(out.get("news") or ""))
+    if m:
+        all_.append(f"News {m.group(1)}")
+    return all_[:2]
 
 
 def _ind(ticker: str, links) -> dict | None:
@@ -493,14 +702,20 @@ def _ind(ticker: str, links) -> dict | None:
 
 def card(x: dict, entry: dict, detail: dict, run_date, names, history, links) -> dict:
     """One name's block (3.7). ``x`` is its row from ``second_order``."""
-    out = {"pub": x["pub"], "pos": x["pos"], "move": x["move"], "places": x["own"], "chip": x["chip"], "state": x["state"]}
+    out = {"pub": x["pub"], "pos": x["pos"], "move": x["move"], "places": x["own"], "chip": x["chip"], "state": x["state"],
+           "company": x.get("company"), "note": state_note(entry, x["state"])}
     flags = _flags(entry)
     records = _records(entry)
     out.update({"flags": flags, "records": records,
                 "records_line": NOT_SET_UP if entry.get("records_line") == NOT_SET_UP else None,
-                "news": entry.get("news") if isinstance(entry.get("news"), str) and not words.find_banned(entry["news"]) else None,
+                "news": entry.get("news") if isinstance(entry.get("news"), str) and not words.find_banned(entry["news"])
+                else ("News not checked tonight." if entry.get("news_checked") is False and entry.get("dimensions") else None),
                 "insider": insider_line(entry.get("insider")), "due": results_due_line(detail.get("earn"), run_date),
-                "ind": _ind(x["ticker"], links)})
+                "ind": None})
+    ind = _ind(x["ticker"], links)
+    if ind and ind_line(ind) and not words.find_banned(ind_line(ind), names):
+        out["ind"] = dict(ind, line=ind_line(ind))
+    out["marks"] = marks(out, entry)
     if not entry.get("dimensions"):
         return out
     # A failed name keeps the earlier read's text; its scores still count for nothing tonight.
@@ -518,13 +733,22 @@ def card(x: dict, entry: dict, detail: dict, run_date, names, history, links) ->
         note = v.get("contested_note") if v.get("contested_note") and not words.find_banned(v["contested_note"], names) else None
         rows.append({"key": d, "name": DIM_NAMES[d], "score": value, "status": status, "runs": runs,
                      "weight": settings.WEIGHTS[d], "w_used": aval if status in combine.USABLE else 0.0,
-                     "reason": reason, "contested": note})
+                     "reason": reason, "contested": note, "note": dim_note(status, runs),
+                     "how": how_counts(status, aval), "quant": NO_COUNTERPART.get(d)})
     mon = entry.get("monitors") or {}
     main_read = any(str(f.get("form", "")).upper().startswith(("10-K", "10-Q")) for f in entry.get("filings_read") or [])
     summary = entry.get("summary") if isinstance(entry.get("summary"), str) and not words.find_banned(entry["summary"], names) else None
     q, a = (x["q"], x["a"]) if x["state"] == "read" else combine.q_and_a(dims)[:2]
     latest_filed = max((f["filed"] for f in filings), default=None)
     sub = f"AI read, {nice(read_day)}" + (f" - filings to {nice(latest_filed)}" if latest_filed else "") + (" - Early read" if entry.get("early") else "")
+    shift = {"own": x["own"], "net": x["move"], "q": None if q is None else round(q, 5), "a": None if a is None else round(a, 5),
+             "scale": settings.PLACES_SCALE, "cap": settings.PLACES_CAP, "forced": x["forced"], "because": x["because"],
+             "usable": x["usable"] if x["state"] == "read" else combine.q_and_a(dims)[2]}
+    shift["sum"] = receipt_sum(shift)
+    firm = firm_level(dims, kept=mon.get("points_kept") or bull_n + bear_n, total=mon.get("points_total") or bull_n + bear_n,
+                      main_read=main_read)
+    firm["lines"] = firm_lines(firm)
+    was = changed(entry, dims, x["chip"], history)
     out.update({
         "early": bool(entry.get("early")), "read_date": read_day, "sub": sub, "summary": summary,
         "bull": bull, "bear": bear, "bull_n": bull_n, "bear_n": bear_n, "dims": rows,
@@ -532,17 +756,15 @@ def card(x: dict, entry: dict, detail: dict, run_date, names, history, links) ->
                                and _score((entry["dimensions"].get(d) or {}).get("run2")) is not None),
         "filings": filings, "stale": _stale_line(entry),
         "gaps": _clean(entry.get("data_gaps"), names, 4), "pre_mortem": _clean(entry.get("pre_mortem"), names, 3),
-        "shift": {"own": x["own"], "net": x["move"], "q": None if q is None else round(q, 5), "a": None if a is None else round(a, 5),
-                  "scale": settings.PLACES_SCALE, "cap": settings.PLACES_CAP, "forced": x["forced"], "because": x["because"],
-                  "usable": x["usable"] if x["state"] == "read" else combine.q_and_a(dims)[2]},
+        "shift": shift,
         "why": why_line(x) if x["state"] == "read" else None,
         "agree": agreement(dims, detail.get("cat_scores")),
         "dates": _dates(entry, filings, flags, records, detail.get("earn"), run_date),
         "watch": watch(entry, dims, detail.get("earn"), run_date, names),
-        "firm": firm_level(dims, kept=mon.get("points_kept") or bull_n + bear_n, total=mon.get("points_total") or bull_n + bear_n,
-                           main_read=main_read),
-        "changed": changed(entry, dims, x["chip"], history),
+        "firm": firm,
+        "changed": dict(was or {}, lines=changed_lines(was)),
     })
+    out["marks"] = marks(out, entry)
     return out
 
 
@@ -596,9 +818,17 @@ def record(history, tracked_since) -> dict:
     ledger = [{"d": h.get("run_day"), "read": h["dist"].get("of", 0) - h["dist"].get("not_read", 0),
                "higher": h["dist"].get("higher", 0), "lower": h["dist"].get("lower", 0), "same": h["dist"].get("same", 0),
                "unread": h["dist"].get("not_read", 0)} for h in shown[:10]]
-    show = nights >= LEDGER_AFTER
+    show = len(shown) >= LEDGER_AFTER
     return {"tracked_since": tracked_since, "prereg_date": getattr(settings, "PREREG_DATE", None), "nights": nights,
             "show_ledger": show, "ledger": ledger if show else []}
+
+
+def record_lines(rec: dict) -> list[str]:
+    out = [f"Second-opinion order tracked since {nice(rec.get('tracked_since'))}; too early to judge."]
+    if rec.get("prereg_date"):
+        out.append(f"The test that decides whether this reordering stays was fixed on {nice(rec['prereg_date'])}, before any "
+                   "result. If the reordered list lines up with worse outcomes, the reordering is switched off and this page says so.")
+    return out
 
 
 def build_payload(latest_path, table_data, stock_detail, run_timestamp, *, history=(), enabled=None, links=None) -> dict:
@@ -639,4 +869,7 @@ def build_payload(latest_path, table_data, stock_detail, run_timestamp, *, histo
                          "records_not_checked": records_unchecked, "of": len(order)},
             "credits": credits(sources), "dist": dist, "since": since(order, names_in, history),
             "last_filing": last_filing, "record": record(history, tracked), "move_note": MOVE_NOTE}
+    meta["head"] = head_text(meta["last_read_local"], meta["early"], meta["reorder_hidden"])
+    meta["lines"] = {"count": count_line(dist), "coverage": coverage_line(meta["coverage"]), "since": since_line(meta["since"]),
+                     "record": record_lines(meta["record"])}
     return {"so_meta": meta, "so": so}

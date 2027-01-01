@@ -22,6 +22,24 @@ NAMES_JS = ("(typeof D !== 'undefined' && D && D.table_data ? D.table_data "
             ".flatMap(r => [r.Ticker, r.Company || ''])")
 
 
+#: Every verified quote the second opinion's payload carries, as the page loaded it.
+SO_QUOTES_JS = ("Object.values((window.SCREENER_SECOND_OPINION || {}).so || {})"
+                ".flatMap(c => (c.bull || []).concat(c.bear || []).map(p => p.quote))")
+
+
+def so_quotes(page) -> list[str]:
+    """Every ``quote`` string in the second opinion's payload, for ``without_verified_quotes``.
+
+    Raises if the payload is loaded and shows cards with points but yields no quote: a mask of
+    nothing would pass on text that happens to be clean."""
+    quotes = page.evaluate(f"(() => {SO_QUOTES_JS})()")
+    shown = page.evaluate("document.querySelectorAll('.so-pt').length")
+    if shown and not quotes:
+        raise AssertionError("the page shows second-opinion points and the payload yields no quote to mask "
+                             "(tests/advice_ban.py)")
+    return quotes
+
+
 def data_names(page) -> list[str]:
     """Every ticker and company name in the payload the page actually loaded.
 

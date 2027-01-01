@@ -3245,6 +3245,78 @@ CLAIMS: tuple[Claim, ...] = (
             "tests/test_run_health.py::TestMetricAvailability::test_a_weighted_metric_lost_by_the_universe_discards_the_run",
         ),
     ),
+    # --- the second opinion (plan/second-opinion/BUILD-SPEC.md 13.7). An AI read of filings shown
+    # beside the ranking; these are the sentences in its view that code works out. ---
+    Claim(
+        id="second_opinion.move_words",
+        surface=DRILLDOWN,
+        asserts=(
+            "'N places higher' or 'lower' is the published rank minus the second-opinion position. "
+            "'About the same place' means the read gave no shift or the shift netted to nothing. "
+            "No name moves more than 5 places."
+        ),
+        made_true_by="second_opinion.combine:second_order",
+        checked_by=("tests/test_second_opinion_view.py::test_move_words_match_positions",),
+    ),
+    Claim(
+        id="second_opinion.coverage_line",
+        surface=DRILLDOWN,
+        asserts="The 'Checked N of 25' line's counts are the counts of the names' states in the payload.",
+        made_true_by="second_opinion.view:coverage_line",
+        checked_by=("tests/test_second_opinion_view.py::test_coverage_line_counts",),
+    ),
+    Claim(
+        id="second_opinion.results_due",
+        surface=DRILLDOWN,
+        asserts="The results-due line is shown only when the earnings date is 0 to 3 days after the run date.",
+        made_true_by="second_opinion.view:results_due_line",
+        checked_by=("tests/test_second_opinion_view.py::test_results_due_window",),
+    ),
+    Claim(
+        id="second_opinion.shift_receipt",
+        surface=DRILLDOWN,
+        asserts=(
+            "'Why it sits here' prints the net lean, the agreement, their product and the places the "
+            "combining code produced, and 'because' names the names that moved past this one."
+        ),
+        made_true_by="second_opinion.view:receipt_sum",
+        checked_by=("tests/test_second_opinion_view.py::test_receipt_matches_combine",),
+    ),
+    Claim(
+        id="second_opinion.agreement_lean",
+        surface=DRILLDOWN,
+        asserts=(
+            "Same, Opposite, Mixed or No read follows from the printed quant number (high at 67 or "
+            "more, low at 33 or less) and the part's combined value (positive at +0.5 or more, "
+            "negative at -0.5 or less)."
+        ),
+        made_true_by="second_opinion.view:agreement",
+        checked_by=("tests/test_second_opinion_view.py::test_agreement_words",),
+    ),
+    Claim(
+        id="second_opinion.firm_level",
+        surface=DRILLDOWN,
+        asserts="Firm, Mixed or Thin is the first of the stated rules that the counts printed under it meet.",
+        made_true_by="second_opinion.view:firm_level",
+        checked_by=("tests/test_second_opinion_view.py::test_firm_level_rules",),
+    ),
+    Claim(
+        id="second_opinion.distribution_line",
+        surface=DRILLDOWN,
+        asserts="The 'Of 25: N higher, N lower...' line's numbers are the counts of the chips in the list.",
+        made_true_by="second_opinion.view:count_line",
+        checked_by=("tests/test_second_opinion_view.py::test_distribution_counts",),
+    ),
+    Claim(
+        id="second_opinion.watch_status",
+        surface=DRILLDOWN,
+        asserts=(
+            "A stated test's status follows only from whether a newer filing waits, the next "
+            "earnings date and the stored result of the test."
+        ),
+        made_true_by="second_opinion.view:watch",
+        checked_by=("tests/test_second_opinion_view.py::test_watch_status",),
+    ),
 )
 
 

@@ -271,6 +271,13 @@ def _cmd_nightly(args) -> int:
     return nightly.run(dry_run=args.dry_run, max_calls=args.max_calls, force=force, argv=sys.argv[1:])
 
 
+def _cmd_preview(args) -> int:
+    from . import preview
+    print(f"preview written: {preview.build()}")
+    print("open it in a browser; nothing in that folder is tracked or published")
+    return 0
+
+
 def _cmd_placeholder(args) -> int:
     """The first payload file in the repo (BUILD-SPEC.md 12.3), written by the generator's own writer."""
     import generate_dashboard as gd
@@ -439,6 +446,8 @@ def main(argv=None) -> int:
     p.set_defaults(func=_cmd_status)
     p = sub.add_parser("placeholder", help="write the committed placeholder payload file (no read, no network)")
     p.set_defaults(func=_cmd_placeholder)
+    p = sub.add_parser("preview", help="build a local page with the view on (data/second_opinion/preview/; never published)")
+    p.set_defaults(func=_cmd_preview)
     p = sub.add_parser("smoke", help="one live model call end to end; prints the call record")
     p.add_argument("--stage", required=True, choices=("lens",))
     p.add_argument("--ticker", required=True)

@@ -136,6 +136,21 @@ def without_data_names(text: str, names: Iterable[str]) -> str:
     return out
 
 
+def without_verified_quotes(text: str, quotes: Iterable[str]) -> str:
+    """``text`` with each exact verified filing quote taken out, for an advice-language check.
+
+    The second opinion's cards print sentences copied word for word from SEC filings. A filing may
+    say "sell" or "buy" about the company's own business; that is the company's text, checked to be
+    in the filing, and not the tool's prose. Each quote is blanked to a space, longest first, the
+    same way ``without_data_names`` blanks names, so the words either side cannot fuse and a
+    recommendation written beside a quote still matches.
+    """
+    out = text or ""
+    for q in sorted({str(q) for q in quotes if str(q).strip()}, key=len, reverse=True):
+        out = out.replace(q, " ")
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Formatting
 # ---------------------------------------------------------------------------
