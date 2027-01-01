@@ -16852,6 +16852,8 @@ def _css_visual_first() -> str:
       #stock-modal #modal-summary:not(.vf-shown) { display: none !important; }
       #stock-modal .modal-nav a[hidden] { display: none !important; }
     }
+    /* an open section's text and figures run the width of its card */
+    .sec-grid .section-desc, .sec-grid .cp-fig, .sec-grid .mk-rates { max-width: none; }
     /* no dead space under the analysts' range */
     #stock-modal .pt-range-bar { padding-bottom: 4px; }
     #stock-modal #section-price-targets .pt-section { margin-bottom: 0; }
