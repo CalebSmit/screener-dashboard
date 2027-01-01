@@ -53,8 +53,9 @@ except Exception:  # noqa: BLE001
 PAGE = ROOT / "index.html"
 PAYLOAD = ROOT / "dashboard_data.js"
 EX = examples.stock("EXPE")  # a stock with every section of the sheet
-FOLDED = ["section-contribution", "section-categories", "section-context", "section-history"]  # price targets lead the sheet, open (owner, 2027-01-01)
-ALWAYS_FOLDED = ["section-snapshot", "section-peers", "section-provenance"]
+FOLDED = ["section-categories", "section-context", "section-history"]  # price targets lead the sheet, open (owner, 2027-01-01)
+# How it adds up starts folded at every width since 2027-01-01: the score tiles above it already print each category's points
+ALWAYS_FOLDED = ["section-contribution", "section-snapshot", "section-peers", "section-provenance"]
 
 
 # --------------------------------------------------------------------------- the source

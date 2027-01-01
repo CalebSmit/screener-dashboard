@@ -2879,7 +2879,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
             <ol class="guide-steps" id="guide-steps">
                 <li><span class="guide-n">1</span><div><strong>Start with the ranking.</strong> A 0&ndash;100 composite of eight scores against each company&rsquo;s sector. About 50 is the median; higher always adds more, so a high Risk score means a calmer price. <a href="#score-key" onclick="openScoreKey();return false">What each column means</a></div></li>
                 <li><span class="guide-n">2</span><div><strong>Open a stock.</strong> Why it ranks here gives the reasons; The workings shows each figure, its weight and its points. A trap flag changes neither the score nor the rank.</div></li>
-                <li><span class="guide-n">3</span><div><strong>Compare and follow.</strong> In a stock&rsquo;s sheet, Compare sets it beside another and Holdings adds it to My holdings, saved in this browser. <a href="#" onclick="openMethodology();return false">Methodology</a> opens on a summary.</div></li>
+                <li><span class="guide-n">3</span><div><strong>Compare and follow.</strong> In a stock&rsquo;s sheet, Compare sets it beside another{" and Holdings adds it to My holdings, saved in this browser" if HOLDINGS_ON_PAGE else "; What changed follows the ranking from run to run"}. <a href="#" onclick="openMethodology();return false">Methodology</a> opens on a summary.</div></li>
             </ol>
             <div class="guide-foot">
                 <span></span>
@@ -3277,9 +3277,9 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
 
 
                     <!-- Contribution breakdown -->
-                    <div class="collapsible" id="section-contribution">
+                    <div class="collapsible collapsed" id="section-contribution">
                         <h3 class="collapsible-h">
-                            <div class="collapsible-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleSection('section-contribution')">
+                            <div class="collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleSection('section-contribution')">
                                 <span class="collapsible-t" data-hint="Each category’s points, summing to the composite">How it adds up</span><span class="collapsible-chevron" aria-hidden="true">&#9660;</span>
                             </div>
                         </h3>
@@ -3424,7 +3424,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                     <dt><kbd>/</kbd></dt><dd>Filter the rankings table</dd>
                     <dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous stock, in the table's current order</dd>
                     <dt><kbd>C</kbd></dt><dd>Add the open stock to the comparison</dd>
-                    <dt><kbd>H</kbd></dt><dd>Add the open stock to My Holdings</dd>
+{'                    <dt><kbd>H</kbd></dt><dd>Add the open stock to My Holdings</dd>' if HOLDINGS_ON_PAGE else ''}
                     <dt><kbd>Esc</kbd></dt><dd>Close whatever is open</dd>
                     <dt><kbd>?</kbd></dt><dd>This list</dd>
                 </dl>
@@ -5012,6 +5012,8 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
     // The sentences are built in stock_summary.py at run time and baked into
     // the payload, so what renders here is exactly what shipped: no request,
     // no API key, no per-viewer variation. Text only, escaped, no links.
+    // My Holdings is off the page (owner, 2027-01-01): its shortcut and its Reporting filter go with it.
+    const HOLDINGS_ON = {'true' if HOLDINGS_ON_PAGE else 'false'};
     function renderSummary(s) {{
         const box = document.getElementById('modal-summary');
         const body = document.getElementById('modal-summary-body');
@@ -11520,7 +11522,7 @@ def _js_ux() -> str:
         if (k === 'j') { e.preventDefault(); stepStock(1); }
         else if (k === 'k') { e.preventDefault(); stepStock(-1); }
         else if (k === 'c') { e.preventDefault(); toggleCompareCurrent(); }
-        else if (k === 'h') { e.preventDefault(); toggleHoldingCurrent(); }
+        else if (k === 'h' && HOLDINGS_ON) { e.preventDefault(); toggleHoldingCurrent(); }
     }, true);
 
     // Section headers and mover rows are divs that act as buttons; Enter and Space work them
@@ -13183,7 +13185,7 @@ def _js_context() -> str:
         const seg = (k, opts) => '<div class="seg-control" role="group">' + opts.map(o =>
             '<button type="button" class="seg-btn' + (String(RP[k]) === String(o[0]) ? ' active' : '') + '" onclick="setReporting(\'' + k + '\',\'' + o[0] + '\')">' + o[1] + '</button>').join('') + '</div>';
         let h = '<div class="rp-controls">' + seg('days', [[7, 'Next 7 days'], [14, 'Next 14 days']]) +
-                seg('scope', [['all', 'All 500'], ['top', 'Top 100'], ['held', 'My holdings']]) + '</div>';
+                seg('scope', [['all', 'All 500'], ['top', 'Top 100']].concat(HOLDINGS_ON ? [['held', 'My holdings']] : [])) + '</div>';
         if (!rows.length) {
             h += '<p class="rp-empty">' + (RP.scope === 'held' ? 'None of your saved holdings reports within ' + RP.days + ' days of this run.' : 'No scored company reports within ' + RP.days + ' days of this run.') + '</p>';
         } else {
@@ -16837,6 +16839,10 @@ def _css_visual_first() -> str:
       #stock-modal .summary-more-m:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
     }
     #stock-modal .case-intro { display: none; }
+    /* the sheet's text runs the width of the sheet, and a score in the workings is a figure, not a badge */
+    #stock-modal .about-text, #stock-modal .summary-fact, #stock-modal .summary-source, #stock-modal .case-t,
+    #stock-modal .case-note, #stock-modal .wk-cat-means { max-width: none; }
+    #stock-modal .cat-detail-header .cat-score-badge { background: none; border: 0; padding: 0; color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; }
     /* Industries: the four commodities run the full width as cards (the table filled the left half only) */
     @media screen and (min-width: 761px) {
       table.in-comm { display: block; width: 100%; max-width: none; margin: 0 0 16px; }
@@ -17266,7 +17272,7 @@ def _js_phone() -> str:
 
     // The sheet's long sections start folded on a phone. Once, at load: after that the reader's
     // own choice stands from stock to stock, as it does on a wide screen.
-    const SHEET_FOLD_M = ['section-contribution', 'section-categories', 'section-context', 'section-history'];  // price targets lead the sheet and stay open
+    const SHEET_FOLD_M = ['section-categories', 'section-context', 'section-history'];  // price targets lead the sheet and stay open
     function phoneFoldSheet() {
         if (!isPhone()) return;
         SHEET_FOLD_M.forEach(id => { const el = document.getElementById(id); if (el && el.classList) el.classList.add('collapsed'); });

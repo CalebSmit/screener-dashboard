@@ -260,7 +260,8 @@ def test_the_guide_walks_a_first_visitor_from_the_ranking_to_one_stock_to_follow
     steps = re.findall(r"<li><span class=\"guide-n\">\d</span><div><strong>([^<]+)</strong>", guide)
     assert steps == ["Start with the ranking.", "Open a stock.", "Compare and follow."], steps
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", guide))
-    for named in ("Why it ranks here", "The workings", "Compare", "Holdings", "My holdings"):
+    # My Holdings is off the page since 2027-01-01 (owner); the guide names it only while it is on
+    for named in ("Why it ranks here", "The workings", "Compare") + (("Holdings", "My holdings") if gd.HOLDINGS_ON_PAGE else ()):
         assert named in text, named
     assert "openScoreKey()" in guide and "openMethodology()" in guide
     assert "changes neither the score nor the rank" in text
