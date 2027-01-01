@@ -1,0 +1,164 @@
+"""The evaluation's arithmetic (plan/second-opinion/EVALUATION-SPEC.md sections 1 and 4). No network, no model."""
+
+from datetime import date
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from second_opinion.evaluation import controls, metrics, returns, sample
+
+
+def _panel(seed, n_cohorts=12, per=25, signal=0.0):
+    rng = np.random.default_rng(seed)
+    rows = []
+    for c in range(n_cohorts):
+        ctrl = rng.normal(size=per)
+        q = rng.normal(size=per) + 0.5 * ctrl
+        ret = signal * q + 0.8 * ctrl + rng.normal(size=per)
+        rows += [{"cohort": f"2026-W{30 + c:02d}", "q": q[i], "ret": ret[i], "ctrl": ctrl[i],
+                  "Sector": "AB"[i % 2]} for i in range(per)]
+    return pd.DataFrame(rows)
+
+
+def test_sample_is_deterministic():
+    acc = [f"0000{i:06d}-26-{i * 7:06d}" for i in range(1, 1001)]
+    a, b = sample.debate_sample(acc), sample.debate_sample(list(reversed(acc)))
+    assert a == b and len(a) == 300 and len(set(a)) == 300
+    keys = [sample.hash_key(x) for x in a]
+    assert keys == sorted(keys) and max(keys) <= min(sample.hash_key(x) for x in set(acc) - set(a))
+    assert sample.plain_x3_sample(acc) == a[:150]
+    assert sample.hash_key("0000320193-26-000071") == "e" * 0 + __import__("hashlib").sha256(b"0000320193-26-000071").hexdigest()
+
+
+def test_random_fifth_selection():
+    acc = [f"0001000000-27-{i:06d}" for i in range(20000)]
+    share = sum(sample.in_debate_arm(a) for a in acc) / len(acc)
+    assert 0.19 < share < 0.21
+    assert [sample.in_debate_arm(a) for a in acc[:50]] == [sample.in_debate_arm(a) for a in acc[:50]]
+    a = acc[0]
+    assert sample.in_debate_arm(a) == (int(sample.hash_key(a)[:8], 16) / 2 ** 32 < 0.2)
+
+
+def test_eligible_filings_and_the_order_of_work():
+    rows = {"AAA": [{"accession": "a-1", "form": "10-Q", "accepted": "2026-08-04T16:31:07.000Z"},
+                    {"accession": "a-2", "form": "10-Q/A", "accepted": "2026-08-20T10:00:00.000Z"},
+                    {"accession": "a-3", "form": "10-K", "accepted": "2026-09-01T10:00:00.000Z"},
+                    {"accession": "a-4", "form": "10-Q", "accepted": "2026-06-30T10:00:00.000Z"},
+                    {"accession": "a-5", "form": "10-Q", "accepted": "2026-12-01T10:00:00.000Z"}],
+            "BBB": [{"accession": "b-1", "form": "10-Q", "accepted": "2026-07-01T09:00:00.000Z"},
+                    {"accession": "b-2", "form": "10-Q", "accepted": "2026-11-30T17:00:00.000Z"}]}
+    members = lambda day: {"AAA", "BBB"} if day < "2026-11-01" else {"AAA"}                 # noqa: E731
+    got = sample.eligible(rows, members)
+    assert [(f["ticker"], f["accession"]) for f in got] == [("AAA", "a-1"), ("BBB", "b-1")]   # b-2: no longer a member
+    assert [f["accession"] for f in sample.eligible(rows, members, start="2026-08-01")] == ["a-1"]
+    many = [{"accession": f"x-{i:04d}", "accepted": f"2026-08-{1 + i % 28:02d}T10:00:00Z"} for i in range(400)]
+    order = sample.work_order(many)
+    debate = set(sample.debate_sample(f["accession"] for f in many))
+    assert {f["accession"] for f in order[:300]} == debate
+    for part in (order[:300], order[300:]):
+        assert [f["accepted"] for f in part] == sorted(f["accepted"] for f in part)
+
+
+DAYS = [date(2026, 11, d) for d in (23, 24, 25, 27, 30)] + [date(2026, 12, 1)]      # Thanksgiving the 26th; weekend 28-29
+
+
+def test_entry_day_is_first_close_after_acceptance_et():
+    assert returns.entry_day("2026-11-24T15:59:00-05:00", DAYS) == date(2026, 11, 24)        # before the close
+    assert returns.entry_day("2026-11-24T16:00:00-05:00", DAYS) == date(2026, 11, 25)        # at the close: next day
+    assert returns.entry_day("2026-11-24T20:59:00.000Z", DAYS) == date(2026, 11, 24)         # 15:59 New York
+    assert returns.entry_day("2026-11-24T21:31:07.000Z", DAYS) == date(2026, 11, 25)         # 16:31 New York
+    assert returns.entry_day("2026-11-26T10:00:00-05:00", DAYS) == date(2026, 11, 27)        # a holiday
+    assert returns.entry_day("2026-11-28T10:00:00-05:00", DAYS) == date(2026, 11, 30)        # a Saturday
+    assert returns.entry_day("2026-11-27T17:00:00-05:00", DAYS) == date(2026, 11, 30)        # Friday after the close
+    assert returns.entry_day("2026-12-01T17:00:00-05:00", DAYS) is None                      # the calendar ends
+
+
+def test_forward_return_and_the_delisted_case():
+    idx = pd.to_datetime([str(d) for d in DAYS])
+    prices = pd.DataFrame({"SPY": [1, 1, 1, 1, 1, 1.0], "AAA": [10, 11, 12, 13, 14, 15.0],
+                           "GONE": [10, 11, 12, None, None, None]}, index=idx)
+    assert returns.trading_days(prices) == DAYS
+    assert returns.forward_return(prices, "AAA", DAYS[1], 2) == {"ret": pytest.approx(13 / 11 - 1), "delisted": False}
+    assert returns.forward_return(prices, "GONE", DAYS[1], 3) == {"ret": pytest.approx(12 / 11 - 1), "delisted": True}
+    assert returns.forward_return(prices, "AAA", DAYS[4], 5)["ret"] is None                  # horizon not reached
+    assert returns.forward_return(prices, "NONE", DAYS[1], 2)["ret"] is None
+    wide = pd.DataFrame(1.0, index=idx, columns=[f"T{i}" for i in range(450)])
+    wide.iloc[2, :100] = None                                                               # 350 priced: not a trading day
+    assert returns.trading_days(wide) == [d for i, d in enumerate(DAYS) if i != 2]
+
+
+def test_controls_from_nearest_snapshot_within_7_days():
+    days = ["2026-07-20", "2026-07-27", "2026-08-11"]
+    assert controls.nearest_snapshot("2026-07-27", days) == date(2026, 7, 27)
+    assert controls.nearest_snapshot("2026-08-03", days) == date(2026, 7, 27)                # exactly 7 days
+    assert controls.nearest_snapshot("2026-08-04", days) is None                             # 8 days: no_snapshot
+    assert controls.nearest_snapshot("2026-07-19", days) is None                             # never a later snapshot
+    snap = pd.DataFrame({"Ticker": ["A", "B", "C"], "Sector": ["X", "X", "Y"], "Composite": [70.0, 50.0, 40.0],
+                         "Rank": [1, 2, 3], **{c: [60.0, 40.0, 55.0] for c in controls.CATEGORY_COLS},
+                         "beta_pct": [10.0, 20.0, 30.0], "return_12_1_pct": [1.0, 2.0, 3.0]})
+    got = controls.snapshot_controls(snap, "A")
+    assert got["Composite"] == 70.0 and got["quality_score_dm"] == 10.0 and got["size_score"] == 60.0
+    assert controls.snapshot_controls(snap, "C")["quality_score_dm"] == 0.0 and controls.snapshot_controls(snap, "Z") is None
+    assert controls.cohort_of("2026-08-03") == "2026-W32" and controls.cohort_of("2027-01-01") == "2026-W53"
+    filled = controls.fill_with_flag(pd.DataFrame({"x": [1.0, None]}), "x")
+    assert filled["x"].tolist() == [1.0, 0.0] and filled["x_missing"].tolist() == [0.0, 1.0]
+    assert controls.eps_seasonal_surprise(1.5, 1.0, 50.0) == pytest.approx(0.01)
+    assert controls.eps_seasonal_surprise(1.5, None, 50.0) is None
+    assert controls.announcement_return(0.05, [0.01, 0.02, None, 0.03]) == pytest.approx(0.03)
+
+
+def test_cohort_merge_below_15():
+    s = pd.Series(["W1"] * 20 + ["W2"] * 5 + ["W3"] * 6 + ["W4"] * 9 + ["W5"] * 30 + ["W6"] * 4)
+    merged = metrics.merge_cohorts(s)
+    assert merged.value_counts().to_dict() == {"W1": 20, "W4": 20, "W6": 34}                 # 5+6+9; the last joins backward
+    assert metrics.merge_cohorts(pd.Series(["W1"] * 3 + ["W2"] * 4)).nunique() == 1          # never enough: one cohort
+    assert (metrics.merge_cohorts(pd.Series(["W1"] * 15 + ["W2"] * 15)) == pd.Series(["W1"] * 15 + ["W2"] * 15)).all()
+
+
+def test_incremental_ic_on_synthetic_data():
+    planted = [metrics.incremental_ic(_panel(s, signal=0.5), "q", "ret", ["ctrl"]) for s in range(5)]
+    assert all(r["ic"] > 0.25 and r["t"] > 3 for r in planted), [r["ic"] for r in planted]
+    noise = [metrics.incremental_ic(_panel(100 + s), "q", "ret", ["ctrl"])["ic"] for s in range(40)]
+    assert abs(float(np.mean(noise))) < 0.03 and max(abs(x) for x in noise) < 0.2
+    # the control is what makes it incremental: Q built from the control alone shows nothing beyond it
+    df = _panel(7)
+    df["q"] = df["ctrl"] + np.random.default_rng(1).normal(scale=0.01, size=len(df))
+    assert metrics.raw_ic(df, "q", "ret")["ic"] > 0.3
+    r = metrics.incremental_ic(df, "q", "ret", ["ctrl"])
+    assert abs(r["ic"]) < 0.15 and r["k"] == 12 and r["n"] == 300 and r["n_eff"] == 300
+    df.loc[0, "q"] = None
+    assert metrics.incremental_ic(df, "q", "ret", ["ctrl"])["dropped"] == 1
+
+
+def test_hide_rule():
+    assert metrics.hide_rule(-0.031, 150) is True
+    assert metrics.hide_rule(-0.029, 150) is False
+    assert metrics.hide_rule(-0.031, 149) is False
+    assert metrics.hide_rule(-0.03, 300) is False and metrics.hide_rule(None, 300) is False
+    import inspect
+    assert list(inspect.signature(metrics.hide_rule).parameters) == ["ic", "n_usable"]       # the primary alone
+
+
+def test_primary_controls_unchanged():
+    assert controls.PRIMARY_CONTROLS == [
+        "Composite", "valuation_score_dm", "quality_score_dm", "growth_score_dm", "momentum_score_dm",
+        "risk_score_dm", "revisions_score_dm", "size_score_dm", "investment_score_dm", "size_score", "beta_pct",
+        "return_12_1_pct", "eps_seasonal_surprise", "eps_seasonal_surprise_missing", "announcement_return",
+        "announcement_return_missing"]
+    extra = {c for cols in controls.EXTRA_CONTROLS.values() for c in cols}
+    assert not extra & set(controls.PRIMARY_CONTROLS)
+    assert set(controls.EXTRA_CONTROLS) == {"q_code", "prior_and_text"}
+
+
+def test_up_down_split_recomputes_cohorts():
+    df = _panel(3, n_cohorts=10, per=20, signal=0.3)
+    df.loc[df.index[:5], "q"] = 0.0
+    up, down = df[df["q"] > 0], df[df["q"] < 0]
+    assert len(up) + len(down) == len(df) - 5                                               # Q = 0 is in neither half
+    for half in (up, down):
+        p = metrics.prepare(half, "q", "ret", ["ctrl"])
+        sizes = p["rows"]["_c"].value_counts()
+        assert sizes.min() >= 15 and sizes.sum() == len(half)
+        ranks = p["rows"].groupby("_c")["_rq"].agg(["min", "max"])
+        assert (ranks["min"] > 0).all() and (ranks["max"] < 1).all()                        # ranked inside the half
