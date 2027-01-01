@@ -254,3 +254,24 @@ sample correction) - a third implementation beside `factor_lab.ff3_alpha` and th
 reading (research only, no weight proposed; the calm end is not penalised; no raw return claim for Risk)
 is therefore a checked one.
 
+## 10. Refresh, 2027-01-01 (13:00 session): the library revised its own history
+
+The monthly refresh brought the files to October 2026, built on the **202610 CRSP database**, and
+unlike December's it did not only add a month: thousands of return figures back to 1973 moved, almost
+all by a hundredth, and the months of 2025-2026 by up to several points. On the lab's 2x3 file
+(`factor_lab.ff3_alpha`, 6 lags):
+
+| Window | September release (12-04) | October release (today) |
+|---|---|---|
+| 1963-07 - 2000-12 | -0.536 (t -3.71) | -0.536 (t -3.71) |
+| 2001-01 - 2026-08 | -0.583 (t -2.23) | -0.537 (t -1.97) |
+| 2001-01 - 2026-09 | -0.519 (t -1.91) | -0.476 (t -1.68) |
+| 2001-01 - 2026-10 | - | -0.545 (t -1.99) |
+
+The paper's years are identical. Section 8's dated figures are true of the September release and
+are not reproducible on the October one, so the page no longer quotes them: the open detail now gives
+the October window, -0.55 (t -2.0), and says the t has crossed -2 and back with single months and
+with the library's own revisions. The reading is the one section 8 gave - about two-fifths of the
+paper's in both periods, since 2001 at the edge of what can be told from zero - and the scored
+comparison (3 of 6) is unchanged. Nothing was scored, no tolerance moved, no weight is proposed.
+
