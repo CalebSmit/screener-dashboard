@@ -2783,7 +2783,8 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
 {_css_page()}
 {_css_drilldown()}
 {_css_revamp()}
-{_css_phone()}{so_css}
+{_css_phone()}
+{_css_visual_first()}{so_css}
     </style>
 </head>
 <body>
@@ -16808,6 +16809,39 @@ def _css_revamp() -> str:
     """
 
 
+def _css_visual_first() -> str:
+    """The picture leads (owner, 2027-01-01: "I don't want so many words. Visuals tell a thousand words", and of
+    the phone's first screen, six blocks of text and four buttons before any chart: "Ugly"). After the phone
+    rules, so it wins. Nothing is removed from the page: a line hidden here is one its heading, chart or
+    Methodology already says. No caveat is hidden - the tested line, the disclaimer, "Read with care".
+    """
+    return """
+        /* ---- VISUAL FIRST 2027-01 ---- */
+        .hero-sub { display: none; }                      /* the title says it */
+        .sec-grid .sec-blurb { display: none; }           /* a tile is its figure line and its chart */
+        .t5-key { display: none; }                        /* the guide explains the bars */
+        #stock-modal .modal-chart-desc { display: none; }
+        @media screen and (max-width: 760px) {
+            /* first screen: date, title, the chart, the four figures; then actions and the tested line */
+            .page-main { display: flex; flex-direction: column; }
+            .page-main > * { order: 5; min-width: 0; }
+            .page-main > .hero, .page-main > .hero > .hero-text { display: contents; }
+            .hero-eyebrow { margin: 16px 0 4px; font-size: 12px; }
+            .hero-title { font-size: 28px !important; line-height: 1.15; margin: 0 0 8px; }
+            .page-main > #dist { order: 1; margin: 0; }
+            .dist.dist-fold-m .dist-head { min-height: 0; padding: 4px 30px 8px 0; }
+            .dist.dist-fold-m .dist-title { font-size: 13px !important; font-weight: 400; color: var(--text-muted); letter-spacing: 0; }
+            .page-main > #kpi-row { order: 2; margin: 0 0 16px; }
+            .hero-actions { order: 3; display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 16px; }
+            .hero-actions .hero-btn { flex: 1 1 40%; }
+            .hero-actions .hero-link { flex: 0 0 auto; background: none; border: 0; padding: 0; min-height: 44px; color: var(--accent-text); }
+            .hero-note { order: 4; margin: 0 0 8px; font-size: 12px; line-height: 1.5; }
+            .hero-note.hero-tested { font-size: 13px; color: var(--text-secondary); border-left: 2px solid var(--amber); padding-left: 12px; margin-bottom: 24px; }
+            .page-notices { order: 4; }
+        }
+    """
+
+
 def _css_phone() -> str:
     """CSS for the phone pass (owner, 2026-11-22), emitted last so it wins ties.
 
@@ -17105,9 +17139,10 @@ def _js_phone() -> str:
         if (!isPhone()) return;
         const sec = document.getElementById('dist'), head = sec && sec.querySelector && sec.querySelector('.dist-head');
         if (!head || !sec.classList || sec.classList.contains('dist-fold-m')) return;
-        sec.classList.add('dist-fold-m');
+        // open from the start: the chart is the first thing a phone shows (owner, 2027-01-01); its title still closes it
+        sec.classList.add('dist-fold-m', 'dist-open');
         head.setAttribute('role', 'button'); head.setAttribute('tabindex', '0');
-        head.setAttribute('aria-expanded', 'false'); head.setAttribute('aria-controls', 'dist-plot');
+        head.setAttribute('aria-expanded', 'true'); head.setAttribute('aria-controls', 'dist-plot');
         const tog = () => { const open = sec.classList.toggle('dist-open'); head.setAttribute('aria-expanded', open ? 'true' : 'false'); };
         head.addEventListener('click', tog);
         head.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });

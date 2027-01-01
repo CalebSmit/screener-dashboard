@@ -1,5 +1,14 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2027-01-01 (owner-run, afternoon): the picture leads.** Owner: "I don't want so many words. Visuals tell a
+thousand words", and of the phone's first screen: "Ugly". `generate_dashboard._css_visual_first()`, emitted after
+the phone rules. **On a phone the home page opens on the dot chart** (`phoneFoldDist` starts it open; its title
+still closes it): date, title (28px), chart, the four figures, then the actions (two buttons, two text links),
+the disclaimer and the tested line (amber rule, never hidden). At every width: the hero's description line, the
+section tiles' description lines, the leaders' key and the "How it adds up" intro are hidden (`display: none`;
+still in the source). Home page at 375px: 4,793px -> 4,916px (the chart is open). Words shown on the home page
+at 1440px (text outside tables, six seconds after load): 3,114 -> 2,985.
+
 **2027-01-01 (owner-run): the look was redone - "rules, not boxes".** Owner: "seems sloppy and like an AI made
 it... completely revamp it", then "I'm not a fan of these pills". Presentation only (payload byte-identical).
 `generate_dashboard._css_revamp()` is a new last layer before the phone rules: the hero figures, the dot chart,

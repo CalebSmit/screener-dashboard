@@ -17990,6 +17990,12 @@ read, not installed), then mid-session "I'm not a fan of these pills".
 - **Analyst price targets moved to the top of a stock's sheet** (owner, mid-session: "it is near the bottom now, just
   needs to get moved to the top"): first section, first nav link, open on a phone (384px). Two tests that pinned
   the old order follow it (`test_sheet_round_three`, `test_phone_pass`).
+- **Afternoon, the picture leads** (owner: "I don't want so many words. Visuals tell a thousand words"; of the
+  phone's first screen, "Ugly"): `_css_visual_first()`. A phone opens on the dot chart, above the four figures;
+  the buttons, disclaimer and tested line follow. Description lines under the hero title, in the section tiles,
+  the leaders' key and the "How it adds up" intro are hidden at every width. No caveat hidden. 375px home page
+  4,793px -> 4,916px; words shown at 1440px (text outside tables, six seconds after load) 3,114 -> 2,985. One phone test followed the chart (open first); a test
+  that wanted the sheet's 70/30 rule line kept was right and the line stays.
 
 ### Set aside
 - `lab.html` and `research.html` keep the old look: separate sources, next.

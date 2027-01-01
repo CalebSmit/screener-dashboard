@@ -416,7 +416,14 @@ def test_on_a_phone_the_home_page_is_headings_until_asked(browser):
         assert not _shown(page, "#guide .guide-steps")
         page.evaluate("showGuide()")
         assert _shown(page, "#guide .guide-steps"), "How to read this must show the guide open, not its one line"
-        # the dot chart: its title is the line that opens it, and it opens at the width it was drawn at
+        # the dot chart leads the phone's first screen, open (owner, 2027-01-01: "Visuals tell a thousand
+        # words"); its title still closes it, and it reopens at the width it was drawn at
+        page.wait_for_function("document.querySelectorAll('#dist-plot svg').length === 1", timeout=15000)
+        first = page.evaluate("""() => { const d = document.getElementById('dist'), p = document.getElementById('dist-plot');
+            return [p.offsetHeight > 100, getComputedStyle(p).visibility, d.querySelector('.dist-head').getAttribute('aria-expanded'),
+                    p.getBoundingClientRect().top < innerHeight]; }""")
+        assert first == [True, "visible", "true", True], first
+        page.click("#dist .dist-head")
         page.wait_for_function("document.querySelectorAll('#dist-plot svg').length === 1", timeout=15000)
         dist = page.evaluate("""() => { const d = document.getElementById('dist'), p = document.getElementById('dist-plot');
             return { h: d.offsetHeight, plot: p.offsetHeight, hidden: getComputedStyle(p).visibility,
