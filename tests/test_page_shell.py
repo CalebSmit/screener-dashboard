@@ -262,8 +262,18 @@ def test_a_payload_that_arrives_broken_or_empty_is_not_drawn(browser, server, bo
 @needs_browser
 def test_a_slow_payload_is_said_to_be_loading_and_the_note_leaves_when_it_lands(browser, server):
     ctx = _context(browser, width=375, height=812, touch=True)
-    held = []
-    ctx.route("**/dashboard_data.js*", lambda r: held.append(r))
+    held, late, released = [], [], []
+
+    def _hold(r):
+        # A request that arrives after the release goes straight through and is counted: holding
+        # it would leave the page waiting on a request nobody will ever release.
+        if released:
+            late.append(r.request.url)
+            r.fallback()
+        else:
+            held.append(r)
+
+    ctx.route("**/dashboard_data.js*", _hold)
     page, errors = _page(ctx)
     try:
         page.goto(server + "index.html", wait_until="commit")
@@ -272,9 +282,20 @@ def test_a_slow_payload_is_said_to_be_loading_and_the_note_leaves_when_it_lands(
         assert "Still loading the rankings" in page.inner_text("#load-wait")
         assert page.get_attribute("#load-wait", "role") == "status"
         assert held, "the payload request was never made"
+        released.append(True)
         for r in held:
             r.fallback()
-        page.wait_for_function(READY, timeout=30000)
+        try:
+            page.wait_for_function(READY, timeout=30000)
+        except Exception as exc:  # noqa: BLE001
+            # 2026-12-29 06:00: this wait timed out once under the parallel gate and never again
+            # (33 loads, idle and under the suite, each made one request and drew in 0.2 s). If it
+            # recurs, say what the page was doing, so the cause is in the gate's own transcript.
+            state = page.evaluate("""() => ({ready: document.readyState, data: !!window.SCREENER_DATA,
+                failed: !!window.SCREENER_DATA_FAILED, rows: document.querySelectorAll('#universe-tbody tr').length,
+                fail: (document.getElementById('load-fail') || {}).textContent || null})""")
+            raise AssertionError(f"rankings never drew after the release: held={len(held)} late={late} "
+                                 f"page={state} errors={errors}") from exc
         assert page.evaluate("document.getElementById('load-wait').hidden") is True
         assert page.evaluate("document.getElementById('load-fail')") is None
         assert errors == []

@@ -722,7 +722,7 @@ def _night(top, status, run_id, started, t0, *, dry_run, max_calls, force, clien
         "schema": 1, "status": "complete", "run_id": run_id, "prompt_version": settings.PROMPT_VERSION,
         "started_at_utc": _iso(started), "finished_at_utc": _iso(finished),
         "finished_at_local": f"{finished.astimezone():%Y-%m-%dT%H:%M:%S}",
-        "source_run": top["source_run"], "early": settings.TRACKED_SINCE is None, "stopped_early": stopped,
+        "source_run": top["source_run"], "early": bool(settings.EARLY_LABEL), "stopped_early": stopped,
         "rubric": {"weights": dict(settings.WEIGHTS), "places_scale": settings.PLACES_SCALE,
                    "places_cap": settings.PLACES_CAP, "min_usable_dims": settings.MIN_USABLE_DIMS},
         "models_observed": {k: usage.models.get(k) for k in settings.MODEL_ALIASES},

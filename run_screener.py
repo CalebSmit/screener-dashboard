@@ -2016,6 +2016,11 @@ def run_factor_engine(cfg, args, ctx=None):
                   f" stocks - read from SEC filings for {_rev_state['filled']}; left empty for"
                   f" {len(_rev_state['guarded'])} the fragment guard failed and"
                   f" {len(_rev_state['no_filing'])} with no filing")
+            # 2026-12-30 (13:00): the filed year read is the year of Yahoo's other annual lines
+            print(f"  Revenue: fiscal year read a year behind the newest 10-K for"
+                  f" {len(_rev_state.get('other_year') or {})} (Yahoo's annual statement not yet updated)"
+                  f"; empty for {len(_rev_state.get('no_year') or {})} whose annual year no 10-K reports:"
+                  f" {sorted(_rev_state.get('no_year') or {})}")
         elif _rev_state.get("active"):
             print("  WARNING: Yahoo served no revenue and the SEC facts cache is missing - revenue left empty")
         _clock.lap("filed_revenue")

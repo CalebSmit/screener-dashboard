@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-29",
+ "as_of": "2026-12-31",
  "source": "FRED, Federal Reserve Bank of St. Louis (fred.stlouisfed.org)",
  "series": {
   "DGS10": {
@@ -7,16 +7,15 @@
    "label": "10-year Treasury yield",
    "unit": "%",
    "freq": "daily",
-   "last": 5.04,
-   "date": "2026-12-24",
+   "last": 5.07,
+   "date": "2026-12-29",
    "chg_1m": 0.13,
-   "chg_1y": 0.89,
-   "pct_10y": 98.8,
+   "chg_1y": 0.95,
+   "pct_10y": 98.9,
    "min_10y": 0.52,
    "max_10y": 5.31,
-   "median_10y": 2.9,
+   "median_10y": 2.905,
    "spark": [
-    3.88,
     4.05,
     3.96,
     4.15,
@@ -172,10 +171,10 @@
     5.01,
     4.88,
     4.98,
-    5.04
+    5.04,
+    5.07
    ],
    "spark_d": [
-    "2023-12-29",
     "2024-01-05",
     "2024-01-12",
     "2024-01-19",
@@ -331,7 +330,8 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-29"
    ]
   },
   "DGS2": {
@@ -340,15 +340,14 @@
    "unit": "%",
    "freq": "daily",
    "last": 4.85,
-   "date": "2026-12-24",
-   "chg_1m": 0.22,
-   "chg_1y": 1.38,
+   "date": "2026-12-29",
+   "chg_1m": 0.16,
+   "chg_1y": 1.4,
    "pct_10y": 94.8,
    "min_10y": 0.09,
    "max_10y": 5.19,
    "median_10y": 2.63,
    "spark": [
-    4.23,
     4.4,
     4.14,
     4.39,
@@ -504,10 +503,10 @@
     4.79,
     4.74,
     4.81,
+    4.85,
     4.85
    ],
    "spark_d": [
-    "2023-12-29",
     "2024-01-05",
     "2024-01-12",
     "2024-01-19",
@@ -663,7 +662,8 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-29"
    ]
   },
   "T10Y3M": {
@@ -671,16 +671,15 @@
    "label": "10-year minus 3-month yield",
    "unit": "pp",
    "freq": "daily",
-   "last": 0.54,
-   "date": "2026-12-28",
-   "chg_1m": -0.05,
-   "chg_1y": 0.04,
-   "pct_10y": 51.4,
+   "last": 0.6,
+   "date": "2026-12-30",
+   "chg_1m": -0.01,
+   "chg_1y": 0.11,
+   "pct_10y": 55.3,
    "min_10y": -1.89,
    "max_10y": 2.27,
    "median_10y": 0.52,
    "spark": [
-    -1.52,
     -1.42,
     -1.49,
     -1.3,
@@ -837,10 +836,9 @@
     0.51,
     0.56,
     0.58,
-    0.54
+    0.6
    ],
    "spark_d": [
-    "2023-12-29",
     "2024-01-05",
     "2024-01-12",
     "2024-01-19",
@@ -997,7 +995,7 @@
     "2026-12-11",
     "2026-12-18",
     "2026-12-24",
-    "2026-12-28"
+    "2026-12-30"
    ]
   },
   "T10Y2Y": {
@@ -1005,16 +1003,15 @@
    "label": "10-year minus 2-year yield",
    "unit": "pp",
    "freq": "daily",
-   "last": 0.19,
-   "date": "2026-12-28",
-   "chg_1m": -0.06,
-   "chg_1y": -0.49,
-   "pct_10y": 33.9,
+   "last": 0.23,
+   "date": "2026-12-30",
+   "chg_1m": 0.04,
+   "chg_1y": -0.46,
+   "pct_10y": 38.2,
    "min_10y": -1.08,
    "max_10y": 1.59,
    "median_10y": 0.35,
    "spark": [
-    -0.35,
     -0.35,
     -0.18,
     -0.24,
@@ -1171,10 +1168,9 @@
     0.14,
     0.17,
     0.19,
-    0.19
+    0.23
    ],
    "spark_d": [
-    "2023-12-29",
     "2024-01-05",
     "2024-01-12",
     "2024-01-19",
@@ -1331,7 +1327,7 @@
     "2026-12-11",
     "2026-12-18",
     "2026-12-24",
-    "2026-12-28"
+    "2026-12-30"
    ]
   },
   "BAA10Y": {
@@ -1339,16 +1335,15 @@
    "label": "Corporate credit spread (Baa over 10-year)",
    "unit": "pp",
    "freq": "daily",
-   "last": 1.58,
-   "date": "2026-12-23",
-   "chg_1m": -0.01,
-   "chg_1y": -0.16,
-   "pct_10y": 12.7,
+   "last": 1.57,
+   "date": "2026-12-29",
+   "chg_1m": 0.01,
+   "chg_1y": -0.19,
+   "pct_10y": 11.9,
    "min_10y": 1.36,
    "max_10y": 4.31,
    "median_10y": 1.92,
    "spark": [
-    1.61,
     1.65,
     1.64,
     1.59,
@@ -1504,10 +1499,10 @@
     1.56,
     1.6,
     1.57,
-    1.58
+    1.57,
+    1.57
    ],
    "spark_d": [
-    "2023-12-29",
     "2024-01-05",
     "2024-01-12",
     "2024-01-19",
@@ -1663,7 +1658,8 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-23"
+    "2026-12-24",
+    "2026-12-29"
    ]
   },
   "VIXCLS": {
@@ -1671,16 +1667,15 @@
    "label": "VIX (expected S&P 500 volatility)",
    "unit": "",
    "freq": "daily",
-   "last": 14.82,
-   "date": "2026-12-24",
-   "chg_1m": -11.54,
+   "last": 15.55,
+   "date": "2026-12-29",
+   "chg_1m": -8.21,
    "chg_1y": 1.35,
-   "pct_10y": 30.3,
+   "pct_10y": 36.0,
    "min_10y": 9.14,
    "max_10y": 82.69,
    "median_10y": 17.125,
    "spark": [
-    12.45,
     13.35,
     12.7,
     13.3,
@@ -1836,10 +1831,10 @@
     21.67,
     23.25,
     17.39,
-    14.82
+    14.82,
+    15.55
    ],
    "spark_d": [
-    "2023-12-29",
     "2024-01-05",
     "2024-01-12",
     "2024-01-19",
@@ -1995,7 +1990,8 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-29"
    ]
   },
   "DFF": {
@@ -2004,15 +2000,14 @@
    "unit": "%",
    "freq": "daily",
    "last": 4.14,
-   "date": "2026-12-25",
+   "date": "2026-12-29",
    "chg_1m": 0.26,
    "chg_1y": 0.5,
-   "pct_10y": 72.2,
+   "pct_10y": 72.1,
    "min_10y": 0.04,
    "max_10y": 5.33,
    "median_10y": 2.33,
    "spark": [
-    5.33,
     5.33,
     5.33,
     5.33,
@@ -2168,10 +2163,10 @@
     3.89,
     4.14,
     4.14,
+    4.14,
     4.14
    ],
    "spark_d": [
-    "2023-12-29",
     "2024-01-05",
     "2024-01-12",
     "2024-01-19",
@@ -2327,7 +2322,8 @@
     "2026-12-04",
     "2026-12-11",
     "2026-12-18",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-29"
    ]
   },
   "UNRATE": {
@@ -2846,25 +2842,25 @@
    "k": "curve",
    "state": "positive",
    "title": "Yield curve",
-   "now": "The 10-year yield is 0.54pp above the 3-month.",
+   "now": "The 10-year yield is 0.60pp above the 3-month.",
    "why": "An inverted curve (10-year below 3-month) has preceded all eight US recessions since 1968, by 6 to 17 months, and the New York Fed reports no false signals on monthly averages over that period (Estrella & Trubin 2006; the one clear false alarm, 1966-67, is just before it). The 2022-24 inversion - the longest on record - is the open case: no recession has been dated since it ended. It describes the cycle rather than timing it.",
-   "text": "The 10-year yield is 0.54pp above the 3-month. An inverted curve (10-year below 3-month) has preceded all eight US recessions since 1968, by 6 to 17 months, and the New York Fed reports no false signals on monthly averages over that period (Estrella & Trubin 2006; the one clear false alarm, 1966-67, is just before it). The 2022-24 inversion - the longest on record - is the open case: no recession has been dated since it ended. It describes the cycle rather than timing it."
+   "text": "The 10-year yield is 0.60pp above the 3-month. An inverted curve (10-year below 3-month) has preceded all eight US recessions since 1968, by 6 to 17 months, and the New York Fed reports no false signals on monthly averages over that period (Estrella & Trubin 2006; the one clear false alarm, 1966-67, is just before it). The 2022-24 inversion - the longest on record - is the open case: no recession has been dated since it ended. It describes the cycle rather than timing it."
   },
   {
    "k": "credit",
    "state": "tight",
    "title": "Credit spreads",
-   "now": "Lower-grade corporate bonds yield 1.58pp over Treasuries, higher than 13% of the last ten years.",
+   "now": "Lower-grade corporate bonds yield 1.57pp over Treasuries, higher than 12% of the last ten years.",
    "why": "A wider spread is partly compensation for expected defaults and partly the premium lenders charge above that; Gilchrist & Zakrajsek (2012) find it is the second part that has predicted economic activity. Wide spreads have coincided with stress for indebted companies.",
-   "text": "Lower-grade corporate bonds yield 1.58pp over Treasuries, higher than 13% of the last ten years. A wider spread is partly compensation for expected defaults and partly the premium lenders charge above that; Gilchrist & Zakrajsek (2012) find it is the second part that has predicted economic activity. Wide spreads have coincided with stress for indebted companies."
+   "text": "Lower-grade corporate bonds yield 1.57pp over Treasuries, higher than 12% of the last ten years. A wider spread is partly compensation for expected defaults and partly the premium lenders charge above that; Gilchrist & Zakrajsek (2012) find it is the second part that has predicted economic activity. Wide spreads have coincided with stress for indebted companies."
   },
   {
    "k": "vol",
-   "state": "calm",
+   "state": "normal",
    "title": "Volatility",
-   "now": "The VIX is 14.8, against a ten-year median of 17.1. It is the S&P 500 options market's price for the next 30 days' swings.",
+   "now": "The VIX is 15.6, against a ten-year median of 17.1. It is the S&P 500 options market's price for the next 30 days' swings.",
    "why": "Momentum strategies have historically suffered their sharpest losses in rebounds after high-volatility declines (Daniel & Moskowitz 2016). This screener cuts momentum's weight in their panic state, when the index is down over two years and volatile, and never raises it.",
-   "text": "The VIX is 14.8, against a ten-year median of 17.1. It is the S&P 500 options market's price for the next 30 days' swings. Momentum strategies have historically suffered their sharpest losses in rebounds after high-volatility declines (Daniel & Moskowitz 2016). This screener cuts momentum's weight in their panic state, when the index is down over two years and volatile, and never raises it."
+   "text": "The VIX is 15.6, against a ten-year median of 17.1. It is the S&P 500 options market's price for the next 30 days' swings. Momentum strategies have historically suffered their sharpest losses in rebounds after high-volatility declines (Daniel & Moskowitz 2016). This screener cuts momentum's weight in their panic state, when the index is down over two years and volatile, and never raises it."
   },
   {
    "k": "inflation",
@@ -2905,18 +2901,13 @@
    "short": "Oil",
    "unit": "a barrel",
    "source": "FRED series DCOILWTICO, West Texas Intermediate spot",
-   "last": 86.64,
-   "date": "2026-12-22",
+   "last": 80.9,
+   "date": "2026-12-29",
    "id": "DCOILWTICO",
-   "c1m": -0.0108,
-   "c3m": -0.1013,
-   "c1y": 0.4892,
+   "c1m": -0.0304,
+   "c3m": -0.1587,
+   "c1y": 0.3975,
    "d": [
-    "2025-10-20",
-    "2025-10-21",
-    "2025-10-22",
-    "2025-10-23",
-    "2025-10-24",
     "2025-10-27",
     "2025-10-28",
     "2025-10-29",
@@ -3206,14 +3197,13 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-28",
+    "2026-12-29"
    ],
    "v": [
-    58.34,
-    58.66,
-    59.3,
-    62.44,
-    62.27,
     62.13,
     60.97,
     61.26,
@@ -3503,7 +3493,11 @@
     83.67,
     83.67,
     84.47,
-    86.64
+    86.64,
+    84.02,
+    83.18,
+    82.42,
+    80.9
    ]
   },
   "gas": {
@@ -3512,13 +3506,12 @@
    "short": "Gas",
    "unit": "per million BTU",
    "source": "front-month natural gas futures, Yahoo Finance NG=F",
-   "last": 2.99,
-   "date": "2026-12-28",
-   "c1m": -0.1444,
-   "c3m": -0.0043,
-   "c1y": -0.3158,
+   "last": 2.75,
+   "date": "2026-12-30",
+   "c1m": -0.1877,
+   "c3m": -0.0919,
+   "c1y": -0.3082,
    "d": [
-    "2025-10-24",
     "2025-10-27",
     "2025-10-28",
     "2025-10-29",
@@ -3812,10 +3805,11 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
    ],
    "v": [
-    3.304,
     3.442,
     3.345,
     3.376,
@@ -4109,7 +4103,9 @@
     3.579,
     3.543,
     3.444,
-    2.987
+    2.987,
+    3.08,
+    2.748
    ]
   },
   "gold": {
@@ -4118,13 +4114,12 @@
    "short": "Gold",
    "unit": "an ounce",
    "source": "front-month gold futures, Yahoo Finance GC=F",
-   "last": 3603.1,
-   "date": "2026-12-28",
-   "c1m": -0.01,
-   "c3m": -0.1356,
-   "c1y": -0.2086,
+   "last": 3533.6,
+   "date": "2026-12-30",
+   "c1m": -0.0361,
+   "c3m": -0.156,
+   "c1y": -0.1944,
    "d": [
-    "2025-10-24",
     "2025-10-27",
     "2025-10-28",
     "2025-10-29",
@@ -4418,10 +4413,11 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
    ],
    "v": [
-    4137.7998,
     4019.7,
     3983.1001,
     4000.7,
@@ -4715,7 +4711,9 @@
     3607.3,
     3618.6001,
     3646.7,
-    3603.1001
+    3603.1001,
+    3564.2,
+    3533.6001
    ]
   },
   "copper": {
@@ -4724,13 +4722,12 @@
    "short": "Copper",
    "unit": "a pound",
    "source": "front-month copper futures, Yahoo Finance HG=F",
-   "last": 5.39,
-   "date": "2026-12-28",
-   "c1m": -0.0221,
-   "c3m": -0.1783,
-   "c1y": -0.0644,
+   "last": 5.43,
+   "date": "2026-12-30",
+   "c1m": -0.0054,
+   "c3m": -0.1717,
+   "c1y": -0.0515,
    "d": [
-    "2025-10-24",
     "2025-10-27",
     "2025-10-28",
     "2025-10-29",
@@ -5024,10 +5021,11 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
    ],
    "v": [
-    5.0935,
     5.1405,
     5.1405,
     5.2335,
@@ -5321,7 +5319,9 @@
     5.3885,
     5.411,
     5.455,
-    5.395
+    5.395,
+    5.378,
+    5.4325
    ]
   }
  }

@@ -327,7 +327,46 @@ def dashboard_facts() -> dict:
         "top5": top5_tickers(d.get("table_data") or []),
         "growth": growth_exposure(d.get("table_data") or []),
         "missing_keys": [k for k in PAYLOAD_KEYS if k not in d],
+        "run_id": d.get("kpis", {}).get("run_id"),
     }
+
+
+def revenue_source(run_id: str | None, runs_dir: Path | None = None, names: int = 6) -> str:
+    """Where the published run read revenue, and how many stocks' annual statement the usual source
+    has left a fiscal year behind the filings.
+
+    Why (2026-12-31, the 2026-12-30 (13:00) session's Next 2): while the filings switch is on, a
+    stock whose newer 10-K is filed but whose Yahoo annual statement is still on the year before is
+    read for Yahoo's year (`filed_revenue` `other_year`; changelog 2026-12-30). On 12-30 Yahoo had
+    updated none of 17 such stocks, three of whose 10-Ks were filed in November; if its annual
+    statements are frozen, every December year-end joins the count as its 10-K arrives in February.
+    The rule copes; this row is how a reader sees it happening. Read from the published run's own
+    `meta.json` (`factor_engine_stats.filed_revenue`), never re-derived; empty when that run's
+    folder or state is missing - the row is then left out, never guessed."""
+    if not run_id:
+        return ""
+    try:
+        meta = json.loads(((runs_dir or ROOT / "runs") / run_id / "meta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    st = (meta.get("factor_engine_stats") or {}).get("filed_revenue")
+    if not isinstance(st, dict) or "active" not in st:
+        return ""
+    if not st.get("active"):
+        return "Yahoo (the filings switch is off)"
+
+    def few(d) -> str:
+        t = sorted(d or {})
+        return ", ".join(t[:names]) + (f" and {len(t) - names} more" if len(t) > names else "")
+
+    other, none = st.get("other_year") or {}, st.get("no_year") or {}
+    parts = [f"**SEC filings** - Yahoo served none for {st.get('yahoo_missing', '?')} of "
+             f"{st.get('universe', '?')}"]
+    parts.append(f"**{len(other)}** read a fiscal year behind their newest 10-K, because Yahoo's annual "
+                 f"statement has not added it" + (f" ({few(other)})" if other else ""))
+    if none:
+        parts.append(f"{len(none)} with no 10-K for Yahoo's year, fiscal-year revenue empty ({few(none)})")
+    return "; ".join(parts)
 
 
 def context_coverage() -> str:
@@ -736,12 +775,6 @@ def login_alert(data_lines: list[str], code_lines: list[str], data_is_newer: boo
 # tests/test_morning_brief.py fails if that file stops carrying it - so an entry cannot outlive or
 # contradict its source. When one is done, delete it here in the same commit.
 COMING_UP = (
-    ("2026-12-28", "The ATM implied volatility's and the put skew's first one-month reading under our own "
-                   "construction (published 2026-11-26): the record counts own_mid readings only, from "
-                   "the 2026-11-27 log; the source's readings are excluded, not spliced. Also re-run "
-                   "`research/measurements/2026-11-26-own-iv-coverage-universe.py` and say whether ours "
-                   "still covers about 418 ATM IVs and 327 skews.",
-     "METHODOLOGY_CHANGELOG.md"),
     ("2027-01-28", "A month of commodity and industry ties in `data/context_log/` (`_ctx_tie_*`, from the "
                    "2026-12-28 run): count the stocks crossing the page's 0.20 in or out, and any linked "
                    "stock whose printed tie flipped sign; then decide queue item 3 (a daily version).",
@@ -759,9 +792,10 @@ COMING_UP = (
                    "commodity link it names to the new filing only after reading the page (a second "
                    "reader for any sentence that changes).",
      "research/2026-12-13-commodity-ties.md"),
-    ("2027-03-02", "ExxonMobil Holdings' first 10-K (fiscal 2026) is due by now. If Yahoo still serves no "
-                   "revenue, check XOM is gone from `kpis.revenue_source.left_out`; if it is not, the "
-                   "refused predecessor-filings proposal reopens (that note, section 4).",
+    ("2027-03-02", "ExxonMobil Holdings' first 10-K (fiscal 2026) is due by now; XOM has been read with "
+                   "Exxon Mobil Corp's filings since 2026-12-29 (`sec_fundamentals.PREDECESSOR_REGISTRANTS`). "
+                   "Check XOM's fiscal-2026 revenue on the page is the new 10-K's, and that XOM and SYY "
+                   "are not in `kpis.revenue_source.left_out`.",
      "research/2026-12-22-xom-revenue-under-its-former-registrant.md"),
 )
 COMING_UP_DAYS = 14
@@ -878,6 +912,9 @@ def main() -> int:
     _filings = filing_check(tail(data_log))
     if _filings:
         a(f"| Inputs vs SEC filings | {_filings} |")
+    _revenue = revenue_source((facts or {}).get("run_id"))
+    if _revenue:
+        a(f"| Revenue source | {_revenue} |")
     _top = top_of_ranking(tail(data_log))
     if _top:
         a(f"| Top 25, worth a look | {_top} |")

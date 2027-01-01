@@ -6013,6 +6013,22 @@ rehearsal.
 **Applied by:** 06:00 session, 2026-11-26. **Rollback:** set the constant back to `source` - cached
 readings re-select the source's ATM figure, and no skew (its legs are not kept in the pair).
 
+**First one-month reading (read 2026-12-31 06:00, three days after the brief listed it; `context_eval`
+on 53 logs, our construction only).** The first window closed with the 12-29 log: the 2026-11-27 readings
+against the total return to 12-29 give ATM IV **IC +0.334 (n 391)** and put skew **IC +0.320 (n 218)**;
+the 12-01 start (to 12-31) gives +0.181 (347) and +0.189 (210). **One effective observation each, of 8**
+- no t-statistic is computed below 3, and these two daily ICs are one overlapping window, not two. The
+skew's sign is the opposite of Xing, Zhang & Zhao's (steeper skew, *worse* returns); one month cannot say
+anything about that, and the record goes on. Nothing moves: context only (settled row "ctx").
+**Coverage re-run** (`research/measurements/2026-11-26-own-iv-coverage-universe.py` on the 12-30 20:00
+refresh, 454 readings against 486 then): ours gives **386** ATM IVs (85% of the source's 454; was 418 of
+486, 86%) and **289** skews (65% of its 448; was 327 of 483, 68%) - about the same share. Every ATM IV ours
+lacks is again one with no usable at-the-money mid (34 with neither leg, 21 call only, 13 put only); 113 of
+the 159 skews ours lacks have our ATM call, so the OTM put is the gap, as before. One thing moved: the skew
+is negative for **32.9%** of ours (13.8% on 11-25) and 62.1% of the source's (35.0%) - a market-wide
+change in the put side between the two dates, read here and not interpreted. `MAX_REL_SPREAD` and the IV
+bounds unchanged.
+
 ## 2026-12-10 - Revenue is read from the companies' SEC filings when Yahoo serves none (one switch, every stock)
 **Area:** input definition / data source (revenue: `revenue_growth`, `revenue_cagr_3yr`, `ev_sales`,
 `beneish_m_score`; Piotroski's gross-margin and asset-turnover signals; the weight-0
@@ -6099,6 +6115,18 @@ move no composite more than 0.77 points), and documented practice shares a missi
 defect it exposed is fixed: the commodity card told APA (#1) and XOM their Valuation read revenue; it
 now names only the flows the stock's own score read. `research/2026-12-16-synthesis-filed-revenue-and-the-commodity-card.md`.
 
+**Read back 2026-12-30 (synthesis; no methodology change).** The four changes since 12-16 (the utility
+concept, the 10-K dating rule, two predecessor registrants) read together on the first page carrying
+all of them: `left_out` 18 -> 13 since 12-25; non-financial stocks without Beneish 10 -> 6, so neither
+of the 12-16 reopening conditions for the share rule is met. Found: **CLX's fiscal-2026 10-K (filed
+2026-08-07, accession 0000021076-26-000034) is missing from the SEC's own companyfacts record**, so its
+filed fiscal year is June 2025 while Yahoo's annual lines are June 2026 - Beneish -2.456 as scored
+against -2.424 on one year, 3-year growth a year old; at most 1.35 composite points at #437. A dated
+check is proposed in the note (section 6) for a second reader, not built. Fixed (display): a stock with a
+filed fiscal year but no twelve months (CLX, FERG, SKYD; and BNY, whose bank profile already empties
+EV/sales) now says why its EV/sales and operating margin are empty (`filed_revenue.NO_TWELVE_MONTHS_NOTE`,
+claim `drilldown.filed_revenue_guarded`). `research/2026-12-30-synthesis-the-filings-reader-as-it-has-grown.md`.
+
 ## 2026-12-27 - The filed-revenue reader reads a utility's total operating revenue (`RegulatedAndUnregulatedOperatingRevenue`)
 **Area:** input definition (revenue, while the 2026-12-10 switch is on: `revenue_growth`,
 `revenue_cagr_3yr`, `ev_sales`, `beneish_m_score`; Piotroski's gross-margin and asset-turnover
@@ -6145,6 +6173,14 @@ the family reads the same family).
 
 **Applied by:** weekend morning session (manual), deciding the proposal a different session wrote.
 
+**Confirmed on the page (2026-12-29, the first published run under the change, `97954b0` against
+`4fdba2e`; `research/measurements/2026-12-29-first-run-under-revenue-reader-changes.py`):** DTE and
+XEL have revenue and have left `revenue_source.left_out`; NEE's revenue growth 9.46% -> 1.68%, SRE's
+9.94% -> 1.27%, as predicted. Ranks after four sessions of prices: DTE #304 -> #363, XEL #456 ->
+#451, NEE #446 -> #450, SRE #481 -> #485, DUK #61 -> #57, AWK #240 -> #238. *Exposure observation
+(the two pages read different sessions, so market moves are in it; the change-alone figure above
+stands):* composite vs Growth -0.045 -> -0.054, Momentum -0.016, every other category within 0.012.
+
 **Rollback:** revert commit `bdd90a9` and this entry's commit.
 
 ## 2026-12-27 (13:00) - The filed-revenue reader's "latest fiscal year" is one a 10-K reported
@@ -6186,4 +6222,169 @@ two readers equal.
 **Applied by:** weekend 13:00 session (manual). A defect fix with a pre-registered check against an
 independent source, not a proposal: the rule is the reader's own `_annual_report` test, applied once more.
 
+**Confirmed on the page (2026-12-29, `97954b0`):** AMZN has 3-year revenue growth 11.73%, Beneish
+-2.594, operating leverage 1.341 and Piotroski 5 (from 4), as predicted; rank #470 -> #472, with
+four sessions of prices in between. Exposure: see the entry above (one observation for both).
+
 **Rollback:** revert this entry's commit and the reader commit before it.
+
+## 2026-12-29 - Data source: the weekly SEC refresh reads a successor registrant's predecessor (Sysco)
+**Area:** `sec_fundamentals.refresh_companyfacts`, the cache of filed figures. While the 2026-12-10
+revenue switch is on, that cache is where every stock's revenue comes from (`revenue_growth`,
+`revenue_cagr_3yr`, `ev_sales`, `beneish_m_score`, Piotroski's revenue signals), and it also feeds the
+weight-0 `earnings_variability`. No weight, formula, metric or threshold changed.
+
+**Changed:** a sourced table, `PREDECESSOR_REGISTRANTS` (today SYY -> Sysco Corp, CIK 96021). For a
+listed ticker in it, the refresh also reads the predecessor's periodic facts, but **only those filed
+before the listed registrant's own first periodic filing**, so the entry retires itself once the
+successor reports. A ticker whose registrant has no 10-K or 10-Q and no entry is named in the
+refresh's log.
+
+**Evidence (a documented failure on the live page;
+`research/2026-12-29-a-ticker-moved-to-a-successor-registrant.md`):** the SEC's ticker file gave SYY
+to Sysco Holdings Corp (CIK 2134688), a new holding company with no 10-K or 10-Q. Every report to date
+is under Sysco Corp. The 2026-12-29 00:18 refresh read the new registrant alone, and Sysco left the
+cache. Its four revenue metrics, Beneish and earnings variability went empty and its F-score fell 6 -> 5,
+and it moved **#279 -> #218** for a change in the registry, not the business. Backtest v2 joins
+predecessor registrants' filings for the same reason (2026-10-24, `backtest_v2._load_facts`): they are
+the company's own reports, public at the time. The co-registrant rule of 2026-11-18 cannot see this case
+(there is no gap in a record that does not exist, and the holding company is on none of the filings).
+
+**Expected effect:** from the 2026-12-30 run. SYY's filed revenue fields from the repaired cache
+equal the 2026-12-25 run's in 11 of 11 fields (`research/measurements/2026-12-29-syy-filed-revenue-check.py`),
+so its scores return to what the same filings gave before the ticker moved. It should rank near its
+pre-move position, moved only by prices. It leaves `revenue_source.left_out` and the filings note's
+no-recent-filing list (which then names C alone, the known Citigroup gap). No other stock's input moves:
+the cache was repaired by appending SYY's 5,546 rows, with all 2,440,226 others checked unchanged
+(rule 11, `research/measurements/2026-12-29-install-syy-predecessor-facts.py`).
+
+**Validated by:** `tests/test_sec_fundamentals.py` (six tests: read while the successor has no reports;
+cut off where it starts; an unexplained empty registrant named and no predecessor asked for; a
+reporting one not named; a failed predecessor request harmless; every entry cites its CIK).
+
+**Applied by:** Tuesday 06:00 session (manual). A defect fix, not a proposal.
+
+**Confirmed on the page (2026-12-30, the first run under the entry, `a1a7422` against `4fdba2e` and
+`97954b0`; synthesis note `research/2026-12-30-synthesis-the-filings-reader-as-it-has-grown.md`
+section 1):** SYY's revenue growth 2.82%, 3-year growth 3.47%, Beneish -2.580, operating leverage
+0.0579 and Piotroski 6 equal the 12-25 page's; only EV/sales moved (0.599 -> 0.604, the enterprise
+value with the price). Rank #279 (12-25) -> #218 (12-29) -> #265, as predicted; it has left
+`revenue_source.left_out`. On 12-29 its page carried the input-churn caveat on the +50 move
+("7 of the metrics behind this score ... cannot be now"), and today does not.
+
+**Rollback:** revert this entry's commit and the `sec_fundamentals.py` commit before it; the cache's
+SYY rows are then dropped by the next weekly refresh.
+
+## 2026-12-29 - Data source: ExxonMobil read with its predecessor registrant too (the second entry)
+**Area:** the same table as the entry above, `sec_fundamentals.PREDECESSOR_REGISTRANTS`, and the same
+cache. No weight, formula, metric or threshold changed.
+
+**Changed:** a second entry, `"XOM": 34088`. ExxonMobil Holdings Corp (CIK 2115436) holds the XOM ticker
+and has filed two 10-Qs (from 2026-08-03); Exxon Mobil Corp (CIK 34088) filed every report before them,
+the FY2025 10-K included. The refresh now reads Exxon Mobil Corp's facts filed before 2026-08-03 beside
+the listed registrant's own, by the rule the entry above set.
+
+**Evidence (a documented gap and a pre-registered reopening condition):** every switched page since
+2026-12-10 has scored XOM, the index's largest energy company, without EV/sales, revenue growth,
+3-year growth or Beneish, because the cache held only the successor's two 10-Qs
+(`research/2026-12-22-xom-revenue-under-its-former-registrant.md` section 2). A fix through backtest v2's
+side file was REFUSED on 2026-12-22 on ownership, not correctness, with the condition that it reopens
+"if a second established company in the universe loses its annual filings to a reorganisation while the
+filings route is on (then ... production should own the former-CIK fetch itself, refreshed with
+`facts.parquet`)". Sysco was that company this morning, and the entry above is that fetch. The registrants
+and dates are from the SEC's submissions records (that note, section 5). The side file is still in no
+production path.
+
+**Expected effect:** from the 2026-12-30 run. XOM's filed revenue from the repaired cache equals the
+figures that note measured by another route in all four that matter - FY2025 $332.238B, FY2024
+$349.585B, FY2022 $413.680B, twelve months to 2026-09-30 $396.627B
+(`research/measurements/2026-12-29-xom-filed-revenue-check.py`). Its offline re-score of the 12-22 run
+(section 2): EV/sales 1.68, 3-year revenue growth -7.1% a year, Beneish -2.71; composite 51.31 -> 51.64,
+**rank 230 -> 218**, Spearman 0.99999 against the published ranking, no top-25 change, every factor
+exposure within 0.0003 - so no exposure step for the brief's series to read as drift. XOM leaves
+`revenue_source.left_out`. No other stock's input moves: the cache gained Exxon Mobil Corp's 4,879
+admitted facts, XOM's 162 existing rows were checked equal to today's record, and every other row was
+asserted unchanged (rule 11, `research/measurements/2026-12-29-install-syy-predecessor-facts.py XOM`).
+
+**Validated by:** `tests/test_sec_fundamentals.py::test_every_predecessor_entry_is_another_registrant_with_a_source`
+(the entry cites CIK 34088), and the six mechanism tests of the entry above.
+
+**Applied by:** Tuesday 13:00 session (manual). A defect fix under a condition a refusal wrote in advance.
+
+**Confirmed on the page (2026-12-30, `a1a7422`; synthesis note section 1):** XOM's EV/sales 1.747,
+3-year growth -7.05% a year, Beneish -2.711 (the entry: 1.68, -7.1%, -2.71 on the 12-22 prices); rank
+221 -> 215; it has left `revenue_source.left_out` and no longer carries the input-churn caveat.
+
+**Rollback:** delete the `"XOM"` entry; the next weekly refresh drops Exxon Mobil Corp's rows.
+
+## 2026-12-30 - Data source: a filed fiscal-year revenue is read for the year the run's other annual lines are on
+
+**Area:** metric inputs (the filed-revenue reader, `filed_revenue.py`, while the 2026-12-10 switch is on)
+
+**Changed:** the fetch records the period end of Yahoo's annual income-statement column every `col=0`
+line reads (`_stmt_date_annual`, provenance only; no metric reads it). While the revenue switch is on,
+`filed_revenue.annual_year` reads the filed fiscal year ending within `TOL` (10 days) of that date
+instead of always the latest one a 10-K reported; where no 10-K reports that year, the fiscal-year
+revenue fields (`totalRevenue_annual`, `_prior`, `_3yr_ago`, `totalRevenue_prior`, Beneish's two) are
+empty. The twelve months and quarters are unchanged. The run's state carries `other_year` and `no_year`,
+and each such stock's revenue rows and Data provenance say which year and why (`OTHER_YEAR_NOTE`,
+`NO_YEAR_NOTE`; claim `drilldown.filed_revenue_year`). `VERSION_TAG` -> `revenue:sec-filings:4`, so
+`kpis.methodology_version` moves; this entry, dated today, is the continuity override's changelog entry.
+
+**Evidence:** a defect fix, decided by a second reader on the proposal
+`research/2026-12-30-filed-and-yahoo-fiscal-years.md` (section "Decided"), amended on new measurement.
+Beneish (Beneish 1999: every index is a ratio of one fiscal year to the year before, from the same
+statements), Piotroski's gross-margin and asset-turnover signals (Piotroski 2000: year t against year
+t-1), operating leverage and the fragment guard all put the filed fiscal-year revenue beside Yahoo's
+fiscal-year lines; a ratio of two different years' figures measures no year. The proposal found one stock
+(CLX). Measured across the universe on 2026-12-30 (`research/measurements/2026-12-30-yahoo-annual-column-dates.py --all`):
+**18** of 501 stocks differ by more than 10 days - CLX (Yahoo a year ahead: the SEC record omits its
+fiscal-2026 10-K) and **17 the other way** (A, ADI, AMAT, AVGO, BDX, CIEN, COO, COR, DE, HPE, HPQ, HRL,
+J, KEYS, NDSN, RJF, SNPS: the newer 10-K is filed, Yahoo's annual statement is still on the year
+before - its `_ni_a0` is unchanged from 12-07 for all 18). The proposal's one-way rule would have caught
+one of the eighteen. For 14 of the 17 the filed revenue for Yahoo's year equals the revenue Yahoo itself
+served for it on 12-07, to the dollar; DE (+2.3%), BDX (-15.1%, a restated year) and RJF (+15.0%)
+differ by about the same share in both years; the latest-year figure the old rule read was up to 66.8%
+from Yahoo's (AVGO) (`2026-12-30-aligned-year-against-yahoo.py`). The rule therefore reproduces, for
+these stocks, the fiscal-year definition the switch replaced.
+
+**Expected effect:** on the 12-30 run's own inputs (`2026-12-30-year-alignment-effect.py`) the fiscal-
+year revenue fields move for exactly those 18 stocks and no other; no twelve-month or quarter field
+moves; Beneish moves for 16 (largest COR -2.299 -> -2.542, DE -2.664 -> -2.539), CLX's is empty;
+F-score moves by one point for 10 (CLX 4 -> 3, its value before the switch); 3-year growth moves for all
+18 (largest AVGO 43.8% -> 24.4% a year: the old figure compared fiscal 2026 with fiscal 2023, now 2025
+with 2022, Yahoo's year). Composite moves are not measured before the first run under the rule: the
+exposure shift (`scripts/exposure_shift.py`) is the next session's to record here, on the 2026-12-31 page.
+
+**Pre-written criterion (first run under it):** the stocks the run's `other_year` and `no_year` name
+are exactly those `2026-12-30-yahoo-annual-column-dates.py --all` shows more than 10 days apart that
+day; no other stock's Beneish, F-score or 3-year growth differs from a run of the old rule on the same
+inputs (`2026-12-30-year-alignment-effect.py`). Fails -> revert this entry.
+
+**Validated by:** `tests/test_filed_fiscal_year_alignment.py` (7); the three measurement scripts above.
+
+**Applied by:** Wednesday 13:00 session (manual) - a second reader deciding the 06:00 session's proposal.
+
+**Rollback:** revert the commit; `VERSION_TAG` back to `:3`. A record without `_stmt_date_annual` (a
+fetch made before this entry) is read as before, so a rollback needs no refetch.
+
+
+**Checked on the first run under it (2026-12-31 06:00 session, run `ed9891f4c920`, the 12-31 02:00 page):
+the pre-written criterion is met.** (1) The run's state names `other_year` 17 + `no_year` 1 (CLX), and
+`2026-12-30-yahoo-annual-column-dates.py --all` run at 06:15 that day shows exactly the same 18 more than
+10 days apart (501 of 503 with both dates; HONA and VYLR have none). (2) Wiring the run's own raw fetch
+with and without `_stmt_date_annual` (`research/measurements/2026-12-31-alignment-first-run.py`, which asks
+Yahoo for nothing and so reproduces from the run folder): the fiscal-year fields move for exactly those 18,
+no twelve-month or quarter field moves, and no stock outside the 18 has a different Beneish, F-score,
+3-year growth, revenue growth or operating leverage; the 18 as scored in the run equal the rule's
+metrics. Not reverted.
+
+**Exposure shift, on one closing session** (`research/measurements/2026-12-31-alignment-rescored.py` /
+`.json`: the 12-31 run re-scored offline under the old rule, the 12-22 XOM rescoring's method; both
+controls pass - every revenue-reading metric reproduced, every composite and rank reproduced). The run
+before the change read another session, so `scripts/exposure_shift.py` between the 12-30 and 12-31 pages
+would mix the change with a day of markets; this holds everything else fixed. Composite against each
+category, old rule -> rule: growth **-0.0419 -> -0.0425**, valuation +0.594 -> +0.595, quality +0.598 ->
++0.597, momentum +0.394 -> +0.393, risk, revisions, size, investment each within 0.002. Ranking Spearman
+0.99982; 237 stocks' ranks move, by at most 43 (COR 290 -> 247); among the 18, HPE 89 -> 111, HPQ 25 -> 35,
+SNPS 387 -> 400, NDSN 79 -> 87. Top 25: HPQ out, TRV in. Read: no step in the brief's daily lean series.

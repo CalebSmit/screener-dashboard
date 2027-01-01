@@ -561,3 +561,56 @@ class TestRunStatus:
              "    abc1234 Run discarded by health check is now explained on the page",
              "=== Data loop complete ===")
         assert wb.run_status(tmp_path)["published"] is True
+
+
+class TestRevenueSource:
+    """The brief's "Revenue source" row (2026-12-31): read from the published run's own meta.json, so a
+    frozen Yahoo annual statement shows as a growing `other_year` count. Fixtures only - no
+    published run is read, so no morning's data can turn this red (settled row "premise->red")."""
+
+    @staticmethod
+    def _run(tmp_path, state, run_id="r1"):
+        d = tmp_path / run_id
+        d.mkdir()
+        meta = {"factor_engine_stats": {"filed_revenue": state}} if state is not None else {}
+        (d / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+        return run_id
+
+    def test_counts_the_stocks_a_year_behind_and_names_them(self, tmp_path):
+        behind = {t: ["2025-10-31", "2026-10-31"] for t in ("ZA", "ZB", "ZC", "ZD", "ZE", "ZF", "ZG", "ZH")}
+        rid = self._run(tmp_path, {"active": True, "yahoo_missing": 503, "universe": 503,
+                                   "other_year": behind,
+                                   "no_year": {"ZN": ["2026-06-30", "2025-06-30", False]}})
+        s = wb.revenue_source(rid, tmp_path)
+        assert "SEC filings" in s and "503 of 503" in s
+        assert "**8** read a fiscal year behind" in s
+        assert "ZA, ZB, ZC, ZD, ZE, ZF and 2 more" in s
+        assert "1 with no 10-K for Yahoo's year" in s and "(ZN)" in s
+
+    def test_none_behind_is_said_as_zero_not_left_out(self, tmp_path):
+        rid = self._run(tmp_path, {"active": True, "yahoo_missing": 503, "universe": 503})
+        s = wb.revenue_source(rid, tmp_path)
+        assert "**0** read a fiscal year behind" in s and "no 10-K" not in s
+
+    def test_switch_off_says_yahoo(self, tmp_path):
+        rid = self._run(tmp_path, {"active": False, "yahoo_missing": 0, "universe": 503})
+        assert wb.revenue_source(rid, tmp_path) == "Yahoo (the filings switch is off)"
+
+    @pytest.mark.parametrize("state", [None, {}, "x"])
+    def test_no_state_no_row(self, tmp_path, state):
+        rid = self._run(tmp_path, state)
+        assert wb.revenue_source(rid, tmp_path) == ""
+
+    def test_no_run_folder_or_id_no_row(self, tmp_path):
+        assert wb.revenue_source("absent", tmp_path) == ""
+        assert wb.revenue_source(None, tmp_path) == ""
+
+    def test_reads_the_keys_filed_revenue_writes(self):
+        """The row reads the names `filed_revenue.wire` writes into the state; a rename there must
+        fail here rather than blank the row."""
+        import inspect
+        sys.path.insert(0, str(ROOT))
+        import filed_revenue as fr
+        src = inspect.getsource(fr)
+        for key in ("other_year", "no_year", "active", "yahoo_missing", "universe"):
+            assert f"{key}=" in src or f'"{key}"' in src, key

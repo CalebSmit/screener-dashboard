@@ -531,7 +531,7 @@ def _read(r: Reader, bias_check: bool, steadiness: bool, read_at_utc) -> dict:
     tc = b.text_change
     entry = base_entry(b, "read")
     entry.update({
-        "read_at_utc": read_at_utc, "early": True,
+        "read_at_utc": read_at_utc, "early": bool(settings.EARLY_LABEL),
         "filings_read": _filings_read(b.pack.source_map),
         "summary": _scrub(first_answer.get("summary"), names),
         "bull": shown["bull"], "bear": shown["bear"],

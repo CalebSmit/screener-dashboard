@@ -283,3 +283,90 @@ def test_a_failed_follow_up_keeps_the_companys_own_facts(tmp_path, monkeypatch):
             return super()._body(url)
     out, said = _refresh(tmp_path, monkeypatch, Down())
     assert set(out["val"]) == {100, 110}
+
+
+# ------------------------------------------------- a ticker moved to a successor registrant
+# 2026-12-29: the SEC's ticker file gave SYY to Sysco Holdings Corp, a new holding company with no
+# 10-K or 10-Q; every report to date is under Sysco Corp. The refresh read the new registrant alone
+# and Sysco left the cache, so six of its metrics went empty and it moved #279 -> #218.
+class _Successor:
+    """HOLDCO (CIK 50) is the listed registrant; OLDCO (CIK 40) filed everything before it."""
+
+    def __init__(self, holdco_facts=()):
+        self.urls = []
+        self.holdco = holdco_facts
+
+    def get(self, url):
+        self.urls.append(url)
+        if url.endswith("companyfacts/CIK0000000050.json"):
+            body = _record(*self.holdco)
+        elif url.endswith("companyfacts/CIK0000000040.json"):
+            body = _record(("K", "10-K", "2026-08-21", "2026-06-27", 100),
+                           ("Q1", "10-Q", "2026-11-04", "2026-09-26", 110),
+                           # the old registrant, now a subsidiary, reporting after the successor did
+                           ("SUBQ", "10-Q", "2027-02-05", "2026-12-27", 7))
+        else:
+            raise AssertionError(url)
+
+        class R:
+            @staticmethod
+            def json():
+                return body
+        return R()
+
+
+def _refresh_successor(tmp_path, monkeypatch, edgar, table):
+    import insider_activity as ia
+    monkeypatch.setattr(sf, "FACTS_PATH", tmp_path / "facts.parquet")
+    monkeypatch.setattr(sf, "PREDECESSOR_REGISTRANTS", table)
+    monkeypatch.setattr(ia, "ticker_map", lambda edgar=None: {"HOLD": 50})
+    said = []
+    out = sf.refresh_companyfacts(["HOLD"], edgar=edgar, log=said.append, today=date(2026, 12, 29))
+    return out, said
+
+
+def test_a_successor_with_no_reports_is_read_with_its_predecessor(tmp_path, monkeypatch):
+    out, said = _refresh_successor(tmp_path, monkeypatch, _Successor(), {"HOLD": 40})
+    assert set(out["ticker"]) == {"HOLD"}                   # under the listed ticker
+    assert set(out["val"]) == {100, 110, 7}                 # nothing of its own yet: every report
+    assert any("1 companies read with their predecessor registrant" in s and "HOLD" in s for s in said)
+
+
+def test_a_predecessor_stops_where_the_successor_starts_reporting(tmp_path, monkeypatch):
+    """Once the holding company files, the old registrant's later reports are a subsidiary's."""
+    e = _Successor(holdco_facts=[("HQ", "10-Q", "2027-02-04", "2026-12-27", 120)])
+    out, said = _refresh_successor(tmp_path, monkeypatch, e, {"HOLD": 40})
+    assert set(out["val"]) == {100, 110, 120}               # never 7, filed after the successor's first
+
+
+def test_a_ticker_with_no_reports_and_no_predecessor_is_named(tmp_path, monkeypatch):
+    e = _Successor()
+    out, said = _refresh_successor(tmp_path, monkeypatch, e, {})
+    assert any("have no 10-K or 10-Q under the registrant" in s and "HOLD" in s for s in said)
+    assert not any("CIK0000000040" in u for u in e.urls)    # no table entry: never asked
+
+
+def test_a_registrant_with_reports_is_not_named(tmp_path, monkeypatch):
+    out, said = _refresh_successor(tmp_path, monkeypatch, _Successor(
+        holdco_facts=[("HQ", "10-Q", "2027-02-04", "2026-12-27", 120)]), {})
+    assert not any("have no 10-K or 10-Q" in s for s in said)
+
+
+def test_a_failed_predecessor_keeps_the_listed_registrants_facts(tmp_path, monkeypatch):
+    class Down(_Successor):
+        def get(self, url):
+            if "CIK0000000040" in url:
+                raise RuntimeError("down")
+            return super().get(url)
+    out, said = _refresh_successor(tmp_path, monkeypatch, Down(
+        holdco_facts=[("HQ", "10-Q", "2027-02-04", "2026-12-27", 120)]), {"HOLD": 40})
+    assert set(out["val"]) == {120}
+
+
+def test_every_predecessor_entry_is_another_registrant_with_a_source():
+    import inspect
+    src = inspect.getsource(sf)
+    block = src[src.index("PREDECESSOR_REGISTRANTS = {"):src.index("def predecessor_rows")]
+    for t, cik in sf.PREDECESSOR_REGISTRANTS.items():
+        assert isinstance(cik, int) and cik > 0
+        assert f"CIK {cik}" in block, f"{t}: the entry must cite the registrant's CIK in its comment"

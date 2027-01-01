@@ -152,7 +152,8 @@ def test_the_published_page_states_a_source_its_run_used():
     assert rs["source"] in ("yahoo", "sec")
     if rs["source"] == "sec":
         assert rs["note"] == fr.SOURCE_NOTE and set(rs["metrics"]) == set(fr.REVENUE_METRICS)
-        assert set(rs["left_out"].values()) <= {fr.GUARDED_NOTE, fr.NO_FILING_NOTE, fr.NO_CURRENT_NOTE}
+        for s in rs["left_out"].values():
+            assert fr.is_page_sentence(s), s
 
 
 def test_a_stock_with_filings_but_no_current_revenue_is_named():
@@ -172,10 +173,55 @@ def test_a_stock_with_filings_but_no_current_revenue_is_named():
     assert fr.without_current(None) == [] and fr.without_current(pd.DataFrame()) == []
     st = {"active": True, "source": "sec", "as_of": "2026-12-11", "guarded": {"GRD": ["x"]}, "no_filing": ["NOF"]}
     ps = fr.page_state(st, filed)
-    assert ps["left_out"] == {"GRD": fr.GUARDED_NOTE, "NOF": fr.NO_FILING_NOTE, "OLD": fr.NO_CURRENT_NOTE}
+    # "FY" has a fiscal year and no twelve months: its own, narrower sentence (2026-12-30), never
+    # the one above, which says it has neither.
+    assert ps["left_out"] == {"GRD": fr.GUARDED_NOTE, "NOF": fr.NO_FILING_NOTE, "OLD": fr.NO_CURRENT_NOTE,
+                              "FY": fr.NO_TWELVE_MONTHS_NOTE}
     assert fr.page_state(st) == {**ps, "left_out": {"GRD": fr.GUARDED_NOTE, "NOF": fr.NO_FILING_NOTE}}
     assert fr.page_state({"source": "yahoo"}, filed) == {"source": "yahoo"}
     assert gd._revenue_source({"factor_engine_stats": {"filed_revenue": st}}, filed) == ps
+
+
+def test_a_stock_with_a_fiscal_year_but_no_twelve_months_is_named():
+    """2026-12-30: CLX, FERG and SKYD had a filed fiscal-year revenue and none for their latest twelve
+    months (a 10-K missing from the SEC's own record; two fiscal-year changes), so EV/sales - which
+    divides by the twelve months - was empty, and the page gave no reason: the 2026-12-11 defect, for
+    the stocks that sentence does not describe. Named from the run's own figures; the guard and
+    no-filing sentences still win; and the two "no revenue" lists never share a stock."""
+    filed = pd.DataFrame([
+        {"Ticker": "OK", "totalRevenue": 100.0, "totalRevenue_annual": 95.0},
+        {"Ticker": "FY", "totalRevenue": np.nan, "totalRevenue_annual": 95.0},
+        {"Ticker": "TTM", "totalRevenue": 100.0, "totalRevenue_annual": np.nan},
+        {"Ticker": "NONE", "totalRevenue": np.nan, "totalRevenue_annual": np.nan},
+        {"Ticker": "GRDFY", "totalRevenue": np.nan, "totalRevenue_annual": 95.0},
+    ])
+    assert fr.without_twelve_months(filed) == ["FY", "GRDFY"]
+    assert not set(fr.without_twelve_months(filed)) & set(fr.without_current(filed))
+    assert fr.without_twelve_months(None) == [] and fr.without_twelve_months(pd.DataFrame()) == []
+    assert fr.without_twelve_months(filed[["Ticker", "totalRevenue"]]) == []
+    st = {"active": True, "source": "sec", "as_of": "2026-12-30", "guarded": {"GRDFY": ["x"]}}
+    left = fr.page_state(st, filed)["left_out"]
+    assert left == {"FY": fr.NO_TWELVE_MONTHS_NOTE, "NONE": fr.NO_CURRENT_NOTE, "GRDFY": fr.GUARDED_NOTE}
+
+
+def test_the_twelve_month_sentence_names_every_scored_metric_that_reads_the_twelve_months():
+    """The sentence says EV/sales and operating margin divide by the twelve months and nothing else
+    needs it. Checked against the engine: with the twelve months removed from a record that has
+    everything else, exactly those two of the revenue metrics go empty."""
+    import factor_engine as fe
+    base = {"Ticker": "T", "sector": "Industrials", "industry": "Tools", "enterpriseValue": 5.0e9,
+            "marketCap": 4.0e9, "totalRevenue": 2.0e9, "totalRevenue_prior": 1.9e9,
+            "totalRevenue_annual": 1.95e9, "totalRevenue_annual_prior": 1.85e9,
+            "totalRevenue_3yr_ago": 1.6e9, "_rev_q0": 5.2e8, "_rev_q4": 4.9e8,
+            "ebit": 3.0e8, "ebit_annual": 2.9e8, "ebit_prior": 2.6e8}
+    mr = pd.Series(dtype=float)
+    full = fe.compute_metrics([base], mr, cfg={}).iloc[0]
+    cut = fe.compute_metrics([{**base, "totalRevenue": np.nan}], mr, cfg={}).iloc[0]
+    emptied = {m for m in fr.REVENUE_METRICS
+               if m in full and pd.notna(full[m]) and pd.isna(cut[m])}
+    assert {"ev_sales", "operating_margin"} <= {m for m in fr.REVENUE_METRICS if pd.notna(full.get(m))}
+    assert emptied == {"ev_sales", "operating_margin"}
+    assert "EV/sales and operating margin" in fr.NO_TWELVE_MONTHS_NOTE
 
 
 def test_the_generator_reads_the_runs_own_filed_figures(tmp_path):
@@ -244,7 +290,8 @@ def _read(page, rs, ticker="ZZZ"):
 
 SEC = fr.page_state({"active": True, "source": "sec", "as_of": "2026-12-10",
                      "guarded": {"ZZG": ["latest fiscal year: below"]}, "no_filing": ["ZZN"]},
-                    pd.DataFrame([{"Ticker": "ZZC", "totalRevenue": np.nan, "totalRevenue_annual": np.nan}]))
+                    pd.DataFrame([{"Ticker": "ZZC", "totalRevenue": np.nan, "totalRevenue_annual": np.nan},
+                                  {"Ticker": "ZZT", "totalRevenue": np.nan, "totalRevenue_annual": 9.0e8}]))
 
 
 def test_every_revenue_row_and_no_other_names_the_filings(page):
@@ -255,11 +302,12 @@ def test_every_revenue_row_and_no_other_names_the_filings(page):
     for m in said:
         assert fr.SOURCE_NOTE in rows[m]
         assert fr.GUARDED_NOTE not in rows[m] and fr.NO_FILING_NOTE not in rows[m]
-        assert fr.NO_CURRENT_NOTE not in rows[m]
+        assert fr.NO_CURRENT_NOTE not in rows[m] and fr.NO_TWELVE_MONTHS_NOTE not in rows[m]
 
 
 def test_a_stock_left_out_says_why_on_its_rows_and_in_provenance(page):
-    for t, why in (("ZZG", fr.GUARDED_NOTE), ("ZZN", fr.NO_FILING_NOTE), ("ZZC", fr.NO_CURRENT_NOTE)):
+    for t, why in (("ZZG", fr.GUARDED_NOTE), ("ZZN", fr.NO_FILING_NOTE), ("ZZC", fr.NO_CURRENT_NOTE),
+                   ("ZZT", fr.NO_TWELVE_MONTHS_NOTE)):
         got = _read(page, SEC, ticker=t)
         assert why in got["rows"]["revenue_growth"] and why in got["prov"]
         assert fr.SOURCE_NOTE in got["prov"]

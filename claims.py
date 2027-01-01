@@ -668,14 +668,38 @@ CLAIMS: tuple[Claim, ...] = (
             "income or net income for the same fiscal year has all its revenue figures left empty, "
             "and its rows and Data provenance say why; so does a stock with no filing in the cache, "
             "and one whose filings, as the run reads them, give no revenue for its latest twelve months "
-            "or fiscal year."
+            "or fiscal year. One with a fiscal year but no twelve months is named with its own "
+            "sentence: EV/sales and operating margin, which divide by the twelve months, are left "
+            "empty, and figures that need a fiscal year read the latest full one its filings report."
         ),
         made_true_by="filed_revenue:apply_filed",
         checked_by=(
             "tests/test_filed_revenue_wiring.py::test_on_reads_every_stock_from_the_filings_and_states_who_is_left_out",
             "tests/test_filed_revenue_wiring.py::test_a_stock_left_out_says_why_on_its_rows_and_in_provenance",
             "tests/test_filed_revenue_wiring.py::test_a_stock_with_filings_but_no_current_revenue_is_named",
+            "tests/test_filed_revenue_wiring.py::test_a_stock_with_a_fiscal_year_but_no_twelve_months_is_named",
+            "tests/test_filed_revenue_wiring.py::test_the_twelve_month_sentence_names_every_scored_metric_that_reads_the_twelve_months",
             "tests/test_filed_revenue_wiring.py::test_the_generator_reads_the_runs_own_filed_figures",
+        ),
+    ),
+    Claim(
+        id="drilldown.filed_revenue_year",
+        surface=DRILLDOWN,
+        asserts=(
+            "A stock's filed fiscal-year revenue is for the fiscal year its other annual figures are "
+            "on. Where its newer 10-K is filed but those figures are still on the year before, the "
+            "revenue is that earlier year's and the page names both years; where no 10-K in the "
+            "filings reports the year they are on, its fiscal-year revenue is left empty and the page "
+            "says why. The twelve months and quarters are unaffected."
+        ),
+        made_true_by="filed_revenue:annual_year",
+        checked_by=(
+            "tests/test_filed_fiscal_year_alignment.py::test_no_date_or_the_same_year_reads_the_latest_filed_year_as_before",
+            "tests/test_filed_fiscal_year_alignment.py::test_a_year_behind_reads_the_filed_figures_for_that_year",
+            "tests/test_filed_fiscal_year_alignment.py::test_a_year_no_10k_reports_leaves_the_fiscal_year_fields_empty",
+            "tests/test_filed_fiscal_year_alignment.py::test_wire_records_both_populations_and_scores_only_through_the_usual_fields",
+            "tests/test_filed_fiscal_year_alignment.py::test_the_page_says_which_year_and_why",
+            "tests/test_filed_fiscal_year_alignment.py::test_the_annual_date_is_provenance_never_a_metric_input",
         ),
     ),
     Claim(
@@ -706,7 +730,8 @@ CLAIMS: tuple[Claim, ...] = (
         asserts=(
             "A stock whose daily price history ends before the day most stocks' does says so, with "
             "both days, on each metric row measured over that history (momentum returns, residual "
-            "momentum, volatility, beta, drawdown, Sharpe and Sortino) and no other, on the Trend "
+            "momentum, volatility, beta and drawdown; Sharpe and Sortino too, though at weight 0 "
+            "they have no row) and no other, on the Trend "
             "card, in the case against's trend line and in Data provenance, which also gives the "
             "day of the price shown when that is later. No score reads it."
         ),
@@ -2508,7 +2533,8 @@ CLAIMS: tuple[Claim, ...] = (
             "tests/test_metric_lineage.py::test_the_engines_inputs_rebuild_its_values_on_the_fixture_universe",
         ),
         caveat=(
-            "T2 covers the 24 metrics in metric_lineage.RECOMPUTE; series-based and provider-ratio "
+            "T2 covers every metric in metric_lineage.RECOMPUTE (a series metric only where the "
+            "engine publishes the terms it divided); other series-based and provider-ratio "
             "metrics say so instead. A stock whose inputs do not rebuild its value is "
             "flagged on the page, never shown with a formula that fails."
         ),
