@@ -17604,3 +17604,37 @@ Same session as the entry above; the owner's "keep going" covers it. No model ca
 
 ### Next
 Tonight 21:15 the first scheduled night runs; its log is milestone 7's last item. Then milestone 9, the view.
+
+## 2026-12-31 (owner-run, afternoon) - The second opinion, milestone 9: the view on desktop and phone, built and switched off; on branch `second-opinion` (not pushed, not merged)
+
+Same session as the two entries above. No model call. `PUBLISH_VIEW` is `False`; the committed page is byte-identical to before.
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2026-12-31_130000-midday.log` (completed). Data loop published? yes - `logs/datarun-2026-12-31_020000.log` (HEALTH: PASS). Evidence base at `1m`: 79 rows, newest run date 2026-11-30 (31 days, bound 40), 7 effective of 8. Priority 0: `allow_auto_apply` false. Top open roadmap item: 0.13, the Factor Lab, 80 days, last advanced 13 days ago (bound 21). Shipped to readers: 4 commits, 5 methodology changes in 7 days; this entry adds none.
+**Tests:** before **5,484 passed, 13 skipped, 0 failed**; after **5,518 passed, 13 skipped, 0 failed** (19 view tests, 15 browser tests). Gate 2 exit 0; gate 3 every payload parses; gate 5 rehearsal passed, files restored byte for byte; `rebuild_page.py --check`: up to date.
+**Phone height at 375px:** page 4,789 px before and after (view off). With the view on and no card open the view is about 2,490 px in place of the table; one card with every fold open is about 5,190 px. Desktop page 23,465 px before and after.
+**Words:** none added to the published page.
+
+### Did
+1. **The view** (`generate_dashboard._js_second_opinion`, `_css_second_opinion`, three small markup functions), all behind `second_opinion_enabled`: the button, the list, the cards, the sheet section. Details: `plan/dashboard-inventory.md`, top entry.
+2. **`second_opinion/view.py`** builds every sentence the view prints; the page copies them.
+3. **Eight claims** in `claims.py` (`second_opinion.*`), each checked by a named test.
+4. **`stock_summary.without_verified_quotes`** and `tests/advice_ban.so_quotes`: the advice check masks exact filing quotes and nothing else.
+5. **`python -m second_opinion preview`** builds an untracked local page with the view on.
+6. **The rubric audit record**, all 25 anchors. Not applied.
+7. Checked with the view switched on in memory: the chat-removal tests, the dashboard sentence sweep and the word budgets pass.
+
+### Spec against repo
+- The button did not fit the 1440 px filter row; the search box now gives it room.
+- Spec 13.3's fold headings with counts would have failed the sentence sweep; the counts went.
+- The audit record's folder in the spec is ignored data; it is tracked under `plan/second-opinion/measurements/`.
+- The first-pass audit missed four anchors (risk_red_flags -1, 0, +1; capital_allocation +2).
+
+### Set aside
+- **Freezing the rubric as `v1`:** six anchors change meaning and a freeze re-reads every name. The owner's call.
+- **Publishing the view** (`PUBLISH_VIEW`): the owner's word, not given.
+- **The first scheduled night's log** (milestone 7's last item): the run is tonight at 21:15.
+- **Filter-row wrap between about 761 and 1,300 px** with the view built in: one line more than today. Not fixed.
+- **Milestones 10-12** and track I: not started.
+
+### Next
+Read tonight's `logs/second-opinion-*.log` in the worktree. Then the owner's answers, or milestone 10.

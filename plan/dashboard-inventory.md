@@ -1,5 +1,24 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2026-12-31 (owner-run; the second opinion's view, built and switched off - nothing a reader sees changed;
+supersedes "no code in the page loads it yet" below):** with `second_opinion.settings.PUBLISH_VIEW` true the
+page gains three things, and with it false (today) none of them is in the page at all (`generate_html`'s
+`second_opinion_enabled`). (1) An **AI read** button in the rankings filter row (`#so-toggle`; inside the
+Filters fold on a phone). It loads `dashboard_second_opinion.js` once, hides the table, disables Weighting
+and shows (2) `#so-view`: the fixed header, "How this read was made", the count and coverage lines, one list
+of the 25 in second-opinion order (desktop columns: #, ticker, company, published, shift, three agreement
+words, notes; phone: 56 px rows, rank, ticker, name, chip), a flagged block, and a card a name - summary,
+bull and bear at equal width, the five parts as -2..+2 strips, agreement with the quant, why it sits here,
+how firm, what would change it, what it could not check, what changed. On a phone a row opens its card
+under itself and a quote sits behind "Show quote". (3) A folded **Second opinion (AI)** section in the stock
+sheet, between The case against and About, for the published 25 only, drawn by the same function (`soCard`).
+Every sentence is built in Python (`second_opinion/view.py`) and copied; eight are registered claims
+(`second_opinion.*`). The search box gives the button its room (`flex-basis` 170 px), so the filter row is
+still one line at 1440 px. Phone heights at 375 px: page 4,789 px off and on-but-unopened; the view itself
+about 2,490 px with every card closed; one card with every fold open about 5,190 px. To look at it without
+publishing: `python -m second_opinion preview`, then open `data/second_opinion/preview/index.html`.
+`tests/test_second_opinion_view.py`, `tests/test_second_opinion_browser.py`.
+
 **2026-12-31 (owner-run; a fourth payload file - nothing a reader sees changed):** `dashboard_second_opinion.js`
 (`window.SCREENER_SECOND_OPINION`, keys `so_meta` and `so`) is written by every full run and named by the
 page as `SO_SRC`, but **no code in the page loads it yet** - the view is milestone 9 of

@@ -1682,6 +1682,18 @@ checked against the filing text and each number against the cited source before 
 - **FDA's recall page prefix is allowed** (`settings.RECORD_URL_PREFIXES`), checked live on one record.
 - **CPSC and the insurers' disaster line stay off** (OPEN-QUESTIONS Q11, Q12). Their code and tests are in; the CPSC fixture is written by hand because the source was never called.
 
+**Decided at milestone 9 (2026-12-31):**
+
+- **The payload carries more than spec 3.7 lists:** `so_meta.head` and `so_meta.lines` (count, coverage, since, record), and per name `company`, `note`, `marks`, each part's `note` / `how` / `quant`, `agree[].word` / `.text`, `watch[].label`, `shift.sum`, `firm.lines`, `changed.lines`, `ind.line`. The rule is that the page copies sentences and never builds one; these are the sentences.
+- **The fifth part is "Capital allocation" in the view** (spec 13.3); the prompts and cards keep "Use of cash".
+- **The button is its own filter group, "AI read"**, after Weighting. It did not fit the row at 1440 px (the page grew 46 px), so the search box's flex basis drops to 170 px when the view is built in. Between about 761 and 1,300 px the filter row wraps one line more than it did.
+- **With the view off the page is byte-identical to before** - the button, the section, the script and the styles are all absent, not hidden.
+- **The banner shows only when a reordering loaded.** A failed load or a placeholder shows its message and a Retry, and no claim of a reordering.
+- **Fold headings carry no counts.** "What would change this read (2)" is a computed number in prose, which the dashboard sentence sweep would have refused on the first published page.
+- **The quote mask is exact-match** (`stock_summary.without_verified_quotes`): only a quote the payload carries is blanked, so advice written beside a quote still fails.
+- **The rubric is audited and not frozen.** `plan/second-opinion/measurements/rubric-audit-2026-12-31.md` lists all 25 anchors (the spec's `measurements/` is an ignored data folder; a record has to be tracked). 21 get a rewrite; **six change meaning** (business_quality -2 and -1, financial_strength -1, risk_red_flags -1 and 0, fundamental_momentum -2) and wait for the owner. `PROMPT_VERSION` stays `v1-draft`: freezing forces every stored read to be read again, 11 calls a name.
+- **The ledger counts nights the view was published**, not nights a log exists.
+
 **Decided at milestone 8 (2026-12-31):**
 
 - **The daily log reads the run's scored frame, not the page.** Step 11.5 runs before the page is generated, so `05_final_scored.parquet` is what exists. The spec's call (`write_daily_log(ctx.run_dir, run_day)`) is unchanged.
