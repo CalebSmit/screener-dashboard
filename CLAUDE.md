@@ -465,8 +465,7 @@ outcome.
 - `dashboard_second_opinion.js` - `window.SCREENER_SECOND_OPINION`, **the fourth payload file**
   (2026-12-31; `plan/second-opinion/`), written by `generate_dashboard.write_second_opinion_payload`
   from `second_opinion/view.py`: an AI read of the top 25's filings, shown beside the ranking and
-  **never in it**. A placeholder until `second_opinion.settings.PUBLISH_VIEW` is true (the owner's
-  word). Nothing that scores, ranks or writes `signals.json` may import `second_opinion`; the main
+  **never in it**. **Published since 2027-01-01** (`second_opinion.settings.PUBLISH_VIEW`, the owner's word); a placeholder on a day with no fresh read. Nothing that scores, ranks or writes `signals.json` may import `second_opinion`; the main
   payloads are byte-identical with and without a read (`tests/test_second_opinion_payload.py`). It is
   named in every list the other payload files are in (both runners, the claims gate, the rehearsal,
   the live-site check, the health fold); the page names it as `SO_SRC` and loads it only on demand.

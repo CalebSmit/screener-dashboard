@@ -17879,3 +17879,30 @@ Read tonight's `logs/second-opinion-*.log` in the worktree. Then the owner's ans
 
 ### Next
 The owner's word on the merge. Then milestone 10's runner and registry; nothing live before the registry is committed.
+
+## 2027-01-01 (owner-run, 00:30 on) - The second opinion: merged to `main` and live; milestone 10 built up to the registry, nothing run live
+
+**Health (rule 8, all five):** last code session ran? the 2026-12-31 13:00 session's brief is the newest commit on `main` before the merge. Data loop published? the 2026-12-31 run's page was on `main`; tonight's 02:00 run is the first with the merged code. Evidence base at `1m`: 78 rows, newest run date 2026-11-27 (35 days ago, bound 40), 6 effective of 8 needed. Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **81 days**; last advanced **14 days** ago, bound 21); also open: 0.14 79d. Shipped to readers: the AI read's button, view and sheet section, today.
+
+### What happened
+- **Merged and pushed** (`043610c`) on the owner's word. Full suite on the merged tree 5,562 passed / 15 skipped / 0 failed; gates 2, 3 and 5 passed. The live page carried the button two minutes later, with the placeholder file until a data run writes the reads.
+- **The night's data folder copied to the main checkout** (63 MB), so the 02:00 run can publish the nine reads.
+- **Milestone 10, built and tested with fakes:** the gate report, the knowledge probe's rules, the plain-only read and the plain x3 arm, the Test 1 runner (as-of packs, each read written once, the night's last stage, off), the registry builder. Suite 5,574 passed / 15 skipped before the registry builder's commit.
+- **Counted the Test 1 sample** from SEC's filing lists (511 companies, no refusal): 899 eligible 10-Qs from 2026-07-01, 458 from 09-01, 438 from 10-01.
+- **Read the pinned models' published cutoffs** from their pages: June 2026, all three.
+
+### Spec against repo
+- The spec assumes the knowledge boundary sits before the July window. The published cutoff is June 2026, which by the spec's own rule starts the window on 2026-10-01 if the probe confirms it - 438 filings, under the 450 the rule needs.
+- The spec's "about 1,000 filings" is 899.
+- The price cache begins 2026-02-20; the probe asks about months back to 2024-12.
+- The docs connector refused the cutoff lookup; the pages were read through the web fetcher.
+
+### Set aside
+- **Re-registering the night's task from the main checkout:** the main checkout has the new script only after the 02:00 run pulls. Next scheduled night is Sunday 21:15; it must be done before then.
+- **The knowledge probe, the memorization check, the registry file and every Test 1 read:** not run. The sample-size question goes to the owner first.
+- **Milestone 10's read-out code** (controls from snapshots, returns, the fundamentals outcome from the facts file), the evaluation queue (Test 2) and the top-25 record (Test 3): not built.
+- **Filter-row wrap between about 761 and 1,300 px:** unchanged.
+- **Milestones 11-12** and track I: not started.
+
+### Next
+Confirm the 02:00 run published the reads and re-register the task from the main checkout. Then the owner's answer on the Test 1 window, the probe, and the read-out code.

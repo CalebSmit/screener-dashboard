@@ -1682,6 +1682,28 @@ checked against the filing text and each number against the cited source before 
 - **FDA's recall page prefix is allowed** (`settings.RECORD_URL_PREFIXES`), checked live on one record.
 - **CPSC and the insurers' disaster line stay off** (OPEN-QUESTIONS Q11, Q12). Their code and tests are in; the CPSC fixture is written by hand because the source was never called.
 
+**Decided at the merge (2027-01-01):**
+
+- **Merged to `main` and pushed** on the owner's word ("yes merge it and keep going"): `043610c`. Gates on the
+  merged tree: 5,562 passed / 15 skipped, dry run, every payload parses, rehearsal passed. The live site served
+  the button within two minutes.
+- **`TRACKED_SINCE` is 2027-01-01 and the "Early read" label is its own setting** (`EARLY_LABEL`), so setting
+  the date did not remove the label. It goes only on the owner's word.
+- **The night's data folder was copied into the main checkout** before the push, with `data/second_opinion/`
+  added to the repo's local exclude file so the 02:00 run's stash would not take it. The scheduled task still
+  runs from the worktree until it is re-registered from the main checkout; its next night is Sunday 21:15.
+- **A frozen read keeps what each gate dropped** (`measures`), for the gate report. The nine earlier reads do not
+  have it; they are read again under `v1` anyway.
+- **The gate report measures length as the pack's characters**, not the scored 10-Q's sections alone (not stored).
+- **The as-of pack is given only a company's name and sector from today's page** (`test1.as_of_published`): the
+  page also carries today's filings cross-check and revenue route, which a pack built as of a past date may not see.
+- **Test 1 is the night's last stage and is off** (`TEST1_FILINGS_PER_NIGHT = 0`). A test refuses a tree where it
+  is on with no committed registry.
+- **The registry is built from the code** (`evaluation/registry.py`) and not yet written: the knowledge probe
+  has not run. **All three pinned models publish a June 2026 cutoff.** If the probe puts the boundary there, the
+  window starts 2026-10-01 with 438 eligible 10-Qs - 12 under the rule's 450 - and the rule is to stop and ask.
+- **The price cache begins 2026-02-20**, so the probe's month-end closes for 2024-12 to 2026-01 need a download.
+
 **Decided at the freeze (2026-12-31, late):**
 
 - **The owner said to publish** ("ya you can publish"). `PUBLISH_VIEW = True`; the committed page carries the button

@@ -25,10 +25,12 @@ Two things still outrank this file, and neither is negotiable:
 ## Open
 
 - **2026-12-29 - A second opinion: a qualitative order beside the quantitative one, for the top 25.**
-  **Owner, 2026-12-31 (late): "ya you can publish."** `PUBLISH_VIEW` is `True` on the branch and the prompts are
-  frozen as `v1` with the audited rubric. **Not public until the branch is merged to `main`** - waiting on the
-  owner's word for the merge, which also moves the night's data folder and re-registers its task. Milestone 10's
-  statistics are built; its runner, registry and live steps are not (`DECISIONS.md`, "Decided at the freeze").
+  **Published 2027-01-01** on the owner's word ("ya you can publish", then "yes merge it"): the branch is merged
+  to `main`, the "AI read" button is live, the prompts are frozen as `v1` with the audited rubric.
+  **Milestone 10 is built up to the registry and has run nothing live.** Waiting on the owner: all three pinned
+  models publish a June 2026 training cutoff, and a Test 1 window starting 2026-10-01 has 438 filings against
+  the 450 its rule asks for (`plan/second-opinion/measurements/published-cutoffs-2027-01-01.md`;
+  `DECISIONS.md`, "Decided at the merge").
   Owner asked for a button that shows a qualitative and a quantitative ranking for the top 25 - *"a
   really good first step"*. His choices of 2026-12-16..17: no API key, run it like the nightly sessions;
   *"bull and bear debate, show it right away"*. The spec is `plan/second-opinion/` (v6, twelve milestones;

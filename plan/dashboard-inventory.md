@@ -1,5 +1,7 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2027-01-01 (owner-run): the second opinion's view is published.** `PUBLISH_VIEW` is true and the branch is merged; the "AI read" button, the view and the sheet section below are on the live page, tracked since 2027-01-01, every card labelled "Early read". The entry below describes them; where it says "switched off", that ended today.
+
 **2026-12-31 (owner-run; the second opinion's view, built and switched off - nothing a reader sees changed;
 supersedes "no code in the page loads it yet" below):** with `second_opinion.settings.PUBLISH_VIEW` true the
 page gains three things, and with it false (today) none of them is in the page at all (`generate_html`'s

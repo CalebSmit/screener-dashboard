@@ -23,13 +23,25 @@ Test 1's window starts at the later of 2026-07-01 and the first day of the month
 | 2026-06 (the published cutoff) | 2026-10-01 |
 | 2026-07 | 2026-11-01 |
 
-The test needs 450 eligible 10-Qs to 2026-11-30 and 300 for the debate sample. A start of 2026-10-01
-keeps the September-quarter 10-Qs (filed late October to mid November) and drops the June-quarter ones;
-whether that is 450 is not known until the sample is listed. A start of 2026-11-01 very likely is not.
-If the sample is too small the rule is to stop and report to the owner before anything is registered.
+## The eligible filings, counted 2027-01-01
+
+Original 10-Qs accepted to 2026-11-30 by a company that was an S&P 500 member on the acceptance date
+(511 filing lists read from SEC, none refused, none missing):
+
+| Window start | Eligible 10-Qs | Against the 450 the test needs |
+|---|---|---|
+| 2026-07-01 | 899 (Jul 229, Aug 212, Sep 20, Oct 233, Nov 205) | enough |
+| 2026-08-01 | 670 | enough |
+| 2026-09-01 | 458 | enough, by 8 |
+| 2026-10-01 | 438 | **12 short** |
+| 2026-11-01 | 205 | short |
+
+So a behavioural boundary at the published cutoff (June 2026) starts the window on 2026-10-01 and leaves
+438 filings: under the 450 the rule asks for, though above the 300 of the debate sample that the hide rule
+rests on. The rule then is to stop and report to the owner before anything is registered. A boundary of
+May 2026 or earlier keeps the test as written. The spec's "about 1,000 filings" for a July start is 899.
 
 ## Not done
 
 - The probe itself (about 50 calls per alias). The price cache (`data/track/prices.parquet`) begins
   2026-02-20, so the month-end closes for 2024-12 to 2026-01 need a fresh download first.
-- The eligible-filing count (one SEC filing-list request per member, paced).
