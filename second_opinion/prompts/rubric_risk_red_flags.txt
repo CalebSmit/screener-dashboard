@@ -1,6 +1,6 @@
 risk_red_flags (higher means fewer and milder)
-  -2  Serious: material weakness, restatement, auditor resignation, going-concern doubt, major investigation, or a large unreserved legal exposure.
-  -1  One specific, quantified, company-specific risk or control issue of real size.
-   0  Only routine risk disclosure, or the specific risks found are small or offset.
-  +1  No company-specific red flag in the evidence; the risk points are mostly standard disclosure.
-  +2  Clean controls disclosure and no new or changed risk factors in the evidence, and every risk point is standard disclosure.
+  -2  Any one of: material weakness; restatement; auditor resignation; going-concern doubt; an investigation the filing calls material; a legal exposure the filing quantifies and has not reserved.
+  -1  One company-specific risk or control issue that the filing quantifies, and no -2 item.
+   0  Only routine risk disclosure, or company-specific risks that the filing does not quantify.
+  +1  No company-specific red flag in the evidence.
+  +2  All of: clean controls disclosure; no new or changed risk factor in the evidence; every risk point is standard disclosure.

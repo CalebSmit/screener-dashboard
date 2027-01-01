@@ -5212,6 +5212,138 @@
             #methodology-modal h2.m-acc::after, #methodology-modal h3.m-acc3::after { right: 20px; }
         }
 
+        /* ---- Second opinion: an AI read of filings, beside the ranking and never in it.
+           No red or green anywhere; amber marks a caveat, as it does on the rest of the page. ---- */
+        /* the button takes its room from the search box, so the filter row stays one line at 1440px */
+        @media (min-width: 761px) { .filter-search { flex-basis: 170px; } }
+        .so-toggle { height: 34px; padding: 0 14px; border: 1px solid var(--border-bright); border-radius: var(--radius); background: var(--bg-elevated);
+            color: var(--text-primary); font: 500 13px/1 var(--font-body); cursor: pointer; white-space: nowrap; transition: border-color var(--t-fast) ease-out; }
+        .so-toggle:hover { border-color: var(--text-muted); }
+        .so-toggle[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-glow); color: var(--accent-text); }
+        .so-toggle:disabled { opacity: .6; cursor: progress; }
+        .so-on .table-section, .so-on .rows-scores-m, .so-on .score-key, .so-on .table-more, .so-on .result-count { display: none !important; }
+        .so-view[hidden] { display: none; }
+        .so-view, #modal-second-opinion { font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+        .so-view .so-block, .so-view .so-card { margin-top: var(--gap); padding: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--hairline-hi); }
+        .so-headrow { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+        .so-head { margin: 0; max-width: 80ch; color: var(--text-secondary); }
+        .so-btn { flex: none; min-height: 34px; padding: 0 14px; border: 1px solid var(--border-bright); border-radius: var(--radius); background: var(--bg-elevated); color: var(--text-primary); font: 500 13px/1 var(--font-body); cursor: pointer; }
+        .so-btn:hover { border-color: var(--text-muted); }
+        .so-msg { margin: 12px 0 0; color: var(--text-primary); }
+        .so-line { margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+        .so-h { margin: 14px 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+        .so-block > .so-h:first-child { margin-top: 0; }
+        .so-fine { margin: 8px 0 0; font-size: 12px; color: var(--text-muted); }
+        .so-caveat { margin: 8px 0; padding: 2px 0 2px 10px; border-left: 2px solid var(--amber); color: var(--text-secondary); }
+        .so-fold { border-top: 1px solid var(--border); margin-top: 10px; }
+        .so-fold > summary { list-style: none; cursor: pointer; min-height: 40px; display: flex; align-items: center; gap: 8px; padding: 8px 0; color: var(--text-secondary); }
+        .so-fold > summary::-webkit-details-marker { display: none; }
+        .so-fold > summary::before { content: ""; flex: none; width: 0; height: 0; border-left: 5px solid var(--text-muted); border-top: 4px solid transparent; border-bottom: 4px solid transparent; transition: transform var(--t-fast) ease-out; }
+        .so-fold[open] > summary::before { transform: rotate(90deg); }
+        .so-fold.so-thin > summary { border-left: 2px solid var(--amber); padding-left: 8px; }
+        .so-fold-b { padding: 0 0 12px 13px; }
+        .so-fold-b p { margin: 0 0 6px; }
+        .so-fold-b ol, .so-fold-b ul { margin: 0; padding-left: 18px; }
+        .so-colhead, .so-row { display: grid; grid-template-columns: 36px 64px minmax(0, 1.6fr) 84px 156px 82px 82px 88px minmax(0, 1fr); gap: 8px; align-items: center; }
+        .so-colhead { padding: 0 12px 6px; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+        .so-sortpub { justify-self: start; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+        .so-sortpub[aria-pressed="true"] { color: var(--accent-text); }
+        .so-list { list-style: none; margin: 0; padding: 0; }
+        .so-row { width: 100%; min-height: 44px; padding: 4px 12px; border: 0; border-bottom: 1px solid var(--border); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; transition: background var(--t-fast) ease-out; }
+        .so-row:hover { background: var(--bg-card-hover); }
+        .so-c-pos, .so-pos { color: var(--text-muted); }
+        .so-c-tic, .so-tic { color: var(--accent-text); font-weight: 600; }
+        .so-c-co { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .so-c-notes { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .so-c-line2 { display: none; }
+        .so-agw.so-no { color: var(--text-muted); }
+        .so-agw.so-opp { color: var(--text-primary); border-left: 2px solid var(--amber); padding-left: 6px; }
+        .so-chip { display: inline-flex; align-items: center; min-height: 22px; padding: 1px 8px; border: 1px solid var(--border-bright); border-radius: var(--radius-pill); background: var(--bg-elevated); font-size: 12px; color: var(--text-primary); white-space: nowrap; }
+        .so-chip.so-quiet { color: var(--text-muted); }
+        .so-cards { display: flex; flex-direction: column; }
+        .so-card { scroll-margin-top: 12px; }
+        .so-card.so-flash { border-color: var(--accent); }
+        .so-card-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+        .so-card-title { margin: 0; min-width: 0; font-size: 16px; font-weight: 600; color: var(--text-primary); }
+        .so-card-title .so-pos { font-weight: 400; margin-right: 8px; font-variant-numeric: tabular-nums; }
+        .so-card-title .so-tic { margin-right: 8px; }
+        .so-right { margin-left: auto; display: flex; gap: 10px; align-items: center; font-variant-numeric: tabular-nums; }
+        .so-sub { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+        .so-note { margin: 6px 0 0; }
+        .so-card-min { padding-top: 12px; padding-bottom: 12px; }
+        .so-summary { margin: 12px 0; max-width: 90ch; color: var(--text-primary); }
+        .so-cases { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: 8px; }
+        .so-case { min-width: 0; border-top: 1px solid var(--border-bright); padding-top: 8px; }
+        .so-case h4 { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+        .so-pt { margin: 0 0 14px; }
+        .so-claim { margin: 0; color: var(--text-primary); }
+        .so-part { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+        q.so-quote { display: block; margin: 6px 0 2px; padding-left: 10px; border-left: 2px solid var(--border-bright); font-size: 13px; overflow-wrap: anywhere; quotes: "\201C" "\201D"; }
+        .so-showq { display: none; }
+        a.so-src { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--accent-text); overflow-wrap: anywhere; }
+        .so-dims { list-style: none; margin: 0; padding: 0; }
+        .so-dim { display: grid; grid-template-columns: 160px 200px minmax(0, 1.4fr) minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 8px 0; border-top: 1px solid var(--border); }
+        .so-dim-n { color: var(--text-primary); }
+        .so-dim-r { font-size: 13px; }
+        .so-dim-note { color: var(--text-muted); }
+        .so-dim-q { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .so-strip { width: 200px; max-width: 100%; height: 24px; color: var(--text-primary); }
+        .so-strip .so-trk, .so-strip .so-tk { stroke: var(--border-bright); stroke-width: 1; }
+        .so-strip .so-runtk { stroke: var(--text-muted); stroke-width: 1; }
+        .so-strip .so-join { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 2 3; }
+        .so-strip .so-dot { fill: currentColor; }
+        .so-strip .so-ring { fill: var(--bg-card); stroke: currentColor; stroke-width: 1.5; }
+        .so-rc { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2px 14px; padding: 3px 0; font-variant-numeric: tabular-nums; }
+        .so-rc-n { color: var(--text-primary); }
+        .so-rc-sum { margin: 8px 0 0; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+        .so-w { margin: 0 0 10px; }
+        .so-w-t { color: var(--text-primary); }
+        .so-w-s { font-size: 12px; color: var(--text-muted); }
+        .so-dates { list-style: none; margin: 0; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+        .so-dates .so-d { margin-right: 6px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .so-dates .so-d-read { color: var(--text-primary); font-weight: 600; }
+        .so-dates .so-d-due { border-left: 2px solid var(--amber); padding-left: 6px; }
+        .so-extra { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; }
+        .so-extra p { margin: 0 0 6px; }
+        .so-rec-h { color: var(--text-muted); font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+        .so-quote-line { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); }
+        .so-ledger { border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+        .so-ledger th, .so-ledger td { padding: 4px 14px 4px 0; text-align: left; border-bottom: 1px solid var(--border); }
+        .so-ledger th { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+        .so-record p, .so-credit { margin: 0 0 6px; }
+        .so-credit { font-size: 12px; color: var(--text-muted); }
+        .so-credit a, .so-view .link-btn, #modal-second-opinion .link-btn { color: var(--accent-text); }
+        #modal-second-opinion .so-card { padding: 0; border: 0; background: none; box-shadow: none; margin-top: 10px; }
+        #modal-second-opinion .so-head, #modal-second-opinion .so-line { margin: 0 0 8px; }
+        @media (max-width: 760px) {
+            .so-toggle { width: 100%; min-height: 44px; }
+            .so-view .so-block, .so-view .so-card { padding: 14px 12px; }
+            .so-headrow { flex-direction: column; }
+            .so-btn, .so-back { min-height: 44px; }
+            .so-colhead, .so-agree-note, .so-c-pub, .so-row .so-agw, .so-c-notes { display: none; }
+            .so-row { grid-template-columns: 28px auto minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 2px 8px; min-height: 56px; padding: 6px 2px; }
+            .so-c-line2 { display: block; grid-column: 2 / -1; font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .so-row[aria-expanded="true"] { background: var(--bg-elevated); }
+            .so-list .so-card { margin: 0 0 8px; border-top: 0; border-radius: 0 0 var(--radius) var(--radius); }
+            .so-cases { grid-template-columns: 1fr; }
+            .so-showq { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 0 0; padding: 0 14px; border: 1px solid var(--border-bright); border-radius: var(--radius); background: transparent; color: var(--text-primary); font: 500 13px/1 var(--font-body); cursor: pointer; }
+            q.so-quote:not(.so-open) { display: none; }
+            a.so-src, .so-credit a { display: flex; min-height: 44px; width: 100%; }
+            .so-view .link-btn, #modal-second-opinion .link-btn { display: inline-flex; align-items: center; min-height: 44px; }
+            .so-dim { grid-template-columns: 1fr; gap: 4px; }
+            .so-strip { width: 100%; }
+            .so-fold > summary { min-height: 44px; }
+            .so-rc { grid-template-columns: 1fr; }
+            .so-dates { flex-direction: column; }
+            .so-right { margin-left: 0; }
+            .so-ledger { font-size: 12px; }
+            .so-ledger th, .so-ledger td { padding-right: 8px; }
+        }
+        @media print {
+            .so-showq, .so-back, .so-btn { display: none !important; }
+            q.so-quote { display: block !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -5557,6 +5689,10 @@
                             <option value="balanced">Balanced (published)</option>
                         </select>
                     </div>
+                    <div class="filter-group so-group">
+                        <label for="so-toggle">AI read</label>
+                        <button type="button" id="so-toggle" class="so-toggle" aria-pressed="false" onclick="soToggle()" title="An AI read of the 25 highest-ranked companies' SEC filings. It never changes the published ranking.">Second opinion</button>
+                    </div>
                     <div class="filter-group">
                         <label for="filter-comp-min">Composite min</label>
                         <input type="number" id="filter-comp-min" min="0" max="100" value="0" step="5" inputmode="numeric">
@@ -5623,6 +5759,7 @@
                     <button type="button" class="tm-next" onclick="showMoreRows(false)"></button>
                     <button type="button" class="tm-all" onclick="showMoreRows(true)"></button>
                 </div>
+                <section id="so-view" class="so-view" aria-label="Second opinion" hidden></section>
             </div>
         </section>
         </main>
@@ -5693,6 +5830,16 @@
                         <p class="case-intro">What counts against this stock or makes its rank less certain. Each line opens its section; none is a new figure or a verdict.</p>
                         <div class="case-list" id="modal-case-list"></div>
                     </section>
+
+                    <!-- Second opinion: an AI read of this stock's filings. Display only; loaded when opened. -->
+                    <div class="collapsible collapsed" id="section-second-opinion" hidden>
+                        <h3 class="collapsible-h">
+                            <div class="collapsible-header" role="button" tabindex="0" aria-expanded="false" onclick="toggleSection('section-second-opinion')">
+                                <span class="collapsible-t" data-hint="An AI read of the filings: both sides, with quotes. Not scored">Second opinion (AI)</span><span class="collapsible-chevron" aria-hidden="true">&#9660;</span>
+                            </div>
+                        </h3>
+                        <div class="collapsible-body" id="modal-second-opinion"></div>
+                    </div>
 
                     <!-- What the company does (provider description, display only) -->
                     <div class="about-block" id="modal-about" style="display:none">
@@ -13618,6 +13765,317 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         // a reader opening a stock ends it at once; their open rewrites the whole sheet anyway
         const prev = openStockDetail;
         openStockDetail = function() { if (SHEET_WARM.state !== 'done') stop(); return prev.apply(this, arguments); };
+    })();
+
+
+    const SO_T = {"how": ["Code fetched each company's filings from SEC EDGAR and cut them into sections.", "One AI pass argued the bull case and another the bear case, each only from quoted filing text.", "Code checked that every quote appears word for word in the filing; points that failed were dropped.", "A judge pass scored five parts twice, with the cases in swapped order; where the two passes differ, a third may settle it, and the page says so.", "The shift is worked out by code from those scores and capped at 5 places. Nothing here changes the published rank."], "agree_note": "Quality, Direction and Investment compare the read's part with the related quant category; they measure different things (see a card).", "agree_legend": "The quant categories are only loosely related to the parts beside them.", "quote_line": "A quote shows the text is in the filing. It doesn't prove the point.", "no_flags": "No restatement, late-filing, going-concern or material-weakness flag found in the filings checked.", "not_tonight": "No second opinion for this name tonight.", "top": 25};
+    // =====================================================================
+    // SECOND OPINION - an AI read of filings, shown beside the ranking and never in it.
+    // Every figure and sentence is copied from dashboard_second_opinion.js, which
+    // second_opinion/view.py builds; nothing is worked out again here.
+    // =====================================================================
+    let SO = null, SO_WAIT = null, SO_FAILED = false, SO_ON = false, SO_BY = 'so';
+    const SO_PHONE = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
+    const SO_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const soE = s => escapeHtml(s === null || s === undefined ? '' : String(s));
+    function soDate(iso) {
+        const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+        return m ? SO_MON[+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1] : '';
+    }
+    function soNum(v) {
+        if (v === null || v === undefined) return '-';
+        const r = Math.round(Number(v) * 100) / 100;
+        return (r > 0 ? '+' : '') + String(r);
+    }
+    function loadSecondOpinion() {
+        if (SO) return Promise.resolve(SO);
+        if (SO_WAIT) return SO_WAIT;
+        SO_WAIT = new Promise(done => {
+            const el = document.createElement('script');
+            el.src = SO_SRC;
+            el.async = true;
+            el.onload = () => { SO = window.SCREENER_SECOND_OPINION || null; SO_FAILED = !SO; SO_WAIT = null; done(SO); };
+            el.onerror = () => { SO_FAILED = true; SO_WAIT = null; el.remove(); done(null); };
+            document.head.appendChild(el);
+        });
+        return SO_WAIT;
+    }
+    function soToggle() {
+        if (SO_ON) { soOff(); return; }
+        const b = document.getElementById('so-toggle');
+        if (b) { b.disabled = true; b.textContent = 'Second opinion\u2026'; }
+        loadSecondOpinion().then(() => {
+            if (b) { b.disabled = false; b.textContent = 'Second opinion'; }
+            soShow();
+        });
+    }
+    function soRetry() { SO_FAILED = false; SO_ON = false; soToggle(); }
+    function soShow() {
+        const body = document.getElementById('sec-universe-body'), v = document.getElementById('so-view');
+        if (!body || !v) return;
+        SO_ON = true;
+        body.classList.add('so-on');
+        const ts = body.querySelector('.table-section');
+        if (ts) ts.hidden = true;
+        const sel = document.getElementById('filter-profile');
+        if (sel) {
+            if (sel.value !== 'balanced') { sel.value = 'balanced'; setProfile('balanced'); }
+            if (!sel.hasAttribute('data-so-was')) sel.setAttribute('data-so-was', sel.disabled ? '1' : '0');
+            sel.disabled = true;
+        }
+        const note = document.getElementById('profile-note');
+        if (note && SO && SO.so_meta && SO.so_meta.state === 'ok') {
+            note.innerHTML = 'Reordered by a second opinion. <button type="button" class="link-btn" onclick="soOff()">Back to published</button>';
+            note.hidden = false;
+        }
+        const b = document.getElementById('so-toggle');
+        if (b) b.setAttribute('aria-pressed', 'true');
+        v.hidden = false;
+        soRender();
+    }
+    function soOff() {
+        const body = document.getElementById('sec-universe-body'), v = document.getElementById('so-view');
+        SO_ON = false;
+        if (body) {
+            body.classList.remove('so-on');
+            const ts = body.querySelector('.table-section');
+            if (ts) ts.hidden = false;
+        }
+        const sel = document.getElementById('filter-profile');
+        if (sel) { sel.disabled = sel.getAttribute('data-so-was') === '1'; sel.removeAttribute('data-so-was'); }
+        const note = document.getElementById('profile-note');
+        if (note) { note.innerHTML = ''; note.hidden = true; }
+        const b = document.getElementById('so-toggle');
+        if (b) { b.setAttribute('aria-pressed', 'false'); b.focus({ preventScroll: true }); }
+        if (v) { v.hidden = true; v.innerHTML = ''; }
+        if (typeof renderWindow === 'function') requestAnimationFrame(() => renderWindow(true));
+    }
+    function soSort() { SO_BY = SO_BY === 'so' ? 'pub' : 'so'; soRender(); }
+
+    // The strip from -2 to +2. A filled dot is a part both reads scored; rings are reads that
+    // disagreed; an empty track is a part that could not be assessed. Never a total.
+    function soStrip(d) {
+        const X = v => 20 + (Number(v) + 2) * 40;
+        let g = '<line class="so-trk" x1="20" y1="12" x2="180" y2="12"/>';
+        for (let v = -2; v <= 2; v++) g += '<line class="so-tk" x1="' + X(v) + '" y1="8" x2="' + X(v) + '" y2="16"/>';
+        const runs = (d.runs || []).filter(r => r !== '?').map(Number);
+        const scored = d.score !== null && d.score !== undefined;
+        if (d.status === 'split') {
+            if (runs.length > 1) g += '<line class="so-join" x1="' + X(Math.min.apply(null, runs)) + '" y1="12" x2="' + X(Math.max.apply(null, runs)) + '" y2="12"/>';
+            runs.forEach(r => { g += '<circle class="so-ring" cx="' + X(r) + '" cy="12" r="5"/>'; });
+        } else if (scored) {
+            if (d.status === 'one_apart') runs.forEach(r => { g += '<line class="so-runtk" x1="' + X(r) + '" y1="3" x2="' + X(r) + '" y2="21"/>'; });
+            g += '<circle class="so-dot" cx="' + X(d.score) + '" cy="12" r="5"/>';
+        }
+        const label = scored && d.status !== 'split' ? soNum(d.score) + ' on a scale from -2 to +2' : (d.note || 'Not placed');
+        return '<svg class="so-strip" viewBox="0 0 200 24" role="img" aria-label="' + soE(label) + '">' + g + '</svg>';
+    }
+    function soFold(cls, summary, body, open) {
+        return '<details class="so-fold ' + cls + '"' + (open ? ' open' : '') + '><summary>' + summary + '</summary><div class="so-fold-b">' + body + '</div></details>';
+    }
+    function soLink(url, text, title) {
+        return url ? '<a class="so-src" href="' + soE(url) + '" target="_blank" rel="noopener"' + (title ? ' title="' + soE(title) + '"' : '') + '>' + soE(text) + ' -&gt;</a>' : '';
+    }
+    function soCase(title, pts, n, names) {
+        const shown = (pts || []).length;
+        let h = '<section class="so-case"><h4>' + title + ' - ' + n + (n === 1 ? ' point' : ' points') + (n > shown ? ', ' + shown + ' shown' : '') + '</h4>';
+        if (!shown) h += '<p class="so-fine">No point on this side passed the checks.</p>';
+        (pts || []).forEach(p => {
+            h += '<div class="so-pt"><p class="so-claim">' + soE(p.claim) + '</p>' +
+                '<p class="so-part">' + soE(names[p.dim] || '') + '</p>' +
+                '<button type="button" class="so-showq" aria-expanded="false" onclick="soQuote(this)">Show quote</button>' +
+                '<q class="so-quote">' + soE(p.quote) + '</q>' +
+                (p.support === 'partly' ? '<p class="so-fine">The quote supports this in part.</p>' : '') +
+                soLink(p.url, p.label, 'Opens the filing at this quote where the browser supports it.') + '</div>';
+        });
+        return h + '</section>';
+    }
+    function soQuote(btn) {
+        const q = btn.parentNode.querySelector('.so-quote');
+        if (!q) return;
+        const open = !q.classList.contains('so-open');
+        q.classList.toggle('so-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? 'Hide quote' : 'Show quote';
+    }
+    function soCaveats(c) {
+        let h = '';
+        (c.flags || []).filter(f => f.level === 'hard').forEach(f => {
+            h += '<p class="so-caveat so-flagline">' + soE(f.text) + (f.date ? ', ' + soDate(f.date) : '') + ' ' + soLink(f.url, 'Filing') + '</p>';
+        });
+        if (c.due) h += '<p class="so-caveat so-due">' + soE(c.due) + '</p>';
+        if (c.stale) h += '<p class="so-caveat so-stale">' + soE(c.stale) + '</p>';
+        return h;
+    }
+    function soCard(t, c, where) {
+        const id = (where === 'sheet' ? 'so-sheet-card-' : 'so-card-') + t;
+        let h = '<article class="so-card' + (c.dims ? '' : ' so-card-min') + '" id="' + soE(id) + '" data-t="' + soE(t) + '">' +
+            '<div class="so-card-top"><h3 class="so-card-title"><span class="so-pos">' + c.pos + '</span><span class="so-tic">' + soE(t) + '</span>' + soE(c.company || '') + '</h3>' +
+            '<span class="so-right"><span class="so-chip' + (c.state === 'read' ? '' : ' so-quiet') + '">' + soE(c.chip) + '</span><span class="so-pub">Published #' + c.pub + '</span></span></div>';
+        if (c.sub) h += '<p class="so-sub">' + soE(c.sub) + '</p>';
+        if (c.note) h += '<p class="so-note">' + soE(c.note) + '</p>';
+        h += soCaveats(c);
+        if (!c.dims) return h + '</article>';
+        const names = {};
+        c.dims.forEach(d => { names[d.key] = d.name; });
+        if (c.summary) h += '<p class="so-summary">' + soE(c.summary) + '</p>';
+        h += '<div class="so-cases">' + soCase('Bull case', c.bull, c.bull_n, names) + soCase('Bear case', c.bear, c.bear_n, names) + '</div>';
+        const ag = {};
+        (c.agree || []).forEach(a => { ag[a.dim] = a; });
+        h += '<h4 class="so-h">The five parts</h4><ul class="so-dims">' + c.dims.map(d => {
+            const a = ag[d.key];
+            const quant = a ? '<span class="so-agw' + (a.match === 'opposite' ? ' so-opp' : '') + '">' + soE(a.text) + '</span>' : soE(d.quant || '');
+            const note = d.note && (d.reason || '').indexOf(d.note) < 0 ? '<span class="so-dim-note">' + soE(d.note) + '</span>' : '';
+            return '<li class="so-dim"><span class="so-dim-n">' + soE(d.name) + '</span>' + soStrip(d) +
+                '<span class="so-dim-r">' + soE(d.reason || '') + (d.reason && note ? ' ' : '') + note + '</span>' +
+                '<span class="so-dim-q">' + quant + '</span></li>';
+        }).join('') + '</ul><p class="so-fine">' + soE(SO_T.agree_legend) + '</p>';
+        // Why it sits here: the reason is the heading; opened, the arithmetic as the read's own figures
+        const S = c.shift || {};
+        let rc = c.dims.map(d => '<div class="so-rc"><span class="so-rc-n">' + soE(d.name) + '</span><span class="so-rc-d">weight ' + Number(d.weight).toFixed(2) +
+            ' - reads ' + soE((d.runs || []).map(r => r === '?' ? 'none' : r).join(' / ')) + ' - used ' + soNum(d.score) + ' (' + soE(d.how) + ')</span></div>').join('');
+        if (S.sum) rc += '<p class="so-rc-sum">' + soE(S.sum) + '</p>';
+        if (c.why) h += soFold('so-why', '<span>Why it sits here: ' + soE(c.why) + '</span>', rc);
+        if ((c.watch || []).length) h += soFold('so-watch', '<span>What would change this read</span>', c.watch.map(w =>
+            '<div class="so-w"><p class="so-part">' + soE(w.label) + '</p><p class="so-w-t">&ldquo;' + soE(w.text) + '&rdquo;</p><p class="so-w-s">' + soE(w.status_text) + '</p></div>').join(''));
+        if ((c.dates || []).length) h += soFold('so-datesf', '<span>Dates (' + c.dates.length + ')</span>', '<ul class="so-dates">' + c.dates.map(d =>
+            '<li class="so-d-' + soE(d.k) + '"><span class="so-d">' + soDate(d.d) + '</span>' + soE(d.t) + (d.est ? ' (estimated)' : '') + '</li>').join('') + '</ul>' +
+            ((c.filings || []).length ? '<p class="so-fine so-filings">Filings read: ' + c.filings.map(f => soLink(f.url, f.label)).join(' ') + '</p>' : ''));
+        const F = c.firm || {};
+        if (F.level) h += soFold('so-firm' + (F.level === 'thin' ? ' so-thin' : ''), '<span>How firm this read is: ' + soE(F.level.charAt(0).toUpperCase() + F.level.slice(1)) + '</span>',
+            (F.lines || []).map(x => '<p>' + soE(x) + '</p>').join(''));
+        if ((c.gaps || []).length) h += soFold('so-gaps', '<span>What it could not check</span>', '<ul>' + c.gaps.map(x => '<li>' + soE(x) + '</li>').join('') + '</ul>');
+        const ch = (c.changed || {}).lines || [];
+        if (ch.length) h += soFold('so-changed', '<span>What changed since the last read</span>', ch.map(x => '<p>' + soE(x) + '</p>').join(''));
+        let extra = '';
+        if (c.news) extra += '<p>' + soE(c.news) + '</p>';
+        if (c.insider) extra += '<p>' + soE(c.insider) + '</p>';
+        if ((c.records || []).length) extra += '<p class="so-rec-h">Official records</p>' + c.records.map(r => '<p class="so-rec">' + soE(r.text) + ' ' + soLink(r.url, 'Record') + '</p>').join('');
+        if (c.records_line) extra += '<p class="so-rec">' + soE(c.records_line) + '</p>';
+        if (c.ind && c.ind.line) extra += '<p class="so-ind">' + soE(c.ind.line) + ' <button type="button" class="link-btn so-tie" data-t="' + soE(t) + '" onclick="soTie(this.getAttribute(\'data-t\'))">Open the stock sheet&rsquo;s card</button></p>';
+        if (extra) h += '<div class="so-extra">' + extra + '</div>';
+        if ((c.pre_mortem || []).length) h += soFold('so-pm', '<span>If this goes wrong</span>', '<ul>' + c.pre_mortem.map(x => '<li>' + soE(x) + '</li>').join('') + '</ul>');
+        return h + '<p class="so-quote-line">' + soE(SO_T.quote_line) + '</p></article>';
+    }
+    function soTie(t) {
+        if (typeof openStockDetail !== 'function' || !D.stock_detail[t]) return;
+        if (!(typeof UX !== 'undefined' && UX.current === t && sheetOpen())) openStockDetail(t);
+        goToModal('section-context');
+        const go = () => { const el = document.getElementById('ctx-tie'); if (el && typeof scrollSheetTo === 'function') scrollSheetTo(el); };
+        go(); setTimeout(go, 400);
+    }
+    function soRow(t, c) {
+        const ag = {};
+        (c.agree || []).forEach(a => { ag[a.dim] = a; });
+        const w = k => ag[k] ? '<span class="so-agw' + (ag[k].match === 'opposite' ? ' so-opp' : ag[k].match === 'none' ? ' so-no' : '') + '">' + soE(ag[k].word) + '</span>' : '<span class="so-agw so-no">-</span>';
+        const marks = c.marks || [];
+        return '<button type="button" class="so-row" data-t="' + soE(t) + '" aria-expanded="false" onclick="soOpen(this)">' +
+            '<span class="so-c-pos">' + c.pos + '</span><span class="so-c-tic">' + soE(t) + '</span><span class="so-c-co">' + soE(c.company || '') + '</span>' +
+            '<span class="so-c-pub">#' + c.pub + '</span><span class="so-c-shift"><span class="so-chip' + (c.state === 'read' ? '' : ' so-quiet') + '">' + soE(c.chip) + '</span></span>' +
+            w('business_quality') + w('fundamental_momentum') + w('capital_allocation') +
+            '<span class="so-c-notes">' + soE(marks.join(' \u00b7 ')) + '</span>' +
+            '<span class="so-c-line2">Published #' + c.pub + (marks.length ? ' \u00b7 ' + soE(marks[0]) : '') + '</span></button>';
+    }
+    function soOpen(btn) {
+        const t = btn.getAttribute('data-t'), card = document.getElementById('so-card-' + t);
+        if (!card) return;
+        if (SO_PHONE.matches) {
+            const open = card.hidden;
+            card.hidden = !open;
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            return;
+        }
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        card.classList.add('so-flash');
+        setTimeout(() => card.classList.remove('so-flash'), 1200);
+    }
+    function soCredits(M) {
+        const C = M.credits || {};
+        let h = '<p class="so-credit">News headlines: <a href="' + soE(C.news_url) + '" target="_blank" rel="noopener">' + soE(C.news) + '</a></p>';
+        if ((C.records || []).length) h += '<p class="so-credit">Official records: ' + C.records.map(r => '<a href="' + soE(r.url) + '" target="_blank" rel="noopener">' + soE(r.name) + '</a>').join('; ') + '</p>';
+        return '<div class="so-block so-credits">' + h + '</div>';
+    }
+    function soRender() {
+        const v = document.getElementById('so-view');
+        if (!v || !SO_ON) return;
+        if (!SO) {
+            v.innerHTML = '<div class="so-block"><p class="so-msg">The second opinion did not load.</p><p><button type="button" class="so-btn" onclick="soRetry()">Retry</button> ' +
+                '<button type="button" class="so-btn" onclick="soOff()">Back to published</button></p></div>';
+            return;
+        }
+        const M = SO.so_meta || {}, L = M.lines || {}, cards = SO.so || {}, phone = SO_PHONE.matches;
+        let h = '<div class="so-block so-top"><div class="so-headrow"><p class="so-head">' + soE(M.head) + '</p>' +
+            '<button type="button" class="so-btn so-back" onclick="soOff()">Back to published</button></div>';
+        if (M.state !== 'ok') { v.innerHTML = h + '<p class="so-msg">' + soE(M.message) + '</p></div>' + soCredits(M); return; }
+        h += soFold('so-how', '<span>How this read was made</span>', '<ol>' + SO_T.how.map(x => '<li>' + soE(x) + '</li>').join('') + '</ol>');
+        if (L.since) h += '<p class="so-line so-since">' + soE(L.since) + '</p>';
+        h += '<p class="so-line so-count">' + soE(L.count) + '</p><p class="so-line so-cov">' + soE(L.coverage) + '</p></div>';
+        const order = (M.order || []).filter(t => cards[t]);
+        const listed = SO_BY === 'pub' ? order.slice().sort((a, b) => cards[a].pub - cards[b].pub) : order;
+        h += '<div class="so-block so-listblock"><div class="so-colhead"><span>#</span><span>Ticker</span><span>Company</span>' +
+            '<button type="button" class="so-sortpub" aria-pressed="' + (SO_BY === 'pub' ? 'true' : 'false') + '" title="Sort this list by published rank" onclick="soSort()">Published</button>' +
+            '<span>Shift</span><span>Quality</span><span>Direction</span><span>Investment</span><span>Notes</span></div><ol class="so-list">' +
+            listed.map(t => '<li>' + soRow(t, cards[t]) + (phone ? soCard(t, cards[t], 'view').replace('<article ', '<article hidden ') : '') + '</li>').join('') + '</ol>' +
+            '<p class="so-fine so-move-note">' + soE(M.move_note) + '</p><p class="so-fine so-agree-note">' + soE(SO_T.agree_note) + '</p></div>';
+        const flagged = order.filter(t => (cards[t].flags || []).some(f => f.level === 'hard'));
+        if (flagged.length) {
+            h += '<div class="so-block so-flagged"><h3 class="so-h">Flagged in filings</h3>' + flagged.map(t => cards[t].flags.filter(f => f.level === 'hard').map(f =>
+                '<p class="so-caveat"><b>' + soE(t) + '</b> Published #' + cards[t].pub + ': ' + soE(f.text) + (f.date ? ', ' + soDate(f.date) : '') + ' ' + soLink(f.url, 'Filing') + '</p>').join('')).join('') + '</div>';
+        } else if ((M.coverage || {}).read) {
+            h += '<div class="so-block so-flagged"><h3 class="so-h">Flagged in filings</h3><p class="so-fine">' + soE(SO_T.no_flags) + '</p></div>';
+        }
+        if (!phone) h += '<div class="so-cards">' + order.map(t => soCard(t, cards[t], 'view')).join('') + '</div>';
+        const R = M.record || {};
+        h += '<div class="so-block so-record"><h3 class="so-h">Its own record</h3>' + (L.record || []).map(x => '<p>' + soE(x) + '</p>').join('');
+        if (R.show_ledger && (R.ledger || []).length) {
+            h += '<h4 class="so-h">Past reads</h4><table class="so-ledger"><thead><tr><th>Date</th><th>Read</th><th>Higher</th><th>Lower</th><th>About the same</th><th>Not read</th></tr></thead><tbody>' +
+                R.ledger.map(r => '<tr><td>' + soDate(r.d) + '</td><td>' + r.read + '</td><td>' + r.higher + '</td><td>' + r.lower + '</td><td>' + r.same + '</td><td>' + r.unread + '</td></tr>').join('') +
+                '</tbody></table><p class="so-fine">Each night&rsquo;s record is kept in the repository: data/second_opinion_log/' + soE(R.ledger[0].d) + '.json</p>';
+        }
+        v.innerHTML = h + '</div>' + soCredits(M);
+    }
+    if (SO_PHONE.addEventListener) SO_PHONE.addEventListener('change', () => { if (SO_ON) soRender(); });
+
+    // The stock sheet's section: the same card, for a name in tonight's published top names.
+    // Nothing is fetched until the section is opened.
+    const _soBaseRenderSheet = renderSheet;
+    renderSheet = function(ticker, s) {
+        _soBaseRenderSheet(ticker, s);
+        const sec = document.getElementById('section-second-opinion'), box = document.getElementById('modal-second-opinion');
+        if (!sec || !box) return;
+        sec.setAttribute('data-t', ticker);
+        sec.hidden = !(s && typeof s.rank === 'number' && s.rank >= 1 && s.rank <= SO_T.top);
+        sec.classList.add('collapsed');
+        box.innerHTML = '';
+    };
+    function soSheet() {
+        const sec = document.getElementById('section-second-opinion'), box = document.getElementById('modal-second-opinion');
+        if (!sec || !box || sec.hidden) return;
+        const t = sec.getAttribute('data-t');
+        box.innerHTML = '<p class="so-msg">Loading\u2026</p>';
+        loadSecondOpinion().then(p => {
+            if (sec.getAttribute('data-t') !== t) return;
+            if (!p) { box.innerHTML = '<p class="so-msg">The second opinion did not load.</p><p><button type="button" class="so-btn" onclick="soSheet()">Retry</button></p>'; return; }
+            const M = p.so_meta || {}, c = (p.so || {})[t];
+            let h = '<p class="so-head">' + soE(M.head) + '</p>';
+            if (M.state !== 'ok') h += '<p class="so-msg">' + soE(M.message) + '</p>';
+            else if (!c) h += '<p class="so-msg">' + soE(SO_T.not_tonight) + '</p>';
+            else h += '<p class="so-line so-where">Published #' + c.pub + ' \u00b7 Second-opinion order #' + c.pos + '</p>' + soCard(t, c, 'sheet');
+            box.innerHTML = h;
+        });
+    }
+    (function soWatchSheet() {
+        const sec = document.getElementById('section-second-opinion');
+        if (!sec || !window.addEventListener) return;
+        if (typeof MutationObserver !== 'undefined') {
+            new MutationObserver(() => {
+                const box = document.getElementById('modal-second-opinion');
+                if (!sec.classList.contains('collapsed') && !sec.hidden && box && !box.innerHTML) soSheet();
+            }).observe(sec, { attributes: true, attributeFilter: ['class'] });
+        }
+        window.addEventListener('beforeprint', () => {
+            document.querySelectorAll('#so-view details, #section-second-opinion details').forEach(d => { d.open = true; });
+        });
     })();
 
 

@@ -54,7 +54,7 @@ def browser():
         b.close()
 
 
-def _open(browser, target: Path, size="desktop", block=False):
+def _open(browser, target: Path, size="desktop", block=False, no_fonts=False):
     w, h = WIDTHS[size]
     opts = {"viewport": {"width": w, "height": h}}
     if size == "phone":
@@ -65,6 +65,9 @@ def _open(browser, target: Path, size="desktop", block=False):
     page.on("pageerror", lambda e: errors.append(str(e)))
     if block:
         page.route("**/dashboard_second_opinion.js*", lambda route: route.abort())
+    if no_fonts:                                          # one typeface on every load: the fallback
+        page.route("**/*", lambda route: route.abort() if route.request.resource_type == "font"
+                   or "fonts.g" in route.request.url else route.continue_())
     page.goto(target.as_uri(), wait_until="load", timeout=60000)
     page.wait_for_function(READY, timeout=30000)
     return ctx, page, errors
@@ -114,15 +117,19 @@ def test_the_button_shows_the_view_and_back_restores_the_table(browser, built, s
 
 @pytest.mark.parametrize("size", ["desktop", "phone"])
 def test_page_height_with_the_view_off_is_unchanged(browser, built, size):
+    # The web font is kept out: whether it landed decided how many lines wrapped, so the same page measured
+    # two heights on two loads (2026-12-31). Both pages are laid out in the fallback face.
     heights = []
     for target in (ROOT / "index.html", built["page"]):
-        ctx, page, _ = _open(browser, target, size)
+        ctx, page, _ = _open(browser, target, size, no_fonts=True)
         try:
             # the page grows as the context file and the web font land; measure once both have
             page.wait_for_function("window.SCREENER_CONTEXT !== undefined", timeout=30000)
             page.evaluate("document.fonts.ready")
-            page.wait_for_function("""() => { const h = document.documentElement.scrollHeight, same = window.__h === h;
-                window.__h = h; return same; }""", polling=400, timeout=30000)
+            # settled = the same height on five polls running (a late line once landed between two)
+            page.wait_for_function("""() => { const h = document.documentElement.scrollHeight;
+                window.__n = window.__h === h ? (window.__n || 0) + 1 : 0; window.__h = h; return window.__n >= 4; }""",
+                polling=400, timeout=30000)
             heights.append(page.evaluate("[document.documentElement.scrollHeight, document.documentElement.scrollWidth]"))
         finally:
             ctx.close()

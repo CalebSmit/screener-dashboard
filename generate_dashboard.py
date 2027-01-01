@@ -6473,7 +6473,7 @@ def _js_second_opinion() -> str:
     // second_opinion/view.py builds; nothing is worked out again here.
     // =====================================================================
     let SO = null, SO_WAIT = null, SO_FAILED = false, SO_ON = false, SO_BY = 'so';
-    const SO_PHONE = window.matchMedia('(max-width: 760px)');
+    const SO_PHONE = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
     const SO_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const soE = s => escapeHtml(s === null || s === undefined ? '' : String(s));
     function soDate(iso) {
@@ -6764,7 +6764,7 @@ def _js_second_opinion() -> str:
     }
     (function soWatchSheet() {
         const sec = document.getElementById('section-second-opinion');
-        if (!sec) return;
+        if (!sec || !window.addEventListener) return;
         if (typeof MutationObserver !== 'undefined') {
             new MutationObserver(() => {
                 const box = document.getElementById('modal-second-opinion');

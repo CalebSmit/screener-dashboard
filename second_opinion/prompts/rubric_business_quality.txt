@@ -1,6 +1,6 @@
 business_quality
-  -2  The filings show a shrinking or commoditised core: falling margins, lost customers or share, competitive harm the company itself states.
-  -1  Some erosion or dependence (one customer, one product, one contract) outweighs the evident strengths.
-   0  Ordinary or balanced: strengths and weaknesses roughly offset.
-  +1  Clear, specific strengths (stable or rising margins, recurring revenue, retention or backlog figures) with minor offsets.
-  +2  Strong, specific, audited evidence of durable economics across periods, with no material offsetting point.
+  -2  At least two of these, each stated in the filings: margins fell across the latest comparable periods; customers or market share were lost; the company describes competitive harm to its core business.
+  -1  One of the -2 items, or one customer, product or contract that the filings say supplies a large part of revenue, with no +1 strength shown.
+   0  No -1 or +1 item is shown, or one of each is shown.
+  +1  At least one specific strength with figures (margins stable or rising, recurring revenue, retention or backlog) and no -1 item.
+  +2  At least two +1 strengths, each with audited figures for at least two periods, and no -1 item.

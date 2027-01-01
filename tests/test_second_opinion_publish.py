@@ -32,7 +32,7 @@ def test_the_daily_log_shape(fx):
     line = fx.write()
     log = fx.log()
     assert set(log) == LOG_KEYS and log["schema"] == 1 and log["run_day"] == fx.run_day and log["source_run_id"] == "run-xyz"
-    assert log["freshness_now"] == fx.run_ts and log["publish_view"] is False and log["reorder_hidden"] is False
+    assert log["freshness_now"] == fx.run_ts and log["publish_view"] is True and log["reorder_hidden"] is False
     assert log["latest"] == {"present": True, "status": "complete", "run_id": fx.latest()["run_id"],
                              "finished_at_local": fx.latest()["finished_at_local"], "age_hours": 3.0, "used": True,
                              "reason_unused": None}
@@ -53,8 +53,9 @@ def test_the_daily_log_shape(fx):
 
 
 def test_the_log_is_written_whether_or_not_the_view_is_published(fx, monkeypatch):
-    assert settings.PUBLISH_VIEW is False
+    monkeypatch.setattr(settings, "PUBLISH_VIEW", False)
     fx.write()
+    assert fx.log()["publish_view"] is False
     assert fx.log()["latest"]["used"] is True and fx.log()["names"]
     monkeypatch.setattr(settings, "PUBLISH_VIEW", True)
     fx.write()

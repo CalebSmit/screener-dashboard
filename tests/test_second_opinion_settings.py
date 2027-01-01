@@ -18,8 +18,8 @@ def test_a_name_moves_at_most_five_places():
     assert settings.TOP_N_SHOWN == 25 and settings.TOP_N_READ == 30
 
 
-def test_the_view_is_not_published_and_the_reorder_is_not_hidden():
-    assert settings.PUBLISH_VIEW is False          # True only on the owner's word (OPEN-QUESTIONS Q1)
+def test_the_view_is_published_on_the_owners_word_and_the_reorder_is_not_hidden():
+    assert settings.PUBLISH_VIEW is True           # the owner's word, 2026-12-31 (OPEN-QUESTIONS Q1)
     assert settings.REORDER_HIDDEN is False        # True only by the pre-registered hide rule
 
 

@@ -93,7 +93,7 @@ def test_disabled_adds_nothing_to_the_page():
     on = gd.generate_html(second_opinion_enabled=True)
     for mark in ('id="so-toggle"', 'id="so-view"', 'id="section-second-opinion"', "function loadSecondOpinion()"):
         assert on.count(mark) == 1, mark
-    assert settings.PUBLISH_VIEW is False and gd.generate_html() == off
+    assert settings.PUBLISH_VIEW is True and gd.generate_html() == on               # the owner's word, 2026-12-31
     # the button sits after the Weighting select; the sheet section between the case against and About
     assert on.index('id="filter-profile"') < on.index('id="so-toggle"') < on.index('id="filter-comp-min"')
     assert on.index('id="modal-case"') < on.index('id="section-second-opinion"') < on.index('id="modal-about"')

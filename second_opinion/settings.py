@@ -7,8 +7,8 @@ Tracked, not an engine file, and deliberately not a ``config.yaml`` key: nothing
 entry (EVALUATION-SPEC.md).
 """
 
-PROMPT_VERSION = "v1-draft"          # "v1" when frozen (milestone 9); any prompt/schema edit bumps it
-PUBLISH_VIEW = False                 # True only on the owner's word (OPEN-QUESTIONS.md Q1)
+PROMPT_VERSION = "v1"                # frozen 2026-12-31 with the audited rubric (PROMPTS.md 7.1); any prompt/schema edit bumps it
+PUBLISH_VIEW = True                  # the owner's word, 2026-12-31 (OPEN-QUESTIONS.md Q1); public once merged to main
 REORDER_HIDDEN = False               # set True only by the pre-registered hide rule (EVALUATION-SPEC.md)
 TRACKED_SINCE = None                 # ISO date of the first published night
 

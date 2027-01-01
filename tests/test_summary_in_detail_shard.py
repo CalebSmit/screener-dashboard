@@ -49,6 +49,8 @@ PAYLOAD = ROOT / "dashboard_data.js"
 # in the open sheet and says it is waiting while the file is in flight, or reads only the kinds
 # first paint keeps.
 READERS = {"factsOf", "summaryPending", "renderSummary"}
+# A function that reads another object's field of the same name, and never a stock's `summary`.
+OTHER_OBJECTS = {"soCard": "a card of dashboard_second_opinion.js: the AI read's own summary sentence"}
 
 
 # ------------------------------------------------------------------------------ 1. the audit
@@ -106,7 +108,7 @@ def test_every_reader_in_the_page_is_audited(page_src):
         if re.search(r"\.summary(?![\w-])|\[['\"]summary['\"]\]", line):
             found.setdefault(_enclosing_function(lines, i), []).append(line.strip()[:100])
     assert found, "found no reader of .summary at all - the scan is broken, not the page clean"
-    outside = {f: v for f, v in found.items() if f not in READERS}
+    outside = {f: v for f, v in found.items() if f not in READERS and f not in OTHER_OBJECTS}
     assert not outside, ("a function outside the audited readers reads `summary`, which is not in "
                          f"first paint since 2026-11-28: {outside}")
 

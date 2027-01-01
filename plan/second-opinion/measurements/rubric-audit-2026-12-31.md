@@ -3,11 +3,10 @@
 All 25 anchors of the five rubric blocks: the text in `second_opinion/prompts/rubric_*.txt` today, the proposed
 `v1` text, the defect the rewrite removes and whether the meaning changes.
 
-**Status: proposed, not applied.** `PROMPT_VERSION` is still `v1-draft` and the rubric files are unchanged.
-Six anchors change meaning and need the owner's yes. Freezing `v1` makes every stored read stale, so every
-name is read again (11 calls a name); that is the owner's call too.
-`tests/test_second_opinion_view.py::test_rubric_audit_record_covers_every_anchor` holds the files to the old
-text while the version is `v1-draft` and to the new text after it.
+**Status: applied 2026-12-31.** The owner was asked about the six meaning changes and answered "do whatever you
+need to do"; they were applied with the 15 rewordings, and `PROMPT_VERSION` is `v1`. Every stored read is
+stale and is read again.
+`tests/test_second_opinion_view.py::test_rubric_audit_record_covers_every_anchor` holds the files to the new text.
 
 Defect classes: `none`, `compound` (several criteria, count unstated), `subjective` (a judgement with no
 test), `context` (the sector reference was lost; none found). The head, keys, weights and scale are unchanged.

@@ -92,7 +92,7 @@ def test_every_sheet_section_title_is_a_heading_in_the_markup():
         # (the title's span carries a class and a phone hint since the phone pass, 2026-11-22)
         assert re.search(r"<h3[^>]*>\s*(?:<div[^>]*>\s*)?(?:<span[^>]*>)?" + re.escape(title), sheet), title
     # no section header is a bare role="button" outside a heading any more
-    assert sheet.count('class="collapsible-header"') == sheet.count('<h3 class="collapsible-h">') == 8
+    assert sheet.count('class="collapsible-header"') == sheet.count('<h3 class="collapsible-h">') == 9    # 8, and the AI read's since 2026-12-31
 
 
 # ---------------------------------------------------------------------------

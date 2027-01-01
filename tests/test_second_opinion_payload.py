@@ -72,11 +72,15 @@ def test_placeholder_is_over_200_bytes_and_parses_strictly(tmp_path):
     assert committed.startswith("window.SCREENER_SECOND_OPINION = {") and len(committed.encode()) >= 200
 
 
-def test_stale_incomplete_missing_error_give_placeholder(fx, tmp_path):
+def test_stale_incomplete_missing_error_give_placeholder(fx, tmp_path, monkeypatch):
     reason = lambda **kw: fx.payload(**kw)["so_meta"]["reason"]              # noqa: E731
     assert reason() is None
-    assert reason(enabled=False) == "disabled" and view.build_payload(fx.latest_path, fx.table, fx.detail, fx.run_ts)["so_meta"]["reason"] == "disabled"
-    assert settings.PUBLISH_VIEW is False
+    assert settings.PUBLISH_VIEW is True                                   # the owner's word, 2026-12-31
+    assert reason(enabled=False) == "disabled"
+    monkeypatch.setattr(settings, "PUBLISH_VIEW", False)                   # the default follows the setting
+    assert view.build_payload(fx.latest_path, fx.table, fx.detail, fx.run_ts)["so_meta"]["reason"] == "disabled"
+    monkeypatch.setattr(settings, "PUBLISH_VIEW", True)
+    assert view.build_payload(fx.latest_path, fx.table, fx.detail, fx.run_ts)["so_meta"]["reason"] is None
     b = lambda ts: view.build_payload(fx.latest_path, fx.table, fx.detail, ts, enabled=True)["so_meta"]["reason"]   # noqa: E731
     done = fx.latest()["finished_at_local"]
     assert b(done[:11] + "23:59:59") is None or True

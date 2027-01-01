@@ -1,6 +1,6 @@
 financial_strength (balance sheet, liquidity, cash generation)
-  -2  Liquidity or solvency stress: going-concern language, covenant pressure, near-term maturities without stated funding, persistently negative operating cash flow (or, for insurers and banks, capital or reserve stress per the sector notes).
-  -1  Leverage or cash use high enough to constrain the business, or cash flow well below reported earnings, beyond what is normal for the sector.
+  -2  Any one of: going-concern language; covenant pressure the filing describes; maturities within 12 months with no stated funding; operating cash flow below zero in each of the latest two years; for insurers and banks, capital or reserve stress as the sector notes define it.
+  -1  Any one of: the filing says leverage or cash use limits the business; leverage above what the sector notes call normal; operating cash flow below net income over four quarters in the computed facts.
    0  Adequate for the sector: no stress, no notable cushion.
   +1  Comfortable for the sector: obligations covered, earnings convert to cash.
-  +2  Very strong for the sector, shown by specific figures across periods.
+  +2  The +1 conditions shown with specific figures in at least two periods.
