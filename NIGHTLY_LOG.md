@@ -18004,6 +18004,7 @@ read, not installed), then mid-session "I'm not a fan of these pills".
 
 ### Next
 1. Owner's eye on the live page; then the same pass on `lab.html` and `research.html`.
+- **Later: the stock sheet and the guide (branch `ui-sheet`).** Under "Why it ranks here" only the lead line and Read with care show; the other three groups open from "The reasons in words" at every width (was phone-only, two groups). The home guide is one line at every width; the case-against intro is hidden; the table's trap flag lost its fill. Measured at 1440px on HST: the sheet 1,207 -> 1,099 words and 6,110 -> 5,654px; the summary block 663 -> 302px; the guide 95 -> 7 words. At 375px the home page stays 4,916px, the sheet 3,030px. Looked at 1440px and 375px: no sideways scroll, Read with care in view, Hide still reachable. Payload byte-identical. Tests changed to follow the owner's direction: `tests/test_phone_pass.py` (the two every-width controls; three folded groups), `tests/phone.py` (a comment).
 
 ## 2027-01-01 (13:00) - QUEUE: the Factor Lab's monthly library refresh (not an experiment) - the October release revised history; every verdict unchanged, three after-the-paper sentences rewritten at their source
 

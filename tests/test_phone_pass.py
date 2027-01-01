@@ -181,11 +181,19 @@ def test_on_a_wide_screen_nothing_is_folded_by_the_phone_pass(browser):
         _open_sheet(page)
         folded = page.evaluate("ids => ids.filter(id => document.getElementById(id).classList.contains('collapsed'))", FOLDED)
         assert folded == [], f"the phone pass folded {folded} at 1440px"
-        for sel in ("#guide-open-m", "#filters-more-m", "#summary-more-m", "#rows-scores-m"):
+        for sel in ("#filters-more-m", "#rows-scores-m"):
             assert not _shown(page, sel), f"{sel} is a phone control and shows at 1440px"
+        # since 2027-01-01 (owner: "I don't want so many words") the guide and the summary's sentences
+        # open on request at every width - the visual-first layer's rules, not the phone pass's
+        for sel in ("#guide-open-m", "#summary-more-m"):
+            assert _shown(page, sel), f"{sel} opens its words at every width and is missing at 1440px"
+        assert not _shown(page, "#guide .guide-steps")
         assert page.evaluate("document.getElementById('dist').className") == "dist" and _shown(page, "#dist-plot svg")
+        care = page.evaluate("[...document.querySelectorAll('#modal-summary-body .summary-lead, #modal-summary-body .summary-flags, #modal-summary-body .summary-confidence')].map(e => e.getClientRects().length > 0)")
+        assert care and all(care), "the lead line and Read with care never fold, at any width"
+        page.click("#summary-more-m")
         hidden = page.evaluate("[...document.querySelectorAll('#modal-summary-body .summary-fold')].filter(e => e.getClientRects().length === 0).length")
-        assert hidden == 0, "a summary sentence is folded at 1440px"
+        assert hidden == 0, "The reasons in words left a sentence folded at 1440px"
         assert page.evaluate("getComputedStyle(document.querySelector('#stock-modal .collapsible-t'), '::after').content") in ("none", "normal")
         row = page.evaluate("""() => { const r = document.querySelector('#universe-tbody tr[data-t]');
             return { h: r.getBoundingClientRect().height, sc: [...r.querySelectorAll('td.sc')].filter(c => c.getClientRects().length > 0).length }; }""")
@@ -371,7 +379,7 @@ def test_inside_a_section_a_long_paragraph_opens_from_its_bold_lead(browser, wid
 
 
 @needs_browser
-def test_on_a_phone_the_summary_folds_two_groups_and_never_read_with_care(browser):
+def test_on_a_phone_the_summary_folds_its_sentences_and_never_read_with_care(browser):
     ctx, page, errors = _open(browser)
     try:
         _open_sheet(page)
@@ -385,12 +393,12 @@ def test_on_a_phone_the_summary_folds_two_groups_and_never_read_with_care(browse
         assert got["lead"], "the lead sentence is hidden"
         assert got["care"] and all(got["care"]), "Read with care must never be folded: it carries the trap flags"
         for name, visible, fold in got["labels"]:
-            assert fold == (name in ("What changed", "Context")), f"{name}: wrong fold membership"
+            assert fold == (name in ("What drives the score", "What changed", "Context")), f"{name}: wrong fold membership"
             assert visible != fold, f"{name}: should be {'folded' if fold else 'shown'} on arrival"
         if not got["folded"]:
             assert got["btn"] is None, "a button with nothing behind it"
             return
-        assert not any(got["folded"]) and got["btn"] == "Show what changed and context"
+        assert not any(got["folded"]) and got["btn"] == "The reasons in words"
         # let the sheet's header fold before tapping, or the tap can land on what moved (tests/phone.py)
         from tests import phone as phone_taps
         phone_taps.bring_into_view(page, "#summary-more-m")

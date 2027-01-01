@@ -1,5 +1,7 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+> **2027-01-01, later (owner-run) - the sheet's sentences and the home guide open on request at every width.** `_css_visual_first`: under "Why it ranks here" the lead line and Read with care stay; What drives the score, What changed and Context sit behind "The reasons in words" (`renderSummary` `FOLD_M`, `.summary-more-m`; print shows all). The three-step guide is one line ("New here? How to read this page") with Hide beside it on wide screens. `.case-intro` is not shown. The trap flag in the table is coloured text with no fill. Before rebuilding any of these as always-open text, read the owner's words in `NIGHTLY_LOG.md` 2027-01-01.
+
 **2027-01-01 (owner-run, afternoon): the picture leads.** Owner: "I don't want so many words. Visuals tell a
 thousand words", and of the phone's first screen: "Ugly". `generate_dashboard._css_visual_first()`, emitted after
 the phone rules. **On a phone the home page opens on the dot chart** (`phoneFoldDist` starts it open; its title

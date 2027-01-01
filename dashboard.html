@@ -5276,7 +5276,38 @@
 
 
         /* ---- VISUAL FIRST 2027-01 ---- */
-        .hero-sub { display: none; }                      /* the title says it */
+        .hero-sub { display: none; }
+    /* the stock sheet: the score tiles are the picture; the sentences open on request at every width.
+       The lead line and Read with care never fold. Screen only: print shows every sentence. */
+    @media screen {
+      #stock-modal .summary-body:not(.sm-open) .summary-fold { display: none; }
+      #stock-modal .summary-more-m {
+        display: inline-flex; align-items: center; min-height: 44px; margin: 4px 0; padding: 0;
+        background: none; border: 0; cursor: pointer; color: var(--accent-text, var(--accent));
+        font: 500 14px/1.3 var(--font-body, inherit);
+      }
+      #stock-modal .summary-more-m[hidden] { display: none; }
+      #stock-modal .summary-more-m:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    }
+    #stock-modal .case-intro { display: none; }
+    /* the trap flag is coloured text, not a pill (owner: "I'm not a fan of these pills"); its box keeps its size */
+    @media screen { .data-table .vt-cell .flag, #stock-modal .modal-chips .flag { background: none; } }
+    /* home: the three-step guide is one line until it is asked for, at every width (it was on a phone) */
+    @media screen and (min-width: 761px) {
+      .guide { padding: 0; margin-bottom: 24px; border: 0; background: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
+      .guide .guide-steps { order: 3; flex: 1 0 100%; }
+      .guide .guide-foot { order: 2; margin: 0; padding: 0; border: 0; }
+      .guide-open-m {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 0;
+        background: none; border: 0; cursor: pointer; text-align: left;
+        font: 500 14px/1.3 var(--font-body, inherit); color: var(--text-secondary);
+      }
+      .guide-open-m:hover { color: var(--text-primary); }
+      .guide-open-m svg { width: 16px; height: 16px; flex: none; color: var(--text-muted); transition: transform var(--t-fast) ease-out; }
+      .guide.guide-open .guide-open-m svg { transform: rotate(180deg); }
+      .guide-open-m:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+      .guide:not(.guide-open) .guide-steps { display: none; }   /* Hide stays reachable beside the line */
+    }                      /* the title says it */
         .sec-grid .sec-blurb { display: none; }           /* a tile is its figure line and its chart */
         .t5-key { display: none; }                        /* the guide explains the bars */
         #stock-modal .modal-chart-desc { display: none; }
@@ -5912,7 +5943,7 @@
                             <h3 class="summary-title" id="summary-title">Why it ranks here</h3>
                         </div>
                         <div class="summary-body" id="modal-summary-body"></div>
-                        <button type="button" class="summary-more-m" id="summary-more-m" aria-expanded="false" aria-controls="modal-summary-body" onclick="toggleSummaryPhone()" hidden>Show what changed and context</button>
+                        <button type="button" class="summary-more-m" id="summary-more-m" aria-expanded="false" aria-controls="modal-summary-body" onclick="toggleSummaryPhone()" hidden>The reasons in words</button>
                         <div class="summary-source">Generated from this run&rsquo;s data by a fixed template. It never says whether to buy, sell or hold.</div>
                     </div>
 
@@ -8924,7 +8955,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         let lastGroup = '';
         // On a phone the two middle groups open on request (the phone pass, 2026-11-22): the lead,
         // what drives the score and Read with care stay in view. A class only; _css_phone folds it.
-        const FOLD_M = { 'What changed': 1, 'Context': 1 };
+        const FOLD_M = { 'What drives the score': 1, 'What changed': 1, 'Context': 1 };  // every width since 2027-01-01: the tiles above are the picture
         let nFold = 0;
         // Presentation only (2026-10-27): each group label spans its sentences in a two-column
         // layout on wide screens, and the figures in a sentence are set in ink. figEmph() wraps
@@ -8947,7 +8978,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
             more.hidden = !nFold;
             const open = body.classList.contains('sm-open');
             more.setAttribute('aria-expanded', open ? 'true' : 'false');
-            more.textContent = open ? 'Show less' : 'Show what changed and context';
+            more.textContent = open ? 'Show less' : 'The reasons in words';
         }
     }
 
@@ -14185,7 +14216,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         if (!body || !b) return;
         const open = body.classList.toggle('sm-open');
         b.setAttribute('aria-expanded', open ? 'true' : 'false');
-        b.textContent = open ? 'Show less' : 'Show what changed and context';
+        b.textContent = open ? 'Show less' : 'The reasons in words';
     }
 
     // The dot chart on the home page: its title is the line that opens it.

@@ -44,7 +44,7 @@ def show_row_scores(page) -> str:
 # Scroll a control inside the stock sheet into view and wait until the sheet's header has folded
 # (2026-12-23). Scrolling the sheet's body past 140px folds the header to one line on the next
 # animation frame (`sheetCompact`), which moves everything below it up - measured 161px for the
-# summary's "Show what changed and context" at 375px, against a 44px button. `page.click` scrolls
+# summary's "The reasons in words" at 375px, against a 44px button. `page.click` scrolls
 # the target into view, computes a point and then dispatches; on a loaded machine the fold can land
 # in between and the tap hits whatever moved under the point instead
 # (`test_on_a_phone_the_summary_folds_two_groups_and_never_read_with_care`, gate 1 on 12-23, never
