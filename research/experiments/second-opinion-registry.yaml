@@ -1,0 +1,358 @@
+# Pre-registration of the second opinion's evaluation (plan/second-opinion/EVALUATION-SPEC.md 2).
+# Written by second_opinion.evaluation.registry.write; tests hold it to the code. Do not edit by hand.
+id: second-opinion-v1
+prompt_version: v1
+prompt_sha256:
+  advocate_user.txt: a694c4d07ee1afbe56a98a0e1a6b4147a34b8b217dceff6145a83df96560ddea
+  bear_system.txt: 4ce845e1fca96922e0da8611f6675966658b606d74d3d9062ba1eb00751cfcfd
+  bull_system.txt: 3e8a12cc67635ff354bb26479c950a9cc9c692256c9b480dd89a5b4827d37604
+  judge_system.txt: 2bd2c7dbce5d6d8f3c9131c44ac690e75a834d7b656d35d5f8f60991dcc07ad4
+  judge_user.txt: ccb9f42d54eb6993b6bdf598228459b91eda0b6cff95ed2ff518612057a55ea0
+  lens_balance_sheet_cash.txt: b4bfbb6eb35c821a82310e0ac04b4c0cc4fbb7fdf05d02605b0b7713373d529f
+  lens_business_quality.txt: bbca4129d2dbdac398956ff8007f87955df421a4c5f94e7a4f4124fb2685a5c5
+  lens_risks_red_flags.txt: 6ea4279aacb6d60ff4c1fba70f42b0a60ab5a5003ffb30f1b5b0f663c96fa76b
+  lens_system.txt: d2cda66c561646aa8fffb454986f093b45f1ae50fdf3a63e5a86ea83443a7ed1
+  lens_user.txt: 1dfc71b5a82331c6dfbc24f45810d46ba84ee4a407a6bbf3c26e22ab3437c338
+  news_system.txt: 94fb2159d3a4e1e8674442b73fd4ae3d7315a42e523580f15782c96bfec9bf93
+  news_user.txt: 05c703f70e45527fdc946acc96d4ade063530d456e80d5867cf7eae1a4ed8b47
+  plain_judge_system.txt: 652dc9c358db9d9ee714afbcf5765c1d927ba19bbd25ede5d959995a44911ffa
+  plain_judge_user.txt: 8d1010c32c79d17073ed828af4a6e9bfaf296f6477c1f47fadafd813a87200ce
+  prior_system.txt: 0c1f6f7a6af618acded37fa76f81fba494cbb58bc8321e7148d92cb011d83c8a
+  prior_user.txt: eafe749e4d45184a6a4bfa795e053a11d94addaf3f49e1580d1f37a0a97dc7a1
+  retry_number.txt: e693a5bd4b6d9ed9520984f3115a3bf6be0552881645928ddf133f106912d0b0
+  retry_previous_attempt.txt: 764c02233a98d108c5fb1f89510153b83d9e692b2d95aa9994372b66c4b3997f
+  retry_wording.txt: 966bf43d6a2567755830237746fdb3eec01cdf050228f517bb43ba9381949d72
+  rubric_business_quality.txt: 71c778c8234418c10f48a8d07d1f686abd588d21f5a2df3e8616b37f5b379d04
+  rubric_capital_allocation.txt: a2693c2a00dd87503d8227a08c8a6ef16e29a94e8a26259ca50e58913a657b72
+  rubric_financial_strength.txt: 4243eeb0bb00f429bc2548c3948802c0f7472449b5e133509db1ae0990b46c56
+  rubric_fundamental_momentum.txt: 5bb55854936d26536cd28833d76e557d7629d0b54368082a72a5613f6fc20a93
+  rubric_head.txt: 772029f327640c684fec5f7c8290531a2655798f91c046ad9350cef285f193e8
+  rubric_risk_red_flags.txt: 178e3ccc69d0251c86f7dd153b9de4dbd998f56109b2b07b4ecdb6443c66d48a
+  sector_banks.txt: ee0fa73ad589f74860263e387991041096b34b0e152ba4519f65c3531b56cb04
+  sector_energy.txt: f78642a3b37a9710e47975da8e9fb7f254a4fd6e6a0738e7199a136e0b960d5b
+  sector_financials_other.txt: 64fc02f9bc8a46f61e5dc549d61c26a8a5ee6e7008ea421e540771452de6f1c1
+  sector_insurers.txt: 3ef67709a601b5db719d63bc575e8fdd365cb5e549561bb8e7181182b147b896
+  sector_real_estate.txt: 3b2f73054286f8b24e9543985a52ad42e550f3e678ea255abf95941d57c8747d
+  sector_utilities.txt: 74b660b11bf181b68584acd3396d92bdef4e599564d67810292352a5c1db7d84
+  support_system.txt: 185eae2fffc1d9fc61a434aab231f9ba670c058f431b0d79b507743fc220f73f
+  support_user.txt: 10ca24fcbbb009b12b8c41e28185d499264a34419b1fb9fdde171acde13ca977
+schema_sha256:
+  advocate.json: 1848f59b130d747c25804d7d6772487938080d0cf66405c24e78d315c3c971fc
+  judge.json: 3885c3bb7da9327f342b8bbae0cff5ac7b93687a28daeeaccb8957cc7aec9512
+  lens.json: d07c84bc65eaddb59e68f536987fbe4aa0e97ce4389b1df9ab7c23d74055c06c
+  news.json: 1e232ac375e45b125f76b5f032baae8ad9d587b63e743a6a9d76b58ebf5dd911
+  plain_judge.json: cfa88d5bf140bdf257473a6afb8cce3568680d2f943e00b30479ab6808231da5
+  prior.json: ea18efe7b6d89582c0183dacf476a483abf79a8d0c02f9256359ba8070b7c220
+  support.json: 6194e73d9a72b84cbe5a5a23e04fa9572fb6ff0cadb93e7395f0eb419b2e36c0
+pinned_models:
+  news: claude-haiku-5-5
+  lens: claude-haiku-5-5
+  support: claude-haiku-5-5
+  advocate: claude-sonnet-5-5
+  plain_judge: claude-sonnet-5-5
+  judge: claude-opus-5-5
+  prior: claude-opus-5-5
+model_aliases:
+  news: haiku
+  lens: haiku
+  support: haiku
+  advocate: sonnet
+  plain_judge: sonnet
+  judge: opus
+  prior: opus
+effort:
+  news: low
+  lens: low
+  support: low
+  advocate: medium
+  plain_judge: medium
+  prior: medium
+  judge: high
+judge_design: two_plus_adaptive_third
+ordering:
+  scheme: judge_order_v1
+  key: ticker|vintage|prompt_version|stage|run
+falsifier_metrics:
+- revenue_growth_yoy
+- operating_margin
+- net_income
+- operating_cash_flow
+- free_cash_flow
+- net_debt
+- cash
+- diluted_shares
+- dividends_paid
+- accruals_to_assets
+- cash_conversion
+- not_checkable
+text_change:
+  heading_ratio: 0.8
+  min_headings: 5
+  q_update_max_chars: 1500
+prepared_remarks:
+  pattern: prepared remarks|CFO commentary|shareholder letter|letter to shareholders|supplemental|transcript
+  cap: 15000
+  qa_cut: true
+  modes:
+  - top25
+  - followed
+  - filings_only
+industry_context:
+  modes:
+  - top25
+  - followed
+  in_test1: false
+rubric_audit:
+  record: plan/second-opinion/measurements/rubric-audit-2026-12-31.md
+  sha256: 658069b0f5c80800afd7145d4d7e7f1ec243a412a28372bbf5c65edea2045faa
+cli_env:
+  drop:
+  - ANTHROPIC_API_KEY
+  - ANTHROPIC_AUTH_TOKEN
+  - CLAUDE_CODE_MAX_RETRIES
+  - CLAUDE_CODE_EFFORT_LEVEL
+  - ANTHROPIC_DEFAULT_OPUS_MODEL
+  - ANTHROPIC_DEFAULT_SONNET_MODEL
+  - ANTHROPIC_DEFAULT_HAIKU_MODEL
+  - CLAUDE_CODE_RETRY_WATCHDOG*
+  set:
+    CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1'
+    CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK: '1'
+    CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK: '1'
+    CLAUDE_CODE_DISABLE_ARTIFACT: '1'
+pipeline_choices:
+  acceptance:
+    quote_gate: point
+    support_gate: point
+    advocate_gate_empty_both: read_unscored
+    falsifier_gate: field
+    words_gate: field
+    min_usable_dims: 3
+  sections_read:
+  - 10-K Item 1
+  - 10-K Item 1A
+  - 10-K Item 3
+  - 10-K Item 7
+  - 10-K Item 9A
+  - 10-Q Part I Item 2
+  - 10-Q Part II Item 1
+  - 10-Q Part II Item 1A
+  - EX-99.1
+  - Prepared remarks
+  - Computed facts
+  - Text change
+  label_sets:
+    dimensions:
+    - business_quality
+    - financial_strength
+    - risk_red_flags
+    - fundamental_momentum
+    - capital_allocation
+    statuses:
+    - agreed
+    - one_apart
+    - settled_by_third
+    - split
+    - cannot_assess
+    falsifier_metrics:
+    - revenue_growth_yoy
+    - operating_margin
+    - net_income
+    - operating_cash_flow
+    - free_cash_flow
+    - net_debt
+    - cash
+    - diluted_shares
+    - dividends_paid
+    - accruals_to_assets
+    - cash_conversion
+    - not_checkable
+  gate_report:
+    gates:
+    - quote_gate
+    - support_gate
+    - advocate_gate_empty_both
+    - falsifier_gate
+    - words_gate
+    - min_usable_dims
+    flag_points: 10.0
+    length_basis: pack_chars
+followed_reads: excluded
+sector_percentiles: false
+rubric_weights:
+  business_quality: 0.25
+  financial_strength: 0.15
+  risk_red_flags: 0.2
+  fundamental_momentum: 0.2
+  capital_allocation: 0.2
+combine_rule: same->score w1; one apart->mean w0.5; 2+ apart, sign flip or one cannot_assess->split excluded
+places:
+  scale: 2.5
+  cap: 5
+  min_usable_dims: 3
+  rounding: half away from zero
+extractor_version: '2'
+pack_cap_chars: 180000
+test1:
+  universe: S&P 500 members at each filing's acceptance date (data/universe_history/sp500_membership.json)
+  filings: original 10-Q, acceptance 2026-07-01..2026-11-30
+  window:
+    start: '2026-07-01'
+    end: '2026-11-30'
+    rule: later of 2026-07-01 and the first day of the month after (behavioural boundary + 3 months)
+    min_eligible: 450
+    min_debate: 300
+  plain_sample: all
+  debate_sample: the 300 with the smallest sha256(accession_number) hex
+  pack_mode: filings_only (no news, no insider), as of acceptance time
+  prior_sample: the debate 300 (one name-only prior call each)
+  plain_x3_sample: the first 150 of the debate 300 in hash order
+  primary:
+    setup: debate
+    horizon: 21
+    metric: incremental rank IC
+    cohorts: filing week
+    min_cohort: 15
+  controls:
+  - composite
+  - eight category scores sector-demeaned
+  - size_score
+  - beta_pct
+  - return_12_1_pct
+  - eps_seasonal_surprise
+  - announcement_return
+  - cohort fixed effects
+  control_columns:
+  - Composite
+  - valuation_score_dm
+  - quality_score_dm
+  - growth_score_dm
+  - momentum_score_dm
+  - risk_score_dm
+  - revisions_score_dm
+  - size_score_dm
+  - investment_score_dm
+  - size_score
+  - beta_pct
+  - return_12_1_pct
+  - eps_seasonal_surprise
+  - eps_seasonal_surprise_missing
+  - announcement_return
+  - announcement_return_missing
+  extra_controls:
+    q_code:
+    - q_code
+    prior_and_text:
+    - q_prior
+    - q_prior_missing
+    - one_minus_cos_tf_doc
+    - one_minus_cos_tf_doc_missing
+    - rf_10q_updated
+    - rf_10q_updated_missing
+    - rf_added
+    - rf_added_missing
+  baseline:
+    id: q_code_v1
+    components:
+      one_minus_cos_tf_doc: -1
+      rf_10q_updated: -1
+      rf_added: -1
+      hard_flag_count: -1
+      timing_slip_days: -1
+    construction: within-cohort fractional rank per component, missing -> 0.5, q_code = mean(1 - rank), equal weights, no
+      fitting
+  fundamentals_index:
+    components:
+    - next-quarter yoy revenue growth
+    - next-quarter operating margin minus a year earlier
+    - trailing-four-quarter FCF change over average assets
+    construction: sector-demeaned within cohort, fractional rank, index = mean of at least 2 of 3, else excluded and counted
+    extra_controls:
+    - current-quarter value of each component
+    readout:
+      partial: '2027-01-25'
+      final: '2027-03-31'
+  variants:
+    1: debate 21d (primary)
+    2: plain all 21d
+    3: debate 63d (Q2 only)
+    4: plain 63d (Q2 only)
+    5: debate top-quintile 21d
+    6: plain top-quintile 21d
+    7: plain x3 21d (first 150)
+    8: q_code 21d (all filings)
+    9: debate 21d with q_code added to the controls
+    10: debate 21d with q_prior and text change added to the controls
+    11: debate 21d, filings with Q > 0
+    12: debate 21d, filings with Q < 0
+    13: debate Q vs fundamentals index
+    14: debate fundamental_momentum score vs fundamentals index
+  not_counted:
+  - raw rank IC
+  - placebo percentiles (4.8)
+  - Spearman and mean-difference comparisons
+  - falsifier resolution rates
+  - gate report (2.1)
+  placebo:
+    permutations: 10000
+    seed: 20261231
+    kinds:
+    - within cohort
+    - within sector x cohort
+  hide_rule: debate 21d incremental IC point estimate < -0.03 with n_usable >= 150 -> REORDER_HIDDEN true
+  readout: on or after 2027-01-25 once scoring is complete and 21d returns exist; final by 2027-02-15
+test2:
+  filings: every new original 10-K and 10-Q of S&P 500 members after registration, counted by vintage
+  debate_fraction: 0.2
+  debate_rule: int(sha256(accession)[:8], 16) / 2**32 < debate_fraction
+  entry: first close after read written
+variants_count: 14
+standing_rules:
+- The second opinion never joins the composite or signals.json without a new research note, a measured record and a changelog
+  entry.
+- Prompt tuning uses December 2026 filings only, never the July-November test filings.
+- Raising places scale or cap needs Test 2 incremental IC with t > 3 counting every variant, after at least 12 months.
+registered_at: '2027-01-01'
+models_observed:
+  news: claude-haiku-5-5
+  lens: claude-haiku-5-5
+  support: claude-haiku-5-5
+  advocate: claude-sonnet-5-5
+  plain_judge: claude-sonnet-5-5
+  judge: claude-opus-5-5
+  prior: claude-opus-5-5
+cli_version_line: 2.1.322 (Claude Code)
+fallback_model_in_user_settings: false
+knowledge_boundary:
+  haiku:
+    published_cutoff: 2026-06
+    behavioural_boundary: 2024-12
+    test1_window_start: '2026-07-01'
+    pinned_model: claude-haiku-5-5
+  sonnet:
+    published_cutoff: 2026-06
+    behavioural_boundary: 2025-12
+    test1_window_start: '2026-07-01'
+    pinned_model: claude-sonnet-5-5
+  opus:
+    published_cutoff: 2026-06
+    behavioural_boundary: 2025-10
+    test1_window_start: '2026-07-01'
+    pinned_model: claude-opus-5-5
+memorization:
+  date: '2027-01-01'
+  names: 20
+  result:
+    haiku:
+      prices_not_recalled: 60/60
+      eps_not_recalled: 20/20
+      passes: true
+    opus:
+      prices_not_recalled: 60/60
+      eps_not_recalled: 20/20
+      passes: true
+    sonnet:
+      prices_not_recalled: 60/60
+      eps_not_recalled: 20/20
+      passes: true
+  note: every value was answered unknown by every model
