@@ -17962,3 +17962,36 @@ Confirm the 02:00 run published the reads and re-register the task from the main
 - **`TEST1_FILINGS_PER_NIGHT = 30`.** First read made live (GE): 17 calls, 148 s, record complete. Its file was copied to the main checkout's data folder, where the night job runs.
 - Suite 5,583 passed / 15 skipped / 0 failed on the tree merged with the 06:00 session's work; gates 2, 3 and 5 passed.
 - **Next:** read Sunday night's log (`logs/second-opinion-*.log`): Test 1's line says how many filings it read and why it stopped. The read-out code, Test 2's queue and Test 3's record are still to build; the read-out is not due before 2027-01-25.
+
+## 2027-01-01 (owner-run, 10:00 on) - The dashboard's look redone: rules, not boxes; no pills. Presentation only
+
+Health: **Health (rule 8, all five):** last code session ran? unknown - no finished code-session log in logs/. Data loop published? unknown - no data-run log in logs/. Evidence base at `1m`: 7 of 8 needed at the 1m horizon (80 rows, but overlapping windows are not independent; 218 rows across all horizons), newest 1m run date 2026-12-01 (31 days ago, bound 40). Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (age **81 days**; a standing programme, last advanced **0 days** ago per `plan/factor-lab.md` (bound 21)); also open: 0.14 79d. Shipped to readers: 10 commit(s) changed what a reader sees, 5 methodology change(s), in the last 7 days.
+
+Owner: "I am really not liking the UI in this right now, seems sloppy and like an AI made it. So I want you to
+completely revamp it", pointing at the unslop skill (Damir Sokolovsky, github.com/heydamir/unslop, CC BY 4.0;
+read, not installed), then mid-session "I'm not a fan of these pills".
+
+### Did
+- **Audit of the live page's CSS:** 20 font sizes (9px to 26px, half-pixel steps), 50 uppercase tracked labels,
+  14 radii, spacing off any grid, pure-white text, boxed cards inside boxed cards, pill chips.
+- **Mechanical passes over every `_css*` function:** sizes to 11/12/13/14/16/20/24/28 (202 declarations),
+  spacing to a 4px grid (~290), radii to 2/4/6/8/12 (53), weight 700 to 600, uppercase labels to sentence case
+  (50), `transition: all` removed, neutrals to one graphite ramp.
+- **`_css_revamp()`**, a new layer before the phone rules: hero figures, dot chart, leaders, section tiles,
+  rankings table and the stock sheet sit under hairline rules with no box, fill or shadow; no pill shapes;
+  "Stands out"/"Trails" are plain text; a leader's bar is ink, accent only at 70 or more.
+- **Looked at it** at 1440px and 375px before and after: home, leaders, tiles, rankings, a stock's sheet. Home
+  page height at 375px: **4,753px before, 4,793px after**. No sideways scroll. Word count unchanged (no copy
+  touched). Payload byte-identical on every rebuild (`scripts/rebuild_page.py`).
+- Four layout tests failed on the first pass and were right: the 700 stand-in font face (restored), two
+  pixel-tuned phone rules (row flags, sheet header; measured values restored). Suite 5,583 passed / 15 skipped / 0
+  failed.
+
+### Set aside
+- `lab.html` and `research.html` keep the old look: separate sources, next.
+- The rankings table's score-cell tint and the nav's active state were left: both carry meaning.
+- Second-opinion Next items (Sunday night's log, the Test 1 read-out, Tests 2 and 3): unchanged, not today's.
+
+### Next
+1. Owner's eye on the live page; then the same pass on `lab.html` and `research.html`.
+

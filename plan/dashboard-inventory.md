@@ -1,5 +1,17 @@
 # Dashboard inventory (as of 2026-10-07, pass 2)
 
+**2027-01-01 (owner-run): the look was redone - "rules, not boxes".** Owner: "seems sloppy and like an AI made
+it... completely revamp it", then "I'm not a fan of these pills". Presentation only (payload byte-identical).
+`generate_dashboard._css_revamp()` is a new last layer before the phone rules: the hero figures, the dot chart,
+the five leaders, the section tiles, the rankings table and a stock's sheet (score tiles, context cards,
+category sections) lose their boxes, fills and shadows and sit under hairline rules; **no pill shapes anywhere**
+(`--radius-pill` is 6px; "Stands out"/"Trails" are plain lines of text); a leader's bar is ink and turns accent
+only at 70 or more. Across every `_css*` function: sizes snapped to 11/12/13/14/16/20/24/28, spacing to a 4px
+grid, radii to 2/4/6/8/12, weight 700 to 600, **no uppercase tracked labels** (50 removed), neutrals moved to one
+graphite ramp (text #ededed, not pure white). Pixel-tuned phone rules (row flags, the sheet header) keep their
+measured values. Method: the unslop skill's passes (Damir Sokolovsky, github.com/heydamir/unslop, CC BY 4.0).
+Not done: `lab.html` and `research.html` still carry the old look.
+
 **2027-01-01 (owner-run): the second opinion's view is published.** `PUBLISH_VIEW` is true and the branch is merged; the "AI read" button, the view and the sheet section below are on the live page, tracked since 2027-01-01, every card labelled "Early read". The entry below describes them; where it says "switched off", that ended today.
 
 **2026-12-31 (owner-run; the second opinion's view, built and switched off - nothing a reader sees changed;
