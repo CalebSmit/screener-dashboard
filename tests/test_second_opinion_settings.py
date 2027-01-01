@@ -38,7 +38,7 @@ def test_model_aliases_and_the_prior_reads_with_the_judge():
 def test_the_call_caps_share_one_night():
     assert settings.MAX_CALLS_PER_NIGHT + settings.INVESTOR_CALLS_RESERVED == settings.NIGHT_CALL_CAP_TOTAL == 150
     assert settings.TOP25_CALL_BUDGET + settings.FOLLOW_CALL_BUDGET <= settings.MAX_CALLS_PER_NIGHT
-    assert settings.TEST1_FILINGS_PER_NIGHT == 0   # Test 1 is off until the pre-registration
+    assert settings.TEST1_FILINGS_PER_NIGHT == 30  # on since the pre-registration (2027-01-01); test_registry_matches_code refuses it with no registry
     assert settings.EVENT_SOURCES["cpsc"] is False and settings.EVENT_SOURCES["catastrophe"] is False
 
 

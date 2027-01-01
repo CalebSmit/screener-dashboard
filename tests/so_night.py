@@ -15,7 +15,7 @@ def dirs(tmp_path, monkeypatch):
     """Point every path the night writes at ``tmp_path``."""
     data = tmp_path / "so"
     for name, value in (("DATA_DIR", data), ("LATEST", data / "latest.json"), ("STATUS_DIR", data / "status"),
-                        ("EVENTS_DIR", data / "events"),
+                        ("EVENTS_DIR", data / "events"), ("EVAL_DIR", data / "eval"),
                         ("CACHE_DIR", data / "cache"), ("VINTAGES_DIR", data / "vintages"),
                         ("RUNS_DIR", data / "runs"), ("USAGE_MARKER", tmp_path / "logs" / ".usage-limited"),
                         ("LOCK", tmp_path / "logs" / ".second-opinion.lock")):

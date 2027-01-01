@@ -757,7 +757,8 @@ def _night(top, status, run_id, started, t0, *, dry_run, max_calls, force, clien
                    "model_mismatches": mism, "alerts": alerts})
     # H: Test 1, always the night's last work and only in the time left (EVALUATION-SPEC.md 4.5).
     # Off while the setting is 0; the page's file is already written, so nothing here can touch it.
-    if settings.TEST1_FILINGS_PER_NIGHT > 0 and not hard and not stopped:
+    # The top-25 call cap is not Test 1's: it has its own count (4.5). A refusal or the clock does stop it.
+    if settings.TEST1_FILINGS_PER_NIGHT > 0 and not hard and stopped in (None, "call_cap"):
         from .evaluation import test1
         try:
             t1 = test1.stage(client=client, sec_client=sec_client, now=now, log=log,

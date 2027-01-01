@@ -68,7 +68,7 @@ PREPARED_REMARKS_CAP = 15_000        # 4.2 rule 6; the SECTION_CAPS entry repeat
 PREPARED_REMARKS_PATTERN = (r"prepared remarks|CFO commentary|shareholder letter|letter to shareholders"
                             r"|supplemental|transcript")
 EVAL_READS_PER_NIGHT = 8
-TEST1_FILINGS_PER_NIGHT = 0          # 0 = Test 1 off; milestone 10 sets 30 after pre-registration
+TEST1_FILINGS_PER_NIGHT = 30         # 0 = Test 1 off. On since 2027-01-01, after the registry commit, on the owner's word; the spec's starting pace
 TIME_BUDGET_S = 9600                 # stop starting work after 2h40m (task limit 3h)
 TOP_N_READ = 30
 TOP_N_SHOWN = 25

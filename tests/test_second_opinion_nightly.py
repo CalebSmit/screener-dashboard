@@ -490,3 +490,32 @@ def test_status_and_falsifiers_commands(b, tmp_path, monkeypatch, capsys):
     assert cli.main(["falsifiers", "--ticker", "aaa"]) == 0
     out = capsys.readouterr().out
     assert "6 stored: 6 cannot be tested" in out and out.count("AAA") == 6
+
+
+def test_test1_runs_last_after_a_call_cap_and_not_after_the_clock(b, tmp_path, monkeypatch):
+    from second_opinion.evaluation import test1
+    seen = []
+
+    def stage(**kw):
+        seen.append(sorted(kw))
+        assert paths.LATEST.exists()                       # the page's file is already written
+        return {"read": 2, "failed": 0, "calls": 21, "stopped": None}
+    monkeypatch.setattr(test1, "stage", stage)
+    n = night(b, tmp_path, monkeypatch, tickers=("AAA", "BBB", "CCC"))
+    monkeypatch.setattr(settings, "TEST1_FILINGS_PER_NIGHT", 0)
+    assert n.run(max_calls=20) == 0 and seen == []         # off at 0
+    monkeypatch.setattr(settings, "TEST1_FILINGS_PER_NIGHT", 30)
+    n.later(days=1)
+    assert n.run(max_calls=20) == 0 and n.latest()["stopped_early"] == "call_cap"
+    assert len(seen) == 1 and {"client", "sec_client", "now", "out_of_time", "log"} <= set(seen[0])
+    assert n.status()["test1_reads"] == 2 and n.status()["test1"]["calls"] == 21
+    n.later(days=1)
+    ticks = iter([0.0] + [settings.TIME_BUDGET_S + 1.0] * 50)
+    assert n.run(monotonic=lambda: next(ticks)) == 0 and len(seen) == 1     # out of time: Test 1 does not start
+
+    def limited(**kw):
+        raise llm.UsageLimitReached("judge")
+    monkeypatch.setattr(test1, "stage", limited)
+    n.later(days=1)
+    code = n.run(max_calls=200)
+    assert n.status()["usage_limit"] is True and code == nightly.EXIT_USAGE and n.latest()["status"] == "complete"
