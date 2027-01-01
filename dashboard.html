@@ -21,7 +21,7 @@
          description below repeats only what the page itself says (tests/test_site_discovery.py). -->
     <link rel="canonical" href="https://calebsmit.github.io/screener-dashboard/">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Multi-Factor Screener", "url": "https://calebsmit.github.io/screener-dashboard/", "description": "Every S&P 500 stock scored on eight factors against its own sector, with the numbers behind every score. A research and teaching tool, not investment advice.", "applicationCategory": "FinanceApplication"}</script>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141413'/%3E%3Crect x='7' y='17' width='4' height='8' rx='1.5' fill='%233987e5' opacity='.55'/%3E%3Crect x='14' y='12' width='4' height='13' rx='1.5' fill='%233987e5' opacity='.8'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1.5' fill='%233987e5'/%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 38 38'%3E%3Crect x='-3' y='-3' width='38' height='38' rx='9' fill='%23141415'/%3E%3Ccircle cx='4' cy='27' r='2.3' fill='%23ededed'/%3E%3Ccircle cx='10' cy='27' r='2.3' fill='%23ededed'/%3E%3Ccircle cx='10' cy='21' r='2.3' fill='%23ededed'/%3E%3Ccircle cx='10' cy='15' r='2.3' fill='%23ededed'/%3E%3Ccircle cx='16' cy='27' r='2.3' fill='%23ededed'/%3E%3Ccircle cx='16' cy='21' r='2.3' fill='%23ededed'/%3E%3Ccircle cx='16' cy='15' r='2.3' fill='%23ededed'/%3E%3Ccircle cx='16' cy='9' r='2.3' fill='%23ededed'/%3E%3Ccircle cx='22' cy='27' r='2.3' fill='%23ededed'/%3E%3Ccircle cx='22' cy='21' r='2.3' fill='%23ededed'/%3E%3Ccircle cx='28' cy='27' r='2.8' fill='%233987e5'/%3E%3C/svg%3E">
     <!-- A phone's home screen (round three, 2026-10-27): the mark as a PNG, which iOS needs, and a
          manifest so "Add to Home Screen" opens the site full-screen under its own name. No service
          worker: a stale cached payload would be worse than none, and a bot reads these files. -->
@@ -5290,6 +5290,91 @@
       #stock-modal .summary-more-m:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
     }
     #stock-modal .case-intro { display: none; }
+    /* Industries: the four commodities run the full width as cards (the table filled the left half only) */
+    @media screen and (min-width: 761px) {
+      table.in-comm { display: block; width: 100%; max-width: none; margin: 0 0 16px; }
+      .in-comm thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .in-comm tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+      .in-comm tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; padding: 16px 20px; border: 1px solid var(--border-bright); border-radius: 12px; background: var(--bg-elevated); }
+      .in-comm td { display: block; padding: 0; border: 0; text-align: left; }
+      .in-comm td:first-child { grid-column: 1 / -1; }
+      .in-comm td:first-child b { display: block; font-size: 16px; font-weight: 600; }
+      .in-comm td:first-child .in-cp { display: block; margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+      .in-comm td.num { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .in-comm td.num::before { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 400; color: var(--text-muted); }
+      .in-comm td:nth-child(2)::before { content: '1 month'; }
+      .in-comm td:nth-child(3)::before { content: '3 months'; }
+      .in-comm td:nth-child(4)::before { content: 'Stocks'; }
+    }
+    /* My Holdings is off the page (owner, 2027-01-01: "you can get rid of the my holdings section. I dont need that") */
+    #sec-holdings, #stock-modal #mt-hold { display: none !important; }
+    /* the section tiles are cards again, on the darker band, in full rows (owner: "4 things on
+       the left, three on the right ... should probably be in like a card type of style"). An open one takes the row. */
+    .sec-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+    .sec-grid > .collapsible-section { flex: 1 1 100%; min-width: 0; order: 3; background: var(--bg-card); border: 1px solid var(--border-bright); border-radius: 12px; }
+    .sec-grid > .collapsible-section.collapsed { flex: 1 1 200px; }   /* the five in one row at 1440px; a short row widens to fill it */
+    /* What changed and Track record lead, as the two wide cards (owner, 2027-01-01) */
+    .sec-grid > #sec-changed { order: 1; }
+    .sec-grid > #sec-track { order: 2; }
+    .sec-grid > .collapsible-section.collapsed:hover { background: var(--bg-card-hover); border-color: var(--text-muted); }
+    .sec-grid > .collapsible-section { padding: 0 16px; }
+    @media (min-width: 761px) {
+      .sec-grid > .collapsible-section { padding: 0 20px; }
+      .sec-grid > #sec-changed.collapsed, .sec-grid > #sec-track.collapsed { flex: 1 1 calc(50% - 8px); }   /* exactly two on the top row */
+    }
+    @media (max-width: 760px) { .sec-grid { gap: 10px; } .sec-grid > .collapsible-section.collapsed { flex-basis: 100%; } }
+    /* What changed: the two figures and the chart of what moved use the whole width */
+    .changed-story { grid-template-columns: minmax(0, 1fr); }
+    .changed-pulse > * { flex: 1 1 280px; }
+    /* Market backdrop: the readings fill every row - three across, and a last row of two or one widens to fit */
+    .mk-state { padding: 0; border: 0; border-radius: 0; background: none; font-weight: 500; }
+    @media (min-width: 761px) {
+      .mk-readings { display: grid; columns: auto; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+      .mk-reading { grid-column: span 2; margin-bottom: 0; }
+      .mk-reading:nth-last-child(2):nth-child(3n+1), .mk-reading:nth-last-child(2):nth-child(3n+1) ~ .mk-reading { grid-column: span 3; }
+      .mk-reading:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+    }
+    /* sections sit on bands of slightly different tone, so the eye finds where each begins (owner, 2027-01-01:
+       "different sections should have slightly different background colors, instead of it all being just a black
+       background"). A band runs the full width: the shadow paints it, the clip keeps it to its own height. */
+    :root { --band-up: #1b1b1e; --band-down: #0e0e0f; }
+    @media screen {
+      .page-main > #sec-top5, .page-main > #sec-universe,
+      #stock-modal .modal-body > #modal-score-row, #stock-modal .modal-body > #modal-case,
+      #stock-modal .modal-body > #section-contribution, #stock-modal .modal-body > #section-context,
+      #stock-modal .modal-body > #section-snapshot, #stock-modal .modal-body > #section-provenance {
+        background: var(--band-up); box-shadow: 0 0 0 100vmax var(--band-up); clip-path: inset(0 -100vmax);
+      }
+      .page-main > .sec-grid { background: var(--band-down); box-shadow: 0 0 0 100vmax var(--band-down); clip-path: inset(0 -100vmax); }
+      .page-main > #sec-top5, .page-main > .sec-grid, .page-main > #sec-universe { padding-top: 32px; padding-bottom: 32px; margin-top: 0; margin-bottom: 0; }
+      #stock-modal .modal-body > #modal-score-row, #stock-modal .modal-body > #modal-case { padding-top: 24px; padding-bottom: 24px; margin-top: 0; margin-bottom: 0; }
+    }
+    /* the mark: the page's own chart in small - a distribution of dots, the leader in the accent */
+    .brand-mark { width: 28px; height: 28px; }
+    .brand-mark .bm-d { fill: var(--text-primary); }
+    .brand-mark .bm-a { fill: var(--accent); }
+    /* the stock sheet: each trait sits on its own tile, and the bar's colour says which end it is at
+       (owner, 2027-01-01, of the list of chips: "pretty ugly and boring"). The rule line stays, under the tiles. */
+    #stock-modal .msr-traits { order: 2; margin: 0; padding: 0; border: 0; }
+    #stock-modal .msr-traits .tr-row { display: none; }
+    #stock-modal .msr-note { order: 3; }
+    #stock-modal .modal-score-card::after { background: linear-gradient(to right, var(--text-muted) calc(var(--v, 0) * 100%), rgba(255, 255, 255, .1) 0); }
+    #stock-modal .modal-score-card.is-hi::after { background: linear-gradient(to right, var(--accent) calc(var(--v, 0) * 100%), rgba(255, 255, 255, .1) 0); }
+    #stock-modal .modal-score-card.is-lo::after { background: linear-gradient(to right, var(--amber) calc(var(--v, 0) * 100%), rgba(255, 255, 255, .1) 0); }
+    #stock-modal .modal-score-trait { grid-column: 1 / -1; margin-top: 4px; font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--text-muted); }
+    #stock-modal .modal-score-card.is-hi .modal-score-trait { color: var(--accent-text, var(--accent)); }
+    #stock-modal .modal-score-card.is-lo .modal-score-trait { color: var(--amber); }
+    #stock-modal .modal-score-card:not(.is-hi):not(.is-lo) .modal-score-val { color: var(--text-secondary); }
+    /* a note that explains a chart or a column opens from a small link beside it (vfFoldNotes) */
+    @media screen { .vf-note:not(.vf-open) { display: none !important; } }
+    .vf-more { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin: 4px 0; padding: 0; grid-column: 1 / -1; justify-self: start;
+      background: none; border: 0; cursor: pointer; color: var(--text-muted); font: 500 12px/1.3 var(--font-body, inherit); }
+    .vf-more::before { content: '+'; font-weight: 400; }
+    .vf-more[aria-expanded="true"]::before { content: '\2212'; }
+    .vf-more:hover { color: var(--text-primary); }
+    .vf-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    @media (max-width: 760px) { .vf-more { min-height: 44px; font-size: 13px; } }
+    @media print { .vf-more { display: none; } }
     /* the trap flag is coloured text, not a pill (owner: "I'm not a fan of these pills"); its box keeps its size */
     @media screen { .data-table .vt-cell .flag, #stock-modal .modal-chips .flag { background: none; } }
     /* home: the three-step guide is one line until it is asked for, at every width (it was on a phone) */
@@ -5470,7 +5555,7 @@
         <header class="dashboard-header" id="top-bar">
             <div class="header-left">
                 <a class="brand" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="Multi-Factor Screener, back to top">
-                    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="bm-bg"/><rect x="7" y="17" width="4" height="8" rx="1.5" class="bm-1"/><rect x="14" y="12" width="4" height="13" rx="1.5" class="bm-2"/><rect x="21" y="7" width="4" height="18" rx="1.5" class="bm-3"/></svg>
+                    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><g class="bm-d"><circle cx="4" cy="27" r="2.3"/><circle cx="10" cy="27" r="2.3"/><circle cx="10" cy="21" r="2.3"/><circle cx="10" cy="15" r="2.3"/><circle cx="16" cy="27" r="2.3"/><circle cx="16" cy="21" r="2.3"/><circle cx="16" cy="15" r="2.3"/><circle cx="16" cy="9" r="2.3"/><circle cx="22" cy="27" r="2.3"/><circle cx="22" cy="21" r="2.3"/></g><circle class="bm-a" cx="28" cy="27" r="2.6"/></svg>
                     <h1>Multi-Factor Screener</h1>
                 </a>
                 <span class="run-info" id="run-info"></span>
@@ -5479,7 +5564,6 @@
             <nav class="header-nav" aria-label="Sections">
                 <a href="#sec-top5" onclick="goToSection('sec-top5');return false">Leaders</a>
                 <a href="#sec-universe" onclick="goToSection('sec-universe');return false">Rankings</a>
-                <a href="#sec-holdings" onclick="goToSection('sec-holdings');return false">Holdings</a>
                 <a href="#sec-changed" onclick="goToSection('sec-changed');return false" id="nav-changed">What changed</a>
                 <a href="#sec-reporting" onclick="goToSection('sec-reporting');return false">Reporting</a>
                 <a href="#sec-industries" onclick="goToSection('sec-industries');return false">Industries</a>
@@ -6882,7 +6966,7 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
 
         <footer class="dashboard-footer">
             <div class="footer-brand">
-                <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="bm-bg"/><rect x="7" y="17" width="4" height="8" rx="1.5" class="bm-1"/><rect x="14" y="12" width="4" height="13" rx="1.5" class="bm-2"/><rect x="21" y="7" width="4" height="18" rx="1.5" class="bm-3"/></svg>
+                <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><g class="bm-d"><circle cx="4" cy="27" r="2.3"/><circle cx="10" cy="27" r="2.3"/><circle cx="10" cy="21" r="2.3"/><circle cx="10" cy="15" r="2.3"/><circle cx="16" cy="27" r="2.3"/><circle cx="16" cy="21" r="2.3"/><circle cx="16" cy="15" r="2.3"/><circle cx="16" cy="9" r="2.3"/><circle cx="22" cy="27" r="2.3"/><circle cx="22" cy="21" r="2.3"/></g><circle class="bm-a" cx="28" cy="27" r="2.6"/></svg>
                 <div>
                     <div class="footer-name">Multi-Factor Screener</div>
                     <div class="footer-meta">Data as of <span id="gen-time">2027-01-01 08:57 UTC</span> &middot; <span id="foot-src">prices and filings from Yahoo Finance</span></div>
@@ -9071,8 +9155,11 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
         </div>`;
         scoreHtml = '<div class="msr-traits">' + traitsHtml(s.cat_scores || {}, true) + '<div class="tie-note-w" id="modal-tie">' + tieNote(s) + '</div></div>' + scoreHtml;
         const ew = effWeights(s);
+        // each named trait sits on its own tile (owner, 2027-01-01): the same rule, traitsOf, as the block above
+        const trOn = traitsOf(s.cat_scores || {});
         cats.forEach(c => {
             const score = s.cat_scores[c];
+            const trK = trOn.hi.indexOf(c) >= 0 ? 'hi' : (trOn.lo.indexOf(c) >= 0 ? 'lo' : '');
             const contrib = s.contrib[c];
             const na = score === null || score === undefined;
             const weight = ew[c];
@@ -9083,10 +9170,10 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
             // what it counts as instead.
             const ptsText = scoreTileSub(c, s, ew);
             const sv = (score === null || score === undefined) ? 0 : Math.max(0, Math.min(100, score)) / 100;
-            scoreHtml += `<div class="modal-score-card${na ? ' is-na' : ''}" data-cat="${c}" style="--v:${sv.toFixed(3)}" onclick="openWorkings('${c}')" role="button" tabindex="0" title="Show how this score is built">
+            scoreHtml += `<div class="modal-score-card${na ? ' is-na' : ''}${trK ? ' is-' + trK : ''}" data-cat="${c}" style="--v:${sv.toFixed(3)}" onclick="openWorkings('${c}')" role="button" tabindex="0" title="Show how this score is built">
                 <div class="modal-score-label">${CAT_LABELS[c]}</div>
                 <div class="modal-score-val">${fmt(score,'score')}</div>
-                <div class="modal-score-sub">${ptsText}</div>
+                <div class="modal-score-sub">${ptsText}</div>${trK ? '<div class="modal-score-trait">' + escapeHtml(TRAIT_WORDS[c][trK === 'hi' ? 0 : 1]) + '</div>' : ''}
             </div>`;
         });
         // How to read the eight numbers above, said once where they are first met (club readiness,
@@ -10565,7 +10652,6 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
     const PAL_ACTIONS = [
         { label: 'Leading the ranking (top 5)', hint: 'Section', run: () => goToSection('sec-top5') },
         { label: 'The full ranking', hint: 'Section', run: () => goToSection('sec-universe') },
-        { label: 'My holdings', hint: 'Section', run: () => goToSection('sec-holdings') },
         { label: 'What changed', hint: 'Section', run: () => goToSection('sec-changed'), when: () => !!(H && H.available) },
         { label: 'Reporting soon', hint: 'Section', run: () => goToSection('sec-reporting') },
         { label: 'Industries', hint: 'Section', run: () => goToSection('sec-industries') },
@@ -14200,6 +14286,30 @@ py factor_exposure.py --start 2024-01-01 --end 2025-12-31
     // =====================================================================
     // THE PHONE PASS (2026-11-22)
     // =====================================================================
+    // Visual first (2027-01-01): a note that explains a chart or a column opens from a small link.
+    // Display only: it moves no text and hides no caveat; print shows every note.
+    const VF_FOLD = [['.changed-overview', 'In words'],
+        ['.chart-desc, .sens-note, .chart-note', 'About this chart'], ['#sec-industries .modal-note, .in-oil', 'How this is measured'],
+        ['.rp-note', 'About this list'], ['#stock-modal .ctx-gloss', 'Glossary']];
+    function vfFoldNotes() {
+        VF_FOLD.forEach(function(f) {
+            document.querySelectorAll(f[0]).forEach(function(el) {
+                if (el.classList.contains('vf-note') || el.closest('details')) return;
+                if (el.textContent.trim().split(/\s+/).length < 18) return;
+                el.classList.add('vf-note');
+                const b = document.createElement('button');
+                b.type = 'button'; b.className = 'vf-more'; b.textContent = f[1]; b.setAttribute('aria-expanded', 'false');
+                b.addEventListener('click', function() { b.setAttribute('aria-expanded', el.classList.toggle('vf-open') ? 'true' : 'false'); });
+                el.before(b);
+            });
+        });
+    }
+    (function() {
+        let t = 0;
+        const run = function() { t = 0; try { vfFoldNotes(); } catch (e) {} };
+        run();
+        if (window.MutationObserver) new MutationObserver(function() { if (!t) t = setTimeout(run, 120); }).observe(document.body, { childList: true, subtree: true });
+    })();
     const PHONE_MQ = '(max-width: 760px)';
     function isPhone() { try { return !!(window.matchMedia && window.matchMedia(PHONE_MQ).matches); } catch (e) { return false; } }
 

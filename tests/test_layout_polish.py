@@ -153,6 +153,7 @@ def test_each_leaders_run_line_fits_on_one_line_and_the_columns_start_level(site
 
 
 @pytest.mark.parametrize("width,height", [(1440, 900), (1100, 900), (800, 800), (375, 812)])
+@pytest.mark.skipif(not gd.HOLDINGS_ON_PAGE, reason="My Holdings is off the page (owner, 2027-01-01): \"you can get rid of the my holdings section\"")
 def test_a_holding_cards_line_change_and_score_never_split_and_nothing_overflows(site, width, height):
     """The rank line added to My holdings (2026-11-05) pushed the composite onto a row of its own at
     800px. The line, the change, the score and the remove button now wrap as one group: on a desktop

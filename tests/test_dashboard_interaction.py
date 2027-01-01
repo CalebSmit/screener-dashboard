@@ -231,6 +231,7 @@ def test_a_mover_row_opens_its_stock_from_the_keyboard(browser, server):
 
 
 @needs_browser
+@pytest.mark.skipif(not gd.HOLDINGS_ON_PAGE, reason="My Holdings is off the page (owner, 2027-01-01): \"you can get rid of the my holdings section\"")
 def test_the_holdings_box_adds_from_the_keyboard(browser, server):
     ctx, page, errors = _open(browser, server)
     try:

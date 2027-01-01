@@ -462,6 +462,7 @@ def test_a_phone_reader_reaches_the_flag_definitions_from_the_tile(browser):
 
 
 @needs_browser
+@pytest.mark.skipif(not gd.HOLDINGS_ON_PAGE, reason="My Holdings is off the page (owner, 2027-01-01): \"you can get rid of the my holdings section\"")
 def test_a_ticker_this_run_did_not_score_is_named(browser):
     ctx, page, errors = _open(browser)
     try:

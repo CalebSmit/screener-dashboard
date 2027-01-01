@@ -28,6 +28,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import generate_dashboard as gd  # noqa: E402
 
 sync_api = pytest.importorskip("playwright.sync_api", reason="playwright not installed")
 
@@ -429,6 +430,7 @@ def test_the_track_record_tile_states_the_record_is_short_in_the_panels_figure(b
 
 # --- 11. My holdings' remove button -------------------------------------------------------------------
 
+@pytest.mark.skipif(not gd.HOLDINGS_ON_PAGE, reason="My Holdings is off the page (owner, 2027-01-01): \"you can get rid of the my holdings section\"")
 def test_holdings_remove_buttons_are_named_and_thumb_sized(browser):
     ctx, page, errors = _open(browser, 375, 812, touch=True, holdings=["AAPL", "JPM"])
     try:
