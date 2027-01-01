@@ -41,7 +41,6 @@ So a behavioural boundary at the published cutoff (June 2026) starts the window 
 rests on. The rule then is to stop and report to the owner before anything is registered. A boundary of
 May 2026 or earlier keeps the test as written. The spec's "about 1,000 filings" for a July start is 899.
 
-## Not done
+## The probe has run
 
-- The probe itself (about 50 calls per alias). The price cache (`data/track/prices.parquet`) begins
-  2026-02-20, so the month-end closes for 2024-12 to 2026-01 need a fresh download first.
+Same day: `knowledge-probe-2027-01-01.md`. Boundaries 2024-12, 2025-12 and 2025-10, so the window stays at 2026-07-01 with 899 filings.
