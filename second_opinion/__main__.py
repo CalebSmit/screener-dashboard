@@ -408,6 +408,82 @@ def _cmd_status(args) -> int:
     return 0
 
 
+def _probe_truth(cutoff: str, log=print) -> dict:
+    """The probe's questions need month-end closes as traded and each month's results 8-Ks: free data, no model call."""
+    import json
+    from datetime import date
+
+    import pandas as pd
+    import yfinance as yf
+
+    from . import edgar, paths
+    from .evaluation import knowledge_probe as kp
+    months = kp.months(cutoff)
+    snaps = json.loads((paths.SHARED_ROOT / "data/universe_history/sp500_membership.json").read_text(encoding="utf-8"))["snapshots"]
+    tickers = sorted(max(snaps, key=lambda s: s["as_of"])["tickers"])
+    start = date(int(months[0][:4]), int(months[0][5:]), 1)
+    end = date(int(kp._shift(months[-1], 1)[:4]), int(kp._shift(months[-1], 1)[5:]), 1)
+    df = yf.download(tickers, start=start.isoformat(), end=end.isoformat(), auto_adjust=False, actions=True,
+                     progress=False, threads=True)
+    close, splits = df["Close"], df["Stock Splits"]
+    raw = pd.DataFrame({t: kp.unsplit(close[t], splits[t]) for t in close.columns if close[t].notna().any()})
+    raw.index = pd.to_datetime(raw.index).tz_localize(None)
+    closes = kp.month_end_closes(raw)
+    client, by, names = edgar.Client(), {}, {}
+    for t in tickers:
+        cik = edgar.cik_for(t, client)
+        sub = client.submissions(cik) if cik else None
+        if client.stopped_early:
+            raise SystemExit(f"SEC stopped the session: {client.stopped_early}")
+        if sub:
+            by[t], names[t] = edgar.filings(sub), sub.get("name")
+    events = kp.results_events(by)
+    log(f"truth: {len(raw.columns)} price series, {len(by)} filing lists, months {months[0]}..{months[-1]}")
+    return {"cutoff": cutoff, "closes": {m: closes.get(m, {}) for m in months},
+            "events": {m: events.get(m, {}) for m in months}, "names": names}
+
+
+def _cmd_knowledge_probe(args) -> int:
+    """Where each pinned model's knowledge ends (EVALUATION-SPEC.md 3.1). About 48 live calls an alias."""
+    import json
+    from datetime import datetime, timezone
+
+    from . import atomic, llm, paths
+    from .evaluation import knowledge_probe as kp
+    day = f"{datetime.now():%Y-%m-%d}"
+    truth_path = paths.EVAL_DIR / f"knowledge-probe-truth-{args.cutoff}.json"
+    if truth_path.exists():
+        truth = json.loads(truth_path.read_text(encoding="utf-8"))
+    else:
+        truth = _probe_truth(args.cutoff)
+        atomic.write_json_atomic(truth_path, truth)
+    closes = {m: {t: tuple(v) for t, v in d.items()} for m, d in truth["closes"].items()}
+    qs = kp.questions(args.cutoff, closes, truth["events"])
+    print(f"{len(qs)} questions over {len(kp.months(args.cutoff))} months")
+    if args.dry_run:
+        for q in qs:
+            print(f"  {q['month']} {q['kind']:<5} {q['ticker']:<6} {q['truth']}")
+        return 0
+    run_dir = paths.RUNS_DIR / f"probe-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
+    client = llm.ClaudeCodeClient(run_dir=run_dir, log=print)
+    try:
+        for alias in args.alias or sorted(kp.ALIAS_STAGE):
+            out = kp.run(alias, args.cutoff, closes, truth["events"], client=client, names=truth["names"])
+            atomic.write_json_atomic(paths.EVAL_DIR / f"knowledge-probe-{alias}-{day}.json", out)
+            right = sum(1 for r in out["questions"] if r["correct"])
+            print(f"{alias}: {right} of {out['calls']} correct, {out['failed_calls']} failed calls, "
+                  f"boundary {out['behavioural_boundary']}, Test 1 window from {out['test1_window_start']}")
+    except llm.AuthProblem:
+        print("ATTENTION - SECOND OPINION: Claude Code is not signed in on this PC")
+        return 3
+    except llm.UsageLimitReached:
+        print(f"Usage limit reached; marker written to {client.usage_marker}")
+        return 5
+    finally:
+        client.close()
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m second_opinion")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -448,6 +524,11 @@ def main(argv=None) -> int:
     p.set_defaults(func=_cmd_placeholder)
     p = sub.add_parser("preview", help="build a local page with the view on (data/second_opinion/preview/; never published)")
     p.set_defaults(func=_cmd_preview)
+    p = sub.add_parser("knowledge-probe", help="where each pinned model's knowledge ends; live model calls unless --dry-run")
+    p.add_argument("--cutoff", required=True, help="the published cutoff month, YYYY-MM, copied from the model's page")
+    p.add_argument("--alias", action="append", choices=("haiku", "sonnet", "opus"))
+    p.add_argument("--dry-run", action="store_true", help="build and print the questions; no model call")
+    p.set_defaults(func=_cmd_knowledge_probe)
     p = sub.add_parser("smoke", help="one live model call end to end; prints the call record")
     p.add_argument("--stage", required=True, choices=("lens",))
     p.add_argument("--ticker", required=True)

@@ -47,3 +47,36 @@ def test_probe_stops_when_sample_too_small():
     for n, d in ((449, 300), (600, 299)):
         with pytest.raises(K.SampleTooSmall):
             K.check_sample(n, d)
+
+
+def test_the_probe_runner_asks_each_question_once_and_applies_the_rule():
+    import pandas as pd
+    from second_opinion import llm, settings
+    from second_opinion.evaluation import knowledge_probe as kp
+    # as-traded closes: a 4-for-1 split on the third day restates the two days before it
+    idx = pd.to_datetime(["2026-05-27", "2026-05-28", "2026-05-29"])
+    raw = kp.unsplit(pd.Series([25.0, 25.5, 26.0], index=idx), pd.Series([0.0, 0.0, 4.0], index=idx))
+    assert list(raw) == [100.0, 102.0, 26.0]
+    frame = pd.DataFrame({"AAA": [10.0, 11.0, 12.0], "BBB": [50.0, 51.0, None]},
+                         index=pd.to_datetime(["2026-04-29", "2026-04-30", "2026-05-29"]))
+    ends = kp.month_end_closes(frame)
+    assert ends["2026-04"] == {"AAA": ("2026-04-30", 11.0), "BBB": ("2026-04-30", 51.0)} and ends["2026-05"] == {"AAA": ("2026-05-29", 12.0)}
+    ev = kp.results_events({"AAA": [{"form": "8-K", "items": ["2.02", "9.01"], "accepted": "2026-04-23T16:05:00.000Z"},
+                                    {"form": "8-K", "items": ["5.02"], "accepted": "2026-04-02T16:05:00.000Z"},
+                                    {"form": "10-Q", "items": [], "accepted": "2026-04-24T16:05:00.000Z"}]})
+    assert ev == {"2026-04": {"AAA": "2026-04-23"}}
+    qs = kp.questions("2026-06", ends, ev)
+    assert [(q["month"], q["kind"]) for q in qs] == [("2026-04", "close"), ("2026-04", "event"), ("2026-05", "close")]
+    stage = kp.ALIAS_STAGE["opus"]
+    answers = {("2026-04", "close"): str(qs[0]["truth"] * 1.03), ("2026-04", "event"): "unknown", ("2026-05", "close"): "unknown"}
+    client = llm.FakeClient({(f"{stage}.probe-{q['month']}-{q['kind']}", "_probe", 1): {"answer": answers[(q["month"], q["kind"])]}
+                             for q in qs})
+    out = kp.run("opus", "2026-06", ends, ev, client=client, names={"AAA": "Aaa Corp"})
+    assert out["calls"] == len(client.calls) == 3 and out["failed_calls"] == 0
+    assert out["behavioural_boundary"] == "2026-04" and out["test1_window_start"] == "2026-08-01"
+    assert out["pinned_model"] == settings.PINNED_MODELS["judge"] and out["questions"][0]["chance"] in (0.0, 0.5, 1.0)
+    call = client.calls[0]
+    assert call["model_alias"] == "opus" and call["effort"] == settings.EFFORT["judge"] and "Aaa Corp" in call["user_text"] or "BBB" in call["user_text"]
+    assert "prompts" not in str(call["system_prompt_path"]).replace("\\", "/").split("/")   # not one of the frozen prompts
+    assert set(kp.ALIAS_STAGE) == set(settings.MODEL_ALIASES.values())
+    assert all(settings.MODEL_ALIASES[s] == a for a, s in kp.ALIAS_STAGE.items())
