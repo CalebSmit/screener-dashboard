@@ -303,3 +303,35 @@ def test_the_night_runs_test1_last_and_only_when_switched_on(tmp_path, monkeypat
     monkeypatch.setattr(settings, "TEST1_FILINGS_PER_NIGHT", 0)
     off = test1.stage(client=None, sec_client=None, now=None, out_of_time=lambda: False, build=build)
     assert off["read"] == 0 and off["calls"] == 0                                 # a limit of 0 reads nothing
+
+
+def test_registry_matches_code(tmp_path):
+    from second_opinion import settings
+    from second_opinion.evaluation import q_code, registry
+    code = registry.from_code()
+    assert code["variants_count"] == len(code["test1"]["variants"]) == 14
+    assert code["prompt_version"] == "v1" and set(code["pinned_models"]) == set(settings.MODEL_ALIASES)
+    assert code["test1"]["baseline"]["components"] == q_code.COMPONENTS and code["effort"] == settings.EFFORT
+    assert code["judge_design"] == settings.JUDGE_DESIGN and code["rubric_weights"] == settings.WEIGHTS
+    assert code["falsifier_metrics"] == list(settings.FALSIFIER_METRICS) and code["ordering"]["scheme"] == "judge_order_v1"
+    assert "rubric_head.txt" in code["prompt_sha256"] and "judge.json" in code["schema_sha256"]
+    # a written registry reads back equal to the code; any drift is named
+    observed = {"registered_at": "2027-01-04", "models_observed": dict(settings.PINNED_MODELS),
+                "cli_version_line": "2.1.326 (Claude Code)", "fallback_model_in_user_settings": False,
+                "knowledge_boundary": {"opus": {"published_cutoff": "2026-01", "behavioural_boundary": "2026-02",
+                                                "test1_window_start": "2026-07-01"}}}
+    path = registry.write(observed, path=tmp_path / "r.yaml")
+    assert registry.differences(registry.load(path)) == []
+    drifted = registry.load(path)
+    drifted["rubric_weights"]["business_quality"] = 0.3
+    drifted["prompt_sha256"]["judge_user.txt"] = "0" * 64
+    del drifted["cli_version_line"]
+    assert registry.differences(drifted) == ["prompt_sha256", "rubric_weights", "missing: cli_version_line"]
+    moved = registry.write(observed, window_start="2026-08-01", path=tmp_path / "m.yaml")
+    assert registry.differences(registry.load(moved)) == [] and "2026-08-01.." in registry.load(moved)["test1"]["filings"]
+    # the committed registry, once it exists, is held to the code; no Test 1 read may run without it
+    committed = registry.load()
+    if committed is None:
+        assert settings.TEST1_FILINGS_PER_NIGHT == 0, "Test 1 is switched on with no committed registry"
+    else:
+        assert registry.differences(committed) == []
