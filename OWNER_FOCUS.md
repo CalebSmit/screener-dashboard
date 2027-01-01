@@ -513,7 +513,9 @@ Add items below. Anything under this heading is unclaimed work.
   **Progress:** the dated bullets in `plan/factor-lab.md` are the live record (the health line
   reads them). Twenty experiments to 2026-11-25 (the twentieth: the volatility paper's own
   headline sort - the raw gap does not reproduce, about half of the risk-adjusted one does). Twenty-one since 2026-12-18 (book-to-market, Fama & French 1992's
-  other panel: 5 of 11 within; the gap since 2007 is not distinguishable from zero).
+  other panel: 5 of 11 within; the gap since 2007 is not distinguishable from zero). Twenty-two since
+  2027-01-01 (momentum crashes on the authors' own portfolios: 15 of 15 within, where the library's
+  version matched 9 - the misses were how the portfolio is built, not the pattern the regime rule uses).
   History to 2026-11-19: `log-archive/OWNER_FOCUS-item-histories-2026-11-19.md`.
 
 ---

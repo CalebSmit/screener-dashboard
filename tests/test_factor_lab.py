@@ -147,7 +147,7 @@ def test_the_comparison_with_the_paper_is_computed_not_typed(published):
     assert [x["id"] for x in published["experiments"]] == [x["id"] for x in fl.EXPERIMENTS]
     for built, exp in zip(published["experiments"], fl.EXPERIMENTS):
         assert built["reference"] == json.loads(json.dumps(exp["reference"]))   # the paper's figures, as recorded
-        again = (fl.reproduce_crashes(published["momentum"], published["market"], exp)
+        again = (fl.reproduce_crashes(published[exp.get("crash_data", "momentum")], published["market"], exp)
                  if exp["kind"] == "crashes" else fl.reproduce_factors(published["factors"], exp)
                  if exp["kind"] == "factors" else fl.reproduce_size(published["size"], exp)
                  if exp["kind"] == "size" else fl.reproduce_sort(published["sorts"][exp["sort"]["data"]], exp)
@@ -168,8 +168,9 @@ def test_the_comparison_with_the_paper_is_computed_not_typed(published):
     totals = {x["id"]: x["result"]["total"] for x in published["experiments"]}
     assert [totals[x["id"]] for x in fl.EXPERIMENTS
             if x["id"] not in ("size-given-profitability", "piotroski", "revisions", "mohanram",
-                               "idiosyncratic-volatility", "book-to-market")] == [
+                               "idiosyncratic-volatility", "book-to-market", "momentum-crashes-authors")] == [
         14, 15, 21, 11, 11, 11, 11, 18, 12, 6, 11, 11, 10, 24, 10]
+    assert totals["momentum-crashes-authors"] == totals["momentum-crashes"] == 15   # the same fifteen figures
     assert totals["size-given-profitability"] == 17
     assert totals["piotroski"] == 4
     assert totals["revisions"] == 3
@@ -1083,7 +1084,8 @@ def test_the_table_of_results_after_their_papers_is_computed(published):
     built = published["after_the_paper"]
     again = fl.after_the_paper(published["momentum"], published["market"], published["factors"],
                                published["size"], published["sorts"], published["split"],
-                               published["quintiles"], published["jkp"], published["double"])
+                               published["quintiles"], published["jkp"], published["double"],
+                               published["momentum_dm"])
     assert [r["label"] for r in again] == [r["label"] for r in built] and len(built) >= 10
     assert {r["experiment"] for r in built} == {x["id"] for x in fl.EXPERIMENTS}
     for a, b in zip(again, built):
@@ -1165,7 +1167,8 @@ def _parts_for(exp: dict) -> list[str]:
     """What each kind of experiment needs, beyond lab_data.js, before it can open - lab.html's PARTS, restated."""
     return {"size": ["size"], "sort": [fl.sort_part((exp.get("sort") or {}).get("data", ""))],
             "split": [(exp.get("split") or {}).get("data", "split")],
-            "combo": ["split"], "replication": ["jkp"], "double": ["double"]}.get(exp["kind"], [])
+            "combo": ["split"], "replication": ["jkp"], "double": ["double"],
+            "crashes": [exp["crash_data"]] if exp.get("crash_data") else []}.get(exp["kind"], [])
 
 
 # What an experiment has loaded once its opening scene is fully drawn, where that is more than it
@@ -1824,7 +1827,9 @@ def test_what_a_result_of_no_effect_would_match_is_published_beside_every_verdic
         "idiosyncratic-volatility": 1,
         # experiment 21: a null at the paper's average across the deciles, 1.225, is 0.055 from the
         # fifth and 0.075 from the sixth - it matches none of the eleven
-        "book-to-market": 0}
+        "book-to-market": 0,
+        # experiment 22: the same fifteen figures as experiment 2, so the same null and the same 7
+        "momentum-crashes-authors": 7}
     # every sort whose paper claims an effect: the null misses the spread between the ends
     for exp in fl.EXPERIMENTS:
         if exp["kind"] == "sort" and exp["id"] != "market-beta":                      # beta's claim is "no effect"
@@ -1995,7 +2000,7 @@ def test_the_browser_compares_every_experiment_with_its_paper_as_the_build_does(
         + NODE_LOAD +
         "const rows = X => { const R = X.reference;\n"
         "  if (X.kind === 'risk-managed') return E.compare(R, E.run(D.momentum, R), D.tolerances, D.stat_labels);\n"
-        "  if (X.kind === 'crashes') return E.compareCrashes(D.momentum, D.market, R);\n"
+        "  if (X.kind === 'crashes') return E.compareCrashes(D[X.crash_data || 'momentum'], D.market, R);\n"
         "  if (X.kind === 'factors') return E.compareFactors(D.factors, D.factor_keys, R);\n"
         "  if (X.kind === 'size') return E.compareSize(D.size, R);\n"
         "  if (X.kind === 'sort') return E.compareSort(D.sorts[X.sort.data], R);\n"
@@ -2297,4 +2302,84 @@ def test_ff3_alpha_recovers_a_planted_intercept():
     assert abs(r["loadings"][1] - 1.2) < 0.03 and abs(r["loadings"][2] + 0.5) < 0.03
     noise = [lo + rng.gauss(0, 2) for lo in low]
     assert abs(fl.ff3_alpha({"months": months, "vw": [low, noise]}, fac, "196301", "209912")["t"]) < 3
+
+
+# --------------------------------------------------------------------------- experiment 22
+def _exp(exp_id: str) -> dict:
+    return next(x for x in fl.EXPERIMENTS if x["id"] == exp_id)
+
+
+def test_the_authors_momentum_rerun_uses_experiment_2s_figures_and_tolerances_unchanged():
+    """Experiment 22 was pre-registered (a66f7a4) on experiment 2's fifteen figures and tolerances,
+    written 2026-10-12: the same paper values, the same bounds, the same worst-month list. Only the
+    page references moved, to the published article's pages."""
+    old, new = _exp("momentum-crashes")["reference"], _exp("momentum-crashes-authors")["reference"]
+    strip = lambda figs: [{k: v for k, v in f.items() if k != "where"} for f in figs]  # noqa: E731
+    assert strip(new["figures"]) == strip(old["figures"])
+    assert new["worst"] == old["worst"]
+    for k in ("start", "end", "gamma_start", "lookback", "window", "threshold"):
+        assert new[k] == old[k], k
+    assert new["tolerances_written"] == "before" and "2026-10-12" in new["tolerances_note"]
+    assert _exp("momentum-crashes-authors")["crash_data"] == "momentum_dm" and "momentum_dm" in fl.LAZY_KEYS
+
+
+def test_the_authors_momentum_rerun_is_published_as_it_landed(published):
+    """15 of 15 within (predicted 13-15), on 1,035 months of the authors' 2017 release; the null
+    matches 7 - the market's own figures and the counts, which no portfolio can move."""
+    x = next(e for e in published["experiments"] if e["id"] == "momentum-crashes-authors")
+    r = x["result"]
+    assert (r["within"], r["total"], r["null_within"], r["months"]) == (15, 15, 7, 1035)
+    rows = {row["key"]: row for row in r["rows"]}
+    assert rows["wml_mean"]["here"] == pytest.approx(18.225, abs=0.005)
+    assert rows["worst1"]["here"] == pytest.approx(-75.12) and r["missed"] == []
+    dm = published["momentum_dm"]
+    assert dm["months"][0] == "192701" and dm["months"][-1] == "201612" and len(dm["wml"]) == 1080
+    # the authors' months are the first months of the library's grid, so the market lines up by index
+    assert published["momentum"]["months"][:len(dm["months"])] == dm["months"]
+    # experiment 2's six misses are the ones that closed; its within figures stay within
+    two = {row["key"]: row["within"] for row in next(
+        e for e in published["experiments"] if e["id"] == "momentum-crashes")["result"]["rows"]}
+    assert {k for k, v in two.items() if not v} == {"wml_mean", "wml_std", "wml_sharpe", "alpha0", "gamma0", "worst1"}
+
+
+def test_the_authors_momentum_takeaway_is_what_the_data_shows(published):
+    """ "all fifteen of the paper's figures reproduce, the six the library's version missed included
+    ... In the 45 months after the paper it earned about 0.2% a month." """
+    text = fl.TAKEAWAYS["momentum-crashes-authors"]
+    assert "all fifteen" in text and "six" in text and "45 months" in text and "0.2% a month" in text
+    x = next(e for e in published["experiments"] if e["id"] == "momentum-crashes-authors")
+    assert all(row["within"] for row in x["result"]["rows"]) and len(x["result"]["rows"]) == 15
+    dm = published["momentum_dm"]
+    after = [r for m, r in zip(dm["months"], dm["wml"]) if m > x["reference"]["end"]]
+    assert len(after) == 45 and 0.15 <= sum(after) / len(after) < 0.25
+    row = next(r for r in published["after_the_paper"] if r["experiment"] == "momentum-crashes-authors")
+    assert row["after"]["months"] == 45 and row["inside"]["months"] == 1035 and row["weaker"] is True
+
+
+def _dm_archive(tmp_path: Path, months: list[str], member: str = "m_m_pt_tot.txt") -> None:
+    import io
+    import tarfile
+    lines = [f"{m}28 {d} {0.01 * d:.5f} 100.0 50" for m in months for d in range(1, 11)]
+    data = ("\n".join(lines) + "\n").encode("ascii")
+    with tarfile.open(tmp_path / "rel.tar.gz", "w:gz") as t:
+        info = tarfile.TarInfo(member)
+        info.size = len(data)
+        t.addfile(info, io.BytesIO(data))
+
+
+def test_the_authors_file_is_read_as_decile_10_minus_decile_1_in_percent(tmp_path):
+    _dm_archive(tmp_path, ["192701", "192702"])
+    d = fl.momentum_dm_data(["192701", "192702", "192703"], tmp_path, release="rel.tar.gz")
+    assert d["months"] == ["192701", "192702"] and d["wml"] == [9.0, 9.0]    # (0.10 - 0.01) x 100
+
+
+def test_the_authors_file_is_refused_if_it_would_not_line_up_with_the_market(tmp_path):
+    """A month the library's grid lacks, or a first month that is not the grid's first, would shift
+    every market reading by one; the reader raises instead."""
+    _dm_archive(tmp_path, ["192701", "192703"])
+    with pytest.raises(ValueError):
+        fl.momentum_dm_data(["192701", "192702", "192703"], tmp_path, release="rel.tar.gz")
+    _dm_archive(tmp_path, ["192702"])
+    with pytest.raises(ValueError):
+        fl.momentum_dm_data(["192701", "192702"], tmp_path, release="rel.tar.gz")
 
