@@ -17906,3 +17906,12 @@ The owner's word on the merge. Then milestone 10's runner and registry; nothing 
 
 ### Next
 Confirm the 02:00 run published the reads and re-register the task from the main checkout. Then the owner's answer on the Test 1 window, the probe, and the read-out code.
+
+### Later the same session (01:30 on): the probe, the memorization check, the registry
+- **Knowledge probe run** (144 calls, none failed): the last month with a right price is 2024-12, 2025-12 and 2025-10 for the three pinned models. Test 1's window stays 2026-07-01; the 438-filing question above did not arise.
+- **Memorization check run** (60 calls): passed for all three; every value answered "unknown".
+- **Gate report** on the nine earlier reads: 35 of 86 points have no checkable falsifier; three gates not countable on reads that old.
+- **Registry committed** (`be0ef16`) with a test that holds it to the code. The sample list (899 filings, debate 300) is in the data folder.
+- **Test 1 left off**: about 400 calls a night at the spec's pace, which is the owner's to agree.
+- Suite 5,577 passed / 15 skipped / 0 failed.
+- **Set aside, added:** the read-out code, the evaluation queue (Test 2), the top-25 record (Test 3) - not built. The `eval/` folder must go with the data folder when the task moves to the main checkout.

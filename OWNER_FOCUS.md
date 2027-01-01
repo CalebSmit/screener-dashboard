@@ -27,10 +27,10 @@ Two things still outrank this file, and neither is negotiable:
 - **2026-12-29 - A second opinion: a qualitative order beside the quantitative one, for the top 25.**
   **Published 2027-01-01** on the owner's word ("ya you can publish", then "yes merge it"): the branch is merged
   to `main`, the "AI read" button is live, the prompts are frozen as `v1` with the audited rubric.
-  **Milestone 10 is built up to the registry and has run nothing live.** Waiting on the owner: all three pinned
-  models publish a June 2026 training cutoff, and a Test 1 window starting 2026-10-01 has 438 filings against
-  the 450 its rule asks for (`plan/second-opinion/measurements/published-cutoffs-2027-01-01.md`;
-  `DECISIONS.md`, "Decided at the merge").
+  **Milestone 10 is registered** (`research/experiments/second-opinion-registry.yaml`, 2027-01-01): the knowledge
+  probe put each model's price knowledge in late 2025, so Test 1 keeps its July-November window (899 filings);
+  the memorization check passed. **Waiting on the owner: Test 1 is off.** At the spec's 30 filings a night it
+  makes about 400 model calls a night for two weeks (`plan/second-opinion/measurements/registration-checks-2027-01-01.md`).
   Owner asked for a button that shows a qualitative and a quantitative ranking for the top 25 - *"a
   really good first step"*. His choices of 2026-12-16..17: no API key, run it like the nightly sessions;
   *"bull and bear debate, show it right away"*. The spec is `plan/second-opinion/` (v6, twelve milestones;

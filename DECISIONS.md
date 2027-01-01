@@ -1699,10 +1699,21 @@ checked against the filing text and each number against the cited source before 
   page also carries today's filings cross-check and revenue route, which a pack built as of a past date may not see.
 - **Test 1 is the night's last stage and is off** (`TEST1_FILINGS_PER_NIGHT = 0`). A test refuses a tree where it
   is on with no committed registry.
-- **The registry is built from the code** (`evaluation/registry.py`) and not yet written: the knowledge probe
-  has not run. **All three pinned models publish a June 2026 cutoff.** If the probe puts the boundary there, the
-  window starts 2026-10-01 with 438 eligible 10-Qs - 12 under the rule's 450 - and the rule is to stop and ask.
-- **The price cache begins 2026-02-20**, so the probe's month-end closes for 2024-12 to 2026-01 need a download.
+- **The registry is built from the code** (`evaluation/registry.py`) and was committed 2027-01-01 (`be0ef16`),
+  before any Test 1 read. All three pinned models publish a June 2026 cutoff; the probe put the last month any
+  of them gave a right price at 2025-12, so the window stays 2026-07-01 (899 filings; from 10-01 it would be 438,
+  under the rule's 450).
+- **The probe's boundary needs the price, as the spec wrote it.** Results dates were answered right far later
+  (one model to 2026-11), which is what a guess from last year's calendar looks like. Counting them instead would
+  start the window 2026-08-01 (670 filings): the owner's to choose, not the registered rule.
+- **The probe asks for the close as traded**: prices are restated by every later split (`knowledge_probe.unsplit`).
+  Its prompt and the memorization check's sit in `evaluation/`, not `prompts/`, because they are no part of a read
+  and the frozen folder's hashes are in the registry.
+- **The memorization check's 20 names are the smallest hashes that have a filed three-month EPS** for the quarter
+  near 2026-09-30 (a fiscal year-end filer has none). All 240 values came back "unknown".
+- **Test 1 is not switched on by this session.** About 400 calls a night is the owner's plan usage to commit.
+- **The gate report cannot count three gates on the nine earlier reads** (made before a read stored what each
+  gate dropped). It runs again on the Test 1 reads.
 
 **Decided at the freeze (2026-12-31, late):**
 
