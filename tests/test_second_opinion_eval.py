@@ -211,3 +211,95 @@ def test_prior_and_plain_x3_samples():
     same = plain.x3([run("+1", "0", "-1", "+2", "0")] * 3)
     single = combine.q_and_a(combine.single_run(dict(zip(D, (1, 0, -1, 2, 0)))))[0]
     assert same["q"] == pytest.approx(single)                                          # the same scale as every other Q
+
+
+# --- the as-of pack and the Test 1 runner, on the fake night -------------------------------------
+
+Q3 = {"ticker": "NFP", "accession": "0000111111-26-000048", "form": "10-Q", "accepted": "2026-11-05T16:15:03.000Z"}
+
+
+def _as_of_build(tmp_path, monkeypatch):
+    from second_opinion import pack, paths
+    from second_opinion.evaluation import test1
+    from tests import so_fakes
+    client, _http, kw = so_fakes.night(tmp_path)
+    monkeypatch.setattr(paths, "SHARED_ROOT", kw.pop("root"))
+    monkeypatch.setattr(paths, "EVAL_DIR", tmp_path / "eval")
+    f = dict(Q3, ticker=so_fakes.TICKER)
+
+    def build(ticker, as_of, mode, published=None):
+        return pack.build_full(ticker, as_of, mode, client=client, **dict(kw, published=published or kw.get("published")))
+    return f, build, test1
+
+
+def test_as_of_pack_excludes_later_filings(tmp_path, monkeypatch):
+    f, build, test1 = _as_of_build(tmp_path, monkeypatch)
+    cut = test1.acceptance(f)
+    b = build(f["ticker"], cut, "filings_only")
+    seen = {x["accession"] for x in b.selection.visible}
+    assert f["accession"] in seen and b.selection.tenq["accession"] == f["accession"]
+    later = {"0000111111-26-000060", "0000111111-26-000055", "0000111111-26-000052", "0000111111-26-000050"}
+    assert not seen & later                                                     # filed after the acceptance
+    assert all(x["filed"] <= "2026-11-05" for x in b.selection.visible)
+    assert b.insider is None and b.industry is None                             # never in a filings-only pack
+    assert not [x for x in b.flags if x.get("filed", "") > "2026-11-05"]
+    earlier = build(f["ticker"], cut.replace(hour=16, minute=15, second=2), "filings_only")   # one second before
+    assert f["accession"] not in {x["accession"] for x in earlier.selection.visible}
+    today = {"table_data": [{"Ticker": f["ticker"], "Company": "N", "Sector": "Utilities", "Composite": 71.0}],
+             "stock_detail": {f["ticker"]: {"xchk": {"x": 1}}}, "kpis": {"revenue_source": {"left_out": {f["ticker"]: 1}}}}
+    assert test1.as_of_published(today, f["ticker"]) == {"table_data": [{"Ticker": f["ticker"], "Company": "N", "Sector": "Utilities"}]}
+
+
+def test_the_test1_runner_reads_each_filing_once(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from tests import so_read
+    f, build, test1 = _as_of_build(tmp_path, monkeypatch)
+    built = build(f["ticker"], test1.acceptance(f), "filings_only")
+    client = so_read.fake(built, {f"plain_judge.{n}": so_read.plain_answer() for n in (2, 3)})
+    now = lambda: datetime(2027, 1, 4, 3, 0, tzinfo=timezone.utc)                # noqa: E731
+    assert test1.arms([f]) == {f["accession"]: {"debate": True, "x3": True}}
+    done = test1.work([f], 30, client=client, build=build, now=now)
+    assert done["read"] == 1 and done["failed"] == 0 and done["calls"] == 13 and done["model_mismatches"] == 0
+    import json
+    rec = json.loads(test1.read_path(f["ticker"], f["accession"]).read_text(encoding="utf-8"))
+    assert rec["arm"] == "debate" and rec["state"] == "read" and rec["prompt_version"] == "v1" and rec["test"] == "test1"
+    assert rec["debate"]["q"] == 0.0 and rec["plain"]["q"] == 0.0 and rec["plain_x3"]["q"] == 0.0 and rec["plain_x3"]["runs"] == 3
+    assert rec["prior"] is not None and rec["pack_sha256"] and rec["accepted"] == f["accepted"]
+    assert set(rec["judge_order"]) >= {"judge.1", "judge.2", "plain_judge", "plain_judge.2", "plain_judge.3", "prior"}
+    calls = len(client.calls)
+    again = test1.work([f], 30, client=client, build=build, now=now)
+    assert again["read"] == 0 and len(client.calls) == calls                     # never read twice
+    assert test1.work([f], 30, client=client, build=build, now=now, out_of_time=lambda: True)["stopped"] is None
+    other = dict(f, accession="0000111111-26-000030", accepted="2026-08-06T16:15:03.000Z")
+    stopped = test1.work([other], 30, client=client, build=build, now=now, out_of_time=lambda: True)
+    assert stopped["stopped"] == "time_budget" and len(client.calls) == calls
+
+
+def test_track_log_written_nightly():
+    # The tracked daily log is the 02:00 run's (publish.write); its own tests hold its shape and that a
+    # second run the same day overwrites it. Here: the evaluation reads its hashes from the place it writes.
+    import inspect
+    from second_opinion import publish
+    assert "LOG_DIR" in inspect.getsource(publish) and "eval/reads" in inspect.getsource(publish)
+
+
+def test_the_night_runs_test1_last_and_only_when_switched_on(tmp_path, monkeypatch):
+    import inspect
+    from second_opinion import nightly, settings
+    from second_opinion.evaluation import test1
+    assert settings.TEST1_FILINGS_PER_NIGHT == 0                                  # off until the registry is committed
+    src = inspect.getsource(nightly._night)
+    at = src.index("settings.TEST1_FILINGS_PER_NIGHT > 0")
+    assert src.index("atomic.write_json_atomic(paths.LATEST, latest)") < at      # the page's file is written first
+    assert "not hard and not stopped" in src[at:at + 120]
+    f, build, _ = _as_of_build(tmp_path, monkeypatch)
+    logged = []
+    none = test1.stage(client=None, sec_client=None, now=None, out_of_time=lambda: False, log=logged.append)
+    assert none["stopped"] == "no_sample" and "no registered sample" in logged[0]
+    import json
+    test1.sample_path().parent.mkdir(parents=True)
+    test1.sample_path().write_text(json.dumps({"filings": [f]}), encoding="utf-8")
+    assert test1.load_sample() == [f]
+    monkeypatch.setattr(settings, "TEST1_FILINGS_PER_NIGHT", 0)
+    off = test1.stage(client=None, sec_client=None, now=None, out_of_time=lambda: False, build=build)
+    assert off["read"] == 0 and off["calls"] == 0                                 # a limit of 0 reads nothing

@@ -755,6 +755,21 @@ def _night(top, status, run_id, started, t0, *, dry_run, max_calls, force, clien
                    "usage_limit": hard == "usage_limit", "cost_usd_by_model": usage.cost,
                    "third_runs": usage.third_runs, "prior_calls": usage.prior_calls,
                    "model_mismatches": mism, "alerts": alerts})
+    # H: Test 1, always the night's last work and only in the time left (EVALUATION-SPEC.md 4.5).
+    # Off while the setting is 0; the page's file is already written, so nothing here can touch it.
+    if settings.TEST1_FILINGS_PER_NIGHT > 0 and not hard and not stopped:
+        from .evaluation import test1
+        try:
+            t1 = test1.stage(client=client, sec_client=sec_client, now=now, log=log,
+                             out_of_time=lambda: monotonic() - t0 > settings.TIME_BUDGET_S)
+        except llm.UsageLimitReached:
+            t1, hard = {"read": 0, "stopped": "usage_limit"}, "usage_limit"
+        except llm.AuthProblem:
+            t1, hard = {"read": 0, "stopped": "auth"}, "auth"
+        status.update({"test1_reads": t1.get("read", 0), "test1": t1,
+                       "usage_limit": hard == "usage_limit", "auth_problem": hard == "auth"})
+        log(f"Test 1: {t1.get('read', 0)} read, {t1.get('failed', 0)} failed, {t1.get('calls', 0)} calls"
+            + (f", stopped: {t1['stopped']}" if t1.get("stopped") else ""))
     log(f"Night done: {len(tonight)} read, {carried} carried, {len(failed)} failed, {usage.calls} calls"
         + (f", stopped early: {stopped}" if stopped else "") + f"; model mismatches: {mism}")
     for a in alerts:
