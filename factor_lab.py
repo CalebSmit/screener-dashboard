@@ -3555,6 +3555,103 @@ BOOK_TO_MARKET = {
 EXPERIMENTS.append(BOOK_TO_MARKET)
 
 
+# Experiment 22 (2027-01-01, 06:00 session): Daniel & Moskowitz (2016), "Momentum crashes", rerun
+# on the AUTHORS' OWN momentum portfolios (plan/factor-lab.md queue row 2b). Experiment 2 reran the
+# paper on the French library's momentum deciles and matched 9 of 15; all six misses describe the
+# portfolio itself (its mean, volatility, Sharpe ratio, alpha, average outside bear markets, worst
+# month), and its record said the authors publish their own portfolio returns and that rerunning on
+# those is "the next check". This is that check.
+#
+# Data: Kent Daniel's data page (kentdaniel.net/data.php), "Daniel-Moskowitz (2015) Momentum
+# Portfolios". Chosen BEFORE any return was read: the 2017-03 release (DM_data_2017_03.tar.gz,
+# returns through 2016-12), file m_m_pt_tot.txt - monthly, value-weighted deciles on total return
+# from t-12 to t-2 with ALL-FIRM breakpoints, which the authors' own notes (mom_data.pdf, section 3)
+# call "the Daniel Moskowitz baseline decile portfolio". Winners minus losers = decile 10 minus
+# decile 1. The 2017 release, not the 2014-02 one the notes say the paper used, because rule 6 needs
+# months after the paper's sample (2013-03) and the 2014 release ends 2013-12; the 2014 release is
+# read as a diagnostic in the research note, never counted here. The market, the bear-market
+# indicator and the volatility readings are the library's, exactly as in experiment 2, so the two
+# market figures (mkt_mean, mkt_std) and the bear-month count cannot differ from experiment 2's.
+#
+# Tolerances: experiment 2's, unchanged - written 2026-10-12, eleven weeks before this data was
+# downloaded. The reference figures are experiment 2's too, now checked against the PUBLISHED
+# article (kentdaniel.net/papers/published/jfe_16.pdf; experiment 2 had only the June 2015 draft):
+# every one of the fifteen is the same in print. Table 1 p. 224, Table 2 p. 227, footnote 6 p. 227
+# (the draft's footnote 5), Table 3 p. 229, Table 5 p. 232.
+#
+# Seen before the comparison, disclosed: mom_data.pdf's Table 2 prints this baseline's winners
+# minus losers for 1927-01 to 2012-12 (17.943% a year, volatility 30.021%, Sharpe 0.598) - a window
+# nine months shorter than the paper's, from the authors' earlier data release. Experiment 2's own
+# result (9 of 15, the six misses named above) was known. No return in either release had been read.
+#
+# Expected beforehand: the six portfolio-level misses close, so 13 to 15 of 15 within. The worst
+# months are the likeliest to stay outside (a later data release can revise single months).
+# Rule 8: the null is built from the same fifteen figures as experiment 2's, which the published
+# build reports as matching 7 of 15 (the market's own figures and counts stay at the paper's
+# values); it misses the momentum portfolio's mean, Sharpe ratio, alpha and average month.
+DM_MOMENTUM = {
+    "release": "DM_data_2017_03.tar.gz",
+    "url": "http://www.kentdaniel.net/data/momentum/DM_data_2017_03.tar.gz",
+    "member": "m_m_pt_tot.txt",
+    "home": "http://www.kentdaniel.net/data.php",
+    "notes": "http://www.kentdaniel.net/data/momentum/mom_data.pdf",
+}
+
+MOMENTUM_CRASHES_AUTHORS = {
+    "id": "momentum-crashes-authors",
+    "group": "Momentum",
+    "kind": "crashes",
+    "crash_data": "momentum_dm",
+    "topic": "Momentum",
+    "title": "Momentum crashes, on the authors' own portfolios",
+    "paper": {
+        "authors": "Kent Daniel and Tobias J. Moskowitz",
+        "year": 2016,
+        "title": "Momentum crashes",
+        "journal": "Journal of Financial Economics 122(2), 221-247",
+        "doi": "10.1016/j.jfineco.2015.12.002",
+    },
+    "claim": ("Momentum's worst losses are partly forecastable. They come in panic states - after "
+              "the market has fallen over two years, while its volatility is high - and arrive as "
+              "the market rebounds. The paper's own winners-minus-losers portfolio earned 17.9% a "
+              "year with a volatility of 30.0%, 1927 to 2013."),
+    "reference": {
+        "source": ("The published article (the copy on Kent Daniel's website): Table 1 (p. 224), Table 2 "
+                   "(p. 227), footnote 6 (p. 227), Table 3 (p. 229) and Table 5, column 1 (p. 232). Sample "
+                   "1927:01 to 2013:03. The same fifteen figures as the momentum-crashes experiment, "
+                   "which read them from the authors' 2015 draft; every one is unchanged in print."),
+        "start": "192701", "end": "201303", "gamma_start": "192707",
+        "lookback": 24, "window": 126, "threshold": 0.206,
+        "tolerances_written": "before",
+        "tolerances_note": ("These are the momentum-crashes experiment's tolerances, written on 2026-10-12, "
+                            "eleven weeks before the authors' returns were downloaded. Seen first: the authors' "
+                            "data notes print their portfolio's mean, volatility and Sharpe ratio to December "
+                            "2012, and the other experiment's six misses were known."),
+        "figures": [
+            {"key": "wml_mean", "label": "Momentum: mean, a year (%)", "paper": 17.9, "tolerance": 1.0, "where": "Table 1 (p. 224)"},
+            {"key": "wml_std", "label": "Momentum: volatility, a year (%)", "paper": 30.0, "tolerance": 1.0, "where": "Table 1 (p. 224)"},
+            {"key": "wml_sharpe", "label": "Momentum: Sharpe ratio", "paper": 0.60, "tolerance": 0.05, "where": "Table 1 (p. 224)"},
+            {"key": "mkt_mean", "label": "Market: mean excess return, a year (%)", "paper": 7.7, "tolerance": 0.3, "where": "Table 1 (p. 224)"},
+            {"key": "mkt_std", "label": "Market: volatility, a year (%)", "paper": 18.8, "tolerance": 0.3, "where": "Table 1 (p. 224)"},
+            {"key": "beta0", "label": "Momentum's market beta", "paper": -0.576, "tolerance": 0.05, "where": "Table 3 (1) (p. 229)"},
+            {"key": "alpha0", "label": "Momentum's alpha, a month (%)", "paper": 1.852, "tolerance": 0.10, "where": "Table 3 (1) (p. 229)"},
+            {"key": "beta_bear", "label": "Change in beta after a market decline", "paper": -1.131, "tolerance": 0.15, "where": "Table 3 (2) (p. 229)"},
+            {"key": "alpha_bear", "label": "Change in alpha after a market decline, a month (%)", "paper": -2.04, "tolerance": 0.35, "where": "Table 3 (2) (p. 229)"},
+            {"key": "bear_months", "label": "Months that followed a two-year market decline", "paper": 183, "tolerance": 5, "where": "Footnote 6 (p. 227)", "count": True},
+            {"key": "gamma0", "label": "Momentum's average month otherwise (%)", "paper": 1.955, "tolerance": 0.15, "where": "Table 5 (1) (p. 232)"},
+            {"key": "gamma_bear", "label": "Difference after a market decline, a month (%)", "paper": -2.626, "tolerance": 0.40, "where": "Table 5 (1) (p. 232)"},
+            {"key": "worst1", "label": "Worst month (%)", "paper": -74.36, "tolerance": 3.0, "where": "Table 2 (p. 227)"},
+            {"key": "worst2", "label": "Second-worst month (%)", "paper": -60.98, "tolerance": 3.0, "where": "Table 2 (p. 227)"},
+            {"key": "worst_overlap", "label": "Of the paper's 15 worst months, how many are among the 15 worst here", "paper": 15, "tolerance": 3, "where": "Table 2 (p. 227)", "count": True},
+        ],
+        "worst": [["193208", -74.36], ["193207", -60.98], ["200101", -49.19], ["200904", -45.52],
+                  ["193909", -43.83], ["193304", -43.14], ["200903", -42.28], ["200211", -37.04],
+                  ["193806", -33.36], ["200908", -30.54], ["193106", -29.72], ["193305", -28.90],
+                  ["200111", -25.31], ["200110", -24.98], ["197401", -24.04]],
+    },
+}
+
+
 # One sentence per experiment for the lab's front page. Each is a statement about what the
 # published data shows, and tests/test_factor_lab.py checks every one against that data, so a
 # rebuild that makes one untrue fails the suite instead of leaving it on the page.
