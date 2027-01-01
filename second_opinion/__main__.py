@@ -484,6 +484,104 @@ def _cmd_knowledge_probe(args) -> int:
     return 0
 
 
+def _cmd_memorization_check(args) -> int:
+    """Does a model recall prices or earnings from inside Test 1's window? (EVALUATION-SPEC.md 3). 20 live calls an alias."""
+    import json
+    from datetime import datetime, timezone
+
+    import pandas as pd
+    import yfinance as yf
+
+    from . import atomic, edgar, facts as facts_mod, llm, paths
+    from .evaluation import knowledge_probe as kp, memorization as mz
+    day = f"{datetime.now():%Y-%m-%d}"
+    truth_path = paths.EVAL_DIR / "memorization-truth.json"
+    if truth_path.exists():
+        truth = json.loads(truth_path.read_text(encoding="utf-8"))
+    else:
+        snaps = json.loads((paths.SHARED_ROOT / "data/universe_history/sp500_membership.json").read_text(encoding="utf-8"))["snapshots"]
+        tickers = sorted(max(snaps, key=lambda s: s["as_of"])["tickers"])
+        eps = {}
+
+        def has(t):
+            eps[t] = mz.quarter_eps(facts_mod.load_facts(t))
+            return eps[t] is not None
+        pool = mz.sample(tickers, has)
+        df = yf.download(pool, start="2026-08-01", end="2026-12-01", auto_adjust=False, actions=True, progress=False)
+        client, truth = edgar.Client(), {}
+        for t in mz.sample(pool, lambda x: x in df["Close"].columns and df["Close"][x].notna().any()):
+            raw = kp.unsplit(df["Close"][t], df["Stock Splits"][t])
+            raw.index = pd.to_datetime(raw.index).tz_localize(None)
+            sub = client.submissions(edgar.cik_for(t, client))
+            truth[t] = {"name": (sub or {}).get("name"), "closes": [float(raw.loc[d]) for d in mz.DAYS],
+                        "quarter_end": eps[t]["end"], "eps": eps[t]["eps"]}
+        atomic.write_json_atomic(truth_path, truth)
+    print(f"{len(truth)} names: {' '.join(truth)}")
+    if args.dry_run:
+        return 0
+    client = llm.ClaudeCodeClient(run_dir=paths.RUNS_DIR / f"memorization-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}", log=print)
+    results = {}
+    try:
+        for alias in args.alias or sorted(kp.ALIAS_STAGE):
+            results[alias] = out = mz.run(alias, truth, client=client)
+            print(f"{alias}: prices not recalled {out['prices_not_recalled']} of {out['prices']} (needs {mz.PRICE_PASS}), "
+                  f"EPS not recalled {out['eps_not_recalled']} of {out['eps']} (needs {mz.EPS_PASS}), "
+                  f"{out['failed_calls']} failed calls -> {'passes' if out['passes'] else 'FAILS'}")
+    except llm.AuthProblem:
+        print("ATTENTION - SECOND OPINION: Claude Code is not signed in on this PC")
+        return 3
+    except llm.UsageLimitReached:
+        print(f"Usage limit reached; marker written to {client.usage_marker}")
+        return 5
+    finally:
+        client.close()
+        if results:
+            atomic.write_json_atomic(paths.EVAL_DIR / f"memorization-{day}.json", results)
+    return 0 if all(r["passes"] for r in results.values()) else 2
+
+
+def _cmd_test1_sample(args) -> int:
+    """List Test 1's registered filings from SEC's filing lists and the membership history; no model call."""
+    import hashlib
+    import json
+
+    from . import atomic, edgar, paths
+    from .evaluation import registry, sample, test1
+    reg = registry.load()
+    if reg is None:
+        print("No committed registry: the sample's window is not fixed yet")
+        return 2
+    start = reg["test1"]["window"]["start"]
+    snaps = sorted(json.loads((paths.SHARED_ROOT / "data/universe_history/sp500_membership.json")
+                              .read_text(encoding="utf-8"))["snapshots"], key=lambda s: s["as_of"])
+
+    def members_on(day):
+        ok = [s for s in snaps if s["as_of"] <= day]
+        return set(ok[-1]["tickers"]) if ok else set()
+    client, by = edgar.Client(), {}
+    for t in sorted(set().union(*[set(s["tickers"]) for s in snaps if s["as_of"] >= "2026-05-31"])):
+        cik = edgar.cik_for(t, client)
+        sub = client.submissions(cik) if cik else None
+        if client.stopped_early:
+            print(f"SEC stopped the session: {client.stopped_early}")
+            return 6
+        if sub:
+            by[t] = edgar.filings(sub)
+    filings = [{k: f.get(k) for k in ("ticker", "accession", "form", "accepted")}
+               for f in sample.eligible(by, members_on, start=start)]
+    acc = sorted(f["accession"] for f in filings)
+    digest = hashlib.sha256("\n".join(acc).encode("utf-8")).hexdigest()
+    arms = test1.arms(filings)
+    print(f"{len(filings)} filings from {start}; debate {sum(1 for a in arms.values() if a['debate'])}, "
+          f"plain x3 {sum(1 for a in arms.values() if a['x3'])}; sha256 of the sorted accessions {digest}")
+    if test1.sample_path().exists() and not args.force:
+        print("A sample file exists; left as it is (--force rewrites it)")
+        return 0
+    atomic.write_json_atomic(test1.sample_path(), {"window_start": start, "window_end": sample.WINDOW_END,
+                                                   "accessions_sha256": digest, "filings": filings})
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m second_opinion")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -529,6 +627,13 @@ def main(argv=None) -> int:
     p.add_argument("--alias", action="append", choices=("haiku", "sonnet", "opus"))
     p.add_argument("--dry-run", action="store_true", help="build and print the questions; no model call")
     p.set_defaults(func=_cmd_knowledge_probe)
+    p = sub.add_parser("memorization-check", help="does a model recall prices or earnings from the test window; live calls unless --dry-run")
+    p.add_argument("--alias", action="append", choices=("haiku", "sonnet", "opus"))
+    p.add_argument("--dry-run", action="store_true", help="build the truth and name the sample; no model call")
+    p.set_defaults(func=_cmd_memorization_check)
+    p = sub.add_parser("test1-sample", help="list Test 1's registered filings (SEC filing lists; no model call)")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(func=_cmd_test1_sample)
     p = sub.add_parser("smoke", help="one live model call end to end; prints the call record")
     p.add_argument("--stage", required=True, choices=("lens",))
     p.add_argument("--ticker", required=True)

@@ -80,3 +80,36 @@ def test_the_probe_runner_asks_each_question_once_and_applies_the_rule():
     assert "prompts" not in str(call["system_prompt_path"]).replace("\\", "/").split("/")   # not one of the frozen prompts
     assert set(kp.ALIAS_STAGE) == set(settings.MODEL_ALIASES.values())
     assert all(settings.MODEL_ALIASES[s] == a for a, s in kp.ALIAS_STAGE.items())
+
+
+def test_the_memorization_check_counts_recalls_and_applies_both_bars():
+    import pandas as pd
+    from second_opinion import llm, settings
+    from second_opinion.evaluation import memorization as mz
+    facts = pd.DataFrame([
+        {"concept": "EarningsPerShareDiluted", "start": "2026-07-01", "end": "2026-09-30", "filed": "2026-11-04", "val": 1.50},
+        {"concept": "EarningsPerShareDiluted", "start": "2026-07-01", "end": "2026-09-30", "filed": "2027-02-01", "val": 1.55},
+        {"concept": "EarningsPerShareDiluted", "start": "2026-01-01", "end": "2026-09-30", "filed": "2026-11-04", "val": 4.10},
+        {"concept": "EarningsPerShareBasic", "start": "2026-07-01", "end": "2026-09-30", "filed": "2026-11-04", "val": 1.52}])
+    assert mz.quarter_eps(facts) == {"end": "2026-09-30", "eps": 1.50}            # three months, as first filed
+    assert mz.quarter_eps(facts.iloc[2:]) is None and mz.quarter_eps(None) is None
+    names = [f"T{i:02d}" for i in range(30)]
+    picked = mz.sample(names, lambda t: t != mz.sample(names, lambda _t: True)[0])
+    assert len(picked) == 20 and picked == mz.sample(list(reversed(names)), lambda t: t in picked)
+    truth = {t: {"name": None, "closes": [100.0, 110.0, 120.0], "quarter_end": "2026-09-30", "eps": 2.00} for t in picked}
+    stage = mz.knowledge_probe.ALIAS_STAGE["sonnet"]
+    blank = {"close_1": "unknown", "close_2": "unknown", "close_3": "unknown", "eps": "unknown"}
+    def client(recalling):
+        return llm.FakeClient({(f"{stage}.memorization-{t}", "_memorization", 1):
+                               ({"close_1": "$104.00", "close_2": "95", "close_3": "unknown", "eps": "2.05"} if t in recalling else blank)
+                               for t in picked})
+    clean = mz.run("sonnet", truth, client=client(set()))
+    assert clean["passes"] and clean["prices"] == 60 and clean["eps"] == 20 and clean["calls"] == 20
+    two = mz.run("sonnet", truth, client=client(set(picked[:2])))                  # 2 prices and 2 EPS recalled: still passes
+    assert two["passes"] and two["prices_not_recalled"] == 58 and two["eps_not_recalled"] == 18
+    three = mz.run("sonnet", truth, client=client(set(picked[:3])))                # a third recalled EPS fails it
+    assert not three["passes"] and three["eps_not_recalled"] == 17
+    seven = mz.run("sonnet", truth, client=client(set(picked[:7])))
+    assert seven["prices_not_recalled"] == 53 and not seven["passes"]
+    assert (mz.PRICE_PASS, mz.EPS_PASS, mz.PRICE_MISS, mz.EPS_MISS, mz.NAMES, len(mz.DAYS)) == (54, 18, 0.10, 0.05, 20, 3)
+    assert all("2026-08-01" <= d <= "2026-11-27" for d in mz.DAYS) and settings.PROMPT_VERSION == "v1"

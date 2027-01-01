@@ -38,7 +38,7 @@ def counts(frozen: dict) -> dict:
     sup = (measures.get("support") or {})
     pts = sup.get("points") or {}
     sup_dropped = pts.get("no", 0) + (sup.get("recheck") or {}).get("dropped", 0)
-    kept = [p for side in ("bull", "bear") for p in ((read.get(side) or {}).get("points") or [])]
+    kept = [p for side in ("bull", "bear") for p in (read.get(side) or [])]      # a stored read keeps each side as a list
     fals = [p.get("falsifier") or {} for p in kept]
     mon = read.get("monitors") or {}
     empty = int(mon.get("bull_points", 0) == 0 and mon.get("bear_points", 0) == 0)

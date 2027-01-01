@@ -167,7 +167,7 @@ def test_up_down_split_recomputes_cohorts():
 def _stored(chars, *, empty=False, filed="2026-11-04", q=0.2):
     pts = [] if empty else [{"falsifier": {"metric": "operating_margin"}}, {"falsifier": {"metric": "not_checkable"}}]
     return {"read": {"q": None if empty else q, "filings_read": [{"filed": filed, "period": "quarter ended 2026-09-30"}],
-                     "bull": {"points": pts}, "bear": {"points": []},
+                     "bull": pts, "bear": [],              # the stored shape: a list a side
                      "monitors": {"bull_points": 0 if empty else 2, "bear_points": 0}},
             "measures": {"pack_chars": chars,
                          "gates": {"advocate.bull": {"total": 5, "kept": 3, "dropped": {"quote_not_found": 1, "advice_word": 1}}},
