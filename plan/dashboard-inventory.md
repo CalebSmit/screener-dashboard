@@ -11,6 +11,8 @@ grid, radii to 2/4/6/8/12, weight 700 to 600, **no uppercase tracked labels** (5
 graphite ramp (text #ededed, not pure white). Pixel-tuned phone rules (row flags, the sheet header) keep their
 measured values. Method: the unslop skill's passes (Damir Sokolovsky, github.com/heydamir/unslop, CC BY 4.0).
 Not done: `lab.html` and `research.html` still carry the old look.
+**Same day: "Analyst price targets" is the first section of a stock's sheet** and the first link in its nav (owner:
+"it is near the bottom now, just needs to get moved to the top"); it is no longer folded on a phone (384px there).
 
 **2027-01-01 (owner-run): the second opinion's view is published.** `PUBLISH_VIEW` is true and the branch is merged; the "AI read" button, the view and the sheet section below are on the live page, tracked since 2027-01-01, every card labelled "Early read". The entry below describes them; where it says "switched off", that ended today.
 

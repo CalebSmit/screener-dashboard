@@ -62,8 +62,9 @@ def test_the_drilldown_reads_in_the_order_its_jump_links_promise(html):
     targets = re.findall(r'goToModal\(\'([a-z-]+)\'\)', nav)
     # the investor pass (2026-10-15) puts the eight-score profile before the reasons: the shape first
     # 'The case against' (owner, 2026-10-27) follows the case for, before the arithmetic
-    assert targets[:5] == ["modal-score-row", "modal-summary", "modal-case", "section-contribution",
-                           "section-categories"]
+    # the analysts' range leads the sheet (owner, 2027-01-01: "just needs to get moved to the top")
+    assert targets[:6] == ["section-price-targets", "modal-score-row", "modal-summary", "modal-case",
+                           "section-contribution", "section-categories"]
     body = html[html.index('<div class="modal-body">'):html.index("<!-- Methodology Modal -->")]
     positions = [body.index('id="%s"' % t) for t in targets]
     assert positions == sorted(positions), list(zip(targets, positions))

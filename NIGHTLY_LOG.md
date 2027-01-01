@@ -17987,6 +17987,10 @@ read, not installed), then mid-session "I'm not a fan of these pills".
   pixel-tuned phone rules (row flags, sheet header; measured values restored). Suite 5,583 passed / 15 skipped / 0
   failed.
 
+- **Analyst price targets moved to the top of a stock's sheet** (owner, mid-session: "it is near the bottom now, just
+  needs to get moved to the top"): first section, first nav link, open on a phone (384px). Two tests that pinned
+  the old order follow it (`test_sheet_round_three`, `test_phone_pass`).
+
 ### Set aside
 - `lab.html` and `research.html` keep the old look: separate sources, next.
 - The rankings table's score-cell tint and the nav's active state were left: both carry meaning.

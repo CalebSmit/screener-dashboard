@@ -3212,6 +3212,7 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                     <span class="sr-only" id="modal-announce" role="status" aria-live="polite"></span>
                 </div>
                 <nav class="modal-nav" aria-label="In this stock">
+                    <a href="#section-price-targets" onclick="goToModal('section-price-targets');return false">Price targets</a>
                     <a href="#modal-score-row" onclick="goToModal('modal-score-row');return false">Scores</a>
                     <a href="#modal-summary" onclick="goToModal('modal-summary');return false">Why it ranks here</a>
                     <a href="#modal-case" onclick="goToModal('modal-case');return false">The case against</a>
@@ -3219,12 +3220,21 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                     <a href="#section-categories" onclick="goToModal('section-categories');return false">The workings</a>
                     <a href="#section-context" onclick="goToModal('section-context');return false">Before you decide</a>
                     <a href="#section-history" onclick="goToModal('section-history');return false" id="mnav-history">History</a>
-                    <a href="#section-price-targets" onclick="goToModal('section-price-targets');return false">Price targets</a>
                     <a href="#section-snapshot" onclick="goToModal('section-snapshot');return false">Financials</a>
                     <a href="#section-peers" onclick="goToModal('section-peers');return false">Peers</a>
                     <a href="#section-provenance" onclick="goToModal('section-provenance');return false">Data</a>
                 </nav>
                 <div class="modal-body">
+                    <!-- Analyst price targets: first in the sheet (owner, 2027-01-01: "just needs to get moved to the top") -->
+                    <div class="collapsible" id="section-price-targets">
+                        <h3 class="collapsible-h">
+                            <div class="collapsible-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleSection('section-price-targets')">
+                                <span class="collapsible-t" data-hint="Analysts’ targets against the last price">Analyst price targets</span><span class="collapsible-chevron" aria-hidden="true">&#9660;</span>
+                            </div>
+                        </h3>
+                        <div class="collapsible-body" id="modal-price-targets"></div>
+                    </div>
+
                     <!-- Why it ranks here: deterministic summary, built at
                          run time from this run's own numbers. Replaced the
                          browser-side AI chat (owner directive 2026-08-10). -->
@@ -3310,16 +3320,6 @@ def generate_html(data_json: str = "", methodology_html: str = "", data_timestam
                             </div>
                         </h3>
                         <div class="collapsible-body" id="modal-history"></div>
-                    </div>
-
-                    <!-- Analyst Price Targets -->
-                    <div class="collapsible" id="section-price-targets">
-                        <h3 class="collapsible-h">
-                            <div class="collapsible-header" role="button" tabindex="0" aria-expanded="true" onclick="toggleSection('section-price-targets')">
-                                <span class="collapsible-t" data-hint="Analysts’ targets against the last price">Analyst price targets</span><span class="collapsible-chevron" aria-hidden="true">&#9660;</span>
-                            </div>
-                        </h3>
-                        <div class="collapsible-body" id="modal-price-targets"></div>
                     </div>
 
                     <!-- Company Snapshot -->
@@ -17086,7 +17086,7 @@ def _js_phone() -> str:
 
     // The sheet's long sections start folded on a phone. Once, at load: after that the reader's
     // own choice stands from stock to stock, as it does on a wide screen.
-    const SHEET_FOLD_M = ['section-contribution', 'section-categories', 'section-context', 'section-history', 'section-price-targets'];
+    const SHEET_FOLD_M = ['section-contribution', 'section-categories', 'section-context', 'section-history'];  // price targets lead the sheet and stay open
     function phoneFoldSheet() {
         if (!isPhone()) return;
         SHEET_FOLD_M.forEach(id => { const el = document.getElementById(id); if (el && el.classList) el.classList.add('collapsed'); });

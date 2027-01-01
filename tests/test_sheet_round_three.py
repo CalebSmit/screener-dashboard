@@ -157,7 +157,8 @@ def test_company_snapshot_has_a_tab_in_reading_order():
     nav = html[html.index('class="modal-nav"'):]
     nav = nav[:nav.index("</nav>")]
     targets = re.findall(r"goToModal\('([a-z-]+)'\)", nav)
-    assert targets[-4:] == ["section-price-targets", "section-snapshot", "section-peers", "section-provenance"]
+    assert targets[-3:] == ["section-snapshot", "section-peers", "section-provenance"]
+    assert targets[0] == "section-price-targets"  # the analysts' range leads the sheet (owner, 2027-01-01)
     assert ">Financials</a>" in nav
 
 
@@ -256,12 +257,15 @@ def test_a_chosen_tab_stays_lit_at_the_end_of_the_sheet(browser):
         page.wait_for_function(f"{LIT} === 'section-peers'", timeout=WAIT)
         _arrived(page, "section-peers")
         assert page.evaluate(LIT) == "section-peers"
-        # the reader scrolling by hand releases it: back at the top, Scores is lit
+        # the reader scrolling by hand releases it: back at the top, the first tab is lit
         page.mouse.move(900, 500)
         page.mouse.wheel(0, -400)
         page.wait_for_function("SPY_PIN === null", timeout=WAIT)
         page.evaluate("document.querySelector('#stock-modal .modal-body').scrollTop = 0")
-        page.wait_for_function(f"{LIT} === 'modal-score-row'", timeout=WAIT)
+        # the sheet's first section is lit: the analysts' range since 2027-01-01 (owner), Scores before
+        first = page.evaluate("document.querySelector('#stock-modal .modal-nav a:not([hidden])').getAttribute('href').slice(1)")
+        assert first == "section-price-targets"
+        page.wait_for_function(f"{LIT} === '{first}'", timeout=WAIT)
         assert errors == []
     finally:
         ctx.close()
