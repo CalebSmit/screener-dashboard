@@ -517,7 +517,7 @@ MISSING = -99.0                      # the library marks missing data -99.99 or 
 # 32 = the December 2026 library refresh (September 2026 added to every series). No shape changed, but
 #      lab_data.js carries each experiment's expected result and the parts carry the series, so a
 #      browser holding the old one must not meet the new other.
-ASSET_VERSION = 33
+ASSET_VERSION = 34
 
 # Trading-day windows the page offers for the volatility forecast. 126 is the paper's.
 VOL_WINDOWS = (21, 63, 126, 252)
@@ -543,6 +543,59 @@ def fetch(raw_dir: Path = RAW_DIR, timeout: float = 120.0) -> list[Path]:
         (raw_dir / name).write_bytes(data)
         out.append(raw_dir / name)
     return out
+
+
+DM_DIR = ROOT / "data" / "lab" / "dm"
+
+
+def fetch_dm(dm_dir: Path = DM_DIR, timeout: float = 300.0) -> Path:
+    """Download the Daniel-Moskowitz release experiment 22 reads (DM_MOMENTUM). Network; ``--fetch``
+    only. The archive is kept whole; ``momentum_dm_data`` reads the one member it needs from it."""
+    import urllib.request
+    dm_dir.mkdir(parents=True, exist_ok=True)
+    req = urllib.request.Request(DM_MOMENTUM["url"], headers={"User-Agent": "screener-factor-lab"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        data = r.read()
+    if not data.startswith(b"\x1f\x8b"):
+        raise RuntimeError(f"{DM_MOMENTUM['release']}: not a gzip archive ({len(data)} bytes)")
+    path = dm_dir / DM_MOMENTUM["release"]
+    path.write_bytes(data)
+    return path
+
+
+def read_dm_deciles(path: Path, member: str) -> dict[str, dict[int, float]]:
+    """One Daniel-Moskowitz decile file: {YYYYMM: {decile: return in percent}}.
+
+    Each line is ``YYYYMMDD decile return mean_me n_firms`` with the return as a decimal
+    (mom_data.pdf, section 1; checked on the 2017-03 release). Read from inside the archive,
+    nothing extracted."""
+    import tarfile
+    out: dict[str, dict[int, float]] = {}
+    with tarfile.open(path, "r:gz") as t:
+        name = next(n for n in t.getnames() if n.rsplit("/", 1)[-1] == member)
+        for line in t.extractfile(name).read().decode("ascii").splitlines():
+            parts = line.split()
+            if len(parts) < 3:
+                continue
+            out.setdefault(parts[0][:6], {})[int(parts[1])] = float(parts[2]) * 100.0
+    return out
+
+
+def momentum_dm_data(library_months: list[str], dm_dir: Path = DM_DIR,
+                     release: str | None = None) -> dict:
+    """The authors' winners minus losers (decile 10 minus decile 1), on the library momentum series'
+    own month grid so experiment 2's market readings line up index for index. The authors' months
+    must be the first months of that grid - a gap or a month the library lacks raises, rather than
+    shifting every reading by one."""
+    deciles = read_dm_deciles(dm_dir / (release or DM_MOMENTUM["release"]), DM_MOMENTUM["member"])
+    months = sorted(deciles)
+    if months != library_months[:len(months)]:
+        raise ValueError("the authors' months are not the first months of the library's momentum series")
+    for m in months:
+        if sorted(deciles[m]) != list(range(1, 11)):
+            raise ValueError(f"{m}: the authors' file does not carry all ten deciles")
+    return {"months": months, "wml": [round(deciles[m][10] - deciles[m][1], 2) for m in months],
+            "release": release or DM_MOMENTUM["release"]}
 
 
 def fetch_osap(osap_dir: Path = OSAP_DIR, timeout: float = 600.0) -> list[Path]:
@@ -3649,7 +3702,49 @@ MOMENTUM_CRASHES_AUTHORS = {
                   ["193806", -33.36], ["200908", -30.54], ["193106", -29.72], ["193305", -28.90],
                   ["200111", -25.31], ["200110", -24.98], ["197401", -24.04]],
     },
+    # Written after the comparison (15 of 15): shown only if a figure is outside, which none is today.
+    "verdict_note": ("On the authors' own portfolios every figure is within, where the library's deciles "
+                     "matched 9 of 15: the momentum-crashes experiment's six misses came from how the "
+                     "portfolio is built, not from the pattern."),
+    "conditions": [
+        ["Portfolio", "Winners minus losers from the authors' own deciles: every US common stock ranked on "
+                      "its return from month t-12 to t-2, split into ten groups with an equal number of "
+                      "companies in each (all-firm breakpoints), value-weighted, top group minus bottom."],
+        ["Data", "Kent Daniel's data page, \"Daniel-Moskowitz Momentum Portfolios\", the 2017 release "
+                 "(monthly returns from January 1927 to December 2016)."],
+        ["Market", "The same as the momentum-crashes experiment: the value-weighted return of all "
+                   "US-listed stocks and the one-month Treasury bill rate, from Kenneth R. French's Data "
+                   "Library."],
+        ["Market fell", "The market's compounded return over the previous 24 months is negative. Known "
+                        "before the month begins."],
+        ["Volatile", "The market's daily returns over the previous 126 trading days have a standard "
+                     "deviation above the threshold, as a rate a year."],
+        ["Costs", "None. These are paper portfolios."],
+    ],
+    "open_details": [
+        "The only difference from the momentum-crashes experiment is the portfolio. The library splits "
+        "its ten groups so each holds the same number of New York Stock Exchange companies; the authors "
+        "split them so each holds the same number of companies. Their notes say the library's deciles "
+        "match their own New York Stock Exchange version, and that from 1927 to 2012 their loser group "
+        "earned about 3% a year less than the library's, all of the gap arising after 1963.",
+        "The paper used the authors' 2014 release, which ends in December 2013. This page reads the 2017 "
+        "release so that there are months after the paper; a later release can revise old months, and "
+        "its worst month is -75.12% where the paper printed -74.36%. Read on the 2014 release, the "
+        "fifteen worst months are the paper's to the hundredth and every other momentum figure is within "
+        "0.06 of the paper's (the research note has the table).",
+        "The authors' returns end in December 2016, so the months after the paper are only 45, none of "
+        "them in the panic state.",
+        "The reference figures were checked against the published article, not only the 2015 draft the "
+        "momentum-crashes experiment read; all fifteen are the same in print.",
+    ],
+    "in_the_screener": (
+        "This is the study the screener's momentum regime rule is built on, rerun on the paper's own "
+        "portfolios. It settles what the momentum-crashes experiment left open: its misses were about "
+        "the portfolio, and every figure about what follows a market decline holds on both. The "
+        "screener's thresholds were fixed before either page existed and a test pins them."),
 }
+
+EXPERIMENTS.append(MOMENTUM_CRASHES_AUTHORS)
 
 
 # One sentence per experiment for the lab's front page. Each is a statement about what the
@@ -3662,6 +3757,10 @@ TAKEAWAYS = {
     "momentum-crashes": ("Momentum's worst months came after the market had fallen and while it was "
                          "volatile. That pattern reproduces closely; the levels of the paper's own "
                          "portfolio do not."),
+    "momentum-crashes-authors": ("On the authors' own portfolios all fifteen of the paper's figures reproduce, "
+                                 "the six the library's version missed included: those gaps came from how the "
+                                 "portfolio is built. In the 45 months after the paper it earned about 0.2% a "
+                                 "month."),
     "five-factors": ("Four factors averaged about a third of a percent a month for fifty years. Since "
                      "the paper, none has been distinguishable from zero - over a period too short to "
                      "settle it."),
@@ -3764,7 +3863,8 @@ CATEGORY_MAP = [
             "the same companies - four of its eight signals the screener scores under Quality or "
             "Investment, three it does not score at all."},
     {"category": "Momentum", "key": "momentum",
-     "experiments": ["risk-managed-momentum", "momentum-crashes", "value-and-momentum", "big-and-small", "largest-fifth",
+     "experiments": ["risk-managed-momentum", "momentum-crashes", "momentum-crashes-authors", "value-and-momentum",
+                     "big-and-small", "largest-fifth",
                      "replication-crisis"],
      "has": "Momentum's risk, when it crashes, its size among big companies, and how it offsets value.",
      "gap": "Jegadeesh and Titman (1993), the study the methodology cites for momentum itself, builds its "
@@ -3917,7 +4017,7 @@ def next_month(m: str) -> str:
 
 def after_the_paper(mom: dict, market: dict, factors: dict, size: dict, sorts: dict,
                     split: dict | None = None, quintiles: dict | None = None, jkp: dict | None = None,
-                    double: dict | None = None) -> list[dict]:
+                    double: dict | None = None, dm: dict | None = None) -> list[dict]:
     """Each experiment's headline result in its paper's sample and in the months since, side by
     side - the lab's one table about what happens to a published result after publication
     (plan/factor-lab.md queue item 8; McLean & Pontiff 2016 is the study of the question).
@@ -3948,6 +4048,16 @@ def after_the_paper(mom: dict, market: dict, factors: dict, size: dict, sorts: d
     b = crash_run(mom, market, next_month(ref["end"]), end)
     add("momentum-crashes", "Momentum's average month in the panic state", "pct", -1,
         cell(a["cells"][3]["mean"], a["cells"][3]["n"]), cell(b["cells"][3]["mean"], b["cells"][3]["n"]))
+
+    if dm is not None and "momentum-crashes-authors" in exps:
+        # the authors' returns after the paper hold no panic-state month (2013-04 to 2016-12), so the
+        # row is the portfolio's own average month, which the paper's Table 1 reports
+        ref = exps["momentum-crashes-authors"]["reference"]
+        inside = [r for m, r in zip(dm["months"], dm["wml"]) if ref["start"] <= m <= ref["end"]]
+        later = [r for m, r in zip(dm["months"], dm["wml"]) if m > ref["end"]]
+        a, b = mean_t(inside), mean_t(later)
+        add("momentum-crashes-authors", "Winners minus losers, the authors' own portfolio: average month", "pct", 1,
+            cell(a["mean"], len(inside), a["t"]), cell(b["mean"] if b else None, len(later), b["t"] if b else None))
 
     ref = exps["five-factors"]["reference"]
     a, b = factor_run(factors, ref["start"], ref["end"]), factor_run(factors, next_month(ref["end"]), end)
@@ -4260,10 +4370,13 @@ def reproduce(data: dict, exp: dict) -> dict:
 
 
 # --------------------------------------------------------------------------- the build
-def build_payload(raw_dir: Path = RAW_DIR, now: datetime | None = None, jkp_dir: Path = JKP_DIR) -> dict:
+def build_payload(raw_dir: Path = RAW_DIR, now: datetime | None = None, jkp_dir: Path = JKP_DIR,
+                  dm_dir: Path = DM_DIR) -> dict:
     data = momentum_data(raw_dir)
     jkp = jkp_data(jkp_dir)
     market = market_data(data["months"], raw_dir)
+    dm = momentum_dm_data(data["months"], dm_dir)                  # experiment 22, the authors' own deciles
+    crash_series = {"momentum_dm": dm}
     factors = factor_data(raw_dir)
     size = size_data(raw_dir)
     sorts = {name: sort_data(name, raw_dir) for name in SORTS}
@@ -4274,7 +4387,8 @@ def build_payload(raw_dir: Path = RAW_DIR, now: datetime | None = None, jkp_dir:
     for exp in EXPERIMENTS:
         result = (reproduce_split(quintiles if exp.get("split", {}).get("data") == "quintiles" else split, exp)
                   if exp["kind"] == "split"
-                  else reproduce_crashes(data, market, exp) if exp["kind"] == "crashes"
+                  else reproduce_crashes(crash_series[exp["crash_data"]] if exp.get("crash_data") else data,
+                                         market, exp) if exp["kind"] == "crashes"
                   else reproduce_factors(factors, exp) if exp["kind"] == "factors"
                   else reproduce_size(size, exp) if exp["kind"] == "size"
                   else reproduce_sort(sorts[exp["sort"]["data"]], exp) if exp["kind"] == "sort"
@@ -4304,6 +4418,15 @@ def build_payload(raw_dir: Path = RAW_DIR, now: datetime | None = None, jkp_dir:
                 "note": ("The Piotroski experiment reads the authors' published monthly returns for the lowest and "
                          "highest deciles of their Piotroski-score portfolios, equally and value-weighted, which "
                          "they built from CRSP and Compustat. Download the originals from their data page."),
+            }, {
+                "text": ("Data: Kent Daniel, \"Daniel-Moskowitz Momentum Portfolios\", " + DM_MOMENTUM["release"]
+                         + ". Cite: Daniel and Moskowitz (2016), \"Momentum crashes\", Journal of Financial "
+                         "Economics 122(2), 221-247."),
+                "url": DM_MOMENTUM["home"],
+                "note": ("The second momentum-crashes experiment reads the authors' monthly value-weighted "
+                         "momentum deciles (all-firm breakpoints, total return) and publishes only the top "
+                         "decile minus the bottom, rounded to a hundredth of a percent. Download the originals "
+                         "from the data page."),
             }],
         },
         "tolerances": TOLERANCES, "tolerances_written": TOLERANCES_WRITTEN,
@@ -4319,7 +4442,7 @@ def build_payload(raw_dir: Path = RAW_DIR, now: datetime | None = None, jkp_dir:
                      "turned the way each factor's paper found it paid, and nothing after the files' own months "
                      "is added. Non-commercial use only, under the licence."),
         },
-        "after_the_paper": after_the_paper(data, market, factors, size, sorts, split, quintiles, jkp, double),
+        "after_the_paper": after_the_paper(data, market, factors, size, sorts, split, quintiles, jkp, double, dm),
         "scorecard": scorecard(split, size, screener_weights(), sorts["asset-growth"], sorts["revisions"],
                                sorts["mohanram"]),
         "factor_keys": FACTOR_KEYS, "factor_names": FACTOR_NAMES, "factor_long": FACTOR_LONG,
@@ -4331,6 +4454,7 @@ def build_payload(raw_dir: Path = RAW_DIR, now: datetime | None = None, jkp_dir:
         "double": {k: double[k] for k in ("months", "vw")},
         "split": split, "split_keys": SPLIT_KEYS, "split_names": SPLIT_NAMES, "split_category": SPLIT_CATEGORY,
         "momentum": {k: data[k] for k in ("months", "wml", "vol", "daily_first", "daily_last")},
+        "momentum_dm": {k: dm[k] for k in ("months", "wml")},
         "jkp": jkp,
         "market": market,
         "experiments": exps,
@@ -4359,7 +4483,8 @@ def sort_part(name: str) -> str:
 # listed after that part.
 LAZY_INTO = {"jkp_mega": ("jkp", "series", "mega"), "jkp_large": ("jkp", "series", "large"),
              **{sort_part(name): ("sorts", name) for name in SORTS}}
-LAZY_KEYS = ("jkp", "jkp_mega", "jkp_large", *(sort_part(name) for name in SORTS), "size", "double", "split", "quintiles")
+LAZY_KEYS = ("jkp", "jkp_mega", "jkp_large", *(sort_part(name) for name in SORTS), "size", "double", "split", "quintiles",
+             "momentum_dm")
 
 
 def part_path(key: str, out: Path = OUT) -> Path:
@@ -4461,6 +4586,7 @@ def main(argv: list[str] | None = None) -> int:
             print("fetched", p.name)
         for p in fetch_osap():
             print("fetched", p.name)
+        print("fetched", fetch_dm().name)
     if args.build:
         payload = build_payload()
         for p in [write(payload)] + [part_path(k) for k in LAZY_KEYS]:
