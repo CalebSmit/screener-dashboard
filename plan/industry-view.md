@@ -104,9 +104,14 @@ The bullets below describe the first two passes where they still hold.
    first data run after the merge (Mon 2026-12-28); earlier logs are not backfilled (the commodity
    series of those days was not kept with them). **Read it no earlier than 2027-01-28**, with a month
    of runs: how many stocks cross 0.20 in or out, and whether any linked stock's printed tie flips.
-3. **A daily version.** `context_signals.rate_sensitivity` uses ~13 months of daily returns inside
+3. ~~**A daily version.** `context_signals.rate_sensitivity` uses ~13 months of daily returns inside
    `run_screener.py`; the same shape for oil has five times the observations. Compare what the two
-   flag before switching, and keep one.
+   flag before switching, and keep one.~~ **DECIDED 2027-01-02 (weekend 06:00): keep weekly**
+   (`research/2027-01-02-daily-or-weekly-commodity-ties.md`). Same year, same stocks: for oil the two
+   rank the linked stocks alike (Spearman 0.97) but daily shares come out about half the size (the Epps
+   effect, not the closing-time gap), so at the 0.20 bar nine oil-linked stocks - the refiners and
+   airlines among them - would read "has not followed crude oil this year". Daily is steadier half-year
+   to half-year; the reopening condition is in the note's section 5.
 4. ~~Other commodities.~~ **DONE 2026-12-13:** gold and copper; twelve tried (rule 5).
 5. ~~Research (a Monday): neutralise, or disclose?~~ **ANSWERED 2026-12-14:**
    `research/2026-12-14-commodity-exposure-in-a-sector-relative-score.md` - disclose; do not
@@ -304,3 +309,7 @@ The bullets below describe the first two passes where they still hold.
   claim `context.logged_every_run` ("every per-stock field the panel publishes is logged"), whose test read only
   the fetch's fields and could not see these three; a test now fails on any new computed field. No page change.
   Next: item 3 (a daily version) can be compared from the log once a month of it exists.
+- **2027-01-02 (weekend 06:00):** queue item 3 decided - keep weekly. It did not need the log: one download of
+  the same stocks' daily closes over the published run's year was enough (`research/measurements/2027-01-02-daily-vs-weekly-commodity-ties.py`,
+  weekly shares rebuilt from it match the run's at Pearson 0.99+). Note: `research/2027-01-02-daily-or-weekly-commodity-ties.md`.
+  No page change. Left: items 6 and 7 (the owner's call) and 9 (rule 5); item 2's log is read from 2027-01-28.
