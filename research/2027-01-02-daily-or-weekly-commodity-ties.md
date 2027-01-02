@@ -77,15 +77,109 @@ What the table says:
 
 ## 3. The literature
 
-SECTION PENDING
+No paper found compares daily and weekly returns for a stock's commodity exposure net of the market.
+The evidence comes from three neighbouring literatures, and it divides by what is being measured.
+Sources were read by a sub-agent told the question and not the expected answer; "not read" marks an
+abstract or second-hand source. Two headline facts (Bloomberg's default, the settlement times) were
+re-checked on the pages themselves.
+
+**For daily - market beta.**
+
+- Levi, Y. and I. Welch (2017), "Best Practice for Cost-of-Capital Estimates", *Journal of Financial
+  and Quantitative Analysis* 52(2): 427-463, doi:10.1017/S0022109017000114. Read. They recommend one to
+  four years of daily returns, shrunk. One-year daily betas predict future betas "as well as or better
+  than" monthly ones (p. 440). The Dimson lead-lag correction "is not helpful", even for the 1,000
+  smallest stocks (Table 8, p. 446).
+- Welch, I. (2022), "Simply Better Market Betas", *Critical Finance Review* 11: 37-64. Read. Winsorised
+  daily betas beat monthly-return estimators by a wide margin (RMSE about 0.05-0.14 against 0.35-0.46,
+  p. 50).
+
+Both study a stock against an index priced at the same instant, with no clock gap. Their point -
+daily is the more *precise* estimate - is what section 2 point 5 measured here too.
+
+**For weekly or longer - exposure to a price set elsewhere.**
+
+- Dominguez, K. and L. Tesar (2006), "Exchange rate exposure", *Journal of International Economics*
+  68: 188-218. Read. The share of firms with significant exposure rises with the return horizon, from 1
+  week to 52 (section 4.2, pp. 200-201, Fig. 4). For Chile it goes from under 4% at weekly to 39% at
+  yearly. Magnitude, significance and often the sign change with the horizon (footnote 22). They use
+  weekly returns.
+- Joseph, N., N. Lambertides and C. Savva (2015), *Journal of International Financial Markets,
+  Institutions and Money* 37: 54-76, doi:10.1016/j.intfin.2015.04.005. Read (accepted manuscript).
+  Firms with significant currency exposure: 6.99% at 1 day, 13.73% at 5 days and 25.49% at 40 days.
+  The largest step is from one day to two (manuscript pp. 7, 19).
+- Epps, T. W. (1979), "Comovements in Stock Prices in the Very Short Run", *Journal of the American
+  Statistical Association* 74(366): 291-298 - not read (abstract). Correlations between stocks fall
+  as the interval shortens, because prices take time to absorb common news. Toth, B. and J. Kertesz,
+  "The Epps effect revisited", arXiv:0704.1099 (read), measure the effect intraday: hours are needed
+  for correlations to reach their long-interval level. No paper found measures it between daily and
+  weekly.
+- Bodnar, G. and M. H. F. Wong (2003), *Financial Management* 32(1): 35-68 - not read (abstract):
+  longer horizons raise precision, but how the market is controlled for matters more. Chow, E. H.,
+  W. Y. Lee and M. E. Solt (1997), *Journal of Business* 70(1): 105-123 - not read (second-hand):
+  exposure shows more clearly at long horizons.
+- Asadi et al. (2023), "The nexus between oil and airline stock returns: Does time frequency
+  matter?", *Energy Economics* 117, 106444 - not read (abstract). The oil-airline relation differs in
+  sign between daily and weekly frequency. Section 2 found no sign change for Delta or Southwest in
+  2026, only a smaller daily figure.
+- Not obtained (refused or behind a bot check): Scholes and Williams (1977), *JFE* 5: 309-327;
+  Dimson (1979), *JFE* 7: 197-226; Tufano (1998), *JF* 53(3): 1015-1052; Jin and Jorion (2006), *JF*
+  61(2): 893-919; Boyer and Filion (2007), *Energy Economics* 29(3): 428-453.
+
+**Where they disagree, and why.** The beta papers ask how precisely one estimates a slope. The exposure
+papers ask how much of a price's effect shows up at all in a given interval, and find that short
+intervals miss part of it. The page's figure is the second kind of question: a share of moves
+explained, which is exactly what shrinks at short intervals. Section 2 found both results in this
+data at once: daily is steadier (the beta papers' point), and daily shows less of the tie (the exposure
+papers' point).
+
+**The clock gap.** CME settles energy futures at 14:28-14:30 ET, gold at 13:29-13:30 and copper at
+12:59-13:00 (CME, "Daily Settlement Time Details", page updated 2025-01-03; read). The NYSE closes at
+16:00. So each daily commodity move ends 1.5 to 3 hours before the stock's. Section 2 point 4 measured
+how much that costs here: little for oil and copper. Whether Yahoo's daily close for the futures is the
+settlement price was not verified.
 
 ## 4. Practice
 
-SECTION PENDING
+- **Bloomberg's default beta: weekly returns over two years against the S&P 500**, adjusted as
+  0.67 x raw + 0.33 (BYU library guide, https://guides.lib.byu.edu/bloomberg/Beta; read. A library
+  guide, not Bloomberg's own documentation).
+- Value Line: weekly returns over five years - not read (second-hand).
+- Damodaran, session slides (https://pages.stern.nyu.edu/~adamodar/podcasts/cfspr20/session7slides.pdf,
+  slide 133; read): "Shorter intervals yield more observations, but suffer from more noise". His worked
+  example uses monthly returns.
+- MSCI Barra's equity models use daily returns with decay weights - not verified.
+
+The practice that faces a reader, the terminal figure an analyst quotes, is weekly. The academic best
+practice for *estimating a slope* has moved to daily.
 
 ## 5. Decision: keep weekly
 
-SECTION PENDING
+1. **It is the right interval for the question the page answers.** The card tells a holder whether
+   a stock's price has moved with a commodity over the past year. A holder experiences weeks, not
+   single sessions. Section 2 and the exposure literature agree that a daily interval understates the
+   tie: the refiners' shares halve.
+2. **Switching would make nine true sentences false.** At the 0.20 bar the refiners, airlines and
+   paint makers would read "has not followed crude oil this year" (section 2 point 2). A lower daily
+   bar would have to be chosen after seeing these numbers, which the 2026-12-13 rule exists to prevent.
+3. **Daily's advantage, steadiness, matters less since the third pass.** Noise at the top of 500
+   weekly draws produced the Moderna-gold note. Since 2026-12-13 nothing is named without a researched
+   link, so a chance tie is counted in the build log and never printed.
+4. **Among linked stocks the two agree on the order** (oil 0.97), so no linked stock is mis-ranked
+   against another by staying weekly.
+5. **The cost of staying**, stated so it is not lost: a weekly share is noisier. Seven oil-linked
+   stocks sit within 0.05 of the bar (ADM, CRH, Halliburton, Kinder Morgan, Cheniere, Targa, Waste
+   Management), and their verdict may change from one year's window to the next. The card already
+   says "this year" and "how prices moved, not why".
+
+**What would reopen it:**
+
+- The statistic again deciding *whether* a commodity is named (a price-only tie).
+- A surface that ranks or filters stocks by their tie (queue item 7), where steadiness matters more
+  than level.
+
+Then build the daily version with the next day's commodity move included, and write its bar down
+before reading its flags. Section 2 point 3 shows the old bar does not carry over.
 
 ## 6. What changes
 
