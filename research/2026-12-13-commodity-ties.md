@@ -93,7 +93,8 @@ Queue: `plan/industry-view.md`.
    `research/2026-12-14-commodity-exposure-in-a-sector-relative-score.md` - disclose, with one
    OPEN proposal for what the disclosure should add.
 2. Is a 52-week weekly window the right one? `context_signals.rate_sensitivity` uses ~13 months of
-   daily moves; a daily version would have five times the observations.
+   daily moves; a daily version would have five times the observations. **Answered 2027-01-02:
+   keep weekly** - `research/2027-01-02-daily-or-weekly-commodity-ties.md`.
 3. ~~Which other commodities have a free daily series clean enough to use?~~ Answered the same
    night, section 8: twelve tried, gold and copper added.
 

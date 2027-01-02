@@ -18045,3 +18045,55 @@ read, not installed), then mid-session "I'm not a fan of these pills".
 1. Next lab Friday (2027-01-08): Cooper, Gulen & Schill Panel C if an open copy is found, otherwise `plan/factor-lab.md`'s other open queue rows.
 2. First Friday of February: the next library refresh. If a release again revises history, expect after-the-paper t-statistics near 2 to move; read them as bands, as this entry did.
 
+
+## 2027-01-02 - WEEKEND. Work the single highest-value open item: OWNER_FOCUS.md first, then the top of CLAUDE.md "Current priorities", then the queues in plan/. Finish it end to end.
+
+**Health (rule 8, all five):** last code session ran? yes - `logs/nightly-2027-01-01_130000-midday.log` (completed). Data loop published? yes - `logs/datarun-2027-01-01_025707.log` (completed; HEALTH: PASS). Evidence base at `1m`: **80 rows, newest 2026-12-01 (32 days ago, bound 40), 7 effective of 8.** Priority 0: `allow_auto_apply` **false**. Top open roadmap item: **0.13, The Factor Lab** (opened 2026-10-12, **82 days**; standing programme, last advanced **1 day** ago, bound 21); also open: 0.14, 80 days. Shipped to readers: 19 commits, 5 methodology changes, in the last 7 days. No branch held back.
+**Tests:** before 5,582 passed / 16 skipped / 0 failed; after 5,582 / 16 / 0 (the skips are 7 more than yesterday's 13:00 baseline of 9, already so on arrival, before any change). Gate 2 dry run OK; gate 3 `index.html` 1,101,374 bytes; gate 5 `rehearse_publish.py --changed-since main` PASSED.
+**Owner queue / rotation:** `git stash list` empty; no owner marker; no open proposal. Owner items: the second opinion is owner-run; fewer-words phase 4, SEO, universe phase 2 wait on his word. Took the commodity item's next non-owner step, `plan/industry-view.md` queue item 3 (daily vs weekly tie). Recent entries had listed it as "owner's call", but the plan asks for a comparison then a choice, which is a session's work.
+
+### Did
+- **Decided item 3: keep weekly.** `research/2027-01-02-daily-or-weekly-commodity-ties.md`, measured by `research/measurements/2027-01-02-daily-vs-weekly-commodity-ties.py` on the published run (`cb5b123f9b2c`), with one Yahoo download of the same 498 stocks' daily closes over the same year (weekly shares rebuilt from it match the run's at Pearson 0.987-0.998).
+- What it found:
+  - For oil the two intervals rank the 45 linked stocks alike (Spearman 0.97), but daily shares are about half the size. The refiners MPC, PSX and VLO read 0.36, 0.35 and 0.30 weekly and 0.15 daily.
+  - At the page's 0.20 bar, **9 oil-linked stocks would flip to "has not followed crude oil this year"** (ADM, DAL, LUV, MPC, PPG, PSX, SHW, TRGP, VLO).
+  - The gap is not the settlement-time gap: over 90% of the summed same-day and next-day slope is on the same day for oil and copper.
+  - Daily is steadier from one half-year to the next (oil 0.88 against weekly 0.52).
+  - The weekly chance ties (gold: MRNA, BA, ALB) are already unprinted, since no tie is named without a researched link.
+- Plan item 3 is marked DECIDED with a Progress bullet; the 2026-12-13 note's question 2 points to the new note. There is a dated line under the commodity item in `OWNER_FOCUS.md` (the item stays open; its other rows are his).
+
+### Evidence / research
+- Read:
+  - Levi & Welch (2017) *JFQA* 52(2):427-463 - daily for beta precision.
+  - Welch (2022) *CFR* 11:37-64.
+  - Dominguez & Tesar (2006) *JIE* 68:188-218 - measured exposure rises with horizon.
+  - Joseph, Lambertides & Savva (2015) *JIFMIM* 37:54-76 - 6.99% of firms at 1 day, 13.73% at 5 days.
+  - Toth & Kertesz, arXiv:0704.1099.
+  - CME settlement times, and Bloomberg's weekly 2-year default (BYU guide). I re-checked both on the pages myself.
+- Not read, and marked so in the note: Epps (1979), Bodnar & Wong (2003), Chow, Lee & Solt (1997) and Asadi et al. (2023).
+- Not obtained: Scholes & Williams, Dimson, Tufano, Jin & Jorion, Boyer & Filion.
+- No IC or backtest figure was used.
+
+### Methodology changed
+- None. The score is untouched, and so is the page.
+
+### Tried and rejected
+- A daily version at a bar re-derived for chance (0.048 for 249 days). It would flag 50 stocks for oil, 33 for gold and 99 for copper, and choosing a lower magnitude bar after seeing these numbers is what the 2026-12-13 rule forbids.
+- A Dimson next-day term to rescue daily: it adds 0.006 for oil (0.198 -> 0.204).
+
+### Set aside
+- 13:00 Next 1 (Cooper, Gulen & Schill Panel C) and 06:00 Next 2: that is lab Friday work (2027-01-08).
+- 13:00 Next 2 (the February library refresh): that is dated work.
+- The owner-run look on `lab.html` and `research.html`: design work, which nightly sessions do not take on.
+- Carried unchanged:
+  - Book value among mega-caps.
+  - `plan/industry-view.md` items 6 and 7 (the owner's call) and 9 (rule 5).
+  - Item 2's log, which is read from 2027-01-28.
+  - Fewer-words phase 4, SEO and universe phase 2, which wait on the owner.
+  - The second opinion's open questions, which are his.
+  - `DECISIONS.md`'s per-experiment table, which stops at 19.
+- There is a leftover agent worktree at `.claude/worktrees/reverent-visvesvaraya-4ca236` (memory: these fill OneDrive). I did not remove it, because I did not verify it is merged history.
+
+### Next
+1. Lab Friday 2027-01-08: Cooper, Gulen & Schill Panel C if an open copy is found, otherwise `plan/factor-lab.md`'s open queue.
+2. A weekend or spare slot: check whether `.claude/worktrees/reverent-visvesvaraya-4ca236` holds anything `main` lacks, and remove it if not.
