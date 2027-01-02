@@ -141,6 +141,10 @@ Two things still outrank this file, and neither is negotiable:
   context log, the way every other reading beside the score is kept, so in a month a session can say how often
   a stock's "moves with oil" note comes and goes. Nothing on the page changed. (The page already said every
   reading on that panel was logged; for these three it was not, until now.)
+  **2027-01-02 (weekend 06:00):** should the "moves with" figure use daily moves instead of weekly? Measured
+  on the same year: no. Daily figures come out about half the size, so the refiners and airlines would have
+  read "has not followed crude oil this year", which is not true. The research on currency exposure finds the
+  same shrinkage at short intervals. Nothing on the page changed (`research/2027-01-02-daily-or-weekly-commodity-ties.md`).
   **2026-12-14 (13:00):** the card of a company that sells a commodity (32 today) now says its
   Valuation score reads the latest year's revenue, earnings and cash flow, so a strong year for what it
   sells can raise that score - the trap behind APA and CF, from
